@@ -649,13 +649,14 @@ class TestSubmissions extends TestCase {
 			'source' => 'ad',
 		);
 
-		$text = Formatter::fill( "Hi {name}, plan {plan}, {missing}!\n{all_fields}\n{form_title}", $form, $values );
+		$text = Formatter::fill( "Hi {name}, plan {plan}, {missing}!\n{all_fields}\n{form_title}\n{admin_email}", $form, $values );
 
 		$this->assertStringContainsString( 'Hi Jane Doe, plan Professional, !', $text );
 		$this->assertStringContainsString( 'CV: cv.pdf', $text );
 		$this->assertStringNotContainsString( 'abc/def.pdf', $text, 'A stored file path never leaves the server.' );
 		$this->assertStringNotContainsString( 'Source: ad', $text, 'Hidden fields are left out of {all_fields}.' );
 		$this->assertStringContainsString( 'Contact', $text );
+		$this->assertStringContainsString( get_option( 'admin_email' ), $text );
 	}
 
 	public function test_email_notification_is_built_safely_and_recorded_as_handed_off() {
@@ -687,6 +688,7 @@ class TestSubmissions extends TestCase {
 		$this->assertCount( 1, $sent );
 		$this->assertSame( array( 'owner@example.com', 'jane@example.com' ), $sent[0]['to'] );
 		$this->assertStringNotContainsString( "\n", $sent[0]['subject'], 'A subject can never carry an injected header.' );
+		$this->assertStringContainsString( 'New: Jane', $sent[0]['subject'], 'A custom subject fills its own tags, same as the default.' );
 		$this->assertContains( 'Reply-To: jane@example.com', $sent[0]['headers'] );
 		$this->assertContains( 'Content-Type: text/html; charset=UTF-8', $sent[0]['headers'] );
 		// The default {all_fields} body is now a label/value table, not "Label: value" lines.

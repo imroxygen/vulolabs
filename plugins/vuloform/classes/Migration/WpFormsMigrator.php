@@ -313,13 +313,27 @@ class WpFormsMigrator extends AbstractMigrator {
 					'enabled' => true,
 					'channel' => 'email',
 					'to'      => (string) ( $item['email'] ?? get_option( 'admin_email' ) ),
-					'subject' => (string) ( $item['subject'] ?? '' ),
-					'message' => (string) ( $item['message'] ?? '{all_fields}' ),
+					'subject' => $this->convert_smart_tags( (string) ( $item['subject'] ?? '' ) ),
+					'message' => $this->convert_smart_tags( (string) ( $item['message'] ?? '{all_fields}' ) ),
 				);
 			}
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Converts WPForms' own smart tags to the placeholders Formatter::fill() replaces, so a migrated
+	 * notification's subject/message doesn't show them raw and unreplaced. Only `{field_id="n"}`
+	 * converts, to the migrated field's own key (`migrate_field()`'s `f_wpf{n}`); every other smart
+	 * tag (`{admin_email}`, `{site_name}`, ...) already happens to read the same in VuloForm, or has
+	 * no VuloForm equivalent and is left as-is.
+	 *
+	 * @param string $template WPForms subject/message.
+	 * @return string
+	 */
+	private function convert_smart_tags( string $template ): string {
+		return (string) preg_replace( '/\{field_id="(\d+)"\}/', '{f_wpf$1}', $template );
 	}
 
 	/**

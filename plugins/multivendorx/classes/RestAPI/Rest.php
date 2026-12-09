@@ -1232,44 +1232,54 @@ class Rest {
 
         ob_start();
 
-        $store_id = $request->get_param( 'storeId' );
-        $search   = sanitize_text_field( $request->get_param( 'search' ) );
-        /* phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_query */
-        $args = array(
-            'post_type'   => 'product',
-            'post_status' => 'publish',
-            's'           => $search,
-            'meta_query'  => array(
-                array(
-                    'key'     => Utill::POST_META_SETTINGS['store_id'],
-                    'value'   => $store_id,
-                    'compare' => '=',
+        try {
+            $store_id = $request->get_param( 'storeId' );
+            $search   = sanitize_text_field( $request->get_param( 'search' ) );
+            /* phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_query */
+            $args = array(
+                'post_type'   => 'product',
+                'post_status' => 'publish',
+                's'           => $search,
+                'meta_query'  => array(
+                    array(
+                        'key'     => Utill::POST_META_SETTINGS['store_id'],
+                        'value'   => $store_id,
+                        'compare' => '=',
+                    ),
                 ),
-            ),
-        );
-        /* phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_query */
-        $custom_query = new \WP_Query( $args );
+            );
+            /* phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_query */
+            $custom_query = new \WP_Query( $args );
 
-        if ( $custom_query->have_posts() ) {
-            echo '<div class="woocommerce">';
-            woocommerce_product_loop_start();
+            if ( $custom_query->have_posts() ) {
+                echo '<div class="woocommerce">';
+                woocommerce_product_loop_start();
 
-            while ( $custom_query->have_posts() ) {
-                $custom_query->the_post();
+                while ( $custom_query->have_posts() ) {
+                    $custom_query->the_post();
 
-                do_action( 'woocommerce_shop_loop' );
-                wc_get_template_part( 'content', 'product' );
+                    do_action( 'woocommerce_shop_loop' );
+                    wc_get_template_part( 'content', 'product' );
+                }
+
+                woocommerce_product_loop_end();
+                echo '</div>';
+            } else {
+                do_action( 'woocommerce_no_products_found' );
             }
 
-            woocommerce_product_loop_end();
-            echo '</div>';
-        } else {
-            do_action( 'woocommerce_no_products_found' );
+            wp_reset_postdata();
+
+            return ob_get_clean();
+        } catch ( \Exception $e ) {
+            if ( ob_get_level() > 0 ) {
+                ob_end_clean();
+            }
+
+            wp_reset_postdata();
+
+            throw $e;
         }
-
-        wp_reset_postdata();
-
-        return ob_get_clean();
     }
 
     /**

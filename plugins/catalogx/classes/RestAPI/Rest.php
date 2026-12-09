@@ -212,21 +212,27 @@ class Rest {
         $product_id  = $request->get_param( 'product_id' );
         $button_type = $request->get_param( 'button_type' );
 
-        // Start output buffering.
         ob_start();
 
-        if ( 'enquiry' === $button_type ) {
-            EnquiryModule::init()->frontend->render_product_enquiry_button( intval( $product_id ) );
+        try {
+            if ( 'enquiry' === $button_type ) {
+                EnquiryModule::init()->frontend->render_product_enquiry_button( intval( $product_id ) );
+            }
+
+            if ( 'quote' === $button_type ) {
+                QuoteModule::init()->frontend->add_button_for_quote( intval( $product_id ) );
+            }
+
+            do_action( 'catalogx_get_buttons', $button_type, $product_id );
+
+            return rest_ensure_response( array( 'html' => ob_get_clean() ) );
+        } catch ( \Exception $e ) {
+            if ( ob_get_level() > 0 ) {
+                ob_end_clean();
+            }
+
+            throw $e;
         }
-
-        if ( 'quote' === $button_type ) {
-            QuoteModule::init()->frontend->add_button_for_quote( intval( $product_id ) );
-        }
-
-        do_action( 'catalogx_get_buttons', $button_type, $product_id );
-
-        // Return the output.
-        return rest_ensure_response( array( 'html' => ob_get_clean() ) );
     }
 
     /**

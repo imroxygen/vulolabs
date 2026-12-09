@@ -240,6 +240,36 @@ class TestMigration extends TestCase {
 		$this->assertCount( 1, $result['errors'], 'Dropping the slider control itself is a real compatibility note, not a silent change.' );
 	}
 
+	public function test_notification_smart_tags_convert_to_the_migrated_field_key() {
+		$this->add_wpforms_post(
+			1,
+			array(
+				array(
+					'id'    => 5,
+					'type'  => 'text',
+					'label' => 'Order Number',
+				),
+			),
+			array(
+				'notification_enable' => true,
+				'notifications'       => array(
+					array(
+						'email'   => 'admin@example.com',
+						'subject' => 'Need Help - {field_id="5"}',
+						'message' => 'Order: {field_id="5"}',
+					),
+				),
+			)
+		);
+
+		( new WpFormsMigrator() )->migrate();
+
+		$notification = $this->forms->rows[1]['schema']['settings']['notifications'][0];
+
+		$this->assertSame( 'Need Help - {f_wpf5}', $notification['subject'], 'A smart tag left raw would show up unreplaced in the sent email.' );
+		$this->assertSame( 'Order: {f_wpf5}', $notification['message'] );
+	}
+
 	public function test_simple_name_format_keeps_only_the_first_name_part() {
 		$this->add_wpforms_post(
 			1,

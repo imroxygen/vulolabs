@@ -86,7 +86,7 @@ class Formatter {
 	}
 
 	/**
-	 * Replaces `{field_key}`, `{all_fields}`, `{form_title}` and `{site_name}` in a template.
+	 * Replaces `{field_key}`, `{all_fields}`, `{form_title}`, `{site_name}` and `{admin_email}` in a template.
 	 *
 	 * @param string $template Text with placeholders.
 	 * @param array  $form     Form.
@@ -98,8 +98,9 @@ class Formatter {
 		$rows    = self::rows( $form, $values );
 		$all     = array();
 		$replace = array(
-			'{form_title}' => $form['title'],
-			'{site_name}'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			'{form_title}'  => $form['title'],
+			'{site_name}'   => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			'{admin_email}' => get_option( 'admin_email' ),
 		);
 
 		foreach ( $rows as $row ) {

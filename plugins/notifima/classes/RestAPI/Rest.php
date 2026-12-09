@@ -89,17 +89,19 @@ class Rest {
         if ( is_wp_error( $nonce_check ) ) {
             return $nonce_check;
         }
+        $product_id = $request->get_param( 'product_id' );
+
+        ob_start();
+
         try {
-            $product_id = $request->get_param( 'product_id' );
-
-            // Start output buffering.
-            ob_start();
-
             Notifima()->frontend->display_product_subscription_form( intval( $product_id ) );
 
-            // Return the output.
             return rest_ensure_response( array( 'html' => ob_get_clean() ) );
         } catch ( \Exception $e ) {
+            if ( ob_get_level() > 0 ) {
+                ob_end_clean();
+            }
+
 			return new \WP_Error(
                 'server_error',
                 __( 'Unexpected server error', 'notifima' ),
