@@ -7,7 +7,6 @@
 
 namespace CatalogX\Integrations\VuloForm;
 
-use CatalogX\Utill;
 use VuloLabs\Integrations\VuloFormIntegration;
 
 defined( 'ABSPATH' ) || exit;
