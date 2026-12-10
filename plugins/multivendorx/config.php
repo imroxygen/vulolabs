@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'MULTIVENDORX_PLUGIN_TEXTDOMAIN', 'multivendorx' );
 
-define( 'MULTIVENDORX_PLUGIN_VERSION', '5.1.1' );
+define( 'MULTIVENDORX_PLUGIN_VERSION', '5.1.2' );
 
 define( 'MULTIVENDORX_REQUIRED_PRO_VERSION', '2.1.1' );
 

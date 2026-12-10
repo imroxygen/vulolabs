@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -341,6 +341,11 @@ The files under `assets/` (admin bundle, public form and embed scripts, block ed
 10. Website Activity Timeline.
 
 == Changelog ==
+
+= 1.0.4 - 2026-12-09 =
+* Added    - Compatibility of WordPress 7.2.
+* Added    - `{admin_email}` tag, usable in notification subjects and messages.
+* Fixed    - Forms imported from WPForms could show unfilled tags in notification emails.
 
 = 1.0.3 - 2026-11-30 =
 * Added  - Optional country-code dropdown to the phone field, supporting a complete list of international dialing codes, with separate styling, phone number formatting, and input sanitization.

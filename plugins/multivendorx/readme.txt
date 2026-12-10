@@ -1,11 +1,11 @@
 === MultiVendorX - WooCommerce Multivendor Marketplace AI Powered Solutions ===
 Contributors: wcmp, purnendu, vulolabs
 Tags: marketplace, WooCommerce marketplace, multi vendor, multivendor, multivendor marketplace
-Donate link: http://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=multivendorxwporg
+Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=multivendorxwporg
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 5.1.1
+Stable tag: 5.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -273,6 +273,9 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 15. Store-admin-list.
 
 == Changelog ==
+
+= 5.1.2 - 2026-12-09 =
+* Added     - Compatibility of WordPress 7.2.
 
 = 5.1.1 - 2026-12-02 =
 * Updated   - Basic form fields stay built into this plugin; advanced form fields and customisation are supported via VuloForm.
