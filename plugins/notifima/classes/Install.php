@@ -51,7 +51,8 @@ class Install {
     public function run_migration() {
         $previous_version = get_option( 'notifima_version', false );
         if ( ! $previous_version ) {
-            $this->create_database_table();
+            // `old_migration()` creates the table itself - only when there's no
+            // legacy table to rename into it instead (see its own branches).
             $this->set_default_settings();
             $this->old_migration();
         } else {

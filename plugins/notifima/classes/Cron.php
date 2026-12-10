@@ -37,17 +37,17 @@ class Cron {
 
         $schedules['biweekly'] = array(
             'interval' => 14 * DAY_IN_SECONDS,
-            'display'  => __( 'Every 2 weeks', 'catalogx' ),
+            'display'  => __( 'Every 2 weeks', 'notifima' ),
         );
 
         $schedules['monthly'] = array(
             'interval' => 30 * DAY_IN_SECONDS,
-            'display'  => __( 'Monthly', 'catalogx' ),
+            'display'  => __( 'Monthly', 'notifima' ),
         );
 
         $schedules['quarterly'] = array(
             'interval' => 90 * DAY_IN_SECONDS,
-            'display'  => __( 'Quarterly', 'catalogx' ),
+            'display'  => __( 'Quarterly', 'notifima' ),
         );
 
         return $schedules;

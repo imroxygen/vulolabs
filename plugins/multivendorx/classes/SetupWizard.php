@@ -57,7 +57,7 @@ class SetupWizard {
     public function admin_scripts() {
         $current_screen = get_current_screen();
 
-        if ( 'dashboard_page_multivendorx-setup' === $current_screen->id ) {
+        if ( $current_screen && 'dashboard_page_multivendorx-setup' === $current_screen->id ) {
             FrontendScripts::enqueue_script( 'multivendorx-vendor-script' );
             FrontendScripts::register_admin_styles();
             FrontendScripts::enqueue_style( 'multivendorx-index-style' );

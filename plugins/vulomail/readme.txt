@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -234,6 +234,9 @@ Data is kept by default. You can choose Delete everything before deleting the pl
 8. Logging and Privacy Settings.
 
 == Changelog ==
+
+= 1.0.4 - 2026-12-09 =
+* Added    - Compatibility of WordPress 7.2.
 
 = 1.0.3 - 2026-11-30 =
 * Added  - vulomail_substitute_tags() helper function to allow other VuloLabs plugins to replace {tag} placeholders in email templates, with case-insensitive matching and optional newline removal for subject lines.

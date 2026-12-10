@@ -237,7 +237,8 @@ MooWoodle's plugin blocks under `src/blocks/` are compiled with webpack. Their h
 
 == Changelog ==
 
-= 3.5.1 - 2026-12-04 =
+= 3.5.1 - 2026-12-09 =
+* Added     - Compatibility with WordPress 7.2.
 * Added     - Compatibility of WooCommerce 11.3.1.
 * Added     - Email customisation is supported via VuloMail; basic emails still send via plain wp_mail() when it isn't installed.
 * Updated   - Language file.

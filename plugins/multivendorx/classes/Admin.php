@@ -229,7 +229,13 @@ class Admin {
      * @return void
      */
     public function enqueue_admin_script() {
-        if ( get_current_screen()->id === 'toplevel_page_multivendorx' ) {
+        $screen = get_current_screen();
+
+        if ( ! $screen ) {
+            return;
+        }
+
+        if ( 'toplevel_page_multivendorx' === $screen->id ) {
             wp_enqueue_script( 'wp-element' );
             wp_enqueue_editor();
             // Support for media.
@@ -241,7 +247,7 @@ class Admin {
             FrontendScripts::localize_scripts( 'multivendorx-admin-script' );
         }
 
-        if ( get_current_screen()->id === 'product' || get_current_screen()->id === 'shop_coupon' ) {
+        if ( 'product' === $screen->id || 'shop_coupon' === $screen->id ) {
             FrontendScripts::admin_load_scripts();
             FrontendScripts::enqueue_script( 'multivendorx-product-tab-script' );
             FrontendScripts::localize_scripts( 'multivendorx-product-tab-script' );

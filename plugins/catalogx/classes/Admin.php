@@ -151,18 +151,21 @@ class Admin {
      * @return void
      */
     public function enqueue_admin_script() {
+        $screen = get_current_screen();
 
-        if ( get_current_screen()->id === 'toplevel_page_catalogx' ) {
-            wp_enqueue_script( 'wp-element' );
-            wp_enqueue_editor();
-            // Support for media.
-            wp_enqueue_media();
-            FrontendScripts::enqueue_admin_assets();
-            FrontendScripts::enqueue_script( 'catalogx-vendor-script' );
-            FrontendScripts::enqueue_script( 'catalogx-admin-script' );
-            FrontendScripts::enqueue_style( 'catalogx-index-style' );
-            FrontendScripts::localize_scripts( 'catalogx-admin-script' );
+        if ( ! $screen || 'toplevel_page_catalogx' !== $screen->id ) {
+            return;
         }
+
+        wp_enqueue_script( 'wp-element' );
+        wp_enqueue_editor();
+        // Support for media.
+        wp_enqueue_media();
+        FrontendScripts::enqueue_admin_assets();
+        FrontendScripts::enqueue_script( 'catalogx-vendor-script' );
+        FrontendScripts::enqueue_script( 'catalogx-admin-script' );
+        FrontendScripts::enqueue_style( 'catalogx-index-style' );
+        FrontendScripts::localize_scripts( 'catalogx-admin-script' );
     }
 
     /**

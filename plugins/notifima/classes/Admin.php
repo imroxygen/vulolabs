@@ -277,7 +277,21 @@ class Admin {
      * @return void
      */
     public function enqueue_admin_assets() {
-        $screen_id = get_current_screen()->id;
+        $screen = get_current_screen();
+
+        $own_screens = array(
+            'toplevel_page_notifima',
+            'notifima_page_' . self::EMAIL_LOGS_PAGE_SLUG,
+            // Product list/edit screens - the subscriber count column and metabox render there.
+            'edit-product',
+            'product',
+        );
+
+        if ( ! $screen || ! in_array( $screen->id, $own_screens, true ) ) {
+            return;
+        }
+
+        $screen_id = $screen->id;
 
         if ( 'toplevel_page_notifima' === $screen_id || 'notifima_page_' . self::EMAIL_LOGS_PAGE_SLUG === $screen_id ) {
             // Localizes `appLocalizer`, including the "Email Logs" page's VuloMail install
