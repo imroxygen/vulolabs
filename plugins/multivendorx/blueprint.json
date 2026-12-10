@@ -24,12 +24,16 @@
     {
       "step": "installPlugin",
       "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "dc-woocommerce-multi-vendor"
+        "resource": "url",
+        "url": "https://github.com/vulolabs/vulolabs/releases/download/multivendorx-v5.1.2/dc-woocommerce-multi-vendor-v5.1.2.zip"
       },
       "options": {
         "activate": true
       }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n// Run the setup as the WordPress administrator.\n$admins = get_users(array('role' => 'administrator', 'number' => 1));\nif (empty($admins)) {\n    throw new RuntimeException('Administrator user not found.');\n}\nwp_set_current_user($admins[0]->ID);\n\nif (!function_exists('MultiVendorX')) {\n    throw new RuntimeException('MultiVendorX is not active.');\n}\nif (!class_exists('WooCommerce')) {\n    throw new RuntimeException('WooCommerce is not active.');\n}\n\n// Send a request through the actual MultiVendorX REST API route.\n$run_import = function ($action, $response_data = null) {\n    $namespace = trim(MultiVendorX()->rest_namespace, '/');\n    $request = new WP_REST_Request('POST', '/' . $namespace . '/dummy-data');\n    $request->set_header('X-WP-Nonce', wp_create_nonce('wp_rest'));\n    $request->set_param('action', $action);\n\n    if (null !== $response_data) {\n        $request->set_header('Content-Type', 'application/json');\n        $request->set_body(wp_json_encode(array('responseData' => $response_data)));\n    }\n\n    $response = rest_do_request($request);\n\n    if (is_wp_error($response)) {\n        throw new RuntimeException($action . ': ' . $response->get_error_message());\n    }\n\n    $status = $response->get_status();\n    $data = $response->get_data();\n\n    if ($status >= 400 || empty($data['success'])) {\n        $message = isset($data['message']) ? $data['message'] : 'Unknown import error';\n        throw new RuntimeException($action . ': ' . $message);\n    }\n\n    return isset($data['data']) ? $data['data'] : array();\n};\n\n// 1. Import vendor accounts.\n$owners = $run_import('import_store_owners');\n$owner_ids = array_map(function ($owner) {\n    return (int) $owner['id'];\n}, $owners);\n\n// 2. Import stores using the vendor account IDs.\n$store_ids = $run_import('import_stores', $owner_ids);\n\n// 3. Import commission settings.\n$run_import('import_commissions');\n\n// 4. Import products using the store IDs.\n$product_ids = $run_import('import_products', $store_ids);\n\n// 5. Import orders using the product IDs.\n$run_import('import_orders', $product_ids);\n\n// 6. Import product reviews.\n$run_import('import_reviews', $product_ids);\n\necho 'MultiVendorX dummy data imported successfully.';\n"
     }
   ]
 }
