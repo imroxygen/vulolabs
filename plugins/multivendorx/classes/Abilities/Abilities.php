@@ -11,6 +11,8 @@ use MultiVendorX\Abilities\AbilitiesApi\Stores;
 use MultiVendorX\Abilities\AbilitiesApi\Commissions;
 use MultiVendorX\Abilities\AbilitiesApi\Transactions;
 use MultiVendorX\Utill;
+use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
+use MultiVendorX\Store\StoreUtil;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -38,8 +40,8 @@ class Abilities {
 
         add_action( 'wp_abilities_api_categories_init', array( $this, 'register_categories' ) );
         add_action( 'wp_abilities_api_init', array( $this, 'register_abilities' ) );
-        add_filter( 'woocommerce_product_data_store_cpt_get_products_query', array( $this, 'multivendorx_get_current_store_items' ), 20 );
-        add_filter( 'woocommerce_orders_table_datastore_get_orders_query', array( $this, 'multivendorx_get_current_store_items' ), 20 );
+        add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_ability_query_filters' ) );
+        add_filter( 'wp_ability_normalize_input', array( $this, 'normalize_ability_input' ), 10, 2);
     }
 
     /**
@@ -84,24 +86,75 @@ class Abilities {
     }
 
     /**
-     * Scope a product/order query to the current store owner's own store.
+     * Register MultiVendorX store query filters for WooCommerce abilities.
      *
-     * @param array $args Query args.
+     * @return void
+     */
+    public function register_ability_query_filters() {
+        foreach ( array( 'product', 'order' ) as $resource ) {
+            ExtensibleAbilities::register_query_filter(
+                array(
+                    'resource'  => $resource,
+                    'namespace' => 'multivendorx',
+                    'filter'    => 'store_id',
+                    'schema' => array(
+                        'type'        => 'integer',
+                        'description' => 'Optional store ID. Administrators can query all stores or select a specific store. Store owners are restricted to stores they manage.',
+                        'default'     => 0,
+                    ),
+                    'callback'  => array( $this, 'get_store_query_args' ),
+                )
+            );
+        }
+    }
+
+    /**
+     * Automatically scope WooCommerce product and order queries by store.
+     *
+     * @param array  $input        Ability input.
+     * @param string $ability_name Ability name.
      * @return array
      */
-    public function multivendorx_get_current_store_items( $args ) {
-        $store_id = Utill::resolve_ability_store_id( array() );
-        if ( ! $store_id ) {
-            return $args;
+    public function normalize_ability_input( $input, $ability_name ) {
+        if ( ! in_array( $ability_name, array( 'woocommerce/products-query', 'woocommerce/orders-query' ), true ) ) {
+            return $input;
         }
 
-        $args['meta_query']   = $args['meta_query'] ?? array();
-        $args['meta_query'][] = array(
-            'key'     => Utill::POST_META_SETTINGS['store_id'],
-            'value'   => (string) $store_id,
-            'compare' => '=',
-        );
+        $args  = $input['filters']['extensions']['multivendorx'] ?? array();
+        $store_id = Utill::resolve_ability_store_id( $args );
+        
+        $input['filters']['extensions']['multivendorx']['store_id'] = $store_id;
 
-        return $args;
+        return $input;
+    }
+
+    /**
+     * Get query arguments scoped to a vendor store.
+     *
+     * @param int $store_id Vendor store ID.
+     * @return array|\WP_Error
+     */
+    public function get_store_query_args( $store_id ) {
+
+        if( empty( $store_id ) && Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
+            return array();
+        }
+
+        if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
+            return new \WP_Error(
+                'multivendorx_store_not_found',
+                __( 'Unable to resolve the store.', 'multivendorx' )
+            );
+        }
+
+        return array(
+            'meta_query' => array(
+                array(
+                    'key'     => Utill::POST_META_SETTINGS['store_id'],
+                    'value'   => (string) $store_id,
+                    'compare' => '=',
+                ),
+            ),
+        );
     }
 }
