@@ -24,8 +24,8 @@
     {
       "step": "installPlugin",
       "pluginData": {
-        "resource": "url",
-        "url": "https://github.com/vulolabs/vulolabs/releases/download/multivendorx-v5.1.2/dc-woocommerce-multi-vendor-v5.1.2.zip"
+        "resource": "wordpress.org/plugins",
+        "slug": "dc-woocommerce-multi-vendor"
       },
       "options": {
         "activate": true
