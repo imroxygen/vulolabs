@@ -63,18 +63,15 @@ class Cron {
         $hook      = 'notifima_send_subscriber_report';
         $frequency = Notifima()->setting->get_setting( 'subscriber_report_frequency', 'monthly' );
 
-        // Disable subscriber reports.
         if ( 'never' === $frequency ) {
             wp_clear_scheduled_hook( $hook );
             return;
         }
 
-        // Avoid unnecessary cron updates.
         if ( wp_get_schedule( $hook ) === $frequency ) {
             return;
         }
 
-        // Reschedule with the updated frequency.
         wp_clear_scheduled_hook( $hook );
         wp_schedule_event( time() + MINUTE_IN_SECONDS, $frequency, $hook );
     }
