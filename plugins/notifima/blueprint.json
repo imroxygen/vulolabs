@@ -25,7 +25,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "wordpress.org/plugins",
-        "slug": "notifima"
+        "slug": "woocommerce-product-stock-alert"
       },
       "options": {
         "activate": true

@@ -25,7 +25,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "wordpress.org/plugins",
-        "slug": "multivendorx"
+        "slug": "dc-woocommerce-multi-vendor"
       },
       "options": {
         "activate": true
