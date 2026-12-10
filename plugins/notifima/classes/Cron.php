@@ -60,17 +60,23 @@ class Cron {
      */
     public function schedule_subscriber_report() {
 
+        $hook      = 'notifima_send_subscriber_report';
         $frequency = Notifima()->setting->get_setting( 'subscriber_report_frequency', 'monthly' );
 
-        $scheduled_frequency = wp_get_schedule( 'notifima_send_subscriber_report' );
-
-        if ( $scheduled_frequency === $frequency ) {
+        // Disable subscriber reports.
+        if ( 'never' === $frequency ) {
+            wp_clear_scheduled_hook( $hook );
             return;
         }
 
-        wp_clear_scheduled_hook( 'notifima_send_subscriber_report' );
+        // Avoid unnecessary cron updates.
+        if ( wp_get_schedule( $hook ) === $frequency ) {
+            return;
+        }
 
-        wp_schedule_event( time() + 60, $frequency, 'notifima_send_subscriber_report' );
+        // Reschedule with the updated frequency.
+        wp_clear_scheduled_hook( $hook );
+        wp_schedule_event( time() + MINUTE_IN_SECONDS, $frequency, $hook );
     }
 
 

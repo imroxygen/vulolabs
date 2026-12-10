@@ -93,6 +93,11 @@ export default {
             ),
             options: [
                 {
+                    key: 'never',
+                    label: __('Never', 'notifima'),
+                    value: 'never',
+                },
+                {
                     key: 'daily',
                     label: __('Daily', 'notifima'),
                     value: 'daily',
