@@ -96,6 +96,15 @@ class Repository {
 	}
 
 	/**
+	 * Get the configured table name.
+	 *
+	 * @return string
+	 */
+	public function table_name() {
+		return $this->table_name;
+	}
+
+	/**
 	 * Delete a webhook.
 	 *
 	 * @param int $id Webhook ID.
