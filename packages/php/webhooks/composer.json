@@ -1,0 +1,15 @@
+{
+    "name": "vulolabs/webhooks",
+    "description": "Reusable WordPress webhook management and delivery package.",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "minimum-stability": "dev",
+	"autoload": {
+		"psr-4": {
+			"VuloLabs\\Webhooks\\": "src/"
+		}
+	},
+    "require": {
+        "php": ">=8.0"
+    }
+}
