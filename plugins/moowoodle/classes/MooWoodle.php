@@ -10,6 +10,7 @@ namespace MooWoodle;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use MooWoodle\Abilities\Abilities;
 use MooWoodle\RestAPI\Rest;
+use VuloLabs\Webhooks\Webhooks as WebhooksPackage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -48,6 +49,7 @@ final class MooWoodle {
      * @param string $file File path of moowoodle plugin.
      */
 	public function __construct( $file ) {
+        global $wpdb;
 
         // load config file.
         require_once trailingslashit( dirname( $file ) ) . 'config.php';
@@ -65,6 +67,14 @@ final class MooWoodle {
         $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
         $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
 
+        $this->services['webhooks'] = new WebhooksPackage(
+            array(
+                'table_name'     => $wpdb->prefix . Util::TABLES['webhooks'],
+                'rest_namespace' => $this->services['rest_namespace'],
+                'plugin_name'    => 'MooWoodle',
+                'logger'         => $this->services['logger'],
+            )
+        );
         // "Advanced" log level: off by default, toggled in Settings > Logs.
         $this->services['logger']->set_advanced_resolver(
             function () {

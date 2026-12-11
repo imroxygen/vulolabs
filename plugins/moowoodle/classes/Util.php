@@ -27,6 +27,7 @@ class Util {
 		'enrollment' => 'mw_enrollment',
 		'category'   => 'mw_moodle_categories',
 		'course'     => 'mw_courses',
+		'webhooks'   => 'mw_webhooks',
 	);
 
 	/**
