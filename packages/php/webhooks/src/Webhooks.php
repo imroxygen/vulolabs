@@ -46,8 +46,7 @@ class Webhooks {
 			'logger'         => $this->config['logger'],
 		);
 
-		// Load package services after plugins are loaded.
-		add_action( 'plugins_loaded', array( $this, 'load_services' ) );
+		add_action( 'init', array( $this, 'load_services' ) );
 	}
 
 	/**

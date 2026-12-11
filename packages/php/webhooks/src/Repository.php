@@ -30,7 +30,8 @@ class Repository {
 	 * Constructor.
 	 */
 	public function __construct() {
-		$this->table_name = Webhooks::get_service( 'table_name' );
+		global $wpdb;
+		$this->table_name = $wpdb->prefix . Webhooks::get_service( 'table_name' );
 		$this->logger     = Webhooks::get_service( 'logger' );
 	}
 
