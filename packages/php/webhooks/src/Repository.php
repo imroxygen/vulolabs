@@ -1,5 +1,6 @@
 <?php
 /**
+<<<<<<< HEAD
  * Webhooks repository.
  *
  * @package VuloLabs\Webhooks
@@ -9,6 +10,19 @@ namespace VuloLabs\Webhooks;
 
 /**
  * Handles webhook database operations.
+=======
+ * Repository class file.
+ *
+ * @package VuloLabs\\Webhooks
+ */
+
+namespace VuloLabs\\Webhooks;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Reads and writes webhook configuration records.
+>>>>>>> ba0ca589a65db2fb307a9eea7fb1cfe6b682f216
  */
 class Repository {
 
@@ -20,6 +34,7 @@ class Repository {
 	private $table_name;
 
 	/**
+<<<<<<< HEAD
 	 * Shared logger instance.
 	 *
 	 * @var object
@@ -81,17 +96,56 @@ class Repository {
 	 *
 	 * @param int $id Webhook ID.
 	 * @return array|null Webhook data or null.
+=======
+	 * Constructor.
+	 *
+	 * @param string $table_name Database table name.
+	 */
+	public function __construct( $table_name ) {
+		$this->table_name = $table_name;
+	}
+
+	/**
+	 * Get active webhooks subscribed to a topic.
+	 *
+	 * @param string $topic Event topic.
+	 * @return array
+	 */
+	public function get_active_by_topic( $topic ) {
+		global $wpdb;
+
+		return $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$this->table_name} WHERE topic = %s AND status = %s",
+				$topic,
+				'active'
+			),
+			ARRAY_A
+		);
+	}
+
+	/**
+	 * Get one webhook by ID.
+	 *
+	 * @param int $id Webhook ID.
+	 * @return array|null
+>>>>>>> ba0ca589a65db2fb307a9eea7fb1cfe6b682f216
 	 */
 	public function get( $id ) {
 		global $wpdb;
 
+<<<<<<< HEAD
 		$webhook = $wpdb->get_row(
+=======
+		return $wpdb->get_row(
+>>>>>>> ba0ca589a65db2fb307a9eea7fb1cfe6b682f216
 			$wpdb->prepare(
 				"SELECT * FROM {$this->table_name} WHERE id = %d",
 				absint( $id )
 			),
 			ARRAY_A
 		);
+<<<<<<< HEAD
 
 		return $this->prepare_webhook( $webhook );
 	}
@@ -203,22 +257,70 @@ class Repository {
 		);
 
 		return $updated;
+=======
+	}
+
+	/**
+	 * Insert a webhook.
+	 *
+	 * @param array $data Webhook data.
+	 * @return int|false Inserted ID or false on failure.
+	 */
+	public function create( array $data ) {
+		global $wpdb;
+
+		$now = current_time( 'mysql', true );
+
+		$inserted = $wpdb->insert(
+			$this->table_name,
+			array(
+				'name'       => sanitize_text_field( $data['name'] ?? '' ),
+				'url'        => esc_url_raw( $data['url'] ?? '' ),
+				'secret'     => sanitize_text_field( $data['secret'] ?? wp_generate_password( 32, false ) ),
+				'topic'      => sanitize_text_field( $data['topic'] ?? '' ),
+				'status'     => in_array( $data['status'] ?? 'active', array( 'active', 'disabled' ), true ) ? $data['status'] : 'active',
+				'created_at' => $now,
+				'updated_at' => $now,
+			),
+			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
+		);
+
+		return false === $inserted ? false : (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Get the configured table name.
+	 *
+	 * @return string
+	 */
+	public function table_name() {
+		return $this->table_name;
+>>>>>>> ba0ca589a65db2fb307a9eea7fb1cfe6b682f216
 	}
 
 	/**
 	 * Delete a webhook.
 	 *
 	 * @param int $id Webhook ID.
+<<<<<<< HEAD
 	 * @return int|false Number of rows deleted or false on failure.
+=======
+	 * @return bool
+>>>>>>> ba0ca589a65db2fb307a9eea7fb1cfe6b682f216
 	 */
 	public function delete( $id ) {
 		global $wpdb;
 
+<<<<<<< HEAD
 		$deleted = $wpdb->delete(
+=======
+		return false !== $wpdb->delete(
+>>>>>>> ba0ca589a65db2fb307a9eea7fb1cfe6b682f216
 			$this->table_name,
 			array( 'id' => absint( $id ) ),
 			array( '%d' )
 		);
+<<<<<<< HEAD
 
 		$this->logger->log(
 			false === $deleted ? 'Webhook deletion failed.' : 'Webhook deleted.',
@@ -245,5 +347,7 @@ class Repository {
 		$webhook['topics'] = is_array( $topics ) ? $topics : array();
 
 		return $webhook;
+=======
+>>>>>>> ba0ca589a65db2fb307a9eea7fb1cfe6b682f216
 	}
 }
