@@ -702,9 +702,22 @@ class Frontend {
 			<div class="multivendorx-registration woocommerce">
             <h3><?php esc_html_e( 'Create your account', 'multivendorx' ); ?></h3>
             <p><?php esc_html_e( 'Start by setting up a free account. If you already have one, just sign in.', 'multivendorx' ); ?></p>
+
+            <?php
+            $myaccount_url = wc_get_page_permalink( 'myaccount' );
+            $register_url  = add_query_arg( 'action', 'register', $myaccount_url );
+            ?>
+
             <div class="multivendorx-tabs">
-                <div class="multivendorx-tab active" data-tab="login"><?php esc_html_e( 'Already have an account', 'multivendorx' ); ?></div>
-                <div class="multivendorx-tab" data-tab="register"><?php esc_html_e( 'New here? Sign up', 'multivendorx' ); ?></div>
+                <div class="multivendorx-tab active" data-tab="login">
+                    <?php esc_html_e( 'Already have an account', 'multivendorx' ); ?>
+                </div>
+
+                <a class="multivendorx-tab"
+                data-tab="register"
+                href="<?php echo esc_url( $register_url ); ?>">
+                    <?php esc_html_e( 'New here? Sign up', 'multivendorx' ); ?>
+                </a>
             </div>
 
             <?php echo $login_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_get_template()'s own output, already escaped by that WooCommerce template; only the <form>/<div> wrapper tag is replaced above. ?>

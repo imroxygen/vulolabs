@@ -458,6 +458,10 @@ class Rest {
             return $this->get_object_store_id( $post_type, $object_id ) === $store_id;
         }
 
+        if ( 'product_cat' === $post_type && 'create' === $context ) {
+            return Utill::current_user_has_capability( array( 'publish_products', 'edit_products' ) );
+        }
+
         // Customers: read/create/edit plain customers only, never other roles.
         if ( 'user' === $post_type ) {
             if ( in_array( $context, array( 'read', 'create' ), true ) && ! $object_id ) {
