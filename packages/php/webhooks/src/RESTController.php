@@ -193,7 +193,7 @@ class RESTController {
 					'name'         => sanitize_text_field( $data['name'] ),
 					'delivery_url' => esc_url_raw( $data['delivery_url'] ),
 					'secret'       => $secret,
-					'topic'        => sanitize_key( $topic ),
+					'topic'        => sanitize_text_field( $topic ),
 					'status'       => 'active',
 				)
 			);
@@ -262,7 +262,7 @@ class RESTController {
 				);
 			}
 
-			$data['topic'] = sanitize_key( $data['topic'] );
+			$data['topic'] = sanitize_text_field( $data['topic'] );
 		}
 
 		if ( isset( $data['delivery_url'] ) ) {

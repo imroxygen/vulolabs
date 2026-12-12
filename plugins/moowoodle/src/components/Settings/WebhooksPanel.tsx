@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import type { QueryProps } from '@zyra/core';
 
 import {
     TextInput,
@@ -19,6 +18,7 @@ import {
     FormGroupComponent,
     PopupComponent,
     NavigatorHeaderComponent,
+    InformationItemComponent,
 } from '@zyra/components';
 
 import { TableCard } from '@zyra/table';
@@ -31,6 +31,7 @@ interface Webhook {
     delivery_url: string;
     topic: string;
     status: WebhookStatus;
+    secret?: string;
     created_at?: string;
     updated_at?: string;
 }
@@ -62,6 +63,71 @@ const emptyForm: WebhookForm = {
     secret: '',
 };
 
+const formatWordPressDate = (value?: string): string => {
+    if (!value) {
+        return '-';
+    }
+
+    const date = new Date(value.replace(' ', 'T'));
+
+    if (Number.isNaN(date.getTime())) {
+        return value;
+    }
+
+    const format = String((appLocalizer as any).date_format || 'YYYY-MM-DD');
+    const tokens: Record<string, string> = {
+        YYYY: String(date.getFullYear()),
+        YY: String(date.getFullYear()).slice(-2),
+        MMMM: date.toLocaleString(undefined, { month: 'long' }),
+        MMM: date.toLocaleString(undefined, { month: 'short' }),
+        MM: String(date.getMonth() + 1).padStart(2, '0'),
+        M: String(date.getMonth() + 1),
+        DD: String(date.getDate()).padStart(2, '0'),
+        D: String(date.getDate()),
+        dddd: date.toLocaleString(undefined, { weekday: 'long' }),
+        ddd: date.toLocaleString(undefined, { weekday: 'short' }),
+    };
+
+    return format.replace(
+        /YYYY|MMMM|dddd|MMM|ddd|YY|MM|DD|M|D/g,
+        (token) => tokens[token] || token
+    );
+};
+
+const normalizeTopic = (topic: string): string =>
+    topic.replace(/[^a-z0-9]/gi, '').toLowerCase();
+
+const resolveTopicValue = (
+    topic: string,
+    topicOptions: TopicOption[]
+): string => {
+    const exact = topicOptions.find((option) => option.value === topic);
+
+    if (exact) {
+        return exact.value;
+    }
+
+    const normalizedTopic = normalizeTopic(topic);
+    return (
+        topicOptions.find(
+            (option) => normalizeTopic(option.value) === normalizedTopic
+        )?.value || topic
+    );
+};
+
+const formatTopicLabel = (
+    topic: string,
+    topicOptions: TopicOption[]
+): string => {
+    const resolvedTopic = resolveTopicValue(topic, topicOptions);
+    return (
+        topicOptions.find((option) => option.value === resolvedTopic)?.label ||
+        topic.replace(/[._-]+/g, ' ').replace(/\b\w/g, (character) =>
+            character.toUpperCase()
+        )
+    );
+};
+
 const WebhooksPanel: React.FC = () => {
     const [webhooks, setWebhooks] = useState<Webhook[]>([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -79,8 +145,6 @@ const WebhooksPanel: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
 
-    const [createdSecret, setCreatedSecret] = useState<string | null>(null);
-
     const endpoint = getApiLink(appLocalizer, 'webhooks');
 
     const requestHeaders = {
@@ -97,7 +161,7 @@ const WebhooksPanel: React.FC = () => {
     /**
      * Refresh webhook table data.
      */
-    const doRefreshTableData = async (_query: QueryProps) => {
+    const doRefreshTableData = async () => {
         setIsLoading(true);
         setError(null);
 
@@ -201,9 +265,11 @@ const WebhooksPanel: React.FC = () => {
         setFormData({
             name: webhook.name || '',
             delivery_url: webhook.delivery_url || '',
-            topic: webhook.topic || '',
+            topic: webhook.topic
+                ? resolveTopicValue(webhook.topic, topicOptions)
+                : '',
             status: webhook.status || 'active',
-            secret: '',
+            secret: webhook.secret || '',
         });
 
         setEditId(webhook.id);
@@ -241,18 +307,14 @@ const WebhooksPanel: React.FC = () => {
             : { ...commonPayload, topics: [formData.topic] };
 
         try {
-            const response = await axios.post<WebhookResponse>(
+            await axios.post<WebhookResponse>(
                 url,
                 payload,
                 { headers: requestHeaders }
             );
 
-            if (!editId && response.data?.secret) {
-                setCreatedSecret(response.data.secret);
-            }
-
             handleCloseForm();
-            await doRefreshTableData({} as QueryProps);
+            await doRefreshTableData();
         } catch (err: any) {
             console.error('Failed to save webhook:', err);
 
@@ -281,7 +343,7 @@ const WebhooksPanel: React.FC = () => {
                 { headers: requestHeaders }
             );
 
-            await doRefreshTableData({} as QueryProps);
+            await doRefreshTableData();
         } catch (err) {
             console.error('Failed to update webhook status:', err);
             setError(__('Unable to update webhook status.', 'moowoodle'));
@@ -317,7 +379,7 @@ const WebhooksPanel: React.FC = () => {
             setDeleteOpen(false);
             setDeleteId(null);
 
-            await doRefreshTableData({} as QueryProps);
+            await doRefreshTableData();
         } catch (err) {
             console.error('Failed to delete webhook:', err);
             setError(__('Unable to delete webhook.', 'moowoodle'));
@@ -332,36 +394,44 @@ const WebhooksPanel: React.FC = () => {
     const headers = {
         name: {
             label: __('Webhook', 'moowoodle'),
-            width: '35%',
-            title: 'name',
-            avatar: {
-                iconClass: 'webhook',
-            },
-            badges: [
-                {
-                    key: 'status',
-                    label: {
-                        active: __('Active', 'moowoodle'),
-                        inactive: __('Inactive', 'moowoodle'),
-                    },
-                    className: {
-                        active: 'green',
-                        inactive: 'gray',
-                    },
-                },
-            ],
-        },
-        delivery_url: {
-            label: __('Delivery URL', 'moowoodle'),
-            width: '30%',
-        },
-        topic: {
-            label: __('Topic', 'moowoodle'),
-            width: '20%',
-        },
-        created_at: {
-            label: __('Created', 'moowoodle'),
-            width: '10%',
+            width: '75%',
+            render: (row: Webhook) => (
+                <InformationItemComponent
+                    title={row.name}
+                    avatar={{ iconClass: 'webhook' }}
+                    badges={[
+                        {
+                            text:
+                                row.status === 'active'
+                                    ? __('Active', 'moowoodle')
+                                    : __('Inactive', 'moowoodle'),
+                            className:
+                                row.status === 'active'
+                                    ? 'green'
+                                    : 'gray',
+                        },
+                    ]}
+                    descriptions={[
+                        {
+                            icon: 'external-link',
+                            label: __('Delivery URL', 'moowoodle'),
+                            value: row.delivery_url || '-',
+                        },
+                        {
+                            icon: 'clock',
+                            label: __('Event', 'moowoodle'),
+                            value: row.topic
+                                ? formatTopicLabel(row.topic, topicOptions)
+                                : '-',
+                        },
+                        {
+                            icon: 'calendar',
+                            label: __('Created', 'moowoodle'),
+                            value: formatWordPressDate(row.created_at),
+                        },
+                    ]}
+                />
+            ),
         },
         action: {
             type: 'action',
@@ -405,7 +475,6 @@ const WebhooksPanel: React.FC = () => {
                         icon: 'plus',
                         onClick: () => {
                             resetForm();
-                            setCreatedSecret(null);
                             setModalOpen(true);
                         },
                     },
@@ -454,14 +523,16 @@ const WebhooksPanel: React.FC = () => {
                         htmlFor="webhook-name"
                     >
                         <TextInput
+                            id="webhook-name"
                             name="name"
                             value={formData.name}
                             onChange={(value) => handleChange('name', value as string)}
-                            msg={{
-                                type: 'error',
-                                message: validationErrors.name,
-                            }}
                         />
+                        {validationErrors.name && (
+                            <p className="mw-field-error" role="alert">
+                                {validationErrors.name}
+                            </p>
+                        )}
                     </FormGroupComponent>
 
                     <FormGroupComponent
@@ -473,14 +544,16 @@ const WebhooksPanel: React.FC = () => {
                         htmlFor="webhook-url"
                     >
                         <TextInput
+                            id="webhook-url"
                             name="delivery_url"
                             value={formData.delivery_url}
                             onChange={(value) => handleChange('delivery_url', value as string)}
-                            msg={{
-                                type: 'error',
-                                message: validationErrors.delivery_url,
-                            }}
                         />
+                        {validationErrors.delivery_url && (
+                            <p className="mw-field-error" role="alert">
+                                {validationErrors.delivery_url}
+                            </p>
+                        )}
                     </FormGroupComponent>
 
                     <FormGroupComponent
@@ -500,7 +573,7 @@ const WebhooksPanel: React.FC = () => {
                         />
 
                         {validationErrors.topic && (
-                            <p className="mw-field-error">
+                            <p className="mw-field-error" role="alert">
                                 {validationErrors.topic}
                             </p>
                         )}
@@ -598,47 +671,6 @@ const WebhooksPanel: React.FC = () => {
                 </div>
             </PopupComponent>
 
-            {/* Newly generated secret */}
-            {createdSecret && (
-                <ContainerComponent general>
-                    <ColumnComponent>
-                        <div className="notice notice-success">
-                            <p>
-                                <strong>
-                                    {__('Webhook created successfully.', 'moowoodle')}
-                                </strong>
-                            </p>
-
-                            <p>
-                                {__(
-                                    'Copy and store this signing secret securely. It will not be shown again.',
-                                    'moowoodle'
-                                )}
-                            </p>
-
-                            <code>{createdSecret}</code>
-
-                            <ButtonInput
-                                buttons={[
-                                    {
-                                        icon: 'copy',
-                                        text: __('Copy Secret', 'moowoodle'),
-                                        onClick: () => {
-                                            navigator.clipboard.writeText(createdSecret);
-                                        },
-                                    },
-                                    {
-                                        icon: 'close',
-                                        text: __('Dismiss', 'moowoodle'),
-                                        onClick: () => setCreatedSecret(null),
-                                    },
-                                ]}
-                            />
-                        </div>
-                    </ColumnComponent>
-                </ContainerComponent>
-            )}
-
             {/* Webhooks table */}
             <ContainerComponent general>
                 <ColumnComponent>
@@ -651,6 +683,7 @@ const WebhooksPanel: React.FC = () => {
                     <TableCard
                         headers={headers}
                         variant="transparent"
+                        hideHeader
                         rows={webhooks}
                         totalRows={totalRows}
                         isLoading={isLoading}

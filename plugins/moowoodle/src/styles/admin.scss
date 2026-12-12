@@ -5,6 +5,13 @@
 @use './design-system';
 @use './table-and-controls';
 
+.mw-field-error {
+	margin: 0.35rem 0 0;
+	color: #d63638;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+}
+
 // Settings → System & Logs and Synchronization: a log viewer (zyra's `log` field) takes the full width of its card
 // instead of the control column of the two-column row.
 .admin-main-wrapper.admin-main-wrapper .moowoodle-settings .settings-right-section .form-group:has(.section-log-container, .log-container-wrapper) {

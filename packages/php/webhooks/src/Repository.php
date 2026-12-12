@@ -64,7 +64,7 @@ class Repository {
 				'name'         => sanitize_text_field( $data['name'] ),
 				'delivery_url' => esc_url_raw( $data['delivery_url'] ),
 				'secret'       => sanitize_text_field( $data['secret'] ),
-				'topic'        => sanitize_key( $data['topic'] ),
+				'topic'        => sanitize_text_field( $data['topic'] ),
 				'status'       => isset( $data['status'] ) ? sanitize_key( $data['status'] ) : 'active',
 				'created_at'   => $now,
 				'updated_at'   => $now,
@@ -146,7 +146,7 @@ class Repository {
 		return $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT * FROM {$this->table_name} WHERE topic = %s AND status = 'active'",
-				sanitize_key( $topic )
+				sanitize_text_field( $topic )
 			),
 			ARRAY_A
 		);
@@ -185,6 +185,10 @@ class Repository {
 					break;
 
 				case 'topic':
+					$fields[ $field ] = sanitize_text_field( $value );
+					$formats[]        = '%s';
+					break;
+
 				case 'status':
 					$fields[ $field ] = sanitize_key( $value );
 					$formats[]        = '%s';
