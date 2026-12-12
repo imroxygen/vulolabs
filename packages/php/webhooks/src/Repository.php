@@ -13,6 +13,13 @@ namespace VuloLabs\Webhooks;
 class Repository {
 
 	/**
+	 * Webhooks package instance.
+	 *
+	 * @var Webhooks
+	 */
+	private $webhooks;
+
+	/**
 	 * Database table name.
 	 *
 	 * @var string
@@ -28,15 +35,19 @@ class Repository {
 
 	/**
 	 * Constructor.
+	 *
+	 * @param Webhooks $webhooks Webhooks package instance.
 	 */
-	public function __construct() {
+	public function __construct( $webhooks ) {
 		global $wpdb;
-		$this->table_name = $wpdb->prefix . Webhooks::get_service( 'table_name' );
-		$this->logger     = Webhooks::get_service( 'logger' );
+
+		$this->webhooks  = $webhooks;
+		$this->table_name = $wpdb->prefix . $this->webhooks->get_service( 'table_name' );
+		$this->logger    = $this->webhooks->get_service( 'logger' );
 	}
 
 	/**
-	 * Create a webhook.
+	 * Create a webhook subscription.
 	 *
 	 * @param array $data Webhook data.
 	 * @return int|false Inserted ID or false on failure.
@@ -53,7 +64,7 @@ class Repository {
 				'name'         => sanitize_text_field( $data['name'] ),
 				'delivery_url' => esc_url_raw( $data['delivery_url'] ),
 				'secret'       => sanitize_text_field( $data['secret'] ),
-				'topics'       => wp_json_encode( array_values( (array) $data['topics'] ) ),
+				'topic'        => sanitize_key( $data['topic'] ),
 				'status'       => isset( $data['status'] ) ? sanitize_key( $data['status'] ) : 'active',
 				'created_at'   => $now,
 				'updated_at'   => $now,
@@ -63,7 +74,6 @@ class Repository {
 
 		if ( false === $inserted ) {
 			$this->logger->log( 'Webhook creation failed.', 'ERROR' );
-
 			return false;
 		}
 
@@ -80,34 +90,48 @@ class Repository {
 		global $wpdb;
 
 		$webhook = $wpdb->get_row(
-			$wpdb->prepare(
-				"SELECT * FROM {$this->table_name} WHERE id = %d",
-				absint( $id )
-			),
+			$wpdb->prepare( "SELECT * FROM {$this->table_name} WHERE id = %d", absint( $id ) ),
 			ARRAY_A
 		);
 
-		return $this->prepare_webhook( $webhook );
+		return $webhook ? $webhook : null;
 	}
 
 	/**
 	 * Get webhooks belonging to a user.
 	 *
-	 * @param int $user_id WordPress user ID.
+	 * @param int      $user_id WordPress user ID.
+	 * @param int|null $limit   Number of records.
+	 * @param int      $offset  Records offset.
 	 * @return array Webhook records.
 	 */
-	public function get_by_user( $user_id ) {
+	public function get_by_user( $user_id, $limit = null, $offset = 0 ) {
 		global $wpdb;
 
-		$webhooks = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT * FROM {$this->table_name} WHERE user_id = %d ORDER BY id DESC",
-				absint( $user_id )
-			),
-			ARRAY_A
-		);
+		$sql    = "SELECT * FROM {$this->table_name} WHERE user_id = %d ORDER BY id DESC";
+		$params = array( absint( $user_id ) );
 
-		return array_map( array( $this, 'prepare_webhook' ), $webhooks );
+		if ( null !== $limit ) {
+			$sql     .= ' LIMIT %d OFFSET %d';
+			$params[] = absint( $limit );
+			$params[] = absint( $offset );
+		}
+
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ), ARRAY_A );
+	}
+
+	/**
+	 * Get total webhooks belonging to a user.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @return int Total webhook count.
+	 */
+	public function get_user_webhook_count( $user_id ) {
+		global $wpdb;
+
+		return (int) $wpdb->get_var(
+			$wpdb->prepare( "SELECT COUNT(*) FROM {$this->table_name} WHERE user_id = %d", absint( $user_id ) )
+		);
 	}
 
 	/**
@@ -119,22 +143,13 @@ class Repository {
 	public function get_by_topic( $topic ) {
 		global $wpdb;
 
-		$webhooks = $wpdb->get_results(
-			"SELECT * FROM {$this->table_name} WHERE status = 'active'",
+		return $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$this->table_name} WHERE topic = %s AND status = 'active'",
+				sanitize_key( $topic )
+			),
 			ARRAY_A
 		);
-
-		$matching_webhooks = array();
-
-		foreach ( $webhooks as $webhook ) {
-			$webhook = $this->prepare_webhook( $webhook );
-
-			if ( in_array( $topic, $webhook['topics'], true ) ) {
-				$matching_webhooks[] = $webhook;
-			}
-		}
-
-		return $matching_webhooks;
 	}
 
 	/**
@@ -163,13 +178,15 @@ class Repository {
 					break;
 
 				case 'secret':
-				case 'status':
-					$fields[ $field ] = sanitize_text_field( $value );
-					$formats[]        = '%s';
+					if ( '' !== (string) $value ) {
+						$fields[ $field ] = sanitize_text_field( $value );
+						$formats[]        = '%s';
+					}
 					break;
 
-				case 'topics':
-					$fields[ $field ] = wp_json_encode( array_values( (array) $value ) );
+				case 'topic':
+				case 'status':
+					$fields[ $field ] = sanitize_key( $value );
 					$formats[]        = '%s';
 					break;
 			}
@@ -191,11 +208,7 @@ class Repository {
 		);
 
 		if ( false === $updated ) {
-			$this->logger->log(
-				'Webhook update failed.',
-				'ERROR',
-				array( 'webhook_id' => absint( $id ) )
-			);
+			$this->logger->log( 'Webhook update failed.', 'ERROR', array( 'webhook_id' => absint( $id ) ) );
 		}
 
 		return $updated;
@@ -217,31 +230,9 @@ class Repository {
 		);
 
 		if ( false === $deleted ) {
-			$this->logger->log(
-				'Webhook deletion failed.',
-				'ERROR',
-				array( 'webhook_id' => absint( $id ) )
-			);
+			$this->logger->log( 'Webhook deletion failed.', 'ERROR', array( 'webhook_id' => absint( $id ) ) );
 		}
 
 		return $deleted;
-	}
-
-	/**
-	 * Decode and prepare a webhook record.
-	 *
-	 * @param array|null $webhook Raw database record.
-	 * @return array|null Prepared webhook record.
-	 */
-	private function prepare_webhook( $webhook ) {
-		if ( empty( $webhook ) ) {
-			return null;
-		}
-
-		$topics = json_decode( $webhook['topics'], true );
-
-		$webhook['topics'] = is_array( $topics ) ? $topics : array();
-
-		return $webhook;
 	}
 }

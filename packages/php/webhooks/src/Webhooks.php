@@ -24,7 +24,14 @@ class Webhooks {
 	 *
 	 * @var array
 	 */
-	private static $services = array();
+	private $services = array();
+
+	/**
+	 * Initialization status.
+	 *
+	 * @var bool
+	 */
+	private $initialized = false;
 
 	/**
 	 * Constructor.
@@ -34,15 +41,15 @@ class Webhooks {
 	public function __construct( $config = array() ) {
 		$this->config = $config;
 
-		if ( empty( $this->config['table_name'] ) || empty( $this->config['rest_namespace'] ) || empty( $this->config['plugin_name'] ) || empty( $this->config['logger'] ) ) {
+		if ( empty( $this->config['table_name'] ) || empty( $this->config['rest_namespace'] ) || empty( $this->config['plugin_slug'] ) || empty( $this->config['logger'] ) ) {
 			return;
 		}
 
 		// Register package configuration.
-		self::$services = array(
+		$this->services = array(
 			'table_name'     => $this->config['table_name'],
 			'rest_namespace' => $this->config['rest_namespace'],
-			'plugin_name'    => $this->config['plugin_name'],
+			'plugin_slug'    => sanitize_key( $this->config['plugin_slug'] ),
 			'logger'         => $this->config['logger'],
 		);
 
@@ -55,26 +62,24 @@ class Webhooks {
 	 * @return void
 	 */
 	public function initialize() {
-
-		// Prevent duplicate initialization.
-		if ( isset( self::$services['initialized'] ) ) {
+		if ( $this->initialized ) {
 			return;
 		}
 
+		$this->initialized = true;
+
 		// First create or upgrade the database table.
-		$installer = new Installer();
+		$installer = new Installer( $this );
 		$installer->install();
 
-		self::$services['installer'] = $installer;
+		$this->services['installer'] = $installer;
 
 		// Initialize remaining services.
-		self::$services['repository']      = new Repository();
-		self::$services['sender']          = new Sender();
-		self::$services['dispatcher']      = new Dispatcher();
-		self::$services['event_manager']   = new EventManager();
-		self::$services['rest_controller'] = new RESTController();
-
-		self::$services['initialized'] = true;
+		$this->services['repository']      = new Repository( $this );
+		$this->services['sender']          = new Sender( $this );
+		$this->services['dispatcher']      = new Dispatcher( $this );
+		$this->services['event_manager']   = new EventManager( $this );
+		$this->services['rest_controller'] = new RESTController( $this );
 	}
 
 	/**
@@ -83,7 +88,7 @@ class Webhooks {
 	 * @param string $service Service key.
 	 * @return mixed|null
 	 */
-	public static function get_service( $service ) {
-		return isset( self::$services[ $service ] ) ? self::$services[ $service ] : null;
+	public function get_service( $service ) {
+		return isset( $this->services[ $service ] ) ? $this->services[ $service ] : null;
 	}
 }

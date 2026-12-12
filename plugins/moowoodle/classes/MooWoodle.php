@@ -69,7 +69,7 @@ final class MooWoodle {
             array(
                 'table_name'     => Util::TABLES['webhooks'],
                 'rest_namespace' => $this->services['rest_namespace'],
-                'plugin_name'    => 'MooWoodle',
+                'plugin_slug'    => 'moowoodle',
                 'logger'         => $this->services['logger'],
             )
         );
@@ -174,6 +174,7 @@ final class MooWoodle {
         $this->services['endpoint']         = new Endpoint();
         $this->services['engagement_provider'] = new EngagementProvider();
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
+        $this->services['webhooks']         = new Webhooks();
         $this->services['cron']             = new Cron();
     }
 

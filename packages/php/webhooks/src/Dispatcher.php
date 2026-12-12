@@ -13,6 +13,22 @@ namespace VuloLabs\Webhooks;
 class Dispatcher {
 
 	/**
+	 * Webhooks package instance.
+	 *
+	 * @var Webhooks
+	 */
+	private $webhooks;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Webhooks $webhooks Webhooks package instance.
+	 */
+	public function __construct( $webhooks ) {
+		$this->webhooks = $webhooks;
+	}
+
+	/**
 	 * Dispatch an event to subscribed webhooks.
 	 *
 	 * @param string $topic    Event topic.
@@ -20,8 +36,8 @@ class Dispatcher {
 	 * @return void
 	 */
 	public function dispatch( $topic, $resource = null ) {
-		$repository = Webhooks::get_service( 'repository' );
-		$sender     = Webhooks::get_service( 'sender' );
+		$repository = $this->webhooks->get_service( 'repository' );
+		$sender     = $this->webhooks->get_service( 'sender' );
 
 		if ( ! $repository || ! $sender ) {
 			return;
@@ -48,8 +64,10 @@ class Dispatcher {
 	 * @return array Webhook payload.
 	 */
 	private function get_payload( $topic, $resource ) {
+		$plugin_slug = $this->webhooks->get_service( 'plugin_slug' );
+
 		$data = apply_filters(
-			'vulolabs_webhooks_payload_' . $topic,
+			$plugin_slug . '_webhooks_payload_' . $topic,
 			$resource,
 			$resource
 		);

@@ -13,10 +13,38 @@ namespace VuloLabs\Webhooks;
 class EventManager {
 
 	/**
-	 * Constructor.
+	 * Webhooks package instance.
+	 *
+	 * @var Webhooks
 	 */
-	public function __construct() {
-		add_action( 'vulolabs_webhooks_trigger', array( $this, 'handle_event' ), 10, 2 );
+	private $webhooks;
+
+	/**
+	 * Event action name.
+	 *
+	 * @var string
+	 */
+	private $event_action;
+
+	/**
+	 * Topics filter name.
+	 *
+	 * @var string
+	 */
+	private $topics_filter;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Webhooks $webhooks Webhooks package instance.
+	 */
+	public function __construct( $webhooks ) {
+		$this->webhooks     = $webhooks;
+		$plugin_slug        = $this->webhooks->get_service( 'plugin_slug' );
+		$this->event_action = $plugin_slug . '_webhooks_trigger';
+		$this->topics_filter = $plugin_slug . '_webhooks_topics';
+
+		add_action( $this->event_action, array( $this, 'handle_event' ), 10, 2 );
 	}
 
 	/**
@@ -25,7 +53,7 @@ class EventManager {
 	 * @return array Registered topics.
 	 */
 	public function get_topics() {
-		$topics = apply_filters( 'vulolabs_webhooks_topics', array() );
+		$topics = apply_filters( $this->topics_filter, array() );
 
 		return is_array( $topics ) ? $topics : array();
 	}
@@ -42,7 +70,7 @@ class EventManager {
 			return;
 		}
 
-		$dispatcher = Webhooks::get_service( 'dispatcher' );
+		$dispatcher = $this->webhooks->get_service( 'dispatcher' );
 
 		if ( $dispatcher ) {
 			$dispatcher->dispatch( $topic, $resource );

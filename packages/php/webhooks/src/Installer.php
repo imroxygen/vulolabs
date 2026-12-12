@@ -13,6 +13,22 @@ namespace VuloLabs\Webhooks;
 class Installer {
 
 	/**
+	 * Webhooks package instance.
+	 *
+	 * @var Webhooks
+	 */
+	private $webhooks;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Webhooks $webhooks Webhooks package instance.
+	 */
+	public function __construct( $webhooks ) {
+		$this->webhooks = $webhooks;
+	}
+
+	/**
 	 * Create or update the webhooks table.
 	 *
 	 * @return void
@@ -20,7 +36,7 @@ class Installer {
 	public function install() {
 		global $wpdb;
 
-		$table_name = $wpdb->prefix . Webhooks::get_service( 'table_name' );
+		$table_name = $wpdb->prefix . $this->webhooks->get_service( 'table_name' );
 
 		if ( empty( $table_name ) ) {
 			return;
@@ -34,12 +50,14 @@ class Installer {
 			name varchar(200) NOT NULL,
 			delivery_url text NOT NULL,
 			secret varchar(255) NOT NULL,
-			topics longtext NOT NULL,
+			topic varchar(200) NOT NULL,
 			status varchar(20) NOT NULL DEFAULT 'active',
 			created_at datetime NOT NULL,
 			updated_at datetime NOT NULL,
 			PRIMARY KEY  (id),
-			KEY user_id (user_id)
+			KEY user_id (user_id),
+			KEY topic (topic),
+			KEY status (status)
 		) {$charset_collate};";
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';

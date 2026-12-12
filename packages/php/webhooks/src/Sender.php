@@ -13,6 +13,30 @@ namespace VuloLabs\Webhooks;
 class Sender {
 
 	/**
+	 * Webhooks package instance.
+	 *
+	 * @var Webhooks
+	 */
+	private $webhooks;
+
+	/**
+	 * Shared logger instance.
+	 *
+	 * @var object
+	 */
+	private $logger;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Webhooks $webhooks Webhooks package instance.
+	 */
+	public function __construct( $webhooks ) {
+		$this->webhooks = $webhooks;
+		$this->logger   = $this->webhooks->get_service( 'logger' );
+	}
+
+	/**
 	 * Send a webhook request.
 	 *
 	 * @param array $webhook Webhook configuration.
@@ -21,10 +45,8 @@ class Sender {
 	 */
 	public function send( $webhook, $payload ) {
 
-		$logger = Webhooks::get_service( 'logger' );
-
 		if ( empty( $webhook['delivery_url'] ) || empty( $webhook['secret'] ) ) {
-			$logger->log( 'Invalid webhook configuration.', 'ERROR' );
+			$this->logger->log( 'Invalid webhook configuration.', 'ERROR' );
 
 			return array(
 				'success' => false,
@@ -35,7 +57,7 @@ class Sender {
 		$body = wp_json_encode( $payload );
 
 		if ( false === $body ) {
-			$logger->log( 'Unable to encode webhook payload.', 'ERROR' );
+			$this->logger->log( 'Unable to encode webhook payload.', 'ERROR' );
 
 			return array(
 				'success' => false,
@@ -62,7 +84,7 @@ class Sender {
 		if ( is_wp_error( $response ) ) {
 			$error = $response->get_error_message();
 
-			$logger->log( $error, 'ERROR' );
+			$this->logger->log( $error, 'ERROR' );
 
 			return array(
 				'success' => false,
@@ -73,7 +95,7 @@ class Sender {
 		$status_code = wp_remote_retrieve_response_code( $response );
 		$success     = $status_code >= 200 && $status_code < 300;
 
-		$logger->log(
+		$this->logger->log(
 			$success ? 'Webhook delivered successfully.' : 'Webhook delivery failed.',
 			$success ? 'INFO' : 'ERROR',
 			array(
