@@ -18,7 +18,7 @@ class Webhooks {
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_filter( 'vulolabs_webhooks_topics', array( $this, 'register_topics' ) );
+		add_filter( 'moowoodle_webhooks_topics', array( $this, 'register_topics' ) );
 		add_filter( 'moowoodle_localize_scripts', array( $this, 'localize_topics' ) );
 	}
 
@@ -29,7 +29,9 @@ class Webhooks {
 	 * @return array
 	 */
 	public function register_topics( $topics ) {
-		$topics['student.enrolled']   = array( 'label' => __( 'Student Enrolled', 'moowoodle' ) );
+		$topics['student.enrolled'] = array(
+			'label' => __( 'Student Enrolled', 'moowoodle' ),
+		);
 
 		return $topics;
 	}
@@ -45,7 +47,7 @@ class Webhooks {
 			return $scripts;
 		}
 
-		$topics = apply_filters( 'vulolabs_webhooks_topics', array() );
+		$topics = apply_filters( 'moowoodle_webhooks_topics', array() );
 
 		$scripts['moowoodle-admin']['data']['webhooks'] = array(
 			'topics' => array_map(
