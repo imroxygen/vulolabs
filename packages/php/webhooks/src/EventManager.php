@@ -1,14 +1,14 @@
 <?php
 /**
- * Webhook event manager.
+ * Webhook event manager and dispatcher.
  *
- * @package VuloLabs\Webhooks
+ * @package VuloLabs\\Webhooks
  */
 
-namespace VuloLabs\Webhooks;
+namespace VuloLabs\\Webhooks;
 
 /**
- * Handles webhook topic registration and event triggers.
+ * Handles webhook topic registration, event triggers, and delivery dispatch.
  */
 class EventManager {
 
@@ -39,9 +39,9 @@ class EventManager {
 	 * @param Webhooks $webhooks Webhooks package instance.
 	 */
 	public function __construct( $webhooks ) {
-		$this->webhooks     = $webhooks;
-		$plugin_slug        = $this->webhooks->get_service( 'plugin_slug' );
-		$this->event_action = $plugin_slug . '_webhooks_trigger';
+		$this->webhooks      = $webhooks;
+		$plugin_slug         = $this->webhooks->get_service( 'plugin_slug' );
+		$this->event_action  = $plugin_slug . '_webhooks_trigger';
 		$this->topics_filter = $plugin_slug . '_webhooks_topics';
 
 		add_action( $this->event_action, array( $this, 'handle_event' ), 10, 2 );
@@ -59,7 +59,7 @@ class EventManager {
 	}
 
 	/**
-	 * Handle a triggered webhook event.
+	 * Validate and handle a triggered webhook event.
 	 *
 	 * @param string $topic    Webhook topic.
 	 * @param mixed  $resource Event resource or data.
@@ -70,10 +70,58 @@ class EventManager {
 			return;
 		}
 
-		$dispatcher = $this->webhooks->get_service( 'dispatcher' );
+		$this->dispatch( $topic, $resource );
+	}
 
-		if ( $dispatcher ) {
-			$dispatcher->dispatch( $topic, $resource );
+	/**
+	 * Dispatch an event to all active subscribed webhook endpoints.
+	 *
+	 * @param string $topic    Event topic.
+	 * @param mixed  $resource Event resource or data.
+	 * @return void
+	 */
+	private function dispatch( $topic, $resource = null ) {
+		$repository = $this->webhooks->get_service( 'repository' );
+		$sender     = $this->webhooks->get_service( 'sender' );
+
+		if ( ! $repository || ! $sender ) {
+			return;
 		}
+
+		$webhooks = $repository->get_by_topic( $topic );
+
+		if ( empty( $webhooks ) ) {
+			return;
+		}
+
+		$payload = $this->get_payload( $topic, $resource );
+
+		foreach ( $webhooks as $webhook ) {
+			$sender->send( $webhook, $payload );
+		}
+	}
+
+	/**
+	 * Build the webhook payload.
+	 *
+	 * @param string $topic    Event topic.
+	 * @param mixed  $resource Event resource or data.
+	 * @return array Webhook payload.
+	 */
+	private function get_payload( $topic, $resource ) {
+		$plugin_slug = $this->webhooks->get_service( 'plugin_slug' );
+
+		$data = apply_filters(
+			$plugin_slug . '_webhooks_payload_' . $topic,
+			$resource,
+			$resource
+		);
+
+		return array(
+			'id'         => wp_generate_uuid4(),
+			'event'      => $topic,
+			'created_at' => gmdate( 'c' ),
+			'data'       => $data,
+		);
 	}
 }
