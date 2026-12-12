@@ -258,6 +258,26 @@ class Enrollment {
 
 			if ( $response ) {
 				$email_payload['course'][ $product->get_id() ] = $product->get_name();
+
+				/**
+				 * Trigger the student enrolled webhook event.
+				 *
+				 * @param array $payload Enrollment details.
+				 */
+				do_action(
+					'moowoodle_webhooks_trigger',
+					'student.enrolled',
+					array(
+						'user_id'          => absint( $order->get_customer_id() ),
+						'user_email'       => sanitize_email( $order->get_billing_email() ),
+						'course_id'        => absint( $wordpress_course_id ),
+						'moodle_course_id' => absint( $moodle_course_id ),
+						'order_id'         => absint( $order_id ),
+						'order_item_id'    => absint( $item_id ),
+						'product_id'       => absint( $product->get_id() ),
+						'product_name'     => $product->get_name(),
+					)
+				);
 			}
 		}
 

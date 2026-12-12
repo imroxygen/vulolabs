@@ -688,6 +688,7 @@ const WebhooksPanel: React.FC = () => {
                         totalRows={totalRows}
                         isLoading={isLoading}
                         onQueryUpdate={doRefreshTableData}
+                        showMenu={false}
                     />
                 </ColumnComponent>
             </ContainerComponent>
