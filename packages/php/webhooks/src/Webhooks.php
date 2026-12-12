@@ -77,7 +77,6 @@ class Webhooks {
 		// Initialize remaining services.
 		$this->services['repository']      = new Repository( $this );
 		$this->services['sender']          = new Sender( $this );
-		$this->services['dispatcher']      = new Dispatcher( $this );
 		$this->services['event_manager']   = new EventManager( $this );
 		$this->services['rest_controller'] = new RESTController( $this );
 	}
