@@ -174,7 +174,7 @@ final class MooWoodle {
         $this->services['endpoint']         = new Endpoint();
         $this->services['engagement_provider'] = new EngagementProvider();
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
-        $this->services['webhooks']         = new Webhooks();
+        $this->services['webhooks_integration']         = new Webhooks();
         $this->services['cron']             = new Cron();
     }
 
