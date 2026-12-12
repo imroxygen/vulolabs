@@ -2,10 +2,10 @@
 /**
  * Webhook event manager and dispatcher.
  *
- * @package VuloLabs\\Webhooks
+ * @package VuloLabs\Webhooks
  */
 
-namespace VuloLabs\\Webhooks;
+namespace VuloLabs\Webhooks;
 
 /**
  * Handles webhook topic registration, event triggers, and delivery dispatch.
