@@ -65,7 +65,6 @@ final class MooWoodle {
         $this->services['plugin_base']        = plugin_basename( $file );
         $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
         $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
-
         $this->services['webhooks'] = new WebhooksPackage(
             array(
                 'table_name'     => Util::TABLES['webhooks'],

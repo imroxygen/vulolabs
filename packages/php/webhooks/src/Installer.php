@@ -13,13 +13,6 @@ namespace VuloLabs\Webhooks;
 class Installer {
 
 	/**
-	 * Constructor.
-	 */
-	public function __construct() {
-		add_action( 'init', array( $this, 'install' ) );
-	}
-
-	/**
 	 * Create or update the webhooks table.
 	 *
 	 * @return void

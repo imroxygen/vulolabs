@@ -46,21 +46,35 @@ class Webhooks {
 			'logger'         => $this->config['logger'],
 		);
 
-		add_action( 'init', array( $this, 'load_services' ) );
+		add_action( 'init', array( $this, 'initialize' ), 5 );
 	}
 
 	/**
-	 * Load package services.
+	 * Initialize the webhook package.
 	 *
 	 * @return void
 	 */
-	public function load_services() {
-		self::$services['installer']       = new Installer();
+	public function initialize() {
+
+		// Prevent duplicate initialization.
+		if ( isset( self::$services['initialized'] ) ) {
+			return;
+		}
+
+		// First create or upgrade the database table.
+		$installer = new Installer();
+		$installer->install();
+
+		self::$services['installer'] = $installer;
+
+		// Initialize remaining services.
 		self::$services['repository']      = new Repository();
 		self::$services['sender']          = new Sender();
 		self::$services['dispatcher']      = new Dispatcher();
 		self::$services['event_manager']   = new EventManager();
 		self::$services['rest_controller'] = new RESTController();
+
+		self::$services['initialized'] = true;
 	}
 
 	/**
