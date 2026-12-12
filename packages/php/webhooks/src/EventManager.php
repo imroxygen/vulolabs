@@ -59,7 +59,7 @@ class EventManager {
 	}
 
 	/**
-	 * Validate and handle a triggered webhook event.
+	 * Validate and dispatch a triggered webhook event.
 	 *
 	 * @param string $topic    Webhook topic.
 	 * @param mixed  $resource Event resource or data.
@@ -70,17 +70,6 @@ class EventManager {
 			return;
 		}
 
-		$this->dispatch( $topic, $resource );
-	}
-
-	/**
-	 * Dispatch an event to all active subscribed webhook endpoints.
-	 *
-	 * @param string $topic    Event topic.
-	 * @param mixed  $resource Event resource or data.
-	 * @return void
-	 */
-	private function dispatch( $topic, $resource = null ) {
 		$repository = $this->webhooks->get_service( 'repository' );
 		$sender     = $this->webhooks->get_service( 'sender' );
 
