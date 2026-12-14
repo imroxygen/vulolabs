@@ -70,7 +70,7 @@ const StoreReview: React.FC<StoreReviewProps> = ({
 	};
 
 	if (loading) {
-		return <p>{__('Loading reviews…', 'multivendorx')}</p>;
+		return <p>{__('Loading reviews…', 'dc-woocommerce-multi-vendor')}</p>;
 	}
 
 	// Only render the block if there are reviews
@@ -80,7 +80,7 @@ const StoreReview: React.FC<StoreReviewProps> = ({
 
 	return (
 		<div className="multivendorx-review-list-wrapper woocommerce">
-			<h3>{__('Store Review', 'multivendorx')}</h3>
+			<h3>{__('Store Review', 'dc-woocommerce-multi-vendor')}</h3>
 			<div id="reviews" className="woocommerce-Reviews">
 				<div id="comments">
 					<ul className="wc-block-review-list wc-block-components-review-list">

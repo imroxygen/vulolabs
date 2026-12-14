@@ -49,7 +49,7 @@ class StoreFollow extends Tag {
      * @return string Tag title.
      */
     public function get_title() {
-        return __( 'Store Follow Button', 'multivendorx' );
+        return __( 'Store Follow Button', 'dc-woocommerce-multi-vendor' );
     }
 
     /**
@@ -91,14 +91,14 @@ class StoreFollow extends Tag {
                 : array();
 
             $follow_status = in_array( $store_id, $store_lists, true )
-                ? __( 'Unfollow', 'multivendorx' )
-                : __( 'Follow', 'multivendorx' );
+                ? __( 'Unfollow', 'dc-woocommerce-multi-vendor' )
+                : __( 'Follow', 'dc-woocommerce-multi-vendor' );
 
             echo is_user_logged_in()
                 ? esc_attr( $follow_status )
-                : esc_html__( 'You must log in to follow.', 'multivendorx' );
+                : esc_html__( 'You must log in to follow.', 'dc-woocommerce-multi-vendor' );
         } else {
-            echo esc_html__( 'Follow.', 'multivendorx' );
+            echo esc_html__( 'Follow.', 'dc-woocommerce-multi-vendor' );
         }
     }
 }

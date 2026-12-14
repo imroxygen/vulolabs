@@ -27,7 +27,7 @@ registerBlockType('multivendorx/store-name', {
 					/>
 				</BlockControls>
 
-				<h2 {...blockProps}>{__('Store Name', 'multivendorx')}</h2>
+				<h2 {...blockProps}>{__('Store Name', 'dc-woocommerce-multi-vendor')}</h2>
 			</>
 		);
 	},

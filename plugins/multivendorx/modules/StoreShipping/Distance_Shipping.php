@@ -40,7 +40,7 @@ class Distance_Shipping extends \WC_Shipping_Method {
             ?? $this->get_option( 'title' );
 
         if ( empty( $this->title ) ) {
-            $this->title = __( 'Shipping Cost', 'multivendorx' );
+            $this->title = __( 'Shipping Cost', 'dc-woocommerce-multi-vendor' );
         }
 
         // Taxable setting.
@@ -63,7 +63,7 @@ class Distance_Shipping extends \WC_Shipping_Method {
             echo wp_kses_post(
                 sprintf(
                     /* translators: %s: URL to MultiVendorX shipping settings page */
-                    __( 'This shipping method is fully managed in the <a href="%s" target="_blank">MultiVendorX Shipping Settings</a>.', 'multivendorx' ),
+                    __( 'This shipping method is fully managed in the <a href="%s" target="_blank">MultiVendorX Shipping Settings</a>.', 'dc-woocommerce-multi-vendor' ),
                     esc_url( $url )
                 )
             );
@@ -136,7 +136,7 @@ class Distance_Shipping extends \WC_Shipping_Method {
 
             if ( ! $notice_added ) {
                 wc_add_notice(
-                    __( 'Some cart item(s) are not deliverable to your location.', 'multivendorx' ),
+                    __( 'Some cart item(s) are not deliverable to your location.', 'dc-woocommerce-multi-vendor' ),
                     'error'
                 );
                 $notice_added = true;
@@ -158,7 +158,7 @@ class Distance_Shipping extends \WC_Shipping_Method {
 
         $label = ( $store_amount > 0 )
             ? $this->title
-            : __( 'Free Shipping', 'multivendorx' );
+            : __( 'Free Shipping', 'dc-woocommerce-multi-vendor' );
 
         $this->add_rate(
             array(
@@ -186,7 +186,7 @@ class Distance_Shipping extends \WC_Shipping_Method {
 
         $rate = array(
             'id'    => 'local_pickup:' . $store_id,
-            'label' => __( 'Pickup from Store', 'multivendorx' ),
+            'label' => __( 'Pickup from Store', 'dc-woocommerce-multi-vendor' ),
             'cost'  => $local_pickup_cost,
             'taxes' => $tax_rate,
         );

@@ -30,9 +30,9 @@ addFilter(
 			module: 'store-review',
 			content: {
 				id: 'store-review',
-				headerTitle: __('Store Reviews', 'multivendorx'),
+				headerTitle: __('Store Reviews', 'dc-woocommerce-multi-vendor'),
 				headerIcon: 'store-review red',
-				settingTitle: __('Store reviews at a glance', 'multivendorx'),
+				settingTitle: __('Store reviews at a glance', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Track and manage reviews for all stores.',
 					'multivendorx'

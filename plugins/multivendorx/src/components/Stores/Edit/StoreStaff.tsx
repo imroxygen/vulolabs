@@ -124,8 +124,8 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Great!', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Great!', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -233,13 +233,13 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 			<ColumnComponent grid={4}>
 				<CardComponent
 					id="primary-owner"
-					title={__('Store ownership', 'multivendorx')}
+					title={__('Store ownership', 'dc-woocommerce-multi-vendor')}
 					titleIcon="storefront"
 					desc="Manage store ownership and assign the primary owner."
 				>
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
-							label={__('Primary owner', 'multivendorx')}
+							label={__('Primary owner', 'dc-woocommerce-multi-vendor')}
 							desc={__(
 								'Primary owner cannot be removed.',
 								'multivendorx'
@@ -249,7 +249,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 								<InformationItemComponent
 									title={
 										selectedOwnerInfo?.label ||
-										__('Store Owner', 'multivendorx')
+										__('Store Owner', 'dc-woocommerce-multi-vendor')
 									}
 									titleLink={selectedOwnerInfo?.value || '#'}
 									avatar={{
@@ -258,7 +258,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 									}}
 									descriptions={[
 										{
-											label: __('Email', 'multivendorx'),
+											label: __('Email', 'dc-woocommerce-multi-vendor'),
 											value:
 												formData?.primary_owner_info?.user_email,
 										},
@@ -302,7 +302,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 							)}
 						</FormGroupComponent>
 						<FormGroupComponent
-							label={__('Additional owners', 'multivendorx')}
+							label={__('Additional owners', 'dc-woocommerce-multi-vendor')}
 						>
 							<div className="additional-owners-wrapper">
 								{additionalOwners.map((owner) => (

@@ -45,7 +45,7 @@ class StoreRating extends Tag {
      * @return string
      */
     public function get_title() {
-        return __( 'Store Rating', 'multivendorx' );
+        return __( 'Store Rating', 'dc-woocommerce-multi-vendor' );
     }
 
     /**

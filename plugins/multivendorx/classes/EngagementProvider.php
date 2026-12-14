@@ -98,20 +98,20 @@ class EngagementProvider {
 					'event' => 'setup_completed',
 				),
 				'content'   => array(
-					'title'       => __( 'Explore more marketplace capabilities', 'multivendorx' ),
-					'description' => __( 'MultiVendorX Pro adds advanced commission rules, vendor subscriptions and dedicated shipping/payment integrations on top of the free marketplace.', 'multivendorx' ),
+					'title'       => __( 'Explore more marketplace capabilities', 'dc-woocommerce-multi-vendor' ),
+					'description' => __( 'MultiVendorX Pro adds advanced commission rules, vendor subscriptions and dedicated shipping/payment integrations on top of the free marketplace.', 'dc-woocommerce-multi-vendor' ),
 					'layout'      => 'card',
 				),
 				'actions'   => array(
 					array(
 						'id'    => 'explore',
-						'label' => __( 'Explore MultiVendorX Pro', 'multivendorx' ),
+						'label' => __( 'Explore MultiVendorX Pro', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'url',
 						'url'   => MULTIVENDORX_PRO_SHOP_URL,
 					),
 					array(
 						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'multivendorx' ),
+						'label' => __( 'Dismiss', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'dismiss',
 					),
 				),
@@ -135,20 +135,20 @@ class EngagementProvider {
 					'minimum_usage_days'  => 14,
 				),
 				'content'   => array(
-					'title'       => __( 'Enjoying MultiVendorX?', 'multivendorx' ),
-					'description' => __( 'If it has helped your business, please consider leaving a quick review. It helps other store owners find us.', 'multivendorx' ),
+					'title'       => __( 'Enjoying MultiVendorX?', 'dc-woocommerce-multi-vendor' ),
+					'description' => __( 'If it has helped your business, please consider leaving a quick review. It helps other store owners find us.', 'dc-woocommerce-multi-vendor' ),
 					'layout'      => 'card',
 				),
 				'actions'   => array(
 					array(
 						'id'    => 'review',
-						'label' => __( 'Review now', 'multivendorx' ),
+						'label' => __( 'Review now', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'url',
 						'url'   => sprintf( 'https://wordpress.org/support/plugin/%s/reviews/#new-post', MultiVendorX()->plugin_slug ),
 					),
 					array(
 						'id'    => 'dismiss',
-						'label' => __( 'Remind me later', 'multivendorx' ),
+						'label' => __( 'Remind me later', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'dismiss',
 					),
 				),

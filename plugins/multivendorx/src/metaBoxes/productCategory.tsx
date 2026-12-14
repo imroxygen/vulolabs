@@ -308,7 +308,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 								onClick={resetSelection}
 								className="admin-btn btn-red"
 							>
-								{__('Reset', 'multivendorx')}
+								{__('Reset', 'dc-woocommerce-multi-vendor')}
 							</button>
 						)}
 					</div>

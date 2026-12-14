@@ -538,7 +538,7 @@ class Rest {
 
         $forbidden = new \WP_Error(
             'multivendorx_rest_forbidden',
-            __( 'You can only manage items that belong to your store.', 'multivendorx' ),
+            __( 'You can only manage items that belong to your store.', 'dc-woocommerce-multi-vendor' ),
             array( 'status' => 403 )
         );
 
@@ -745,10 +745,10 @@ class Rest {
 
 				$refund_data['label'] = sprintf(
                     /* translators: 1: refund id, 2: date, 3: user */
-                    __( 'Refund #%1$s - %2$s by %3$s', 'multivendorx' ),
+                    __( 'Refund #%1$s - %2$s by %3$s', 'dc-woocommerce-multi-vendor' ),
                     $refund->get_id(),
                     wc_format_datetime( $refund->get_date_created() ),
-                    $username ?? __( 'system', 'multivendorx' )
+                    $username ?? __( 'system', 'dc-woocommerce-multi-vendor' )
 				);
             }
         }
@@ -942,7 +942,7 @@ class Rest {
                     $variation->set_sku( $sku );
                     $variation->save();
                 } catch ( WC_Data_Exception $exception ) {
-                    wc_add_notice( __( 'Variation SKU is not generated!', 'multivendorx' ), 'error' );
+                    wc_add_notice( __( 'Variation SKU is not generated!', 'dc-woocommerce-multi-vendor' ), 'error' );
                 }
             }
         }
@@ -982,7 +982,7 @@ class Rest {
             $product->set_sku( $product_sku );
             $product->save();
         } catch ( \WC_Data_Exception $exception ) {
-            wc_add_notice( __( 'SKU is not generated!', 'multivendorx' ), 'error' );
+            wc_add_notice( __( 'SKU is not generated!', 'dc-woocommerce-multi-vendor' ), 'error' );
         }
     }
     /**

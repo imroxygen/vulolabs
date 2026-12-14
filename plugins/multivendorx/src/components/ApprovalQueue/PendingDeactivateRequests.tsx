@@ -35,7 +35,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 
 	const headers = {
 		store_name: {
-			label: __('Store', 'multivendorx'),
+			label: __('Store', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -43,21 +43,21 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => {
 				return (
 					<ButtonInput
 						buttons={[
 							{
 								icon: 'check',
-								text: __('Approve', 'multivendorx'),
+								text: __('Approve', 'dc-woocommerce-multi-vendor'),
 								color: 'purple',
 								onClick: () =>
 									handleSingleAction('approve', row.id),
 							},
 							{
 								icon: 'close',
-								text: __('Reject', 'multivendorx'),
+								text: __('Reject', 'dc-woocommerce-multi-vendor'),
 								color: 'red',
 								onClick: () =>
 									handleSingleAction('reject', row.id),
@@ -112,7 +112,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 		info_link: getUrl(row.id, 'store', 'edit'),
 		info_descriptions: [
 			{
-				label: __('Reason', 'multivendorx'),
+				label: __('Reason', 'dc-woocommerce-multi-vendor'),
 				icon: 'question',
 				value: truncateText(row.reason, 20) || '—',
 			},
@@ -131,7 +131,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 	return (
 		<ListGate
 			feature={{
-				title: __('Deactivation requests', 'multivendorx'),
+				title: __('Deactivation requests', 'dc-woocommerce-multi-vendor'),
 				description: '',
 				icon: 'storefront',
 			}}
@@ -146,7 +146,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			}
 			isEmpty={hasNoRecords}
 			empty={{
-				heading: __('No deactivation requests', 'multivendorx'),
+				heading: __('No deactivation requests', 'dc-woocommerce-multi-vendor'),
 				description: __(
 					'When a store asks to close, the request and its reason wait here so you can approve it or follow up.',
 					'multivendorx'
@@ -154,7 +154,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				actions: (
 					<>
 						<a className="mvx-locked-button" href={'#&tab=stores'}>
-							{__('View all stores', 'multivendorx')}
+							{__('View all stores', 'dc-woocommerce-multi-vendor')}
 						</a>
 					</>
 				),

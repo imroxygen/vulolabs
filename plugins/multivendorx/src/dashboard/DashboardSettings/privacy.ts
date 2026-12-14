@@ -6,7 +6,7 @@ const settings =
 export default {
 	id: 'privacy',
 	priority: 8,
-	headerTitle: __('Policies', 'multivendorx'),
+	headerTitle: __('Policies', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Define your store’s policies so customers clearly understand your shipping, refund, and return terms.',
 		'multivendorx'
@@ -19,7 +19,7 @@ export default {
 		{
 			type: 'textarea',
 			key: 'store_policy',
-			label: __('Store policy', 'multivendorx'),
+			label: __('Store policy', 'dc-woocommerce-multi-vendor'),
 			usePlainText: false,
 			readOnly: !settings.includes('store'),
 		},
@@ -28,7 +28,7 @@ export default {
 		{
 			type: 'textarea',
 			key: 'shipping_policy',
-			label: __('Shipping policy', 'multivendorx'),
+			label: __('Shipping policy', 'dc-woocommerce-multi-vendor'),
 			usePlainText: false,
 			readOnly: !settings.includes('shipping'),
 		},
@@ -37,7 +37,7 @@ export default {
 		{
 			type: 'textarea',
 			key: 'refund_policy',
-			label: __('Refund policy', 'multivendorx'),
+			label: __('Refund policy', 'dc-woocommerce-multi-vendor'),
 			usePlainText: false,
 			readOnly: !settings.includes('refund'),
 		},
@@ -57,13 +57,13 @@ export default {
 		// Section UI
 		{
 			type: 'section',
-			title: __("Deactivation",'multivendorx'),
+			title: __("Deactivation",'dc-woocommerce-multi-vendor'),
 		},
 
 		// Enable Deactivation Toggle
 		{
 			type: 'checkbox',
-			label: __('Enable Deactivation', 'multivendorx'),
+			label: __('Enable Deactivation', 'dc-woocommerce-multi-vendor'),
 			key: 'enable_deactivation',
 			look: 'toggle',
 			options: [
@@ -78,7 +78,7 @@ export default {
 		{
 			type: 'textarea',
 			key: 'deactivation_reason',
-			label: __('Deactivation Reason', 'multivendorx'),
+			label: __('Deactivation Reason', 'dc-woocommerce-multi-vendor'),
 			dependent: {
 				key: 'enable_deactivation',
 				value: 'enable_deactivation',

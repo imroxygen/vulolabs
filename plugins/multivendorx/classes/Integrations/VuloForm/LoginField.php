@@ -117,7 +117,7 @@ class LoginField {
                 'id'     => Templates::LOGIN_FIELD_KEY,
                 'type'   => 'html',
                 'key'    => Templates::LOGIN_FIELD_KEY,
-                'label'  => __( 'Account', 'multivendorx' ),
+                'label'  => __( 'Account', 'dc-woocommerce-multi-vendor' ),
                 'icon'   => 'lock',
                 'pin'    => 'top',
                 'unique' => true,
@@ -127,17 +127,17 @@ class LoginField {
         return array(
             array(
                 'id'    => 'basic',
-                'label' => __( 'Questions', 'multivendorx' ),
+                'label' => __( 'Questions', 'dc-woocommerce-multi-vendor' ),
                 'items' => $groups['basic'],
             ),
             array(
                 'id'    => 'layout',
-                'label' => __( 'Text and layout', 'multivendorx' ),
+                'label' => __( 'Text and layout', 'dc-woocommerce-multi-vendor' ),
                 'items' => $groups['layout'],
             ),
             array(
                 'id'    => 'advanced',
-                'label' => __( 'Special fields', 'multivendorx' ),
+                'label' => __( 'Special fields', 'dc-woocommerce-multi-vendor' ),
                 'items' => $groups['advanced'],
             ),
         );
@@ -225,7 +225,7 @@ class LoginField {
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                         <circle cx="12" cy="12" r="3"></circle>
                     </svg>
-                    <?php esc_html_e( 'Preview', 'multivendorx' ); ?>
+                    <?php esc_html_e( 'Preview', 'dc-woocommerce-multi-vendor' ); ?>
                 </span>
                 <div class="multivendorx-preview-notice">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -238,8 +238,8 @@ class LoginField {
                         echo wp_kses(
                             sprintf(
                                 /* translators: %s: "not editable", emphasized. */
-                                __( 'This is a preview of the <strong>WooCommerce login / registration</strong> step. It is %s here -- on the live site, this is replaced with the real WooCommerce login/register form.', 'multivendorx' ),
-                                '<strong>' . esc_html__( 'not editable', 'multivendorx' ) . '</strong>'
+                                __( 'This is a preview of the <strong>WooCommerce login / registration</strong> step. It is %s here -- on the live site, this is replaced with the real WooCommerce login/register form.', 'dc-woocommerce-multi-vendor' ),
+                                '<strong>' . esc_html__( 'not editable', 'dc-woocommerce-multi-vendor' ) . '</strong>'
                             ),
                             array( 'strong' => array() )
                         );
@@ -248,38 +248,38 @@ class LoginField {
                 </div>
                 <div class="multivendorx-login-register">
                     <div class="multivendorx-login-register-col">
-                        <h3 class="multivendorx-lr-heading"><?php esc_html_e( 'Login', 'multivendorx' ); ?></h3>
+                        <h3 class="multivendorx-lr-heading"><?php esc_html_e( 'Login', 'dc-woocommerce-multi-vendor' ); ?></h3>
                         <div class="vuloform-field vuloform-field--email">
-                            <label class="vuloform-label"><?php esc_html_e( 'Username or email address', 'multivendorx' ); ?> <span class="vuloform-required">*</span></label>
+                            <label class="vuloform-label"><?php esc_html_e( 'Username or email address', 'dc-woocommerce-multi-vendor' ); ?> <span class="vuloform-required">*</span></label>
                             <input class="vuloform-input" type="email" disabled="disabled" />
                         </div>
                         <div class="vuloform-field vuloform-field--password">
-                            <label class="vuloform-label"><?php esc_html_e( 'Password', 'multivendorx' ); ?> <span class="vuloform-required">*</span></label>
+                            <label class="vuloform-label"><?php esc_html_e( 'Password', 'dc-woocommerce-multi-vendor' ); ?> <span class="vuloform-required">*</span></label>
                             <input class="vuloform-input" type="password" disabled="disabled" />
                         </div>
                         <label class="vuloform-choice">
                             <input type="checkbox" disabled="disabled" />
-                            <span><?php esc_html_e( 'Remember me', 'multivendorx' ); ?></span>
+                            <span><?php esc_html_e( 'Remember me', 'dc-woocommerce-multi-vendor' ); ?></span>
                         </label>
                         <div class="vuloform-actions">
-                            <button type="button" class="vuloform-button vuloform-submit" disabled="disabled"><?php esc_html_e( 'Log in', 'multivendorx' ); ?></button>
+                            <button type="button" class="vuloform-button vuloform-submit" disabled="disabled"><?php esc_html_e( 'Log in', 'dc-woocommerce-multi-vendor' ); ?></button>
                         </div>
-                        <a class="multivendorx-lr-link" aria-disabled="true"><?php esc_html_e( 'Lost your password?', 'multivendorx' ); ?></a>
+                        <a class="multivendorx-lr-link" aria-disabled="true"><?php esc_html_e( 'Lost your password?', 'dc-woocommerce-multi-vendor' ); ?></a>
                     </div>
                     <div class="multivendorx-login-register-col">
-                        <h3 class="multivendorx-lr-heading"><?php esc_html_e( 'Register', 'multivendorx' ); ?></h3>
+                        <h3 class="multivendorx-lr-heading"><?php esc_html_e( 'Register', 'dc-woocommerce-multi-vendor' ); ?></h3>
                         <div class="vuloform-field vuloform-field--email">
-                            <label class="vuloform-label"><?php esc_html_e( 'Email address', 'multivendorx' ); ?> <span class="vuloform-required">*</span></label>
+                            <label class="vuloform-label"><?php esc_html_e( 'Email address', 'dc-woocommerce-multi-vendor' ); ?> <span class="vuloform-required">*</span></label>
                             <input class="vuloform-input" type="email" disabled="disabled" />
                         </div>
-                        <p class="vuloform-description"><?php esc_html_e( 'A link to set a new password will be sent to your email address.', 'multivendorx' ); ?></p>
+                        <p class="vuloform-description"><?php esc_html_e( 'A link to set a new password will be sent to your email address.', 'dc-woocommerce-multi-vendor' ); ?></p>
                         <div class="vuloform-actions">
-                            <button type="button" class="vuloform-button vuloform-button--secondary" disabled="disabled"><?php esc_html_e( 'Register', 'multivendorx' ); ?></button>
+                            <button type="button" class="vuloform-button vuloform-button--secondary" disabled="disabled"><?php esc_html_e( 'Register', 'dc-woocommerce-multi-vendor' ); ?></button>
                         </div>
                     </div>
                 </div>
                 <span class="multivendorx-preview-caption">
-                    <?php esc_html_e( "Can't be edited, dragged, or deleted here.", 'multivendorx' ); ?>
+                    <?php esc_html_e( "Can't be edited, dragged, or deleted here.", 'dc-woocommerce-multi-vendor' ); ?>
                 </span>
             </div>
         </div>

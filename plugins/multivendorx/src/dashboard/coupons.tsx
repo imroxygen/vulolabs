@@ -33,15 +33,15 @@ import {
 } from '@/services/commonFunction';
 
 const COUPON_STATUS_MAP: Record<string, string> = {
-	all: __('All', 'multivendorx'),
-	publish: __('Published', 'multivendorx'),
-	draft: __('Draft', 'multivendorx'),
-	pending: __('Pending', 'multivendorx'),
+	all: __('All', 'dc-woocommerce-multi-vendor'),
+	publish: __('Published', 'dc-woocommerce-multi-vendor'),
+	draft: __('Draft', 'dc-woocommerce-multi-vendor'),
+	pending: __('Pending', 'dc-woocommerce-multi-vendor'),
 };
 const discountOptions = [
-	{ label: __('Percentage discount', 'multivendorx'), value: 'percent' },
+	{ label: __('Percentage discount', 'dc-woocommerce-multi-vendor'), value: 'percent' },
 	// { label: 'Fixed cart discount', value: 'fixed_cart' },
-	{ label: __('Fixed product discount', 'multivendorx'), value: 'fixed_product' },
+	{ label: __('Fixed product discount', 'dc-woocommerce-multi-vendor'), value: 'fixed_product' },
 ];
 
 const formatDateForInput = (dateString?: string | null) => {
@@ -112,7 +112,7 @@ const AllCoupon: React.FC = () => {
 		}
 
 		if (!formData.title.trim()) {
-			errors.title = __('Coupon code is required', 'multivendorx');
+			errors.title = __('Coupon code is required', 'dc-woocommerce-multi-vendor');
 		}
 
 		if (!formData.discount_type.trim()) {
@@ -292,11 +292,11 @@ const AllCoupon: React.FC = () => {
 	const tabs = [
 		{
 			id: 'general',
-			label: __('General', 'multivendorx'),
+			label: __('General', 'dc-woocommerce-multi-vendor'),
 			content: (
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Discount type', 'multivendorx')}
+						label={__('Discount type', 'dc-woocommerce-multi-vendor')}
 						htmlFor="discount_type"
 						notice={validationErrors.discount_type}
 					>
@@ -314,7 +314,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Coupon amount', 'multivendorx')}
+						label={__('Coupon amount', 'dc-woocommerce-multi-vendor')}
 						htmlFor="coupon_amount"
 					>
 						<TextInput
@@ -331,7 +331,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Allow free shipping', 'multivendorx')}
+						label={__('Allow free shipping', 'dc-woocommerce-multi-vendor')}
 						htmlFor="free_shipping"
 					>
 						<ToggleInput
@@ -339,12 +339,12 @@ const AllCoupon: React.FC = () => {
 								{
 									key: 'yes',
 									value: 'yes',
-									label: __('Yes', 'multivendorx'),
+									label: __('Yes', 'dc-woocommerce-multi-vendor'),
 								},
 								{
 									key: 'no',
 									value: 'no',
-									label: __('No', 'multivendorx'),
+									label: __('No', 'dc-woocommerce-multi-vendor'),
 								},
 							]}
 							value={formData.free_shipping}
@@ -358,7 +358,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Coupon expiry date', 'multivendorx')}
+						label={__('Coupon expiry date', 'dc-woocommerce-multi-vendor')}
 						htmlFor="expiry_date"
 					>
 						<TextInput
@@ -378,11 +378,11 @@ const AllCoupon: React.FC = () => {
 		},
 		{
 			id: 'limits',
-			label: __('Usage Limits', 'multivendorx'),
+			label: __('Usage Limits', 'dc-woocommerce-multi-vendor'),
 			content: (
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Usage limit per coupon', 'multivendorx')}
+						label={__('Usage limit per coupon', 'dc-woocommerce-multi-vendor')}
 						htmlFor="usage_limit"
 					>
 						<TextInput
@@ -399,7 +399,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Limit usage to X items', 'multivendorx')}
+						label={__('Limit usage to X items', 'dc-woocommerce-multi-vendor')}
 						htmlFor="limit_usage_to_x_items"
 					>
 						<TextInput
@@ -416,7 +416,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Usage limit per user', 'multivendorx')}
+						label={__('Usage limit per user', 'dc-woocommerce-multi-vendor')}
 						htmlFor="usage_limit_per_user"
 					>
 						<TextInput
@@ -436,11 +436,11 @@ const AllCoupon: React.FC = () => {
 		},
 		{
 			id: 'restriction',
-			label: __('Usage Restriction', 'multivendorx'),
+			label: __('Usage Restriction', 'dc-woocommerce-multi-vendor'),
 			content: (
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Minimum spend', 'multivendorx')}
+						label={__('Minimum spend', 'dc-woocommerce-multi-vendor')}
 						htmlFor="minimum_amount"
 					>
 						<TextInput
@@ -457,7 +457,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Maximum spend', 'multivendorx')}
+						label={__('Maximum spend', 'dc-woocommerce-multi-vendor')}
 						htmlFor="maximum_amount"
 					>
 						<TextInput
@@ -474,7 +474,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Individual use only', 'multivendorx')}
+						label={__('Individual use only', 'dc-woocommerce-multi-vendor')}
 						htmlFor="individual_use"
 					>
 						<ToggleInput
@@ -482,12 +482,12 @@ const AllCoupon: React.FC = () => {
 								{
 									key: 'yes',
 									value: 'yes',
-									label: __('Yes', 'multivendorx'),
+									label: __('Yes', 'dc-woocommerce-multi-vendor'),
 								},
 								{
 									key: 'no',
 									value: 'no',
-									label: __('No', 'multivendorx'),
+									label: __('No', 'dc-woocommerce-multi-vendor'),
 								},
 							]}
 							value={formData.individual_use}
@@ -501,7 +501,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Exclude sale items', 'multivendorx')}
+						label={__('Exclude sale items', 'dc-woocommerce-multi-vendor')}
 						htmlFor="exclude_sale_items"
 					>
 						<ToggleInput
@@ -509,12 +509,12 @@ const AllCoupon: React.FC = () => {
 								{
 									key: 'yes',
 									value: 'yes',
-									label: __('Yes', 'multivendorx'),
+									label: __('Yes', 'dc-woocommerce-multi-vendor'),
 								},
 								{
 									key: 'no',
 									value: 'no',
-									label: __('No', 'multivendorx'),
+									label: __('No', 'dc-woocommerce-multi-vendor'),
 								},
 							]}
 							value={formData.exclude_sale_items}
@@ -528,7 +528,7 @@ const AllCoupon: React.FC = () => {
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Allowed emails', 'multivendorx')}
+						label={__('Allowed emails', 'dc-woocommerce-multi-vendor')}
 						htmlFor="customer_email"
 					>
 						<EmailInput
@@ -643,7 +643,7 @@ const AllCoupon: React.FC = () => {
 
 	const headers = {
 		code: {
-			label: __('Code', 'multivendorx'),
+			label: __('Code', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -651,27 +651,27 @@ const AllCoupon: React.FC = () => {
 			width: '45%'
 		},
 		amount_display: {
-			label: __('Amount', 'multivendorx'),
+			label: __('Amount', 'dc-woocommerce-multi-vendor'),
 			labelKey: 'amount_label',
 			type: 'labeled',
 			valueType: 'text',
 		},
 		created_expiry: {
-			label: __('Created / Expiry', 'multivendorx'),
+			label: __('Created / Expiry', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'text',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Edit', 'multivendorx'),
+					label: __('Edit', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row) => handleEditCoupon(row.id),
 				},
 				{
-					label: __('Delete', 'multivendorx'),
+					label: __('Delete', 'dc-woocommerce-multi-vendor'),
 					icon: 'delete',
 					onClick: (row) => {
 						setSelectedCoupon({ id: row.id });
@@ -684,9 +684,9 @@ const AllCoupon: React.FC = () => {
 	};
 
 	const discountTypeLabels: Record<string, string> = {
-		percent: __('Percentage Discount', 'multivendorx'),
-		fixed_cart: __('Fixed Cart Discount', 'multivendorx'),
-		fixed_product: __('Fixed Product Discount', 'multivendorx'),
+		percent: __('Percentage Discount', 'dc-woocommerce-multi-vendor'),
+		fixed_cart: __('Fixed Cart Discount', 'dc-woocommerce-multi-vendor'),
+		fixed_product: __('Fixed Product Discount', 'dc-woocommerce-multi-vendor'),
 	};
 
 	const discountTypeColors: Record<string, string> = {
@@ -700,14 +700,14 @@ const AllCoupon: React.FC = () => {
 		info_icon: 'coupon',
 		info_descriptions: [
 			{
-				label: __('By', 'multivendorx'),
+				label: __('By', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: row.store_name || '—',
 			},
 			...(row.description
 				? [
 						{
-							label: __('Description', 'multivendorx'),
+							label: __('Description', 'dc-woocommerce-multi-vendor'),
 							icon: 'text',
 							value: truncateText(row.description, 20),
 						},
@@ -728,8 +728,8 @@ const AllCoupon: React.FC = () => {
 		],
 		amount_label:
 			row.discount_type === 'percent'
-				? __('Percentage', 'multivendorx')
-				: __('Amount', 'multivendorx'),
+				? __('Percentage', 'dc-woocommerce-multi-vendor')
+				: __('Amount', 'dc-woocommerce-multi-vendor'),
 		amount_display:
 			row.discount_type === 'percent'
 				? `${row.amount}%`
@@ -786,41 +786,41 @@ const AllCoupon: React.FC = () => {
 	const filters = [
 		{
 			key: 'couponType',
-			label: __('Select Coupon Type', 'multivendorx'),
+			label: __('Select Coupon Type', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			size: 18,
 			options: [
 				{
-					label: __('Percentage Discount', 'multivendorx'),
+					label: __('Percentage Discount', 'dc-woocommerce-multi-vendor'),
 					value: 'percent',
 				},
 				{
-					label: __('Fixed Cart Discount', 'multivendorx'),
+					label: __('Fixed Cart Discount', 'dc-woocommerce-multi-vendor'),
 					value: 'fixed_cart',
 				},
 				{
-					label: __('Fixed Product Discount', 'multivendorx'),
+					label: __('Fixed Product Discount', 'dc-woocommerce-multi-vendor'),
 					value: 'fixed_product',
 				},
 			],
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Coupons', 'multivendorx')}
+				headerTitle={__('Coupons', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Create, view, and manage all your store coupons from one place.',
 					'multivendorx'
 				)}
 				buttons={[
 					{
-						label: __('Add New', 'multivendorx'),
+						label: __('Add New', 'dc-woocommerce-multi-vendor'),
 						icon: 'plus',
 						onClick: () => {
 							setFormData({ ...defaultFormData });
@@ -839,7 +839,7 @@ const AllCoupon: React.FC = () => {
 					className="popup-drawer"
 					header={{
 						icon: 'coupon',
-						title: __('Add Coupon', 'multivendorx'),
+						title: __('Add Coupon', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Set code, discount, and usage limits, then activate.',
 							'multivendorx'
@@ -850,13 +850,13 @@ const AllCoupon: React.FC = () => {
 							buttons={[
 								{
 									icon: 'contact-form',
-									text: __('Draft', 'multivendorx'),
+									text: __('Draft', 'dc-woocommerce-multi-vendor'),
 									color: 'border-red',
 									onClick: () => handleSave('draft'),
 								},
 								{
 									icon: 'save',
-									text: __('Publish', 'multivendorx'),
+									text: __('Publish', 'dc-woocommerce-multi-vendor'),
 									onClick: () => handleSave('publish'),
 								},
 							]}
@@ -866,7 +866,7 @@ const AllCoupon: React.FC = () => {
 					<>
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Coupon code', 'multivendorx')}
+								label={__('Coupon code', 'dc-woocommerce-multi-vendor')}
 								htmlFor="title"
 								className="copy-btn"
 								notice={validationErrors.title}
@@ -917,7 +917,7 @@ const AllCoupon: React.FC = () => {
 						</FormGroupWrapperComponent>
 						<TabsComponent
 							tabs={tabs.map((tab) => ({
-								label: __(tab.label, 'multivendorx'),
+								label: __(tab.label, 'dc-woocommerce-multi-vendor'),
 								content: tab.content,
 							}))}
 						/>
@@ -933,10 +933,10 @@ const AllCoupon: React.FC = () => {
 			>
 				<Popup
 					confirmMode
-					title={__('Delete Coupon', 'multivendorx')}
-					confirmMessage={__('Are you sure?', 'multivendorx')}
-					confirmYesText={__('Delete', 'multivendorx')}
-					confirmNoText={__('Cancel', 'multivendorx')}
+					title={__('Delete Coupon', 'dc-woocommerce-multi-vendor')}
+					confirmMessage={__('Are you sure?', 'dc-woocommerce-multi-vendor')}
+					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);

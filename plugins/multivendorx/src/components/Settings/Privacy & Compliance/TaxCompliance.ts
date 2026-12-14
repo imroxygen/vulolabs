@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'tax-compliance',
 	priority: 6,
-	headerTitle: __('Tax Compliance', 'multivendorx'),
+	headerTitle: __('Tax Compliance', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Stores must provide valid bank account details and tax documents (PAN, GST, VAT, TIN) to receive payouts. Payment processor verification may be required. Non-compliant stores may be restricted from payouts.',
 		'multivendorx'
@@ -14,7 +14,7 @@ export default {
 		{
 			key: 'bank_documents',
 			type: 'checkbox',
-			label: __('Bank account details', 'multivendorx'),
+			label: __('Bank account details', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Documents required to verify vendor bank account details.',
 				'multivendorx'
@@ -41,7 +41,7 @@ export default {
 				},
 				{
 					key: 'bank_passbook',
-					label: __('Bank passbook copy', 'multivendorx'),
+					label: __('Bank passbook copy', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'bank_passbook',
 				},
@@ -69,7 +69,7 @@ export default {
 		{
 			key: 'tax_documents',
 			type: 'checkbox',
-			label: __('Tax identification documents', 'multivendorx'),
+			label: __('Tax identification documents', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Documents required for tax verification of the business.',
 				'multivendorx'
@@ -79,31 +79,31 @@ export default {
 			options: [
 				{
 					key: 'gst_certificate',
-					label: __('GST registration certificate', 'multivendorx'),
+					label: __('GST registration certificate', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'gst_certificate',
 				},
 				{
 					key: 'vat_certificate',
-					label: __('VAT registration certificate', 'multivendorx'),
+					label: __('VAT registration certificate', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'vat_certificate',
 				},
 				{
 					key: 'pan_card',
-					label: __('PAN card (India)', 'multivendorx'),
+					label: __('PAN card (India)', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'pan_card',
 				},
 				{
 					key: 'ein_letter',
-					label: __('EIN confirmation letter (US)', 'multivendorx'),
+					label: __('EIN confirmation letter (US)', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'ein_letter',
 				},
 				{
 					key: 'tin_document',
-					label: __('TIN / SSN / ITIN document', 'multivendorx'),
+					label: __('TIN / SSN / ITIN document', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'tin_document',
 				},
@@ -113,7 +113,7 @@ export default {
 		{
 			key: 'business_documents',
 			type: 'checkbox',
-			label: __('Business registration', 'multivendorx'),
+			label: __('Business registration', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Documents required to verify business registration.',
 				'multivendorx'
@@ -123,7 +123,7 @@ export default {
 			options: [
 				{
 					key: 'incorporation_certificate',
-					label: __('Certificate of incorporation', 'multivendorx'),
+					label: __('Certificate of incorporation', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'incorporation_certificate',
 				},
@@ -138,7 +138,7 @@ export default {
 				},
 				{
 					key: 'trade_license',
-					label: __('Trade license / shop license', 'multivendorx'),
+					label: __('Trade license / shop license', 'dc-woocommerce-multi-vendor'),
 					edit: true,
 					value: 'trade_license',
 				},

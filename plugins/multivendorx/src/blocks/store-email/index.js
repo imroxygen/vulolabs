@@ -42,7 +42,7 @@ registerBlockType('multivendorx/store-email', {
 
 				<div {...blockProps}>
 					<EmailIcon />
-					<span> {__('store@gmail.com', 'multivendorx')}</span>
+					<span> {__('store@gmail.com', 'dc-woocommerce-multi-vendor')}</span>
 				</div>
 			</>
 		);

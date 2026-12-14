@@ -116,7 +116,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -236,7 +236,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -253,7 +253,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -271,7 +271,7 @@ class Rest extends \WP_REST_Controller {
             if ( 0 === $id ) {
                 return new \WP_Error(
                     'invalid_id',
-                    __( 'Invalid announcement ID', 'multivendorx' ),
+                    __( 'Invalid announcement ID', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -283,7 +283,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $post || Utill::POST_TYPES['announcement'] !== $post->post_type ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Announcement not found', 'multivendorx' ),
+                    __( 'Announcement not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -291,7 +291,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $this->current_user_can_view_announcement( $post ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this announcement.', 'multivendorx' ),
+                    __( 'You are not allowed to view this announcement.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -302,7 +302,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -318,7 +318,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -444,7 +444,7 @@ class Rest extends \WP_REST_Controller {
             MultiVendorX()->logger->log( $e );
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -462,7 +462,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -490,7 +490,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $post || Utill::POST_TYPES['announcement'] !== $post->post_type ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Announcement not found', 'multivendorx' ),
+                    __( 'Announcement not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -541,7 +541,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -562,7 +562,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -581,7 +581,7 @@ class Rest extends \WP_REST_Controller {
             if ( 0 === $post_id ) {
                 return new \WP_Error(
                     'invalid_id',
-                    __( 'Invalid announcement ID', 'multivendorx' ),
+                    __( 'Invalid announcement ID', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -594,7 +594,7 @@ class Rest extends \WP_REST_Controller {
             if ( null === $post || Utill::POST_TYPES['announcement'] !== $post->post_type ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Announcement not found', 'multivendorx' ),
+                    __( 'Announcement not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -607,7 +607,7 @@ class Rest extends \WP_REST_Controller {
             if ( false === $deleted ) {
                 return new \WP_Error(
                     'delete_failed',
-                    __( 'Failed to delete announcement', 'multivendorx' ),
+                    __( 'Failed to delete announcement', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 500 )
                 );
             }
@@ -619,7 +619,7 @@ class Rest extends \WP_REST_Controller {
                 array(
                     'success' => true,
                     'id'      => $post_id,
-                    'message' => __( 'Announcement deleted successfully', 'multivendorx' ),
+                    'message' => __( 'Announcement deleted successfully', 'dc-woocommerce-multi-vendor' ),
                 )
             );
         } catch ( \Exception $e ) {
@@ -627,7 +627,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }

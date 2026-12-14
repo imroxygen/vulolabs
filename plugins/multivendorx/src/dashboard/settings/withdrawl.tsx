@@ -123,8 +123,8 @@ const Withdrawl: React.FC = () => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Great!', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Great!', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -154,7 +154,7 @@ const Withdrawl: React.FC = () => {
 			{/* Payment Method Toggle */}
 			<FormGroupWrapperComponent>
 				<FormGroupComponent
-					label={__('Payment Method', 'multivendorx')}
+					label={__('Payment Method', 'dc-woocommerce-multi-vendor')}
 					htmlFor="payment_method"
 					desc={
 						paymentOptions && paymentOptions.length === 0
@@ -259,7 +259,7 @@ const Withdrawl: React.FC = () => {
 											handleButtonClick(field, formData)
 										}
 									>
-										{__(field.label, 'multivendorx')}
+										{__(field.label, 'dc-woocommerce-multi-vendor')}
 									</button>
 								</div>
 							);
@@ -267,10 +267,10 @@ const Withdrawl: React.FC = () => {
 						if (field.type === 'choice-toggle') {
 							return (
 								<FormGroupComponent
-									label={__(field.label, 'multivendorx')}
+									label={__(field.label, 'dc-woocommerce-multi-vendor')}
 									desc={
 										field.desc
-											? __(field.desc, 'multivendorx')
+											? __(field.desc, 'dc-woocommerce-multi-vendor')
 											: ''
 									}
 									htmlFor={field.key}
@@ -298,7 +298,7 @@ const Withdrawl: React.FC = () => {
 
 						return (
 							<FormGroupComponent
-								label={__(field.label, 'multivendorx')}
+								label={__(field.label, 'dc-woocommerce-multi-vendor')}
 								htmlFor={field.key}
 							>
 								<TextInput

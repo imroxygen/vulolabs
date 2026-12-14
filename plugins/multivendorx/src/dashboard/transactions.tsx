@@ -53,7 +53,7 @@ const Transactions: React.FC = () => {
 
 	const headers = {
 		transaction_title: {
-			label: __('Transaction', 'multivendorx'),
+			label: __('Transaction', 'dc-woocommerce-multi-vendor'),
 			width: 60,
 			render: (row: any) => {
 				const isCommissionLink =
@@ -70,7 +70,7 @@ const Transactions: React.FC = () => {
 						avatar={{ iconClass: 'wallet' }}
 						descriptions={[
 							{
-								label: __('ID', 'multivendorx'),
+								label: __('ID', 'dc-woocommerce-multi-vendor'),
 								icon: 'wallet',
 								value: `#${row.id}`,
 							},
@@ -94,19 +94,19 @@ const Transactions: React.FC = () => {
 			},
 		},
 		credit: {
-			label: __('Credit', 'multivendorx'),
+			label: __('Credit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'labeled',
 			valueType: 'currency',
 		},
 		debit: {
-			label: __('Debit', 'multivendorx'),
+			label: __('Debit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'labeled',
 			valueType: 'currency',
 		},
 		balance: {
-			label: __('Balance', 'multivendorx'),
+			label: __('Balance', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'labeled',
 			valueType: 'currency',
@@ -116,7 +116,7 @@ const Transactions: React.FC = () => {
 			label: 'Action',
 			actions: [
 				{
-					label: __('View', 'multivendorx'),
+					label: __('View', 'dc-woocommerce-multi-vendor'),
 					icon: 'eye',
 					onClick: (row) => {
 						setModalTransaction(row);
@@ -129,33 +129,33 @@ const Transactions: React.FC = () => {
 	// The table folds these fields into one info column, so the CSV
 	// export lists its columns explicitly instead of reusing `headers`.
 	const csvHeaders = {
-		id: { label: __('ID', 'multivendorx') },
-		status: { label: __('Status', 'multivendorx') },
-		created_at: { label: __('Date', 'multivendorx') },
-		transaction_type: { label: __('Transaction Type', 'multivendorx') },
-		credit: { label: __('Credit', 'multivendorx') },
-		debit: { label: __('Debit', 'multivendorx') },
-		balance: { label: __('Balance', 'multivendorx') },
+		id: { label: __('ID', 'dc-woocommerce-multi-vendor') },
+		status: { label: __('Status', 'dc-woocommerce-multi-vendor') },
+		created_at: { label: __('Date', 'dc-woocommerce-multi-vendor') },
+		transaction_type: { label: __('Transaction Type', 'dc-woocommerce-multi-vendor') },
+		credit: { label: __('Credit', 'dc-woocommerce-multi-vendor') },
+		debit: { label: __('Debit', 'dc-woocommerce-multi-vendor') },
+		balance: { label: __('Balance', 'dc-woocommerce-multi-vendor') },
 	};
 
 	const filters = [
 		{
 			key: 'transactionType',
-			label: __('Select Transaction Type', 'multivendorx'),
+			label: __('Select Transaction Type', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: [
 				{
-					label: __('Commission', 'multivendorx'),
+					label: __('Commission', 'dc-woocommerce-multi-vendor'),
 					value: 'Commission',
 				},
 				{
-					label: __('Withdrawal', 'multivendorx'),
+					label: __('Withdrawal', 'dc-woocommerce-multi-vendor'),
 					value: 'Withdrawal',
 				},
-				{ label: __('Refund', 'multivendorx'), value: 'Refund' },
-				{ label: __('Reversed', 'multivendorx'), value: 'Reversed' },
+				{ label: __('Refund', 'dc-woocommerce-multi-vendor'), value: 'Refund' },
+				{ label: __('Reversed', 'dc-woocommerce-multi-vendor'), value: 'Reversed' },
 				{
-					label: __('COD received', 'multivendorx'),
+					label: __('COD received', 'dc-woocommerce-multi-vendor'),
 					value: 'COD received',
 				},
 			],
@@ -166,11 +166,11 @@ const Transactions: React.FC = () => {
 			type: 'select',
 			options: [
 				{
-					label: __('Financial Transactions', 'multivendorx'),
+					label: __('Financial Transactions', 'dc-woocommerce-multi-vendor'),
 					value: '',
 				},
-				{ label: __('Credit', 'multivendorx'), value: 'Cr' },
-				{ label: __('Debit', 'multivendorx'), value: 'Dr' },
+				{ label: __('Credit', 'dc-woocommerce-multi-vendor'), value: 'Cr' },
+				{ label: __('Debit', 'dc-woocommerce-multi-vendor'), value: 'Dr' },
 			],
 		},
 		{
@@ -203,33 +203,33 @@ const Transactions: React.FC = () => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'completed',
-						label: __('Completed', 'multivendorx'),
+						label: __('Completed', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-completed']) ||
 							0,
 					},
 					{
 						value: 'processed',
-						label: __('Processed', 'multivendorx'),
+						label: __('Processed', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-processed']) ||
 							0,
 					},
 					{
 						value: 'upcoming',
-						label: __('Upcoming', 'multivendorx'),
+						label: __('Upcoming', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-upcoming']) ||
 							0,
 					},
 					{
 						value: 'failed',
-						label: __('Failed', 'multivendorx'),
+						label: __('Failed', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-failed']) || 0,
 					},
@@ -318,7 +318,7 @@ const Transactions: React.FC = () => {
 
 	const buttonActions = [
 		{
-			label: __('Download CSV', 'multivendorx'),
+			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
 			onClickWithQuery: downloadTransactionCSVByQuery,
 		},
@@ -326,7 +326,7 @@ const Transactions: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Transactions', 'multivendorx')}
+				headerTitle={__('Transactions', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track your earnings, withdrawals, and current balance at a glance.',
 					'multivendorx'

@@ -34,7 +34,7 @@ class Frontend {
     public function add_announcement_menu( $submenus ) {
         $new_item = array(
             'announcements' => array(
-                'name'     => __( 'Announcements', 'multivendorx' ),
+                'name'     => __( 'Announcements', 'dc-woocommerce-multi-vendor' ),
                 'subtab'   => '',
                 'priority' => 105,
             ),

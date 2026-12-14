@@ -114,7 +114,7 @@ const Dashboard = () => {
 			.post(
 				`${appLocalizer.apiUrl}/wc/v3/products/`,
 				{
-					name:__('Auto Draft', 'multivendorx'),
+					name:__('Auto Draft', 'dc-woocommerce-multi-vendor'),
 					status: 'draft',
 					meta_data: [{ key: '_is_auto_draft', value: true }],
 				},
@@ -266,7 +266,7 @@ const Dashboard = () => {
 				convertedKey
 			);
 		} catch {
-			return <div>{__('404 not found', 'multivendorx')}</div>;
+			return <div>{__('404 not found', 'dc-woocommerce-multi-vendor')}</div>;
 		}
 	};
 
@@ -501,7 +501,7 @@ const Dashboard = () => {
 							{/* Dark mode toggle */}
 							<TooltipComponent
 								position="bottom"
-								text={isDarkMode ? __('Light mode', 'multivendorx') : __('Dark mode', 'multivendorx')}
+								text={isDarkMode ? __('Light mode', 'dc-woocommerce-multi-vendor') : __('Dark mode', 'dc-woocommerce-multi-vendor')}
 							>
 								<li onClick={() => setIsDarkMode((prev) => !prev)}>
 									<div
@@ -515,7 +515,7 @@ const Dashboard = () => {
 							{/* Add product */}
 							<TooltipComponent
 								position="bottom"
-								text={__('Add product', 'multivendorx')}
+								text={__('Add product', 'dc-woocommerce-multi-vendor')}
 							>
 								<li
 									onClick={() => {
@@ -538,7 +538,7 @@ const Dashboard = () => {
 							{/* View storefront */}
 							<TooltipComponent
 								position="bottom"
-								text={__('View storefront', 'multivendorx')}
+								text={__('View storefront', 'dc-woocommerce-multi-vendor')}
 							>
 								<li
 									onClick={() =>
@@ -622,7 +622,7 @@ const Dashboard = () => {
 							{modules.includes('announcement') && (
 								<TooltipComponent
 									position="bottom"
-									text={__('Announcement', 'multivendorx')}
+									text={__('Announcement', 'dc-woocommerce-multi-vendor')}
 								>
 									<li>
 										<a
@@ -640,7 +640,7 @@ const Dashboard = () => {
 							{/* Fullscreen */}
 							<TooltipComponent
 								position="bottom"
-								text={__('Full Screen', 'multivendorx')}
+								text={__('Full Screen', 'dc-woocommerce-multi-vendor')}
 							>
 								<li
 									id="fullscreenToggle"
@@ -653,7 +653,7 @@ const Dashboard = () => {
 							{/* User dropdown */}
 							<TooltipComponent
 								position="bottom"
-								text={__('Settings', 'multivendorx')}
+								text={__('Settings', 'dc-woocommerce-multi-vendor')}
 							>
 								<li className="dropdown login-user">
 									<div
@@ -715,7 +715,7 @@ const Dashboard = () => {
 															}
 															>
 																<i className="adminfont-person"></i>
-																{__('My Profile', 'multivendorx')}
+																{__('My Profile', 'dc-woocommerce-multi-vendor')}
 															</a>
 														</li>
 														<li>
@@ -724,7 +724,7 @@ const Dashboard = () => {
 															}
 															>
 																<i className="adminfont-setting"></i>
-																{__('Store Settings', 'multivendorx')}
+																{__('Store Settings', 'dc-woocommerce-multi-vendor')}
 															</a>
 														</li>
 
@@ -748,7 +748,7 @@ const Dashboard = () => {
 																		}}
 																	>
 																		<i className="adminfont-switch-store"></i>
-																		{__('Switch stores', 'multivendorx')}
+																		{__('Switch stores', 'dc-woocommerce-multi-vendor')}
 																		{firstTwoStores.length >
 																			0 && (
 																				<span className="switch-store-preview">
@@ -850,7 +850,7 @@ const Dashboard = () => {
 													}
 												>
 													<i className="adminfont-sign-out"></i>{' '}
-													{__('Sign Out', 'multivendorx')}
+													{__('Sign Out', 'dc-woocommerce-multi-vendor')}
 												</a>
 											</div>
 										</div>
@@ -890,23 +890,23 @@ const Dashboard = () => {
 						) : storeData.status === 'rejected' ? (
 							<ModuleGuardComponent
 								title={appLocalizer.admin_settings['rejected']?.rejected_msg}
-								buttonText={__('Click here to reapply', 'multivendorx')}
+								buttonText={__('Click here to reapply', 'dc-woocommerce-multi-vendor')}
 								buttonLink={appLocalizer.registration_page}
 								buttonTarget="_blank"
 							/>
 						) : (
 							<ModuleGuardComponent
-								title={__('No active store selected for this user.', 'multivendorx')}
-								desc={__('To get started, register your store.', 'multivendorx')}
-								buttonText={__('Create your store', 'multivendorx')}
+								title={__('No active store selected for this user.', 'dc-woocommerce-multi-vendor')}
+								desc={__('To get started, register your store.', 'dc-woocommerce-multi-vendor')}
+								buttonText={__('Create your store', 'dc-woocommerce-multi-vendor')}
 								buttonLink={appLocalizer.registration_page}
 								buttonTarget="_blank"
 							/>
 						)
 					) : noPermission ? (
 						<ModuleGuardComponent
-							title={__('You do not have permission to access this page.', 'multivendorx')}
-							buttonText={__('Contact Admin', 'multivendorx')}
+							title={__('You do not have permission to access this page.', 'dc-woocommerce-multi-vendor')}
+							buttonText={__('Contact Admin', 'dc-woocommerce-multi-vendor')}
 							onButtonClick={() => {}}
 						/>
 					) : (

@@ -55,23 +55,23 @@ class StripeConnect {
             'icon'       => 'stripe-connect',
             'id'         => $this->get_id(),
             'label'      => 'Stripe Connect',
-            'desc'       => __( 'Marketplace payouts via Stripe Connect (OAuth).', 'multivendorx' ),
+            'desc'       => __( 'Marketplace payouts via Stripe Connect (OAuth).', 'dc-woocommerce-multi-vendor' ),
             'disableBtn' => true,
             'formFields' => array(
                 array(
                     'key'     => 'payment_mode',
                     'type'    => 'choice-toggle',
-                    'label'   => __( 'Payment mode', 'multivendorx' ),
-                    'desc'    => __( 'Choose Test to simulate payouts or Live to send real payouts to sellers.', 'multivendorx' ),
+                    'label'   => __( 'Payment mode', 'dc-woocommerce-multi-vendor' ),
+                    'desc'    => __( 'Choose Test to simulate payouts or Live to send real payouts to sellers.', 'dc-woocommerce-multi-vendor' ),
                     'options' => array(
                         array(
                             'key'   => 'test',
-                            'label' => __( 'Test', 'multivendorx' ),
+                            'label' => __( 'Test', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'test',
                         ),
                         array(
                             'key'   => 'live',
-                            'label' => __( 'Live', 'multivendorx' ),
+                            'label' => __( 'Live', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'live',
                         ),
                     ),
@@ -79,10 +79,10 @@ class StripeConnect {
                 array(
                     'key'                => 'test_client_id',
                     'type'               => 'password',
-                    'label'              => __( 'Stripe client ID', 'multivendorx' ),
-                    'placeholder'        => __( 'Enter Stripe Client ID', 'multivendorx' ),
-                    'settingDescription' => __( "Your application's unique identifier for Stripe Connect OAuth. Matches the selected Payment Mode.", 'multivendorx' ),
-                    'desc'               => __( 'Found in your Stripe Dashboard → Developer → API keys / Connect settings.<br/><a href="https://docs.stripe.com/connect/oauth-reference" class="link-item" target="blank">Stripe Connect OAuth reference <i class="adminfont-external"/></a>', 'multivendorx' ),
+                    'label'              => __( 'Stripe client ID', 'dc-woocommerce-multi-vendor' ),
+                    'placeholder'        => __( 'Enter Stripe Client ID', 'dc-woocommerce-multi-vendor' ),
+                    'settingDescription' => __( "Your application's unique identifier for Stripe Connect OAuth. Matches the selected Payment Mode.", 'dc-woocommerce-multi-vendor' ),
+                    'desc'               => __( 'Found in your Stripe Dashboard → Developer → API keys / Connect settings.<br/><a href="https://docs.stripe.com/connect/oauth-reference" class="link-item" target="blank">Stripe Connect OAuth reference <i class="adminfont-external"/></a>', 'dc-woocommerce-multi-vendor' ),
                     'dependent'          => array(
                         'key'   => 'payment_mode',
                         'set'   => true,
@@ -92,10 +92,10 @@ class StripeConnect {
                 array(
                     'key'                => 'live_client_id',
                     'type'               => 'password',
-                    'label'              => __( 'Stripe client ID', 'multivendorx' ),
-                    'placeholder'        => __( 'Enter Stripe Client ID', 'multivendorx' ),
-                    'settingDescription' => __( "Your application's unique identifier for Stripe Connect OAuth. Matches the selected Payment Mode.", 'multivendorx' ),
-                    'desc'               => __( 'Found in your Stripe Dashboard → Developer → API keys / Connect settings.<br/><a href="https://docs.stripe.com/connect/oauth-reference" class="link-item" target="blank">Stripe Connect OAuth reference <i class="adminfont-external"/></a>', 'multivendorx' ),
+                    'label'              => __( 'Stripe client ID', 'dc-woocommerce-multi-vendor' ),
+                    'placeholder'        => __( 'Enter Stripe Client ID', 'dc-woocommerce-multi-vendor' ),
+                    'settingDescription' => __( "Your application's unique identifier for Stripe Connect OAuth. Matches the selected Payment Mode.", 'dc-woocommerce-multi-vendor' ),
+                    'desc'               => __( 'Found in your Stripe Dashboard → Developer → API keys / Connect settings.<br/><a href="https://docs.stripe.com/connect/oauth-reference" class="link-item" target="blank">Stripe Connect OAuth reference <i class="adminfont-external"/></a>', 'dc-woocommerce-multi-vendor' ),
                     'dependent'          => array(
                         'key'   => 'payment_mode',
                         'set'   => true,
@@ -105,10 +105,10 @@ class StripeConnect {
                 array(
                     'key'                => 'test_secret_key',
                     'type'               => 'password',
-                    'label'              => __( 'Secret key', 'multivendorx' ),
-                    'placeholder'        => __( 'Enter secret key ', 'multivendorx' ),
-                    'settingDescription' => __( 'Private key used to authenticate server-to-Stripe requests.', 'multivendorx' ),
-                    'desc'               => __( 'Never expose publicly. <br/><a href="https://docs.stripe.com/keys/" class="link-item" target="blank">Stripe API keys documentation <i class="adminfont-external"/></a>', 'multivendorx' ),
+                    'label'              => __( 'Secret key', 'dc-woocommerce-multi-vendor' ),
+                    'placeholder'        => __( 'Enter secret key ', 'dc-woocommerce-multi-vendor' ),
+                    'settingDescription' => __( 'Private key used to authenticate server-to-Stripe requests.', 'dc-woocommerce-multi-vendor' ),
+                    'desc'               => __( 'Never expose publicly. <br/><a href="https://docs.stripe.com/keys/" class="link-item" target="blank">Stripe API keys documentation <i class="adminfont-external"/></a>', 'dc-woocommerce-multi-vendor' ),
                     'dependent'          => array(
                         'key'   => 'payment_mode',
                         'set'   => true,
@@ -118,8 +118,8 @@ class StripeConnect {
                 array(
                     'key'         => 'live_secret_key',
                     'type'        => 'password',
-                    'label'       => __( 'Secret key', 'multivendorx' ),
-                    'placeholder' => __( 'Enter secret key', 'multivendorx' ),
+                    'label'       => __( 'Secret key', 'dc-woocommerce-multi-vendor' ),
+                    'placeholder' => __( 'Enter secret key', 'dc-woocommerce-multi-vendor' ),
                     'dependent'   => array(
                         'key'   => 'payment_mode',
                         'set'   => true,
@@ -129,9 +129,9 @@ class StripeConnect {
                 array(
                     'key'                => 'redirect_url',
                     'type'               => 'copy-to-clipboard',
-                    'label'              => __( 'Redirect url', 'multivendorx' ),
+                    'label'              => __( 'Redirect url', 'dc-woocommerce-multi-vendor' ),
                     'text'               => $redirect_url,
-                    'settingDescription' => __( 'URL Stripe uses to return sellers after OAuth approval. Must match the Stripe app settings.', 'multivendorx' ),
+                    'settingDescription' => __( 'URL Stripe uses to return sellers after OAuth approval. Must match the Stripe app settings.', 'dc-woocommerce-multi-vendor' ),
                     'desc'               => sprintf(
                         /* translators: %1$s: Stripe OAuth callback URL. */
                         __(
@@ -166,8 +166,8 @@ class StripeConnect {
 					'type'            => 'notice',
 					'message'         => sprintf(
 					/* translators: %s is the Stripe connection status */
-                        __( '<b>Stripe Status:</b> %s', 'multivendorx' ),
-                        $stripe_account_id ? __( 'Connected', 'multivendorx' ) : __( 'Not Connected', 'multivendorx' )
+                        __( '<b>Stripe Status:</b> %s', 'dc-woocommerce-multi-vendor' ),
+                        $stripe_account_id ? __( 'Connected', 'dc-woocommerce-multi-vendor' ) : __( 'Not Connected', 'dc-woocommerce-multi-vendor' )
 					),
 					'noticeType'      => $stripe_account_id ? 'success' : 'error',
 					'displayPosition' => 'inline-notice',
@@ -179,8 +179,8 @@ class StripeConnect {
                     $fields[] = array(
                         'type'         => 'button',
                         'key'          => 'disconnect_account',
-                        'label'        => __( 'Disconnect Stripe Account', 'multivendorx' ),
-                        'text'         => __( 'Disconnect', 'multivendorx' ),
+                        'label'        => __( 'Disconnect Stripe Account', 'dc-woocommerce-multi-vendor' ),
+                        'text'         => __( 'Disconnect', 'dc-woocommerce-multi-vendor' ),
                         'redirect_url' => apply_filters(
                             'multivendorx_stripe_disconnect_url',
                             add_query_arg(
@@ -195,8 +195,8 @@ class StripeConnect {
                     $fields[] = array(
                         'type'         => 'button',
                         'key'          => 'create_account',
-                        'label'        => __( 'Connect with Stripe', 'multivendorx' ),
-                        'text'         => __( 'Connect', 'multivendorx' ),
+                        'label'        => __( 'Connect with Stripe', 'dc-woocommerce-multi-vendor' ),
+                        'text'         => __( 'Connect', 'dc-woocommerce-multi-vendor' ),
                         'redirect_url' => apply_filters(
                             'multivendorx_stripe_connect_url',
                             add_query_arg(
@@ -212,7 +212,7 @@ class StripeConnect {
 
             return array(
                 'id'     => $this->get_id(),
-                'label'  => __( 'Stripe Connect', 'multivendorx' ),
+                'label'  => __( 'Stripe Connect', 'dc-woocommerce-multi-vendor' ),
                 'fields' => $fields,
             );
         }

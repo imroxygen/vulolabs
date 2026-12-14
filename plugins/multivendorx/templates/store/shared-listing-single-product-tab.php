@@ -22,8 +22,8 @@ $product_ids = $args['product_ids'];
 <table class="woocommerce-table shop_table more-offers-table">
     <thead>
         <tr>
-            <th><?php esc_html_e( 'Store', 'multivendorx' ); ?></th>
-            <th><?php esc_html_e( 'Price', 'multivendorx' ); ?></th>
+            <th><?php esc_html_e( 'Store', 'dc-woocommerce-multi-vendor' ); ?></th>
+            <th><?php esc_html_e( 'Price', 'dc-woocommerce-multi-vendor' ); ?></th>
             <th></th>
         </tr>
     </thead>
@@ -45,7 +45,7 @@ $product_ids = $args['product_ids'];
             ?>
             <tr>
                 <td>
-                    <?php echo esc_html( $store->get( 'name' ) ?? __( 'Admin', 'multivendorx' ) ); ?>
+                    <?php echo esc_html( $store->get( 'name' ) ?? __( 'Admin', 'dc-woocommerce-multi-vendor' ) ); ?>
 
                     <div class="reviews-wrapper">
                         <?php for ( $i = 0; $i < 5; $i++ ) : ?>
@@ -68,7 +68,7 @@ $product_ids = $args['product_ids'];
                 <td>
                     <?php woocommerce_template_loop_add_to_cart( array( 'product' => $product ) ); ?>
                     <a href="<?php echo esc_url( get_permalink( $product_id ) ); ?>" class="button">
-                        <?php esc_html_e( 'Details', 'multivendorx' ); ?>
+                        <?php esc_html_e( 'Details', 'dc-woocommerce-multi-vendor' ); ?>
                     </a>
                 </td>
             </tr>

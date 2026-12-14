@@ -68,68 +68,68 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 	if (available > 0 && minimum > available) {
 		balanceHint = sprintf(
 			/* translators: %s: minimum payout amount, e.g. "$50.00". */
-			__('Below the %s payout minimum.', 'multivendorx'),
+			__('Below the %s payout minimum.', 'dc-woocommerce-multi-vendor'),
 			formatCurrency(minimum)
 		);
 	} else if (available > 0) {
-		balanceHint = __('Ready to pay out to this store.', 'multivendorx');
+		balanceHint = __('Ready to pay out to this store.', 'dc-woocommerce-multi-vendor');
 	}
 
 	const stats = [
 		{
 			icon: 'clock',
-			label: __('Clearing', 'multivendorx'),
+			label: __('Clearing', 'dc-woocommerce-multi-vendor'),
 			value: formatCurrency(clearing),
 			isEmpty: clearing <= 0,
 			hint: wallet.payment_schedules
 				? sprintf(
 						/* translators: %s: payout schedule, e.g. "weekly". */
-						__('Released to the balance %s', 'multivendorx'),
+						__('Released to the balance %s', 'dc-woocommerce-multi-vendor'),
 						wallet.payment_schedules
 					)
-				: __('Released to the balance every hour', 'multivendorx'),
+				: __('Released to the balance every hour', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			icon: 'lock',
-			label: __('Reserve', 'multivendorx'),
+			label: __('Reserve', 'dc-woocommerce-multi-vendor'),
 			value: reserve > 0 ? formatCurrency(reserve) : '—',
 			isEmpty: reserve <= 0,
 			hint:
 				reserve > 0
-					? __('Held back from every payout', 'multivendorx')
-					: __('No reserve is held back', 'multivendorx'),
+					? __('Held back from every payout', 'dc-woocommerce-multi-vendor')
+					: __('No reserve is held back', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			icon: 'wallet-open',
-			label: __('Payout minimum', 'multivendorx'),
+			label: __('Payout minimum', 'dc-woocommerce-multi-vendor'),
 			value: minimum > 0 ? formatCurrency(minimum) : '—',
 			isEmpty: minimum <= 0,
 			hint:
 				minimum > 0
-					? __('Smallest amount the store can withdraw', 'multivendorx')
-					: __('Any amount can be paid out', 'multivendorx'),
+					? __('Smallest amount the store can withdraw', 'dc-woocommerce-multi-vendor')
+					: __('Any amount can be paid out', 'dc-woocommerce-multi-vendor'),
 		},
 		freeWithdrawals > 0
 			? {
 					icon: 'bank-payment',
-					label: __('Free withdrawals left', 'multivendorx'),
+					label: __('Free withdrawals left', 'dc-woocommerce-multi-vendor'),
 					value: sprintf(
 						/* translators: 1: free withdrawals left, 2: free withdrawals allowed. */
-						__('%1$d of %2$d', 'multivendorx'),
+						__('%1$d of %2$d', 'dc-woocommerce-multi-vendor'),
 						freeLeft,
 						freeWithdrawals
 					),
 					isEmpty: false,
 					hint: sprintf(
 						/* translators: 1: fee percentage, 2: fixed fee amount. */
-						__('Then %1$s%% + %2$s per withdrawal', 'multivendorx'),
+						__('Then %1$s%% + %2$s per withdrawal', 'dc-woocommerce-multi-vendor'),
 						Number(withdrawalRule?.withdrawal_percentage) || 0,
 						formatCurrency(Number(withdrawalRule?.withdrawal_fixed) || 0)
 					),
 				}
 			: {
 					icon: 'calendar',
-					label: __('Last payout', 'multivendorx'),
+					label: __('Last payout', 'dc-woocommerce-multi-vendor'),
 					value: lastPayout
 						? formatCurrency(Math.abs(Number(lastPayout.debit) || 0))
 						: '—',
@@ -141,7 +141,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 							]
 								.filter(Boolean)
 								.join(' · ')
-						: __('No payouts to this store yet', 'multivendorx'),
+						: __('No payouts to this store yet', 'dc-woocommerce-multi-vendor'),
 				},
 	];
 
@@ -153,7 +153,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 				</span>
 				<div className="mvx-wallet-hero-text">
 					<span className="mvx-wallet-label">
-						{__('Available to pay out', 'multivendorx')}
+						{__('Available to pay out', 'dc-woocommerce-multi-vendor')}
 					</span>
 					<strong className="mvx-wallet-amount">
 						{isLoading ? (
@@ -173,7 +173,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 					disabled={isLoading || available <= 0}
 				>
 					<i className="adminfont-wallet" aria-hidden="true" />
-					{__('Pay out store', 'multivendorx')}
+					{__('Pay out store', 'dc-woocommerce-multi-vendor')}
 				</button>
 			</div>
 
@@ -201,7 +201,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 					<i className="adminfont-calendar" aria-hidden="true" />
 					{sprintf(
 						/* translators: 1: last payout amount, 2: its date. */
-						__('Last payout: %1$s on %2$s', 'multivendorx'),
+						__('Last payout: %1$s on %2$s', 'dc-woocommerce-multi-vendor'),
 						formatCurrency(Math.abs(Number(lastPayout.debit) || 0)),
 						formatDate(lastPayout.created_at)
 					)}

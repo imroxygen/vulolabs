@@ -61,11 +61,11 @@ class Roles {
      */
     public static function multivendorx_get_roles() {
         $custom_roles = array(
-            'store_owner'      => __( 'Store Owner', 'multivendorx' ),
-            'store_manager'    => __( 'Store Manager', 'multivendorx' ),
-            'product_manager'  => __( 'Product Manager', 'multivendorx' ),
-            'customer_support' => __( 'Customer Support', 'multivendorx' ),
-            'order_assistant'  => __( 'Order Assistant', 'multivendorx' ),
+            'store_owner'      => __( 'Store Owner', 'dc-woocommerce-multi-vendor' ),
+            'store_manager'    => __( 'Store Manager', 'dc-woocommerce-multi-vendor' ),
+            'product_manager'  => __( 'Product Manager', 'dc-woocommerce-multi-vendor' ),
+            'customer_support' => __( 'Customer Support', 'dc-woocommerce-multi-vendor' ),
+            'order_assistant'  => __( 'Order Assistant', 'dc-woocommerce-multi-vendor' ),
         );
         return $custom_roles;
     }

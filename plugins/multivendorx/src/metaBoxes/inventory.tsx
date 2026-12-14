@@ -19,7 +19,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 
 	return (
 		<CardComponent
-			title={__('Stock & inventory', 'multivendorx')}
+			title={__('Stock & inventory', 'dc-woocommerce-multi-vendor')}
 			titleIcon="out-of-stock"
 			desc={__(
 				"Track your available quantity and let customers know what's in stock.",
@@ -28,7 +28,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 			action={
 				<>
 					<div className="field-wrapper">
-						{__('Stock management', 'multivendorx')}
+						{__('Stock management', 'dc-woocommerce-multi-vendor')}
 						<MultiCheckboxInput
 							value={product.manage_stock ? ['manage_stock'] : []}
 							look='toggle'
@@ -51,7 +51,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 			<FormGroupWrapperComponent>
 				<FormGroupComponent
 					cols={6}
-					label={__('SKU', 'multivendorx')}
+					label={__('SKU', 'dc-woocommerce-multi-vendor')}
 					desc={__(
 						'Used to identify this product in your inventory.',
 						'multivendorx'
@@ -65,7 +65,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 				</FormGroupComponent>
 				<FormGroupComponent
 					cols={6}
-					label={__('GTIN, UPC, EAN, or ISBN', 'multivendorx')}
+					label={__('GTIN, UPC, EAN, or ISBN', 'dc-woocommerce-multi-vendor')}
 					desc={__(
 						'Enter the product identifier (GTIN, UPC, EAN, or ISBN).',
 						'multivendorx'
@@ -83,7 +83,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 				{!product.manage_stock && (
 					<FormGroupComponent
 						cols={6}
-						label={__('Stock Status', 'multivendorx')}
+						label={__('Stock Status', 'dc-woocommerce-multi-vendor')}
 					>
 						<SelectInput
 							name="stock_status"
@@ -99,7 +99,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 					<>
 						<FormGroupComponent
 							cols={6}
-							label={__('Quantity', 'multivendorx')}
+							label={__('Quantity', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextInput
 								name="stock"
@@ -111,7 +111,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 						</FormGroupComponent>
 						<FormGroupComponent
 							cols={6}
-							label={__('Allow backorders?', 'multivendorx')}
+							label={__('Allow backorders?', 'dc-woocommerce-multi-vendor')}
 						>
 							<SelectInput
 								name="backorders"
@@ -124,7 +124,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 						</FormGroupComponent>
 						<FormGroupComponent
 							cols={6}
-							label={__('Low stock threshold', 'multivendorx')}
+							label={__('Low stock threshold', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextInput
 								name="low_stock_amount"

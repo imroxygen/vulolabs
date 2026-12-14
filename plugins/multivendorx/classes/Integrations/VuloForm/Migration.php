@@ -96,10 +96,10 @@ class Migration {
         if ( $old_fields ) {
             $schema  = self::schema_from_old_fields(
                 $old_fields,
-                __( 'Register your store', 'multivendorx' ),
+                __( 'Register your store', 'dc-woocommerce-multi-vendor' ),
                 array( Templates::locked_login_field() )
             );
-            $form_id = (int) VuloForm()->forms->create( __( 'Store registration form', 'multivendorx' ), $schema, 'published' );
+            $form_id = (int) VuloForm()->forms->create( __( 'Store registration form', 'dc-woocommerce-multi-vendor' ), $schema, 'published' );
         } else {
             $form_id = self::create_default_form();
         }

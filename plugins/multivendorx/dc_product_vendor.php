@@ -11,7 +11,7 @@
  * WC requires at least: 8.2.0
  * WC tested up to: 11.3.1
  *
- * Text Domain: multivendorx
+ * Text Domain: dc-woocommerce-multi-vendor
  * Requires Plugins: woocommerce
  * Domain Path: /languages/
  *

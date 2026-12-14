@@ -37,37 +37,37 @@ class Admin {
         register_post_status(
             'wc-refund-requested',
             array(
-				'label'                     => _x( 'Refund Requested', 'Order status', 'multivendorx' ),
+				'label'                     => _x( 'Refund Requested', 'Order status', 'dc-woocommerce-multi-vendor' ),
 				'public'                    => true,
 				'exclude_from_search'       => false,
 				'show_in_admin_all_list'    => true,
 				'show_in_admin_status_list' => true,
                 // translators: %s: Number of orders with the "Refund Requested" status.
-				'label_count'               => _n_noop( 'Refund Requested (%s)', 'Refund Requested (%s)', 'multivendorx' ),
+				'label_count'               => _n_noop( 'Refund Requested (%s)', 'Refund Requested (%s)', 'dc-woocommerce-multi-vendor' ),
             )
         );
         register_post_status(
             'wc-refund-accepted',
             array(
-                'label'                     => _x( 'Refund Accepted', 'Order status', 'multivendorx' ),
+                'label'                     => _x( 'Refund Accepted', 'Order status', 'dc-woocommerce-multi-vendor' ),
                 'public'                    => true,
                 'exclude_from_search'       => false,
                 'show_in_admin_all_list'    => true,
                 'show_in_admin_status_list' => true,
                 // translators: %s: Number of orders with the "Refund Accepted" status.
-                'label_count'               => _n_noop( 'Refund Accepted (%s)', 'Refund Accepted (%s)', 'multivendorx' ),
+                'label_count'               => _n_noop( 'Refund Accepted (%s)', 'Refund Accepted (%s)', 'dc-woocommerce-multi-vendor' ),
             )
         );
         register_post_status(
             'wc-refund-rejected',
             array(
-                'label'                     => _x( 'Refund Rejected', 'Order status', 'multivendorx' ),
+                'label'                     => _x( 'Refund Rejected', 'Order status', 'dc-woocommerce-multi-vendor' ),
                 'public'                    => true,
                 'exclude_from_search'       => false,
                 'show_in_admin_all_list'    => true,
                 'show_in_admin_status_list' => true,
                 // translators: %s: Number of orders with the "Refund Rejected" status.
-                'label_count'               => _n_noop( 'Refund Rejected (%s)', 'Refund Rejected (%s)', 'multivendorx' ),
+                'label_count'               => _n_noop( 'Refund Rejected (%s)', 'Refund Rejected (%s)', 'dc-woocommerce-multi-vendor' ),
             )
         );
     }
@@ -85,9 +85,9 @@ class Admin {
             $new_statuses[ $key ] = $label;
 
             if ( 'wc-on-hold' === $key ) {
-                $new_statuses['wc-refund-requested'] = _x( 'Refund Requested', 'Order status', 'multivendorx' );
-                $new_statuses['wc-refund-accepted']  = _x( 'Refund Accepted', 'Order status', 'multivendorx' );
-                $new_statuses['wc-refund-rejected']  = _x( 'Refund Rejected', 'Order status', 'multivendorx' );
+                $new_statuses['wc-refund-requested'] = _x( 'Refund Requested', 'Order status', 'dc-woocommerce-multi-vendor' );
+                $new_statuses['wc-refund-accepted']  = _x( 'Refund Accepted', 'Order status', 'dc-woocommerce-multi-vendor' );
+                $new_statuses['wc-refund-rejected']  = _x( 'Refund Rejected', 'Order status', 'dc-woocommerce-multi-vendor' );
             }
         }
 
@@ -128,12 +128,12 @@ class Admin {
                 $order_status  = '';
                 $refund_status = sanitize_text_field( filter_input( INPUT_POST, 'refund_order_customer', FILTER_DEFAULT ) );
                 if ( 'refund_accept' === $refund_status ) {
-                    $order_status = __( 'accepted', 'multivendorx' );
+                    $order_status = __( 'accepted', 'dc-woocommerce-multi-vendor' );
                 } elseif ( 'refund_reject' === $refund_status ) {
-                    $order_status = __( 'rejected', 'multivendorx' );
+                    $order_status = __( 'rejected', 'dc-woocommerce-multi-vendor' );
                 }
                 // Comment note for suborder.
-                $comment_id = $order->add_order_note( __( 'Site admin ', 'multivendorx' ) . $order_status . __( ' refund request for order #', 'multivendorx' ) . $order_id . ' .' );
+                $comment_id = $order->add_order_note( __( 'Site admin ', 'dc-woocommerce-multi-vendor' ) . $order_status . __( ' refund request for order #', 'dc-woocommerce-multi-vendor' ) . $order_id . ' .' );
                 // user info.
                 $user_info = get_userdata( MultiVendorX()->current_user_id );
                 wp_update_comment(
@@ -147,7 +147,7 @@ class Admin {
                 // Comment note for parent order.
                 $parent_order_id   = $order->get_parent_id();
                 $parent_order      = wc_get_order( $parent_order_id );
-                $comment_id_parent = $parent_order->add_order_note( __( 'Site admin ', 'multivendorx' ) . $order_status . __( ' refund request for order #', 'multivendorx' ) . $order_id . '.' );
+                $comment_id_parent = $parent_order->add_order_note( __( 'Site admin ', 'dc-woocommerce-multi-vendor' ) . $order_status . __( ' refund request for order #', 'dc-woocommerce-multi-vendor' ) . $order_id . '.' );
                 wp_update_comment(
                     array(
 						'comment_ID'           => $comment_id_parent,

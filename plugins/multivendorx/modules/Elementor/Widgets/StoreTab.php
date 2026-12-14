@@ -35,7 +35,7 @@ class StoreTab extends Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Tabs', 'multivendorx' );
+		return __( 'Store Tabs', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**
@@ -114,9 +114,9 @@ class StoreTab extends Widget_Base {
 				<div class="product">
 					<div class="woocommerce-tabs wc-tabs-wrapper site-main">
 						<ul class="tabs wc-tabs">
-							<li class="active"><?php esc_html_e( 'Products', 'multivendorx' ); ?></li>
-							<li><?php esc_html_e( 'Policy', 'multivendorx' ); ?></li>
-							<li><?php esc_html_e( 'Reviews', 'multivendorx' ); ?></li>
+							<li class="active"><?php esc_html_e( 'Products', 'dc-woocommerce-multi-vendor' ); ?></li>
+							<li><?php esc_html_e( 'Policy', 'dc-woocommerce-multi-vendor' ); ?></li>
+							<li><?php esc_html_e( 'Reviews', 'dc-woocommerce-multi-vendor' ); ?></li>
 						</ul>
 						<div class="panel entry-content wc-tab">
 							<?php

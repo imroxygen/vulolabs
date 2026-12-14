@@ -92,11 +92,11 @@ export const KnowledgeBase: React.FC = () => {
 		const errors: { [key: string]: string } = {};
 
 		if (!formData.title.trim()) {
-			errors.title = __('Title is required', 'multivendorx');
+			errors.title = __('Title is required', 'dc-woocommerce-multi-vendor');
 		}
 
 		if (!formData.content.trim()) {
-			errors.content = __('Content is required', 'multivendorx');
+			errors.content = __('Content is required', 'dc-woocommerce-multi-vendor');
 		}
 
 		setValidationErrors(errors);
@@ -142,7 +142,7 @@ export const KnowledgeBase: React.FC = () => {
 			})
 			.catch(() => {
 				console.error(
-					__('Failed to perform bulk action', 'multivendorx')
+					__('Failed to perform bulk action', 'dc-woocommerce-multi-vendor')
 				);
 			});
 	};
@@ -162,7 +162,7 @@ export const KnowledgeBase: React.FC = () => {
 				setAddEntry(true);
 			})
 			.catch(() => {
-				console.error(__('Failed to load entry', 'multivendorx'));
+				console.error(__('Failed to load entry', 'dc-woocommerce-multi-vendor'));
 			});
 	};
 
@@ -197,14 +197,14 @@ export const KnowledgeBase: React.FC = () => {
 				setSubmitting(false);
 			})
 			.catch(() => {
-				console.error(__('Failed to save entry', 'multivendorx'));
+				console.error(__('Failed to save entry', 'dc-woocommerce-multi-vendor'));
 				setSubmitting(false);
 			});
 	};
 
 	const headers = {
 		title: {
-			label: __('Name your article', 'multivendorx'),
+			label: __('Name your article', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -212,15 +212,15 @@ export const KnowledgeBase: React.FC = () => {
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Edit', 'multivendorx'),
+					label: __('Edit', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row) => handleEdit(row.id),
 				},
 				{
-					label: __('Delete', 'multivendorx'),
+					label: __('Delete', 'dc-woocommerce-multi-vendor'),
 					icon: 'delete',
 					onClick: (row) => {
 						setSelectedKb({ id: row.id });
@@ -284,26 +284,26 @@ export const KnowledgeBase: React.FC = () => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'publish',
-						label: __('Published', 'multivendorx'),
+						label: __('Published', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-publish']) ||
 							0,
 					},
 					{
 						value: 'pending',
-						label: __('Pending', 'multivendorx'),
+						label: __('Pending', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-pending']) ||
 							0,
 					},
 					{
 						value: 'draft',
-						label: __('Draft', 'multivendorx'),
+						label: __('Draft', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-draft']) || 0,
 					},
@@ -323,15 +323,15 @@ export const KnowledgeBase: React.FC = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
 
 	const bulkActions = [
-		{ label: __('Published', 'multivendorx'), value: 'publish' },
-		{ label: __('Pending', 'multivendorx'), value: 'pending' },
-		{ label: __('Delete', 'multivendorx'), value: 'delete' },
+		{ label: __('Published', 'dc-woocommerce-multi-vendor'), value: 'publish' },
+		{ label: __('Pending', 'dc-woocommerce-multi-vendor'), value: 'pending' },
+		{ label: __('Delete', 'dc-woocommerce-multi-vendor'), value: 'delete' },
 	];
 	const sampleRowsData = SAMPLE_ARTICLES;
 	const { props: gatedProps, hasNoRecords } = useNoRecordsYet({
@@ -351,7 +351,7 @@ export const KnowledgeBase: React.FC = () => {
 			>
 				<Popup
 					confirmMode
-					title={__('Delete Knowledge Base', 'multivendorx')}
+					title={__('Delete Knowledge Base', 'dc-woocommerce-multi-vendor')}
 					confirmMessage={
 						selectedKb
 							? __(
@@ -360,8 +360,8 @@ export const KnowledgeBase: React.FC = () => {
 								)
 							: ''
 					}
-					confirmYesText={__('Delete', 'multivendorx')}
-					confirmNoText={__('Cancel', 'multivendorx')}
+					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);
@@ -372,14 +372,14 @@ export const KnowledgeBase: React.FC = () => {
 
 			<NavigatorHeaderComponent
 				headerIcon="knowledgebase"
-				headerTitle={__('Knowledge Base', 'multivendorx')}
+				headerTitle={__('Knowledge Base', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Build your knowledge base: add new guides or manage existing ones in one place.',
 					'multivendorx'
 				)}
 				buttons={[
 					{
-						label: __('Add New', 'multivendorx'),
+						label: __('Add New', 'dc-woocommerce-multi-vendor'),
 						icon: 'plus',
 						onClick: () => {
 							setValidationErrors({});
@@ -400,8 +400,8 @@ export const KnowledgeBase: React.FC = () => {
 					header={{
 						icon: 'knowledgebase',
 						title: editId
-							? __('Edit Knowledgebase', 'multivendorx')
-							: __('Add Knowledgebase', 'multivendorx'),
+							? __('Edit Knowledgebase', 'dc-woocommerce-multi-vendor')
+							: __('Add Knowledgebase', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Write and publish a new knowledge base article to help stores navigate their dashboard.',
 							'multivendorx'
@@ -412,13 +412,13 @@ export const KnowledgeBase: React.FC = () => {
 							buttons={[
 								{
 									icon: 'close',
-									text: __('Cancel', 'multivendorx'),
+									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 									color: 'red',
 									onClick: handleCloseForm,
 								},
 								{
 									icon: 'save',
-									text: __('Save', 'multivendorx'),
+									text: __('Save', 'dc-woocommerce-multi-vendor'),
 									onClick: () =>
 										handleSubmit(
 											formData.status || 'draft'
@@ -431,7 +431,7 @@ export const KnowledgeBase: React.FC = () => {
 					<>
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Title', 'multivendorx')}
+								label={__('Title', 'dc-woocommerce-multi-vendor')}
 								htmlFor="Title"
 							>
 								<TextInput
@@ -447,7 +447,7 @@ export const KnowledgeBase: React.FC = () => {
 								/>
 							</FormGroupComponent>
 							<FormGroupComponent
-								label={__('Content', 'multivendorx')}
+								label={__('Content', 'dc-woocommerce-multi-vendor')}
 								htmlFor="Content"
 							>
 								<TextAreaInput
@@ -469,7 +469,7 @@ export const KnowledgeBase: React.FC = () => {
 								/>
 							</FormGroupComponent>
 							<FormGroupComponent
-								label={__('Status', 'multivendorx')}
+								label={__('Status', 'dc-woocommerce-multi-vendor')}
 								htmlFor="status"
 							>
 								<ToggleInput
@@ -493,7 +493,7 @@ export const KnowledgeBase: React.FC = () => {
 										{
 											key: 'draft',
 											value: 'draft',
-											label: __('Draft', 'multivendorx'),
+											label: __('Draft', 'dc-woocommerce-multi-vendor'),
 										},
 									]}
 									value={formData.status}
@@ -510,7 +510,7 @@ export const KnowledgeBase: React.FC = () => {
 				<ColumnComponent>
 					<ListGate
 						feature={{
-							title: __('Knowledgebase', 'multivendorx'),
+							title: __('Knowledgebase', 'dc-woocommerce-multi-vendor'),
 							description: '',
 							icon: 'knowledgebase',
 						}}
@@ -536,16 +536,16 @@ export const KnowledgeBase: React.FC = () => {
 											'Published',
 											'multivendorx'
 										),
-										pending: __('Pending', 'multivendorx'),
-										draft: __('Draft', 'multivendorx'),
+										pending: __('Pending', 'dc-woocommerce-multi-vendor'),
+										draft: __('Draft', 'dc-woocommerce-multi-vendor'),
 									},
-									__('All', 'multivendorx')
+									__('All', 'dc-woocommerce-multi-vendor')
 								)}
 							/>
 						}
 						isEmpty={hasNoRecords}
 						empty={{
-							heading: __('No articles yet', 'multivendorx'),
+							heading: __('No articles yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Write guides and how-tos for your stores. They read them from their store dashboard.',
 								'multivendorx'
@@ -560,7 +560,7 @@ export const KnowledgeBase: React.FC = () => {
 											setAddEntry(true);
 										}}
 									>
-										{__('Add an article', 'multivendorx')}
+										{__('Add an article', 'dc-woocommerce-multi-vendor')}
 									</button>
 								</>
 							),

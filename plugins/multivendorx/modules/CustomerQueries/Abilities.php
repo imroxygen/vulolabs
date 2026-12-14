@@ -37,19 +37,19 @@ class Abilities {
         wp_register_ability(
             'multivendorx/get-customer-questions',
             array(
-                'label'               => __( 'Get Customer Questions', 'multivendorx' ),
-                'description'         => __( 'Customer questions for a specific store, or every store when store_id is omitted.', 'multivendorx' ),
+                'label'               => __( 'Get Customer Questions', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Customer questions for a specific store, or every store when store_id is omitted.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'       => 'object',
                     'properties' => array(
                         'store_id' => array(
                             'type'        => 'integer',
-                            'description' => __( 'Store ID. Omit for every store (admin only).', 'multivendorx' ),
+                            'description' => __( 'Store ID. Omit for every store (admin only).', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'status'   => array(
                             'type'        => 'string',
-                            'description' => __( 'Filter by answer status.', 'multivendorx' ),
+                            'description' => __( 'Filter by answer status.', 'dc-woocommerce-multi-vendor' ),
                             'enum'        => array( 'has_answer', 'no_answer' ),
                         ),
                     ),
@@ -66,19 +66,19 @@ class Abilities {
         wp_register_ability(
             'multivendorx/answer-customer-question',
             array(
-                'label'               => __( 'Answer Customer Question', 'multivendorx' ),
-                'description'         => __( 'Answer a customer\'s product question.', 'multivendorx' ),
+                'label'               => __( 'Answer Customer Question', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Answer a customer\'s product question.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'                 => 'object',
                     'properties'           => array(
                         'id'          => array(
                             'type'        => 'integer',
-                            'description' => __( 'Question ID.', 'multivendorx' ),
+                            'description' => __( 'Question ID.', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'answer_text' => array(
                             'type'        => 'string',
-                            'description' => __( 'Answer text.', 'multivendorx' ),
+                            'description' => __( 'Answer text.', 'dc-woocommerce-multi-vendor' ),
                         ),
                     ),
                     'required'             => array( 'id', 'answer_text' ),
@@ -128,7 +128,7 @@ class Abilities {
         $id = (int) $input['id'];
 
         if ( ! reset( Util::query_questions( array( 'id' => $id ) ) ) ) {
-            return new \WP_Error( 'multivendorx_question_not_found', __( 'Question not found.', 'multivendorx' ) );
+            return new \WP_Error( 'multivendorx_question_not_found', __( 'Question not found.', 'dc-woocommerce-multi-vendor' ) );
         }
 
         return (bool) Util::update_question(

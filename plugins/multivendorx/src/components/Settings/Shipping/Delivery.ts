@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'delivery',
 	priority: 2,
-	headerTitle: __('Delivery', 'multivendorx'),
+	headerTitle: __('Delivery', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Define the steps orders follow from purchase to completion. Set what customers see in tracking and choose whether orders complete automatically or after customer confirmation.',
 		'multivendorx'
@@ -16,7 +16,7 @@ export default {
 			type: 'expandable-panel',
 			proSetting: true,
 			moduleEnabled: 'store-shipping',
-			label: __('Delivery progress stages', 'multivendorx'),
+			label: __('Delivery progress stages', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Steps customers see as their order moves toward delivery. These stages show up in order tracking so customers know where their package is.',
 				'multivendorx'
@@ -54,7 +54,7 @@ export default {
 		{
 			key: 'order-completion-rules',
 			type: 'choice-toggle',
-			label: __('When orders are marked complete', 'multivendorx'),
+			label: __('When orders are marked complete', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Specifies how orders are finalized and transitioned from Delivered to Completed after the package has reached the customer',
 				'multivendorx'
@@ -67,12 +67,12 @@ export default {
 			options: [
 				{
 					key: 'north_america',
-					label: __('Auto complete on delivery', 'multivendorx'),
+					label: __('Auto complete on delivery', 'dc-woocommerce-multi-vendor'),
 					value: 'zone_wise',
 				},
 				{
 					key: 'country_wise',
-					label: __('Customer confirm delivery', 'multivendorx'),
+					label: __('Customer confirm delivery', 'dc-woocommerce-multi-vendor'),
 					value: 'country_wise',
 				},
 			],

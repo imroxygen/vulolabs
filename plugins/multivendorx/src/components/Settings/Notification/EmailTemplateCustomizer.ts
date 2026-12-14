@@ -4,7 +4,7 @@ import { salesReport } from '../../../assets/template/emailTemplate/salesReport'
 export default {
 	id: 'email-template-customizer',
 	priority: 3,
-	headerTitle: __('Email Template Customizer', 'multivendorx'),
+	headerTitle: __('Email Template Customizer', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Edit and manage individual email templates used across the marketplace.',
 		'multivendorx'

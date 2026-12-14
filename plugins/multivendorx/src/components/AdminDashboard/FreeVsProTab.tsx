@@ -35,7 +35,7 @@ const pro = (name: string, note?: string): Feature => ({
 const needs = (plugin: string) =>
 	sprintf(
 		/* translators: %s: name of another WordPress plugin, e.g. "WooCommerce Bookings". */
-		__('Needs %s', 'multivendorx'),
+		__('Needs %s', 'dc-woocommerce-multi-vendor'),
 		plugin
 	);
 
@@ -46,24 +46,24 @@ const needs = (plugin: string) =>
  */
 const sections: Section[] = [
 	{
-		title: __('Run your marketplace', 'multivendorx'),
+		title: __('Run your marketplace', 'dc-woocommerce-multi-vendor'),
 		features: [
 			free(
-				__('Store dashboard for sellers on your site', 'multivendorx')
+				__('Store dashboard for sellers on your site', 'dc-woocommerce-multi-vendor')
 			),
-			free(__('Store sign-up form you can customize', 'multivendorx')),
+			free(__('Store sign-up form you can customize', 'dc-woocommerce-multi-vendor')),
 			free(
 				__(
 					'Approve new stores, products and coupons before they go live',
 					'multivendorx'
 				)
 			),
-			free(__('Orders split by store automatically', 'multivendorx')),
-			free(__('Marketplace reports for admin', 'multivendorx')),
-			free(__('Announcements to all stores', 'multivendorx')),
-			free(__('Knowledgebase articles for stores', 'multivendorx')),
+			free(__('Orders split by store automatically', 'dc-woocommerce-multi-vendor')),
+			free(__('Marketplace reports for admin', 'dc-woocommerce-multi-vendor')),
+			free(__('Announcements to all stores', 'dc-woocommerce-multi-vendor')),
+			free(__('Knowledgebase articles for stores', 'dc-woocommerce-multi-vendor')),
 			free(
-				__('Compliance checks on stores and listings', 'multivendorx')
+				__('Compliance checks on stores and listings', 'dc-woocommerce-multi-vendor')
 			),
 			free(
 				__(
@@ -86,28 +86,28 @@ const sections: Section[] = [
 		],
 	},
 	{
-		title: __('Products you can sell', 'multivendorx'),
+		title: __('Products you can sell', 'dc-woocommerce-multi-vendor'),
 		features: [
-			free(__('Simple products, physical or digital', 'multivendorx')),
+			free(__('Simple products, physical or digital', 'dc-woocommerce-multi-vendor')),
 			free(
 				__(
 					'One product sold by several stores (shared listing)',
 					'multivendorx'
 				)
 			),
-			free(__('Minimum and maximum order quantities', 'multivendorx')),
+			free(__('Minimum and maximum order quantities', 'dc-woocommerce-multi-vendor')),
 			free(
-				__('AI-written product descriptions and images', 'multivendorx')
+				__('AI-written product descriptions and images', 'dc-woocommerce-multi-vendor')
 			),
-			pro(__('Variable products', 'multivendorx')),
-			pro(__('Grouped products', 'multivendorx')),
-			pro(__('External and affiliate products', 'multivendorx')),
+			pro(__('Variable products', 'dc-woocommerce-multi-vendor')),
+			pro(__('Grouped products', 'dc-woocommerce-multi-vendor')),
+			pro(__('External and affiliate products', 'dc-woocommerce-multi-vendor')),
 			pro(
-				__('Product bundles', 'multivendorx'),
+				__('Product bundles', 'dc-woocommerce-multi-vendor'),
 				needs('Product Bundles')
 			),
 			pro(
-				__('Gift cards', 'multivendorx'),
+				__('Gift cards', 'dc-woocommerce-multi-vendor'),
 				needs('YITH WooCommerce Gift Cards')
 			),
 			pro(
@@ -118,71 +118,71 @@ const sections: Section[] = [
 				needs('Product Add-Ons')
 			),
 			pro(
-				__('Custom product fields', 'multivendorx'),
+				__('Custom product fields', 'dc-woocommerce-multi-vendor'),
 				needs('Advanced Custom Fields')
 			),
 		],
 	},
 	{
-		title: __('Marketplace types', 'multivendorx'),
+		title: __('Marketplace types', 'dc-woocommerce-multi-vendor'),
 		features: [
 			pro(
-				__('Bookings for services and equipment', 'multivendorx'),
+				__('Bookings for services and equipment', 'dc-woocommerce-multi-vendor'),
 				needs('WooCommerce Bookings')
 			),
 			pro(
-				__('Appointments', 'multivendorx'),
+				__('Appointments', 'dc-woocommerce-multi-vendor'),
 				needs('WooCommerce Appointments')
 			),
 			pro(
-				__('Accommodation and overnight stays', 'multivendorx'),
+				__('Accommodation and overnight stays', 'dc-woocommerce-multi-vendor'),
 				needs('WooCommerce Accommodation Bookings')
 			),
 			pro(
-				__('Rentals', 'multivendorx'),
+				__('Rentals', 'dc-woocommerce-multi-vendor'),
 				needs('RnB – WooCommerce Rental & Bookings')
 			),
-			pro(__('Subscription products', 'multivendorx')),
+			pro(__('Subscription products', 'dc-woocommerce-multi-vendor')),
 			pro(
-				__('Auctions', 'multivendorx'),
+				__('Auctions', 'dc-woocommerce-multi-vendor'),
 				needs('YITH WooCommerce Auctions')
 			),
 		],
 	},
 	{
-		title: __('Tools for stores', 'multivendorx'),
+		title: __('Tools for stores', 'dc-woocommerce-multi-vendor'),
 		features: [
 			free(
-				__('Store policies: returns, refunds, shipping', 'multivendorx')
+				__('Store policies: returns, refunds, shipping', 'dc-woocommerce-multi-vendor')
 			),
-			free(__('Store location on a map', 'multivendorx')),
+			free(__('Store location on a map', 'dc-woocommerce-multi-vendor')),
 			free(
 				__(
 					'Privacy controls to show or hide store details',
 					'multivendorx'
 				)
 			),
-			pro(__('Media library for each store', 'multivendorx')),
-			pro(__('Bulk import and export products with CSV', 'multivendorx')),
+			pro(__('Media library for each store', 'dc-woocommerce-multi-vendor')),
+			pro(__('Bulk import and export products with CSV', 'dc-woocommerce-multi-vendor')),
 			pro(
 				__(
 					'Stock management, low-stock alerts and waitlists',
 					'multivendorx'
 				)
 			),
-			pro(__('Opening hours shown on the store', 'multivendorx')),
+			pro(__('Opening hours shown on the store', 'dc-woocommerce-multi-vendor')),
 			pro(
-				__('Vacation mode, with a notice for customers', 'multivendorx')
+				__('Vacation mode, with a notice for customers', 'dc-woocommerce-multi-vendor')
 			),
-			pro(__('Staff accounts with role-based access', 'multivendorx')),
+			pro(__('Staff accounts with role-based access', 'dc-woocommerce-multi-vendor')),
 			pro(
-				__('Identity verification and a verified badge', 'multivendorx')
+				__('Identity verification and a verified badge', 'dc-woocommerce-multi-vendor')
 			),
-			pro(__('Store analytics, with Google Analytics', 'multivendorx')),
+			pro(__('Store analytics, with Google Analytics', 'dc-woocommerce-multi-vendor')),
 		],
 	},
 	{
-		title: __('Commissions and payouts', 'multivendorx'),
+		title: __('Commissions and payouts', 'dc-woocommerce-multi-vendor'),
 		features: [
 			free(
 				__(
@@ -214,7 +214,7 @@ const sections: Section[] = [
 					'multivendorx'
 				)
 			),
-			free(__('Pass payment gateway fees to stores', 'multivendorx')),
+			free(__('Pass payment gateway fees to stores', 'dc-woocommerce-multi-vendor')),
 			free(
 				__(
 					'Choose who pays for coupons: marketplace or store',
@@ -233,7 +233,7 @@ const sections: Section[] = [
 					'multivendorx'
 				)
 			),
-			pro(__('Marketplace fees per order or per store', 'multivendorx')),
+			pro(__('Marketplace fees per order or per store', 'dc-woocommerce-multi-vendor')),
 			pro(
 				__(
 					'Share a commission with a facilitator or agent',
@@ -243,11 +243,11 @@ const sections: Section[] = [
 		],
 	},
 	{
-		title: __('Shipping and delivery', 'multivendorx'),
+		title: __('Shipping and delivery', 'dc-woocommerce-multi-vendor'),
 		features: [
-			free(__('Shipping by zone, country or distance', 'multivendorx')),
-			free(__('Shipment tracking with major carriers', 'multivendorx')),
-			free(__('Marketplace refunds', 'multivendorx')),
+			free(__('Shipping by zone, country or distance', 'dc-woocommerce-multi-vendor')),
+			free(__('Shipment tracking with major carriers', 'dc-woocommerce-multi-vendor')),
+			free(__('Marketplace refunds', 'dc-woocommerce-multi-vendor')),
 			pro(
 				__(
 					'Delivery stages: processing, shipped, delivered',
@@ -262,33 +262,33 @@ const sections: Section[] = [
 				needs('Table Rate Shipping')
 			),
 			pro(
-				__('Shipping rate per product', 'multivendorx'),
+				__('Shipping rate per product', 'dc-woocommerce-multi-vendor'),
 				needs('Per Product Shipping for WooCommerce')
 			),
-			pro(__('Invoices and packing slips', 'multivendorx')),
-			pro(__('Shipping labels with ShipStation', 'multivendorx')),
-			pro(__('Print on demand with Printful', 'multivendorx')),
+			pro(__('Invoices and packing slips', 'dc-woocommerce-multi-vendor')),
+			pro(__('Shipping labels with ShipStation', 'dc-woocommerce-multi-vendor')),
+			pro(__('Print on demand with Printful', 'dc-woocommerce-multi-vendor')),
 		],
 	},
 	{
-		title: __('Customer experience', 'multivendorx'),
+		title: __('Customer experience', 'dc-woocommerce-multi-vendor'),
 		features: [
-			free(__('Store ratings and reviews', 'multivendorx')),
-			free(__('Follow a store', 'multivendorx')),
-			free(__('Product questions and answers', 'multivendorx')),
-			free(__('Report a product or store', 'multivendorx')),
-			pro(__('Live chat between customers and stores', 'multivendorx')),
-			pro(__('Support tickets for each store', 'multivendorx')),
+			free(__('Store ratings and reviews', 'dc-woocommerce-multi-vendor')),
+			free(__('Follow a store', 'dc-woocommerce-multi-vendor')),
+			free(__('Product questions and answers', 'dc-woocommerce-multi-vendor')),
+			free(__('Report a product or store', 'dc-woocommerce-multi-vendor')),
+			pro(__('Live chat between customers and stores', 'dc-woocommerce-multi-vendor')),
+			pro(__('Support tickets for each store', 'dc-woocommerce-multi-vendor')),
 		],
 	},
 	{
-		title: __('Marketing and growth', 'multivendorx'),
+		title: __('Marketing and growth', 'dc-woocommerce-multi-vendor'),
 		features: [
 			pro(
-				__('SEO for stores and products', 'multivendorx'),
+				__('SEO for stores and products', 'dc-woocommerce-multi-vendor'),
 				needs('Yoast SEO or Rank Math')
 			),
-			pro(__('Paid product promotions', 'multivendorx')),
+			pro(__('Paid product promotions', 'dc-woocommerce-multi-vendor')),
 			pro(
 				__(
 					'Wholesale prices for selected customer groups',
@@ -296,35 +296,35 @@ const sections: Section[] = [
 				)
 			),
 			pro(
-				__('Affiliate program for stores', 'multivendorx'),
+				__('Affiliate program for stores', 'dc-woocommerce-multi-vendor'),
 				needs('AffiliateWP')
 			),
 		],
 	},
 	{
-		title: __('Works with', 'multivendorx'),
+		title: __('Works with', 'dc-woocommerce-multi-vendor'),
 		features: [
 			free(
-				__('Elementor store page designs', 'multivendorx'),
+				__('Elementor store page designs', 'dc-woocommerce-multi-vendor'),
 				needs('Elementor')
 			),
 			free(
-				__('Multilingual stores and products', 'multivendorx'),
+				__('Multilingual stores and products', 'dc-woocommerce-multi-vendor'),
 				needs('WPML')
 			),
 			free(
-				__('Social profiles for stores', 'multivendorx'),
+				__('Social profiles for stores', 'dc-woocommerce-multi-vendor'),
 				needs('BuddyPress')
 			),
 		],
 	},
 	{
-		title: __('Support and updates', 'multivendorx'),
+		title: __('Support and updates', 'dc-woocommerce-multi-vendor'),
 		features: [
 			{
-				name: __('Support', 'multivendorx'),
-				free: __('Community forum', 'multivendorx'),
-				pro: __('Priority support', 'multivendorx'),
+				name: __('Support', 'dc-woocommerce-multi-vendor'),
+				free: __('Community forum', 'dc-woocommerce-multi-vendor'),
+				pro: __('Priority support', 'dc-woocommerce-multi-vendor'),
 			},
 		],
 	},
@@ -355,14 +355,14 @@ const Cell: React.FC<{ value: boolean | string; pro?: boolean }> = ({
 		<span className={`mvx-fvp-yes${pro ? ' is-pro' : ''}`}>
 			<i className="adminfont-check" aria-hidden="true" />
 			<span className="screen-reader-text">
-				{__('Included', 'multivendorx')}
+				{__('Included', 'dc-woocommerce-multi-vendor')}
 			</span>
 		</span>
 	) : (
 		<span className="mvx-fvp-no">
 			<span aria-hidden="true">—</span>
 			<span className="screen-reader-text">
-				{__('Not included', 'multivendorx')}
+				{__('Not included', 'dc-woocommerce-multi-vendor')}
 			</span>
 		</span>
 	);
@@ -383,7 +383,7 @@ const FreeVsProTab: React.FC = () => {
 			onClick={() => setOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true" />
-			{__('Upgrade to Pro', 'multivendorx')}
+			{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
 		</button>
 	);
 
@@ -413,7 +413,7 @@ const FreeVsProTab: React.FC = () => {
 							<span className="mvx-fvp-price">
 								{sprintf(
 									/* translators: %s: lowest Pro license price, e.g. $299. */
-									__('Plans from %s', 'multivendorx'),
+									__('Plans from %s', 'dc-woocommerce-multi-vendor'),
 									lowestPrice
 								)}
 							</span>
@@ -422,11 +422,11 @@ const FreeVsProTab: React.FC = () => {
 				</div>
 				<dl className="mvx-fvp-stats">
 					<div>
-						<dt>{__('Included in Free', 'multivendorx')}</dt>
+						<dt>{__('Included in Free', 'dc-woocommerce-multi-vendor')}</dt>
 						<dd>{freeCount}</dd>
 					</div>
 					<div className="is-pro">
-						<dt>{__('More with Pro', 'multivendorx')}</dt>
+						<dt>{__('More with Pro', 'dc-woocommerce-multi-vendor')}</dt>
 						<dd>+{proOnlyCount}</dd>
 					</div>
 				</dl>
@@ -438,7 +438,7 @@ const FreeVsProTab: React.FC = () => {
 			>
 				<header className="mvx-fvp-compare-head">
 					<h3 id="mvx-fvp-compare-title">
-						{__('Compare feature by feature', 'multivendorx')}
+						{__('Compare feature by feature', 'dc-woocommerce-multi-vendor')}
 					</h3>
 					<p>
 						{__(
@@ -452,12 +452,12 @@ const FreeVsProTab: React.FC = () => {
 						<tr>
 							<th scope="col">
 								<span className="screen-reader-text">
-									{__('Feature', 'multivendorx')}
+									{__('Feature', 'dc-woocommerce-multi-vendor')}
 								</span>
 							</th>
-							<th scope="col">{__('Free', 'multivendorx')}</th>
+							<th scope="col">{__('Free', 'dc-woocommerce-multi-vendor')}</th>
 							<th scope="col" className="is-pro">
-								{__('Pro', 'multivendorx')}
+								{__('Pro', 'dc-woocommerce-multi-vendor')}
 							</th>
 						</tr>
 					</thead>
@@ -501,7 +501,7 @@ const FreeVsProTab: React.FC = () => {
 														className="adminfont-pro-tag"
 														aria-hidden="true"
 													/>
-													{__('Pro', 'multivendorx')}
+													{__('Pro', 'dc-woocommerce-multi-vendor')}
 												</span>
 											)}
 											{feature.note && (

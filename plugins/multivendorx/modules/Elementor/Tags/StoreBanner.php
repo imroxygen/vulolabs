@@ -57,7 +57,7 @@ class StoreBanner extends Tag {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Banner', 'multivendorx' );
+		return __( 'Store Banner', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**
@@ -113,7 +113,7 @@ class StoreBanner extends Tag {
 		$this->add_control(
 			'fallback',
 			array(
-				'label'   => __( 'Fallback', 'multivendorx' ),
+				'label'   => __( 'Fallback', 'dc-woocommerce-multi-vendor' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => array(
 					'url' => '',

@@ -20,7 +20,7 @@ const ProductTag = ({ product, setProduct }) => {
 
 	return (
 		<CardComponent
-			title={__('Product tag', 'multivendorx')}
+			title={__('Product tag', 'dc-woocommerce-multi-vendor')}
 			titleIcon="coupon"
 			desc="Add relevant tags to help customers discover your products."
 		>
@@ -46,7 +46,7 @@ const ProductTag = ({ product, setProduct }) => {
 							tags: updatedTags,
 						}));
 					}}
-					placeholder={__('Type tag…', 'multivendorx')}
+					placeholder={__('Type tag…', 'dc-woocommerce-multi-vendor')}
 					formatCreateLabel={(val) => `Add "${val}"`}
 				/>
 			</FormGroupWrapperComponent>

@@ -112,12 +112,12 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 			{
 				key: 'country',
 				type: 'select',
-				label: __('Country', 'multivendorx'),
-				placeholder: __('Select Country', 'multivendorx'),
+				label: __('Country', 'dc-woocommerce-multi-vendor'),
+				placeholder: __('Select Country', 'dc-woocommerce-multi-vendor'),
 				size: '14rem',
 				options: [
 					{
-						label: __('Everywhere Else', 'multivendorx'),
+						label: __('Everywhere Else', 'dc-woocommerce-multi-vendor'),
 						value: 'everywhere',
 					},
 					...countryOptions,
@@ -127,7 +127,7 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 				key: 'cost',
 				type: 'number',
 				size: '8rem',
-				label: __('Cost', 'multivendorx'),
+				label: __('Cost', 'dc-woocommerce-multi-vendor'),
 				placeholder: '0.00',
 			},
 		],
@@ -139,14 +139,14 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 				key: 'state',
 				type: 'select',
 				size: '14rem',
-				label: __('State', 'multivendorx'),
-				placeholder: __('Select State', 'multivendorx'),
+				label: __('State', 'dc-woocommerce-multi-vendor'),
+				placeholder: __('Select State', 'dc-woocommerce-multi-vendor'),
 				options: [],
 			},
 			{
 				key: 'cost',
 				type: 'number',
-				label: __('Cost', 'multivendorx'),
+				label: __('Cost', 'dc-woocommerce-multi-vendor'),
 				placeholder: '0.00',
 			},
 		],
@@ -166,7 +166,7 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 					keyName="country-rates"
 					template={countryTemplate}
 					value={rates}
-					addLabel={__('Add Country', 'multivendorx')}
+					addLabel={__('Add Country', 'dc-woocommerce-multi-vendor')}
 					onChange={(updatedCountries: ShippingCountryRate[]) => {
 						const fixed = updatedCountries.map((r) => ({
 							...r,
@@ -196,7 +196,7 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 						return (
 							<div className="state-inner-box">
 								<div className="state-title">
-									{__('State / Region Rates', 'multivendorx')}
+									{__('State / Region Rates', 'dc-woocommerce-multi-vendor')}
 								</div>
 
 								<DynamicRowInput

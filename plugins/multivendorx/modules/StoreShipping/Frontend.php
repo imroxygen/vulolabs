@@ -129,7 +129,7 @@ class Frontend {
             $new_options = array(
                 (object) array(
                     'key'   => 'shipping_by_country',
-                    'label' => __( 'Shipping by Country', 'multivendorx' ),
+                    'label' => __( 'Shipping by Country', 'dc-woocommerce-multi-vendor' ),
                     'value' => 'shipping_by_country',
                 ),
             );
@@ -147,7 +147,7 @@ class Frontend {
             $new_options = array(
                 (object) array(
                     'key'   => 'shipping_by_distance',
-                    'label' => __( 'Shipping by Distance', 'multivendorx' ),
+                    'label' => __( 'Shipping by Distance', 'dc-woocommerce-multi-vendor' ),
                     'value' => 'shipping_by_distance',
                 ),
             );
@@ -165,7 +165,7 @@ class Frontend {
             $new_options = array(
                 (object) array(
                     'key'   => 'shipping_by_zone',
-                    'label' => __( 'Shipping by Zone', 'multivendorx' ),
+                    'label' => __( 'Shipping by Zone', 'dc-woocommerce-multi-vendor' ),
                     'value' => 'shipping_by_zone',
                 ),
             );
@@ -196,8 +196,8 @@ class Frontend {
             && $this->cart_has_distance_shipping()
         ) {
             $fields['billing']['multivendorx_user_location'] = array(
-                'label'       => __( 'Delivery Location', 'multivendorx' ),
-                'placeholder' => _x( 'Insert your address ..', 'placeholder', 'multivendorx' ),
+                'label'       => __( 'Delivery Location', 'dc-woocommerce-multi-vendor' ),
+                'placeholder' => _x( 'Insert your address ..', 'placeholder', 'dc-woocommerce-multi-vendor' ),
                 'required'    => true,
                 'class'       => array( 'form-row-wide' ),
                 'clear'       => true,

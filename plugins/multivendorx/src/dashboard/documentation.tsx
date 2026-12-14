@@ -98,7 +98,7 @@ const Documentation: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Documentation', 'multivendorx')}
+				headerTitle={__('Documentation', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Admin-shared guides and documentation for managing your store can be accessed.',
 					'multivendorx'
@@ -115,7 +115,7 @@ const Documentation: React.FC = () => {
 				/>
 				{filteredDocuments.length === 0 && (
 					<ModuleGuardComponent
-						title={__('No documents found.', 'multivendorx')}
+						title={__('No documents found.', 'dc-woocommerce-multi-vendor')}
 					/>
 				)}
 				<ListComponent
@@ -131,7 +131,7 @@ const Documentation: React.FC = () => {
 									className="read-more"
 									onClick={() => handleReadMore(doc)}
 								>
-									{__('Read more', 'multivendorx')}
+									{__('Read more', 'dc-woocommerce-multi-vendor')}
 								</a>
 							</>
 						),
@@ -155,13 +155,13 @@ const Documentation: React.FC = () => {
 							buttons={[
 								{
 									icon: 'close',
-									text: __('Close', 'multivendorx'),
+									text: __('Close', 'dc-woocommerce-multi-vendor'),
 									color: 'red',
 									onClick: () => setPopupOpen(false),
 								},
 								{
 									icon: 'import',
-									text: __('Print', 'multivendorx'),
+									text: __('Print', 'dc-woocommerce-multi-vendor'),
 									color: 'purple',
 									onClick: () => handlePrint(activeDocument),
 								},

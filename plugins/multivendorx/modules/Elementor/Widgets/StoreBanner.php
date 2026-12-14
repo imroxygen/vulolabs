@@ -36,7 +36,7 @@ class StoreBanner extends Widget_Image {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Banner', 'multivendorx' );
+		return __( 'Store Banner', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**
@@ -69,7 +69,7 @@ class StoreBanner extends Widget_Image {
 		$this->update_control(
 			'section_image',
 			array(
-				'label' => __( 'Banner', 'multivendorx' ),
+				'label' => __( 'Banner', 'dc-woocommerce-multi-vendor' ),
 			)
 		);
 

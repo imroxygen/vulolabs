@@ -34,7 +34,7 @@ class StoreLogo extends Widget_Image {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Logo', 'multivendorx' );
+		return __( 'Store Logo', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**
@@ -75,7 +75,7 @@ class StoreLogo extends Widget_Image {
 		$this->update_control(
 			'section_image',
 			array(
-				'label' => __( 'Store Logo', 'multivendorx' ),
+				'label' => __( 'Store Logo', 'dc-woocommerce-multi-vendor' ),
 			)
 		);
 

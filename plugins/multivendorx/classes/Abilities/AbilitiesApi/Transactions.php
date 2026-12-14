@@ -29,19 +29,19 @@ class Transactions {
         wp_register_ability(
             'multivendorx/get-transactions',
             array(
-                'label'               => __( 'Get Transactions', 'multivendorx' ),
-                'description'         => __( 'Transactions for a specific store, or every store when store_id is omitted.', 'multivendorx' ),
+                'label'               => __( 'Get Transactions', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Transactions for a specific store, or every store when store_id is omitted.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'       => 'object',
                     'properties' => array(
                         'store_id' => array(
                             'type'        => 'integer',
-                            'description' => __( 'Store ID. Omit for every store (admin only).', 'multivendorx' ),
+                            'description' => __( 'Store ID. Omit for every store (admin only).', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'limit'    => array(
                             'type'        => 'integer',
-                            'description' => __( 'Number of transactions to return.', 'multivendorx' ),
+                            'description' => __( 'Number of transactions to return.', 'dc-woocommerce-multi-vendor' ),
                         ),
                     ),
                 ),

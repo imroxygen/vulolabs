@@ -3,8 +3,8 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'intelligence',
 	priority: 10,
-	name: __('Intelligence','multivendorx'),
-	headerTitle: __('Intelligence','multivendorx'),
+	name: __('Intelligence','dc-woocommerce-multi-vendor'),
+	headerTitle: __('Intelligence','dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'AI services can be enabled to assist with creating product details and enhancing images automatically. These settings can be configured to control which AI services are used.',
 		'multivendorx'
@@ -18,7 +18,7 @@ export default {
 			key: 'section_ai_provider_api_keys',
 			type: 'section',
 			icon: 'intelligence',
-			title: __('AI provider API keys', 'multivendorx'),
+			title: __('AI provider API keys', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Connect the AI services that write and improve content for you and your stores.',
 				'multivendorx'
@@ -28,7 +28,7 @@ export default {
 		{
 			key: 'gemini_api_key',
 			type: 'text',
-			label: __('Gemini', 'multivendorx'),
+			label: __('Gemini', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Google’s AI can be enabled to assist with product content and image improvements.',
 				'multivendorx'
@@ -43,7 +43,7 @@ export default {
 		{
 			key: 'openai_api_key',
 			type: 'text',
-			label: __('OpenAI (for ChatGPT)', 'multivendorx'),
+			label: __('OpenAI (for ChatGPT)', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'ChatGPT-powered AI can be enabled for intelligent product content creation.',
 				'multivendorx'
@@ -57,7 +57,7 @@ export default {
 		{
 			key: 'openrouter_api_key',
 			type: 'text',
-			label: __('OpenRouter (Text AI)', 'multivendorx'),
+			label: __('OpenRouter (Text AI)', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'API key used for text-based AI features such as product name and description generation.',
 				'multivendorx'
@@ -73,7 +73,7 @@ export default {
 			key: 'section_product_ai',
 			type: 'section',
 			icon: 'ai',
-			title: __('Product AI', 'multivendorx'),
+			title: __('Product AI', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'AI can be used to suggest product titles, descriptions, and other details automatically. The AI provider and model can be selected here.',
 				'multivendorx'
@@ -84,7 +84,7 @@ export default {
 			key: 'choose_ai_provider',
 			type: 'choice-toggle',
 			defaultValue: 'gemini_api',
-			label: __('Default AI Provider', 'multivendorx'),
+			label: __('Default AI Provider', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose the primary AI service for product detail suggestions.',
 				'multivendorx'
@@ -96,20 +96,20 @@ export default {
 			options: [
 				{
 					key: 'gemini_api',
-					label: __('Gemini (Google)', 'multivendorx'),
-					value: __('gemini_api', 'multivendorx'),
+					label: __('Gemini (Google)', 'dc-woocommerce-multi-vendor'),
+					value: __('gemini_api', 'dc-woocommerce-multi-vendor'),
 					icon: 'gemini',
 				},
 				{
 					key: 'openai_api',
-					label: __('OpenAI (ChatGPT)', 'multivendorx'),
-					value: __('openai_api', 'multivendorx'),
+					label: __('OpenAI (ChatGPT)', 'dc-woocommerce-multi-vendor'),
+					value: __('openai_api', 'dc-woocommerce-multi-vendor'),
 					icon: 'chatgpt',
 				},
 				{
 					key: 'openrouter_api',
-					label: __('OpenRouter (Free/Open Models)', 'multivendorx'),
-					value: __('openrouter_api', 'multivendorx'),
+					label: __('OpenRouter (Free/Open Models)', 'dc-woocommerce-multi-vendor'),
+					value: __('openrouter_api', 'dc-woocommerce-multi-vendor'),
 					icon: 'openrouter',
 				},
 			],
@@ -121,7 +121,7 @@ export default {
 		{
 			key: 'openrouter_api_model',
 			type: 'select',
-			label: __('Open Router Model', 'multivendorx'),
+			label: __('Open Router Model', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose your preferred AI model from OpenRouter.',
 				'multivendorx'
@@ -155,7 +155,7 @@ export default {
 			key: 'section_image_ai',
 			type: 'section',
 			icon: 'image',
-			title: __('Image AI', 'multivendorx'),
+			title: __('Image AI', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Product images can be enhanced automatically to look professional, improving visual appeal and customer engagement.',
 				'multivendorx'
@@ -165,7 +165,7 @@ export default {
 		{
 			key: 'image_enhancement_provider',
 			type: 'choice-toggle',
-			label: __('Image Enhancement Provider', 'multivendorx'),
+			label: __('Image Enhancement Provider', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose which AI provider to use for image enhancement.',
 				'multivendorx'
@@ -178,13 +178,13 @@ export default {
 			options: [
 				{
 					key: 'gemini_api_image_enhancement',
-					label: __('Gemini (Google)', 'multivendorx'),
+					label: __('Gemini (Google)', 'dc-woocommerce-multi-vendor'),
 					value: 'gemini_api',
 					icon: 'gemini',
 				},
 				{
 					key: 'openrouter_api_image_enhancement',
-					label: __('OpenRouter (Free/Open Models)', 'multivendorx'),
+					label: __('OpenRouter (Free/Open Models)', 'dc-woocommerce-multi-vendor'),
 					value: 'openrouter_api',
 					icon: 'openrouter',
 				},
@@ -197,7 +197,7 @@ export default {
 		// {
 		// 	key: 'gemini_api_image_enhancement_key',
 		// 	type: 'text',
-		// 	label: __('Gemini API Key for Image Enhancement', 'multivendorx'),
+		// 	label: __('Gemini API Key for Image Enhancement', 'dc-woocommerce-multi-vendor'),
 		// 	desc: __(
 		// 		'<a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank">Click here to generate your Gemini API key.</a>',
 		// 		'multivendorx'
@@ -213,7 +213,7 @@ export default {
 		{
 			key: 'openrouter_api_image_model',
 			type: 'select',
-			label: __('Gemini Model', 'multivendorx'),
+			label: __('Gemini Model', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose your preferred AI model for image enhancement from OpenRouter.',
 				'multivendorx'

@@ -25,9 +25,9 @@ const Downloadable = ({ product, setProduct, handleChange }) => {
 				// eslint-disable-next-line @typescript-eslint/no-unused-vars
 				onClick: ({ row, rowIndex, updateRow }) => {
 					const frame = wp.media({
-						title: __('Select or Upload File', 'multivendorx'),
+						title: __('Select or Upload File', 'dc-woocommerce-multi-vendor'),
 						button: {
-							text: __('Use this file', 'multivendorx'),
+							text: __('Use this file', 'dc-woocommerce-multi-vendor'),
 						},
 						multiple: false,
 					});
@@ -76,7 +76,7 @@ const Downloadable = ({ product, setProduct, handleChange }) => {
 						'No downloadable files added',
 						'multivendorx'
 					)}
-					addLabel={__('Add new', 'multivendorx')}
+					addLabel={__('Add new', 'dc-woocommerce-multi-vendor')}
 					onChange={(rows) => {
 						const cleanedRows = rows.map(
 							({ upload, ...rest }) => rest
@@ -92,7 +92,7 @@ const Downloadable = ({ product, setProduct, handleChange }) => {
 
 			<FormGroupComponent
 				cols={6}
-				label={__('Download limit', 'multivendorx')}
+				label={__('Download limit', 'dc-woocommerce-multi-vendor')}
 				htmlFor="download_limit"
 			>
 				<TextInput
@@ -105,7 +105,7 @@ const Downloadable = ({ product, setProduct, handleChange }) => {
 
 			<FormGroupComponent
 				cols={6}
-				label={__('Download Expiry', 'multivendorx')}
+				label={__('Download Expiry', 'dc-woocommerce-multi-vendor')}
 				htmlFor="download_expiry"
 			>
 				<TextInput

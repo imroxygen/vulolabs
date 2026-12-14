@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'social-media',
 	priority: 10,
-	headerTitle: __('Social Media', 'multivendorx'),
+	headerTitle: __('Social Media', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Add your store’s social media links to help buyers connect with you across platforms.',
 		'multivendorx'
@@ -17,7 +17,7 @@ export default {
 			type: 'text',
 			key: 'facebook',
 			icon: 'facebook',
-			label: __('Facebook', 'multivendorx'),
+			label: __('Facebook', 'dc-woocommerce-multi-vendor'),
 		},
 
 		// X / Twitter
@@ -25,7 +25,7 @@ export default {
 			type: 'text',
 			key: 'twitter',
 			icon: 'twitter',
-			label: __('X', 'multivendorx'),
+			label: __('X', 'dc-woocommerce-multi-vendor'),
 		},
 
 		// LinkedIn
@@ -33,7 +33,7 @@ export default {
 			type: 'text',
 			key: 'linkedin',
 			icon: 'linkedin',
-			label: __('LinkedIn', 'multivendorx'),
+			label: __('LinkedIn', 'dc-woocommerce-multi-vendor'),
 		},
 
 		// YouTube
@@ -41,7 +41,7 @@ export default {
 			type: 'text',
 			key: 'youtube',
 			icon: 'youtube',
-			label: __('YouTube', 'multivendorx'),
+			label: __('YouTube', 'dc-woocommerce-multi-vendor'),
 		},
 
 		// Instagram
@@ -49,7 +49,7 @@ export default {
 			type: 'text',
 			key: 'instagram',
 			icon: 'instagram',
-			label: __('Instagram', 'multivendorx'),
+			label: __('Instagram', 'dc-woocommerce-multi-vendor'),
 		},
 
 		// Pinterest
@@ -57,7 +57,7 @@ export default {
 			type: 'text',
 			key: 'pinterest',
 			icon: 'pinterest',
-			label: __('Pinterest', 'multivendorx'),
+			label: __('Pinterest', 'dc-woocommerce-multi-vendor'),
 		},
 	],
 };

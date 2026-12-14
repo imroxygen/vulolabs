@@ -31,7 +31,7 @@ class Functions {
 
         bp_core_new_nav_item(
             array(
-				'name'                => __( 'Shop', 'multivendorx' ),
+				'name'                => __( 'Shop', 'dc-woocommerce-multi-vendor' ),
 				'slug'                => 'shop',
 				'position'            => 80,
 				'screen_function'     => array( $this, 'bp_shop_tab_screen' ),
@@ -58,12 +58,12 @@ class Functions {
      */
     public function bp_shop_tab_content() {
         echo '<div class="woocommerce">';
-        echo '<p>' . esc_html__( 'Browse all products listed by this seller across their stores. Each section below represents a different store they manage.', 'multivendorx' ) . '</p>';
+        echo '<p>' . esc_html__( 'Browse all products listed by this seller across their stores. Each section below represents a different store they manage.', 'dc-woocommerce-multi-vendor' ) . '</p>';
 
         $user_id = bp_displayed_user_id();
 
         if ( ! $user_id ) {
-            echo '<p>' . esc_html__( 'No user found.', 'multivendorx' ) . '</p>';
+            echo '<p>' . esc_html__( 'No user found.', 'dc-woocommerce-multi-vendor' ) . '</p>';
             return;
         }
 
@@ -71,7 +71,7 @@ class Functions {
         $stores = Store::get_store( $user_id, 'user' );
 
         if ( empty( $stores ) ) {
-            echo '<p>' . esc_html__( 'No stores found for this user.', 'multivendorx' ) . '</p>';
+            echo '<p>' . esc_html__( 'No stores found for this user.', 'dc-woocommerce-multi-vendor' ) . '</p>';
             return;
         }
 
@@ -104,7 +104,7 @@ class Functions {
                 // Title
                 printf(
                     /* translators: %s: Store name. */
-                    esc_html__( 'Products from %s', 'multivendorx' ),
+                    esc_html__( 'Products from %s', 'dc-woocommerce-multi-vendor' ),
                     esc_html( $store['name'] )
                 );
 
@@ -145,7 +145,7 @@ class Functions {
 
                 woocommerce_product_loop_end();
             } else {
-                echo '<p>' . esc_html__( 'No products available in this store yet.', 'multivendorx' ) . '</p>';
+                echo '<p>' . esc_html__( 'No products available in this store yet.', 'dc-woocommerce-multi-vendor' ) . '</p>';
             }
 
             wp_reset_postdata();

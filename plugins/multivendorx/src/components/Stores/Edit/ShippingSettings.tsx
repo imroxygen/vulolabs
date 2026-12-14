@@ -99,8 +99,8 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Success', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Success', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -115,7 +115,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 			{appLocalizer.shipping_methods &&
 			appLocalizer.shipping_methods.length > 0 ? (
 				<ColumnComponent>
-					<CardComponent title={__('Method type', 'multivendorx')} titleIcon="section" desc="Choose how shipping rates are calculated for your store.">
+					<CardComponent title={__('Method type', 'dc-woocommerce-multi-vendor')} titleIcon="section" desc="Choose how shipping rates are calculated for your store.">
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
 								row

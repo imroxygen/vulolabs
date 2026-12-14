@@ -185,7 +185,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
         <CardComponent
             title={applyFilters(
                 'multivendorx_product_attributes_title',
-                __('Attributes', 'multivendorx')
+                __('Attributes', 'dc-woocommerce-multi-vendor')
             )}
             titleIcon="multi-select"
             desc={__(
@@ -196,7 +196,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
             {productFields.includes('attribute') && (
                 <>
                     <div className="variation-title-wrapper">
-                        {__('Attributes', 'multivendorx')}
+                        {__('Attributes', 'dc-woocommerce-multi-vendor')}
                         <div className="add-dropdown-wrapper">
                             {!showAttributeSelect && (
                                 <ButtonInput
@@ -204,7 +204,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                     buttons={[
                                         {
                                             icon: 'plus',
-                                            text: __('Add variants Like size or color', 'multivendorx'),
+                                            text: __('Add variants Like size or color', 'dc-woocommerce-multi-vendor'),
                                             color: 'purple',
                                             onClick: () => setShowAttributeSelect(true),
                                         },
@@ -233,7 +233,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         buttons={[
                                             {
                                                 icon: 'plus',
-                                                text: __('Add New Attribute', 'multivendorx'),
+                                                text: __('Add New Attribute', 'dc-woocommerce-multi-vendor'),
                                                 color: 'purple',
                                                 onClick: addAttribute,
                                             },
@@ -256,13 +256,13 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                     buttons={[
                                         {
                                             icon: 'delete',
-                                            text: __('Delete', 'multivendorx'),
+                                            text: __('Delete', 'dc-woocommerce-multi-vendor'),
                                             color: 'red',
                                             onClick: () => deleteAttribute(vIndex),
                                         },
                                         {
                                             icon: 'active',
-                                            text: __('Save', 'multivendorx'),
+                                            text: __('Save', 'dc-woocommerce-multi-vendor'),
                                             color: 'green',
                                             onClick: () => saveEditAttribute(vIndex, false),
                                         },
@@ -282,7 +282,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
 
                                 <div className="option-wrapper">
                                     <FormGroupWrapperComponent>
-                                        <FormGroupComponent label={__('Option value', 'multivendorx')} />
+                                        <FormGroupComponent label={__('Option value', 'dc-woocommerce-multi-vendor')} />
                                     </FormGroupWrapperComponent>
 
                                     {variation.options.map((opt, oIndex) => (
@@ -316,7 +316,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                             }}
                                         >
                                             <TextInput
-                                                placeholder={__('Add another value', 'multivendorx')}
+                                                placeholder={__('Add another value', 'dc-woocommerce-multi-vendor')}
                                                 value={tempOptions[vIndex] || ''}
                                                 onChange={(value) => handleTempOptionChange(vIndex, value)}
                                                 onKeyDown={(e) => {
@@ -331,7 +331,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         <ButtonInput
                                             buttons={{
                                                 icon: 'plus',
-                                                text: __('Add New', 'multivendorx'),
+                                                text: __('Add New', 'dc-woocommerce-multi-vendor'),
                                                 color: 'purple',
                                                 onClick: () => handleAddNewOption(vIndex),
                                             }}
@@ -345,7 +345,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                             <div className="variant-show">
                                 <div className="left-section">
                                     <div className="attributes">
-                                        {variation.name || __('No variant name', 'multivendorx')}
+                                        {variation.name || __('No variant name', 'dc-woocommerce-multi-vendor')}
                                     </div>
                                     <div className="variantion-wrapper">
                                         {variation.options.map((opt, idx) => (
@@ -359,7 +359,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                     <ButtonInput
                                         buttons={{
                                             icon: 'edit',
-                                            text: __('Edit', 'multivendorx'),
+                                            text: __('Edit', 'dc-woocommerce-multi-vendor'),
                                             color: 'purple',
                                             onClick: () => saveEditAttribute(vIndex, true),
                                         }}

@@ -67,7 +67,7 @@ const VisitorsMap: React.FC<VisitorsMapProps> = ({ dateRange }) => {
 		setTooltip(
 			sprintf(
 				/* translators: 1: Country name, 2: Number of visitors. */
-				_n('%1$s - %2$d visitor', '%1$s - %2$d visitors', hits, 'multivendorx'),
+				_n('%1$s - %2$d visitor', '%1$s - %2$d visitors', hits, 'dc-woocommerce-multi-vendor'),
 				geo.properties.name,
 				hits
 			)

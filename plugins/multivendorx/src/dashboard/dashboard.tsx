@@ -97,7 +97,7 @@ const Dashboard: React.FC = () => {
 	// Table headers
 	const recentOrderHeaders = {
 		order_title: {
-			label: __('Order ID', 'multivendorx'),
+			label: __('Order ID', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -105,10 +105,10 @@ const Dashboard: React.FC = () => {
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('View', 'multivendorx'),
+					label: __('View', 'dc-woocommerce-multi-vendor'),
 					icon: 'eye',
 					onClick: (row) =>
 						dashNavigate(navigate, [
@@ -127,7 +127,7 @@ const Dashboard: React.FC = () => {
 		info_icon: 'order',
 		info_descriptions: [
 			{
-				label: __('Product Name', 'multivendorx'),
+				label: __('Product Name', 'dc-woocommerce-multi-vendor'),
 				icon: 'single-product',
 				value: row.line_items?.length
 					? row.line_items
@@ -136,7 +136,7 @@ const Dashboard: React.FC = () => {
 					: '—',
 			},
 			{
-				label: __('Total', 'multivendorx'),
+				label: __('Total', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.total),
 			},
@@ -151,17 +151,17 @@ const Dashboard: React.FC = () => {
 	}));
 	const topProductHeaders = {
 		name: {
-			label: __('Product Name', 'multivendorx'),
+			label: __('Product Name', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Edit', 'multivendorx'),
+					label: __('Edit', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row) =>
 						dashNavigate(navigate, [
@@ -179,12 +179,12 @@ const Dashboard: React.FC = () => {
 		info_icon: 'single-product',
 		info_descriptions: [
 			{
-				label: __('SKU', 'multivendorx'),
+				label: __('SKU', 'dc-woocommerce-multi-vendor'),
 				icon: 'single-product',
 				value: row.sku || '—',
 			},
 			{
-				label: __('Sales', 'multivendorx'),
+				label: __('Sales', 'dc-woocommerce-multi-vendor'),
 				icon: 'cart',
 				value: row.total_sales ?? 0,
 			},
@@ -195,18 +195,18 @@ const Dashboard: React.FC = () => {
 		const hour = new Date().getHours();
 
 		if (hour >= 0 && hour < 12) {
-			return __('Good Morning', 'multivendorx');
+			return __('Good Morning', 'dc-woocommerce-multi-vendor');
 		}
 
 		if (hour >= 12 && hour < 17) {
-			return __('Good Afternoon', 'multivendorx');
+			return __('Good Afternoon', 'dc-woocommerce-multi-vendor');
 		}
 
 		if (hour >= 17 && hour < 24) {
-			return __('Good Evening', 'multivendorx');
+			return __('Good Evening', 'dc-woocommerce-multi-vendor');
 		}
 
-		return __('Good Night', 'multivendorx');
+		return __('Good Night', 'dc-woocommerce-multi-vendor');
 	};
 	useEffect(() => {
 		// Current range
@@ -494,7 +494,7 @@ const Dashboard: React.FC = () => {
 		{
 			icon: 'dollar',
 			number: formatCurrency(store?.commission?.total_order_amount || 0),
-			text: __('Total Revenue', 'multivendorx'),
+			text: __('Total Revenue', 'dc-woocommerce-multi-vendor'),
 			color: 'primary-color',
 			prev30: formatCurrency(
 				storePreviousYear?.commission?.total_order_amount || 0
@@ -503,21 +503,21 @@ const Dashboard: React.FC = () => {
 		{
 			icon: 'order',
 			number: store?.commission?.order_count || 0,
-			text: __('Total Orders', 'multivendorx'),
+			text: __('Total Orders', 'dc-woocommerce-multi-vendor'),
 			color: 'secondary-color',
 			prev30: storePreviousYear?.commission?.order_count || 0,
 		},
 		{
 			icon: 'search-discovery',
 			number: store?.visitors,
-			text: __('Store Views', 'multivendorx'),
+			text: __('Store Views', 'dc-woocommerce-multi-vendor'),
 			color: 'accent-color',
 			prev30: storePreviousYear?.visitors,
 		},
 		{
 			icon: 'commission',
 			number: formatCurrency(store?.commission?.commission_total || 0),
-			text: __('Commission Earned', 'multivendorx'),
+			text: __('Commission Earned', 'dc-woocommerce-multi-vendor'),
 			color: 'support-color',
 			prev30: formatCurrency(
 				storePreviousYear?.commission?.commission_total || 0
@@ -548,7 +548,7 @@ const Dashboard: React.FC = () => {
 				headerTitle={`${getGreeting()}, ${store?.primary_owner_info?.display_name}!`}
 				headerDescription={
 					<>
-						{__('You’re viewing:', 'multivendorx')}{' '}
+						{__('You’re viewing:', 'dc-woocommerce-multi-vendor')}{' '}
 						<b>
 							{store?.primary_owner_info?.display_name}’s{' '}
 							{store?.name || '-'}
@@ -578,11 +578,11 @@ const Dashboard: React.FC = () => {
 							isLoading: isLoading,
 							colorClass: item.color,
 							number: item.number,
-							text: __(item.text, 'multivendorx'),
+							text: __(item.text, 'dc-woocommerce-multi-vendor'),
 							extra: (
 								<>
 									<div>
-										{__('Last 30 days:', 'multivendorx')}{' '}
+										{__('Last 30 days:', 'dc-woocommerce-multi-vendor')}{' '}
 										<span className={`${item.color}-color`}>
 											{item.last30}
 										</span>
@@ -604,7 +604,7 @@ const Dashboard: React.FC = () => {
 
 				<ColumnComponent fullHeight grid={8}>
 					<CardComponent
-						title={__('Sales Overview', 'multivendorx')}
+						title={__('Sales Overview', 'dc-woocommerce-multi-vendor')}
 						titleIcon="dollar"
 						desc="Track your earnings, orders, and sales over time."
 					>
@@ -669,7 +669,7 @@ const Dashboard: React.FC = () => {
 
 				<ColumnComponent fullHeight grid={4}>
 					<CardComponent
-						title={__('Last Withdrawal', 'multivendorx')}
+						title={__('Last Withdrawal', 'dc-woocommerce-multi-vendor')}
 						titleIcon="wallet"
 						desc="View your most recent payout and transaction details."
 					>
@@ -681,7 +681,7 @@ const Dashboard: React.FC = () => {
 										title={
 											item.payment_method ===
 											'stripe-connect'
-												? __('Stripe', 'multivendorx')
+												? __('Stripe', 'dc-woocommerce-multi-vendor')
 												: item.payment_method ===
 													  'bank-transfer'
 													? __(
@@ -732,7 +732,7 @@ const Dashboard: React.FC = () => {
 
 				<ColumnComponent fullHeight grid={4}>
 					<CardComponent
-						title={__('Visitors Map', 'multivendorx')}
+						title={__('Visitors Map', 'dc-woocommerce-multi-vendor')}
 						titleIcon="global-community"
 						desc="See where your store visitors are located."
 					>
@@ -742,7 +742,7 @@ const Dashboard: React.FC = () => {
 
 				<ColumnComponent fullHeight grid={8}>
 					<CardComponent
-						title={__('Recent Orders', 'multivendorx')}
+						title={__('Recent Orders', 'dc-woocommerce-multi-vendor')}
 						titleIcon="order"
 						desc="Monitor your latest orders and their current status."
 						iconName="external icon"
@@ -789,7 +789,7 @@ const Dashboard: React.FC = () => {
 				{/* Best-Selling Products */}
 				<ColumnComponent fullHeight grid={6}>
 					<CardComponent
-						title={__('Best-Selling Products', 'multivendorx')}
+						title={__('Best-Selling Products', 'dc-woocommerce-multi-vendor')}
 						titleIcon="single-product"
 						desc="Track your top products by sales volume."
 						iconName="external icon"
@@ -824,7 +824,7 @@ const Dashboard: React.FC = () => {
 				{/* Commission Overview */}
 				<ColumnComponent fullHeight grid={6}>
 					<CardComponent
-						title={__('Commission Overview', 'multivendorx')}
+						title={__('Commission Overview', 'dc-woocommerce-multi-vendor')}
 						titleIcon="commission"
 						desc="Compare earned commissions, refunds, and total revenue.."
 						iconName="external icon"
@@ -882,7 +882,7 @@ const Dashboard: React.FC = () => {
 				{modules.includes('announcement') && (
 					<ColumnComponent fullHeight grid={4}>
 						<CardComponent
-							title={__('Admin Announcements', 'multivendorx')}
+							title={__('Admin Announcements', 'dc-woocommerce-multi-vendor')}
 							titleIcon="announcement"
 							desc="Stay updated with the latest marketplace announcements."
 							iconName="external icon"
@@ -923,7 +923,7 @@ const Dashboard: React.FC = () => {
 				{modules.includes('marketplace-refund') && (
 					<ColumnComponent fullHeight grid={4}>
 						<CardComponent
-							title={__('Pending Refunds', 'multivendorx')}
+							title={__('Pending Refunds', 'dc-woocommerce-multi-vendor')}
 							titleIcon="marketplace-refund"
 							desc="Review refund requests that need your attention."
 							iconName="external icon"
@@ -947,11 +947,11 @@ const Dashboard: React.FC = () => {
 										}}
 										descriptions={[
 											{
-												label: __('Reason', 'multivendorx'),
+												label: __('Reason', 'dc-woocommerce-multi-vendor'),
 												value: customer.reason,
 											},
 											{
-												label: __('Date', 'multivendorx'),
+												label: __('Date', 'dc-woocommerce-multi-vendor'),
 												value: formatDate(customer.time),
 											},
 										]}
@@ -973,7 +973,7 @@ const Dashboard: React.FC = () => {
 					access.includes('name') && (
 						<ColumnComponent fullHeight grid={4}>
 							<CardComponent
-								title={__('Top Customers', 'multivendorx')}
+								title={__('Top Customers', 'dc-woocommerce-multi-vendor')}
 								titleIcon="person"
 								desc="Discover your highest-value customers by purchase activity."
 							>
@@ -981,7 +981,7 @@ const Dashboard: React.FC = () => {
 									customers.map((order, index) => {
 										const name =
 											`${order.billing?.first_name || ''} ${order.billing?.last_name || ''}`.trim() ||
-											__('Guest', 'multivendorx');
+											__('Guest', 'dc-woocommerce-multi-vendor');
 										return (
 											<InformationItemComponent
 												key={index}
@@ -1014,7 +1014,7 @@ const Dashboard: React.FC = () => {
 					)}
 				<ColumnComponent fullHeight grid={4}>
 					<CardComponent
-						title={__('Store Activity', 'multivendorx')}
+						title={__('Store Activity', 'dc-woocommerce-multi-vendor')}
 						titleIcon="notification"
 						desc="Keep track of important events and updates from your store."
 					>
@@ -1042,7 +1042,7 @@ const Dashboard: React.FC = () => {
 				{modules.includes('store-review') && (
 					<ColumnComponent fullHeight grid={4}>
 						<CardComponent
-							title={__('Latest Reviews', 'multivendorx')}
+							title={__('Latest Reviews', 'dc-woocommerce-multi-vendor')}
 							titleIcon="store-review"
 							desc="Read recent customer feedback on your products."
 							iconName="external icon"

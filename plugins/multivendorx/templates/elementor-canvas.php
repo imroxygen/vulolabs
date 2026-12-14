@@ -46,7 +46,7 @@ get_header();
         } else {
             ?>
             <div class="store-no-template">
-                <p><?php echo esc_html__( 'No store template found. Please create a Store Page template in Elementor.', 'multivendorx' ); ?></p>
+                <p><?php echo esc_html__( 'No store template found. Please create a Store Page template in Elementor.', 'dc-woocommerce-multi-vendor' ); ?></p>
             </div>
             <?php
         }

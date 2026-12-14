@@ -54,7 +54,7 @@ const RegistrationPdf: React.FC<RegistrationPdfProps> = ({
 		<Document>
 			<Page size="A4" style={styles.page}>
 				<Text style={styles.title}>
-					{__('Registration Data', 'multivendorx')}
+					{__('Registration Data', 'dc-woocommerce-multi-vendor')}
 				</Text>
 				{Object.keys(data).length === 0 ? (
 					<Text>
@@ -68,11 +68,11 @@ const RegistrationPdf: React.FC<RegistrationPdfProps> = ({
 						<View key={index} style={styles.row}>
 							<Text>
 								<Text style={styles.label}>
-									{__(label, 'multivendorx')}:{' '}
+									{__(label, 'dc-woocommerce-multi-vendor')}:{' '}
 								</Text>
 								{String(
 									value ||
-										__('[Not Provided]', 'multivendorx')
+										__('[Not Provided]', 'dc-woocommerce-multi-vendor')
 								)}
 							</Text>
 						</View>
@@ -117,7 +117,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 							rel="noopener noreferrer"
 							download
 						>
-							{__('Download Attachment', 'multivendorx')}
+							{__('Download Attachment', 'dc-woocommerce-multi-vendor')}
 						</a>
 					</div>
 				);
@@ -177,8 +177,8 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Success', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Success', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -199,7 +199,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 					title:'Success',
 					message:
 						status === 'approve'
-							? __('Store approved successfully!', 'multivendorx')
+							? __('Store approved successfully!', 'dc-woocommerce-multi-vendor')
 							: __(
 								'Store rejected successfully!',
 								'multivendorx'
@@ -221,7 +221,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 				<ColumnComponent grid={8}>
 					{(formData.core_data?.status == 'pending' ||
 						formData.core_data?.status == 'rejected') && (
-						<CardComponent title={__('Store details', 'multivendorx')} titleIcon="storefront" desc="Review the store’s profile information and approval status.">
+						<CardComponent title={__('Store details', 'dc-woocommerce-multi-vendor')} titleIcon="storefront" desc="Review the store’s profile information and approval status.">
 							<FormGroupWrapperComponent>
 								{formData.core_data &&
 								Object.keys(formData.core_data).length > 0 ? (
@@ -267,12 +267,12 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 								<FormGroupWrapperComponent>
 									<FormGroupComponent row label="Display Name">
 										{formData.primary_owner_info?.display_name ||
-											__('[Not Provided]', 'multivendorx')}
+											__('[Not Provided]', 'dc-woocommerce-multi-vendor')}
 									</FormGroupComponent>
 
 									<FormGroupComponent
 										row
-										label={__('Email', 'multivendorx')}
+										label={__('Email', 'dc-woocommerce-multi-vendor')}
 									>
 										{formData.primary_owner_info?.user_email ?? (
 											<SkeletonComponent width={9.375} />
@@ -373,7 +373,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 			)}
 			<ColumnComponent grid={4}>
 				<CardComponent
-					title={__('Registration Details', 'multivendorx')}
+					title={__('Registration Details', 'dc-woocommerce-multi-vendor')}
 					titleIcon="form"
 					desc="Review the information submitted during store registration."
 					action={
@@ -390,7 +390,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 							>
 								<>
 									<i className="adminfont-pdf"></i>
-									{__('Download PDF', 'multivendorx')}
+									{__('Download PDF', 'dc-woocommerce-multi-vendor')}
 								</>
 							</PDFDownloadLink>
 						)
@@ -451,7 +451,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 				</CardComponent> 
 			</ColumnComponent>
 			<ColumnComponent grid={4}>
-				<CardComponent title={__('Activity Log', 'multivendorx')} titleIcon="recent" desc="Track registration events and store approval history.">          
+				<CardComponent title={__('Activity Log', 'dc-woocommerce-multi-vendor')} titleIcon="recent" desc="Track registration events and store approval history.">          
           			<div className="activity-log">
 						{Array.isArray(activities) && activities.length > 0 ? (
 							activities.slice(0, 5).map((a, i) => (

@@ -125,7 +125,7 @@ class Stores extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
             MultiVendorX()->logger->log( $error );
@@ -255,7 +255,7 @@ class Stores extends \WP_REST_Controller {
             MultiVendorX()->logger->log( $e );
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -346,7 +346,7 @@ class Stores extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -487,7 +487,7 @@ class Stores extends \WP_REST_Controller {
 
                     MultiVendorX()->util->set_activity_logs(
                         $store_id,
-                        __( 'Store registered successfully and approved automatically.', 'multivendorx' ),
+                        __( 'Store registered successfully and approved automatically.', 'dc-woocommerce-multi-vendor' ),
                         'approve'
                     );
                 } elseif ( ! in_array( 'store_owner', (array) $current_user->roles, true ) ) {
@@ -497,7 +497,7 @@ class Stores extends \WP_REST_Controller {
 
                     MultiVendorX()->util->set_activity_logs(
                         $store_id,
-                        __( 'Store registered successfully and pending for approval.', 'multivendorx' ),
+                        __( 'Store registered successfully and pending for approval.', 'dc-woocommerce-multi-vendor' ),
                         'pending'
                     );
                 }
@@ -603,7 +603,7 @@ class Stores extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -620,7 +620,7 @@ class Stores extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -649,7 +649,7 @@ class Stores extends \WP_REST_Controller {
             if ( $id && ! StoreUtil::current_user_can_manage_store( $id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to access this store.', 'multivendorx' ),
+                    __( 'You are not allowed to access this store.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -779,7 +779,7 @@ class Stores extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -823,7 +823,7 @@ class Stores extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -854,7 +854,7 @@ class Stores extends \WP_REST_Controller {
                 if ( ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
                     return new \WP_Error(
                         'rest_forbidden',
-                        __( 'You are not allowed to change the status of these stores.', 'multivendorx' ),
+                        __( 'You are not allowed to change the status of these stores.', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 403 )
                     );
                 }
@@ -880,7 +880,7 @@ class Stores extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to update this store.', 'multivendorx' ),
+                    __( 'You are not allowed to update this store.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -907,7 +907,7 @@ class Stores extends \WP_REST_Controller {
             if ( ! $is_admin && array_filter( array_intersect_key( $data, array_flip( $admin_only_actions ) ) ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to perform this action on the store.', 'multivendorx' ),
+                    __( 'You are not allowed to perform this action on the store.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -999,7 +999,7 @@ class Stores extends \WP_REST_Controller {
                             return rest_ensure_response(
                                 array(
                                     'success' => false,
-                                    'message' => __( 'New owner ID missing.', 'multivendorx' ),
+                                    'message' => __( 'New owner ID missing.', 'dc-woocommerce-multi-vendor' ),
                                 )
                             );
                         }
@@ -1034,7 +1034,7 @@ class Stores extends \WP_REST_Controller {
 
                         $store->set( Utill::STORE_SETTINGS_KEYS['status'], 'active' );
                         $store->save();
-                        MultiVendorX()->util->set_activity_logs( $id, __( 'Store registration approved.', 'multivendorx' ), 'approve' );
+                        MultiVendorX()->util->set_activity_logs( $id, __( 'Store registration approved.', 'dc-woocommerce-multi-vendor' ), 'approve' );
                         do_action( 'multivendorx_after_store_active', $id );
                         MultiVendorX()->notifications->send_notification_helper(
                             'store_activated',
@@ -1095,7 +1095,7 @@ class Stores extends \WP_REST_Controller {
                     $store->save();
 
                     if ( 'permanently_rejected' === $status ) {
-                        MultiVendorX()->util->set_activity_logs( $id, __( 'Store registration rejected permanently.', 'multivendorx' ), 'reject' );
+                        MultiVendorX()->util->set_activity_logs( $id, __( 'Store registration rejected permanently.', 'dc-woocommerce-multi-vendor' ), 'reject' );
                         MultiVendorX()->notifications->send_notification_helper(
                             'store_permanently_rejected',
                             $store,
@@ -1109,7 +1109,7 @@ class Stores extends \WP_REST_Controller {
                     }
 
                     if ( 'rejected' === $status ) {
-                        MultiVendorX()->util->set_activity_logs( $id, __( 'Store registration rejected.', 'multivendorx' ), 'reject' );
+                        MultiVendorX()->util->set_activity_logs( $id, __( 'Store registration rejected.', 'dc-woocommerce-multi-vendor' ), 'reject' );
                         MultiVendorX()->notifications->send_notification_helper(
                             'store_rejected',
                             $store,
@@ -1292,7 +1292,7 @@ class Stores extends \WP_REST_Controller {
                 array(
                     'success' => true,
                     'id'      => $store->get_id(),
-                    'message' => __( 'Settings Saved', 'multivendorx' ),
+                    'message' => __( 'Settings Saved', 'dc-woocommerce-multi-vendor' ),
                 )
             );
         } catch ( \Exception $e ) {
@@ -1300,7 +1300,7 @@ class Stores extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -1317,7 +1317,7 @@ class Stores extends \WP_REST_Controller {
         if ( ! $id ) {
             return new \WP_Error(
                 'invalid_store_id',
-                __( 'Invalid store ID', 'multivendorx' ),
+                __( 'Invalid store ID', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 400 )
             );
         }
@@ -1490,7 +1490,7 @@ class Stores extends \WP_REST_Controller {
         if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
             return new \WP_Error(
                 'rest_forbidden',
-                __( 'You are not allowed to view this store\'s visitor data.', 'multivendorx' ),
+                __( 'You are not allowed to view this store\'s visitor data.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }

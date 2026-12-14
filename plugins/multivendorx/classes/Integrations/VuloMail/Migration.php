@@ -179,7 +179,7 @@ class Migration {
             array(
                 'channel'  => 'sms',
                 'provider' => $gateway,
-                'label'    => __( 'Migrated from MultiVendorX', 'multivendorx' ),
+                'label'    => __( 'Migrated from MultiVendorX', 'dc-woocommerce-multi-vendor' ),
                 'enabled'  => true,
                 'settings' => $connection_settings,
             )

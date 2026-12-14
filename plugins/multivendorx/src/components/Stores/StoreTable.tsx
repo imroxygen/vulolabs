@@ -66,18 +66,18 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'active',
-						label: __('Active', 'multivendorx'),
+						label: __('Active', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-active']) || 0,
 					},
 					{
 						value: 'under_review',
-						label: __('Under Review', 'multivendorx'),
+						label: __('Under Review', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(
 								response.headers['x-wp-status-under-review']
@@ -85,14 +85,14 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 					},
 					{
 						value: 'suspended',
-						label: __('Suspended', 'multivendorx'),
+						label: __('Suspended', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-suspended']) ||
 							0,
 					},
 					{
 						value: 'deactivated',
-						label: __('Deactivated', 'multivendorx'),
+						label: __('Deactivated', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(
 								response.headers['x-wp-status-deactivated']
@@ -113,7 +113,7 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 
 	const headers = {
 		store_name: {
-			label: __('Store', 'multivendorx'),
+			label: __('Store', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -121,24 +121,24 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 			badgesKey: 'info_badges',
 		},
 		lifetime_earning: {
-			label: __('Lifetime Earning', 'multivendorx'),
+			label: __('Lifetime Earning', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'currency',
 		},
 		action: {
 			key: 'action',
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Settings', 'multivendorx'),
+					label: __('Settings', 'dc-woocommerce-multi-vendor'),
 					icon: 'setting',
 					onClick: (row) => {
 						window.location.href = getUrl(row.id, 'store', 'edit'); // replace href promita di
 					},
 				},
 				{
-					label: __('Storefront', 'multivendorx'),
+					label: __('Storefront', 'dc-woocommerce-multi-vendor'),
 					icon: 'storefront',
 					onClick: (row) => {
 						window.open(
@@ -176,10 +176,10 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 		});
 	};
 	const bulkActions = [
-		{ label: __('Active', 'multivendorx'), value: 'active' },
-		{ label: __('Under Review', 'multivendorx'), value: 'under_review' },
-		{ label: __('Rejected', 'multivendorx'), value: 'rejected' },
-		{ label: __('Suspended', 'multivendorx'), value: 'suspended' },
+		{ label: __('Active', 'dc-woocommerce-multi-vendor'), value: 'active' },
+		{ label: __('Under Review', 'dc-woocommerce-multi-vendor'), value: 'under_review' },
+		{ label: __('Rejected', 'dc-woocommerce-multi-vendor'), value: 'rejected' },
+		{ label: __('Suspended', 'dc-woocommerce-multi-vendor'), value: 'suspended' },
 	];
 	/** A `/stores` record as a table row; the sample stores go through it too, so they look like real ones. */
 	const toInfoRow = (row: any) => ({
@@ -189,12 +189,12 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 		info_link: getUrl(row.id, 'store', 'edit'),
 		info_descriptions: [
 			{
-				label: __('Contact', 'multivendorx'),
+				label: __('Contact', 'dc-woocommerce-multi-vendor'),
 				icon: 'mail',
 				value: row.email || '—',
 			},
 			{
-				label: __('Primary Owner', 'multivendorx'),
+				label: __('Primary Owner', 'dc-woocommerce-multi-vendor'),
 				icon: 'person',
 				value: row.primary_owner?.display_name || '—',
 			},
@@ -235,7 +235,7 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 			<ColumnComponent>
 				<ListGate
 					feature={{
-						title: __('Stores', 'multivendorx'),
+						title: __('Stores', 'dc-woocommerce-multi-vendor'),
 						description: '',
 						icon: 'storefront',
 					}}
@@ -247,19 +247,19 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 							categoryCounts={sampleCategoryCounts(
 								SAMPLE_STORES,
 								{
-									active: __('Active', 'multivendorx'),
+									active: __('Active', 'dc-woocommerce-multi-vendor'),
 									under_review: __(
 										'Under Review',
 										'multivendorx'
 									),
 								},
-								__('All', 'multivendorx')
+								__('All', 'dc-woocommerce-multi-vendor')
 							)}
 						/>
 					}
 					isEmpty={hasNoRecords}
 					empty={{
-						heading: __('No stores yet', 'multivendorx'),
+						heading: __('No stores yet', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Each seller gets a store. They show here once sellers sign up from your registration page, or when you add one yourself.',
 							'multivendorx'
@@ -272,14 +272,14 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 										className="mvx-locked-button"
 										onClick={onAddStore}
 									>
-										{__('Add a store', 'multivendorx')}
+										{__('Add a store', 'dc-woocommerce-multi-vendor')}
 									</button>
 								)}
 								<a
 									className="mvx-locked-link"
 									href="#&tab=settings&subtab=registration"
 								>
-									{__('Set up registration', 'multivendorx')}
+									{__('Set up registration', 'dc-woocommerce-multi-vendor')}
 								</a>
 							</>
 						),

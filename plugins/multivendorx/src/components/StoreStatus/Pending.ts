@@ -3,23 +3,23 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'pending',
 	priority: 1,
-	name: __('Pending Approval', 'multivendorx'),
+	name: __('Pending Approval', 'dc-woocommerce-multi-vendor'),
 	desc: '',
 	icon: 'adminfont-store-inventory',
 	submitUrl: 'settings',
 	modal: [
 		{
 			key: 'paid_promotion_limit',
-			label: __('Account capabilities', 'multivendorx'),
+			label: __('Account capabilities', 'dc-woocommerce-multi-vendor'),
 			type: 'itemlist',
 			className: 'checklist',
 			items: [
 				{
-					title: __('Can log in to dashboard', 'multivendorx'),
+					title: __('Can log in to dashboard', 'dc-woocommerce-multi-vendor'),
 					icon: 'success',
 				},
 				{
-					title: __('Cannot modify store settings', 'multivendorx'),
+					title: __('Cannot modify store settings', 'dc-woocommerce-multi-vendor'),
 					icon: 'cross',
 				},
 				{
@@ -40,9 +40,9 @@ export default {
 		},
 		{
 			key: 'pending_msg',
-			label: __('Message shown to pending stores', 'multivendorx'),
+			label: __('Message shown to pending stores', 'dc-woocommerce-multi-vendor'),
 			type: 'textarea',
-			des: __('What pending stores can do', 'multivendorx'),
+			des: __('What pending stores can do', 'dc-woocommerce-multi-vendor'),
 		},
 	],
 };

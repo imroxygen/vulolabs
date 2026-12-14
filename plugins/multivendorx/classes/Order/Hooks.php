@@ -199,7 +199,7 @@ class Hooks {
         $items = $order->get_items();
         foreach ( $items as $key => $value ) {
             if ( $order || ( function_exists( 'wcs_is_subscription' ) && wcs_is_subscription( $order ) ) ) {
-                $general_cap = apply_filters( 'multivendorx_sold_by_text', __( 'Sold By', 'multivendorx' ) );
+                $general_cap = apply_filters( 'multivendorx_sold_by_text', __( 'Sold By', 'dc-woocommerce-multi-vendor' ) );
                 $store       = Store::get_store( $value['product_id'], 'product' );
                 if ( $store ) {
                     if ( ! wc_get_order_item_meta( $key, Utill::POST_META_SETTINGS['store_id'] ) ) {
@@ -243,7 +243,7 @@ class Hooks {
         if ( $suborders ) {
             foreach ( $suborders as $suborder ) {
                 if ( $suborder && $suborder->get_status() !== $new_status ) {
-                    $suborder->update_status( $new_status, _x( 'Update via parent order: ', 'Order note', 'multivendorx' ) );
+                    $suborder->update_status( $new_status, _x( 'Update via parent order: ', 'Order note', 'dc-woocommerce-multi-vendor' ) );
                     $updated = true;
                 }
             }
@@ -292,7 +292,7 @@ class Hooks {
 
                 if ( $all_status_equal ) {
                     $parent_order = wc_get_order( $parent_order_id );
-                    $parent_order->update_status( $new_status, _x( "Sync from store's suborders: ", 'Order note', 'multivendorx' ) );
+                    $parent_order->update_status( $new_status, _x( "Sync from store's suborders: ", 'Order note', 'dc-woocommerce-multi-vendor' ) );
                 }
 
                 // Add the action back.
@@ -404,10 +404,10 @@ class Hooks {
     public function get_formatted_meta_data( $formatted_meta, $item ) {
         foreach ( $formatted_meta as $key => $meta ) {
             if ( $meta->key === 'multivendorx_sold_by' ) {
-                $formatted_meta[ $key ]->display_key = __( 'Sold by', 'multivendorx' );
+                $formatted_meta[ $key ]->display_key = __( 'Sold by', 'dc-woocommerce-multi-vendor' );
             }
             if ( $meta->key === 'store_order_item_id' ) {
-                $formatted_meta[ $key ]->display_key = __( 'Item id', 'multivendorx' );
+                $formatted_meta[ $key ]->display_key = __( 'Item id', 'dc-woocommerce-multi-vendor' );
             }
         }
 

@@ -252,14 +252,14 @@ class WCVendors {
 
     /**
      * Mark the WC Vendors plugin as ready to be deactivated after migration. Does not
-     * deactivate it itself - DeactivationNotice asks the admin to confirm first.
+     * deactivate it itself - LegacyPluginDeactivation asks the admin to confirm first.
      *
      * @return void
      */
 	public function deactive_previous_multivendor() {
 		require_once ABSPATH . '/wp-admin/includes/plugin.php';
 		if ( is_plugin_active( 'wc-vendors/class-wc-vendors.php' ) ) {
-	    	DeactivationNotice::mark_pending( 'wc-vendors/class-wc-vendors.php' );
+	    	LegacyPluginDeactivation::mark_pending( 'wc-vendors/class-wc-vendors.php' );
 	    }
 	}
 }

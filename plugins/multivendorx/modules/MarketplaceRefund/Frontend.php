@@ -102,7 +102,7 @@ class Frontend {
 
         $refund_settings       = MultiVendorX()->setting->get_option( 'multivendorx_order_actions_refunds_settings', array() );
         $refund_reason_options = MultiVendorX()->setting->get_setting( 'refund_reasons', array() );
-        $refund_button_text    = apply_filters( 'multivendorx_my_account_refund_request_button_text', __( 'Request a refund', 'multivendorx' ), $order );
+        $refund_button_text    = apply_filters( 'multivendorx_my_account_refund_request_button_text', __( 'Request a refund', 'dc-woocommerce-multi-vendor' ), $order );
         // Print refund messages, if any.
         $msg_data = $this->multivendorx_get_customer_refund_order_msg( $order, $refund_settings );
 
@@ -126,7 +126,7 @@ class Frontend {
                 <p class=" form-row form-row-wide">
 
                 <label class="section-heading">
-                    <?php echo esc_html__( 'Choose the product(s) you want a refund for', 'multivendorx' ); ?>
+                    <?php echo esc_html__( 'Choose the product(s) you want a refund for', 'dc-woocommerce-multi-vendor' ); ?>
                 </label>
                     <?php
                     foreach ( $order->get_items() as $item ) {
@@ -154,7 +154,7 @@ class Frontend {
                     echo esc_html(
                         apply_filters(
                             'multivendorx_my_account_refund_reason_label',
-                            __( 'Please mention your reason for refund', 'multivendorx' ),
+                            __( 'Please mention your reason for refund', 'dc-woocommerce-multi-vendor' ),
                             $order
                         )
                     );
@@ -173,11 +173,11 @@ class Frontend {
                     echo '<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
                         <label class="refund_reason_option" for="refund_reason_option-other">
                             <input type="radio" class="woocommerce-Input input-radio" name="refund_reason_option" id="refund_reason_option-other" value="others" />
-                            ' . esc_html__( 'Others reason', 'multivendorx' ) . '
+                            ' . esc_html__( 'Others reason', 'dc-woocommerce-multi-vendor' ) . '
                         </label></p>';
                     ?>
                     <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide cust-rr-other">
-                        <label for="refund_reason_other"><?php esc_html_e( 'Refund reason', 'multivendorx' ); ?></label>
+                        <label for="refund_reason_other"><?php esc_html_e( 'Refund reason', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <input type="text" class="woocommerce-Input input-text" name="refund_reason_other" id="refund_reason_other"
                             autocomplete="off" />
                     </p>
@@ -185,7 +185,7 @@ class Frontend {
                 } else {
                     ?>
                     <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-                        <label for="refund_reason_other"><?php esc_html_e( 'Refund reason', 'multivendorx' ); ?></label>
+                        <label for="refund_reason_other"><?php esc_html_e( 'Refund reason', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <input type="text" class="woocommerce-Input input-text" name="refund_reason_other" id="refund_reason_other"
                             autocomplete="off" />
                     </p>
@@ -194,21 +194,21 @@ class Frontend {
                 ?>
                 </p>
                 <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-                    <label for="additional_info"><?php echo esc_html__( 'Provide additional information', 'multivendorx' ); ?></label>
+                    <label for="additional_info"><?php echo esc_html__( 'Provide additional information', 'dc-woocommerce-multi-vendor' ); ?></label>
                     <textarea class="woocommerce-Input input-text" name="refund_request_addi_info"
                         id="refund_request_addi_info"></textarea>
                 </p>
                 <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-                    <label for="product_img"><?php echo esc_html__( 'Upload an image of the product', 'multivendorx' ); ?></label>
+                    <label for="product_img"><?php echo esc_html__( 'Upload an image of the product', 'dc-woocommerce-multi-vendor' ); ?></label>
                     <input type="file" class="woocommerce-Input input-img" name="product_img[]" id="product_img"
                         accept="image/jpeg, image/png, image/gif, image/webp" multiple>
                     <small
-                        style="display:block; color:#666;"><?php echo esc_html__( 'You can select multiple images.', 'multivendorx' ); ?></small>
+                        style="display:block; color:#666;"><?php echo esc_html__( 'You can select multiple images.', 'dc-woocommerce-multi-vendor' ); ?></small>
                 </p>
 
                 <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
                     <button type="submit" class="button wp-element-button" name="cust_request_refund_sbmt"
-                        value="<?php echo esc_attr__( 'Submit', 'multivendorx' ); ?>"><?php echo esc_html__( 'Submit', 'multivendorx' ); ?></button>
+                        value="<?php echo esc_attr__( 'Submit', 'dc-woocommerce-multi-vendor' ); ?>"><?php echo esc_html__( 'Submit', 'dc-woocommerce-multi-vendor' ); ?></button>
                 </p>
             </form>
         </div>
@@ -270,11 +270,11 @@ class Frontend {
         $default_msg = apply_filters(
             'multivendorx_my_account_refund_order_messages',
             array(
-				'order_status_not_allowed'      => __( 'Refund is not allowed for the current order status.', 'multivendorx' ),
-				'order_refund_period_overed'    => __( 'Your refund period has expired', 'multivendorx' ),
-				'order_refund_rejected'         => __( '*** Your request has been rejected ***', 'multivendorx' ),
-				'order_refund_request_pending'  => __( 'Your request is pending.', 'multivendorx' ),
-				'order_refund_request_accepted' => __( '*** Your request has been accepted. *** ', 'multivendorx' ),
+				'order_status_not_allowed'      => __( 'Refund is not allowed for the current order status.', 'dc-woocommerce-multi-vendor' ),
+				'order_refund_period_overed'    => __( 'Your refund period has expired', 'dc-woocommerce-multi-vendor' ),
+				'order_refund_rejected'         => __( '*** Your request has been rejected ***', 'dc-woocommerce-multi-vendor' ),
+				'order_refund_request_pending'  => __( 'Your request is pending.', 'dc-woocommerce-multi-vendor' ),
+				'order_refund_request_accepted' => __( '*** Your request has been accepted. *** ', 'dc-woocommerce-multi-vendor' ),
             ),
             $order,
             $settings
@@ -288,21 +288,21 @@ class Frontend {
 
         if ( abs( round( $order_place_days / 86400 ) ) > $refund_days_limit ) {
             $message['type'] = 'info';
-            $message['msg']  = isset( $default_msg['order_refund_period_overed'] ) ? $default_msg['order_refund_period_overed'] : __( 'Your refund period has expired.', 'multivendorx' );
+            $message['msg']  = isset( $default_msg['order_refund_period_overed'] ) ? $default_msg['order_refund_period_overed'] : __( 'Your refund period has expired.', 'dc-woocommerce-multi-vendor' );
         }
         if ( ! in_array( $order->get_status(), MultiVendorX()->setting->get_setting( 'customer_refund_status', array() ), true ) ) {
             $message['type'] = 'info';
-            $message['msg']  = isset( $default_msg['order_status_not_allowed'] ) ? $default_msg['order_status_not_allowed'] : __( 'Refund is not allowed for the current order status.', 'multivendorx' );
+            $message['msg']  = isset( $default_msg['order_status_not_allowed'] ) ? $default_msg['order_status_not_allowed'] : __( 'Refund is not allowed for the current order status.', 'dc-woocommerce-multi-vendor' );
         }
         if ( 'refund_reject' === $cust_refund_status ) {
             $message['type'] = 'error';
-            $message['msg']  = isset( $default_msg['order_refund_rejected'] ) ? $default_msg['order_refund_rejected'] : __( 'Sorry!! Your request has been rejected', 'multivendorx' );
+            $message['msg']  = isset( $default_msg['order_refund_rejected'] ) ? $default_msg['order_refund_rejected'] : __( 'Sorry!! Your request has been rejected', 'dc-woocommerce-multi-vendor' );
         } elseif ( 'refund_request' === $cust_refund_status ) {
             $message['type'] = 'warning';
-            $message['msg']  = isset( $default_msg['order_refund_request_pending'] ) ? $default_msg['order_refund_request_pending'] : __( 'Your request is pending.', 'multivendorx' );
+            $message['msg']  = isset( $default_msg['order_refund_request_pending'] ) ? $default_msg['order_refund_request_pending'] : __( 'Your request is pending.', 'dc-woocommerce-multi-vendor' );
         } elseif ( 'refund_accept' === $cust_refund_status ) {
             $message['type'] = 'success';
-            $message['msg']  = isset( $default_msg['order_refund_request_accepted'] ) ? $default_msg['order_refund_request_accepted'] : __( 'Congratulation: *** Your request has been accepted. *** ', 'multivendorx' );
+            $message['msg']  = isset( $default_msg['order_refund_request_accepted'] ) ? $default_msg['order_refund_request_accepted'] : __( 'Congratulation: *** Your request has been accepted. *** ', 'dc-woocommerce-multi-vendor' );
         }
 
         return $message;
@@ -338,12 +338,12 @@ class Frontend {
         }
 
         if ( empty( $refund_request_input['refund_product'] ) ) {
-            wc_add_notice( __( 'Kindly choose a product', 'multivendorx' ), 'error' );
+            wc_add_notice( __( 'Kindly choose a product', 'dc-woocommerce-multi-vendor' ), 'error' );
             return;
         }
 
         if ( empty( $refund_request_input['refund_reason_option'] ) ) {
-            wc_add_notice( __( 'Kindly choose a refund reason', 'multivendorx' ), 'error' );
+            wc_add_notice( __( 'Kindly choose a refund reason', 'dc-woocommerce-multi-vendor' ), 'error' );
             return;
         }
 
@@ -520,7 +520,7 @@ class Frontend {
             );
         }
 
-        wc_add_notice( __( 'Refund request successfully submitted.', 'multivendorx' ) );
+        wc_add_notice( __( 'Refund request successfully submitted.', 'dc-woocommerce-multi-vendor' ) );
     }
 
     /**
@@ -592,15 +592,15 @@ class Frontend {
         ?>
         <section class="woocommerce-customer-details multivendorx-refund-reason">
             <h2 class="woocommerce-column__title">
-                <?php esc_html_e( 'Refund reason', 'multivendorx' ); ?>
+                <?php esc_html_e( 'Refund reason', 'dc-woocommerce-multi-vendor' ); ?>
             </h2>
 
             <address>
                 <!-- Category -->
                 <p class="category-name">
-                    <strong><?php esc_html_e( 'Category:', 'multivendorx' ); ?></strong><br/>
+                    <strong><?php esc_html_e( 'Category:', 'dc-woocommerce-multi-vendor' ); ?></strong><br/>
                     <span class="multivendorx-badge">
-                        <?php echo esc_html( $refund_reason ? $refund_reason : __( 'N/A', 'multivendorx' ) ); ?>
+                        <?php echo esc_html( $refund_reason ? $refund_reason : __( 'N/A', 'dc-woocommerce-multi-vendor' ) ); ?>
                     </span>
                 </p>
 
@@ -610,14 +610,14 @@ class Frontend {
                     echo esc_html(
                         $refund_note
                             ? $refund_note
-                            : __( 'No additional information provided.', 'multivendorx' )
+                            : __( 'No additional information provided.', 'dc-woocommerce-multi-vendor' )
                     );
                     ?>
                 </address>
                 <!-- Attachments -->
                 <?php if ( ! empty( $refund_images ) ) : ?>
                     <p>
-                        <strong><?php esc_html_e( 'Attached images:', 'multivendorx' ); ?></strong>
+                        <strong><?php esc_html_e( 'Attached images:', 'dc-woocommerce-multi-vendor' ); ?></strong>
                     </p>
                     
                     <div class="refund-reason-image">
@@ -634,7 +634,7 @@ class Frontend {
 
         <section class="woocommerce-customer-details multivendorx-request-timeline">
             <h2 class="woocommerce-column__title">
-                <?php esc_html_e( 'Request timeline', 'multivendorx' ); ?>
+                <?php esc_html_e( 'Request timeline', 'dc-woocommerce-multi-vendor' ); ?>
             </h2>
             <address>
                 <div class="multivendorx-timeline">
@@ -645,7 +645,7 @@ class Frontend {
                         </div>
                         <div class="multivendorx-timeline-content">
                             <div class="multivendorx-timeline-title">
-                                <strong><?php esc_html_e( 'Refund requested', 'multivendorx' ); ?></strong>
+                                <strong><?php esc_html_e( 'Refund requested', 'dc-woocommerce-multi-vendor' ); ?></strong>
                             </div>
                         </div>
                     </div>
@@ -656,7 +656,7 @@ class Frontend {
                         </div>
                         <div class="multivendorx-timeline-content">
                             <div class="multivendorx-timeline-title">
-                                <strong><?php esc_html_e( 'Under review', 'multivendorx' ); ?></strong>
+                                <strong><?php esc_html_e( 'Under review', 'dc-woocommerce-multi-vendor' ); ?></strong>
                             </div>
                         </div>
                     </div>
@@ -670,9 +670,9 @@ class Frontend {
                                 <strong>
                                     <?php
                                     if ( $order_status === 'refund-rejected' ) {
-                                        esc_html_e( 'Refund rejected', 'multivendorx' );
+                                        esc_html_e( 'Refund rejected', 'dc-woocommerce-multi-vendor' );
                                     } else {
-                                        esc_html_e( 'Decision pending', 'multivendorx' );
+                                        esc_html_e( 'Decision pending', 'dc-woocommerce-multi-vendor' );
                                     }
                                     ?>
                                 </strong>
@@ -682,12 +682,12 @@ class Frontend {
                                 <div class="multivendorx-timeline-desc">
                                     <?php if ( $admin_reject_note ) : ?>
                                         <p>
-                                            <strong><?php esc_html_e( 'Rejected by admin:', 'multivendorx' ); ?></strong>
+                                            <strong><?php esc_html_e( 'Rejected by admin:', 'dc-woocommerce-multi-vendor' ); ?></strong>
                                             <?php echo esc_html( $admin_reject_note ); ?>
                                         </p>
                                     <?php elseif ( $store_reject_note ) : ?>
                                         <p>
-                                            <strong><?php esc_html_e( 'Rejected by store:', 'multivendorx' ); ?></strong>
+                                            <strong><?php esc_html_e( 'Rejected by store:', 'dc-woocommerce-multi-vendor' ); ?></strong>
                                             <?php echo esc_html( $store_reject_note ); ?>
                                         </p>
                                     <?php endif; ?>
@@ -702,7 +702,7 @@ class Frontend {
                             </div>
                             <div class="multivendorx-timeline-content">
                                 <div class="multivendorx-timeline-title">
-                                    <strong><?php esc_html_e( 'Refund processed', 'multivendorx' ); ?></strong>
+                                    <strong><?php esc_html_e( 'Refund processed', 'dc-woocommerce-multi-vendor' ); ?></strong>
                                 </div>
                             </div>
                         </div>

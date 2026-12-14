@@ -71,7 +71,7 @@ class FrontendScripts {
 	 */
     public static function register_script( $handle, $path, $deps = array(), $version = '', $args = true ) {
         wp_register_script( $handle, $path, $deps, $version, $args );
-        wp_set_script_translations( $handle, 'multivendorx' );
+        wp_set_script_translations( $handle, 'dc-woocommerce-multi-vendor' );
     }
 
     /**
@@ -489,7 +489,7 @@ class FrontendScripts {
 					'object_name' => 'multivendorx',
                     'use_ajax'    => true,
 					'data'        => array(
-						'select_text' => __( 'Select an item...', 'multivendorx' ),
+						'select_text' => __( 'Select an item...', 'dc-woocommerce-multi-vendor' ),
 					),
 				),
                 'multivendorx-dashboard-script'      => array(

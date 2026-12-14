@@ -80,7 +80,6 @@ class Utill {
         'legal-compliance'              => 'multivendorx_legal_compliance_settings',
         'product-compliance'            => 'multivendorx_product_compliance_settings',
         'tax-compliance'                => 'multivendorx_tax_compliance_settings',
-        'custom-css'                    => 'multivendorx_custom_css_settings',
         'single-product-multiple-store' => 'multivendorx_single_product_multiple_store_settings',
         'pending'                       => 'multivendorx_pending_settings',
         'rejected'                      => 'multivendorx_rejected_settings',

@@ -35,9 +35,9 @@ class Widgets {
     public function register_sidebar() {
         register_sidebar(
             array(
-				'name'          => __( 'MultiVendorX Store Sidebar', 'multivendorx' ),
+				'name'          => __( 'MultiVendorX Store Sidebar', 'dc-woocommerce-multi-vendor' ),
 				'id'            => 'multivendorx-store-sidebar',
-				'description'   => __( 'Widgets for MultiVendorX store pages only.', 'multivendorx' ),
+				'description'   => __( 'Widgets for MultiVendorX store pages only.', 'dc-woocommerce-multi-vendor' ),
 				'before_widget' => '<div class="multivendorx-widget %2$s">',
 				'after_widget'  => '</div>',
 				'before_title'  => '<h3>',

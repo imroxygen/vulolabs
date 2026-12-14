@@ -74,15 +74,15 @@ class Cron {
     public function custom_cron_schedules( $schedules ) {
         $schedules['weekly']      = array(
             'interval' => WEEK_IN_SECONDS,
-            'display'  => __( 'Once Weekly', 'multivendorx' ),
+            'display'  => __( 'Once Weekly', 'dc-woocommerce-multi-vendor' ),
         );
         $schedules['fortnightly'] = array(
             'interval' => 2 * WEEK_IN_SECONDS,
-            'display'  => __( 'Once Every Two Weeks', 'multivendorx' ),
+            'display'  => __( 'Once Every Two Weeks', 'dc-woocommerce-multi-vendor' ),
         );
         $schedules['monthly']     = array(
             'interval' => MONTH_IN_SECONDS,
-            'display'  => __( 'Once Monthly', 'multivendorx' ),
+            'display'  => __( 'Once Monthly', 'dc-woocommerce-multi-vendor' ),
         );
         return $schedules;
     }

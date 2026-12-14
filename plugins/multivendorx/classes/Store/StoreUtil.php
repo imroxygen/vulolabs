@@ -148,7 +148,7 @@ class StoreUtil {
 
         $tabs = array(
             'products' => array(
-                'title' => __( 'Products', 'multivendorx' ),
+                'title' => __( 'Products', 'dc-woocommerce-multi-vendor' ),
                 'url'   => $this->get_store_url( $store_id ),
             ),
         );

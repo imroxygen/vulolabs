@@ -109,7 +109,7 @@ jQuery(function ($) {
 			showThemeNotice(
 				$msgBox,
 				'error',
-				__('All fields are required.', 'multivendorx')
+				__('All fields are required.', 'dc-woocommerce-multi-vendor')
 			);
 
 			return;
@@ -119,7 +119,7 @@ jQuery(function ($) {
 			showThemeNotice(
 				$msgBox,
 				'error',
-				__('Please enter a valid email address.', 'multivendorx')
+				__('Please enter a valid email address.', 'dc-woocommerce-multi-vendor')
 			);
 
 			return;
@@ -146,7 +146,7 @@ jQuery(function ($) {
 						'<div class="wc-block-components-notice-banner is-success">' +
 							'<div class="wc-block-components-notice-banner__content">' +
 							'<strong>' +
-							__('Success', 'multivendorx') +
+							__('Success', 'dc-woocommerce-multi-vendor') +
 							':</strong> ' +
 							res.data +
 							'</div></div>'
@@ -176,7 +176,7 @@ jQuery(function ($) {
 				showThemeNotice(
 					$msgBox,
 					'error',
-					__('Something went wrong. Try again.', 'multivendorx')
+					__('Something went wrong. Try again.', 'dc-woocommerce-multi-vendor')
 				);
 
 				$btn.prop('disabled', false);

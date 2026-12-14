@@ -38,7 +38,7 @@ class Templates {
      * @return array
      */
     public function add_category( $categories ) {
-        $categories['multivendorx'] = __( 'MultiVendorX', 'multivendorx' );
+        $categories['multivendorx'] = __( 'MultiVendorX', 'dc-woocommerce-multi-vendor' );
 
         return $categories;
     }
@@ -52,23 +52,14 @@ class Templates {
     public static function defaults() {
         return array(
             self::SITE_INFORMATION   => array(
-                'title'       => __( 'Site information shared', 'multivendorx' ),
-                'description' => __( 'Sent to the site owner after they agree to share site information and usage data on plugin deactivation.', 'multivendorx' ),
+                'title'       => __( 'Site information shared', 'dc-woocommerce-multi-vendor' ),
+                'description' => __( 'Sent to the site owner after they agree to share site information and usage data on plugin deactivation.', 'dc-woocommerce-multi-vendor' ),
                 'category'    => 'multivendorx',
-                'group'       => __( 'Deactivation', 'multivendorx' ),
+                'group'       => __( 'Deactivation', 'dc-woocommerce-multi-vendor' ),
                 'recipients'  => array( 'customer' ),
-                'subject'     => __( 'Thanks for sharing your site information, {user_name}', 'multivendorx' ),
-                'content'     => '<h2>' . esc_html__( 'Thank you!', 'multivendorx' ) . '</h2><p>' . esc_html__( 'We received your site information and usage data. As a thank you, we have created a discount coupon for your next purchase.', 'multivendorx' ) . '</p><p>' . esc_html__( 'This was sent to {user_email}.', 'multivendorx' ) . '</p>',
+                'subject'     => __( 'Thanks for sharing your site information, {user_name}', 'dc-woocommerce-multi-vendor' ),
+                'content'     => '<h2>' . esc_html__( 'Thank you!', 'dc-woocommerce-multi-vendor' ) . '</h2><p>' . esc_html__( 'We received your site information and usage data. As a thank you, we have created a discount coupon for your next purchase.', 'dc-woocommerce-multi-vendor' ) . '</p><p>' . esc_html__( 'This was sent to {user_email}.', 'dc-woocommerce-multi-vendor' ) . '</p>',
             ),
-            // self::PLUGIN_DEACTIVATED => array(
-            //     'title'       => __( 'Plugin deactivation feedback (admin notification)', 'multivendorx' ),
-            //     'description' => __( 'Sent to the site admin when a user submits the deactivation-feedback form.', 'multivendorx' ),
-            //     'category'    => 'multivendorx',
-            //     'group'       => __( 'Deactivation', 'multivendorx' ),
-            //     'recipients'  => array( 'admin' ),
-            //     'subject'     => __( 'MultiVendorX deactivation feedback: {reason}', 'multivendorx' ),
-            //     'content'     => '<h2>' . esc_html__( 'Deactivation feedback received', 'multivendorx' ) . '</h2><p><strong>' . esc_html__( 'Reason:', 'multivendorx' ) . '</strong> {reason}</p><p><strong>' . esc_html__( 'Details:', 'multivendorx' ) . '</strong><br>{details}</p>',
-            // ),
         );
     }
 }

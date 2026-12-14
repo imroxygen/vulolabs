@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'overview',
 	priority: 1,
-	headerTitle: __('Overview', 'multivendorx'),
+	headerTitle: __('Overview', 'dc-woocommerce-multi-vendor'),
 	settingTitle: 'Marketplace pages configuration',
 	headerDescription: __(
 		'Configure the essential system pages required for your marketplace - including store registration, store dashboard.',
@@ -19,7 +19,7 @@ export default {
 			key: 'section_marketplace_pages',
 			type: 'section',
 			icon: 'view-files',
-			title: __('Marketplace pages', 'multivendorx'),
+			title: __('Marketplace pages', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The pages stores use to sign up and run their store, and the web address of every storefront.',
 				'multivendorx'
@@ -28,7 +28,7 @@ export default {
 		{
 			key: 'store_registration_page',
 			type: 'select',
-			label: __('Store registration page', 'multivendorx'),
+			label: __('Store registration page', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose the page with [marketplace_registration] shortcode, this is where stores sign up.',
 				'multivendorx'
@@ -39,7 +39,7 @@ export default {
 		{
 			key: 'store_dashboard_page',
 			type: 'select',
-			label: __('Store dashboard page', 'multivendorx'),
+			label: __('Store dashboard page', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The page with [marketplace_dashboard] shortcode will act as the store’s control center.',
 				'multivendorx'
@@ -50,7 +50,7 @@ export default {
 		{
 			key: 'store_url',
 			type: 'text',
-			label: __('Storefront base ', 'multivendorx'),
+			label: __('Storefront base ', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Set a custom base for your store URL. For example, in the URL: https://yourdomain.com/store/sample-store/, the default word [store] can be replaced with any name you define here.',
 				'multivendorx'
@@ -83,7 +83,7 @@ export default {
 		{
 			key: 'display_customer_order',
 			type: 'choice-toggle',
-			label: __('Customer orders', 'multivendorx'),
+			label: __('Customer orders', 'dc-woocommerce-multi-vendor'),
 			custom: true,
 			desc: __(
 				'In a multivendor setup, a <b>Main Order</b> is the parent order placed by the customer, while <b>Sub-orders</b> are created for each store.<br/><b>Enabling the Main Order is recommended</b>, as it allows you to send a single email that includes the Main Order and all related Sub-orders. Alternatively, you can send separate emails for the Main Order and each Sub-order.',
@@ -92,7 +92,7 @@ export default {
 			options: [
 				{
 					key: 'mainorder',
-					label: __('Main Order (Combined)', 'multivendorx'),
+					label: __('Main Order (Combined)', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Customers receive one combined order and one invoice for their entire purchase.',
 						'multivendorx'
@@ -105,7 +105,7 @@ export default {
 				},
 				{
 					key: 'suborders',
-					label: __('Sub-Orders (Per Store)', 'multivendorx'),
+					label: __('Sub-Orders (Per Store)', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Customers receive separate orders and invoices for each store they buy from.',
 						'multivendorx'
@@ -138,7 +138,7 @@ export default {
 			key: 'section_enable_store_content_styling_with_tinymc',
 			type: 'section',
 			icon: 'editor-list',
-			title: __('Enable store content styling with TinyMCE','multivendorx'),
+			title: __('Enable store content styling with TinyMCE','dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Give admins and stores a visual editor for descriptions, announcements and other long text.',
 				'multivendorx'
@@ -147,7 +147,7 @@ export default {
 		{
 			key: 'tinymce_api_section',
 			type: 'text',
-			label: __('TinyMCE API key', 'multivendorx'),
+			label: __('TinyMCE API key', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Get your <a href= "https://www.tiny.cloud/blog/how-to-get-tinymce-cloud-up-in-less-than-5-minutes/" target= "_blank">TinyMCE API key <i class="adminfont-external"></i></a> and paste it here, to unlock visual editing tools across the marketplace. Admin and stores can easily format text, add links, lists, and other styling to their store descriptions, announcements, knowledge base posts, and product/listing details-no coding needed.',
 				'multivendorx'
@@ -157,7 +157,7 @@ export default {
 			key: 'section_shortcode_library',
 			type: 'section',
 			icon: 'shortcode',
-			title: __('Shortcode library', 'multivendorx'),
+			title: __('Shortcode library', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Every shortcode and block MultiVendorX adds, with what it shows and the arguments it takes.',
 				'multivendorx'
@@ -167,12 +167,12 @@ export default {
 			key: 'available_shortcodes',
 			type: 'shortcode-table',
 			classes: 'full-width',
-			label: __('', 'multivendorx'),
+			label: __('', 'dc-woocommerce-multi-vendor'),
 			optionLabel: [
-				__('Shortcodes and block', 'multivendorx'),
-				__('Description', 'multivendorx'),
-				__('Arguments', 'multivendorx'),
-				__('Example usage', 'multivendorx'),
+				__('Shortcodes and block', 'dc-woocommerce-multi-vendor'),
+				__('Description', 'dc-woocommerce-multi-vendor'),
+				__('Arguments', 'dc-woocommerce-multi-vendor'),
+				__('Example usage', 'dc-woocommerce-multi-vendor'),
 			],
 			options: [
 				{

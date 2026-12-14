@@ -50,8 +50,8 @@ class Zone_Shipping extends \WC_Shipping_Method {
     public function __construct( $instance_id = 0 ) {
         $this->id                 = 'multivendorx_store_shipping';
         $this->instance_id        = absint( $instance_id );
-        $this->method_title       = __( 'Store Shipping', 'multivendorx' );
-        $this->method_description = __( 'Charge varying rates based on user defined conditions', 'multivendorx' );
+        $this->method_title       = __( 'Store Shipping', 'dc-woocommerce-multi-vendor' );
+        $this->method_description = __( 'Charge varying rates based on user defined conditions', 'dc-woocommerce-multi-vendor' );
         $this->supports           = array( 'shipping-zones', 'instance-settings', 'instance-settings-modal' );
         $this->default            = '';
 
@@ -202,20 +202,20 @@ class Zone_Shipping extends \WC_Shipping_Method {
     public function init() {
         $this->instance_form_fields = array(
             'title'      => array(
-                'title'       => __( 'Method title', 'multivendorx' ),
+                'title'       => __( 'Method title', 'dc-woocommerce-multi-vendor' ),
                 'type'        => 'text',
-                'description' => __( 'This controls the title which the user sees during checkout.', 'multivendorx' ),
-                'default'     => __( 'Store Shipping', 'multivendorx' ),
+                'description' => __( 'This controls the title which the user sees during checkout.', 'dc-woocommerce-multi-vendor' ),
+                'default'     => __( 'Store Shipping', 'dc-woocommerce-multi-vendor' ),
                 'desc_tip'    => true,
             ),
             'tax_status' => array(
-                'title'   => __( 'Tax status', 'multivendorx' ),
+                'title'   => __( 'Tax status', 'dc-woocommerce-multi-vendor' ),
                 'type'    => 'select',
                 'class'   => 'wc-enhanced-select',
                 'default' => 'taxable',
                 'options' => array(
-                    'taxable' => __( 'Taxable', 'multivendorx' ),
-                    'none'    => _x( 'None', 'Tax status', 'multivendorx' ),
+                    'taxable' => __( 'Taxable', 'dc-woocommerce-multi-vendor' ),
+                    'none'    => _x( 'None', 'Tax status', 'dc-woocommerce-multi-vendor' ),
                 ),
             ),
         );

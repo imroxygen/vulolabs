@@ -14,7 +14,7 @@ export default {
 		{
 			key: 'radius_search_unit',
 			type: 'choice-toggle',
-			label: __('Show map on', 'multivendorx'),
+			label: __('Show map on', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Decide where the store map should appear.',
 				'multivendorx'
@@ -26,17 +26,17 @@ export default {
 			options: [
 				{
 					key: 'store_lisiting',
-					label: __('Store lisiting', 'multivendorx'),
+					label: __('Store lisiting', 'dc-woocommerce-multi-vendor'),
 					value: 'store_lisiting',
 				},
 				{
 					key: 'shop_page',
-					label: __('Shop page', 'multivendorx'),
+					label: __('Shop page', 'dc-woocommerce-multi-vendor'),
 					value: 'shop_page',
 				},
 				{
 					key: 'both',
-					label: __('Both', 'multivendorx'),
+					label: __('Both', 'dc-woocommerce-multi-vendor'),
 					value: 'both',
 				},
 			],
@@ -46,7 +46,7 @@ export default {
 			key: 'choose_map_api',
 			type: 'choice-toggle',
 			defaulValue: 'google_map',
-			label: __('Map provider', 'multivendorx'),
+			label: __('Map provider', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose the service that powers your maps and location search.',
 				'multivendorx'
@@ -58,14 +58,14 @@ export default {
 			options: [
 				{
 					key: 'google_map',
-					label: __('Google', 'multivendorx'),
-					value: __('google_map', 'multivendorx'),
+					label: __('Google', 'dc-woocommerce-multi-vendor'),
+					value: __('google_map', 'dc-woocommerce-multi-vendor'),
 					icon: 'google',
 				},
 				{
 					key: 'mapbox',
-					label: __('Mapbox', 'multivendorx'),
-					value: __('mapbox', 'multivendorx'),
+					label: __('Mapbox', 'dc-woocommerce-multi-vendor'),
+					value: __('mapbox', 'dc-woocommerce-multi-vendor'),
 					icon: 'mapbox',
 				},
 			],
@@ -74,7 +74,7 @@ export default {
 		{
 			key: 'google_map_api_key',
 			type: 'text',
-			label: __('Google map API key', 'multivendorx'),
+			label: __('Google map API key', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'<a href="https://developers.google.com/maps/documentation/javascript/get-api-key#get-an-api-key" target="_blank">Click here to generate key.</a>',
 				'multivendorx'
@@ -89,7 +89,7 @@ export default {
 		{
 			key: 'google_map_id',
 			type: 'text',
-			label: __('Google map ID', 'multivendorx'),
+			label: __('Google map ID', 'dc-woocommerce-multi-vendor'),
 			moduleEnabled: 'geo-location',
 			dependent: {
 				key: 'choose_map_api',
@@ -100,7 +100,7 @@ export default {
 		{
 			key: 'mapbox_api_key',
 			type: 'text',
-			label: __('Mapbox access token', 'multivendorx'),
+			label: __('Mapbox access token', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'<a href="https://docs.mapbox.com/help/getting-started/access-tokens/" target="_blank">Click here to generate access token.</a>',
 				'multivendorx'
@@ -129,12 +129,12 @@ export default {
 			nestedFields: [
 				{
 					key: 'radius_search_min_distance',
-					preText: __('Min', 'multivendorx'),
+					preText: __('Min', 'dc-woocommerce-multi-vendor'),
 					type: 'number',
 				},
 				{
 					key: 'radius_search_max_distance',
-					preText: __('Max', 'multivendorx'),
+					preText: __('Max', 'dc-woocommerce-multi-vendor'),
 					type: 'number',
 				},
 				{
@@ -143,12 +143,12 @@ export default {
 					options: [
 						{
 							key: 'kilometers',
-							label: __('Kilometers', 'multivendorx'),
+							label: __('Kilometers', 'dc-woocommerce-multi-vendor'),
 							value: 'kilometers',
 						},
 						{
 							key: 'miles',
-							label: __('Miles', 'multivendorx'),
+							label: __('Miles', 'dc-woocommerce-multi-vendor'),
 							value: 'miles',
 						},
 					],

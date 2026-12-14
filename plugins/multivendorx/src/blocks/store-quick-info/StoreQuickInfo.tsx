@@ -85,7 +85,7 @@ const StoreQuickInfo: React.FC<object> = () => {
 			>
 				<span style={{ width: `${(rating / 5) * 100}%` }}>
 					<strong className="rating">{rating.toFixed(1)}</strong>{' '}
-					{__('out of 5', 'multivendorx')}
+					{__('out of 5', 'dc-woocommerce-multi-vendor')}
 				</span>
 			</div>
 		);
@@ -121,8 +121,8 @@ const StoreQuickInfo: React.FC<object> = () => {
 						{ratingCount !== null && (
 							<span className="rating-count">
 								{ratingCount > 0
-									? `(${ratingCount} ${ratingCount === 1 ? __('review', 'multivendorx') : __('reviews', 'multivendorx')})`
-									: __('(0 reviews)', 'multivendorx')}
+									? `(${ratingCount} ${ratingCount === 1 ? __('review', 'dc-woocommerce-multi-vendor') : __('reviews', 'dc-woocommerce-multi-vendor')})`
+									: __('(0 reviews)', 'dc-woocommerce-multi-vendor')}
 							</span>
 						)}
 					</div>
@@ -134,7 +134,7 @@ const StoreQuickInfo: React.FC<object> = () => {
 					<div className="stat-item">
 						<div className="stat-number">{totalProducts}</div>
 						<div className="stat-label">
-							{__('Products', 'multivendorx')}
+							{__('Products', 'dc-woocommerce-multi-vendor')}
 						</div>
 					</div>
 				)}
@@ -142,7 +142,7 @@ const StoreQuickInfo: React.FC<object> = () => {
 				<div className="stat-item">
 					<div className="stat-number">{ratingCount || 0}</div>
 					<div className="stat-label">
-						{__('Reviews', 'multivendorx')}
+						{__('Reviews', 'dc-woocommerce-multi-vendor')}
 					</div>
 				</div>
 			</div>

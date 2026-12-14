@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'store-reviews',
 	priority: 4,
-	headerTitle: __('Store Reviews', 'multivendorx'),
+	headerTitle: __('Store Reviews', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Manage how customers rate and review stores on your marketplace.',
 		'multivendorx'
@@ -24,7 +24,7 @@ export default {
 		{
 			key: 'is_store_review_verified',
 			type: 'checkbox',
-			label: __('Verified buyer reviews only', 'multivendorx'),
+			label: __('Verified buyer reviews only', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Accept reviews only from verified buyers who purchased a product/listing.',
 				'multivendorx'
@@ -41,7 +41,7 @@ export default {
 		{
 			key: 'ratings_parameters',
 			type: 'expandable-panel',
-			label: __('Rating parameters', 'multivendorx'),
+			label: __('Rating parameters', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Define the key factors customers will use to evaluate each store.',
 				'multivendorx'

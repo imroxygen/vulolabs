@@ -68,7 +68,7 @@ export function ListGate({
 				}}
 				heading={sprintf(
 					/* translators: %s: module name, e.g. "Marketplace Refund". */
-					__('Turn on %s', 'multivendorx'),
+					__('Turn on %s', 'dc-woocommerce-multi-vendor'),
 					module.name
 				)}
 				actions={
@@ -76,7 +76,7 @@ export function ListGate({
 						className="mvx-locked-button"
 						href={`${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=${module.id}`}
 					>
-						{__('Open Modules', 'multivendorx')}
+						{__('Open Modules', 'dc-woocommerce-multi-vendor')}
 					</a>
 				}
 				note={__(

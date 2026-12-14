@@ -53,7 +53,7 @@ class Product {
 
             // Insert the custom column 'store_id' after 'name'.
             if ( 'name' === $key ) {
-                $new_columns['store_id'] = __( 'Store', 'multivendorx' );
+                $new_columns['store_id'] = __( 'Store', 'dc-woocommerce-multi-vendor' );
             }
         }
         return $new_columns;
@@ -174,9 +174,9 @@ class Product {
         ?>
         <div class="inline-edit-group">
             <label class="alignleft">
-                <span class="title"><?php esc_html_e( 'Assign Store', 'multivendorx' ); ?></span>
+                <span class="title"><?php esc_html_e( 'Assign Store', 'dc-woocommerce-multi-vendor' ); ?></span>
                 <select name="multivendorx_store_id">
-                    <option value=""><?php esc_html_e( '— No change —', 'multivendorx' ); ?></option>
+                    <option value=""><?php esc_html_e( '— No change —', 'dc-woocommerce-multi-vendor' ); ?></option>
                     <?php
                     if ( ! empty( $stores ) ) {
                         foreach ( $stores as $store ) {

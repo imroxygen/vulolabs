@@ -40,7 +40,7 @@ if ( $store ) {
 
             $heading_text = sprintf(
                 // translators: %1$s is the vendor/owner name, %2$s is the clickable store name link.
-                __( 'Meet our shop %1$s', 'multivendorx' ),
+                __( 'Meet our shop %1$s', 'dc-woocommerce-multi-vendor' ),
                 $store_name_link
             );
         } else {
@@ -108,7 +108,7 @@ if ( $store ) {
         $html .= '<a class="button wp-element-button" href="' . esc_url( MultiVendorX()->store->storeutil->get_store_url( $store->get_id() ) ) . '">'
             . sprintf(
                 /* translators: %1$s is the store/vendor name. */
-                __( 'More Products from %1$s', 'multivendorx' ),
+                __( 'More Products from %1$s', 'dc-woocommerce-multi-vendor' ),
                 $store->get( 'name' )
             ) . '</a>';
 

@@ -74,16 +74,16 @@ const FollowStore: React.FC<FollowStoreProps> = ({
 				onClick={handleFollowToggle}
 			>
 				{isFollowing
-					? __('Unfollow Store', 'multivendorx')
-					: __('Follow Store', 'multivendorx')}
+					? __('Unfollow Store', 'dc-woocommerce-multi-vendor')
+					: __('Follow Store', 'dc-woocommerce-multi-vendor')}
 			</button>
 
 			{showFollowerCount && (
 				<div className="multivendorx-followers-count">
 					{followersCount.toLocaleString()}{' '}
 					{followersCount === 1
-						? __('follower', 'multivendorx')
-						: __('followers', 'multivendorx')}
+						? __('follower', 'dc-woocommerce-multi-vendor')
+						: __('followers', 'dc-woocommerce-multi-vendor')}
 				</div>
 			)}
 		</div>

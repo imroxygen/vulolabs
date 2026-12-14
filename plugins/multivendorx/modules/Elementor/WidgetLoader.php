@@ -37,7 +37,7 @@ class WidgetLoader {
 		$elements_manager->add_category(
 			'multivendorx',
 			array(
-				'title' => __( 'MultiVendorX Store Widgets', 'multivendorx' ),
+				'title' => __( 'MultiVendorX Store Widgets', 'dc-woocommerce-multi-vendor' ),
 				'icon'  => 'fa fa-store',
 			)
 		);
@@ -103,7 +103,7 @@ class WidgetLoader {
 		$dynamic_tags->register_group(
 			'multivendorx',
 			array(
-				'title' => __( 'MultiVendorX', 'multivendorx' ),
+				'title' => __( 'MultiVendorX', 'dc-woocommerce-multi-vendor' ),
 			)
 		);
 

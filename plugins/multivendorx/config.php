@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MULTIVENDORX_PLUGIN_TEXTDOMAIN', 'multivendorx' );
+define( 'MULTIVENDORX_PLUGIN_TEXTDOMAIN', 'dc-woocommerce-multi-vendor' );
 
 define( 'MULTIVENDORX_PLUGIN_VERSION', '5.1.2' );
 

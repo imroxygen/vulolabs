@@ -11,32 +11,32 @@ import './modules.scss';
 
 /** ModuleGridComponent's texts, shared by Settings → Modules and the dashboard's Modules card. */
 export const MODULE_GRID_LABELS = {
-	all: __('All', 'multivendorx'),
-	allStatus: __('All', 'multivendorx'),
-	active: __('Active', 'multivendorx'),
-	inactive: __('Inactive', 'multivendorx'),
-	searchPlaceholder: __('Search modules', 'multivendorx'),
+	all: __('All', 'dc-woocommerce-multi-vendor'),
+	allStatus: __('All', 'dc-woocommerce-multi-vendor'),
+	active: __('Active', 'dc-woocommerce-multi-vendor'),
+	inactive: __('Inactive', 'dc-woocommerce-multi-vendor'),
+	searchPlaceholder: __('Search modules', 'dc-woocommerce-multi-vendor'),
 	moduleCount: (count: number) =>
 		sprintf(
 			/* translators: %d: number of modules shown. */
-			_n('%d module', '%d modules', count, 'multivendorx'),
+			_n('%d module', '%d modules', count, 'dc-woocommerce-multi-vendor'),
 			count
 		),
-	clearAll: __('Clear all', 'multivendorx'),
-	requires: __('Requires:', 'multivendorx'),
-	install: __('Install', 'multivendorx'),
-	requiredPluginsTitle: __('Required plugins missing', 'multivendorx'),
+	clearAll: __('Clear all', 'dc-woocommerce-multi-vendor'),
+	requires: __('Requires:', 'dc-woocommerce-multi-vendor'),
+	install: __('Install', 'dc-woocommerce-multi-vendor'),
+	requiredPluginsTitle: __('Required plugins missing', 'dc-woocommerce-multi-vendor'),
 	requiredPluginsDesc: __(
 		'This module needs the following plugins to work.',
 		'multivendorx'
 	),
-	pluginsRequired: __('Plugins required', 'multivendorx'),
-	successTitle: __('Saved', 'multivendorx'),
-	errorTitle: __('Could not save', 'multivendorx'),
-	activated: __('Module turned on', 'multivendorx'),
-	deactivated: __('Module turned off', 'multivendorx'),
-	activateFailed: __('The module could not be turned on.', 'multivendorx'),
-	deactivateFailed: __('The module could not be turned off.', 'multivendorx'),
+	pluginsRequired: __('Plugins required', 'dc-woocommerce-multi-vendor'),
+	successTitle: __('Saved', 'dc-woocommerce-multi-vendor'),
+	errorTitle: __('Could not save', 'dc-woocommerce-multi-vendor'),
+	activated: __('Module turned on', 'dc-woocommerce-multi-vendor'),
+	deactivated: __('Module turned off', 'dc-woocommerce-multi-vendor'),
+	activateFailed: __('The module could not be turned on.', 'dc-woocommerce-multi-vendor'),
+	deactivateFailed: __('The module could not be turned off.', 'dc-woocommerce-multi-vendor'),
 };
 
 /**
@@ -51,7 +51,7 @@ const PluginModules: React.FC = () => (
 	<>
 		<NavigatorHeaderComponent
 			headerIcon="module"
-			headerTitle={__('Modules', 'multivendorx')}
+			headerTitle={__('Modules', 'dc-woocommerce-multi-vendor')}
 			headerDescription={__(
 				'Turn on only the features your marketplace uses. A module’s settings and pages appear once it is on; turning it off hides them from the admin and from stores.',
 				'multivendorx'
@@ -63,8 +63,8 @@ const PluginModules: React.FC = () => (
 				apiLink="modules"
 				pluginName="multivendorx"
 				proPopupContent={ShowProPopup}
-				freeBadgeText={__('Included', 'multivendorx')}
-				proBadgeText={__('With Pro', 'multivendorx')}
+				freeBadgeText={__('Included', 'dc-woocommerce-multi-vendor')}
+				proBadgeText={__('With Pro', 'dc-woocommerce-multi-vendor')}
 				labels={MODULE_GRID_LABELS}
 			/>
 		</ContainerComponent>

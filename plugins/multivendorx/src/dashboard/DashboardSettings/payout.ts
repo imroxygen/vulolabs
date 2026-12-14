@@ -94,7 +94,7 @@ const paymentAddNewOptions = Object.values(filteredStorePayment).map(
 export default {
 	id: 'payout',
 	priority: 7,
-	headerTitle: __('Payout', 'multivendorx'),
+	headerTitle: __('Payout', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Enter your payment information and select the method you’d like to use for receiving store payouts.',
 		'multivendorx'
@@ -105,7 +105,7 @@ export default {
 		{
 			key: 'payment_methods',
 			type: 'expandable-panel',
-			label: __('Payment Method', 'multivendorx'),
+			label: __('Payment Method', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose the payment method you want to use for receiving store payouts.',
 				'multivendorx'

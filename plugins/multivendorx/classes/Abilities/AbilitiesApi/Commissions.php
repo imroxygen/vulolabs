@@ -30,23 +30,23 @@ class Commissions {
         wp_register_ability(
             'multivendorx/get-commission-summary',
             array(
-                'label'               => __( 'Get Commission Summary', 'multivendorx' ),
-                'description'         => __( 'Commission summary for a specific store, or every store when store_id is omitted.', 'multivendorx' ),
+                'label'               => __( 'Get Commission Summary', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Commission summary for a specific store, or every store when store_id is omitted.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'       => 'object',
                     'properties' => array(
                         'store_id'   => array(
                             'type'        => 'integer',
-                            'description' => __( 'Store ID. Omit for every store (admin only).', 'multivendorx' ),
+                            'description' => __( 'Store ID. Omit for every store (admin only).', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'start_date' => array(
                             'type'        => 'string',
-                            'description' => __( 'Start date (Y-m-d).', 'multivendorx' ),
+                            'description' => __( 'Start date (Y-m-d).', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'end_date'   => array(
                             'type'        => 'string',
-                            'description' => __( 'End date (Y-m-d).', 'multivendorx' ),
+                            'description' => __( 'End date (Y-m-d).', 'dc-woocommerce-multi-vendor' ),
                         ),
                     ),
                 ),

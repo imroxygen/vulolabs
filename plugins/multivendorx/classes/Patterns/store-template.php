@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
     'name'        => 'basic-store-template',
-    'title'       => __( 'Basic Store Template', 'multivendorx' ),
-    'description' => __( 'A simple starter layout for a store page.', 'multivendorx' ),
+    'title'       => __( 'Basic Store Template', 'dc-woocommerce-multi-vendor' ),
+    'description' => __( 'A simple starter layout for a store page.', 'dc-woocommerce-multi-vendor' ),
     'keywords'    => array( 'store', 'basic', 'layout' ),
     'content'     => '
     <!-- wp:group {"tagName":"main","layout":{"inherit":true,"type":"constrained"}} -->

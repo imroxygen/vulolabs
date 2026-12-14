@@ -287,7 +287,7 @@ class Dokan {
 
     /**
      * Mark the Dokan free/pro plugins as ready to be deactivated after migration. Does not
-     * deactivate them itself - DeactivationNotice asks the admin to confirm first.
+     * deactivate them itself - LegacyPluginDeactivation asks the admin to confirm first.
      *
      * @return void
      */
@@ -295,11 +295,11 @@ class Dokan {
 		require_once ABSPATH . '/wp-admin/includes/plugin.php';
 		// dokan free.
 		if ( is_plugin_active( 'dokan-lite/dokan.php' ) ) {
-	    	DeactivationNotice::mark_pending( 'dokan-lite/dokan.php' );
+	    	LegacyPluginDeactivation::mark_pending( 'dokan-lite/dokan.php' );
 	    }
 	    // dokan pro.
 	    if ( is_plugin_active( 'dokan-pro/dokan-pro.php' ) ) {
-	    	DeactivationNotice::mark_pending( 'dokan-pro/dokan-pro.php' );
+	    	LegacyPluginDeactivation::mark_pending( 'dokan-pro/dokan-pro.php' );
 	    }
 	}
 }

@@ -59,7 +59,7 @@ const ShippingCard = ({
 	return (
 		(
 			<CardComponent
-				title={__('How will this be delivered?', 'multivendorx')}
+				title={__('How will this be delivered?', 'dc-woocommerce-multi-vendor')}
 				titleIcon="shipping"
 				className="full-width"
 				desc={__(
@@ -126,7 +126,7 @@ const ShippingCard = ({
 									{
 										key: 'others',
 										value: 'others',
-										label: __('Something else', 'multivendorx'),
+										label: __('Something else', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											"Anything that does not fit the above.",
 											'multivendorx'
@@ -176,7 +176,7 @@ const ShippingCard = ({
 							{/* Weight & Shipping class */}
 							<FormGroupComponent
 								cols={6}
-								label={__('Weight (kg)', 'multivendorx')}
+								label={__('Weight (kg)', 'dc-woocommerce-multi-vendor')}
 								htmlFor="Weight"
 							>
 								<TextInput
@@ -209,7 +209,7 @@ const ShippingCard = ({
 							</FormGroupComponent>
 							<FormGroupComponent
 								cols={4}
-								label={`${__('Length', 'multivendorx')} (${appLocalizer.dimension_unit})`}
+								label={`${__('Length', 'dc-woocommerce-multi-vendor')} (${appLocalizer.dimension_unit})`}
 							>
 								<TextInput
 									name="product_length"
@@ -229,7 +229,7 @@ const ShippingCard = ({
 
 							<FormGroupComponent
 								cols={4}
-								label={`${__('Width', 'multivendorx')} (${appLocalizer.dimension_unit})`}
+								label={`${__('Width', 'dc-woocommerce-multi-vendor')} (${appLocalizer.dimension_unit})`}
 							>
 								<TextInput
 									name="product_width"
@@ -249,7 +249,7 @@ const ShippingCard = ({
 
 							<FormGroupComponent
 								cols={4}
-								label={`${__('Height', 'multivendorx')} (${appLocalizer.dimension_unit})`}
+								label={`${__('Height', 'dc-woocommerce-multi-vendor')} (${appLocalizer.dimension_unit})`}
 							>
 								<TextInput
 									name="product_height"

@@ -97,7 +97,7 @@ const ProductCategory: React.FC = () => {
 
 	return (
 		<>
-			<h3>{__('Product Categories', 'multivendorx')}</h3>
+			<h3>{__('Product Categories', 'dc-woocommerce-multi-vendor')}</h3>
 
 			<ul className="wc-block-product-categories-list">
 				{categories.map((cat) => renderCategory(cat))}

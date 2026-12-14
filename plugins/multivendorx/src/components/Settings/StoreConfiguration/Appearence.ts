@@ -9,7 +9,7 @@ import DynamicShowcase from '../../../assets/template/bannerTemplate/DynamicShow
 export default {
 	id: 'appearance',
 	priority: 5,
-	headerTitle: __('Appearance', 'multivendorx'),
+	headerTitle: __('Appearance', 'dc-woocommerce-multi-vendor'),
 	settingTitle: 'Marketplace Branding',
 	headerDescription: __(
 		'Set a marketplace logo to strengthen brand identity across all connected stores.',
@@ -24,7 +24,7 @@ export default {
 			key: 'section_marketplace_branding',
 			type: 'section',
 			icon: 'appearance',
-			title: __('Marketplace Branding', 'multivendorx'),
+			title: __('Marketplace Branding', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The logo shown across the store dashboard and marketplace emails.',
 				'multivendorx'
@@ -33,7 +33,7 @@ export default {
 		{
 			key: 'store_dashboard_site_logo',
 			type: 'attachment',
-			label: __('Branding logo', 'multivendorx'),
+			label: __('Branding logo', 'dc-woocommerce-multi-vendor'),
 			size: 'small',
 			settingDescription: __(
 				'Upload the logo that will be displayed in all store dashboards to highlight your marketplace’s branding. If not provided, the site name will be used.',
@@ -44,7 +44,7 @@ export default {
 			key: 'section_store_customizer',
 			type: 'section',
 			icon: 'paint-brush',
-			title: __('Store Customizer', 'multivendorx'),
+			title: __('Store Customizer', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Control how your store looks and feels. Set the banner style, logo placement, and customize the dashboard color scheme to match your brand identity.',
 				'multivendorx'
@@ -70,19 +70,19 @@ export default {
 			templates: [
 				{
 					key: 'luxe_display',
-					label: __('Luxe Display', 'multivendorx'),
+					label: __('Luxe Display', 'dc-woocommerce-multi-vendor'),
 					preview: LuxeDisplay,
 					component: LuxeDisplay,
 				},
 				{
 					key: 'signature_view',
-					label: __('Signature View', 'multivendorx'),
+					label: __('Signature View', 'dc-woocommerce-multi-vendor'),
 					preview: SignatureView,
 					component: SignatureView,
 				},
 				{
 					key: 'dynamic_showcase',
-					label: __('Dynamic Showcase', 'multivendorx'),
+					label: __('Dynamic Showcase', 'dc-woocommerce-multi-vendor'),
 					preview: DynamicShowcase,
 					component: DynamicShowcase,
 				},
@@ -91,24 +91,24 @@ export default {
 		{
 			key: 'store_sidebar',
 			type: 'choice-toggle',
-			label: __('Where to show sidebar on store page', 'multivendorx'),
+			label: __('Where to show sidebar on store page', 'dc-woocommerce-multi-vendor'),
 			desc: `Choose where the side content appears on the store page, on the left or right, based on your needs.<br>Selecting <b>No sidebar</b> will remove the side content completely.<br>This area can display helpful tools such as category filters, store location details, and product search, making it easier for customers to browse.<br>You can add or manage this content from <a href="${appLocalizer.admin_url}widgets.php" target="_blank"><b>WordPress → Appearance → Widgets</b></a>.`,
 			options: [
 				{
 					key: 'no-sidebar',
-					label: __('No Sidebar', 'multivendorx'),
+					label: __('No Sidebar', 'dc-woocommerce-multi-vendor'),
 					value: 'no',
 					icon: 'no-sidebar',
 				},
 				{
 					key: 'left',
-					label: __('Left Sidebar', 'multivendorx'),
+					label: __('Left Sidebar', 'dc-woocommerce-multi-vendor'),
 					value: 'left',
 					icon: 'left-sidebar',
 				},
 				{
 					key: 'right',
-					label: __('Right Sidebar', 'multivendorx'),
+					label: __('Right Sidebar', 'dc-woocommerce-multi-vendor'),
 					value: 'right',
 					icon: 'right-sidebar',
 				},
@@ -123,7 +123,7 @@ export default {
 			templates: [
 				{
 					key: 'dashboard',
-					label: __('Dashboard', 'multivendorx'),
+					label: __('Dashboard', 'dc-woocommerce-multi-vendor'),
 					preview: DashboardTemplate,
 					component: DashboardTemplate,
 				},

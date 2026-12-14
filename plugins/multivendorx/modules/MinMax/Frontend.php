@@ -124,22 +124,22 @@ class Frontend {
 
             if ( 'quantity' === $context ) {
                 /* translators: %s: minimum product quantity required. */
-                return sprintf( __( 'Minimum product quantity required is %s', 'multivendorx' ), $rules['min'] );
+                return sprintf( __( 'Minimum product quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
 
             if ( 'amount' === $context ) {
                 /* translators: %s: minimum product amount required. */
-                return sprintf( __( 'Minimum product amount required is %s', 'multivendorx' ), $rules['min'] );
+                return sprintf( __( 'Minimum product amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
 
             if ( 'order_quantity' === $context ) {
                 /* translators: %s: minimum order quantity required. */
-                return sprintf( __( 'Minimum order quantity required is %s', 'multivendorx' ), $rules['min'] );
+                return sprintf( __( 'Minimum order quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
 
             if ( 'order_amount' === $context ) {
                 /* translators: %s: minimum order amount required. */
-                return sprintf( __( 'Minimum order amount required is %s', 'multivendorx' ), $rules['min'] );
+                return sprintf( __( 'Minimum order amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
         }
 
@@ -150,22 +150,22 @@ class Frontend {
 
             if ( 'quantity' === $context ) {
                 /* translators: %s: maximum product quantity required. */
-                return sprintf( __( 'Maximum product quantity required is %s', 'multivendorx' ), $rules['max'] );
+                return sprintf( __( 'Maximum product quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
 
             if ( 'amount' === $context ) {
                 /* translators: %s: maximum product amount required. */
-                return sprintf( __( 'Maximum product amount required is %s', 'multivendorx' ), $rules['max'] );
+                return sprintf( __( 'Maximum product amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
 
             if ( 'order_quantity' === $context ) {
                 /* translators: %s: maximum order quantity required. */
-                return sprintf( __( 'Maximum order quantity required is %s', 'multivendorx' ), $rules['max'] );
+                return sprintf( __( 'Maximum order quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
 
             if ( 'order_amount' === $context ) {
                 /* translators: %s: maximum order amount required. */
-                return sprintf( __( 'Maximum order amount required is %s', 'multivendorx' ), $rules['max'] );
+                return sprintf( __( 'Maximum order amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
         }
 
@@ -194,10 +194,10 @@ class Frontend {
 
         $html = '<div class="required">';
         if ( $min_qty ) {
-            $html .= __( 'Min Qty: ', 'multivendorx' ) . $min_qty . ' ';
+            $html .= __( 'Min Qty: ', 'dc-woocommerce-multi-vendor' ) . $min_qty . ' ';
         }
         if ( $min_amt ) {
-            $html .= __( 'Min Amount: ', 'multivendorx' ) . wc_price( $min_amt );
+            $html .= __( 'Min Amount: ', 'dc-woocommerce-multi-vendor' ) . wc_price( $min_amt );
         }
         $html .= '</div>';
 
@@ -222,7 +222,7 @@ class Frontend {
 			wc_add_notice(
                 sprintf(
                 /* translators: %d: minimum quantity required */
-                    __( 'Minimum quantity required is %d', 'multivendorx' ),
+                    __( 'Minimum quantity required is %d', 'dc-woocommerce-multi-vendor' ),
                     $limit
                 ),
                 'error'

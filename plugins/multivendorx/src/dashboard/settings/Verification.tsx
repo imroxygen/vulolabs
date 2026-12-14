@@ -186,7 +186,7 @@ const Verification = () => {
 			{
 				provider: 'linkedin',
 				icon: 'adminfont-linkedin yellow',
-				name: __('Verify via LinkedIn', 'multivendorx'),
+				name: __('Verify via LinkedIn', 'dc-woocommerce-multi-vendor'),
 				enabled:
 					allVerificationMethods?.['social-verification']
 						?.social_verification_methods?.['linkedin-connect']
@@ -195,7 +195,7 @@ const Verification = () => {
 			{
 				provider: 'google',
 				icon: 'adminfont-google yellow',
-				name: __('Verify via Google', 'multivendorx'),
+				name: __('Verify via Google', 'dc-woocommerce-multi-vendor'),
 				enabled:
 					allVerificationMethods?.['social-verification']
 						?.social_verification_methods?.['google-connect']
@@ -204,7 +204,7 @@ const Verification = () => {
 			{
 				provider: 'facebook',
 				icon: 'adminfont-facebook yellow',
-				name: __('Verify via Facebook', 'multivendorx'),
+				name: __('Verify via Facebook', 'dc-woocommerce-multi-vendor'),
 				enabled:
 					allVerificationMethods?.['social-verification']
 						?.social_verification_methods?.['facebook-connect']
@@ -213,7 +213,7 @@ const Verification = () => {
 			{
 				provider: 'twitter',
 				icon: 'adminfont-twitter yellow',
-				name: __('Verify via Twitter', 'multivendorx'),
+				name: __('Verify via Twitter', 'dc-woocommerce-multi-vendor'),
 				enabled:
 					allVerificationMethods?.['social-verification']
 						?.social_verification_methods?.['twitter-connect']
@@ -271,7 +271,7 @@ const Verification = () => {
 			<div className="card-wrapper">
 				<div className="card-content">
 					<div className="card-title">
-						{__('Identity Documents', 'multivendorx')}
+						{__('Identity Documents', 'dc-woocommerce-multi-vendor')}
 					</div>
 
 					{/* Identity Verification Methods */}
@@ -291,13 +291,13 @@ const Verification = () => {
 										</div>
 										{method.required && (
 											<span className="required-badge">
-												{__('Required', 'multivendorx')}
+												{__('Required', 'dc-woocommerce-multi-vendor')}
 											</span>
 										)}
 									</div>
 									<div className="right">
 										<div className="admin-btn btn-purple">
-											{__('Verify Now', 'multivendorx')}
+											{__('Verify Now', 'dc-woocommerce-multi-vendor')}
 										</div>
 									</div>
 								</div>
@@ -305,13 +305,13 @@ const Verification = () => {
 					)}
 
 					<div className="card-title">
-						{__('Required Information', 'multivendorx')}
+						{__('Required Information', 'dc-woocommerce-multi-vendor')}
 					</div>
 
 					{/* Add your required information fields here */}
 
 					<div className="card-title">
-						{__('Social Profiles', 'multivendorx')}
+						{__('Social Profiles', 'dc-woocommerce-multi-vendor')}
 					</div>
 
 					{renderSocialVerification()}

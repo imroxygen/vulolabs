@@ -13,7 +13,7 @@ const columns = appLocalizer?.custom_roles
 export default {
 	id: 'user-permissions',
 	priority: 3,
-	headerTitle: __('User Capabilities', 'multivendorx'),
+	headerTitle: __('User Capabilities', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Define what each store role can access and manage within the marketplace.',
 		'multivendorx'

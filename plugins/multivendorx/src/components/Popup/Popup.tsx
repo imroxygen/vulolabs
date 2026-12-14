@@ -39,7 +39,7 @@ const proPopupContent = {
 	messages: [
 		{
 			icon: 'commission',
-			text: __('Membership Rewards & Commission', 'multivendorx'),
+			text: __('Membership Rewards & Commission', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Charge your sellers a monthly or yearly membership fee to sell on your marketplace - predictable revenue every month.',
 				'multivendorx'
@@ -47,7 +47,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'store-policy',
-			text: __('Verified Stores Only', 'multivendorx'),
+			text: __('Verified Stores Only', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Screen stores with document verification and approval - build a trusted marketplace from day one.',
 				'multivendorx'
@@ -55,7 +55,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'marketplace',
-			text: __('Diversified Marketplace', 'multivendorx'),
+			text: __('Diversified Marketplace', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				' Enable bookings, subscriptions, and auctions to boost sales and engagement.',
 				'multivendorx'
@@ -63,7 +63,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'store-inventory',
-			text: __('Vacation Mode for Stores', 'multivendorx'),
+			text: __('Vacation Mode for Stores', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Stores can pause their stores temporarily with automatic buyer notifications - no missed messages.',
 				'multivendorx'
@@ -71,7 +71,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'out-of-stock',
-			text: __('Never Run Out of Stock', 'multivendorx'),
+			text: __('Never Run Out of Stock', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				' Real-time inventory tracking with automatic low-stock alerts keeps sellers prepared and buyers happy.',
 				'multivendorx'
@@ -79,7 +79,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'notification',
-			text: __('Autopilot Notifications', 'multivendorx'),
+			text: __('Autopilot Notifications', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Automatic emails and alerts for every order, refund, and payout - everyone stays in the loop.',
 				'multivendorx'
@@ -87,7 +87,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'staff-manager',
-			text: __('Staff Manager', 'multivendorx'),
+			text: __('Staff Manager', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Empower stores to manage their team with role-based access and permissions.',
 				'multivendorx'
@@ -95,7 +95,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'business-hours',
-			text: __('Business Hours', 'multivendorx'),
+			text: __('Business Hours', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Let stores set their operating hours for better customer expectations.',
 				'multivendorx'
@@ -103,7 +103,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'wholesale',
-			text: __('Wholesale', 'multivendorx'),
+			text: __('Wholesale', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Enable bulk pricing and wholesale options to attract B2B buyers.',
 				'multivendorx'
@@ -111,7 +111,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'paypal-marketplace',
-			text: __('PayPal Marketplace', 'multivendorx'),
+			text: __('PayPal Marketplace', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Split payments automatically to stores via PayPal - seamless payouts.',
 				'multivendorx'
@@ -119,7 +119,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'stripe-marketplace',
-			text: __('Stripe Marketplace', 'multivendorx'),
+			text: __('Stripe Marketplace', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Instant vendor payouts with Stripe Connect - fast and secure.',
 				'multivendorx'
@@ -127,7 +127,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'facilitator',
-			text: __('Facilitator', 'multivendorx'),
+			text: __('Facilitator', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Manage complex commission structures with advanced calculation rules.',
 				'multivendorx'
@@ -135,7 +135,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'user-network-icon',
-			text: __('Franchises', 'multivendorx'),
+			text: __('Franchises', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Create multi-location marketplace networks with centralized control.',
 				'multivendorx'
@@ -143,7 +143,7 @@ const proPopupContent = {
 		},
 		{
 			icon: 'franchises-module',
-			text: __('Invoice & Packing Slip', 'multivendorx'),
+			text: __('Invoice & Packing Slip', 'dc-woocommerce-multi-vendor'),
 			des: __(
 				'Professional invoices and packing slips for every order - build trust and credibility.',
 				'multivendorx'
@@ -199,7 +199,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					<div className="module-name">
 						{sprintf(
 							/* translators: %s: Plugin name. */
-							__('Plugin Required: %s', 'multivendorx'),
+							__('Plugin Required: %s', 'dc-woocommerce-multi-vendor'),
 							pluginData.pluginName
 						)}
 					</div>
@@ -218,7 +218,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 						buttons={[
 							{
 								icon: 'eye',
-								text: __('Activate Plugin', 'multivendorx'),
+								text: __('Activate Plugin', 'dc-woocommerce-multi-vendor'),
 								onClick: () => {
 									window.open(
 										pluginData.pluginLink,
@@ -265,7 +265,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 						<div className="module-name">
 							{sprintf(
 								/* translators: %s: Module name. */
-								__('Activate %s', 'multivendorx'),
+								__('Activate %s', 'dc-woocommerce-multi-vendor'),
 								formatModuleName(props.moduleName)
 							)}
 						</div>
@@ -285,7 +285,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							buttons={[
 								{
 									icon: 'eye',
-									text: __('Enable Now', 'multivendorx'),
+									text: __('Enable Now', 'dc-woocommerce-multi-vendor'),
 									onClick: () => {
 										window.open(
 											`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=modules&module=${props.moduleName}`
@@ -306,7 +306,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 								className="adminfont-pro-tag"
 								aria-hidden="true"
 							/>
-							{__('MultiVendorX Pro', 'multivendorx')}
+							{__('MultiVendorX Pro', 'dc-woocommerce-multi-vendor')}
 						</span>
 						<h2>
 							{__(
@@ -350,7 +350,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					</div>
 					<div className="mvx-pro-popup-body">
 						<div className="mvx-pro-popup-label">
-							{__('Everything in Pro', 'multivendorx')}
+							{__('Everything in Pro', 'dc-woocommerce-multi-vendor')}
 						</div>
 						<ul>
 							{proPopupContent.messages.map((message) => (
@@ -376,7 +376,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							</span>
 							<select
 								value={license.link}
-								aria-label={__('License size', 'multivendorx')}
+								aria-label={__('License size', 'dc-woocommerce-multi-vendor')}
 								onChange={(event) => {
 									const chosen = proPopupContent.btnLink.find(
 										(item) =>
@@ -403,7 +403,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 									</option>
 								))}
 							</select>
-							<span>{__('license', 'multivendorx')}</span>
+							<span>{__('license', 'dc-woocommerce-multi-vendor')}</span>
 						</label>
 						<a
 							className="mvx-pro-popup-buy"
@@ -411,7 +411,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							target="_blank"
 							rel="noreferrer"
 						>
-							{__('Upgrade to Pro', 'multivendorx')}
+							{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
 							<i
 								className="adminfont-arrow-right"
 								aria-hidden="true"

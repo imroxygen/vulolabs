@@ -45,8 +45,8 @@ class PaypalPayout {
                 array(
                     'key'                => 'payment_mode',
                     'type'               => 'choice-toggle',
-                    'label'              => __( 'Payment mode', 'multivendorx' ),
-                    'settingDescription' => __( 'Choose the environment your PayPal payout integration will use.', 'multivendorx' ),
+                    'label'              => __( 'Payment mode', 'dc-woocommerce-multi-vendor' ),
+                    'settingDescription' => __( 'Choose the environment your PayPal payout integration will use.', 'dc-woocommerce-multi-vendor' ),
                     'desc'               => __(
                         'Use <strong>Sandbox</strong> to test payouts using PayPal developer test accounts. Switch to <strong>Live</strong> when you are ready to send real payouts to stores from your PayPal business account.<br/><a href="https://developer.paypal.com/tools/sandbox/" class="link-item" target="blank">Create and manage PayPal sandbox accounts <i class="adminfont-external"/></i></a>',
                         'multivendorx'
@@ -54,12 +54,12 @@ class PaypalPayout {
 					'options'            => array(
 						array(
 							'key'   => 'sandbox',
-							'label' => __( 'Sandbox', 'multivendorx' ),
+							'label' => __( 'Sandbox', 'dc-woocommerce-multi-vendor' ),
 							'value' => 'sandbox',
 						),
 						array(
 							'key'   => 'live',
-							'label' => __( 'Live', 'multivendorx' ),
+							'label' => __( 'Live', 'dc-woocommerce-multi-vendor' ),
 							'value' => 'live',
 						),
 					),
@@ -69,16 +69,16 @@ class PaypalPayout {
                     'type'               => 'password',
                     'label'              => 'Client ID',
                     'placeholder'        => 'Enter Client id',
-                    'settingDescription' => __( "Your app's public identifier issued by PayPal. Each environment (Sandbox / Live) has a different Client ID — make sure you use the one that matches your selected Payment Mode.", 'multivendorx' ),
-                    'desc'               => __( 'Make sure the Client ID matches the Payment Mode selected above.<br/><a href="https://developer.paypal.com/dashboard/applications" class="link-item" target="blank">Get your Client ID <i class="adminfont-external"/></i></a>.', 'multivendorx' ),
+                    'settingDescription' => __( "Your app's public identifier issued by PayPal. Each environment (Sandbox / Live) has a different Client ID — make sure you use the one that matches your selected Payment Mode.", 'dc-woocommerce-multi-vendor' ),
+                    'desc'               => __( 'Make sure the Client ID matches the Payment Mode selected above.<br/><a href="https://developer.paypal.com/dashboard/applications" class="link-item" target="blank">Get your Client ID <i class="adminfont-external"/></i></a>.', 'dc-woocommerce-multi-vendor' ),
                 ),
                 array(
                     'key'                => 'client_secret',
                     'type'               => 'password',
                     'label'              => 'Client secret key',
                     'placeholder'        => 'Enter Secret Key',
-                    'settingDescription' => __( 'A private key that authenticates your server when calling the PayPal API.', 'multivendorx' ),
-                    'desc'               => __( 'Treat it like a password and never expose it publicly.<br/><a href="https://developer.paypal.com/dashboard/applications" class="link-item" target="blank">Get your Client Secret <i class="adminfont-external"/></i></a>', 'multivendorx' ),
+                    'settingDescription' => __( 'A private key that authenticates your server when calling the PayPal API.', 'dc-woocommerce-multi-vendor' ),
+                    'desc'               => __( 'Treat it like a password and never expose it publicly.<br/><a href="https://developer.paypal.com/dashboard/applications" class="link-item" target="blank">Get your Client Secret <i class="adminfont-external"/></i></a>', 'dc-woocommerce-multi-vendor' ),
                 ),
             ),
         );
@@ -92,13 +92,13 @@ class PaypalPayout {
         if ( ! empty( $paypal_settings ) && isset( $paypal_settings['enable'] ) && $paypal_settings['enable'] ) {
             return array(
                 'id'     => $this->get_id(),
-                'label'  => __( 'Paypal Payout', 'multivendorx' ),
+                'label'  => __( 'Paypal Payout', 'dc-woocommerce-multi-vendor' ),
                 'fields' => array(
                     array(
                         'key'         => 'paypal_email',
                         'type'        => 'email',
-                        'label'       => __( 'PayPal Email', 'multivendorx' ),
-                        'placeholder' => __( 'Enter your PayPal email address', 'multivendorx' ),
+                        'label'       => __( 'PayPal Email', 'dc-woocommerce-multi-vendor' ),
+                        'placeholder' => __( 'Enter your PayPal email address', 'dc-woocommerce-multi-vendor' ),
                     ),
                 ),
             );

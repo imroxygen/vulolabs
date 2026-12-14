@@ -53,49 +53,49 @@ class BankTransfer {
                     'key'            => 'bank_details',
                     'type'           => 'checkbox',
                     'selectDeselect' => true,
-                    'addNewBtnText'  => __( 'Add custom field', 'multivendorx' ),
+                    'addNewBtnText'  => __( 'Add custom field', 'dc-woocommerce-multi-vendor' ),
 
-                    'label'          => __( 'Bank details required from the store', 'multivendorx' ),
+                    'label'          => __( 'Bank details required from the store', 'dc-woocommerce-multi-vendor' ),
                     'options'        => array(
                         array(
                             'key'   => 'bank_name',
-                            'label' => __( 'Bank name', 'multivendorx' ),
+                            'label' => __( 'Bank name', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'bank_name',
                             'edit'  => false,
                         ),
                         array(
                             'key'   => 'account_holder_name',
-                            'label' => __( 'Account holder Name', 'multivendorx' ),
+                            'label' => __( 'Account holder Name', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'account_holder_name',
                             'edit'  => false,
                         ),
                         array(
                             'key'   => 'account_number',
-                            'label' => __( 'Account number', 'multivendorx' ),
+                            'label' => __( 'Account number', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'account_number',
                             'edit'  => false,
                         ),
                         array(
                             'key'   => 'routing_number',
-                            'label' => __( 'ABA routing number', 'multivendorx' ),
+                            'label' => __( 'ABA routing number', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'routing_number',
                             'edit'  => false,
                         ),
                         array(
                             'key'   => 'destination_currency',
-                            'label' => __( 'Destination currency', 'multivendorx' ),
+                            'label' => __( 'Destination currency', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'destination_currency',
                             'edit'  => false,
                         ),
                         array(
                             'key'   => 'bank_address',
-                            'label' => __( 'Bank address', 'multivendorx' ),
+                            'label' => __( 'Bank address', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'bank_address',
                             'edit'  => false,
                         ),
                         array(
                             'key'   => 'iban',
-                            'label' => __( 'IBAN', 'multivendorx' ),
+                            'label' => __( 'IBAN', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'iban',
                             'edit'  => false,
                         ),
@@ -118,16 +118,16 @@ class BankTransfer {
                 array(
                     'key'     => 'account_type',
                     'type'    => 'choice-toggle',
-                    'label'   => __( 'Account type', 'multivendorx' ),
+                    'label'   => __( 'Account type', 'dc-woocommerce-multi-vendor' ),
                     'options' => array(
                         array(
                             'key'   => 'current',
-                            'label' => __( 'Current', 'multivendorx' ),
+                            'label' => __( 'Current', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'current',
                         ),
                         array(
                             'key'   => 'savings',
-                            'label' => __( 'Savings', 'multivendorx' ),
+                            'label' => __( 'Savings', 'dc-woocommerce-multi-vendor' ),
                             'value' => 'savings',
                         ),
                     ),
@@ -209,7 +209,7 @@ class BankTransfer {
 
             return array(
                 'id'     => $this->get_id(),
-                'label'  => __( 'Bank Transfer', 'multivendorx' ),
+                'label'  => __( 'Bank Transfer', 'dc-woocommerce-multi-vendor' ),
                 'fields' => $fields,
             );
         }

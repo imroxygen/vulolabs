@@ -97,31 +97,31 @@ registerBlockType('multivendorx/store-logo', {
 
 				<InspectorControls>
 					<PanelBody
-						title={__('Dimensions', 'multivendorx')}
+						title={__('Dimensions', 'dc-woocommerce-multi-vendor')}
 						initialOpen={true}
 					>
 						<SelectControl
-							label={__('Aspect ratio', 'multivendorx')}
+							label={__('Aspect ratio', 'dc-woocommerce-multi-vendor')}
 							value={aspectRatio}
 							options={[
 								{
-									label: __('Square - 1:1', 'multivendorx'),
+									label: __('Square - 1:1', 'dc-woocommerce-multi-vendor'),
 									value: '1:1',
 								},
 								{
-									label: __('16:9', 'multivendorx'),
+									label: __('16:9', 'dc-woocommerce-multi-vendor'),
 									value: '16:9',
 								},
 								{
-									label: __('4:3', 'multivendorx'),
+									label: __('4:3', 'dc-woocommerce-multi-vendor'),
 									value: '4:3',
 								},
 								{
-									label: __('3:2', 'multivendorx'),
+									label: __('3:2', 'dc-woocommerce-multi-vendor'),
 									value: '3:2',
 								},
 								{
-									label: __('Custom', 'multivendorx'),
+									label: __('Custom', 'dc-woocommerce-multi-vendor'),
 									value: 'custom',
 								},
 							]}
@@ -131,7 +131,7 @@ registerBlockType('multivendorx/store-logo', {
 						/>
 
 						<NumberControl
-							label={__('Width', 'multivendorx')}
+							label={__('Width', 'dc-woocommerce-multi-vendor')}
 							value={width}
 							onChange={(value) =>
 								setAttributes({ width: parseInt(value) || 100 })
@@ -143,7 +143,7 @@ registerBlockType('multivendorx/store-logo', {
 
 						{aspectRatio === 'custom' && (
 							<NumberControl
-								label={__('Height', 'multivendorx')}
+								label={__('Height', 'dc-woocommerce-multi-vendor')}
 								value={height}
 								onChange={(value) =>
 									setAttributes({
@@ -158,7 +158,7 @@ registerBlockType('multivendorx/store-logo', {
 					</PanelBody>
 
 					<PanelBody
-						title={__('Color', 'multivendorx')}
+						title={__('Color', 'dc-woocommerce-multi-vendor')}
 						initialOpen={false}
 					>
 						<div style={{ marginBottom: '1.25rem' }}>
@@ -169,7 +169,7 @@ registerBlockType('multivendorx/store-logo', {
 									marginBottom: '10px',
 								}}
 							>
-								<label>{__('Overlay', 'multivendorx')}</label>
+								<label>{__('Overlay', 'dc-woocommerce-multi-vendor')}</label>
 								{(overlayColor || customOverlayColor) && (
 									<ColorIndicator
 										colorValue={
@@ -197,7 +197,7 @@ registerBlockType('multivendorx/store-logo', {
 						</div>
 
 						<RangeControl
-							label={__('Overlay opacity', 'multivendorx')}
+							label={__('Overlay opacity', 'dc-woocommerce-multi-vendor')}
 							value={dimRatio}
 							onChange={(value) =>
 								setAttributes({ dimRatio: value })
@@ -217,7 +217,7 @@ registerBlockType('multivendorx/store-logo', {
 							height: `${imgHeight}px`,
 						}}
 					>
-						{__('SN', 'multivendorx')}
+						{__('SN', 'dc-woocommerce-multi-vendor')}
 						{dimRatio > 0 &&
 							(overlayColor || customOverlayColor) && (
 								<div style={overlayStyle}></div>

@@ -83,7 +83,7 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 			return (
 				<li>
 					<div className="item no-notifications">
-						<span>{__('No notifications', 'multivendorx')}</span>
+						<span>{__('No notifications', 'dc-woocommerce-multi-vendor')}</span>
 					</div>
 				</li>
 			);
@@ -132,10 +132,10 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 		<>
 			<div className="dropdown-menu notification">
 				<div className="title">
-					{__('Notifications', 'multivendorx')}
+					{__('Notifications', 'dc-woocommerce-multi-vendor')}
 					{notifications && notifications.length > 0 && (
 						<span className="admin-badge green">
-							{notifications.length} {__('New', 'multivendorx')}
+							{notifications.length} {__('New', 'dc-woocommerce-multi-vendor')}
 						</span>
 					)}
 				</div>
@@ -150,8 +150,8 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 					>
 						<i className="adminfont-eye"></i>
 						{type === 'notification'
-							? __('View all notifications', 'multivendorx')
-							: __('View all activities', 'multivendorx')}
+							? __('View all notifications', 'dc-woocommerce-multi-vendor')
+							: __('View all activities', 'dc-woocommerce-multi-vendor')}
 					</a>
 				</div>
 			</div>

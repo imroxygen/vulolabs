@@ -22,8 +22,8 @@ const autoSave = (updatedData: Record<string, unknown>) => {
 	})
 		.then((res) => {
 			NoticeManager.add({
-				title: __('Great!', 'multivendorx'),
-				message: __('Settings saved', 'multivendorx'),
+				title: __('Great!', 'dc-woocommerce-multi-vendor'),
+				message: __('Settings saved', 'dc-woocommerce-multi-vendor'),
 				type: 'success',
 				position: 'float',
 			});
@@ -88,7 +88,7 @@ const ProductCompliance: React.FC = () => {
 				{
 					key: 'hold_listing',
 					type: 'choice-toggle',
-					label: __('Hold listing until reviewed', 'multivendorx'),
+					label: __('Hold listing until reviewed', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Require review for food & health products',
 						'multivendorx'
@@ -96,12 +96,12 @@ const ProductCompliance: React.FC = () => {
 					options: [
 						{
 							key: 'draft_product',
-							label: __('Draft Product', 'multivendorx'),
+							label: __('Draft Product', 'dc-woocommerce-multi-vendor'),
 							value: 'draft_product',
 						},
 						{
 							key: 'notify_admin_only',
-							label: __('Notify Admin Only', 'multivendorx'),
+							label: __('Notify Admin Only', 'dc-woocommerce-multi-vendor'),
 							value: 'notify_admin_only',
 						},
 					],
@@ -110,23 +110,23 @@ const ProductCompliance: React.FC = () => {
 				{
 					key: 'electronics_required_documents',
 					type: 'creatable-multi',
-					label: __('Required documents from seller', 'multivendorx'),
+					label: __('Required documents from seller', 'dc-woocommerce-multi-vendor'),
 					size: '30%',
 					options: [
 						{
 							value: 'invoice',
-							label: __('Invoice', 'multivendorx'),
+							label: __('Invoice', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							value: 'warranty_certificate',
-							label: __('Warranty Certificate', 'multivendorx'),
+							label: __('Warranty Certificate', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							value: 'safety_compliance',
-							label: __('Safety Compliance', 'multivendorx'),
+							label: __('Safety Compliance', 'dc-woocommerce-multi-vendor'),
 						},
 					],
-					placeholder: __('Type document name…', 'multivendorx'),
+					placeholder: __('Type document name…', 'dc-woocommerce-multi-vendor'),
 					formatCreateLabel: (val) => `Add "${val}"`,
 				},
 			],
@@ -176,7 +176,7 @@ const ProductCompliance: React.FC = () => {
 
 		return [
 			{
-				label: __('Select a category to prohibit', 'multivendorx'),
+				label: __('Select a category to prohibit', 'dc-woocommerce-multi-vendor'),
 				value: '',
 			},
 			...productOptions
@@ -204,11 +204,11 @@ const ProductCompliance: React.FC = () => {
                 </FormGroupComponent>
 
                 <SectionComponent
-                    title={__('Trigger words', 'multivendorx')}
-                    desc={__('When a listing contains these words, the system flags it', 'multivendorx')}
+                    title={__('Trigger words', 'dc-woocommerce-multi-vendor')}
+                    desc={__('When a listing contains these words, the system flags it', 'dc-woocommerce-multi-vendor')}
                 />
 
-                <FormGroupComponent row label={__('Trigger words', 'multivendorx')}>
+                <FormGroupComponent row label={__('Trigger words', 'dc-woocommerce-multi-vendor')}>
                     <SelectInput
                         type="creatable-multi"
                         options={existingTags.map((tag) => ({
@@ -218,24 +218,24 @@ const ProductCompliance: React.FC = () => {
                         size="100%"
                         value={formData.trigger_words}
                         onChange={(list) => handleChange('trigger_words', list || [])}
-                        placeholder={__('Type tag…', 'multivendorx')}
+                        placeholder={__('Type tag…', 'dc-woocommerce-multi-vendor')}
                         formatCreateLabel={(val) => `Add "${val}"`}
                         size="15rem"
                     />
                 </FormGroupComponent>
 
-                <FormGroupComponent row label={__('When triggered:', 'multivendorx')}>
+                <FormGroupComponent row label={__('When triggered:', 'dc-woocommerce-multi-vendor')}>
                     <ToggleInput
                         options={[
                             {
                                 key: 'draft',
                                 value: 'draft',
-                                label: __('Hold for approval', 'multivendorx'),
+                                label: __('Hold for approval', 'dc-woocommerce-multi-vendor'),
                             },
                             {
                                 key: 'pending',
                                 value: 'pending',
-                                label: __('Notify only', 'multivendorx'),
+                                label: __('Notify only', 'dc-woocommerce-multi-vendor'),
                             },
                         ]}
                         value={formData.trigger_action}
@@ -244,11 +244,11 @@ const ProductCompliance: React.FC = () => {
                 </FormGroupComponent>
 
                 <SectionComponent
-                    title={__('Safety & compliance', 'multivendorx')}
-                    desc={__('For each product category, decide whether listings should be held for your review or just notify you. You can also require sellers to upload specific documents.', 'multivendorx')}
+                    title={__('Safety & compliance', 'dc-woocommerce-multi-vendor')}
+                    desc={__('For each product category, decide whether listings should be held for your review or just notify you. You can also require sellers to upload specific documents.', 'dc-woocommerce-multi-vendor')}
                 />
 
-                <FormGroupComponent row label={__('Add Category', 'multivendorx')}>
+                <FormGroupComponent row label={__('Add Category', 'dc-woocommerce-multi-vendor')}>
                     <SelectInput
                         name="product_select"
                         type="single-select"
@@ -275,24 +275,24 @@ const ProductCompliance: React.FC = () => {
                 </FormGroupComponent>
 
                 <SectionComponent
-                    title={__('Product Report Abuse', 'multivendorx')}
-                    desc={__('Set rules and options for product abuse reporting.', 'multivendorx')}
+                    title={__('Product Report Abuse', 'dc-woocommerce-multi-vendor')}
+                    desc={__('Set rules and options for product abuse reporting.', 'dc-woocommerce-multi-vendor')}
                 />
 
                 <FormGroupComponent row
-                    label={__('Who can report', 'multivendorx')}
-                    labelDes={__('Decide if only logged-in customers can submit abuse reports, or if reporting is open to everyone.', 'multivendorx')}
-                    desc={__('<ul><li>logged-in customers - Only registered and logged-in customers can report products.This helps prevent spam and ensures accountability.</li><li>Anyone - Both logged-in customers and guests can report products. This gives the widest access but may increase the risk of spam submissions.</li></ul>', 'multivendorx')}>
+                    label={__('Who can report', 'dc-woocommerce-multi-vendor')}
+                    labelDes={__('Decide if only logged-in customers can submit abuse reports, or if reporting is open to everyone.', 'dc-woocommerce-multi-vendor')}
+                    desc={__('<ul><li>logged-in customers - Only registered and logged-in customers can report products.This helps prevent spam and ensures accountability.</li><li>Anyone - Both logged-in customers and guests can report products. This gives the widest access but may increase the risk of spam submissions.</li></ul>', 'dc-woocommerce-multi-vendor')}>
                     <ToggleInput
                         options={[
                             {
                                 key: 'logged_in',
-                                label: __('logged-in customers', 'multivendorx'),
+                                label: __('logged-in customers', 'dc-woocommerce-multi-vendor'),
                                 value: 'logged_in',
                             },
                             {
                                 key: 'anyone',
-                                label: __('Anyone', 'multivendorx'),
+                                label: __('Anyone', 'dc-woocommerce-multi-vendor'),
                                 value: 'anyone',
                             },
                         ]}
@@ -303,9 +303,9 @@ const ProductCompliance: React.FC = () => {
                     />
                 </FormGroupComponent>
                 <FormGroupComponent row
-                    label={__('Reasons for abuse report', 'multivendorx')}
-                    labelDes={__('Define one or more preset reasons that stores can choose from when submitting an abuse report.', 'multivendorx')}
-                    desc={__('<b>Note</b>: Users can report products for various issues. When enabling logged-in user restriction, anonymous reports will be blocked. Abuse reports are reviewed by administrators who can take appropriate action including product removal or store penalties.', 'multivendorx')}>
+                    label={__('Reasons for abuse report', 'dc-woocommerce-multi-vendor')}
+                    labelDes={__('Define one or more preset reasons that stores can choose from when submitting an abuse report.', 'dc-woocommerce-multi-vendor')}
+                    desc={__('<b>Note</b>: Users can report products for various issues. When enabling logged-in user restriction, anonymous reports will be blocked. Abuse reports are reviewed by administrators who can take appropriate action including product removal or store penalties.', 'dc-woocommerce-multi-vendor')}>
 
                     <ExpandablePanelInput
                         name="abuse_report_reasons"
@@ -326,8 +326,8 @@ const ProductCompliance: React.FC = () => {
 const ratingsField = {
 	key: 'prohibited_product_categories',
 	type: 'expandable-panel',
-	label: __('Prohibited product categories', 'multivendorx'),
-	placeholder: __('Add prohibited product category', 'multivendorx'),
+	label: __('Prohibited product categories', 'dc-woocommerce-multi-vendor'),
+	placeholder: __('Add prohibited product category', 'dc-woocommerce-multi-vendor'),
 	settingDescription: __(
 		'Define one or more product categories that are not allowed to be listed on your marketplace.',
 		'multivendorx'
@@ -354,7 +354,7 @@ const ratingsField = {
 				{
 					key: 'show_on_frontend',
 					type: 'checkbox',
-					label: __('Display on Frontend', 'multivendorx'),
+					label: __('Display on Frontend', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'show_on_frontend',
@@ -373,7 +373,7 @@ const ratingsField = {
 				{
 					key: 'show_on_frontend',
 					type: 'checkbox',
-					label: __('Display on Frontend', 'multivendorx'),
+					label: __('Display on Frontend', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'show_on_frontend',
@@ -393,7 +393,7 @@ const ratingsField = {
 				{
 					key: 'show_on_frontend',
 					type: 'checkbox',
-					label: __('Display on Frontend', 'multivendorx'),
+					label: __('Display on Frontend', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'show_on_frontend',
@@ -413,7 +413,7 @@ const ratingsField = {
 				{
 					key: 'show_on_frontend',
 					type: 'checkbox',
-					label: __('Display on Frontend', 'multivendorx'),
+					label: __('Display on Frontend', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'show_on_frontend',
@@ -441,8 +441,8 @@ const ratingsField = {
 const abuseReportReasons = {
 	key: 'abuse_report_reasons',
 	type: 'expandable-panel',
-	label: __('Reasons for abuse report', 'multivendorx'),
-	placeholder: __('Add a reason for reporting a product', 'multivendorx'),
+	label: __('Reasons for abuse report', 'dc-woocommerce-multi-vendor'),
+	placeholder: __('Add a reason for reporting a product', 'dc-woocommerce-multi-vendor'),
 	settingDescription: __(
 		'Define one or more preset reasons that stores can choose from when submitting an abuse report.',
 		'multivendorx'

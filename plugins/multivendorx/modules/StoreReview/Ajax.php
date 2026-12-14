@@ -50,16 +50,16 @@ class Ajax {
 		$ratings        = Util::sanitize_rating_values( filter_input( INPUT_POST, 'rating', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY ) );
 
 		if ( ! $user_id || ! $store_id || empty( $ratings ) ) {
-			wp_send_json_error( array( 'message' => __( 'Missing required fields.', 'multivendorx' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Missing required fields.', 'dc-woocommerce-multi-vendor' ) ) );
 		}
 
 		$store = new Store( $store_id );
 		if ( ! $store->exists() ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid store.', 'multivendorx' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid store.', 'dc-woocommerce-multi-vendor' ) ) );
 		}
 
 		if ( Util::has_reviewed( $store_id, $user_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You have already reviewed this store.', 'multivendorx' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You have already reviewed this store.', 'dc-woocommerce-multi-vendor' ) ) );
 		}
 
 		$order_id = Util::is_verified_buyer( $store_id, $user_id );
@@ -86,7 +86,7 @@ class Ajax {
 				'category' => 'activity',
 			)
 		);
-		wp_send_json_success( array( 'message' => __( 'Review submitted successfully!', 'multivendorx' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Review submitted successfully!', 'dc-woocommerce-multi-vendor' ) ) );
 	}
 
 	/**
@@ -104,7 +104,7 @@ class Ajax {
                 <ol class="commentlist">';
 			foreach ( $reviews as $review ) {
 				$user_info         = get_userdata( $review->customer_id );
-				$reviewer_name     = $user_info ? $user_info->display_name : __( 'Anonymous', 'multivendorx' );
+				$reviewer_name     = $user_info ? $user_info->display_name : __( 'Anonymous', 'dc-woocommerce-multi-vendor' );
 				$rating_percentage = ( floatval( $review->overall_rating ) / 5 ) * 100;
 				$rating_rounded    = round( floatval( $review->overall_rating ), 1 );
 
@@ -122,13 +122,13 @@ class Ajax {
 						<?php
 							/* translators: %s is the rating value out of 5. */
 							printf(
-								esc_attr__( 'Rated %s out of 5', 'multivendorx' ),
+								esc_attr__( 'Rated %s out of 5', 'dc-woocommerce-multi-vendor' ),
 								esc_html( $rating_rounded )
 							);
 						?>
                         ">
                             <span style="width: <?php echo esc_attr( $rating_percentage ); ?>%;">
-                                <strong class="rating"><?php echo esc_html( $rating_rounded ); ?></strong> <?php esc_html_e( 'out of 5', 'multivendorx' ); ?>
+                                <strong class="rating"><?php echo esc_html( $rating_rounded ); ?></strong> <?php esc_html_e( 'out of 5', 'dc-woocommerce-multi-vendor' ); ?>
                             </span>
                         </div>
 
@@ -139,7 +139,7 @@ class Ajax {
                             <time class="woocommerce-review__published-date" datetime="<?php echo esc_attr( $review->date_created ); ?>">
                                 <?php
                                 /* translators: %s: time difference */
-                                echo esc_html( sprintf( __( '%s ago', 'multivendorx' ), $time_diff ) );
+                                echo esc_html( sprintf( __( '%s ago', 'dc-woocommerce-multi-vendor' ), $time_diff ) );
                                 ?>
                             </time>
                         </p>
@@ -159,7 +159,7 @@ class Ajax {
                                     <div class="review-images">
                                         <?php foreach ( $images as $img_url ) : ?>
                                             <a href="<?php echo esc_url( $img_url ); ?>" target="_blank" rel="noopener noreferrer">
-                                                <img src="<?php echo esc_url( $img_url ); ?>" alt="<?php esc_attr_e( 'Review Image', 'multivendorx' ); ?>" />
+                                                <img src="<?php echo esc_url( $img_url ); ?>" alt="<?php esc_attr_e( 'Review Image', 'dc-woocommerce-multi-vendor' ); ?>" />
                                             </a>
                                         <?php endforeach; ?>
                                     </div>
@@ -169,7 +169,7 @@ class Ajax {
 
 							<?php if ( ! empty( $review->reply ) ) : ?>
                             <div class="multivendorx-review-reply">
-                                <strong><?php esc_html_e( "Store's reply:", 'multivendorx' ); ?></strong>
+                                <strong><?php esc_html_e( "Store's reply:", 'dc-woocommerce-multi-vendor' ); ?></strong>
                                 <p><?php echo esc_html( $review->reply ); ?></p>
                             </div>
                         <?php endif; ?>
@@ -182,7 +182,7 @@ class Ajax {
             </div>
             </div>';
 		} else {
-			echo '<p>' . esc_html__( "No reviews yet — they'll show up here once received.", 'multivendorx' ) . '</p>';
+			echo '<p>' . esc_html__( "No reviews yet — they'll show up here once received.", 'dc-woocommerce-multi-vendor' ) . '</p>';
 		}
 
 		wp_send_json_success( array( 'html' => ob_get_clean() ) );

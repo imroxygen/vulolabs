@@ -35,7 +35,7 @@ const ViewNotifications = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'notifications',
-				headerTitle: __('Notifications', 'multivendorx'),
+				headerTitle: __('Notifications', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'notification',
 			},
@@ -44,7 +44,7 @@ const ViewNotifications = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'activity',
-				headerTitle: __('Activities', 'multivendorx'),
+				headerTitle: __('Activities', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'tools',
 			},
@@ -53,7 +53,7 @@ const ViewNotifications = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'announcements',
-				headerTitle: __('Announcements', 'multivendorx'),
+				headerTitle: __('Announcements', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'announcement',
 			},
@@ -77,7 +77,7 @@ const ViewNotifications = (React.FC = () => {
 			<NavigatorComponent
 				settingContent={settingContent}
 				currentSetting={currentTab}
-				headerTitle={__('Notifications', 'multivendorx')}
+				headerTitle={__('Notifications', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track important marketplace updates and activities, including order alerts, store notifications, and recent actions across the platform.',
 					'multivendorx'

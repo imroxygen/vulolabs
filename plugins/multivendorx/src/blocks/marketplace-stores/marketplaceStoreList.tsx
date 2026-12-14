@@ -404,21 +404,21 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 								className={viewMode === 'list' ? 'active' : ''}
 								onClick={() => setViewMode('list')}
 							>
-								<a>{__('List', 'multivendorx')}</a>
+								<a>{__('List', 'dc-woocommerce-multi-vendor')}</a>
 							</li>
 
 							<li
 								className={viewMode === 'split' ? 'active' : ''}
 								onClick={() => setViewMode('split')}
 							>
-								<a>{__('Split', 'multivendorx')} </a>
+								<a>{__('Split', 'dc-woocommerce-multi-vendor')} </a>
 							</li>
 
 							<li
 								className={viewMode === 'map' ? 'active' : ''}
 								onClick={() => setViewMode('map')}
 							>
-								<a> {__('Map', 'multivendorx')} </a>
+								<a> {__('Map', 'dc-woocommerce-multi-vendor')} </a>
 							</li>
 						</ul>
 					</div>
@@ -493,7 +493,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 									onChange={handleInputChange}
 								>
 									<option value="">
-										{__('Within', 'multivendorx')}
+										{__('Within', 'dc-woocommerce-multi-vendor')}
 									</option>
 									<option value="5">5</option>
 									<option value="10">10</option>
@@ -506,13 +506,13 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 									onChange={handleInputChange}
 								>
 									<option value="miles">
-										{__('Miles', 'multivendorx')}
+										{__('Miles', 'dc-woocommerce-multi-vendor')}
 									</option>
 									<option value="km">
-										{__('Kilometers', 'multivendorx')}
+										{__('Kilometers', 'dc-woocommerce-multi-vendor')}
 									</option>
 									<option value="nm">
-										{__('Nautical miles', 'multivendorx')}
+										{__('Nautical miles', 'dc-woocommerce-multi-vendor')}
 									</option>
 								</select>
 							</>
@@ -523,13 +523,13 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 							onChange={handleInputChange}
 						>
 							<option value="name">
-								{__('Select', 'multivendorx')}
+								{__('Select', 'dc-woocommerce-multi-vendor')}
 							</option>
 							<option value="category">
-								{__('By Category', 'multivendorx')}
+								{__('By Category', 'dc-woocommerce-multi-vendor')}
 							</option>
 							<option value="shipping">
-								{__('By Shipping', 'multivendorx')}
+								{__('By Shipping', 'dc-woocommerce-multi-vendor')}
 							</option>
 						</select>
 
@@ -540,7 +540,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 								onChange={handleInputChange}
 							>
 								<option value="">
-									{__('Select Category', 'multivendorx')}
+									{__('Select Category', 'dc-woocommerce-multi-vendor')}
 								</option>
 
 								{categoryList.map((cat) => (
@@ -563,7 +563,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 							}
 						>
 							<option value="">
-								{__('Select Product', 'multivendorx')}
+								{__('Select Product', 'dc-woocommerce-multi-vendor')}
 							</option>
 
 							{product.map((p) => (
@@ -574,8 +574,8 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 						</select>
 					</div>
 					<p>
-						{__('Showing', 'multivendorx')} {visibleStores.length}{' '}
-						{__('stores', 'multivendorx')}
+						{__('Showing', 'dc-woocommerce-multi-vendor')} {visibleStores.length}{' '}
+						{__('stores', 'dc-woocommerce-multi-vendor')}
 					</p>
 					<div className={`store-list-wrapper is-${viewMode}`}>
 						<div className="store-list">
@@ -784,7 +784,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 												}
 												className="page-numbers"
 											>
-												{__('Previous', 'multivendorx')}
+												{__('Previous', 'dc-woocommerce-multi-vendor')}
 											</button>
 										</li>
 
@@ -802,7 +802,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 												}
 												className="page-numbers"
 											>
-												{__('Next', 'multivendorx')}
+												{__('Next', 'dc-woocommerce-multi-vendor')}
 											</button>
 										</li>
 									</ul>

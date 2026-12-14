@@ -124,7 +124,7 @@ class Frontend {
      */
     public function add_store_tab( $tabs, $store_id ) {
         $tabs['reviews'] = array(
-            'title' => __( 'Reviews', 'multivendorx' ),
+            'title' => __( 'Reviews', 'dc-woocommerce-multi-vendor' ),
             'url'   => $this->get_store_review_url( $store_id ),
         );
         return $tabs;
@@ -176,7 +176,7 @@ class Frontend {
         // Output default WooCommerce button.
         echo '<div class="multivendorx-order-review-link">';
         echo '<a href="' . esc_url( $review_url ) . '" target="_blank" class="button alt">'
-            . esc_html__( 'Leave a Review', 'multivendorx' ) .
+            . esc_html__( 'Leave a Review', 'dc-woocommerce-multi-vendor' ) .
             '</a>';
         echo '</div>';
     }

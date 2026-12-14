@@ -83,47 +83,47 @@ class Admin {
                 'multivendorx_submenus',
                 array(
                     'dashboard'           => array(
-                        'name'     => __( 'Dashboard', 'multivendorx' ),
+                        'name'     => __( 'Dashboard', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 10,
                     ),
                     'stores'              => array(
-                        'name'     => __( 'Stores', 'multivendorx' ),
+                        'name'     => __( 'Stores', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 20,
                     ),
                     'commissions'         => array(
-                        'name'     => __( 'Commissions', 'multivendorx' ),
+                        'name'     => __( 'Commissions', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 30,
                     ),
                     'transaction-history' => array(
-                        'name'     => __( 'Transaction History', 'multivendorx' ),
+                        'name'     => __( 'Transaction History', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 40,
                     ),
                     'approval-queue'      => array(
-                        'name'     => __( 'Approval Queue', 'multivendorx' ),
+                        'name'     => __( 'Approval Queue', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 50,
                     ),
                     'compliance'          => array(
-                        'name'     => __( 'Compliance', 'multivendorx' ),
+                        'name'     => __( 'Compliance', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 55,
                     ),
                     'customers'           => array(
-                        'name'     => __( 'Customers', 'multivendorx' ),
+                        'name'     => __( 'Customers', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 60,
                     ),
                     'reports'             => array(
-                        'name'     => __( 'Reports', 'multivendorx' ),
+                        'name'     => __( 'Reports', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => '',
                         'priority' => 70,
                     ),
                     'settings'            => array(
-                        'name'     => __( 'Settings', 'multivendorx' ),
+                        'name'     => __( 'Settings', 'dc-woocommerce-multi-vendor' ),
                         'subtab'   => 'overview',
                         // Always the last item, just above Upgrade to Pro: module submenus (Knowledgebase, Announcements, ...) sort before it.
                         'priority' => 1000,
@@ -175,8 +175,8 @@ class Admin {
             if ( ! Utill::is_khali_dabba() ) {
                 add_submenu_page(
                     'multivendorx',
-                    __( 'Upgrade to Pro', 'multivendorx' ),
-                    '<div style="margin-left: -0.75rem;" class="upgrade-to-pro"><i class="dashicons dashicons-awards"></i>' . esc_html__( 'Upgrade to Pro', 'multivendorx' ) . '</div> ',
+                    __( 'Upgrade to Pro', 'dc-woocommerce-multi-vendor' ),
+                    '<div style="margin-left: -0.75rem;" class="upgrade-to-pro"><i class="dashicons dashicons-awards"></i>' . esc_html__( 'Upgrade to Pro', 'dc-woocommerce-multi-vendor' ) . '</div> ',
                     'manage_options',
                     'multivendorx-upgrade',
                     array( self::class, 'handle_external_redirects' )
@@ -314,7 +314,7 @@ class Admin {
      */
     public function add_store_tab_in_product( $product_data_tabs ) {
         $product_data_tabs['store'] = array(
-            'label'  => __( 'Store', 'multivendorx' ),
+            'label'  => __( 'Store', 'dc-woocommerce-multi-vendor' ),
             'target' => 'multivendorx-store-link-tab',
         );
         return $product_data_tabs;
@@ -335,12 +335,12 @@ class Admin {
 		?>
         <div id="multivendorx-store-link-tab" class="panel woocommerce_options_panel hidden">
             <p class="form-field">
-                <label for="linked_store"><?php esc_html_e( 'Assign Store', 'multivendorx' ); ?></label>
+                <label for="linked_store"><?php esc_html_e( 'Assign Store', 'dc-woocommerce-multi-vendor' ); ?></label>
                 <select class="wc-store-search"
                     style="width: 50%;"
                     id="linked_store"
                     name="linked_store"
-                    data-placeholder="<?php esc_attr_e( 'Search for a store…', 'multivendorx' ); ?>"
+                    data-placeholder="<?php esc_attr_e( 'Search for a store…', 'dc-woocommerce-multi-vendor' ); ?>"
                     data-action="multivendorx_search_stores">
 
                     <?php
@@ -358,9 +358,9 @@ class Admin {
                 woocommerce_wp_text_input(
                     array(
                         'id'          => 'product_fixed_commission',
-                        'label'       => __( 'Marketplace commission (fixed)', 'multivendorx' ),
+                        'label'       => __( 'Marketplace commission (fixed)', 'dc-woocommerce-multi-vendor' ),
                         'placeholder' => wc_format_localized_price( 0 ),
-                        'description' => __( 'Fixed commission.', 'multivendorx' ),
+                        'description' => __( 'Fixed commission.', 'dc-woocommerce-multi-vendor' ),
                         'desc_tip'    => true,
                         'value'       => $product_fixed_commission ?? '',
                     )
@@ -372,9 +372,9 @@ class Admin {
                 woocommerce_wp_text_input(
                     array(
                         'id'          => 'product_percentage_commission',
-                        'label'       => __( 'Marketplace commission (%)', 'multivendorx' ),
+                        'label'       => __( 'Marketplace commission (%)', 'dc-woocommerce-multi-vendor' ),
                         'placeholder' => wc_format_localized_price( 0 ),
-                        'description' => __( 'Percentage commission.', 'multivendorx' ),
+                        'description' => __( 'Percentage commission.', 'dc-woocommerce-multi-vendor' ),
                         'desc_tip'    => true,
                         'value'       => $product_percentage_commission ?? '',
                     )
@@ -425,9 +425,9 @@ class Admin {
         woocommerce_wp_text_input(
             array(
                 'id'          => 'variable_product_fixed_commission[' . $variation->ID . ']',
-                'label'       => __( 'Commission Fixed', 'multivendorx' ),
+                'label'       => __( 'Commission Fixed', 'dc-woocommerce-multi-vendor' ),
                 'desc_tip'    => true,
-                'description' => __( 'Fixed Commission.', 'multivendorx' ),
+                'description' => __( 'Fixed Commission.', 'dc-woocommerce-multi-vendor' ),
                 'value'       => $commission_fixed ?? '',
             )
         );
@@ -435,9 +435,9 @@ class Admin {
         woocommerce_wp_text_input(
             array(
                 'id'          => 'variable_product_percentage_commission[' . $variation->ID . ']',
-                'label'       => __( 'Commission Percentage', 'multivendorx' ),
+                'label'       => __( 'Commission Percentage', 'dc-woocommerce-multi-vendor' ),
                 'desc_tip'    => true,
-                'description' => __( 'Percentage Commission.', 'multivendorx' ),
+                'description' => __( 'Percentage Commission.', 'dc-woocommerce-multi-vendor' ),
                 'value'       => $commission_percentage ?? '',
             )
         );
@@ -469,11 +469,11 @@ class Admin {
     public function add_product_cat_commission_fields() {
 		?>
         <div class="form-field term-display-type-wrap">
-            <label for="category_percentage_commission"><?php esc_html_e( 'Commission Percentage', 'multivendorx' ); ?></label>
+            <label for="category_percentage_commission"><?php esc_html_e( 'Commission Percentage', 'dc-woocommerce-multi-vendor' ); ?></label>
             <input type="number" class="short" name="category_percentage_commission" id="category_percentage_commission" value="" placeholder="">
         </div>
         <div class="form-field term-display-type-wrap">
-            <label for="category_fixed_commission"><?php esc_html_e( 'Commission Fixed', 'multivendorx' ); ?></label>
+            <label for="category_fixed_commission"><?php esc_html_e( 'Commission Fixed', 'dc-woocommerce-multi-vendor' ); ?></label>
             <input type="number" class="short" name="category_fixed_commission" id="category_fixed_commission" value="" placeholder="">
         </div>
 		<?php
@@ -489,12 +489,12 @@ class Admin {
         $commission_fixed      = get_term_meta( $term->term_id, Utill::WORDPRESS_SETTINGS['category_fixed_commission'], true );
 		?>
         <tr class="form-field">
-            <th scope="row" valign="top"><label for="category_percentage_commission"><?php esc_html_e( 'Commission Percentage', 'multivendorx' ); ?></label></th>
+            <th scope="row" valign="top"><label for="category_percentage_commission"><?php esc_html_e( 'Commission Percentage', 'dc-woocommerce-multi-vendor' ); ?></label></th>
             <td><input type="number" class="short" name="category_percentage_commission" id="category_percentage_commission" value="<?php echo esc_attr( $commission_percentage ); ?>" placeholder=""></td>
         </tr>
 
         <tr class="form-field">
-            <th scope="row" valign="top"><label for="category_fixed_commission"><?php esc_html_e( 'Commission Fixed per transaction', 'multivendorx' ); ?></label></th>
+            <th scope="row" valign="top"><label for="category_fixed_commission"><?php esc_html_e( 'Commission Fixed per transaction', 'dc-woocommerce-multi-vendor' ); ?></label></th>
             <td><input type="number" class="short" name="category_fixed_commission" id="category_fixed_commission" value="<?php echo esc_attr( $commission_fixed ); ?>" placeholder=""></td>
         </tr>
 
@@ -524,7 +524,7 @@ class Admin {
         check_ajax_referer( 'multivendorx-product-tab-script', 'nonce' );
 
         if ( ! Utill::current_user_has_capability( array( 'manage_woocommerce', 'edit_products' ) ) ) {
-            wp_send_json_error( __( 'You are not allowed to search stores.', 'multivendorx' ), 403 );
+            wp_send_json_error( __( 'You are not allowed to search stores.', 'dc-woocommerce-multi-vendor' ), 403 );
         }
 
         $term   = sanitize_text_field( wp_unslash( filter_input( INPUT_GET, 'term' ) ?? '' ) );
@@ -548,7 +548,7 @@ class Admin {
      */
     public function add_store_tab_in_coupon( $coupon_data_tabs ) {
         $coupon_data_tabs['store'] = array(
-            'label'  => __( 'Store', 'multivendorx' ),
+            'label'  => __( 'Store', 'dc-woocommerce-multi-vendor' ),
             'target' => 'store_coupon_data',
         );
         return $coupon_data_tabs;
@@ -565,12 +565,12 @@ class Admin {
 		?>
         <div id="store_coupon_data" class="panel woocommerce_options_panel">
             <p class="form-field">
-                <label for="linked_store"><?php esc_html_e( 'Assign Store', 'multivendorx' ); ?></label>
+                <label for="linked_store"><?php esc_html_e( 'Assign Store', 'dc-woocommerce-multi-vendor' ); ?></label>
                 <select class="wc-store-search"
                     style="width: 50%;"
                     id="linked_store"
                     name="coupon_linked_store"
-                    data-placeholder="<?php esc_attr_e( 'Search for a store…', 'multivendorx' ); ?>"
+                    data-placeholder="<?php esc_attr_e( 'Search for a store…', 'dc-woocommerce-multi-vendor' ); ?>"
                     data-action="multivendorx_search_stores">
 
                     <?php
@@ -620,7 +620,7 @@ class Admin {
 
         add_meta_box(
             'multivendorx_cod_order_payment_box',
-            __( 'COD Order Payment', 'multivendorx' ),
+            __( 'COD Order Payment', 'dc-woocommerce-multi-vendor' ),
             array( $this, 'render_multivendorx_cod_order_payment_box' ),
             $page,
             'side',
@@ -642,11 +642,11 @@ class Admin {
         <p>
             <label>
                 <input type="radio" name="order_payment" value="admin" <?php checked( $value, 'admin' ); ?> />
-                <?php esc_html_e( 'Admin', 'multivendorx' ); ?>
+                <?php esc_html_e( 'Admin', 'dc-woocommerce-multi-vendor' ); ?>
             </label><br>
             <label>
                 <input type="radio" name="order_payment" value="store" <?php checked( $value, 'store' ); ?> />
-                <?php esc_html_e( 'Store', 'multivendorx' ); ?>
+                <?php esc_html_e( 'Store', 'dc-woocommerce-multi-vendor' ); ?>
             </label>
         </p>
 		<?php

@@ -48,7 +48,7 @@ class StoreDocument extends Document {
 	 * @return string
 	 */
 	public static function get_title() {
-		return __( 'Store Page', 'multivendorx' );
+		return __( 'Store Page', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**
@@ -57,7 +57,7 @@ class StoreDocument extends Document {
 	 * @return string
 	 */
 	public static function get_plural_title() {
-		return __( 'Store Pages', 'multivendorx' );
+		return __( 'Store Pages', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**

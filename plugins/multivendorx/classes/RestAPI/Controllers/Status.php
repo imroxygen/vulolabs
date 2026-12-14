@@ -69,7 +69,7 @@ class Status extends \WP_REST_Controller {
     public function get_items( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -90,7 +90,7 @@ class Status extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -108,7 +108,7 @@ class Status extends \WP_REST_Controller {
         global $wpdb;
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -169,13 +169,13 @@ class Status extends \WP_REST_Controller {
                 $result = $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $table ) );
 
                 if ( $result ) {
-                    $message = __( 'MultiVendorX visitors stats successfully deleted', 'multivendorx' );
+                    $message = __( 'MultiVendorX visitors stats successfully deleted', 'dc-woocommerce-multi-vendor' );
                     return rest_ensure_response( $message );
                 }
             }
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 }

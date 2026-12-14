@@ -58,7 +58,7 @@ class AdminDashboard extends \WP_REST_Controller {
 					'permission_callback' => array( $this, 'get_items_permissions_check' ),
 					'args'                => array(
 						'days' => array(
-							'description' => __( 'Length of the reporting period, in days.', 'multivendorx' ),
+							'description' => __( 'Length of the reporting period, in days.', 'dc-woocommerce-multi-vendor' ),
 							'type'        => 'integer',
 							'enum'        => self::PERIOD_CHOICES,
 							'default'     => self::PERIOD_DAYS,
@@ -123,7 +123,7 @@ class AdminDashboard extends \WP_REST_Controller {
 
 			return new \WP_Error(
 				'multivendorx_admin_dashboard_failed',
-				esc_html__( 'Could not load the dashboard.', 'multivendorx' ),
+				esc_html__( 'Could not load the dashboard.', 'dc-woocommerce-multi-vendor' ),
 				array( 'status' => 500 )
 			);
 		}

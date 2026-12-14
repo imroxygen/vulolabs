@@ -80,7 +80,7 @@ class Rest extends \WP_REST_Controller {
 		if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 			$error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
 			);
 
@@ -154,7 +154,7 @@ class Rest extends \WP_REST_Controller {
 		} catch ( \Exception $e ) {
 			return new \WP_Error(
                 'WPML_failed',
-                __( 'WPML Failed', 'multivendorx' ),
+                __( 'WPML Failed', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 400 )
 			);
 		}
@@ -171,7 +171,7 @@ class Rest extends \WP_REST_Controller {
 		if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 			return new \WP_Error(
 				'invalid_nonce',
-				__( 'Invalid nonce', 'multivendorx' ),
+				__( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -179,7 +179,7 @@ class Rest extends \WP_REST_Controller {
 		if ( ! defined( 'ICL_SITEPRESS_VERSION' ) ) {
 			return new \WP_Error(
 				'wpml_not_active',
-				__( 'WPML not active', 'multivendorx' ),
+				__( 'WPML not active', 'dc-woocommerce-multi-vendor' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -192,7 +192,7 @@ class Rest extends \WP_REST_Controller {
 		if ( ! $product_id || ! $lang_code ) {
 			return new \WP_Error(
 				'invalid_data',
-				__( 'Missing product ID or language', 'multivendorx' ),
+				__( 'Missing product ID or language', 'dc-woocommerce-multi-vendor' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -200,7 +200,7 @@ class Rest extends \WP_REST_Controller {
 		if ( (int) get_post_meta( $product_id, Utill::POST_META_SETTINGS['store_id'], true ) !== (int) MultiVendorX()->active_store ) {
 			return new \WP_Error(
 				'rest_forbidden',
-				__( 'You are not allowed to translate this product.', 'multivendorx' ),
+				__( 'You are not allowed to translate this product.', 'dc-woocommerce-multi-vendor' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -247,7 +247,7 @@ class Rest extends \WP_REST_Controller {
 		} catch ( \Exception $e ) {
 			return new \WP_Error(
 				'wpml_create_failed',
-				__( 'Failed to create translated product', 'multivendorx' ),
+				__( 'Failed to create translated product', 'dc-woocommerce-multi-vendor' ),
 				array( 'status' => 400 )
 			);
 		} finally {

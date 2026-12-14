@@ -87,7 +87,7 @@ const DefaultRegistrationFields = ( {
 					htmlFor="multivendorx-store-name"
 					label={
 						<>
-							{ __( 'Store name', 'multivendorx' ) }
+							{ __( 'Store name', 'dc-woocommerce-multi-vendor' ) }
 							<span className="required">*</span>
 						</>
 					}
@@ -107,7 +107,7 @@ const DefaultRegistrationFields = ( {
 					htmlFor="multivendorx-store-email"
 					label={
 						<>
-							{ __( 'Store email', 'multivendorx' ) }
+							{ __( 'Store email', 'dc-woocommerce-multi-vendor' ) }
 							<span className="required">*</span>
 						</>
 					}
@@ -135,7 +135,7 @@ const DefaultRegistrationFields = ( {
 					className="woocommerce-Button woocommerce-button button woocommerce-form-register__submit"
 					disabled={ submitting }
 				>
-					{ __( 'Register store', 'multivendorx' ) }
+					{ __( 'Register store', 'dc-woocommerce-multi-vendor' ) }
 				</button>
 			</p>
 		</form>
@@ -273,9 +273,9 @@ const RegistrationForm = () => {
 
 			{storeData?.note?.[0]?.note && (
 				<div>
-					<h4>{__('Store Note', 'multivendorx')}</h4>
+					<h4>{__('Store Note', 'dc-woocommerce-multi-vendor')}</h4>
 					<div className="store-note">
-						<strong>{__('Note', 'multivendorx')}:</strong>{' '}
+						<strong>{__('Note', 'dc-woocommerce-multi-vendor')}:</strong>{' '}
 						{storeData.note[0].note}
 					</div>
 				</div>
@@ -291,7 +291,7 @@ const RegistrationForm = () => {
 		<div className="multivendorxregistration-page">
 			{stores.length > 0 && (
 				<div className="multivendorxstore-selector-section">
-					<h3>{__('Select Your Store', 'multivendorx')}</h3>
+					<h3>{__('Select Your Store', 'dc-woocommerce-multi-vendor')}</h3>
 					{storeSelector}
 				</div>
 			)}

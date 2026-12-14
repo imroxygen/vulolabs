@@ -7,13 +7,13 @@ const Edit = () => {
 			<div className="components-disabled multivendorx-store-products-wrapper">
 				<ul className="wc-tabs tabs">
 					<li className="description_tab active">
-						<a> {__('Products', 'multivendorx')} </a>
+						<a> {__('Products', 'dc-woocommerce-multi-vendor')} </a>
 					</li>
 					<li className="description_tab">
-						<a> {__('Reviews', 'multivendorx')} </a>
+						<a> {__('Reviews', 'dc-woocommerce-multi-vendor')} </a>
 					</li>
 					<li className="description_tab">
-						<a> {__('Policy', 'multivendorx')} </a>
+						<a> {__('Policy', 'dc-woocommerce-multi-vendor')} </a>
 					</li>
 				</ul>
 				<ul
@@ -22,57 +22,57 @@ const Edit = () => {
 				>
 					{[
 						{
-							name: __('Classic T-Shirt', 'multivendorx'),
+							name: __('Classic T-Shirt', 'dc-woocommerce-multi-vendor'),
 							price: '₹499',
 							type: 'simple',
 							hasSale: true,
 						},
 						{
-							name: __('Denim Jacket', 'multivendorx'),
+							name: __('Denim Jacket', 'dc-woocommerce-multi-vendor'),
 							price: '₹1,299',
 							type: 'simple',
 							hasSale: false,
 						},
 						{
-							name: __('Running Shoes', 'multivendorx'),
+							name: __('Running Shoes', 'dc-woocommerce-multi-vendor'),
 							price: '₹1,999',
 							regularPrice: '₹2,499',
 							type: 'variable',
 							hasSale: true,
 						},
 						{
-							name: __('Cotton Hoodie', 'multivendorx'),
+							name: __('Cotton Hoodie', 'dc-woocommerce-multi-vendor'),
 							price: '₹899',
 							type: 'simple',
 							hasSale: true,
 						},
 						{
-							name: __('Sports Cap', 'multivendorx'),
+							name: __('Sports Cap', 'dc-woocommerce-multi-vendor'),
 							price: '₹399',
 							type: 'simple',
 							hasSale: false,
 						},
 						{
-							name: __('Yoga Mat', 'multivendorx'),
+							name: __('Yoga Mat', 'dc-woocommerce-multi-vendor'),
 							price: '₹799',
 							regularPrice: '₹999',
 							type: 'variable',
 							hasSale: true,
 						},
 						{
-							name: __('Gym Bag', 'multivendorx'),
+							name: __('Gym Bag', 'dc-woocommerce-multi-vendor'),
 							price: '₹1,499',
 							type: 'simple',
 							hasSale: false,
 						},
 						{
-							name: __('Water Bottle', 'multivendorx'),
+							name: __('Water Bottle', 'dc-woocommerce-multi-vendor'),
 							price: '₹249',
 							type: 'simple',
 							hasSale: true,
 						},
 						{
-							name: __('Training Gloves', 'multivendorx'),
+							name: __('Training Gloves', 'dc-woocommerce-multi-vendor'),
 							price: '₹599',
 							regularPrice: '₹799',
 							type: 'variable',
@@ -95,7 +95,7 @@ const Edit = () => {
 								{product.hasSale && (
 									<div className="wc-block-components-product-sale-badge wc-block-components-product-sale-badge--align-right">
 										<span aria-hidden="true">
-											{__('Sale', 'multivendorx')}
+											{__('Sale', 'dc-woocommerce-multi-vendor')}
 										</span>
 										<span className="screen-reader-text">
 											{__(
@@ -147,8 +147,8 @@ const Edit = () => {
 									className="wp-block-button__link wp-element-button add_to_cart_button"
 								>
 									{product.type === 'variable'
-										? __('Select options', 'multivendorx')
-										: __('Add to cart', 'multivendorx')}
+										? __('Select options', 'dc-woocommerce-multi-vendor')
+										: __('Add to cart', 'dc-woocommerce-multi-vendor')}
 								</a>
 							</div>
 						</li>

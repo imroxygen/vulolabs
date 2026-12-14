@@ -82,10 +82,10 @@ const Stores = () => {
 		if (exists) {
 			setFieldError(
 				'slug',
-				`${__('Slug', 'multivendorx')} "${formData.slug}" ${__('already exists.', 'multivendorx')}`
+				`${__('Slug', 'dc-woocommerce-multi-vendor')} "${formData.slug}" ${__('already exists.', 'dc-woocommerce-multi-vendor')}`
 			);
 		} else {
-			setFieldSuccess('slug', __('Available', 'multivendorx'));
+			setFieldSuccess('slug', __('Available', 'dc-woocommerce-multi-vendor'));
 		}
 	};
 
@@ -133,7 +133,7 @@ const Stores = () => {
 		if (!name?.trim()) {
 			setFieldError(
 				'name',
-				__('Store name is required.', 'multivendorx')
+				__('Store name is required.', 'dc-woocommerce-multi-vendor')
 			);
 			return;
 		}
@@ -141,7 +141,7 @@ const Stores = () => {
 		if (!slug?.trim()) {
 			setFieldError(
 				'slug',
-				__('Store slug is required.', 'multivendorx')
+				__('Store slug is required.', 'dc-woocommerce-multi-vendor')
 			);
 			return;
 		}
@@ -149,7 +149,7 @@ const Stores = () => {
 		if (!formData.store_email.primary?.trim()) {
 			setFieldError(
 				'email',
-				__('Store email is required.', 'multivendorx')
+				__('Store email is required.', 'dc-woocommerce-multi-vendor')
 			);
 			return;
 		}
@@ -157,7 +157,7 @@ const Stores = () => {
 		if (!store_owners) {
 			setFieldError(
 				'primary',
-				__('Primary owner is required.', 'multivendorx')
+				__('Primary owner is required.', 'dc-woocommerce-multi-vendor')
 			);
 			return;
 		}
@@ -167,7 +167,7 @@ const Stores = () => {
 		if (exists) {
 			setFieldError(
 				'slug',
-				`${__('Slug', 'multivendorx')} "${slug}" ${__('already exists.', 'multivendorx')}`
+				`${__('Slug', 'dc-woocommerce-multi-vendor')} "${slug}" ${__('already exists.', 'dc-woocommerce-multi-vendor')}`
 			);
 			return;
 		}
@@ -228,14 +228,14 @@ const Stores = () => {
 				<>
 					<NavigatorHeaderComponent
 						headerIcon="storefront"
-						headerTitle={__('Stores', 'multivendorx')}
+						headerTitle={__('Stores', 'dc-woocommerce-multi-vendor')}
 						headerDescription={__(
 							'Manage marketplace stores with ease. Review, edit, or add new stores anytime.',
 							'multivendorx'
 						)}
 						buttons={[
 							{
-								label: __('Add Store', 'multivendorx'),
+								label: __('Add Store', 'dc-woocommerce-multi-vendor'),
 								icon: 'plus',
 								onClick: () => {
 									setAddStore(true);
@@ -254,7 +254,7 @@ const Stores = () => {
 							}}
 							header={{
 								icon: 'storefront',
-								title: __('Add Store', 'multivendorx'),
+								title: __('Add Store', 'dc-woocommerce-multi-vendor'),
 								description: __(
 									'Create a new store and set it up with essential details.',
 									'multivendorx'
@@ -265,7 +265,7 @@ const Stores = () => {
 									buttons={[
 										{
 											icon: 'close',
-											text: __('Cancel', 'multivendorx'),
+											text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 											color: 'red',
 											onClick: () => {
 												resetForm();
@@ -274,7 +274,7 @@ const Stores = () => {
 										},
 										{
 											icon: 'save',
-											text: __('Save', 'multivendorx'),
+											text: __('Save', 'dc-woocommerce-multi-vendor'),
 											onClick: handleSubmit,
 										},
 									]}
@@ -283,7 +283,7 @@ const Stores = () => {
 						>
 							<FormGroupWrapperComponent>
 								<FormGroupComponent
-									label={__('Store name', 'multivendorx')}
+									label={__('Store name', 'dc-woocommerce-multi-vendor')}
 									htmlFor="store-name"
 									{...getFieldNotice('name')}
 								>
@@ -297,7 +297,7 @@ const Stores = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Store slug', 'multivendorx')}
+									label={__('Store slug', 'dc-woocommerce-multi-vendor')}
 									htmlFor="store-slug"
 									{...getFieldNotice('slug')}
 								>
@@ -320,7 +320,7 @@ const Stores = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Store Email', 'multivendorx')}
+									label={__('Store Email', 'dc-woocommerce-multi-vendor')}
 									{...getFieldNotice('email')}
 								>
 									<EmailInput
@@ -338,7 +338,7 @@ const Stores = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Description', 'multivendorx')}
+									label={__('Description', 'dc-woocommerce-multi-vendor')}
 									htmlFor="Description"
 								>
 									<TextAreaInput
@@ -361,7 +361,7 @@ const Stores = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Primary owner', 'multivendorx')}
+									label={__('Primary owner', 'dc-woocommerce-multi-vendor')}
 									htmlFor="store_owners"
 									{...getFieldNotice('primary')}
 								>
@@ -384,7 +384,7 @@ const Stores = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Profile image', 'multivendorx')}
+									label={__('Profile image', 'dc-woocommerce-multi-vendor')}
 									htmlFor="store_owners"
 								>
 									<FileInput

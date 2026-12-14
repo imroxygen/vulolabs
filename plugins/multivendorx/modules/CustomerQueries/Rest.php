@@ -111,7 +111,7 @@ class Rest extends \WP_REST_Controller {
     public function get_items( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -162,7 +162,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this store\'s customer questions.', 'multivendorx' ),
+                    __( 'You are not allowed to view this store\'s customer questions.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -257,7 +257,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -271,25 +271,25 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             return new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
 
         $id = absint( $request->get_param( 'id' ) );
         if ( ! $id ) {
-            return new \WP_Error( 'invalid_id', __( 'Invalid ID', 'multivendorx' ), array( 'status' => 400 ) );
+            return new \WP_Error( 'invalid_id', __( 'Invalid ID', 'dc-woocommerce-multi-vendor' ), array( 'status' => 400 ) );
         }
 
         $question = reset( Util::query_questions( array( 'id' => $id ) ) );
         if ( ! $question ) {
-            return new \WP_Error( 'not_found', __( 'Question not found', 'multivendorx' ), array( 'status' => 404 ) );
+            return new \WP_Error( 'not_found', __( 'Question not found', 'dc-woocommerce-multi-vendor' ), array( 'status' => 404 ) );
         }
 
         if ( ! StoreUtil::current_user_can_manage_store( (int) $question['store_id'] ) ) {
             return new \WP_Error(
                 'rest_forbidden',
-                __( 'You are not allowed to view this question.', 'multivendorx' ),
+                __( 'You are not allowed to view this question.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -307,7 +307,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -322,7 +322,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $id ) {
                 return new \WP_Error(
                     'invalid_id',
-                    __( 'Invalid question ID', 'multivendorx' ),
+                    __( 'Invalid question ID', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -332,7 +332,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $question ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Question not found', 'multivendorx' ),
+                    __( 'Question not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -340,7 +340,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( (int) $question['store_id'] ) ) {
                 return new \WP_Error(
                     'forbidden',
-                    __( 'You cannot manage this question.', 'multivendorx' ),
+                    __( 'You cannot manage this question.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -366,7 +366,7 @@ class Rest extends \WP_REST_Controller {
                 } else {
                     return new \WP_Error(
                         'invalid_visibility',
-                        __( 'Invalid visibility value', 'multivendorx' ),
+                        __( 'Invalid visibility value', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 400 )
                     );
                 }
@@ -375,7 +375,7 @@ class Rest extends \WP_REST_Controller {
             if ( empty( $data_to_update ) ) {
                 return new \WP_Error(
                     'nothing_to_update',
-                    __( 'No valid fields to update', 'multivendorx' ),
+                    __( 'No valid fields to update', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -418,7 +418,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -435,7 +435,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             return new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -445,7 +445,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! $id ) {
             return new \WP_Error(
                 'invalid_id',
-                __( 'Invalid question ID', 'multivendorx' ),
+                __( 'Invalid question ID', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 400 )
             );
         }
@@ -455,7 +455,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! $question ) {
             return new \WP_Error(
                 'not_found',
-                __( 'Question not found', 'multivendorx' ),
+                __( 'Question not found', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 404 )
             );
         }
@@ -466,7 +466,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! $deleted ) {
             return new \WP_Error(
                 'delete_failed',
-                __( 'Failed to delete question', 'multivendorx' ),
+                __( 'Failed to delete question', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }

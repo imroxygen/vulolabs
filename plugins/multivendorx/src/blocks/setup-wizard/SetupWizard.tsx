@@ -53,22 +53,22 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							key: 'general',
-							label: __('General marketplace', 'multivendorx'),
+							label: __('General marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'general',
 						},
 						{
 							key: 'product',
-							label: __('Product marketplace', 'multivendorx'),
+							label: __('Product marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'product',
 						},
 						{
 							key: 'rental',
-							label: __('Rental marketplace', 'multivendorx'),
+							label: __('Rental marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'rental',
 						},
 						{
 							key: 'auction',
-							label: __('Auction marketplace', 'multivendorx'),
+							label: __('Auction marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'auction',
 						},
 						{
@@ -81,12 +81,12 @@ const SetupWizard: React.FC = () => {
 						},
 						{
 							key: 'service',
-							label: __('Service marketplace', 'multivendorx'),
+							label: __('Service marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'service',
 						},
 						{
 							key: 'mixed',
-							label: __('Mixed marketplace', 'multivendorx'),
+							label: __('Mixed marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'mixed',
 						},
 					],
@@ -101,37 +101,37 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							key: 'simple',
-							label: __('Simple', 'multivendorx'),
+							label: __('Simple', 'dc-woocommerce-multi-vendor'),
 							value: 'simple',
 						},
 						{
 							key: 'variable',
-							label: __('Variable', 'multivendorx'),
+							label: __('Variable', 'dc-woocommerce-multi-vendor'),
 							value: 'variable',
 						},
 						{
 							key: 'booking',
-							label: __('Booking', 'multivendorx'),
+							label: __('Booking', 'dc-woocommerce-multi-vendor'),
 							value: 'booking',
 						},
 						{
 							key: 'subscription',
-							label: __('Subscription', 'multivendorx'),
+							label: __('Subscription', 'dc-woocommerce-multi-vendor'),
 							value: 'subscription',
 						},
 						{
 							key: 'rental',
-							label: __('Rental', 'multivendorx'),
+							label: __('Rental', 'dc-woocommerce-multi-vendor'),
 							value: 'rental',
 						},
 						{
 							key: 'auction',
-							label: __('Auction', 'multivendorx'),
+							label: __('Auction', 'dc-woocommerce-multi-vendor'),
 							value: 'auction',
 						},
 						{
 							key: 'accommodation',
-							label: __('Accommodation', 'multivendorx'),
+							label: __('Accommodation', 'dc-woocommerce-multi-vendor'),
 							value: 'accommodation',
 						},
 					],
@@ -199,17 +199,17 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							key: 'default',
-							label: __('Own listing', 'multivendorx'),
+							label: __('Own listing', 'dc-woocommerce-multi-vendor'),
 							value: 'default',
 						},
 						{
 							key: 'shared_listing',
-							label: __('Shared listing', 'multivendorx'),
+							label: __('Shared listing', 'dc-woocommerce-multi-vendor'),
 							value: 'shared_listing',
 						},
 						{
 							key: 'franchise',
-							label: __('Franchise', 'multivendorx'),
+							label: __('Franchise', 'dc-woocommerce-multi-vendor'),
 							value: 'franchise',
 							proSetting: true,
 						},
@@ -221,12 +221,12 @@ const SetupWizard: React.FC = () => {
 					position: 'right',
 					options: [
 						{
-							label: __('Back', 'multivendorx'),
+							label: __('Back', 'dc-woocommerce-multi-vendor'),
 							color: 'purple-bg',
 							action: 'back',
 						},
 						{
-							label: __('Next', 'multivendorx'),
+							label: __('Next', 'dc-woocommerce-multi-vendor'),
 							action: 'next',
 						},
 					],
@@ -235,9 +235,9 @@ const SetupWizard: React.FC = () => {
 		},
 		{
 			id: 'store_setup',
-			label: __('Configure Your Store', 'multivendorx'),
+			label: __('Configure Your Store', 'dc-woocommerce-multi-vendor'),
 			icon: 'setting',
-			desc: __('How stores sell on your marketplace.', 'multivendorx'),
+			desc: __('How stores sell on your marketplace.', 'dc-woocommerce-multi-vendor'),
 			countBtn: true,
 			isWizardMode: true,
 			openForm: true,
@@ -246,17 +246,17 @@ const SetupWizard: React.FC = () => {
 					key: 'approve_store',
 					type: 'choice-toggle',
 
-					label: __('Store registration approval', 'multivendorx'),
+					label: __('Store registration approval', 'dc-woocommerce-multi-vendor'),
 
 					options: [
 						{
 							key: 'manually',
-							label: __('Manual', 'multivendorx'),
+							label: __('Manual', 'dc-woocommerce-multi-vendor'),
 							value: 'manually',
 						},
 						{
 							key: 'automatically',
-							label: __('Automatic', 'multivendorx'),
+							label: __('Automatic', 'dc-woocommerce-multi-vendor'),
 							value: 'automatically',
 						},
 					],
@@ -267,12 +267,12 @@ const SetupWizard: React.FC = () => {
 					position: 'right',
 					options: [
 						{
-							label: __('Back', 'multivendorx'),
+							label: __('Back', 'dc-woocommerce-multi-vendor'),
 							color: 'purple-bg',
 							action: 'back',
 						},
 						{
-							label: __('Next', 'multivendorx'),
+							label: __('Next', 'dc-woocommerce-multi-vendor'),
 							action: 'next',
 						},
 					],
@@ -297,24 +297,24 @@ const SetupWizard: React.FC = () => {
 				{
 					key: 'commission_type',
 					type: 'choice-toggle',
-					label: __('How commission is calculated', 'multivendorx'),
+					label: __('How commission is calculated', 'dc-woocommerce-multi-vendor'),
 					settingDescription: __(
 						'Choose how marketplace commission is applied.',
 						'multivendorx'
 					),
 					desc: `<ul>
-							<li>${__('Store order based - Calculated on the full order amount of each store.', 'multivendorx')}</li>
-							<li>${__('Per item based - Applied to each product in the order.', 'multivendorx')}</li>
+							<li>${__('Store order based - Calculated on the full order amount of each store.', 'dc-woocommerce-multi-vendor')}</li>
+							<li>${__('Per item based - Applied to each product in the order.', 'dc-woocommerce-multi-vendor')}</li>
 							</ul>`,
 					options: [
 						{
 							key: 'store_order',
-							label: __('Store order based', 'multivendorx'),
+							label: __('Store order based', 'dc-woocommerce-multi-vendor'),
 							value: 'store_order',
 						},
 						{
 							key: 'per_item',
-							label: __('Per item based', 'multivendorx'),
+							label: __('Per item based', 'dc-woocommerce-multi-vendor'),
 							value: 'per_item',
 						},
 					],
@@ -322,7 +322,7 @@ const SetupWizard: React.FC = () => {
 				{
 					key: 'commission_value',
 					type: 'nested',
-					label: __('Commission value', 'multivendorx'),
+					label: __('Commission value', 'dc-woocommerce-multi-vendor'),
 					single: true,
 					desc: __(
 						'Set global commission rates that apply to each individual item quantity. Commission will be calculated by multiplying the rate with the total number of items across all products in the order.',
@@ -338,7 +338,7 @@ const SetupWizard: React.FC = () => {
 							beforeElement: {
 								type: 'preposttext',
 								textType: 'pre',
-								preText: __('Fixed', 'multivendorx'),
+								preText: __('Fixed', 'dc-woocommerce-multi-vendor'),
 							},
 
 							afterElement: {
@@ -351,7 +351,7 @@ const SetupWizard: React.FC = () => {
 						{
 							key: 'commission_percentage',
 							type: 'number',
-							postText: __('%', 'multivendorx'),
+							postText: __('%', 'dc-woocommerce-multi-vendor'),
 							size: '8rem',
 						},
 					],
@@ -359,7 +359,7 @@ const SetupWizard: React.FC = () => {
 				{
 					key: 'disbursement_order_status',
 					type: 'checkbox',
-					label: __('When stores earn money', 'multivendorx'),
+					label: __('When stores earn money', 'dc-woocommerce-multi-vendor'),
 					settingDescription: __(
 						'Choose when store earnings are added to their wallet.',
 						'multivendorx'
@@ -367,23 +367,23 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							key: 'completed',
-							label: __('Completed', 'multivendorx'),
+							label: __('Completed', 'dc-woocommerce-multi-vendor'),
 							value: 'completed',
 						},
 						{
 							key: 'delivered',
-							label: __('Delivered', 'multivendorx'),
+							label: __('Delivered', 'dc-woocommerce-multi-vendor'),
 							value: 'delivered',
 							proSetting: true,
 						},
 						{
 							key: 'processing',
-							label: __('Processing', 'multivendorx'),
+							label: __('Processing', 'dc-woocommerce-multi-vendor'),
 							value: 'processing',
 						},
 						{
 							key: 'shipped',
-							label: __('Shipped', 'multivendorx'),
+							label: __('Shipped', 'dc-woocommerce-multi-vendor'),
 							value: 'shipped',
 							proSetting: true,
 						},
@@ -396,12 +396,12 @@ const SetupWizard: React.FC = () => {
 					position: 'right',
 					options: [
 						{
-							label: __('Back', 'multivendorx'),
+							label: __('Back', 'dc-woocommerce-multi-vendor'),
 							color: 'purple-bg',
 							action: 'back',
 						},
 						{
-							label: __('Next', 'multivendorx'),
+							label: __('Next', 'dc-woocommerce-multi-vendor'),
 							action: 'next',
 						},
 					],
@@ -412,9 +412,9 @@ const SetupWizard: React.FC = () => {
 			? [
 					{
 						id: 'migration',
-						label: __('Migration', 'multivendorx'),
+						label: __('Migration', 'dc-woocommerce-multi-vendor'),
 						icon: 'migration',
-						desc: __('Migration.', 'multivendorx'),
+						desc: __('Migration.', 'dc-woocommerce-multi-vendor'),
 						countBtn: true,
 						isWizardMode: true,
 						openForm: true,
@@ -496,13 +496,13 @@ const SetupWizard: React.FC = () => {
 							},
 							{
 								key: 'paid_promotion_limit',
-								label: __('What gets migrated', 'multivendorx'),
+								label: __('What gets migrated', 'dc-woocommerce-multi-vendor'),
 								type: 'itemlist',
 								row: false,
 								className: 'feature-list',
 								items: [
 									{
-										title: __('Vendors', 'multivendorx'),
+										title: __('Vendors', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											'All vendor accounts and profiles',
 											'multivendorx'
@@ -510,7 +510,7 @@ const SetupWizard: React.FC = () => {
 										icon: 'storefront',
 									},
 									{
-										title: __('Products', 'multivendorx'),
+										title: __('Products', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											'All products listed by vendors',
 											'multivendorx'
@@ -518,7 +518,7 @@ const SetupWizard: React.FC = () => {
 										icon: 'single-product',
 									},
 									{
-										title: __('Orders', 'multivendorx'),
+										title: __('Orders', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											'Vendor-specific order history',
 											'multivendorx'
@@ -585,7 +585,7 @@ const SetupWizard: React.FC = () => {
 							{
 								key: 'migrate',
 								type: 'button',
-								name: __('Start migration', 'multivendorx'),
+								name: __('Start migration', 'dc-woocommerce-multi-vendor'),
 								label: __(
 									'Multivendor migration',
 									'multivendorx'
@@ -600,12 +600,12 @@ const SetupWizard: React.FC = () => {
 								position: 'right',
 								options: [
 									{
-										label: __('Back', 'multivendorx'),
+										label: __('Back', 'dc-woocommerce-multi-vendor'),
 										color: 'purple-bg',
 										action: 'back',
 									},
 									{
-										label: __('Next', 'multivendorx'),
+										label: __('Next', 'dc-woocommerce-multi-vendor'),
 										action: 'next',
 									},
 								],
@@ -616,7 +616,7 @@ const SetupWizard: React.FC = () => {
 			: []),
 		{
 			id: 'more_settings',
-			label: __('Want to configure more settings?', 'multivendorx'),
+			label: __('Want to configure more settings?', 'dc-woocommerce-multi-vendor'),
 			icon: 'setting-fill',
 			desc: __(
 				"You're all set with the basics! Use the quick links below to fine-tune your marketplace now — or come back later anytime.",
@@ -629,8 +629,8 @@ const SetupWizard: React.FC = () => {
 				{
 					key: 'commission_settings',
 					type: 'button',
-					name: __('Setup', 'multivendorx'),
-					label: __('Setup', 'multivendorx'),
+					name: __('Setup', 'dc-woocommerce-multi-vendor'),
+					label: __('Setup', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Adjust commission rules and payout behavior.',
 						'multivendorx'
@@ -648,12 +648,12 @@ const SetupWizard: React.FC = () => {
 					position: 'right',
 					options: [
 						{
-							label: __('Back', 'multivendorx'),
+							label: __('Back', 'dc-woocommerce-multi-vendor'),
 							color: 'purple-bg',
 							action: 'back',
 						},
 						{
-							label: __('Finish', 'multivendorx'),
+							label: __('Finish', 'dc-woocommerce-multi-vendor'),
 							action: 'next',
 							color: 'green',
 							redirect: `${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=modules`,
@@ -667,7 +667,7 @@ const SetupWizard: React.FC = () => {
 	const intro = (
 		<div className="welcome-wrapper">
 			<div className="wizard-title">
-				{__('Welcome to the MultivendorX family!', 'multivendorx')}
+				{__('Welcome to the MultivendorX family!', 'dc-woocommerce-multi-vendor')}
 			</div>
 			<div className="des">
 				{__(
@@ -681,7 +681,7 @@ const SetupWizard: React.FC = () => {
 	return (
 		<div className="wizard-container">
 			<SetupWizardInput
-				brandName={__('MultiVendorX', 'multivendorx')}
+				brandName={__('MultiVendorX', 'dc-woocommerce-multi-vendor')}
 				apilink="settings"
 				methods={methods}
 				value={value}

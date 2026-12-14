@@ -60,7 +60,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 				doRefreshTableData({});
 			})
 			.catch(() => {
-				alert(__('Failed to delete report', 'multivendorx'));
+				alert(__('Failed to delete report', 'dc-woocommerce-multi-vendor'));
 			})
 			.finally(() => {
 				setConfirmOpen(false);
@@ -81,7 +81,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 				}));
 
 				options.unshift({
-					label: __('Admin', 'multivendorx'),
+					label: __('Admin', 'dc-woocommerce-multi-vendor'),
 					value: 0,
 				});
 
@@ -96,7 +96,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 
 	const headers = {
 		product_name: {
-			label: __('Product', 'multivendorx'),
+			label: __('Product', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -105,10 +105,10 @@ const PendingReportAbuse: React.FC<object> = () => {
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Delete', 'multivendorx'),
+					label: __('Delete', 'dc-woocommerce-multi-vendor'),
 					icon: 'delete',
 					onClick: (row: ReportAbuse) => {
 						setDeleteId(row.id);
@@ -127,22 +127,22 @@ const PendingReportAbuse: React.FC<object> = () => {
 		info_link: getUrl(row.product?.id, 'product'),
 		info_descriptions: [
 			{
-				label: __('SKU', 'multivendorx'),
+				label: __('SKU', 'dc-woocommerce-multi-vendor'),
 				icon: 'single-product',
 				value: row.product?.sku || '—',
 			},
 			{
-				label: __('By', 'multivendorx'),
+				label: __('By', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: row.store?.name || '—',
 			},
 			{
-				label: __('Reported By', 'multivendorx'),
+				label: __('Reported By', 'dc-woocommerce-multi-vendor'),
 				icon: 'mail',
 				value: row.email || '—',
 			},
 			{
-				label: __('Reason', 'multivendorx'),
+				label: __('Reason', 'dc-woocommerce-multi-vendor'),
 				icon: 'question',
 				value: truncateText(row.reason, 20) || '—',
 			},
@@ -154,13 +154,13 @@ const PendingReportAbuse: React.FC<object> = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'multivendorx'),
+			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -221,7 +221,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 		<>
 			<ListGate
 				feature={{
-					title: __('Reported products', 'multivendorx'),
+					title: __('Reported products', 'dc-woocommerce-multi-vendor'),
 					description: '',
 					icon: 'report-abuse',
 				}}
@@ -237,7 +237,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 				}
 				isEmpty={hasNoRecords}
 				empty={{
-					heading: __('No reported products', 'multivendorx'),
+					heading: __('No reported products', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Shoppers can report a listing from its product page. Each report waits here with who sent it and why.',
 						'multivendorx'
@@ -250,7 +250,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 									'#&tab=settings&subtab=product-compliance'
 								}
 							>
-								{__('Compliance settings', 'multivendorx')}
+								{__('Compliance settings', 'dc-woocommerce-multi-vendor')}
 							</a>
 						</>
 					),
@@ -280,13 +280,13 @@ const PendingReportAbuse: React.FC<object> = () => {
 			>
 				<Popup
 					confirmMode
-					title={__('Are you sure?', 'multivendorx')}
+					title={__('Are you sure?', 'dc-woocommerce-multi-vendor')}
 					confirmMessage={__(
 						'Are you sure you want to delete this abuse report?',
 						'multivendorx'
 					)}
-					confirmYesText={__('Delete', 'multivendorx')}
-					confirmNoText={__('Cancel', 'multivendorx')}
+					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);

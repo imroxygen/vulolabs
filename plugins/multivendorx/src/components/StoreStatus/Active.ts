@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'active',
 	priority: 1,
-	name: __('Active', 'multivendorx'),
+	name: __('Active', 'dc-woocommerce-multi-vendor'),
 	desc: '',
 	icon: 'adminfont-store-inventory',
 	submitUrl: 'settings',
@@ -17,7 +17,7 @@ export default {
 				{
 					key: 'paid_promotion_limit',
 					type: 'button',
-					name: __('Configure store permissions', 'multivendorx'),
+					name: __('Configure store permissions', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Control what dashboard sections and tools are available to active stores.',
 						'multivendorx'

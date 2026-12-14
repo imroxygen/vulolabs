@@ -40,7 +40,7 @@ class StoreInfo extends Widget_Icon_List {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Info', 'multivendorx' );
+		return __( 'Store Info', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**
@@ -87,14 +87,14 @@ class StoreInfo extends Widget_Icon_List {
 		$this->update_control(
 			'section_icon',
 			array(
-				'label' => __( 'Store Info Details', 'multivendorx' ),
+				'label' => __( 'Store Info Details', 'dc-woocommerce-multi-vendor' ),
 			)
 		);
 
 		$this->start_controls_section(
 			'store_info_settings',
 			array(
-				'label' => __( 'Store Info Visibility', 'multivendorx' ),
+				'label' => __( 'Store Info Visibility', 'dc-woocommerce-multi-vendor' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			)
 		);
@@ -102,10 +102,10 @@ class StoreInfo extends Widget_Icon_List {
 		$this->add_control(
 			'show_address',
 			array(
-				'label'        => __( 'Show Address', 'multivendorx' ),
+				'label'        => __( 'Show Address', 'dc-woocommerce-multi-vendor' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'multivendorx' ),
-				'label_off'    => __( 'Hide', 'multivendorx' ),
+				'label_on'     => __( 'Show', 'dc-woocommerce-multi-vendor' ),
+				'label_off'    => __( 'Hide', 'dc-woocommerce-multi-vendor' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			)
@@ -114,10 +114,10 @@ class StoreInfo extends Widget_Icon_List {
 		$this->add_control(
 			'show_email',
 			array(
-				'label'        => __( 'Show Email', 'multivendorx' ),
+				'label'        => __( 'Show Email', 'dc-woocommerce-multi-vendor' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'multivendorx' ),
-				'label_off'    => __( 'Hide', 'multivendorx' ),
+				'label_on'     => __( 'Show', 'dc-woocommerce-multi-vendor' ),
+				'label_off'    => __( 'Hide', 'dc-woocommerce-multi-vendor' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			)
@@ -126,10 +126,10 @@ class StoreInfo extends Widget_Icon_List {
 		$this->add_control(
 			'show_phone',
 			array(
-				'label'        => __( 'Show Phone', 'multivendorx' ),
+				'label'        => __( 'Show Phone', 'dc-woocommerce-multi-vendor' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'multivendorx' ),
-				'label_off'    => __( 'Hide', 'multivendorx' ),
+				'label_on'     => __( 'Show', 'dc-woocommerce-multi-vendor' ),
+				'label_off'    => __( 'Hide', 'dc-woocommerce-multi-vendor' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			)
@@ -140,7 +140,7 @@ class StoreInfo extends Widget_Icon_List {
 		$this->start_controls_section(
 			'section_icon_style',
 			array(
-				'label' => __( 'Icon', 'multivendorx' ),
+				'label' => __( 'Icon', 'dc-woocommerce-multi-vendor' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
@@ -148,7 +148,7 @@ class StoreInfo extends Widget_Icon_List {
 		$this->add_control(
 			'icon_color',
 			array(
-				'label'     => __( 'Color', 'multivendorx' ),
+				'label'     => __( 'Color', 'dc-woocommerce-multi-vendor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
@@ -161,7 +161,7 @@ class StoreInfo extends Widget_Icon_List {
 		$this->add_responsive_control(
 			'icon_size',
 			array(
-				'label'     => __( 'Size', 'multivendorx' ),
+				'label'     => __( 'Size', 'dc-woocommerce-multi-vendor' ),
 				'type'      => Controls_Manager::SLIDER,
 				'default'   => array(
 					'size' => 14,

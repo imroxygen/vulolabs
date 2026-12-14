@@ -119,7 +119,7 @@ class Ajax {
         }
 
         // Add an "Other" option at the end.
-        $reason_list[] = __( 'Other', 'multivendorx' );
+        $reason_list[] = __( 'Other', 'dc-woocommerce-multi-vendor' );
 
         // Send the final list back as JSON.
         wp_send_json_success( $reason_list );

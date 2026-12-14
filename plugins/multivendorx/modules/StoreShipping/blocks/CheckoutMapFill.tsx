@@ -86,7 +86,7 @@ const CheckoutMapFill: React.FC = () => {
                 locationLng={addressData.location_lng}
                 isUserLocation={false}
                 onLocationUpdate={handleLocationUpdate}
-                placeholderSearch={__('Search for a location...', 'multivendorx')}
+                placeholderSearch={__('Search for a location...', 'dc-woocommerce-multi-vendor')}
                 stores={null}
                 mapProvider={mapConfig.provider}
             />

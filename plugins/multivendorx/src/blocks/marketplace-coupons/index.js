@@ -12,7 +12,7 @@ import { getApiLink } from '@zyra/core';
 
 registerBlockType('multivendorx/marketplace-coupons', {
 	apiVersion: 3,
-	title: __('Store Coupons', 'multivendorx'),
+	title: __('Store Coupons', 'dc-woocommerce-multi-vendor'),
 	icon: 'tickets-alt',
 	category: 'multivendorx',
 
@@ -55,7 +55,7 @@ registerBlockType('multivendorx/marketplace-coupons', {
 		}, []);
 
 		const storeOptions = [
-			{ label: __('Select Store', 'multivendorx'), value: 0 },
+			{ label: __('Select Store', 'dc-woocommerce-multi-vendor'), value: 0 },
 			...stores.map((store) => ({
 				label: store.store_name,
 				value: store.id,
@@ -66,11 +66,11 @@ registerBlockType('multivendorx/marketplace-coupons', {
 			<div {...blockProps}>
 				<InspectorControls>
 					<PanelBody
-						title={__('Coupon Settings', 'multivendorx')}
+						title={__('Coupon Settings', 'dc-woocommerce-multi-vendor')}
 						initialOpen={true}
 					>
 						<SelectControl
-							label={__('Select Store', 'multivendorx')}
+							label={__('Select Store', 'dc-woocommerce-multi-vendor')}
 							value={attributes.storeId}
 							options={storeOptions}
 							onChange={(value) =>
@@ -81,7 +81,7 @@ registerBlockType('multivendorx/marketplace-coupons', {
 						/>
 
 						<TextControl
-							label={__('Coupons Per Page', 'multivendorx')}
+							label={__('Coupons Per Page', 'dc-woocommerce-multi-vendor')}
 							type="number"
 							value={attributes.perPage}
 							onChange={(value) =>
@@ -92,27 +92,27 @@ registerBlockType('multivendorx/marketplace-coupons', {
 						/>
 
 						<SelectControl
-							label={__('Order By', 'multivendorx')}
+							label={__('Order By', 'dc-woocommerce-multi-vendor')}
 							value={attributes.orderBy}
 							options={[
 								{
-									label: __('Date', 'multivendorx'),
+									label: __('Date', 'dc-woocommerce-multi-vendor'),
 									value: 'date',
 								},
 								{
-									label: __('ID', 'multivendorx'),
+									label: __('ID', 'dc-woocommerce-multi-vendor'),
 									value: 'id',
 								},
 								{
-									label: __('Title', 'multivendorx'),
+									label: __('Title', 'dc-woocommerce-multi-vendor'),
 									value: 'title',
 								},
 								{
-									label: __('Code', 'multivendorx'),
+									label: __('Code', 'dc-woocommerce-multi-vendor'),
 									value: 'code',
 								},
 								{
-									label: __('Modified', 'multivendorx'),
+									label: __('Modified', 'dc-woocommerce-multi-vendor'),
 									value: 'modified',
 								},
 							]}
@@ -122,15 +122,15 @@ registerBlockType('multivendorx/marketplace-coupons', {
 						/>
 
 						<SelectControl
-							label={__('Order', 'multivendorx')}
+							label={__('Order', 'dc-woocommerce-multi-vendor')}
 							value={attributes.order}
 							options={[
 								{
-									label: __('Descending', 'multivendorx'),
+									label: __('Descending', 'dc-woocommerce-multi-vendor'),
 									value: 'DESC',
 								},
 								{
-									label: __('Ascending', 'multivendorx'),
+									label: __('Ascending', 'dc-woocommerce-multi-vendor'),
 									value: 'ASC',
 								},
 							]}

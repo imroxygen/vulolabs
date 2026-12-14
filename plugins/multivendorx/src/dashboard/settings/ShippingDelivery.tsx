@@ -123,8 +123,8 @@ const ShippingDelivery = () => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Great!', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Great!', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -144,7 +144,7 @@ const ShippingDelivery = () => {
 						<>
 							<SettingsGroup
 								icon="shipping"
-								title={__('Shipping', 'multivendorx')}
+								title={__('Shipping', 'dc-woocommerce-multi-vendor')}
 								desc={__(
 									'Manage your store’s shipping method, pricing rules, and location-based rates.',
 									'multivendorx'
@@ -152,7 +152,7 @@ const ShippingDelivery = () => {
 							>
 							<FormGroupComponent
 								row
-								label={__('Method Type', 'multivendorx')}
+								label={__('Method Type', 'dc-woocommerce-multi-vendor')}
 								htmlFor="shipping_options"
 								desc={__(
 									'Choose your preferred shipping method.',

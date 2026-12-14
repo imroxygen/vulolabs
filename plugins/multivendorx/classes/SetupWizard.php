@@ -34,7 +34,7 @@ class SetupWizard {
      * @return void
      */
     public function admin_menus() {
-        add_dashboard_page( __( 'MultiVendorX Setup', 'multivendorx' ), __( 'MultiVendorX Setup', 'multivendorx' ), 'manage_options', 'multivendorx-setup', array( $this, 'render_setup_wizard' ) );
+        add_dashboard_page( __( 'MultiVendorX Setup', 'dc-woocommerce-multi-vendor' ), __( 'MultiVendorX Setup', 'dc-woocommerce-multi-vendor' ), 'manage_options', 'multivendorx-setup', array( $this, 'render_setup_wizard' ) );
         remove_submenu_page( 'index.php', 'multivendorx-setup' );
     }
 
@@ -63,7 +63,7 @@ class SetupWizard {
             FrontendScripts::register_admin_styles();
             FrontendScripts::enqueue_style( 'multivendorx-index-style' );
             wp_enqueue_script( 'setup-wizard-script', FrontendScripts::get_asset_path() . 'js/block/setup-wizard/index.js', array( 'jquery', 'jquery-blockui', 'wp-element', 'wp-i18n', 'react-jsx-runtime' ), MultiVendorX()->version, true );
-            wp_set_script_translations( 'setup-wizard-script', 'multivendorx' );
+            wp_set_script_translations( 'setup-wizard-script', 'dc-woocommerce-multi-vendor' );
             FrontendScripts::localize_script(
                 'setup-wizard-script',
                 'appLocalizer',

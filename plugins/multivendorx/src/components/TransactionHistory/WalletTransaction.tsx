@@ -208,7 +208,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 
 	const headers = {
 		transaction_title: {
-			label: __('Transaction', 'multivendorx'),
+			label: __('Transaction', 'dc-woocommerce-multi-vendor'),
 			// 60 left the three amount columns too little room: Balance ran past the card's edge.
 			width: 46,
 			render: (row: any) => {
@@ -248,17 +248,17 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 			},
 		},
 		credit: {
-			label: __('Credit', 'multivendorx'),
+			label: __('Credit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'currency',
 		},
 		debit: {
-			label: __('Debit', 'multivendorx'),
+			label: __('Debit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'currency',
 		},
 		balance: {
-			label: __('Balance', 'multivendorx'),
+			label: __('Balance', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'currency',
 		},
@@ -267,13 +267,13 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 	// The table folds these fields into one info column, so the CSV
 	// export lists its columns explicitly instead of reusing `headers`.
 	const csvHeaders = {
-		id: { label: __('ID', 'multivendorx') },
-		status: { label: __('Status', 'multivendorx') },
-		transaction_type: { label: __('Transaction Type', 'multivendorx') },
-		created_at: { label: __('Date', 'multivendorx') },
-		credit: { label: __('Credit', 'multivendorx') },
-		debit: { label: __('Debit', 'multivendorx') },
-		balance: { label: __('Balance', 'multivendorx') },
+		id: { label: __('ID', 'dc-woocommerce-multi-vendor') },
+		status: { label: __('Status', 'dc-woocommerce-multi-vendor') },
+		transaction_type: { label: __('Transaction Type', 'dc-woocommerce-multi-vendor') },
+		created_at: { label: __('Date', 'dc-woocommerce-multi-vendor') },
+		credit: { label: __('Credit', 'dc-woocommerce-multi-vendor') },
+		debit: { label: __('Debit', 'dc-woocommerce-multi-vendor') },
+		balance: { label: __('Balance', 'dc-woocommerce-multi-vendor') },
 	};
 
 	const doRefreshTableData = (query: QueryProps) => {
@@ -296,33 +296,33 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'completed',
-						label: __('Completed', 'multivendorx'),
+						label: __('Completed', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-completed']) ||
 							0,
 					},
 					{
 						value: 'processed',
-						label: __('Processed', 'multivendorx'),
+						label: __('Processed', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-processed']) ||
 							0,
 					},
 					{
 						value: 'upcoming',
-						label: __('Upcoming', 'multivendorx'),
+						label: __('Upcoming', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-upcoming']) ||
 							0,
 					},
 					{
 						value: 'failed',
-						label: __('Failed', 'multivendorx'),
+						label: __('Failed', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-failed']) || 0,
 					},
@@ -342,23 +342,23 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 	const filters = [
 		{
 			key: 'transactionType',
-			label: __('Select Transaction Type', 'multivendorx'),
+			label: __('Select Transaction Type', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			size: 13,
 			options: [
-				{ label: __('Transaction Type', 'multivendorx'), value: '' },
+				{ label: __('Transaction Type', 'dc-woocommerce-multi-vendor'), value: '' },
 				{
-					label: __('Commission', 'multivendorx'),
+					label: __('Commission', 'dc-woocommerce-multi-vendor'),
 					value: 'Commission',
 				},
 				{
-					label: __('Withdrawal', 'multivendorx'),
+					label: __('Withdrawal', 'dc-woocommerce-multi-vendor'),
 					value: 'Withdrawal',
 				},
-				{ label: __('Refund', 'multivendorx'), value: 'Refund' },
-				{ label: __('Reversed', 'multivendorx'), value: 'Reversed' },
+				{ label: __('Refund', 'dc-woocommerce-multi-vendor'), value: 'Refund' },
+				{ label: __('Reversed', 'dc-woocommerce-multi-vendor'), value: 'Reversed' },
 				{
-					label: __('COD received', 'multivendorx'),
+					label: __('COD received', 'dc-woocommerce-multi-vendor'),
 					value: 'COD received',
 				},
 			],
@@ -370,11 +370,11 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 			size: 15,
 			options: [
 				{
-					label: __('Financial Transactions', 'multivendorx'),
+					label: __('Financial Transactions', 'dc-woocommerce-multi-vendor'),
 					value: '',
 				},
-				{ label: __('Credit', 'multivendorx'), value: 'Cr' },
-				{ label: __('Debit', 'multivendorx'), value: 'Dr' },
+				{ label: __('Credit', 'dc-woocommerce-multi-vendor'), value: 'Cr' },
+				{ label: __('Debit', 'dc-woocommerce-multi-vendor'), value: 'Dr' },
 			],
 		},
 		{
@@ -457,7 +457,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 
 	const buttonActions = [
 		{
-			label: __('Download CSV', 'multivendorx'),
+			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
 			onClickWithQuery: downloadTransactionCSVByQuery,
 		},
@@ -505,7 +505,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 	const walletTable = (
 		<ListGate
 			feature={{
-				title: __('Wallet transactions', 'multivendorx'),
+				title: __('Wallet transactions', 'dc-woocommerce-multi-vendor'),
 				description: '',
 				icon: 'wallet',
 			}}
@@ -520,7 +520,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 			empty={
 				storeId
 					? {
-							heading: __('No transactions yet', 'multivendorx'),
+							heading: __('No transactions yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'This store’s wallet records each commission it earns and each payout it receives. They show here after its first sale.',
 								'multivendorx'
@@ -530,7 +530,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 									className="mvx-locked-button"
 									href="#&tab=commissions"
 								>
-									{__('View commissions', 'multivendorx')}
+									{__('View commissions', 'dc-woocommerce-multi-vendor')}
 								</a>
 							),
 							note: __(
@@ -539,7 +539,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							),
 						}
 					: {
-							heading: __('No stores yet', 'multivendorx'),
+							heading: __('No stores yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Every store has a wallet: commissions in, payouts out. Its transactions show here once your first store makes a sale.',
 								'multivendorx'
@@ -549,7 +549,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 									className="mvx-locked-button"
 									href="#&tab=stores"
 								>
-									{__('Add a store', 'multivendorx')}
+									{__('Add a store', 'dc-woocommerce-multi-vendor')}
 								</a>
 							),
 							note: __(
@@ -602,7 +602,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 					className="popup-drawer"
 					header={{
 						icon: 'wallet',
-						title: __('Disburse payment', 'multivendorx'),
+						title: __('Disburse payment', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Release earnings to your stores in a few simple steps - amount, payment processor, and an optional note.',
 							'multivendorx'
@@ -613,7 +613,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							buttons={[
 								{
 									icon: 'wallet',
-									text: __('Disburse', 'multivendorx'),
+									text: __('Disburse', 'dc-woocommerce-multi-vendor'),
 									color: 'purple',
 									onClick: handleWithdrawal,
 								},
@@ -625,13 +625,13 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 						{/* start left section */}
 						<FormGroupWrapperComponent>
 							<div className="available-balance">
-								{__('Withdrawable balance', 'multivendorx')}{' '}
+								{__('Withdrawable balance', 'dc-woocommerce-multi-vendor')}{' '}
 								<div>
 									{formatCurrency(wallet.available_balance)}
 								</div>
 							</div>
 							<FormGroupComponent
-								label={__('Payment Processor', 'multivendorx')}
+								label={__('Payment Processor', 'dc-woocommerce-multi-vendor')}
 								htmlFor="payment_method"
 								notice={errors.payment}
 							>
@@ -645,7 +645,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							</FormGroupComponent>
 
 							<FormGroupComponent
-								label={__('Amount', 'multivendorx')}
+								label={__('Amount', 'dc-woocommerce-multi-vendor')}
 								htmlFor="Amount"
 								notice={errors.amount}
 							>
@@ -683,11 +683,11 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 												</span>
 											)}
 											<span>
-												{__('Total:', 'multivendorx')}{' '}
+												{__('Total:', 'dc-woocommerce-multi-vendor')}{' '}
 												{formatCurrency(amount || 0)}
 											</span>
 											<span>
-												{__('Fee:', 'multivendorx')}{' '}
+												{__('Fee:', 'dc-woocommerce-multi-vendor')}{' '}
 												{formatCurrency(fee)}
 											</span>
 										</>
@@ -703,7 +703,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 								</div>
 							</FormGroupComponent>
 							<FormGroupComponent
-								label={__('Note', 'multivendorx')}
+								label={__('Note', 'dc-woocommerce-multi-vendor')}
 								htmlFor="Note"
 							>
 								<TextAreaInput

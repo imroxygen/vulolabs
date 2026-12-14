@@ -45,7 +45,7 @@ const ProfileUpdate: React.FC = () => {
 		if (!formData.password) return;
 
 		if (formData.password !== formData.confirm_password) {
-			setError(__('Passwords do not match', 'multivendorx'));
+			setError(__('Passwords do not match', 'dc-woocommerce-multi-vendor'));
 			return;
 		}
 
@@ -69,38 +69,38 @@ const ProfileUpdate: React.FC = () => {
 			<ContainerComponent>
 				<ColumnComponent row>
 
-					<CardComponent title={__('Personal Information', 'multivendorx')} titleIcon="profile" desc="Manage your profile details and public information.">
+					<CardComponent title={__('Personal Information', 'dc-woocommerce-multi-vendor')} titleIcon="profile" desc="Manage your profile details and public information.">
 						<FormGroupWrapperComponent>
 
-							<FormGroupComponent label={__('First Name', 'multivendorx')}>
+							<FormGroupComponent label={__('First Name', 'dc-woocommerce-multi-vendor')}>
 								<TextInput
 									value={formData.first_name || ''}
 									onChange={(val) => handleChange('first_name', val)}
 								/>
 							</FormGroupComponent>
 
-							<FormGroupComponent label={__('Last Name', 'multivendorx')}>
+							<FormGroupComponent label={__('Last Name', 'dc-woocommerce-multi-vendor')}>
 								<TextInput
 									value={formData.last_name || ''}
 									onChange={(val) => handleChange('last_name', val)}
 								/>
 							</FormGroupComponent>
 
-							<FormGroupComponent label={__('Display Name', 'multivendorx')}>
+							<FormGroupComponent label={__('Display Name', 'dc-woocommerce-multi-vendor')}>
 								<TextInput
 									value={formData.nickname || ''}
 									onChange={(val) => handleChange('nickname', val)}
 								/>
 							</FormGroupComponent>
 
-							<FormGroupComponent label={__('Website', 'multivendorx')}>
+							<FormGroupComponent label={__('Website', 'dc-woocommerce-multi-vendor')}>
 								<TextInput
 									value={formData.user_url || ''}
 									onChange={(val) => handleChange('user_url', val)}
 								/>
 							</FormGroupComponent>
 
-							<FormGroupComponent label={__('Bio', 'multivendorx')}>
+							<FormGroupComponent label={__('Bio', 'dc-woocommerce-multi-vendor')}>
 								<TextAreaInput
 									value={formData.description || ''}
 									onChange={(val) => handleChange('description', val)}
@@ -112,7 +112,7 @@ const ProfileUpdate: React.FC = () => {
 								buttons={[
 									{
 										icon: 'plus',
-										text: __('Save', 'multivendorx'),
+										text: __('Save', 'dc-woocommerce-multi-vendor'),
 										onClick: handleProfileSave,
 									},
 								]}
@@ -122,10 +122,10 @@ const ProfileUpdate: React.FC = () => {
 					</CardComponent>
 
 
-					<CardComponent title={__('Change Password', 'multivendorx')} titleIcon="lock" desc="Update your password to keep your account secure.">
+					<CardComponent title={__('Change Password', 'dc-woocommerce-multi-vendor')} titleIcon="lock" desc="Update your password to keep your account secure.">
 						<FormGroupWrapperComponent>
 
-							<FormGroupComponent label={__('New Password', 'multivendorx')}>
+							<FormGroupComponent label={__('New Password', 'dc-woocommerce-multi-vendor')}>
 								<TextInput
 									type="password"
 									value={formData.password || ''}
@@ -133,7 +133,7 @@ const ProfileUpdate: React.FC = () => {
 								/>
 							</FormGroupComponent>
 
-							<FormGroupComponent label={__('Confirm Password', 'multivendorx')}>
+							<FormGroupComponent label={__('Confirm Password', 'dc-woocommerce-multi-vendor')}>
 								<TextInput
 									type="password"
 									value={formData.confirm_password || ''}
@@ -150,7 +150,7 @@ const ProfileUpdate: React.FC = () => {
 								buttons={[
 									{
 										icon: 'plus',
-										text: __('Save', 'multivendorx'),
+										text: __('Save', 'dc-woocommerce-multi-vendor'),
 										onClick: handlePasswordSave,
 									},
 								]}

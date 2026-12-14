@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'shipping',
 	priority: 1,
-	headerTitle: __('Shipping', 'multivendorx'),
+	headerTitle: __('Shipping', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Choose whether stores follow a step-by-step guided process through the category hierarchy or freely select multiple categories & subcategories without restrictions.',
 		'multivendorx'
@@ -15,7 +15,7 @@ export default {
 		{
 			key: 'shipping_class_access',
 			type: 'choice-toggle',
-			label: __('Shipping classes available to stores', 'multivendorx'),
+			label: __('Shipping classes available to stores', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose which shipping classes store can assign to their products.',
 				'multivendorx'
@@ -28,12 +28,12 @@ export default {
 			options: [
 				{
 					key: 'store',
-					label: __('Store Shipping Classes Only', 'multivendorx'),
+					label: __('Store Shipping Classes Only', 'dc-woocommerce-multi-vendor'),
 					value: 'store',
 				},
 				{
 					key: 'both',
-					label: __('Marketplace & Store Shipping Classes', 'multivendorx'),
+					label: __('Marketplace & Store Shipping Classes', 'dc-woocommerce-multi-vendor'),
 					value: 'both',
 				},
 			],
@@ -43,7 +43,7 @@ export default {
 			key: 'shipping_modules',
 			type: 'expandable-panel',
 			moduleEnabled: 'store-shipping',
-			label: __('Shipping methods available to stores ', 'multivendorx'),
+			label: __('Shipping methods available to stores ', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'See which shipping options your stores can offer to customers. Each method determines how shipping costs are calculated.',
 				'multivendorx'
@@ -72,7 +72,7 @@ export default {
 							key: 'add_new_zone',
 							type: 'button',
 							label: ' ',
-							name: __('Add New Zone', 'multivendorx'),
+							name: __('Add New Zone', 'dc-woocommerce-multi-vendor'),
 							position: 'left',
 							desc: __(
 								'Create shipping zones in WooCommerce → Shipping using the ‘Add Zone’ button. Assign the shipping method ‘Store shipping’ to let each store set its own shipping costs for that zone.',
@@ -135,7 +135,7 @@ export default {
 		{
 			key: 'shipping_providers',
 			type: 'checkbox',
-			label: __(' Shipping carriers', 'multivendorx'),
+			label: __(' Shipping carriers', 'dc-woocommerce-multi-vendor'),
 			moduleEnabled: 'store-shipping',
 			settingDescription: __(
 				' Choose which shipping providers stores can use. Only the carriers you enable will be available for sellers to ship their products and add tracking details. This helps keep all shipments through trusted, approved providers.',
@@ -146,49 +146,49 @@ export default {
 			options: [
 				{
 					key: 'australia_post',
-					label: __('Australia post', 'multivendorx'),
+					label: __('Australia post', 'dc-woocommerce-multi-vendor'),
 					value: 'australia_post',
 					edit: true,
 				},
 				{
 					key: 'canada_post',
-					label: __('Canada post', 'multivendorx'),
+					label: __('Canada post', 'dc-woocommerce-multi-vendor'),
 					value: 'canada_post',
 					edit: true,
 				},
 				{
 					key: 'city_link',
-					label: __('City link', 'multivendorx'),
+					label: __('City link', 'dc-woocommerce-multi-vendor'),
 					value: 'city_link',
 					edit: true,
 				},
 				{
 					key: 'dhl',
-					label: __('DHL', 'multivendorx'),
+					label: __('DHL', 'dc-woocommerce-multi-vendor'),
 					value: 'dhl',
 					edit: true,
 				},
 				{
 					key: 'fastway_south_africa',
-					label: __('Fastway South Africa', 'multivendorx'),
+					label: __('Fastway South Africa', 'dc-woocommerce-multi-vendor'),
 					value: 'fastway_south_africa',
 					edit: true,
 				},
 				{
 					key: 'fedex',
-					label: __('FedEx', 'multivendorx'),
+					label: __('FedEx', 'dc-woocommerce-multi-vendor'),
 					value: 'fedex',
 					edit: true,
 				},
 				{
 					key: 'ontrac',
-					label: __('OnTrac', 'multivendorx'),
+					label: __('OnTrac', 'dc-woocommerce-multi-vendor'),
 					value: 'ontrac',
 					edit: true,
 				},
 				{
 					key: 'polish_shipping',
-					label: __('Polish shipping providers', 'multivendorx'),
+					label: __('Polish shipping providers', 'dc-woocommerce-multi-vendor'),
 					value: 'polish_shipping',
 					edit: true,
 				},

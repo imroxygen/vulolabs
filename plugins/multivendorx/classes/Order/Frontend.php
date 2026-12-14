@@ -76,7 +76,7 @@ class Frontend {
                 $store_name = $store->get( 'name' );
 
                 echo ' <span class="suborder-label">'
-                    . esc_html__( 'Sold by', 'multivendorx' ) . ' '
+                    . esc_html__( 'Sold by', 'dc-woocommerce-multi-vendor' ) . ' '
                     . esc_html( $store_name )
                     . '</span>';
             }

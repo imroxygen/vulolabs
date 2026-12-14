@@ -45,7 +45,7 @@ interface HelpLink {
 const LEARN: HelpLink[] = [
 	{
 		icon: 'knowledgebase',
-		title: __('Documentation', 'multivendorx'),
+		title: __('Documentation', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Step-by-step guides to set up and run your marketplace.',
 			'multivendorx'
@@ -54,7 +54,7 @@ const LEARN: HelpLink[] = [
 	},
 	{
 		icon: 'faq',
-		title: __('FAQs', 'multivendorx'),
+		title: __('FAQs', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Quick answers to the questions marketplace owners ask most.',
 			'multivendorx'
@@ -63,7 +63,7 @@ const LEARN: HelpLink[] = [
 	},
 	{
 		icon: 'youtube',
-		title: __('Video tutorials', 'multivendorx'),
+		title: __('Video tutorials', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Watch setup, store management and payments explained on YouTube.',
 			'multivendorx'
@@ -72,7 +72,7 @@ const LEARN: HelpLink[] = [
 	},
 	{
 		icon: 'tools',
-		title: __('Setup wizard', 'multivendorx'),
+		title: __('Setup wizard', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Walk through the main choices again, one screen at a time.',
 			'multivendorx'
@@ -81,7 +81,7 @@ const LEARN: HelpLink[] = [
 	},
 	{
 		icon: 'global-community',
-		title: __('Developer community', 'multivendorx'),
+		title: __('Developer community', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Talk to our team and other builders on Discord.',
 			'multivendorx'
@@ -90,8 +90,8 @@ const LEARN: HelpLink[] = [
 	},
 	{
 		icon: 'user-circle',
-		title: __('Facebook group', 'multivendorx'),
-		desc: __('Share tips with other marketplace owners.', 'multivendorx'),
+		title: __('Facebook group', 'dc-woocommerce-multi-vendor'),
+		desc: __('Share tips with other marketplace owners.', 'dc-woocommerce-multi-vendor'),
 		link: FACEBOOK_URL,
 	},
 ];
@@ -100,7 +100,7 @@ const LEARN: HelpLink[] = [
 const TROUBLESHOOT: HelpLink[] = [
 	{
 		icon: 'module',
-		title: __('Check which modules are on', 'multivendorx'),
+		title: __('Check which modules are on', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'A feature and its settings only appear once its module is switched on.',
 			'multivendorx'
@@ -109,7 +109,7 @@ const TROUBLESHOOT: HelpLink[] = [
 	},
 	{
 		icon: 'wholesale',
-		title: __('Review store permissions', 'multivendorx'),
+		title: __('Review store permissions', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'A store missing a menu or an action is often a capability its role doesn’t have.',
 			'multivendorx'
@@ -118,7 +118,7 @@ const TROUBLESHOOT: HelpLink[] = [
 	},
 	{
 		icon: 'report',
-		title: __('Check the log', 'multivendorx'),
+		title: __('Check the log', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Errors MultiVendorX recorded. Attach them when you contact support.',
 			'multivendorx'
@@ -131,7 +131,7 @@ const TROUBLESHOOT: HelpLink[] = [
 const CONTACT: HelpLink[] = [
 	{
 		icon: 'customer-support',
-		title: __('Support forum', 'multivendorx'),
+		title: __('Support forum', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Ask our team and get an answer in the forum.',
 			'multivendorx'
@@ -140,7 +140,7 @@ const CONTACT: HelpLink[] = [
 	},
 	{
 		icon: 'live-chat',
-		title: __('Live chat', 'multivendorx'),
+		title: __('Live chat', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Chat with our team for setup and troubleshooting help.',
 			'multivendorx'
@@ -149,7 +149,7 @@ const CONTACT: HelpLink[] = [
 	},
 	{
 		icon: 'wordpress',
-		title: __('WordPress.org forum', 'multivendorx'),
+		title: __('WordPress.org forum', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Ask in the free plugin’s public support forum.',
 			'multivendorx'
@@ -158,7 +158,7 @@ const CONTACT: HelpLink[] = [
 	},
 	{
 		icon: 'preview',
-		title: __('Expert consultation', 'multivendorx'),
+		title: __('Expert consultation', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Book our marketplace specialists for setup advice or a custom feature.',
 			'multivendorx'
@@ -167,7 +167,7 @@ const CONTACT: HelpLink[] = [
 	},
 	{
 		icon: 'global-community',
-		title: __('Community', 'multivendorx'),
+		title: __('Community', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'See how other marketplace owners set things up.',
 			'multivendorx'
@@ -225,7 +225,7 @@ const LinkRow = ({ item }: { item: HelpLink }) => (
 			/>
 			{isExternal(item.link) && (
 				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'multivendorx')}
+					{__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
 				</span>
 			)}
 		</a>
@@ -285,7 +285,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 
 		if (plugins.some((plugin) => plugin.plugin?.includes(slug))) {
 			NoticeManager.add({
-				title: __('Redirecting...', 'multivendorx'),
+				title: __('Redirecting...', 'dc-woocommerce-multi-vendor'),
 				message: __(
 					'Plugin already installed. Redirecting to activate...',
 					'multivendorx'
@@ -314,10 +314,10 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			})
 			.catch(() => {
 				NoticeManager.add({
-					title: __('Error!', 'multivendorx'),
+					title: __('Error!', 'dc-woocommerce-multi-vendor'),
 					message: sprintf(
 						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'multivendorx'),
+						__('Could not install "%s".', 'dc-woocommerce-multi-vendor'),
 						slug
 					),
 					type: 'error',
@@ -329,7 +329,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 
 	const proCard = isPro ? null : (
 		<CardComponent
-			title={__('Do more with MultiVendorX Pro', 'multivendorx')}
+			title={__('Do more with MultiVendorX Pro', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Memberships, verified stores, bookings and subscriptions, in the admin you already use.',
 				'multivendorx'
@@ -337,14 +337,14 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			className="mvx-dash-pro"
 			action={
 				<span className="mvx-dash-pro-cta">
-					<span>{__('Starting at $299/year', 'multivendorx')}</span>
+					<span>{__('Starting at $299/year', 'dc-woocommerce-multi-vendor')}</span>
 					<button
 						type="button"
 						className="admin-btn btn-purple-bg"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
-						{__('Upgrade to Pro', 'multivendorx')}
+						{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
 					</button>
 				</span>
 			}
@@ -374,7 +374,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 		<CardComponent
 			id="multivendorx-help-support"
 			className="mvx-dash-help"
-			title={__('Help & resources', 'multivendorx')}
+			title={__('Help & resources', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Learn MultiVendorX, check the usual causes when something is missing, or ask us.',
 				'multivendorx'
@@ -382,7 +382,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 		>
 			<div className="mvx-dash-help-groups">
 				<section>
-					<h3>{__('Learn', 'multivendorx')}</h3>
+					<h3>{__('Learn', 'dc-woocommerce-multi-vendor')}</h3>
 					<ul className="mvx-dash-list">
 						{LEARN.map((item) => (
 							<LinkRow key={item.title} item={item} />
@@ -390,7 +390,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 					</ul>
 				</section>
 				<section>
-					<h3>{__('Troubleshoot first', 'multivendorx')}</h3>
+					<h3>{__('Troubleshoot first', 'dc-woocommerce-multi-vendor')}</h3>
 					<ul className="mvx-dash-list">
 						{TROUBLESHOOT.map((item) => (
 							<LinkRow key={item.title} item={item} />
@@ -398,7 +398,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 					</ul>
 				</section>
 				<section>
-					<h3>{__('Talk to our team', 'multivendorx')}</h3>
+					<h3>{__('Talk to our team', 'dc-woocommerce-multi-vendor')}</h3>
 					<ul className="mvx-dash-list">
 						{CONTACT.map((item) => (
 							<LinkRow key={item.title} item={item} />
@@ -411,8 +411,8 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 
 	const teamCard = (
 		<CardComponent
-			title={__('More from the MultiVendorX team', 'multivendorx')}
-			desc={__('Free plugins for your WooCommerce store', 'multivendorx')}
+			title={__('More from the MultiVendorX team', 'dc-woocommerce-multi-vendor')}
+			desc={__('Free plugins for your WooCommerce store', 'dc-woocommerce-multi-vendor')}
 		>
 			<ul className="mvx-dash-list">
 				{COMPANION_PLUGINS.map((companion) => {
@@ -433,8 +433,8 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 										className={`mvx-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
 									>
 										{isActive
-											? __('Active', 'multivendorx')
-											: __('Free', 'multivendorx')}
+											? __('Active', 'dc-woocommerce-multi-vendor')
+											: __('Free', 'dc-woocommerce-multi-vendor')}
 									</span>
 								</strong>
 								<span>{companion.desc}</span>
@@ -448,7 +448,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 								>
 									{sprintf(
 										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'multivendorx'),
+										__('Get %s Pro', 'dc-woocommerce-multi-vendor'),
 										companion.name
 									)}
 									<span className="screen-reader-text">
@@ -468,8 +468,8 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 									}
 								>
 									{isBusy
-										? __('Installing…', 'multivendorx')
-										: __('Install', 'multivendorx')}
+										? __('Installing…', 'dc-woocommerce-multi-vendor')
+										: __('Install', 'dc-woocommerce-multi-vendor')}
 								</button>
 							)}
 						</li>
@@ -483,7 +483,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 	// under Settings → Modules.
 	const modulesCard = (
 		<CardComponent
-			title={__('Modules', 'multivendorx')}
+			title={__('Modules', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Switch the features your marketplace uses on and off.',
 				'multivendorx'
@@ -493,7 +493,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 					className="mvx-insights-more"
 					href="#&tab=settings&subtab=modules"
 				>
-					{__('View all', 'multivendorx')}
+					{__('View all', 'dc-woocommerce-multi-vendor')}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
 				</a>
 			}

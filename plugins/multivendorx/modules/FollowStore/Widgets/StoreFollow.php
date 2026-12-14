@@ -39,7 +39,7 @@ class StoreFollow extends Widget_Button {
      * @return string Widget title.
      */
     public function get_title() {
-        return __( 'Store Follow Button', 'multivendorx' );
+        return __( 'Store Follow Button', 'dc-woocommerce-multi-vendor' );
     }
 
     /**
@@ -111,8 +111,8 @@ class StoreFollow extends Widget_Button {
         : array();
 
 		$follow_status = in_array( $store_id, $store_lists, true )
-        ? __( 'Unfollow', 'multivendorx' )
-        : __( 'Follow', 'multivendorx' );
+        ? __( 'Unfollow', 'dc-woocommerce-multi-vendor' )
+        : __( 'Follow', 'dc-woocommerce-multi-vendor' );
 
 		// Follower count.
 		$follower_count = ! empty( $store['followerCount'] )
@@ -138,7 +138,7 @@ class StoreFollow extends Widget_Button {
             echo esc_html(
                 sprintf(
                     /* translators: %d: Number of followers. */
-                    _n( '%d Follower', '%d Followers', $follower_count, 'multivendorx' ),
+                    _n( '%d Follower', '%d Followers', $follower_count, 'dc-woocommerce-multi-vendor' ),
                     $follower_count
                 )
             );

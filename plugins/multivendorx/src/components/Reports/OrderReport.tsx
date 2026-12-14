@@ -47,7 +47,7 @@ const OrderReport: React.FC = () => {
 
 	const headers = {
 		order_title: {
-			label: __('Order', 'multivendorx'),
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -56,12 +56,12 @@ const OrderReport: React.FC = () => {
 			width: '70%',
 		},
 		commission_total: {
-			label: __('Commission', 'multivendorx'),
+			label: __('Commission', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'currency',
 		},
 		total: {
-			label: __('Amount', 'multivendorx'),
+			label: __('Amount', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'currency',
 		},
@@ -70,12 +70,12 @@ const OrderReport: React.FC = () => {
 	// The table folds these fields into one info column, so the CSV
 	// export lists its columns explicitly instead of reusing `headers`.
 	const csvHeaders = {
-		id: { label: __('Order', 'multivendorx') },
-		store_name: { label: __('Store', 'multivendorx') },
-		total: { label: __('Amount', 'multivendorx') },
-		commission_total: { label: __('Commission', 'multivendorx') },
-		date_created: { label: __('Date', 'multivendorx') },
-		status: { label: __('Status', 'multivendorx') },
+		id: { label: __('Order', 'dc-woocommerce-multi-vendor') },
+		store_name: { label: __('Store', 'dc-woocommerce-multi-vendor') },
+		total: { label: __('Amount', 'dc-woocommerce-multi-vendor') },
+		commission_total: { label: __('Commission', 'dc-woocommerce-multi-vendor') },
+		date_created: { label: __('Date', 'dc-woocommerce-multi-vendor') },
+		status: { label: __('Status', 'dc-woocommerce-multi-vendor') },
 	};
 
 	const infoRows = rows.map((row: any) => ({
@@ -85,7 +85,7 @@ const OrderReport: React.FC = () => {
 		info_link: getUrl(row.id, 'order'),
 		info_descriptions: [
 			{
-				label: __('Store', 'multivendorx'),
+				label: __('Store', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: (
 					<a
@@ -97,7 +97,7 @@ const OrderReport: React.FC = () => {
 				),
 			},
 			{
-				label: __('Date', 'multivendorx'),
+				label: __('Date', 'dc-woocommerce-multi-vendor'),
 				icon: 'calendar',
 				value: formatDate(row.date_created) || '—',
 			},
@@ -113,13 +113,13 @@ const OrderReport: React.FC = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'multivendorx'),
+			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -147,7 +147,7 @@ const OrderReport: React.FC = () => {
 	};
 	const buttonActions = [
 		{
-			label: __('Download CSV', 'multivendorx'),
+			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
 			onClickWithQuery: downloadCSVByQuery,
 		},

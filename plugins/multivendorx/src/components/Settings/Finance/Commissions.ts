@@ -22,7 +22,7 @@ const gatewayFields = gatewayList.flatMap((gateway) => [
 	{
 		key: `${gateway.value}_percentage`,
 		type: 'number',
-		postText: __('%', 'multivendorx'),
+		postText: __('%', 'dc-woocommerce-multi-vendor'),
 		size: 8,
 	},
 	{
@@ -41,7 +41,7 @@ const nestedFields = [
 		beforeElement: {
 			type: 'preposttext',
 			textType: 'pre',
-			preText: __('Default', 'multivendorx'),
+			preText: __('Default', 'dc-woocommerce-multi-vendor'),
 		},
 		afterElement: {
 			type: 'preposttext',
@@ -52,7 +52,7 @@ const nestedFields = [
 	{
 		key: 'default_percentage',
 		type: 'number',
-		postText: __('%', 'multivendorx'),
+		postText: __('%', 'dc-woocommerce-multi-vendor'),
 		size: 8,
 	},
 	{
@@ -66,7 +66,7 @@ const nestedFields = [
 export default {
 	id: 'commissions',
 	priority: 1,
-	headerTitle: __('Commissions', 'multivendorx'),
+	headerTitle: __('Commissions', 'dc-woocommerce-multi-vendor'),
 	settingTitle: __(
 		'Commission share from the seller’s product/listing',
 		'multivendorx'
@@ -84,7 +84,7 @@ export default {
 			key: 'section',
 			type: 'section',
 			icon: 'commission',
-			title: __('Marketplace commission', 'multivendorx'),
+			title: __('Marketplace commission', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How much the marketplace keeps from each sale, and how it is worked out.',
 				'multivendorx'
@@ -103,7 +103,7 @@ export default {
 		{
 			key: 'commission_type',
 			type: 'choice-toggle',
-			label: __('Marketplace commission', 'multivendorx'),
+			label: __('Marketplace commission', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Decide how the system should calculate the marketplace commission.',
 				'multivendorx'
@@ -115,12 +115,12 @@ export default {
 			options: [
 				{
 					key: 'store_order',
-					label: __('Store order based', 'multivendorx'),
+					label: __('Store order based', 'dc-woocommerce-multi-vendor'),
 					value: 'store_order',
 				},
 				{
 					key: 'per_item',
-					label: __('Per item based', 'multivendorx'),
+					label: __('Per item based', 'dc-woocommerce-multi-vendor'),
 					value: 'per_item',
 				},
 			],
@@ -128,23 +128,23 @@ export default {
 		{
 			key: 'commission_per_store_order',
 			type: 'nested',
-			label: __('Commission value', 'multivendorx'),
+			label: __('Commission value', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Set your default commission rate that will apply to all orders. You can choose between a fixed amount ($) or a percentage (%) of the order value. Additionally, you can create advanced commission rules below to automatically adjust rates based on specific conditions like product/listing price, quantity, or total order value.',
 				'multivendorx'
 			),
-			addButtonLabel: __('Add New', 'multivendorx'),
-			deleteButtonLabel: __('Remove', 'multivendorx'),
+			addButtonLabel: __('Add New', 'dc-woocommerce-multi-vendor'),
+			deleteButtonLabel: __('Remove', 'dc-woocommerce-multi-vendor'),
 			nestedFields: [
 				{
 					key: 'rule_type',
 					type: 'choice-toggle',
-					label: __('If', 'multivendorx'),
+					label: __('If', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'price',
 							value: 'price',
-							label: __('Product/listing price', 'multivendorx'),
+							label: __('Product/listing price', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							key: 'quantity',
@@ -157,7 +157,7 @@ export default {
 						{
 							key: 'order_value',
 							value: 'order_value',
-							label: __('Order value', 'multivendorx'),
+							label: __('Order value', 'dc-woocommerce-multi-vendor'),
 						},
 					],
 					skipFirstRow: true,
@@ -165,17 +165,17 @@ export default {
 				{
 					key: 'rule',
 					type: 'choice-toggle',
-					label: __('is', 'multivendorx'),
+					label: __('is', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'rule1',
 							value: 'less_than',
-							label: __('up to', 'multivendorx'),
+							label: __('up to', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							key: 'rule2',
 							value: 'more_than',
-							label: __('more than', 'multivendorx'),
+							label: __('more than', 'dc-woocommerce-multi-vendor'),
 						},
 					],
 					skipFirstRow: true,
@@ -237,19 +237,19 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('Fixed', 'multivendorx'),
+						preText: __('Fixed', 'dc-woocommerce-multi-vendor'),
 					},
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
-						postText: __('+', 'multivendorx'),
+						postText: __('+', 'dc-woocommerce-multi-vendor'),
 					},
 				},
 				{
 					key: 'commission_percentage',
 					type: 'number',
 					size: 8,
-					postText: __('%', 'multivendorx'),
+					postText: __('%', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					afterElement: {
@@ -269,7 +269,7 @@ export default {
 		{
 			key: 'commission_per_item',
 			type: 'nested',
-			label: __('Commission value', 'multivendorx'),
+			label: __('Commission value', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			desc: __(
 				'Set global commission rates that apply to each individual item quantity. Commission will be calculated by multiplying the rate with the total number of items across all products/listing in the order.',
@@ -284,18 +284,18 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('Fixed', 'multivendorx'),
+						preText: __('Fixed', 'dc-woocommerce-multi-vendor'),
 					},
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
-						postText: __('+', 'multivendorx'),
+						postText: __('+', 'dc-woocommerce-multi-vendor'),
 					},
 				},
 				{
 					key: 'commission_percentage',
 					type: 'number',
-					postText: __('%', 'multivendorx'),
+					postText: __('%', 'dc-woocommerce-multi-vendor'),
 					size: 8,
 				},
 			],
@@ -321,7 +321,7 @@ export default {
 		{
 			key: 'give_tax',
 			type: 'choice-toggle',
-			label: __('Tax distribution options', 'multivendorx'),
+			label: __('Tax distribution options', 'dc-woocommerce-multi-vendor'),
 			wooCheck: 'taxes_enabled',
 			wooLink:
 				'page=wc-settings&tab=general#taxes_and_coupons_options-description',
@@ -336,17 +336,17 @@ export default {
 			options: [
 				{
 					key: 'no_tax',
-					label: __('Marketplace share', 'multivendorx'),
+					label: __('Marketplace share', 'dc-woocommerce-multi-vendor'),
 					value: 'no_tax',
 				},
 				{
 					key: 'full_tax',
-					label: __('Store share', 'multivendorx'),
+					label: __('Store share', 'dc-woocommerce-multi-vendor'),
 					value: 'full_tax',
 				},
 				{
 					key: 'commision_based_tax',
-					label: __('Commission based tax', 'multivendorx'),
+					label: __('Commission based tax', 'dc-woocommerce-multi-vendor'),
 					value: 'commision_based_tax',
 				},
 			],
@@ -365,7 +365,7 @@ export default {
 		},
 		{
 			key: 'taxable',
-			label: __('Charge tax on shipping cost', 'multivendorx'),
+			label: __('Charge tax on shipping cost', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Shipping charges will be treated as taxable items during checkout. Otherwise shipping costs will be tax-free.',
 				'multivendorx'
@@ -384,7 +384,7 @@ export default {
 			key: 'separator_content_fees_deducted_from_store_earnings',
 			type: 'section',
 			icon: 'wallet',
-			title: __('Fees deducted from store earnings', 'multivendorx'),
+			title: __('Fees deducted from store earnings', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Determine which fees to deduct from the store earning.',
 				'multivendorx'
@@ -393,7 +393,7 @@ export default {
 		{
 			key: 'marketplace_fees',
 			type: 'nested',
-			label: __('Marketplace fees', 'multivendorx'),
+			label: __('Marketplace fees', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			proSetting: true,
 			settingDescription: __(
@@ -428,7 +428,7 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('Charge a fixed', 'multivendorx'),
+						preText: __('Charge a fixed', 'dc-woocommerce-multi-vendor'),
 					},
 					afterElement: {
 						type: 'preposttext',
@@ -440,12 +440,12 @@ export default {
 					key: 'commission_percentage',
 					type: 'number',
 					size: 8,
-					postText: __('%', 'multivendorx'),
+					postText: __('%', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					key: 'rule',
 					type: 'choice-toggle',
-					label: __('to be', 'multivendorx'),
+					label: __('to be', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'customer',
@@ -466,7 +466,7 @@ export default {
 		{
 			key: 'facilitator_fees',
 			type: 'nested',
-			label: __('Facilitator fees', 'multivendorx'),
+			label: __('Facilitator fees', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			proSetting: true,
 			settingDescription: __(
@@ -488,12 +488,12 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('fixed', 'multivendorx'),
+						preText: __('fixed', 'dc-woocommerce-multi-vendor'),
 					},
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
-						postText: __('+', 'multivendorx'),
+						postText: __('+', 'dc-woocommerce-multi-vendor'),
 					},
 				},
 				{
@@ -508,7 +508,7 @@ export default {
 		{
 			key: 'gateway_fees',
 			type: 'nested',
-			label: __('Gateway fees', 'multivendorx'),
+			label: __('Gateway fees', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set up gateway fees to recover the transaction costs charged by your payment provider. These fees are deducted from the store’s commission so your earnings remain unaffected.',
 				'multivendorx'

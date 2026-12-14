@@ -42,7 +42,7 @@ const Compliance = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'product-compliance',
-				headerTitle: __('Product Compliance', 'multivendorx'),
+				headerTitle: __('Product Compliance', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'tools',
 			},
@@ -51,7 +51,7 @@ const Compliance = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'tax-compliance',
-				headerTitle: __('Tax Compliance ', 'multivendorx'),
+				headerTitle: __('Tax Compliance ', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'tools',
 			},
@@ -60,7 +60,7 @@ const Compliance = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'my-products',
-				headerTitle: __('My Products ', 'multivendorx'),
+				headerTitle: __('My Products ', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'announcement',
 			},
@@ -69,7 +69,7 @@ const Compliance = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'store-verification',
-				headerTitle: __('Store Verification', 'multivendorx'),
+				headerTitle: __('Store Verification', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'announcement',
 			},
@@ -78,7 +78,7 @@ const Compliance = (React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'legal-compliance',
-				headerTitle: __('Legal Compliance', 'multivendorx'),
+				headerTitle: __('Legal Compliance', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'announcement',
 			},
@@ -87,20 +87,20 @@ const Compliance = (React.FC = () => {
 	const overviewData = [
 		{
 			id: 'total_order_amount',
-			label: __('Total Products', 'multivendorx'),
+			label: __('Total Products', 'dc-woocommerce-multi-vendor'),
 			count: 24,
 			icon: 'order',
 		},
 		{
 			id: 'facilitator_fee',
-			label: __('Issues Found', 'multivendorx'),
+			label: __('Issues Found', 'dc-woocommerce-multi-vendor'),
 			count: 5,
 			icon: 'facilitator',
 			module: 'facilitator',
 		},
 		{
 			id: 'gateway_fee',
-			label: __('Compliant', 'multivendorx'),
+			label: __('Compliant', 'dc-woocommerce-multi-vendor'),
 			count: 20,
 			icon: 'credit-card',
 			condition: false,
@@ -151,22 +151,22 @@ const Compliance = (React.FC = () => {
 					options: [
 						{
 							key: 'general',
-							label: __('General marketplace', 'multivendorx'),
+							label: __('General marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'general',
 						},
 						{
 							key: 'product',
-							label: __('Product marketplace', 'multivendorx'),
+							label: __('Product marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'product',
 						},
 						{
 							key: 'rental',
-							label: __('Rental marketplace', 'multivendorx'),
+							label: __('Rental marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'rental',
 						},
 						{
 							key: 'auction',
-							label: __('Auction marketplace', 'multivendorx'),
+							label: __('Auction marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'auction',
 						},
 						{
@@ -179,12 +179,12 @@ const Compliance = (React.FC = () => {
 						},
 						{
 							key: 'service',
-							label: __('Service marketplace', 'multivendorx'),
+							label: __('Service marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'service',
 						},
 						{
 							key: 'mixed',
-							label: __('Mixed marketplace', 'multivendorx'),
+							label: __('Mixed marketplace', 'dc-woocommerce-multi-vendor'),
 							value: 'mixed',
 						},
 					],
@@ -193,25 +193,25 @@ const Compliance = (React.FC = () => {
 		},
 		{
 			id: 'store_setup',
-			label: __('Configure Your Store', 'multivendorx'),
+			label: __('Configure Your Store', 'dc-woocommerce-multi-vendor'),
 			icon: 'storefront',
-			desc: __('How stores sell on your marketplace.', 'multivendorx'),
+			desc: __('How stores sell on your marketplace.', 'dc-woocommerce-multi-vendor'),
 			formFields: [
 				{
 					key: 'approve_store',
 					type: 'choice-toggle',
 
-					label: __('Store registration approval', 'multivendorx'),
+					label: __('Store registration approval', 'dc-woocommerce-multi-vendor'),
 
 					options: [
 						{
 							key: 'manually',
-							label: __('Manual', 'multivendorx'),
+							label: __('Manual', 'dc-woocommerce-multi-vendor'),
 							value: 'manually',
 						},
 						{
 							key: 'automatically',
-							label: __('Automatic', 'multivendorx'),
+							label: __('Automatic', 'dc-woocommerce-multi-vendor'),
 							value: 'automatically',
 						},
 					],
@@ -233,24 +233,24 @@ const Compliance = (React.FC = () => {
 				{
 					key: 'commission_type',
 					type: 'choice-toggle',
-					label: __('How commission is calculated', 'multivendorx'),
+					label: __('How commission is calculated', 'dc-woocommerce-multi-vendor'),
 					settingDescription: __(
 						'Choose how marketplace commission is applied.',
 						'multivendorx'
 					),
 					desc: `<ul>
-                                <li>${__('Store order based - Calculated on the full order amount of each store.', 'multivendorx')}</li>
-                                <li>${__('Per item based - Applied to each product in the order.', 'multivendorx')}</li>
+                                <li>${__('Store order based - Calculated on the full order amount of each store.', 'dc-woocommerce-multi-vendor')}</li>
+                                <li>${__('Per item based - Applied to each product in the order.', 'dc-woocommerce-multi-vendor')}</li>
                                 </ul>`,
 					options: [
 						{
 							key: 'store_order',
-							label: __('Store order based', 'multivendorx'),
+							label: __('Store order based', 'dc-woocommerce-multi-vendor'),
 							value: 'store_order',
 						},
 						{
 							key: 'per_item',
-							label: __('Per item based', 'multivendorx'),
+							label: __('Per item based', 'dc-woocommerce-multi-vendor'),
 							value: 'per_item',
 						},
 					],
@@ -259,7 +259,7 @@ const Compliance = (React.FC = () => {
 		},
 		{
 			id: 'more_settings',
-			label: __('Want to configure more settings?', 'multivendorx'),
+			label: __('Want to configure more settings?', 'dc-woocommerce-multi-vendor'),
 			icon: 'storefront',
 			desc: __(
 				"You're all set with the basics! Use the quick links below to fine-tune your marketplace now — or come back later anytime.",
@@ -269,7 +269,7 @@ const Compliance = (React.FC = () => {
 				{
 					key: 'commission_settings',
 					type: 'button',
-					name: __('Setup', 'multivendorx'),
+					name: __('Setup', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Adjust commission rules and payout behavior.',
 						'multivendorx'
@@ -304,7 +304,7 @@ const Compliance = (React.FC = () => {
 									'multivendorx'
 								)}
 								titleIcon="product"
-								// desc={__('Each product listing must have at least one clear image and an accurate description matching the actual item being sold.', 'multivendorx')}
+								// desc={__('Each product listing must have at least one clear image and an accurate description matching the actual item being sold.', 'dc-woocommerce-multi-vendor')}
 								action={
 									<>
 										<span className="admin-badge red">
@@ -414,7 +414,7 @@ const Compliance = (React.FC = () => {
 								action={
 									<>
 										<span className="admin-badge yellow">
-											{__('Not Uploaded', 'multivendorx')}
+											{__('Not Uploaded', 'dc-woocommerce-multi-vendor')}
 										</span>
 									</>
 								}
@@ -658,7 +658,7 @@ const Compliance = (React.FC = () => {
 								action={
 									<>
 										<span className="admin-badge blue">
-											{__('Under Review', 'multivendorx')}
+											{__('Under Review', 'dc-woocommerce-multi-vendor')}
 										</span>
 									</>
 								}
@@ -780,7 +780,7 @@ const Compliance = (React.FC = () => {
 								icon: item.icon,
 								iconClass: `admin-color${idx + 2}`,
 								number: item.count,
-								text: __(item.label, 'multivendorx'),
+								text: __(item.label, 'dc-woocommerce-multi-vendor'),
 							}))}
 						/>
 						<NoticeComponent
@@ -854,7 +854,7 @@ const Compliance = (React.FC = () => {
 											tags: (
 												<>
 													{/* <span className="admin-badge green">
-                                                        {__('Under Review', 'multivendorx')}
+                                                        {__('Under Review', 'dc-woocommerce-multi-vendor')}
                                                     </span> */}
 													<ButtonInput
 														buttons={[
@@ -883,7 +883,7 @@ const Compliance = (React.FC = () => {
 											tags: (
 												<>
 													{/* <span className="admin-badge green">
-                                                        {__('Under Review', 'multivendorx')}
+                                                        {__('Under Review', 'dc-woocommerce-multi-vendor')}
                                                     </span> */}
 													<ButtonInput
 														buttons={[

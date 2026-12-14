@@ -80,7 +80,7 @@ export const Announcements: React.FC = () => {
 				const stores = response.data || [];
 
 				const options: StoreOption[] = [
-					{ value: 0, label: __('All Stores', 'multivendorx') },
+					{ value: 0, label: __('All Stores', 'dc-woocommerce-multi-vendor') },
 					...stores.map((store: Store) => ({
 						value: store.id,
 						label: store.store_name,
@@ -90,7 +90,7 @@ export const Announcements: React.FC = () => {
 				setStoreOptions(options);
 			})
 			.catch(() => {
-				setError(__('Failed to load stores', 'multivendorx'));
+				setError(__('Failed to load stores', 'dc-woocommerce-multi-vendor'));
 			});
 	};
 
@@ -135,11 +135,11 @@ export const Announcements: React.FC = () => {
 		const errors: { [key: string]: string } = {};
 
 		if (!formData.title.trim()) {
-			errors.title = __('Title is required', 'multivendorx');
+			errors.title = __('Title is required', 'dc-woocommerce-multi-vendor');
 		}
 
 		if (!formData.content.trim()) {
-			errors.content = __('Content is required', 'multivendorx');
+			errors.content = __('Content is required', 'dc-woocommerce-multi-vendor');
 		}
 
 		if (!formData.stores || formData.stores.length === 0) {
@@ -199,7 +199,7 @@ export const Announcements: React.FC = () => {
 			})
 			.catch((err) => {
 				console.error('Bulk action failed:', err);
-				setError(__('Failed to perform bulk action.', 'multivendorx'));
+				setError(__('Failed to perform bulk action.', 'dc-woocommerce-multi-vendor'));
 			});
 	};
 
@@ -267,7 +267,7 @@ export const Announcements: React.FC = () => {
 					setEditId(null);
 					doRefreshTableData({});
 				} else {
-					setError(__('Failed to save announcement', 'multivendorx'));
+					setError(__('Failed to save announcement', 'dc-woocommerce-multi-vendor'));
 				}
 
 				// cleanup on success
@@ -275,7 +275,7 @@ export const Announcements: React.FC = () => {
 			})
 			.catch((err) => {
 				console.error('Failed to save announcement', err);
-				setError(__('Failed to save announcement', 'multivendorx'));
+				setError(__('Failed to save announcement', 'dc-woocommerce-multi-vendor'));
 
 				// cleanup on error
 				setSubmitting(false);
@@ -283,14 +283,14 @@ export const Announcements: React.FC = () => {
 	};
 
 	const bulkActions = [
-		{ label: __('Published', 'multivendorx'), value: 'publish' },
-		{ label: __('Pending', 'multivendorx'), value: 'pending' },
-		{ label: __('Delete', 'multivendorx'), value: 'delete' },
+		{ label: __('Published', 'dc-woocommerce-multi-vendor'), value: 'publish' },
+		{ label: __('Pending', 'dc-woocommerce-multi-vendor'), value: 'pending' },
+		{ label: __('Delete', 'dc-woocommerce-multi-vendor'), value: 'delete' },
 	];
 
 	const headers = {
 		title: {
-			label: __('Title', 'multivendorx'),
+			label: __('Title', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -298,15 +298,15 @@ export const Announcements: React.FC = () => {
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Edit', 'multivendorx'),
+					label: __('Edit', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row) => handleEdit(row.id),
 				},
 				{
-					label: __('Delete', 'multivendorx'),
+					label: __('Delete', 'dc-woocommerce-multi-vendor'),
 					icon: 'delete',
 					onClick: (row) => {
 						setSelectedAn({ id: row.id });
@@ -329,7 +329,7 @@ export const Announcements: React.FC = () => {
 				value: truncateChars(row.content, 30) || '—',
 			},
 			{
-				label: __('Recipients', 'multivendorx'),
+				label: __('Recipients', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: row.store_name || '—',
 			},
@@ -376,26 +376,26 @@ export const Announcements: React.FC = () => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'publish',
-						label: __('Published', 'multivendorx'),
+						label: __('Published', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-publish']) ||
 							0,
 					},
 					{
 						value: 'pending',
-						label: __('Pending', 'multivendorx'),
+						label: __('Pending', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-pending']) ||
 							0,
 					},
 					{
 						value: 'draft',
-						label: __('Draft', 'multivendorx'),
+						label: __('Draft', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-draft']) || 0,
 					},
@@ -406,7 +406,7 @@ export const Announcements: React.FC = () => {
 			})
 			.catch((error) => {
 				console.error('Failed to fetch announcements', error);
-				setError(__('Failed to load announcements', 'multivendorx'));
+				setError(__('Failed to load announcements', 'dc-woocommerce-multi-vendor'));
 				setRows([]);
 				setTotalRows(0);
 				setIsLoading(false);
@@ -416,13 +416,13 @@ export const Announcements: React.FC = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'multivendorx'),
+			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: storeOptions,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -444,7 +444,7 @@ export const Announcements: React.FC = () => {
 			>
 				<Popup
 					confirmMode
-					title={__('Are you sure', 'multivendorx')}
+					title={__('Are you sure', 'dc-woocommerce-multi-vendor')}
 					confirmMessage={
 						selectedAn
 							? __(
@@ -453,8 +453,8 @@ export const Announcements: React.FC = () => {
 								)
 							: ''
 					}
-					confirmYesText={__('Delete', 'multivendorx')}
-					confirmNoText={__('Cancel', 'multivendorx')}
+					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);
@@ -468,10 +468,10 @@ export const Announcements: React.FC = () => {
 					'Central hub for managing marketplace announcements. Review past updates and create new ones to keep stores informed.',
 					'multivendorx'
 				)}
-				headerTitle={__('Announcements', 'multivendorx')}
+				headerTitle={__('Announcements', 'dc-woocommerce-multi-vendor')}
 				buttons={[
 					{
-						label: __('Add New', 'multivendorx'),
+						label: __('Add New', 'dc-woocommerce-multi-vendor'),
 						icon: 'plus',
 						onClick: () => {
 							setValidationErrors({});
@@ -489,8 +489,8 @@ export const Announcements: React.FC = () => {
 				header={{
 					icon: 'announcement',
 					title: editId
-						? __('Edit Announcement', 'multivendorx')
-						: __('Add Announcement', 'multivendorx'),
+						? __('Edit Announcement', 'dc-woocommerce-multi-vendor')
+						: __('Add Announcement', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Publish important news, updates, or alerts that appear directly in store dashboards, ensuring sellers never miss critical information.',
 						'multivendorx'
@@ -501,13 +501,13 @@ export const Announcements: React.FC = () => {
 						buttons={[
 							{
 								icon: 'close',
-								text: __('Cancel', 'multivendorx'),
+								text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 								color: 'red',
 								onClick: handleCloseForm,
 							},
 							{
 								icon: 'save',
-								text: __('Save', 'multivendorx'),
+								text: __('Save', 'dc-woocommerce-multi-vendor'),
 								onClick: () => handleSubmit(),
 							},
 						]}
@@ -516,7 +516,7 @@ export const Announcements: React.FC = () => {
 			>
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Title', 'multivendorx')}
+						label={__('Title', 'dc-woocommerce-multi-vendor')}
 						htmlFor="title"
 					>
 						<TextInput
@@ -532,7 +532,7 @@ export const Announcements: React.FC = () => {
 						/>
 					</FormGroupComponent>
 					<FormGroupComponent
-						label={__('Announcement message', 'multivendorx')}
+						label={__('Announcement message', 'dc-woocommerce-multi-vendor')}
 						htmlFor="content"
 					>
 						<TextAreaInput
@@ -554,7 +554,7 @@ export const Announcements: React.FC = () => {
 						/>
 					</FormGroupComponent>
 					<FormGroupComponent
-						label={__('Stores', 'multivendorx')}
+						label={__('Stores', 'dc-woocommerce-multi-vendor')}
 						htmlFor="stores"
 					>
 						<SelectInput
@@ -606,7 +606,7 @@ export const Announcements: React.FC = () => {
 						/>
 					</FormGroupComponent>
 					<FormGroupComponent
-						label={__('Status', 'multivendorx')}
+						label={__('Status', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Select the status of the announcement.',
 							'multivendorx'
@@ -618,17 +618,17 @@ export const Announcements: React.FC = () => {
 								{
 									key: 'publish',
 									value: 'publish',
-									label: __('Published', 'multivendorx'),
+									label: __('Published', 'dc-woocommerce-multi-vendor'),
 								},
 								{
 									key: 'pending',
 									value: 'pending',
-									label: __('Pending', 'multivendorx'),
+									label: __('Pending', 'dc-woocommerce-multi-vendor'),
 								},
 								{
 									key: 'draft',
 									value: 'draft',
-									label: __('Draft', 'multivendorx'),
+									label: __('Draft', 'dc-woocommerce-multi-vendor'),
 								},
 							]}
 							value={formData.status}
@@ -644,7 +644,7 @@ export const Announcements: React.FC = () => {
 				<ColumnComponent>
 					<ListGate
 						feature={{
-							title: __('Announcements', 'multivendorx'),
+							title: __('Announcements', 'dc-woocommerce-multi-vendor'),
 							description: '',
 							icon: 'announcement',
 						}}
@@ -670,16 +670,16 @@ export const Announcements: React.FC = () => {
 											'Published',
 											'multivendorx'
 										),
-										pending: __('Pending', 'multivendorx'),
-										draft: __('Draft', 'multivendorx'),
+										pending: __('Pending', 'dc-woocommerce-multi-vendor'),
+										draft: __('Draft', 'dc-woocommerce-multi-vendor'),
 									},
-									__('All', 'multivendorx')
+									__('All', 'dc-woocommerce-multi-vendor')
 								)}
 							/>
 						}
 						isEmpty={hasNoRecords}
 						empty={{
-							heading: __('No announcements yet', 'multivendorx'),
+							heading: __('No announcements yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Send news and updates to every store, or just a few. They read them on their store dashboard.',
 								'multivendorx'

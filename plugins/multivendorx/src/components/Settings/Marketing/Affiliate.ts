@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'affiliate',
 	priority: 4,
-	headerTitle: __('Affiliate', 'multivendorx'),
+	headerTitle: __('Affiliate', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Decide whose share will be reduced when paying affiliate commissions. The payout can either be deducted from the admin’s commission or from the store’s earnings.',
 		'multivendorx'
@@ -19,7 +19,7 @@ export default {
 		{
 			key: 'affiliate_commission',
 			type: 'choice-toggle',
-			label: __('Who pays affiliate commissions', 'multivendorx'),
+			label: __('Who pays affiliate commissions', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Select who is responsible for paying affiliate referral commissions:<strong> <br> Example setup:</strong><br>' +
 					'Total product/listing price = $1,000<br>' +
@@ -43,12 +43,12 @@ export default {
 			options: [
 				{
 					key: 'admin',
-					label: __('Admin', 'multivendorx'),
+					label: __('Admin', 'dc-woocommerce-multi-vendor'),
 					value: 'admin',
 				},
 				{
 					key: 'store',
-					label: __('Store', 'multivendorx'),
+					label: __('Store', 'dc-woocommerce-multi-vendor'),
 					value: 'store',
 				},
 			],

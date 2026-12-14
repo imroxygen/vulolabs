@@ -84,10 +84,10 @@ const MarketplaceProductList: React.FC<MarketplaceProductListProps> = ({
 	return (
 		<>
 			{loading ? (
-				<p>{__('Loading products...', 'multivendorx')}</p>
+				<p>{__('Loading products...', 'dc-woocommerce-multi-vendor')}</p>
 			) : (
 				<>
-					<h3>{__('Products', 'multivendorx')}</h3>
+					<h3>{__('Products', 'dc-woocommerce-multi-vendor')}</h3>
 					<div className="woocommerce">
 						{isWidget && (
 							<ul className="product_list_widget">

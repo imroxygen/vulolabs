@@ -89,7 +89,7 @@ class Commissions extends \WP_REST_Controller {
 
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             if ( is_wp_error( $error ) ) {
                 MultiVendorX()->logger->log( $error );
@@ -107,7 +107,7 @@ class Commissions extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this store\'s commissions.', 'multivendorx' ),
+                    __( 'You are not allowed to view this store\'s commissions.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -263,7 +263,7 @@ class Commissions extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -277,7 +277,7 @@ class Commissions extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -292,7 +292,7 @@ class Commissions extends \WP_REST_Controller {
             if ( ! $commission ) {
                 return new \WP_Error(
                     'rest_not_found',
-                    __( 'Commission not found.', 'multivendorx' ),
+                    __( 'Commission not found.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -300,7 +300,7 @@ class Commissions extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $commission['store_id'] ?? 0 ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this commission.', 'multivendorx' ),
+                    __( 'You are not allowed to view this commission.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -313,7 +313,7 @@ class Commissions extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -328,7 +328,7 @@ class Commissions extends \WP_REST_Controller {
     public function update_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -345,7 +345,7 @@ class Commissions extends \WP_REST_Controller {
                 if ( ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
                     return new \WP_Error(
                         'rest_forbidden',
-                        __( 'You are not allowed to regenerate commissions.', 'multivendorx' ),
+                        __( 'You are not allowed to regenerate commissions.', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 403 )
                     );
                 }
@@ -359,7 +359,7 @@ class Commissions extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
     /**

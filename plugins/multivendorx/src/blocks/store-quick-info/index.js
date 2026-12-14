@@ -46,14 +46,14 @@ registerBlockType('multivendorx/store-quick-info', {
 							</div>
 							<div className="store-info">
 								<h3 className="store-name">
-									{__('Store1', 'multivendorx')}
+									{__('Store1', 'dc-woocommerce-multi-vendor')}
 								</h3>
 								<p className="store-email">
-									{__('store@test.com', 'multivendorx')}
+									{__('store@test.com', 'dc-woocommerce-multi-vendor')}
 								</p>
 								<div className="store-rating">
 									<span className="stars">
-										{__('★★★★★', 'multivendorx')}
+										{__('★★★★★', 'dc-woocommerce-multi-vendor')}
 									</span>
 									<span className="rating-number">4.8</span>
 								</div>
@@ -63,19 +63,19 @@ registerBlockType('multivendorx/store-quick-info', {
 								<div className="stat-item">
 									<div className="stat-number">5</div>
 									<div className="stat-label">
-										{__('Products', 'multivendorx')}
+										{__('Products', 'dc-woocommerce-multi-vendor')}
 									</div>
 								</div>
 								<div className="stat-item">
 									<div className="stat-number">4.8</div>
 									<div className="stat-label">
-										{__('Rating', 'multivendorx')}
+										{__('Rating', 'dc-woocommerce-multi-vendor')}
 									</div>
 								</div>
 								<div className="stat-item">
 									<div className="stat-number">127</div>
 									<div className="stat-label">
-										{__('Sales', 'multivendorx')}
+										{__('Sales', 'dc-woocommerce-multi-vendor')}
 									</div>
 								</div>
 							</div>

@@ -7,7 +7,7 @@ import { __ } from '@wordpress/i18n';
 export const PRO_FEATURES = [
 	{
 		icon: 'commission',
-		title: __('Membership rewards & commission', 'multivendorx'),
+		title: __('Membership rewards & commission', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Charge stores a monthly or yearly fee to sell on your marketplace: predictable revenue every month.',
 			'multivendorx'
@@ -15,7 +15,7 @@ export const PRO_FEATURES = [
 	},
 	{
 		icon: 'verification3',
-		title: __('Verified stores only', 'multivendorx'),
+		title: __('Verified stores only', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Screen stores with document verification and approval, so buyers trust your marketplace from day one.',
 			'multivendorx'
@@ -23,7 +23,7 @@ export const PRO_FEATURES = [
 	},
 	{
 		icon: 'marketplace',
-		title: __('Diversified marketplace', 'multivendorx'),
+		title: __('Diversified marketplace', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Bookings, subscriptions and auctions alongside simple products.',
 			'multivendorx'
@@ -31,7 +31,7 @@ export const PRO_FEATURES = [
 	},
 	{
 		icon: 'vacation',
-		title: __('Vacation mode for stores', 'multivendorx'),
+		title: __('Vacation mode for stores', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Stores pause for a while and buyers are told automatically.',
 			'multivendorx'
@@ -39,7 +39,7 @@ export const PRO_FEATURES = [
 	},
 	{
 		icon: 'store-inventory',
-		title: __('Never run out of stock', 'multivendorx'),
+		title: __('Never run out of stock', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Inventory tracking with low-stock alerts keeps stores ready and buyers happy.',
 			'multivendorx'
@@ -47,7 +47,7 @@ export const PRO_FEATURES = [
 	},
 	{
 		icon: 'notification',
-		title: __('Autopilot notifications', 'multivendorx'),
+		title: __('Autopilot notifications', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Emails and alerts for every order, refund and payout, so everyone stays in the loop.',
 			'multivendorx'

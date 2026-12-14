@@ -54,8 +54,8 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Success', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Success', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -66,7 +66,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent row>
-				<CardComponent title={__('Store policy', 'multivendorx')} titleIcon="store-policy" desc="Define the policies that guide your store operations and customer experience.">
+				<CardComponent title={__('Store policy', 'dc-woocommerce-multi-vendor')} titleIcon="store-policy" desc="Define the policies that guide your store operations and customer experience.">
 					<FormGroupWrapperComponent>
 						<TextAreaInput
 							name="store_policy"
@@ -83,7 +83,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 						/>
 					</FormGroupWrapperComponent>
 				</CardComponent>
-				<CardComponent title={__('Shipping policy', 'multivendorx')} titleIcon="shipping" desc="Explain shipping methods, delivery timelines, and charges.">
+				<CardComponent title={__('Shipping policy', 'dc-woocommerce-multi-vendor')} titleIcon="shipping" desc="Explain shipping methods, delivery timelines, and charges.">
 					<FormGroupWrapperComponent>
 						<TextAreaInput
 							name="shipping_policy"
@@ -102,7 +102,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 				</CardComponent>
 			</ColumnComponent>
 			<ColumnComponent row>
-				<CardComponent title={__('Refund policy', 'multivendorx')} titleIcon="store-policy" desc="Outline refund eligibility, conditions, and processing timelines.">
+				<CardComponent title={__('Refund policy', 'dc-woocommerce-multi-vendor')} titleIcon="store-policy" desc="Outline refund eligibility, conditions, and processing timelines.">
 					<FormGroupWrapperComponent>
 						<TextAreaInput
 							name="refund_policy"

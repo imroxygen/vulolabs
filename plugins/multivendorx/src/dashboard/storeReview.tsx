@@ -72,7 +72,7 @@ const StoreReview: React.FC = () => {
 			setSelectedReview(null);
 			setReplyText('');
 		} catch {
-			alert(__('Failed to save reply', 'multivendorx'));
+			alert(__('Failed to save reply', 'dc-woocommerce-multi-vendor'));
 		} finally {
 			// setSaving(false);
 		}
@@ -91,24 +91,24 @@ const StoreReview: React.FC = () => {
 				}
 			})
 			.catch(() => {
-				alert(__('Failed to fetch review data', 'multivendorx'));
+				alert(__('Failed to fetch review data', 'dc-woocommerce-multi-vendor'));
 			});
 	};
 
 	const headers = {
 		review_title: {
-			label: __('Review', 'multivendorx'),
+			label: __('Review', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 		action: {
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			type: 'action',
 			actions: [
 				{
-					label: __('Reply / Edit', 'multivendorx'),
+					label: __('Reply / Edit', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row) => fetchReviewById(row.id),
 				},
@@ -139,20 +139,20 @@ const StoreReview: React.FC = () => {
 	const filters = [
 		{
 			key: 'rating',
-			label: __('Select Rating', 'multivendorx'),
+			label: __('Select Rating', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: [
-				{ label: __('All', 'multivendorx'), value: '' },
-				{ label: __('5 Stars & Up', 'multivendorx'), value: '5' },
-				{ label: __('4 Stars & Up', 'multivendorx'), value: '4' },
-				{ label: __('3 Stars & Up', 'multivendorx'), value: '3' },
-				{ label: __('2 Stars & Up', 'multivendorx'), value: '2' },
-				{ label: __('1 Stars & Up', 'multivendorx'), value: '1' },
+				{ label: __('All', 'dc-woocommerce-multi-vendor'), value: '' },
+				{ label: __('5 Stars & Up', 'dc-woocommerce-multi-vendor'), value: '5' },
+				{ label: __('4 Stars & Up', 'dc-woocommerce-multi-vendor'), value: '4' },
+				{ label: __('3 Stars & Up', 'dc-woocommerce-multi-vendor'), value: '3' },
+				{ label: __('2 Stars & Up', 'dc-woocommerce-multi-vendor'), value: '2' },
+				{ label: __('1 Stars & Up', 'dc-woocommerce-multi-vendor'), value: '1' },
 			],
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -195,26 +195,26 @@ const StoreReview: React.FC = () => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'approved',
-						label: __('Approved', 'multivendorx'),
+						label: __('Approved', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-approved']) ||
 							0,
 					},
 					{
 						value: 'pending',
-						label: __('Pending', 'multivendorx'),
+						label: __('Pending', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-pending']) ||
 							0,
 					},
 					{
 						value: 'rejected',
-						label: __('Rejected', 'multivendorx'),
+						label: __('Rejected', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-rejected']) ||
 							0,
@@ -234,7 +234,7 @@ const StoreReview: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Store Review', 'multivendorx')}
+				headerTitle={__('Store Review', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'See all customer reviews and ratings submitted for your store in one centralized list.',
 					'multivendorx'
@@ -263,7 +263,7 @@ const StoreReview: React.FC = () => {
 					className="popup-drawer"
 					header={{
 						icon: 'store-review',
-						title: `${__('Reply to Review', 'multivendorx')} – ${selectedReview?.store_name}`,
+						title: `${__('Reply to Review', 'dc-woocommerce-multi-vendor')} – ${selectedReview?.store_name}`,
 						description: __(
 							'View customer reviews and respond to feedback to build trust with shoppers.',
 							'multivendorx'
@@ -274,13 +274,13 @@ const StoreReview: React.FC = () => {
 							buttons={[
 								{
 									icon: 'close',
-									text: __('Cancel', 'multivendorx'),
+									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 									color: 'red',
 									onClick: () => setSelectedReview(null),
 								},
 								{
 									icon: 'save',
-									text: __('Save', 'multivendorx'),
+									text: __('Save', 'dc-woocommerce-multi-vendor'),
 									onClick: handleSaveReply,
 								},
 							]}

@@ -273,21 +273,21 @@ const AddProduct = () => {
 				/>
 			)}
 			<NavigatorHeaderComponent
-				headerTitle={__('Add Product', 'multivendorx')}
+				headerTitle={__('Add Product', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Enter your product details - name, price, stock, and image & publish.',
 					'multivendorx'
 				)}
 				buttons={applyFilters('multivendorx_product_button', [
 					{
-						label: __('View', 'multivendorx'),
+						label: __('View', 'dc-woocommerce-multi-vendor'),
 						icon: 'eye',
 						color: 'border-purple',
 						onClick: () =>
 							window.open(product?.permalink, '_blank'),
 					},
 					{
-						label: __('Save', 'multivendorx'),
+						label: __('Save', 'dc-woocommerce-multi-vendor'),
 						icon: 'save',
 						onClick: () => createProduct(),
 					},
@@ -322,7 +322,7 @@ const AddProduct = () => {
 					</CardComponent>
 					<div className='sticky-card-wrapper'>
 						<CardComponent
-							title={__('Recommended', 'multivendorx')}
+							title={__('Recommended', 'dc-woocommerce-multi-vendor')}
 							titleIcon="section"
 							desc="Sell a single product with its own price and inventory."
 							toggle={true}
@@ -341,10 +341,10 @@ const AddProduct = () => {
 										</div>
 										<div className="details">
 											<div className="title">
-												{__('Product Name', 'multivendorx')}
+												{__('Product Name', 'dc-woocommerce-multi-vendor')}
 											</div>
 											<div className="des">
-												{__('A clear, descriptive title that helps customers find your product', 'multivendorx')}
+												{__('A clear, descriptive title that helps customers find your product', 'dc-woocommerce-multi-vendor')}
 											</div>
 										</div>
 									</li>
@@ -360,10 +360,10 @@ const AddProduct = () => {
 												</div>
 												<div className="details">
 													<div className="title">
-														{__('Price', 'multivendorx')}
+														{__('Price', 'dc-woocommerce-multi-vendor')}
 													</div>
 													<div className="des">
-														{__('Set competitive prices including any sale or discount options', 'multivendorx')}
+														{__('Set competitive prices including any sale or discount options', 'dc-woocommerce-multi-vendor')}
 													</div>
 												</div>
 											</li>
@@ -378,10 +378,10 @@ const AddProduct = () => {
 												</div>
 												<div className="details">
 													<div className="title">
-														{__('Stock', 'multivendorx')}
+														{__('Stock', 'dc-woocommerce-multi-vendor')}
 													</div>
 													<div className="des">
-														{__('A clear, descriptive title that helps customers find your product', 'multivendorx')}
+														{__('A clear, descriptive title that helps customers find your product', 'dc-woocommerce-multi-vendor')}
 													</div>
 												</div>
 											</li>
@@ -395,10 +395,10 @@ const AddProduct = () => {
 										</div>
 										<div className="details">
 											<div className="title">
-												{__('Product Images', 'multivendorx')}
+												{__('Product Images', 'dc-woocommerce-multi-vendor')}
 											</div>
 											<div className="des">
-												{__('High-quality photos showing your product from multiple angles', 'multivendorx')}
+												{__('High-quality photos showing your product from multiple angles', 'dc-woocommerce-multi-vendor')}
 											</div>
 										</div>
 									</li>
@@ -412,9 +412,9 @@ const AddProduct = () => {
 											<span></span>
 										</div>
 										<div className="details">
-											<div className="title">{__('Category', 'multivendorx')}</div>
+											<div className="title">{__('Category', 'dc-woocommerce-multi-vendor')}</div>
 											<div className="des">
-												{__('Organize your product to help customers browse your store', 'multivendorx')}
+												{__('Organize your product to help customers browse your store', 'dc-woocommerce-multi-vendor')}
 											</div>
 										</div>
 									</li>
@@ -428,9 +428,9 @@ const AddProduct = () => {
 											<span></span>
 										</div>
 										<div className="details">
-											<div className="title">{__('Policies', 'multivendorx')}</div>
+											<div className="title">{__('Policies', 'dc-woocommerce-multi-vendor')}</div>
 											<div className="des">
-												{__('A clear, descriptive title that helps customers find your product', 'multivendorx')}
+												{__('A clear, descriptive title that helps customers find your product', 'dc-woocommerce-multi-vendor')}
 											</div>
 										</div>
 									</li>
@@ -466,7 +466,7 @@ const AddProduct = () => {
 						// 	buttons={[
 						// 		{
 						// 			icon: 'plus',
-						// 			text: __('Appeal Decision', 'multivendorx'),
+						// 			text: __('Appeal Decision', 'dc-woocommerce-multi-vendor'),
 						// 			color: 'purple',
 						// 			onClick: () => setAppeal(true),
 						// 		},
@@ -475,7 +475,7 @@ const AddProduct = () => {
 						>
 							<NoticeComponent
 								type="error"
-								title={__('Admin Note', 'multivendorx')}
+								title={__('Admin Note', 'dc-woocommerce-multi-vendor')}
 								displayPosition="inline-notice"
 								message={rejectNote}
 							/>
@@ -495,7 +495,7 @@ const AddProduct = () => {
 						<FormGroupWrapperComponent>
 							<div className="form-group  ai-form">
 								<label className="settings-form-label">
-									{__('Product name', 'multivendorx')}
+									{__('Product name', 'dc-woocommerce-multi-vendor')}
 									{applyFilters(
 										'multivendorx_product_field_suggestions',
 										null,
@@ -633,7 +633,7 @@ const AddProduct = () => {
 								buttons={[
 									{
 										icon: 'close',
-										text: __('Cancel', 'multivendorx'),
+										text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 										color: 'red',
 										onClick: () => setAppeal(false),
 									},
@@ -678,7 +678,7 @@ const AddProduct = () => {
 									<>
 										<FormGroupComponent
 											row
-											label={__('Regular price', 'multivendorx')}
+											label={__('Regular price', 'dc-woocommerce-multi-vendor')}
 										>
 											<TextInput
 												size="10rem"
@@ -692,7 +692,7 @@ const AddProduct = () => {
 
 										<FormGroupComponent
 											row
-											label={__('Sale price', 'multivendorx')}
+											label={__('Sale price', 'dc-woocommerce-multi-vendor')}
 										>
 											<TextInput
 												size="10rem"
@@ -780,7 +780,7 @@ const AddProduct = () => {
 
 					{modules.includes('wpml') && (
 						<CardComponent
-							title={__('Translations', 'multivendorx')}
+							title={__('Translations', 'dc-woocommerce-multi-vendor')}
 							titleIcon="global-community"
 							desc="Translate your store content to reach customers in multiple languages."
 							iconName="translate"
@@ -823,13 +823,13 @@ const AddProduct = () => {
 					)}
 
 					<CardComponent
-						title={__('Upload image', 'multivendorx')}
+						title={__('Upload image', 'dc-woocommerce-multi-vendor')}
 						titleIcon="image"
 						desc="Upload images to showcase your products or store."
 					>
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Features Image', 'multivendorx')}
+								label={__('Features Image', 'dc-woocommerce-multi-vendor')}
 							>
 								<FileInput
 									imageSrc={featuredImage?.thumbnail || ''}
@@ -867,11 +867,11 @@ const AddProduct = () => {
 								true,
 								{ product }
 							) && (
-									<FormGroupComponent label={__('Product gallery', 'multivendorx')}>
+									<FormGroupComponent label={__('Product gallery', 'dc-woocommerce-multi-vendor')}>
 										<FileInput
 											imageSrc={galleryImages.map((img) => img.thumbnail)}
 											multiple={true}
-											openUploader={__('Add Gallery Image', 'multivendorx')}
+											openUploader={__('Add Gallery Image', 'dc-woocommerce-multi-vendor')}
 											onChange={(val) => {
 												if (!val) {
 													setGalleryImages([]);

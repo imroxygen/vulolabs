@@ -32,9 +32,9 @@ addFilter(
 			module: 'marketplace-refund',
 			content: {
 				id: 'refund-requests',
-				headerTitle: __('Refunds', 'multivendorx'),
-				headerDescription: __('Need your decision', 'multivendorx'),
-				settingTitle: __('Refund tracker', 'multivendorx'),
+				headerTitle: __('Refunds', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Need your decision', 'dc-woocommerce-multi-vendor'),
+				settingTitle: __('Refund tracker', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Monitor refund trends and stay informed on returns.',
 					'multivendorx'

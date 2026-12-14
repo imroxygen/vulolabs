@@ -33,8 +33,8 @@ jQuery(document).ready(function ($) {
 				btn
 					.text(
 						isFollowing
-							? __('Unfollow', 'multivendorx')
-							: __('Follow', 'multivendorx')
+							? __('Unfollow', 'dc-woocommerce-multi-vendor')
+							: __('Follow', 'dc-woocommerce-multi-vendor')
 					)
 					.show();
 
@@ -43,8 +43,8 @@ jQuery(document).ready(function ($) {
 				 */
 				var label =
 					count === 1
-						? __('Follower', 'multivendorx')
-						: __('Followers', 'multivendorx');
+						? __('Follower', 'dc-woocommerce-multi-vendor')
+						: __('Followers', 'dc-woocommerce-multi-vendor');
 
 				$('#followers-count-' + store_id).text(count + ' ' + label);
 			},
@@ -91,8 +91,8 @@ jQuery(document).ready(function ($) {
 				 */
 				btn.text(
 					isFollowing
-						? __('Unfollow', 'multivendorx')
-						: __('Follow', 'multivendorx')
+						? __('Unfollow', 'dc-woocommerce-multi-vendor')
+						: __('Follow', 'dc-woocommerce-multi-vendor')
 				);
 
 				/**
@@ -100,8 +100,8 @@ jQuery(document).ready(function ($) {
 				 */
 				var label =
 					count === 1
-						? __('Follower', 'multivendorx')
-						: __('Followers', 'multivendorx');
+						? __('Follower', 'dc-woocommerce-multi-vendor')
+						: __('Followers', 'dc-woocommerce-multi-vendor');
 
 				$('#followers-count-' + store_id).text(count + ' ' + label);
 

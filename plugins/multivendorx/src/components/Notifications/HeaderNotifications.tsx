@@ -70,7 +70,7 @@ const NotificationTabContent: React.FC<{
 	if (items.length === 0) {
 		return (
 			<ModuleGuardComponent
-				title={__('No notifications', 'multivendorx')}
+				title={__('No notifications', 'dc-woocommerce-multi-vendor')}
 			/>
 		);
 	}

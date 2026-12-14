@@ -48,11 +48,11 @@ class Cron {
     public function custom_schedules_for_migration( $schedules ) {
         $schedules['every_5_minutes'] = array(
             'interval' => 5 * 60,
-            'display'  => __( 'Every 5 Minutes', 'multivendorx' ),
+            'display'  => __( 'Every 5 Minutes', 'dc-woocommerce-multi-vendor' ),
         );
         $schedules['every_minute']    = array(
             'interval' => 60, // in seconds
-            'display'  => __( 'Every minute', 'multivendorx' ),
+            'display'  => __( 'Every minute', 'dc-woocommerce-multi-vendor' ),
         );
         return $schedules;
     }

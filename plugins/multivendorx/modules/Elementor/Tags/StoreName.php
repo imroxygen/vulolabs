@@ -36,7 +36,7 @@ class StoreName extends Tag {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Name', 'multivendorx' );
+		return __( 'Store Name', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**

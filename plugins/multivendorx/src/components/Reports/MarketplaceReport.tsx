@@ -152,14 +152,14 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 				const overviewData = [
 					{
 						id: 'total_order_amount',
-						label: __('Total Order Amount', 'multivendorx'),
+						label: __('Total Order Amount', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.total_order_amount),
 						formatted: formatCurrency(data.total_order_amount),
 						icon: 'order',
 					},
 					{
 						id: 'facilitator_fee',
-						label: __('Facilitator Fee', 'multivendorx'),
+						label: __('Facilitator Fee', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.facilitator_fee),
 						formatted: formatCurrency(data.facilitator_fee),
 						icon: 'facilitator',
@@ -167,7 +167,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 					},
 					{
 						id: 'gateway_fee',
-						label: __('Gateway Fee', 'multivendorx'),
+						label: __('Gateway Fee', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.gateway_fee),
 						formatted: formatCurrency(data.gateway_fee),
 						icon: 'credit-card',
@@ -175,7 +175,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 					},
 					{
 						id: 'shipping_amount',
-						label: __('Shipping Amount', 'multivendorx'),
+						label: __('Shipping Amount', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.shipping_amount),
 						formatted: formatCurrency(data.shipping_amount),
 						icon: 'shipping',
@@ -183,7 +183,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 					},
 					{
 						id: 'tax_amount',
-						label: __('Tax Amount', 'multivendorx'),
+						label: __('Tax Amount', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.tax_amount),
 						formatted: formatCurrency(data.tax_amount),
 						icon: 'tax-compliance',
@@ -191,7 +191,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 					},
 					{
 						id: 'shipping_tax_amount',
-						label: __('Shipping Tax Amount', 'multivendorx'),
+						label: __('Shipping Tax Amount', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.shipping_tax_amount),
 						formatted: formatCurrency(data.shipping_tax_amount),
 						icon: 'per-product-shipping',
@@ -199,14 +199,14 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 					},
 					{
 						id: 'commission_total',
-						label: __('Commission Total', 'multivendorx'),
+						label: __('Commission Total', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.commission_total),
 						formatted: formatCurrency(data.commission_total),
 						icon: 'commission',
 					},
 					{
 						id: 'commission_refunded',
-						label: __('Commission Refunded', 'multivendorx'),
+						label: __('Commission Refunded', 'dc-woocommerce-multi-vendor'),
 						count: Number(data.commission_refunded),
 						formatted: formatCurrency(data.commission_refunded),
 						icon: 'marketplace-refund',
@@ -221,63 +221,63 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 				const earningSummary = [
 					{
 						id: 'total_order_amount',
-						title: __('Total Order Amount', 'multivendorx'),
+						title: __('Total Order Amount', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.total_order_amount),
 					},
 					{
 						id: 'admin_earning',
-						title: __('Admin Net Earning', 'multivendorx'),
+						title: __('Admin Net Earning', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(adminEarning),
 					},
 					{
 						id: 'store_earning',
-						title: __('Store Net Earning', 'multivendorx'),
+						title: __('Store Net Earning', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(storeEarning),
 					},
 					{
 						id: 'facilitator_fee',
-						title: __('Facilitator Fee', 'multivendorx'),
+						title: __('Facilitator Fee', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.facilitator_fee),
 						module: 'facilitator',
 					},
 					{
 						id: 'gateway_fee',
-						title: __('Gateway Fee', 'multivendorx'),
+						title: __('Gateway Fee', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.gateway_fee),
 						condition: false,
 					},
 					{
 						id: 'shipping_amount',
-						title: __('Shipping Amount', 'multivendorx'),
+						title: __('Shipping Amount', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.shipping_amount),
 						module: 'store-shipping',
 					},
 					{
 						id: 'tax_amount',
-						title: __('Tax Amount', 'multivendorx'),
+						title: __('Tax Amount', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.tax_amount),
 						module: 'store-shipping',
 					},
 					{
 						id: 'shipping_tax_amount',
-						title: __('Shipping Tax Amount', 'multivendorx'),
+						title: __('Shipping Tax Amount', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.shipping_tax_amount),
 						module: 'store-shipping',
 					},
 					{
 						id: 'commission_total',
-						title: __('Commission Total', 'multivendorx'),
+						title: __('Commission Total', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.commission_total),
 					},
 					{
 						id: 'commission_refunded',
-						title: __('Commission Refunded', 'multivendorx'),
+						title: __('Commission Refunded', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(data.commission_refunded),
 						module: 'marketplace-refund',
 					},
 					{
 						id: 'grand_total',
-						title: __('Grand Total', 'multivendorx'),
+						title: __('Grand Total', 'dc-woocommerce-multi-vendor'),
 						price: formatCurrency(adminEarning + storeEarning),
 					},
 				].filter(
@@ -288,15 +288,15 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 
 				const pieChartData = [
 					{
-						name: __('Admin Net Earning', 'multivendorx'),
+						name: __('Admin Net Earning', 'dc-woocommerce-multi-vendor'),
 						value: adminEarning,
 					},
 					{
-						name: __('Store Net Earning', 'multivendorx'),
+						name: __('Store Net Earning', 'dc-woocommerce-multi-vendor'),
 						value: storeEarning,
 					},
 					{
-						name: __('Commission Refunded', 'multivendorx'),
+						name: __('Commission Refunded', 'dc-woocommerce-multi-vendor'),
 						value: data.commission_refunded,
 					},
 				];
@@ -404,13 +404,13 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 									format={formatCurrency}
 								/>
 							),
-							text: __(item.label, 'multivendorx'),
+							text: __(item.label, 'dc-woocommerce-multi-vendor'),
 						}))}
 					/>
 				</ColumnComponent>
 
 				<ColumnComponent fullHeight row>
-					<CardComponent title={__('Revenue breakdown', 'multivendorx')} titleIcon="revenue" desc="Track marketplace earnings, commissions, shipping, and taxes at a glance.">
+					<CardComponent title={__('Revenue breakdown', 'dc-woocommerce-multi-vendor')} titleIcon="revenue" desc="Track marketplace earnings, commissions, shipping, and taxes at a glance.">
 						{earningSummary.map((product) => (
 							<InformationItemComponent
 								key={product.id}
@@ -420,7 +420,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 							/>
 						))}
 					</CardComponent>
-					<CardComponent title={__('Earnings distribution', 'multivendorx')} titleIcon="revenue" desc="Compare admin earnings, store earnings, and refunded commissions.">
+					<CardComponent title={__('Earnings distribution', 'dc-woocommerce-multi-vendor')} titleIcon="revenue" desc="Compare admin earnings, store earnings, and refunded commissions.">
 						<ResponsiveContainer width="100%" height={400}>
 							<PieChart>
 								<Pie
@@ -473,7 +473,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 
 				{/* Keep categories and brands */}
 				<ColumnComponent fullHeight row>
-					<CardComponent title={__('Top Selling Coupons', 'multivendorx')} titleIcon="coupon" desc="See which coupons drive the most orders and sales.">
+					<CardComponent title={__('Top Selling Coupons', 'dc-woocommerce-multi-vendor')} titleIcon="coupon" desc="See which coupons drive the most orders and sales.">
 						{topCoupons.length > 0 ? (
 							topCoupons.map((coupon: Coupon, index: number) => (
 								<InformationItemComponent
@@ -486,11 +486,11 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 									}}
 									descriptions={[
 										{
-											label: __('Used', 'multivendorx'),
-											value: `${coupon.usage_count} ${__('times', 'multivendorx')}`,
+											label: __('Used', 'dc-woocommerce-multi-vendor'),
+											value: `${coupon.usage_count} ${__('times', 'dc-woocommerce-multi-vendor')}`,
 										},
 										{
-											label: __('Store', 'multivendorx'),
+											label: __('Store', 'dc-woocommerce-multi-vendor'),
 											value: coupon.store_name,
 										},
 									]}
@@ -512,7 +512,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 							/>
 						)}
 					</CardComponent>
-					<CardComponent title={__('Top Customers', 'multivendorx')} titleIcon="customer-support" desc="Identify your highest-spending customers by orders and total spend.">
+					<CardComponent title={__('Top Customers', 'dc-woocommerce-multi-vendor')} titleIcon="customer-support" desc="Identify your highest-spending customers by orders and total spend.">
 						{topCustomers.length > 0 ? (
 							topCustomers.map(
 								(customer: Customer, index: number) => (
@@ -562,7 +562,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 							/>
 						)}
 					</CardComponent>
-					<CardComponent title={__('Top Stores', 'multivendorx')} titleIcon="storefront" desc="Compare store sales, commissions, and refunds to track performance.">
+					<CardComponent title={__('Top Stores', 'dc-woocommerce-multi-vendor')} titleIcon="storefront" desc="Compare store sales, commissions, and refunds to track performance.">
 						{topStores.length > 0 ? (
 							topStores.map((store: Store, index: number) => (
 								<>

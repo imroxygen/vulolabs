@@ -49,7 +49,7 @@ class Frontend {
         if ( $product ) {
             $store = Store::get_store( $product->get_id(), 'product' );
             if ( $store ) {
-                $title         = __( 'Store', 'multivendorx' );
+                $title         = __( 'Store', 'dc-woocommerce-multi-vendor' );
                 $tabs['store'] = array(
                     'title'    => $title,
                     'priority' => 20,
@@ -82,7 +82,7 @@ class Frontend {
             if ( ! empty( $details ) ) {
                 $sold_by_text = apply_filters(
                     'multivendorx_sold_by_text',
-                    __( 'Sold By', 'multivendorx' ),
+                    __( 'Sold By', 'dc-woocommerce-multi-vendor' ),
                     $product_id
                 );
 
@@ -105,7 +105,7 @@ class Frontend {
             $details = Util::show_store_info( ( $post->ID ) );
 
             if ( ! empty( $details ) ) {
-                $sold_by_text = apply_filters( 'multivendorx_sold_by_text', __( 'Sold By', 'multivendorx' ), $post->ID );
+                $sold_by_text = apply_filters( 'multivendorx_sold_by_text', __( 'Sold By', 'dc-woocommerce-multi-vendor' ), $post->ID );
 
                 echo '<a class="by-store-name-link" style="display:block;" target="_blank" href="'
                     . esc_url( MultiVendorX()->store->storeutil->get_store_url( $details['id'] ) ) . '">'

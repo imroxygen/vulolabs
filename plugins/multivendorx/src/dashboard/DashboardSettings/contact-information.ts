@@ -9,7 +9,7 @@ const settings =
 export default {
 	id: 'contact-information',
 	priority: 6,
-	headerTitle: __('Contact Information', 'multivendorx'),
+	headerTitle: __('Contact Information', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Add your store’s contact details so customers can reach you easily through phone, email.',
 		'multivendorx'
@@ -21,7 +21,7 @@ export default {
 			key: 'phone',
 			type: 'number',
 			size: 12,
-			label: __('Phone', 'multivendorx'),
+			label: __('Phone', 'dc-woocommerce-multi-vendor'),
 			beforeElement: {
 				type: 'select',
 				key: 'country_code',
@@ -33,7 +33,7 @@ export default {
 		// Email / Additional Email
 		{
 			type: 'email-input',
-			label: __('Email / Additional Email', 'multivendorx'),
+			label: __('Email / Additional Email', 'dc-woocommerce-multi-vendor'),
 			key: 'store_email',
 			readOnly: !settings.includes('store_contact'),
 		},

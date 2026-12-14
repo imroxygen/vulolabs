@@ -151,7 +151,7 @@ const PendingRefund: React.FC<object> = () => {
 
 	const headers = {
 		order_title: {
-			label: __('Order', 'multivendorx'),
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -159,19 +159,19 @@ const PendingRefund: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		refund_reason: {
-			label: __('Refund Reason', 'multivendorx'),
+			label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'text',
 		},
 		action: {
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => {
 				return (
 					<ButtonInput
 						buttons={[
 							{
 								icon: 'preview',
-								text: __('View Details', 'multivendorx'),
+								text: __('View Details', 'dc-woocommerce-multi-vendor'),
 								color: 'purple',
 								onClick: () => {
 									window.open(
@@ -182,7 +182,7 @@ const PendingRefund: React.FC<object> = () => {
 							},
 							{
 								icon: 'close',
-								text: __('Reject', 'multivendorx'),
+								text: __('Reject', 'dc-woocommerce-multi-vendor'),
 								color: 'red',
 								onClick: () => {
 									setViewOrder(row);
@@ -199,13 +199,13 @@ const PendingRefund: React.FC<object> = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'multivendorx'),
+			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -280,7 +280,7 @@ const PendingRefund: React.FC<object> = () => {
 		info_link: getUrl(row.id, 'order'),
 		info_descriptions: [
 			{
-				label: __('Store', 'multivendorx'),
+				label: __('Store', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: (
 					<a
@@ -294,12 +294,12 @@ const PendingRefund: React.FC<object> = () => {
 				),
 			},
 			{
-				label: __('Amount', 'multivendorx'),
+				label: __('Amount', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.total),
 			},
 			{
-				label: __('Commission', 'multivendorx'),
+				label: __('Commission', 'dc-woocommerce-multi-vendor'),
 				icon: 'commission',
 				value: formatCurrency(row.commission_amount),
 			},
@@ -327,7 +327,7 @@ const PendingRefund: React.FC<object> = () => {
 		<>
 			<ListGate
 				feature={{
-					title: __('Refund requests', 'multivendorx'),
+					title: __('Refund requests', 'dc-woocommerce-multi-vendor'),
 					description: '',
 					icon: 'marketplace-refund',
 				}}
@@ -351,7 +351,7 @@ const PendingRefund: React.FC<object> = () => {
 				}
 				isEmpty={hasNoRecords}
 				empty={{
-					heading: __('No refund requests', 'multivendorx'),
+					heading: __('No refund requests', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Customers ask for a refund from their order page. Each request waits here, with their reason, for you to review.',
 						'multivendorx'
@@ -362,7 +362,7 @@ const PendingRefund: React.FC<object> = () => {
 								className="mvx-locked-button"
 								href={'#&tab=settings&subtab=refunds'}
 							>
-								{__('Refund settings', 'multivendorx')}
+								{__('Refund settings', 'dc-woocommerce-multi-vendor')}
 							</a>
 						</>
 					),
@@ -399,7 +399,7 @@ const PendingRefund: React.FC<object> = () => {
 				height="80%"
 				header={{
 					icon: 'announcement',
-					title: __('Refund Request Details', 'multivendorx'),
+					title: __('Refund Request Details', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Review refund details before taking action.',
 						'multivendorx'
@@ -431,7 +431,7 @@ const PendingRefund: React.FC<object> = () => {
 							},
 							{
 								icon: 'save',
-								text: __('Reject', 'multivendorx'),
+								text: __('Reject', 'dc-woocommerce-multi-vendor'),
 								onClick: () => {
 									if (!viewOrder) {
 										return;
@@ -450,7 +450,7 @@ const PendingRefund: React.FC<object> = () => {
 				{viewOrder && (
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
-							label={__('Refund Reason', 'multivendorx')}
+							label={__('Refund Reason', 'dc-woocommerce-multi-vendor')}
 						>
 							<div className="refund-reason-box">
 								{getMetaValue(
@@ -461,7 +461,7 @@ const PendingRefund: React.FC<object> = () => {
 							</div>
 						</FormGroupComponent>
 						<FormGroupComponent
-							label={__('Additional Information', 'multivendorx')}
+							label={__('Additional Information', 'dc-woocommerce-multi-vendor')}
 						>
 							<div className="refund-additional-info">
 								{getMetaValue(
@@ -512,7 +512,7 @@ const PendingRefund: React.FC<object> = () => {
 							</FormGroupComponent>
 						)}
 						<FormGroupComponent
-							label={__('Reject Message', 'multivendorx')}
+							label={__('Reject Message', 'dc-woocommerce-multi-vendor')}
 							htmlFor="content"
 						>
 							<TextAreaInput

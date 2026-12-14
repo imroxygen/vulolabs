@@ -161,7 +161,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 	const popupColumns = {
 		name: {
-			label: __('Product', 'multivendorx'),
+			label: __('Product', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -175,27 +175,27 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 		info_link: getUrl(row.product_id, 'product') || '',
 		info_descriptions: [
 			{
-				label: __('SKU', 'multivendorx'),
+				label: __('SKU', 'dc-woocommerce-multi-vendor'),
 				icon: 'single-product',
 				value: row.sku || '—',
 			},
 			{
-				label: __('Cost', 'multivendorx'),
+				label: __('Cost', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.price),
 			},
 			{
-				label: __('Qty', 'multivendorx'),
+				label: __('Qty', 'dc-woocommerce-multi-vendor'),
 				icon: 'cart',
 				value: row.quantity ?? '—',
 			},
 			{
-				label: __('Total', 'multivendorx'),
+				label: __('Total', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.total),
 			},
 			{
-				label: __('Tax', 'multivendorx'),
+				label: __('Tax', 'dc-woocommerce-multi-vendor'),
 				icon: 'tax-compliance',
 				value: formatCurrency(row.total_tax),
 			},
@@ -204,7 +204,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 	const shippingColumns = {
 		method_title: {
-			label: __('Method', 'multivendorx'),
+			label: __('Method', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -216,12 +216,12 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 		info_icon: 'shipping',
 		info_descriptions: [
 			{
-				label: __('Amount', 'multivendorx'),
+				label: __('Amount', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.total),
 			},
 			{
-				label: __('Tax', 'multivendorx'),
+				label: __('Tax', 'dc-woocommerce-multi-vendor'),
 				icon: 'tax-compliance',
 				value: formatCurrency(row.total_tax),
 			},
@@ -237,7 +237,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 			className="popup-drawer"
 			header={{
 				icon: 'commission',
-				title: `${__('View Commission', 'multivendorx')}${commissionId ? ` #${commissionId}` : ''}`,
+				title: `${__('View Commission', 'dc-woocommerce-multi-vendor')}${commissionId ? ` #${commissionId}` : ''}`,
 				description: __(
 					'Details of this commission including stores, order breakdown, and notes.',
 					'multivendorx'
@@ -248,12 +248,12 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 				<ColumnComponent grid={6}>
 					<FormGroupWrapperComponent>
 						<SectionComponent
-							title={__('Order Overview', 'multivendorx')}
+							title={__('Order Overview', 'dc-woocommerce-multi-vendor')}
 						/>
 
 						<FormGroupComponent
 							row
-							label={__('Associated Order', 'multivendorx')}
+							label={__('Associated Order', 'dc-woocommerce-multi-vendor')}
 							className="space-between"
 						>
 							{commissionData?.order_id ? (
@@ -275,7 +275,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 						<FormGroupComponent
 							row
-							label={__('Order Status', 'multivendorx')}
+							label={__('Order Status', 'dc-woocommerce-multi-vendor')}
 							className="space-between"
 						>
 							<span
@@ -297,12 +297,12 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 				<ColumnComponent  grid={6}>
 					<FormGroupWrapperComponent>
 						<SectionComponent
-							title={__('Commission Overview', 'multivendorx')}
+							title={__('Commission Overview', 'dc-woocommerce-multi-vendor')}
 						/>
 
 						<FormGroupComponent
 							row
-							label={__('Commission Status', 'multivendorx')}
+							label={__('Commission Status', 'dc-woocommerce-multi-vendor')}
 							className="space-between"
 						>
 							<span
@@ -323,7 +323,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('Marketplace Commission', 'multivendorx')}
+							label={__('Marketplace Commission', 'dc-woocommerce-multi-vendor')}
 							className="space-between"
 						>
 							<b>{formatCurrency(
@@ -333,11 +333,11 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 							)}</b>
 						</FormGroupComponent>
 
-						<FormGroupComponent row label={__('Shipping', 'multivendorx')} className="space-between">
+						<FormGroupComponent row label={__('Shipping', 'dc-woocommerce-multi-vendor')} className="space-between">
 							<b>{formatCurrency(commissionData?.shipping_amount)}</b>
 						</FormGroupComponent>
 
-						<FormGroupComponent row label={__('Tax', 'multivendorx')} className="space-between">
+						<FormGroupComponent row label={__('Tax', 'dc-woocommerce-multi-vendor')} className="space-between">
 							<b>{formatCurrency(
 								Number(commissionData?.tax_amount || 0)
 							)}</b>
@@ -346,7 +346,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 						{commissionData?.marketplace_refunded > 0 && (
 							<FormGroupComponent
 								row
-								label={__('Commission refund', 'multivendorx')}
+								label={__('Commission refund', 'dc-woocommerce-multi-vendor')}
 								className="space-between"
 							>
 								<b>{formatCurrency(
@@ -355,17 +355,17 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 							</FormGroupComponent>
 						)}
 
-						<FormGroupComponent row label={__('Total', 'multivendorx')} className="space-between">
+						<FormGroupComponent row label={__('Total', 'dc-woocommerce-multi-vendor')} className="space-between">
 							<b>{formatCurrency(commissionData?.total_order_amount)}</b>
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
 				</ColumnComponent>
 				</ContainerComponent>
-			<SectionComponent title={__('Order Details', 'multivendorx')} />
+			<SectionComponent title={__('Order Details', 'dc-woocommerce-multi-vendor')} />
 			{storeData?.email && (
 				<div className="desc">
 					<i className="adminfont-mail"></i>
-					<b>{__('Email:', 'multivendorx')}</b>{' '}
+					<b>{__('Email:', 'dc-woocommerce-multi-vendor')}</b>{' '}
 					{storeData.email.split(/\s*[\n,]\s*/)[0]}
 				</div>
 			)}
@@ -389,7 +389,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 						headers={shippingColumns}
 						variant="transparent"
 						rows={shippingRows}
-						title={__('Shipping', 'multivendorx')}
+						title={__('Shipping', 'dc-woocommerce-multi-vendor')}
 						currency={{
 							currencySymbol:
 								appLocalizer.currency_symbol,

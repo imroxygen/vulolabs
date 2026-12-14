@@ -22,15 +22,15 @@ const StoreStatus: React.FC = () => {
 			type: 'heading',
 			content: {
 				id: 'activation_flow',
-				headerTitle: __('Activation flow','multivendorx'),
+				headerTitle: __('Activation flow','dc-woocommerce-multi-vendor'),
 			},
 		},
 		{
 			type: 'file',
 			content: {
 				id: 'pending',
-				headerTitle: __('Pending Approval','multivendorx'),
-				headerDescription:__('The store is awaiting approval. Sellers can log in to their dashboard but cannot configure settings, add products, or begin selling until approved.','multivendorx'),
+				headerTitle: __('Pending Approval','dc-woocommerce-multi-vendor'),
+				headerDescription:__('The store is awaiting approval. Sellers can log in to their dashboard but cannot configure settings, add products, or begin selling until approved.','dc-woocommerce-multi-vendor'),
 				headerIcon: 'in-progress',
 			},
 		},
@@ -38,8 +38,8 @@ const StoreStatus: React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'rejected',
-				headerTitle: __('Rejected','multivendorx'),
-				headerDescription: __('The store application has been rejected. Sellers can view the rejection reason and resubmit their application after addressing the issues.','multivendorx'),
+				headerTitle: __('Rejected','dc-woocommerce-multi-vendor'),
+				headerDescription: __('The store application has been rejected. Sellers can view the rejection reason and resubmit their application after addressing the issues.','dc-woocommerce-multi-vendor'),
 				headerIcon: 'rejected',
 			},
 		},
@@ -47,8 +47,8 @@ const StoreStatus: React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'permanently-rejected',
-				headerTitle: __('Permanently Rejected','multivendorx'),
-				headerDescription:__('The store application has been permanently rejected. Sellers can view their dashboard in read-only mode but cannot make changes or reapply without admin intervention.','multivendorx'),
+				headerTitle: __('Permanently Rejected','dc-woocommerce-multi-vendor'),
+				headerDescription:__('The store application has been permanently rejected. Sellers can view their dashboard in read-only mode but cannot make changes or reapply without admin intervention.','dc-woocommerce-multi-vendor'),
 				headerIcon: 'permanently-rejected',
 			},
 		},
@@ -56,15 +56,15 @@ const StoreStatus: React.FC = () => {
 			type: 'heading',
 			content: {
 				id: 'activation_flow',
-				headerTitle: __('Post-activation flow','multivendorx'),
+				headerTitle: __('Post-activation flow','dc-woocommerce-multi-vendor'),
 			},
 		},
 		{
 			type: 'file',
 			content: {
 				id: 'active',
-				headerTitle: __('Active','multivendorx'),
-				headerDescription:__('The store is active and fully operational. Stores have complete access to manage products, process orders, receive payouts, and configure all store settings.','multivendorx'),
+				headerTitle: __('Active','dc-woocommerce-multi-vendor'),
+				headerDescription:__('The store is active and fully operational. Stores have complete access to manage products, process orders, receive payouts, and configure all store settings.','dc-woocommerce-multi-vendor'),
 				headerIcon: 'verification10',
 			},
 		},
@@ -72,8 +72,8 @@ const StoreStatus: React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'under-review',
-				headerTitle: __('Under Review','multivendorx'),
-				headerDescription:__('The store is under review due to compliance concerns. Selling is paused, payouts are held, and new product uploads are restricted until the review is complete.','multivendorx'),
+				headerTitle: __('Under Review','dc-woocommerce-multi-vendor'),
+				headerDescription:__('The store is under review due to compliance concerns. Selling is paused, payouts are held, and new product uploads are restricted until the review is complete.','dc-woocommerce-multi-vendor'),
 				headerIcon: 'under-review',
 			},
 		},
@@ -81,8 +81,8 @@ const StoreStatus: React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'suspended',
-				headerTitle: __('Suspended','multivendorx'),
-				headerDescription:__('The store has been suspended due to policy violations. Products are hidden, payouts are frozen, and selling is disabled. Sellers can appeal through support.','multivendorx'),
+				headerTitle: __('Suspended','dc-woocommerce-multi-vendor'),
+				headerDescription:__('The store has been suspended due to policy violations. Products are hidden, payouts are frozen, and selling is disabled. Sellers can appeal through support.','dc-woocommerce-multi-vendor'),
 				headerIcon: 'suspended',
 			},
 		},
@@ -90,8 +90,8 @@ const StoreStatus: React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'deactivated',
-				headerTitle: __('Permanently Deactivated','multivendorx'),
-				headerDescription:__('The store has been permanently deactivated. Stores have read-only access to historical data, but the storefront and its product is removed from public view and no changes can be made.','multivendorx'),
+				headerTitle: __('Permanently Deactivated','dc-woocommerce-multi-vendor'),
+				headerDescription:__('The store has been permanently deactivated. Stores have read-only access to historical data, but the storefront and its product is removed from public view and no changes can be made.','dc-woocommerce-multi-vendor'),
 				headerIcon: 'rejecte',
 			},
 		},
@@ -132,7 +132,7 @@ const StoreStatus: React.FC = () => {
 				modules={modules}
 			/>
 		) : (
-			<>{__('Loading...', 'multivendorx')}</>
+			<>{__('Loading...', 'dc-woocommerce-multi-vendor')}</>
 		);
 	};
 

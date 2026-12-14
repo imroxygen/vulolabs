@@ -48,7 +48,7 @@ class StoreLogo extends Tag {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Logo', 'multivendorx' );
+		return __( 'Store Logo', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**
@@ -104,7 +104,7 @@ class StoreLogo extends Tag {
 		$this->add_control(
 			'fallback',
 			array(
-				'label'   => __( 'Fallback', 'multivendorx' ),
+				'label'   => __( 'Fallback', 'dc-woocommerce-multi-vendor' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => array(
 					'id'  => 0,

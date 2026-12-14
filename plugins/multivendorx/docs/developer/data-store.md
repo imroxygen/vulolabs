@@ -41,8 +41,6 @@ public function do_migration() {
         // ...
     }
     if ( version_compare( $previous_version, '5.0.7', '<' ) ) {
-        // No "IF NOT EXISTS": dbDelta() reads the table name up to the first space after
-        // "CREATE TABLE", so "CREATE TABLE IF NOT EXISTS ..." is read as a table called "IF".
         $sql_logs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['activity_logs'] . "` ( ... )";
         if ( ! function_exists( 'dbDelta' ) ) {
             require_once ABSPATH . 'wp-admin/includes/upgrade.php';
