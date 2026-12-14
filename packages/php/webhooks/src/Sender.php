@@ -8,7 +8,7 @@
 namespace VuloLabs\Webhooks;
 
 /**
- * Handles webhook HTTP requests.
+ * Handles webhook event dispatching and HTTP requests.
  */
 class Sender {
 
@@ -27,6 +27,13 @@ class Sender {
 	private $logger;
 
 	/**
+	 * Registered webhook events.
+	 *
+	 * @var array
+	 */
+	private $events = array();
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Webhooks $webhooks Webhooks package instance.
@@ -34,6 +41,49 @@ class Sender {
 	public function __construct( $webhooks ) {
 		$this->webhooks = $webhooks;
 		$this->logger   = $this->webhooks->get_service( 'logger' );
+
+		$plugin_slug = $this->webhooks->get_service( 'plugin_slug' );
+
+		$this->events = apply_filters( $plugin_slug . '_webhooks_topics', array() );
+
+		add_action( $plugin_slug . '_webhooks_trigger', array( $this, 'handle_event' ), 10, 2 );
+	}
+
+	/**
+	 * Validate and dispatch a triggered webhook event.
+	 *
+	 * @param string $topic    Event topic.
+	 * @param mixed  $resource Event resource or data.
+	 * @return void
+	 */
+	public function handle_event( $topic, $resource = null ) {
+
+		if ( ! is_string( $topic ) || ! array_key_exists( $topic, $this->events ) ) {
+			return;
+		}
+
+		$repository = $this->webhooks->get_service( 'repository' );
+
+		if ( ! $repository ) {
+			return;
+		}
+
+		$webhooks = $repository->get_by_topic( $topic );
+
+		if ( empty( $webhooks ) || ! is_array( $webhooks ) ) {
+			return;
+		}
+
+		$payload = array(
+			'id'         => wp_generate_uuid4(),
+			'event'      => $topic,
+			'created_at' => gmdate( 'c' ),
+			'data'       => $resource,
+		);
+
+		foreach ( $webhooks as $webhook ) {
+			$this->send( $webhook, $payload );
+		}
 	}
 
 	/**
@@ -45,7 +95,7 @@ class Sender {
 	 */
 	public function send( $webhook, $payload ) {
 
-		if ( empty( $webhook['delivery_url'] ) || empty( $webhook['secret'] ) ) {
+		if ( ! is_array( $webhook ) || empty( $webhook['delivery_url'] ) || empty( $webhook['secret'] ) || ! is_string( $webhook['delivery_url'] ) || ! is_string( $webhook['secret'] ) ) {
 			$this->logger->log( 'Invalid webhook configuration.', 'ERROR' );
 
 			return array(
@@ -67,7 +117,7 @@ class Sender {
 
 		$signature = hash_hmac( 'sha256', $body, $webhook['secret'] );
 
-		$response = wp_remote_post(
+		$response = wp_safe_remote_post(
 			$webhook['delivery_url'],
 			array(
 				'timeout'     => 15,
