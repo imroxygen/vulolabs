@@ -81,73 +81,92 @@ class Repository {
 	}
 
 	/**
-	 * Get a webhook by ID.
+	 * Get webhooks based on query arguments.
 	 *
-	 * @param int $id Webhook ID.
-	 * @return array|null Webhook data or null.
+	 * Supported arguments:
+	 * - id:      Webhook ID.
+	 * - user_id: WordPress user ID.
+	 * - topic:   Webhook topic.
+	 * - status:  Webhook status.
+	 * - limit:   Number of records.
+	 * - offset:  Records offset.
+	 * - count:   Return total record count.
+	 *
+	 * @param array $args Query arguments.
+	 * @return array|int|null Webhook records, count, or null.
 	 */
-	public function get( $id ) {
+	public function get_webhooks( $args = array() ) {
 		global $wpdb;
 
-		$webhook = $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$this->table_name} WHERE id = %d", absint( $id ) ),
-			ARRAY_A
+		$defaults = array(
+			'id'      => 0,
+			'user_id' => 0,
+			'topic'   => '',
+			'status'  => '',
+			'limit'   => null,
+			'offset'  => 0,
+			'count'   => false,
 		);
 
-		return $webhook ? $webhook : null;
-	}
+		$args = wp_parse_args( $args, $defaults );
 
-	/**
-	 * Get webhooks belonging to a user.
-	 *
-	 * @param int      $user_id WordPress user ID.
-	 * @param int|null $limit   Number of records.
-	 * @param int      $offset  Records offset.
-	 * @return array Webhook records.
-	 */
-	public function get_by_user( $user_id, $limit = null, $offset = 0 ) {
-		global $wpdb;
+		$sql    = "SELECT * FROM {$this->table_name}";
+		$where  = array();
+		$params = array();
 
-		$sql    = "SELECT * FROM {$this->table_name} WHERE user_id = %d ORDER BY id DESC";
-		$params = array( absint( $user_id ) );
-
-		if ( null !== $limit ) {
-			$sql     .= ' LIMIT %d OFFSET %d';
-			$params[] = absint( $limit );
-			$params[] = absint( $offset );
+		if ( ! empty( $args['id'] ) ) {
+			$where[]  = 'id = %d';
+			$params[] = absint( $args['id'] );
 		}
 
-		return $wpdb->get_results( $wpdb->prepare( $sql, $params ), ARRAY_A );
-	}
+		if ( ! empty( $args['user_id'] ) ) {
+			$where[]  = 'user_id = %d';
+			$params[] = absint( $args['user_id'] );
+		}
 
-	/**
-	 * Get total webhooks belonging to a user.
-	 *
-	 * @param int $user_id WordPress user ID.
-	 * @return int Total webhook count.
-	 */
-	public function get_user_webhook_count( $user_id ) {
-		global $wpdb;
+		if ( ! empty( $args['topic'] ) ) {
+			$where[]  = 'topic = %s';
+			$params[] = sanitize_text_field( $args['topic'] );
+		}
 
-		return (int) $wpdb->get_var(
-			$wpdb->prepare( "SELECT COUNT(*) FROM {$this->table_name} WHERE user_id = %d", absint( $user_id ) )
-		);
-	}
+		if ( ! empty( $args['status'] ) ) {
+			$where[]  = 'status = %s';
+			$params[] = sanitize_text_field( $args['status'] );
+		}
 
-	/**
-	 * Get active webhooks subscribed to a topic.
-	 *
-	 * @param string $topic Webhook topic.
-	 * @return array Matching webhook records.
-	 */
-	public function get_by_topic( $topic ) {
-		global $wpdb;
+		if ( ! empty( $where ) ) {
+			$sql .= ' WHERE ' . implode( ' AND ', $where );
+		}
+
+		if ( $args['count'] ) {
+			$sql = str_replace( 'SELECT *', 'SELECT COUNT(*)', $sql );
+
+			return (int) $wpdb->get_var(
+				$params ? $wpdb->prepare( $sql, $params ) : $sql
+			);
+		}
+
+		if ( ! empty( $args['id'] ) ) {
+			$sql .= ' LIMIT 1';
+
+			$result = $wpdb->get_row(
+				$params ? $wpdb->prepare( $sql, $params ) : $sql,
+				ARRAY_A
+			);
+
+			return $result ? $result : null;
+		}
+
+		$sql .= ' ORDER BY id DESC';
+
+		if ( null !== $args['limit'] ) {
+			$sql     .= ' LIMIT %d OFFSET %d';
+			$params[] = absint( $args['limit'] );
+			$params[] = absint( $args['offset'] );
+		}
 
 		return $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT * FROM {$this->table_name} WHERE topic = %s AND status = 'active'",
-				sanitize_text_field( $topic )
-			),
+			$params ? $wpdb->prepare( $sql, $params ) : $sql,
 			ARRAY_A
 		);
 	}
@@ -162,52 +181,20 @@ class Repository {
 	public function update( $id, $data ) {
 		global $wpdb;
 
-		$fields  = array();
-		$formats = array();
-
-		foreach ( $data as $field => $value ) {
-			switch ( $field ) {
-				case 'name':
-					$fields[ $field ] = sanitize_text_field( $value );
-					$formats[]        = '%s';
-					break;
-
-				case 'delivery_url':
-					$fields[ $field ] = esc_url_raw( $value );
-					$formats[]        = '%s';
-					break;
-
-				case 'secret':
-					if ( '' !== (string) $value ) {
-						$fields[ $field ] = sanitize_text_field( $value );
-						$formats[]        = '%s';
-					}
-					break;
-
-				case 'topic':
-					$fields[ $field ] = sanitize_text_field( $value );
-					$formats[]        = '%s';
-					break;
-
-				case 'status':
-					$fields[ $field ] = sanitize_key( $value );
-					$formats[]        = '%s';
-					break;
-			}
-		}
-
-		if ( empty( $fields ) ) {
-			return false;
-		}
-
-		$fields['updated_at'] = current_time( 'mysql' );
-		$formats[]            = '%s';
+		$fields = array(
+			'name'         => sanitize_text_field( $data['name'] ?? '' ),
+			'delivery_url' => esc_url_raw( $data['delivery_url'] ?? '' ),
+			'secret'       => sanitize_text_field( $data['secret'] ?? '' ),
+			'topic'        => sanitize_text_field( $data['topic'] ?? '' ),
+			'status'       => sanitize_key( $data['status'] ?? '' ),
+			'updated_at'   => current_time( 'mysql' ),
+		);
 
 		$updated = $wpdb->update(
 			$this->table_name,
 			$fields,
 			array( 'id' => absint( $id ) ),
-			$formats,
+			array( '%s', '%s', '%s', '%s', '%s', '%s' ),
 			array( '%d' )
 		);
 

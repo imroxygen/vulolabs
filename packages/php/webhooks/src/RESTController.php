@@ -122,8 +122,8 @@ class RESTController {
 			$limit = min( 100, max( 1, absint( $limit ) ) );
 		}
 
-		$webhooks = $repository->get_by_user( $user_id, $limit, $offset );
-		$total    = $repository->get_user_webhook_count( $user_id );
+		$webhooks = $repository->get_webhooks( array( 'user_id' => $user_id, 'limit' => $limit, 'offset' => $offset ) );
+		$total    = $repository->get_webhooks( array( 'user_id' => $user_id, 'count' => true ) );
 
 		$response = rest_ensure_response( $webhooks );
 		$response->header( 'X-WP-Total', $total );
@@ -230,7 +230,7 @@ class RESTController {
 	public function update_item( $request ) {
 		$id         = absint( $request['id'] );
 		$repository = $this->webhooks->get_service( 'repository' );
-		$webhook    = $repository->get( $id );
+		$webhook = $repository->get_webhooks( array( 'id' => $id ) );
 
 		if ( empty( $webhook ) || (int) $webhook['user_id'] !== get_current_user_id() ) {
 			return new \WP_Error(
@@ -313,7 +313,7 @@ class RESTController {
 	public function delete_item( $request ) {
 		$id         = absint( $request['id'] );
 		$repository = $this->webhooks->get_service( 'repository' );
-		$webhook    = $repository->get( $id );
+		$webhook = $repository->get_webhooks( array( 'id' => $id ) );
 
 		if ( empty( $webhook ) || (int) $webhook['user_id'] !== get_current_user_id() ) {
 			return new \WP_Error(

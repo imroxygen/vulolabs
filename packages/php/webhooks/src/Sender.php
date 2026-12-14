@@ -68,7 +68,7 @@ class Sender {
 			return;
 		}
 
-		$webhooks = $repository->get_by_topic( $topic );
+		$webhooks = $repository->get_webhooks( array( 'topic' => $topic, 'status' => 'active' ) );
 
 		if ( empty( $webhooks ) || ! is_array( $webhooks ) ) {
 			return;
