@@ -12,6 +12,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use Notifima\Discovery\Communications as DiscoveryCommunications;
 use Notifima\RestAPI\Rest;
 use VuloLabs\Engagement\Engagement;
+use VuloLabs\Webhooks\Webhooks as WebhooksPackage;
 
 /**
  * Notifima Main class
@@ -63,6 +64,14 @@ class Notifima {
         $this->container['is_dev']         = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->container['logger']         = new \VuloLabs\Logging\Logger( 'notifima' );
         $this->container['log_cleanup']    = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+        $this->container['webhooks']       = new WebhooksPackage(
+            array(
+                'table_name'     => Utill::TABLES['webhooks'],
+                'rest_namespace' => $this->container['rest_namespace'],
+                'plugin_slug'    => 'notifima',
+                'logger'         => $this->container['logger'],
+            )
+        );
 
         add_action( 'init', array( $this, 'set_default_value' ) );
         // Activation Hooks.
@@ -208,6 +217,7 @@ class Notifima {
         $this->container['rest']            = new Rest();
         $this->container['block']           = new Block();
         $this->container['frontendScripts'] = new FrontendScripts();
+        $this->container['webhooksIntegration'] = new Webhooks();
         $this->container['discoveryCommunications'] = new DiscoveryCommunications();
         $this->container['engagement']        = new EngagementProvider();
         $this->container['vuloform']          = new Integrations\VuloForm\Integration();

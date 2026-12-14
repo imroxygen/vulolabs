@@ -317,6 +317,18 @@ class Subscribers extends \WP_REST_Controller {
         }
 
         $subscriber_id = Subscriber::insert_subscriber( $customer_email, $product_id );
+        do_action(
+            'notifima_webhooks_trigger',
+            'subscriber.added',
+            array(
+                'subscriber_id' => $subscriber_id,
+                'customer_email' => $customer_email,
+                'product_id'     => $product_id,
+                'variation_id'   => $variation_id,
+                'phone'          => $customer_phone,
+            )
+        );
+
         Subscriber::insert_subscriber_email_trigger(
             wc_get_product( $product_id ),
             $customer_email

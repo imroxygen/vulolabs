@@ -32,6 +32,13 @@
             "options": {
                 "symlink": false
             }
+        },
+        {
+            "type": "path",
+            "url": "../../packages/php/webhooks",
+            "options": {
+                "symlink": false
+            }
         }
     ],
     "autoload": {
@@ -43,7 +50,8 @@
         "php": ">=8.0",
         "vulolabs/engagement": "*",
         "vulolabs/integrations": "*",
-        "vulolabs/logging": "*"
+        "vulolabs/logging": "*",
+        "vulolabs/webhooks": "*"
     },
     "config": {
         "platform": {

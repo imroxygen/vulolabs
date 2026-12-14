@@ -43,6 +43,7 @@ class Utill {
      */
     public const TABLES = array(
         'subscribers' => 'notifima_subscribers',
+        'webhooks'    => 'notifima_webhooks',
     );
 
     /**
