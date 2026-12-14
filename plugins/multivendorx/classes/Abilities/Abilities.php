@@ -40,8 +40,8 @@ class Abilities {
 
         add_action( 'wp_abilities_api_categories_init', array( $this, 'register_categories' ) );
         add_action( 'wp_abilities_api_init', array( $this, 'register_abilities' ) );
-        add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_ability_query_filters' ) );
-        add_filter( 'wp_ability_normalize_input', array( $this, 'normalize_ability_input' ), 10, 2);
+        add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_store_query_filters' ) );
+        add_filter( 'wp_ability_normalize_input', array( $this, 'resolve_store_query_filter' ), 10, 2);
     }
 
     /**
@@ -90,7 +90,7 @@ class Abilities {
      *
      * @return void
      */
-    public function register_ability_query_filters() {
+    public function register_store_query_filters() {
         foreach ( array( 'product', 'order' ) as $resource ) {
             ExtensibleAbilities::register_query_filter(
                 array(
@@ -115,7 +115,7 @@ class Abilities {
      * @param string $ability_name Ability name.
      * @return array
      */
-    public function normalize_ability_input( $input, $ability_name ) {
+    public function resolve_store_query_filter( $input, $ability_name ) {
         if ( ! in_array( $ability_name, array( 'woocommerce/products-query', 'woocommerce/orders-query' ), true ) ) {
             return $input;
         }
