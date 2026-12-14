@@ -242,13 +242,66 @@ class Telemetry {
         return true;
     }
 
+    /**
+     * Per-plugin consent copy, keyed by the provider slug register_provider() was given. A
+     * provider not listed here (e.g. a new one not yet written up) falls back to GENERIC_COPY,
+     * so render_consent_prompt() never has to know every plugin to stay correct.
+     *
+     * @var array<string, array{title: string, description: string}>
+     */
+    const PLUGIN_COPY = array(
+        'multivendorx' => array(
+            'title'       => 'Help us improve MultiVendorX',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, marketplace configuration, and server/theme details. This helps us improve marketplace functionality, troubleshoot compatibility issues, and provide better support. We never collect personal data belonging to your customers or store owners. Sharing this data is entirely optional, and MultiVendorX works the same either way.',
+        ),
+        'moowoodle'    => array(
+            'title'       => 'Help us improve MooWoodle',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, WooCommerce and Moodle integration details, and server/theme information. This helps us troubleshoot connection issues, improve course synchronization, and provide better support. We never collect your students\' personal information or course activity data. Sharing this data is entirely optional, and MooWoodle works the same either way.',
+        ),
+        'notifima'     => array(
+            'title'       => 'Help us improve Notifima',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, notification settings, and server/theme details. This helps us improve notification delivery, troubleshoot compatibility issues, and provide better support. We never collect your subscribers\' personal information or email addresses. Sharing this data is entirely optional, and Notifima works the same either way.',
+        ),
+        'catalogx'     => array(
+            'title'       => 'Help us improve CatalogX',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, catalog and enquiry configuration, and server/theme details. This helps us improve catalog management, troubleshoot compatibility issues, and provide better support. We never collect personal data submitted by your customers through enquiry forms. Sharing this data is entirely optional, and CatalogX works the same either way.',
+        ),
+        'vuloform'     => array(
+            'title'       => 'Help us improve VuloForm',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, form configuration, and server/theme details. This helps us improve form functionality, troubleshoot submission issues, and provide better support. We never collect information submitted by users through your forms. Sharing this data is entirely optional, and VuloForm works the same either way.',
+        ),
+        'vulomail'     => array(
+            'title'       => 'Help us improve VuloMail',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, email delivery configuration, and server/theme details. This helps us improve email deliverability, troubleshoot sending issues, and provide better support. We never collect the content of your emails or your recipients\' personal information. Sharing this data is entirely optional, and VuloMail works the same either way.',
+        ),
+        'vulopilot'    => array(
+            'title'       => 'Help us improve VuloPilot',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, website health and configuration details, and server/theme information. This helps us improve website monitoring, troubleshoot compatibility issues, and provide better support. We never collect your visitors\' personal information or private website content. Sharing this data is entirely optional, and VuloPilot works the same either way.',
+        ),
+    );
+
+    /** This provider's copy if listed in PLUGIN_COPY, else the generic one every other provider used to share. */
+    private function consent_copy() {
+        $source = Engagement::instance()->text_domain;
+
+        if ( isset( self::PLUGIN_COPY[ $source ] ) ) {
+            return self::PLUGIN_COPY[ $source ];
+        }
+
+        return array(
+            'title'       => 'Help us improve',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, and server/theme details - to help us provide better support and improve this plugin. We never collect data about your store\'s own customers or visitors, and sharing this data is entirely optional - the plugin works the same either way.',
+        );
+    }
+
     /** Render the consent prompt - Accept/Decline/Not now, plain links. No JavaScript. */
     public function render_consent_prompt() {
         $text_domain = Engagement::instance()->text_domain;
+        $copy        = $this->consent_copy();
         ?>
         <div class="notice notice-info multivendorx-engagement-consent">
-            <p><strong><?php echo esc_html( __( 'Help us improve', $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?></strong></p>
-            <p><?php echo esc_html( __( 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, and server/theme details - to help us provide better support and improve this plugin. We never collect data about your store\'s own customers or visitors, and sharing this data is entirely optional - the plugin works the same either way.', $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?></p>
+            <p><strong><?php echo esc_html( __( $copy['title'], $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?></strong></p>
+            <p><?php echo esc_html( __( $copy['description'], $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?></p>
             <p>
                 <a class="button button-primary" style="margin-right: 6px;" href="<?php echo esc_url( Notices::build_action_url( 'consent', '', 'accept' ) ); ?>">
                     <?php echo esc_html( __( 'Accept', $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?>

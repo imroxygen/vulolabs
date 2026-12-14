@@ -31,6 +31,14 @@ No. VuloCart is its own commerce engine with its own database tables and REST AP
 
 Yes. Every feature is available over the `vulocart/v1` REST API, so it can drive a separate frontend or app.
 
+== External services ==
+
+VuloCart's AI features (AI Engine, and AI-assisted fields elsewhere in the admin) connect to **VuloCloud**, an AI gateway operated by VuloLabs (this plugin's author) at store.vulolabs.com. This connection is only made if you explicitly connect your site under Settings → Integrations; until then, nothing is sent.
+
+Connecting sends your site's domain to VuloCloud and receives back a site id and secret, stored encrypted on your site; no AI provider or API key is stored locally. After connecting, each AI feature you use sends that feature's prompt text (which can include product, order or customer data you are asking it to act on) to VuloCloud, which forwards it to an AI provider and returns the result; VuloCloud also tracks the AI credits your connected account has used. Disconnecting (Settings → Integrations) revokes the credential on VuloCloud and deletes it from your site.
+
+This service is provided by VuloLabs: [Terms](https://vulolabs.com/terms/), [Privacy Policy](https://vulolabs.com/privacy/).
+
 == Source Code ==
 
 The admin app, storefront blocks and SDK under `assets/js/` (`index.js`, `vendors.js`, `storefront.js`, `vulocart-sdk.js`) are compiled with webpack. Their human-readable source - everything under `src/`, plus `webpack.config.js` - is public:

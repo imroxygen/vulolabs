@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * An order is built from a cart, so this module is only available while the Cart module is active (see is_compatible()).
  * It registers the order service (`VuloCart()->order_service`), the order REST routes and the order tables.
  *
- * The service is created on `vulocart_loaded`, after every active module has been loaded, so `cart_service` is
- * guaranteed to exist whatever order the modules were loaded in.
+ * The service is created on `vulocart_loaded`, after every active module has been loaded, so `cart_service`
+ * always exists by then, whatever order the modules were loaded in.
  *
  * @class       Module class
  * @version     1.0.0

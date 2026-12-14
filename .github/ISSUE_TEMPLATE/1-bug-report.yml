@@ -13,10 +13,12 @@ body:
         Bug reports lacking detail, or for any other reason than to report a bug, may be closed without action.
 
         While our goal is to address all the issues reported in this repository, GitHub should be treated as a place to report confirmed bugs only.
+        - If you have a support request or custom code-related question, please follow one of the steps below:
+        - Make a post on [VuloLabs community forum](https://wordpress.org/support/)
 
-        Make sure to look through the existing `type: bug` issues to see whether your bug has already been submitted.
+        Make sure to look through the [existing `type: bug` issues](https://github.com/vulolabs/vulolabs/issues?q=is%3Aopen+is%3Aissue+label%3A%22Bug%22) to see whether your bug has already been submitted.
         Feel free to contribute to any existing issues.
-        Search tip: You can filter our issues using our labels.
+        Search tip: You can filter our issues using [our labels](https://github.com/vulolabs/vulolabs/labels).
         Search tip: Make use of [GitHub's search syntax to refine your search](https://help.github.com/en/github/searching-for-information-on-github/searching-issues-and-pull-requests).
 
   - type: dropdown
@@ -26,6 +28,13 @@ body:
       options:
         - VuloPilot
         - VuloCart
+        - VuloForm
+        - VuloMail
+        - VuloBackup
+        - MultiVendorX
+        - CatalogX
+        - MooWoodle
+        - Notifima
     validations:
       required: true
 
@@ -91,7 +100,7 @@ body:
       label: Isolating the problem
       description: |
         Please try testing your site for theme and plugin conflicts.
-        To do that, deactivate all plugins other than the affected one and switch to a default WordPress theme.
+        To do that, deactivate all plugins other than the affected one and switch to a default WordPress theme like [Storefront](https://en-gb.wordpress.org/themes/storefront/).
         Then test again. If the issue is resolved, it means one of your other plugins or the theme is causing the issue.
         Enable them one by one, testing each time, to find the culprit.
       options:

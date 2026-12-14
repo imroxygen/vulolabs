@@ -51,7 +51,7 @@ const Route = () => {
 
 const bannerItem = [
 	__(
-		'<b>Double Opt-In:</b> Experience the power of Double Opt-In for our Stock Alert Form - Guaranteed precision in every notification!',
+		'<b>Double Opt-In:</b> Experience the power of Double Opt-In for our Stock Alert Form - confirmed subscribers for more accurate notifications!',
 		'notifima'
 	),
 	__(

@@ -1,10 +1,11 @@
 # VuloForm – Drag & Drop Contact Form Builder, Multi-Step Forms & Conditional Logic #
 **Contributors:** [vulolabs](https://profiles.wordpress.org/vulolabs/)  
 **Tags:** contact form, form builder, multi-step form, conditional logic, webhooks  
-**Requires at least:** 6.7  
-**Tested up to:** 7.1.5  
-**Requires PHP:** 8.1  
-**Stable tag:** 1.0.3  
+**Donate link:** https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vuloformwporg  
+**Requires at least:** 6.4  
+**Tested up to:** 7.2  
+**Requires PHP:** 8.0  
+**Stable tag:** 1.0.4  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -341,9 +342,14 @@ The files under `assets/` (admin bundle, public form and embed scripts, block ed
 
 ## Changelog ##
 
+### 1.0.4 - 2026-12-09 ###
+* Added    - Compatibility of WordPress 7.2.
+* Added    - `{admin_email}` tag, usable in notification subjects and messages.
+* Fixed    - Forms imported from WPForms could show unfilled tags in notification emails.
+
 ### 1.0.3 - 2026-11-30 ###
-* Added  - Phone field: optional country-code dropdown (full dial-code list), with its own styling, submission formatting and sanitization support.
-* Added  - `vuloform_preview_available()` and `vuloform_get_preview_fields()` integration helpers so other VuloLabs plugins can preview a VuloForm-built form in their own admin screens.
+* Added  - Optional country-code dropdown to the phone field, supporting a complete list of international dialing codes, with separate styling, phone number formatting, and input sanitization.
+* Added  - vuloform_preview_available() and vuloform_get_preview_fields() helper functions to allow other VuloLabs plugins to display VuloForm-built form previews directly in their admin screens.
 
 ### 1.0.2 - 2026-11-23 ###
 * Added  - Compatibility of WordPress 7.1.5.

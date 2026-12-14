@@ -126,8 +126,7 @@ class Settings extends Controller {
 			// A freshly submitted secret is always kept, even if this same save's site key is
 			// still blank - the admin's autosave can land before the site key field is filled in.
 			$after['recaptcha_secret_key'] = sanitize_text_field( (string) $input['recaptcha_secret_key'] );
-		} elseif ( '' === $after['recaptcha_site_key'] ) {
-			// Clearing the site key (with no new secret given) switches reCAPTCHA off, so its secret goes too.
+		} elseif ( isset( $input['recaptcha_site_key'] ) && '' === trim( (string) $input['recaptcha_site_key'] ) ) {
 			$after['recaptcha_secret_key'] = '';
 		} else {
 			$after['recaptcha_secret_key'] = $before['recaptcha_secret_key'];
