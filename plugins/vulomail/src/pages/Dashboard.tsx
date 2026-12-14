@@ -540,7 +540,7 @@ const Dashboard = () => {
 
 						{/* 2. What needs doing, and what would help most. */}
 						<div className="vm-row">
-							<Card title={__('Needs you', 'vulomail')} icon="notification" desc={__('Most urgent first. Clear these and every message gets through.', 'vulomail')}>
+							<Card title={__('Needs you', 'vulomail')} icon="notification" desc={__('Most urgent first. Clear these so your provider keeps accepting messages.', 'vulomail')}>
 								{!overview && <Skeleton size="block" />}
 								{overview && 0 === needs.length && (
 									<EmptyState
