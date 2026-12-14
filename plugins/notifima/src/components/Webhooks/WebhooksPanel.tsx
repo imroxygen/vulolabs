@@ -1,8 +1,11 @@
 /* global appLocalizer */
 import React, { useState } from 'react';
-import axios from 'axios';
 import { __ } from '@wordpress/i18n';
-import { getApiLink } from '@zyra/core';
+import {
+    getApiLink,
+    getApiResponse,
+    sendApiResponse,
+} from '@zyra/core';
 
 import {
     TextInput,
@@ -63,7 +66,7 @@ const emptyForm: WebhookForm = {
     secret: '',
 };
 
-const formatWordPressDate = (value?: string): string => {
+const formatLocalDate = (value?: string): string => {
     if (!value) {
         return '-';
     }
@@ -74,8 +77,8 @@ const formatWordPressDate = (value?: string): string => {
         return value;
     }
 
-    const format = String((appLocalizer as any).date_format || 'YYYY-MM-DD');
-    const tokens: Record<string, string> = {
+    const dateFormat = String((appLocalizer as any).date_format || 'YYYY-MM-DD');
+    const parts: Record<string, string> = {
         YYYY: String(date.getFullYear()),
         YY: String(date.getFullYear()).slice(-2),
         MMMM: date.toLocaleString(undefined, { month: 'long' }),
@@ -88,9 +91,9 @@ const formatWordPressDate = (value?: string): string => {
         ddd: date.toLocaleString(undefined, { weekday: 'short' }),
     };
 
-    return format.replace(
+    return dateFormat.replace(
         /YYYY|MMMM|dddd|MMM|ddd|YY|MM|DD|M|D/g,
-        (token) => tokens[token] || token
+        (token) => parts[token] || token
     );
 };
 
@@ -128,16 +131,16 @@ const WebhooksPanel: React.FC = () => {
         setError(null);
 
         try {
-            const response = await fetch(endpoint, { headers: requestHeaders });
+            const data = await getApiResponse<Webhook[]>(endpoint, {
+                headers: requestHeaders,
+            });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error: ${response.status}`);
+            if (!data) {
+                throw new Error('Unable to load webhooks');
             }
 
-            const data: Webhook[] = await response.json();
-
             setWebhooks(Array.isArray(data) ? data : []);
-            setTotalRows(Number(response.headers.get('X-WP-Total') ?? 0));
+            setTotalRows(data.length);
         } catch (err) {
             console.error('Failed to load webhooks:', err);
             setWebhooks([]);
@@ -268,7 +271,8 @@ const WebhooksPanel: React.FC = () => {
         };
 
         try {
-            await axios.post<WebhookResponse>(
+            await sendApiResponse<WebhookResponse>(
+                appLocalizer,
                 url,
                 payload,
                 { headers: requestHeaders }
@@ -298,7 +302,8 @@ const WebhooksPanel: React.FC = () => {
         setError(null);
 
         try {
-            await axios.post(
+            await sendApiResponse(
+                appLocalizer,
                 getApiLink(appLocalizer, `webhooks/${webhook.id}`),
                 { status: newStatus },
                 { headers: requestHeaders }
@@ -332,10 +337,17 @@ const WebhooksPanel: React.FC = () => {
         setError(null);
 
         try {
-            await axios.delete(
+            const response = await fetch(
                 getApiLink(appLocalizer, `webhooks/${deleteId}`),
-                { headers: requestHeaders }
+                {
+                    method: 'DELETE',
+                    headers: requestHeaders,
+                }
             );
+
+            if (!response.ok) {
+                throw new Error(`HTTP error: ${response.status}`);
+            }
 
             setDeleteOpen(false);
             setDeleteId(null);
@@ -388,7 +400,7 @@ const WebhooksPanel: React.FC = () => {
                         {
                             icon: 'calendar',
                             label: __('Created', 'notifima'),
-                            value: formatWordPressDate(row.created_at),
+                            value: formatLocalDate(row.created_at),
                         },
                     ]}
                 />
