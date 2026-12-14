@@ -302,9 +302,10 @@ const WebhooksPanel: React.FC = () => {
             }),
         };
 
-        const payload = editId
-            ? { ...commonPayload, topic: formData.topic }
-            : { ...commonPayload, topics: [formData.topic] };
+        const payload = {
+            ...commonPayload,
+            topic: formData.topic,
+        };
 
         try {
             await axios.post<WebhookResponse>(
