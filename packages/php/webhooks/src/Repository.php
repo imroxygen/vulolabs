@@ -181,20 +181,29 @@ class Repository {
 	public function update( $id, $data ) {
 		global $wpdb;
 
-		$fields = array(
-			'name'         => sanitize_text_field( $data['name'] ?? '' ),
-			'delivery_url' => esc_url_raw( $data['delivery_url'] ?? '' ),
-			'secret'       => sanitize_text_field( $data['secret'] ?? '' ),
-			'topic'        => sanitize_text_field( $data['topic'] ?? '' ),
-			'status'       => sanitize_key( $data['status'] ?? '' ),
-			'updated_at'   => current_time( 'mysql' ),
+		$sanitizers = array(
+			'name'         => 'sanitize_text_field',
+			'delivery_url' => 'esc_url_raw',
+			'secret'       => 'sanitize_text_field',
+			'topic'        => 'sanitize_text_field',
+			'status'       => 'sanitize_key',
 		);
+
+		$fields = array(
+			'updated_at' => current_time( 'mysql' ),
+		);
+
+		foreach ( $sanitizers as $field => $sanitize ) {
+			if ( isset( $data[ $field ] ) ) {
+				$fields[ $field ] = $sanitize( $data[ $field ] );
+			}
+		}
 
 		$updated = $wpdb->update(
 			$this->table_name,
 			$fields,
 			array( 'id' => absint( $id ) ),
-			array( '%s', '%s', '%s', '%s', '%s', '%s' ),
+			array_fill( 0, count( $fields ), '%s' ),
 			array( '%d' )
 		);
 
