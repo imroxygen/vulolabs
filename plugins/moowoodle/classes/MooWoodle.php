@@ -10,7 +10,6 @@ namespace MooWoodle;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use MooWoodle\Abilities\Abilities;
 use MooWoodle\RestAPI\Rest;
-use VuloLabs\Webhooks\Webhooks as WebhooksPackage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -64,8 +63,8 @@ final class MooWoodle {
         $this->services['is_dev']             = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->services['plugin_base']        = plugin_basename( $file );
         $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
-        $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
-        $this->services['webhooks'] = new WebhooksPackage(
+        $this->services['log_cleanup']        = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
+        $this->services['webhooks']           = new \VuloLabs\Webhooks\Webhooks(
             array(
                 'table_name'     => Util::TABLES['webhooks'],
                 'rest_namespace' => $this->services['rest_namespace'],
@@ -174,7 +173,7 @@ final class MooWoodle {
         $this->services['endpoint']         = new Endpoint();
         $this->services['engagementProvider'] = new EngagementProvider();
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
-        $this->services['webhooksIntegration']         = new Webhooks();
+        $this->services['webhooksIntegration'] = new Webhooks();
         $this->services['cron']             = new Cron();
     }
 
