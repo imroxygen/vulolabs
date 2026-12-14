@@ -25,16 +25,9 @@ class Status {
      */
     public static function get_system_info() {
 
-        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-
         // Core debug data.
         if ( ! class_exists( 'WP_Debug_Data' ) ) {
             require_once ABSPATH . 'wp-admin/includes/class-wp-debug-data.php';
-        }
-
-        // Ensure core update functions are available.
-        if ( ! function_exists( 'get_core_updates' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/update.php';
         }
 
         $active_modules = MultiVendorX()->modules->get_active_modules() ?? array();

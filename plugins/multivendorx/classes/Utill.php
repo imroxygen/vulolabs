@@ -613,12 +613,22 @@ class Utill {
     }
 
     /**
-     * Shared permission check for store-scoped abilities.
+     * Shared permission check for store-scoped abilities. Membership alone doesn't prove the
+     * caller holds the capability the data requires - pass one to also require it.
      *
-     * @param array $input Ability input.
+     * @param array           $input      Ability input.
+     * @param string|string[] $capability Capability (or any-of list) required beyond membership.
      * @return bool
      */
-    public static function store_permissions_check( $input ) {
-        return StoreUtil::current_user_can_manage_store( self::resolve_ability_store_id( $input ) );
+    public static function store_permissions_check( $input, $capability = array() ) {
+        if ( ! StoreUtil::current_user_can_manage_store( self::resolve_ability_store_id( $input ) ) ) {
+            return false;
+        }
+
+        if ( empty( $capability ) ) {
+            return true;
+        }
+
+        return self::current_user_has_capability( array_merge( array( 'manage_options', 'edit_stores' ), (array) $capability ) );
     }
 }

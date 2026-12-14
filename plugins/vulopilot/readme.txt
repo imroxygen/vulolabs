@@ -451,15 +451,37 @@ Supported one-click fixes require approval. If you enable Pro automation, review
 
 == External services ==
 
-VuloPilot does not connect to any external service by default. The service below is used only if you choose to enable it.
+VuloPilot does not connect to any external service by default. Each service below is used only if you choose to enable and configure it.
+
+= VuloCloud AI Assistant (optional) =
+
+If you connect VuloPilot's AI Assistant (consuming AI credits), your prompts and the site content you ask it to analyse are sent to VuloCloud, a service operated by VuloLabs (this plugin's author), which forwards them to an AI provider and returns the result. While connected, VuloPilot also sends a daily report of your WordPress, PHP, theme and plugin details to VuloCloud so it can keep your credits connection in sync.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
+= Google Analytics, Search Console and AdSense (optional) =
+
+If you connect your Google account under Settings → Google Services, VuloPilot requests access to your Analytics, Search Console and/or AdSense data and fetches the reports/metrics you view in its dashboards. Depending on how you connect, the OAuth sign-in may be brokered through a VuloLabs-operated connect service instead of your own Google Cloud OAuth app; your Google credentials in that case stay with Google/the broker and never reach this site in plain form.
+
+* Service: Google (Analytics, Search Console, AdSense) - [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+
+= Google PageSpeed Insights (optional) =
+
+If you enter a PageSpeed Insights API key under Settings → Performance, VuloPilot sends your site's page URLs to Google's PageSpeed Insights API to fetch mobile/desktop performance scores, on a daily schedule and when you view the Performance dashboard.
+
+* Service: Google PageSpeed Insights - [Terms](https://developers.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+
+= IndexNow (optional) =
+
+If you enable IndexNow and enter an API key under Settings → SEO & Content, VuloPilot submits the URL of any post/page you publish or update to the IndexNow protocol's API, which relays it to participating search engines (e.g. Bing, Yandex) so they can recrawl it sooner.
+
+* Service: IndexNow (jointly operated by Microsoft Bing and Yandex) - [Terms](https://www.indexnow.org/terms) | [Bing Terms of Use](https://www.bing.com/new/termsofuse)
 
 = Google Tag Manager (optional) =
 
 If you enter a Google Tag Manager container ID in Scanning > SEO & Content > Tag Manager, every visitor's browser loads Google's Tag Manager script for that container, and any tags/triggers you have configured in your own Tag Manager account then run on your site as Google Tag Manager normally does. VuloPilot itself sends nothing to Google beyond loading this script with the container ID you provided.
 
-* Service: Google Tag Manager
-* Terms of Service: https://marketingplatform.google.com/about/analytics/terms/us/
-* Privacy Policy: https://policies.google.com/privacy
+* Service: Google Tag Manager - [Terms](https://marketingplatform.google.com/about/analytics/terms/us/) | [Privacy Policy](https://policies.google.com/privacy)
 
 Mention this in your own privacy policy. Sites without a configured container ID load nothing from Google Tag Manager.
 

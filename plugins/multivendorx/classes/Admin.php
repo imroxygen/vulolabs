@@ -593,8 +593,13 @@ class Admin {
      * @param int $post_id Post ID.
      */
     public function save_store_in_coupon( $post_id ) {
+        // WooCommerce's own coupon-save nonce is verified before this action fires.
+        if ( ! current_user_can( 'edit_post', $post_id ) ) {
+            return;
+        }
+
         $linked_store_id = absint( filter_input( INPUT_POST, 'coupon_linked_store' ) );
-        if ( $linked_store_id ) {
+        if ( $linked_store_id && ( current_user_can( 'manage_options' ) || StoreUtil::current_user_can_manage_store( $linked_store_id ) ) ) {
             update_post_meta( $post_id, Utill::POST_META_SETTINGS['store_id'], $linked_store_id );
         }
     }

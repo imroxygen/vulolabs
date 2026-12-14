@@ -11,10 +11,8 @@
 
 $data_variations = ( isset( $variations ) && ! empty( $variations ) ) ? ' data-variation="' . $variations . '" ' : '';
 
-if ( ! function_exists( 'icl_t' ) ) {
-	$args['label']        = __( $args['label'], 'catalogx' );
-	$args['label_browse'] = __( $args['label_browse'], 'catalogx' );
-}
+// $args['label']/$args['label_browse'] are already resolved (translated default, or a raw
+// admin-entered override) by Quote\Frontend - never re-run dynamic text through __().
 ?>
 <div class="catalogx-add-to-quote add-to-quote-<?php echo esc_attr( $args['product_id'] ); ?>">
 

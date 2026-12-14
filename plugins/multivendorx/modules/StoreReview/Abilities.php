@@ -55,7 +55,9 @@ class Abilities {
                 ),
                 'output_schema'       => array( 'type' => 'array' ),
                 'execute_callback'    => array( $this, 'get_reviews' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, 'view_store_reviews' );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );

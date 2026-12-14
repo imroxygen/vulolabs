@@ -186,6 +186,18 @@ MooWoodle's plugin blocks under `src/blocks/` are compiled with webpack. Their h
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/user)
 
+== External services ==
+
+= Your own Moodle site =
+
+MooWoodle's core feature is connecting to the Moodle site you configure under its settings (its URL and web-service token). Course, category and user data is exchanged with that Moodle installation to keep it in sync with WordPress/WooCommerce. You control that server, so no separate terms/privacy link applies here.
+
+= Usage diagnostics (optional) =
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, WooCommerce/Moodle integration details) with VuloCloud (VuloLabs) to improve MooWoodle. No student personal info or course activity data is collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 == Frequently Asked Questions ==
 
 **= Can I sell Moodle LMS courses with WooCommerce? =**  

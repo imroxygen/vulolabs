@@ -138,15 +138,18 @@ class Zone_Shipping extends \WC_Shipping_Method {
             $calculated_fee = $this->fee_cost * ( floatval( $atts['percent'] ) / 100 );
         }
 
-        if ( $atts['min_fee'] && $calculated_fee < $atts['min_fee'] ) {
-            $calculated_fee = $atts['min_fee'];
+        $min_fee = '' !== $atts['min_fee'] ? floatval( $atts['min_fee'] ) : '';
+        $max_fee = '' !== $atts['max_fee'] ? floatval( $atts['max_fee'] ) : '';
+
+        if ( '' !== $min_fee && $calculated_fee < $min_fee ) {
+            $calculated_fee = $min_fee;
         }
 
-        if ( $atts['max_fee'] && $calculated_fee > $atts['max_fee'] ) {
-            $calculated_fee = $atts['max_fee'];
+        if ( '' !== $max_fee && $calculated_fee > $max_fee ) {
+            $calculated_fee = $max_fee;
         }
 
-        return $calculated_fee;
+        return floatval( $calculated_fee );
     }
 
     /**

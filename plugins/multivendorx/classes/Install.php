@@ -98,7 +98,7 @@ class Install {
             global $wpdb;
             $collate = $wpdb->get_charset_collate();
 
-            $sql_logs = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['activity_logs'] . "` (
+            $sql_logs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['activity_logs'] . "` (
                 `ID` bigint(20) NOT NULL AUTO_INCREMENT,
                 `store_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
                 `message` text NOT NULL,
@@ -375,7 +375,7 @@ class Install {
         $collate          = $wpdb->get_charset_collate();
         $max_index_length = 191;
 
-        $sql_commission = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['commission'] . "` (
+        $sql_commission = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['commission'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `order_id` bigint(20) NOT NULL,
             `store_id` bigint(20) NOT NULL,
@@ -408,7 +408,7 @@ class Install {
             PRIMARY KEY (`ID`)
         ) $collate;";
 
-        $sql_store = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['store'] . "` (
+        $sql_store = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['store'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `status` varchar(20) DEFAULT NULL,
             `name` varchar(100) NOT NULL,
@@ -419,7 +419,7 @@ class Install {
             PRIMARY KEY (`ID`)
         ) $collate;";
 
-        $sql_store_users = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['store_users'] . "` (
+        $sql_store_users = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['store_users'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `store_id` bigint(20) NOT NULL,
             `user_id` bigint(20) NOT NULL,
@@ -428,7 +428,7 @@ class Install {
             PRIMARY KEY (`ID`)
         ) $collate;";
 
-        $sql_store_meta = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['store_meta'] . "` (
+        $sql_store_meta = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['store_meta'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `store_id` bigint(20) NOT NULL,
             `meta_key` VARCHAR(255) DEFAULT NULL,
@@ -436,7 +436,7 @@ class Install {
             PRIMARY KEY (`ID`)
         ) $collate;";
 
-        $sql_transaction = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['transaction'] . "` (
+        $sql_transaction = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['transaction'] . "` (
             `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `store_id` bigint(20) unsigned NOT NULL,
             `order_id` bigint(20) unsigned DEFAULT NULL,
@@ -459,7 +459,7 @@ class Install {
             KEY `idx_type` (`transaction_type`)
         ) $collate;";
 
-        $sql_qna = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['customer_queries'] . "` (
+        $sql_qna = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['customer_queries'] . "` (
             `id` INT NOT NULL AUTO_INCREMENT,
             `product_id` INT NOT NULL,
             `store_id` INT NOT NULL,
@@ -477,7 +477,7 @@ class Install {
             PRIMARY KEY (`id`)
         ) $collate;";
 
-        $sql_report_abuse = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['report_abuse'] . "` (
+        $sql_report_abuse = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['report_abuse'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `store_id` bigint(20) NOT NULL,
             `product_id` bigint(20) NOT NULL,
@@ -489,14 +489,14 @@ class Install {
             PRIMARY KEY (`ID`)
         ) $collate;";
 
-        $sql_shared_listing = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['shared_listing'] . "` (
+        $sql_shared_listing = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['shared_listing'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `listing_products` VARCHAR(255) NOT NULL DEFAULT '',
             `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (`ID`)
         ) $collate;";
 
-        $sql_review = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['review'] . "` (
+        $sql_review = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['review'] . "` (
             `review_id` BIGINT(20) NOT NULL AUTO_INCREMENT,
             `store_id` BIGINT(20) NOT NULL,
             `customer_id` BIGINT(20) NOT NULL,
@@ -515,7 +515,7 @@ class Install {
             PRIMARY KEY (`review_id`)
         ) $collate;";
 
-        $sql_ratings = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['rating'] . "` (
+        $sql_ratings = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['rating'] . "` (
             `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
             `review_id` BIGINT(20) NOT NULL,
             `parameter` VARCHAR(100) NOT NULL,
@@ -523,7 +523,7 @@ class Install {
             PRIMARY KEY (`id`)
         ) $collate;";
 
-        $sql_notifications = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['notifications'] . "` (
+        $sql_notifications = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['notifications'] . "` (
             `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
             `store_id` BIGINT(20) DEFAULT NULL,
             `category` ENUM('activity', 'notification') NOT NULL DEFAULT 'activity',
@@ -537,7 +537,7 @@ class Install {
             PRIMARY KEY (`id`)
         ) $collate;";
 
-        $sql_system_events = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['system_events'] . "` (
+        $sql_system_events = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['system_events'] . "` (
             `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
             `event_name` VARCHAR(255) NOT NULL,
             `description` TEXT NULL,
@@ -562,7 +562,7 @@ class Install {
             PRIMARY KEY (`id`)
         ) $collate;";
 
-        $sql_stats = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['visitors_stats'] . "` (
+        $sql_stats = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['visitors_stats'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `store_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
             `user_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
@@ -589,7 +589,7 @@ class Install {
             KEY ip (ip)
         ) $collate;";
 
-        $sql_logs = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['activity_logs'] . "` (
+        $sql_logs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['activity_logs'] . "` (
             `ID` bigint(20) NOT NULL AUTO_INCREMENT,
             `store_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
             `message` text NOT NULL,
@@ -625,15 +625,18 @@ class Install {
     public function create_database_triggers() {
         global $wpdb;
 
+        // Trigger name must be prefixed: unprefixed, it's a single global name, so another site
+        // sharing this database (different $wpdb->prefix) would drop/overwrite this one's trigger.
+        $trigger_name = $wpdb->prefix . 'update_store_balance';
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-        $wpdb->query( 'DROP TRIGGER IF EXISTS update_store_balance' );
+        $wpdb->query( $wpdb->prepare( 'DROP TRIGGER IF EXISTS %i', $trigger_name ) );
         $table = $wpdb->prefix . Utill::TABLES['transaction'];
         // Create the trigger.
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
         $wpdb->query(
             $wpdb->prepare(
                 "
-        CREATE TRIGGER update_store_balance
+        CREATE TRIGGER %i
         BEFORE INSERT ON %i
         FOR EACH ROW
         BEGIN
@@ -703,6 +706,7 @@ class Install {
             END IF;
         END;
         ",
+                $trigger_name,
                 $table,
                 $table
             )
@@ -1767,10 +1771,6 @@ class Install {
 
         if ( ! empty( $previous_dashboard_settings['setup_wizard_introduction'] ) ) {
             $general_settings['setup_wizard_introduction'] = $previous_dashboard_settings['setup_wizard_introduction'];
-        }
-
-        if ( ! empty( $previous_dashboard_settings['mvx_vendor_dashboard_custom_css'] ) ) {
-            $tool_settings['custom_css_product_page'] = $previous_dashboard_settings['mvx_vendor_dashboard_custom_css'];
         }
 
         if ( ! empty( $previous_dashboard_settings['mvx_new_dashboard_site_logo'] ) ) {

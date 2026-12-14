@@ -143,7 +143,7 @@ class Installer {
             );
         } else {
             // Create message table.
-            $sql_message = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['message'] . "` (
+            $sql_message = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['message'] . "` (
                 `chat_message_id` bigint(20) NOT NULL AUTO_INCREMENT,
                 `to_user_id` bigint(20) NOT NULL,
                 `from_user_id` bigint(20) NOT NULL,
@@ -164,7 +164,7 @@ class Installer {
         }
 
         // Create enquiry table.
-            $sql_enquiry = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['enquiry'] . "` (
+            $sql_enquiry = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['enquiry'] . "` (
             `id` bigint(20) NOT NULL AUTO_INCREMENT,
             `product_info` text NOT NULL,
             `user_id` bigint(20) NOT NULL DEFAULT 0,
@@ -179,7 +179,7 @@ class Installer {
         dbDelta( $sql_enquiry );
 
         // Create rules table.
-        $sql_rule = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['rule'] . "` (
+        $sql_rule = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['rule'] . "` (
             `id` bigint(20) NOT NULL AUTO_INCREMENT,
             `name` text,
             `user_id` bigint(20),
@@ -913,11 +913,6 @@ class Installer {
             'set_wholesale_products_page' => intval( get_option( 'wholesale_products_page' ) ),
         );
         update_option( 'catalogx_pages_settings', $page_settings );
-
-        $tool_settings = array(
-            'custom_css_product_page' => ! empty( $previous_button_settings['custom_css_product_page'] ) ? $previous_button_settings['custom_css_product_page'] : '',
-        );
-        update_option( 'catalogx_tools_settings', $tool_settings );
 
         // Update form settings.
 
