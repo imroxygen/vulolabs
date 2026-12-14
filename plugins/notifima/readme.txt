@@ -164,6 +164,14 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bun
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/user)
 
+== External services ==
+
+= Usage diagnostics (optional) =
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, notification settings) with VuloCloud (VuloLabs) to improve Notifima. No subscriber personal info or email addresses are collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 == Screenshots ==
 1. Stock alert plugin settings panel
 2. Prompt Messages

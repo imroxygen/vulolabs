@@ -82,7 +82,6 @@ class Install {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		}
 
-		// No "IF NOT EXISTS" here (unlike the table below).
 		$sql_scans = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['scan'] . "` (
             `id`               bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `scanner_id`       varchar(100) NOT NULL,
@@ -103,7 +102,6 @@ class Install {
             KEY `idx_created` (`created_at`)
         ) $collate;";
 
-		// No "IF NOT EXISTS": dbDelta's `preg_match( '|CREATE TABLE|',... )` would capture "IF" as the table name, never diffing the real table, so a new column wouldn't reach an installed site.
 		$sql_scan_findings = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['scan_finding'] . "` (
             `id`           bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `scan_id`      bigint(20) unsigned NOT NULL,
@@ -127,7 +125,7 @@ class Install {
             KEY `idx_category` (`category`)
         ) $collate;";
 
-		$sql_automations = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['automations'] . "` (
+		$sql_automations = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['automations'] . "` (
             `id`                bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `name`              varchar(191) NOT NULL,
             `rule_id`           bigint(20) unsigned DEFAULT NULL,
@@ -148,7 +146,7 @@ class Install {
             KEY `idx_category` (`category`)
         ) $collate;";
 
-		$sql_automations_runs = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['automations_run'] . "` (
+		$sql_automations_runs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['automations_run'] . "` (
             `id`               bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `automation_id`    bigint(20) unsigned NOT NULL,
             `triggered_by`     varchar(50) NOT NULL,
@@ -168,7 +166,6 @@ class Install {
             KEY `idx_started` (`started_at`)
         ) $collate;";
 
-		// No "IF NOT EXISTS" here (unlike every other CREATE TABLE in this file).
 		$sql_ai_history = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['ai_history'] . "` (
             `id`                bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `request_id`        varchar(64) DEFAULT NULL,
@@ -188,7 +185,7 @@ class Install {
             KEY `idx_surface` (`surface`)
         ) $collate;";
 
-		$sql_reports = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['report'] . "` (
+		$sql_reports = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['report'] . "` (
             `id`            bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `report_type`   varchar(50) NOT NULL,
             `format`        varchar(10) NOT NULL DEFAULT 'pdf',
@@ -205,7 +202,7 @@ class Install {
             KEY `idx_period` (`period_start`, `period_end`)
         ) $collate;";
 
-		$sql_activity_logs = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['activity_log'] . "` (
+		$sql_activity_logs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['activity_log'] . "` (
             `id`          bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `event_type`  varchar(100) NOT NULL,
             `object_type` varchar(50) DEFAULT NULL,
@@ -222,7 +219,6 @@ class Install {
             KEY `idx_created` (`created_at`)
         ) $collate;";
 
-		// No "IF NOT EXISTS" here - same dbDelta()/"IF NOT EXISTS" ALTER-path bug documented above ai_history's own CREATE.
 		$sql_ai_action_runs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['ai_action_run'] . "` (
             `id`              bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `action_id`       varchar(100) NOT NULL,
@@ -282,7 +278,7 @@ class Install {
 
 		$collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['ai_conversation'] . "` (
+		$sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['ai_conversation'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `user_id`    bigint(20) unsigned NOT NULL,
             `title`      varchar(255) NOT NULL,
@@ -359,7 +355,7 @@ class Install {
 
 		$collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['snapshot'] . "` (
+		$sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['snapshot'] . "` (
             `id`            bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `snapshot_type` varchar(30) NOT NULL,
             `snapshot_date` date NOT NULL,
@@ -386,7 +382,7 @@ class Install {
 
 		$collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['performance_sample'] . "` (
+		$sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['performance_sample'] . "` (
             `id`               bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `sample_type`      varchar(10) NOT NULL,
             `response_time_ms` smallint(5) unsigned DEFAULT NULL,
@@ -417,7 +413,7 @@ class Install {
 
 		$collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['page_speed'] . "` (
+		$sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['page_speed'] . "` (
             `id`               bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `url`              varchar(500) NOT NULL,
             `title`            varchar(255) NOT NULL DEFAULT '',
@@ -461,7 +457,7 @@ class Install {
 
 		$collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['security_event'] . "` (
+		$sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['security_event'] . "` (
             `id`                 bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `event_type`         varchar(20) NOT NULL,
             `ip_address`         varchar(45) NOT NULL,
@@ -530,7 +526,6 @@ class Install {
 
 		$collate = $wpdb->get_charset_collate();
 
-		// No "IF NOT EXISTS" - same dbDelta()-misparses-the-table-name limitation documented at length on create_backups_table() below.
 		$sql_crawler_visits = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['crawler_visit'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `bot_name`       varchar(50) NOT NULL,

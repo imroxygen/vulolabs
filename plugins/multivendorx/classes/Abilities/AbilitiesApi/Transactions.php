@@ -60,7 +60,9 @@ class Transactions {
                     ),
                 ),
                 'execute_callback'    => array( $this, 'get_transactions' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, 'view_transactions' );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );

@@ -303,6 +303,12 @@ VuloForm hands email to your site's mail system, and it cannot see whether it re
 
 VuloForm does not connect to any external service by default. The services below are used only if you choose to enable them.
 
+= Usage diagnostics (optional) =
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, form config) with VuloCloud (VuloLabs) to improve VuloForm. No data submitted by users through your forms is collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 = Google reCAPTCHA (optional) =
 
 If you switch on reCAPTCHA for a form, the form loads Google's reCAPTCHA script for every visitor who opens it, and Google receives information about the visitor's device and behaviour. When a form is sent, the server verifies the answer with Google. VuloForm's server does not send the visitor's IP address in that check.

@@ -15,6 +15,13 @@ import {
 	ToolbarGroup,
 } from '@wordpress/components';
 
+// Local placeholder avatar for the editor preview - no remote request.
+const PLACEHOLDER_AVATAR =
+	'data:image/svg+xml;utf8,' +
+	encodeURIComponent(
+		'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" fill="#dcdcde"/><circle cx="48" cy="38" r="18" fill="#a7aaad"/><path d="M14 90c3-22 20-34 34-34s31 12 34 34" fill="#a7aaad"/></svg>'
+	);
+
 registerBlockType('multivendorx/store-review', {
 	attributes: {
 		reviewsToShow: {
@@ -111,7 +118,7 @@ registerBlockType('multivendorx/store-review', {
 									<img
 										aria-hidden="true"
 										alt=""
-										src="https://secure.gravatar.com/avatar/be3221a6fac131657111728b4d912a877ec158b123d5db3afef3bd8a59784ece?s=96&d=mm&r=g"
+										src={PLACEHOLDER_AVATAR}
 									/>
 								</div>
 
@@ -180,7 +187,7 @@ registerBlockType('multivendorx/store-review', {
 									<img
 										aria-hidden="true"
 										alt=""
-										src="https://secure.gravatar.com/avatar/be3221a6fac131657111728b4d912a877ec158b123d5db3afef3bd8a59784ece?s=96&d=mm&r=g"
+										src={PLACEHOLDER_AVATAR}
 									/>
 								</div>
 
@@ -249,7 +256,7 @@ registerBlockType('multivendorx/store-review', {
 									<img
 										aria-hidden="true"
 										alt=""
-										src="https://secure.gravatar.com/avatar/1b8d7f9e3a2c4d5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0?s=96&d=mm&r=g"
+										src={PLACEHOLDER_AVATAR}
 									/>
 								</div>
 

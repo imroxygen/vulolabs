@@ -107,12 +107,18 @@ Not in this version.
 
 == External services ==
 
+= Storage destinations (optional) =
+
 VuloBackup contacts an external service only when you configure one as a storage destination:
 
 * **Amazon S3 or an S3-compatible service you choose.** Your backup archives, their manifest and a small test file are sent to the endpoint and bucket you enter, authenticated with the keys you enter. Amazon's terms: https://aws.amazon.com/service-terms/ and privacy notice: https://aws.amazon.com/privacy/. For another provider, that provider's terms apply.
 * **An SFTP server you choose.** The same files are sent to the server you enter.
 
-No data is sent to VuloLabs. There is no telemetry.
+= Usage diagnostics (optional) =
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type) with VuloCloud (VuloLabs) to improve VuloBackup. No backup archives or their contents are included. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 
 == Third-party libraries ==
 

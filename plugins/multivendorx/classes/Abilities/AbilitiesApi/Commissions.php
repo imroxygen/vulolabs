@@ -52,7 +52,9 @@ class Commissions {
                 ),
                 'output_schema'       => array( 'type' => 'object' ),
                 'execute_callback'    => array( $this, 'get_commission_summary' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, 'view_commission_history' );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );

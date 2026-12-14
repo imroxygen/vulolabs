@@ -50,7 +50,12 @@ class Stores {
                     ),
                 ),
                 'execute_callback'    => array( $this, 'get_stores' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                // Response includes commission/transaction balances, so membership alone isn't
+                // enough - require at least one finance-viewing capability, same as Dashboard.php's
+                // own gating of that data.
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, array( 'read_shop_earning', 'view_transactions', 'view_commission_history' ) );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );
@@ -77,7 +82,9 @@ class Stores {
                     'additionalProperties' => false,
                 ),
                 'execute_callback'    => array( $this, 'update_store' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, 'manage_store_settings' );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );

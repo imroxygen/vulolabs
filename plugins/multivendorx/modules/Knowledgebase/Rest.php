@@ -218,6 +218,17 @@ class Rest extends \WP_REST_Controller {
             );
         }
 
+        // Store owners (gated via 'edit_stores' in multivendorx_get_items_permissions_check) may
+        // only read published articles by id - drafts/pending are for admins managing the
+        // knowledgebase, not store-facing content yet.
+        if ( 'publish' !== $post->post_status && ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
+            return new \WP_Error(
+                'not_found',
+                __( 'Knowledge Base article not found', 'multivendorx' ),
+                array( 'status' => 404 )
+            );
+        }
+
         return rest_ensure_response( $this->prepare_item_for_response( $post, $request ) );
     }
 

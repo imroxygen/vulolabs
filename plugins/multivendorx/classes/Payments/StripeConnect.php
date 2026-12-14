@@ -292,6 +292,11 @@ class StripeConnect {
 			return false;
         }
 
+        // Connecting a payout account needs payout-management permission, not just store membership.
+        if ( ! current_user_can( 'manage_options' ) && ! Utill::current_user_has_capability( array( 'edit_withdrawl_request' ) ) ) {
+            return false;
+        }
+
         $config = $this->get_store_stripe_config();
         $store  = $config['store'];
         if ( empty( $store ) ) {

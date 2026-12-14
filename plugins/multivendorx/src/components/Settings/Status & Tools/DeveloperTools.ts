@@ -119,25 +119,6 @@ export default {
 			],
 		},
 		{
-			key: 'separator_content_store_dashboard_styling',
-			type: 'section',
-			icon: 'css',
-			title: __('Store dashboard styling', 'multivendorx'),
-			desc: __(
-				'Add your own CSS to change how the store dashboard looks.',
-				'multivendorx'
-			),
-		},
-		{
-			key: 'custom_css_product_page',
-			type: 'textarea',
-			desc: __(
-				'Add additional styling CSS to customize the store dashboard’s layoutand and adjust how it looks for sellers.',
-				'multivendorx'
-			),
-			label: __('Store dashboard custom CSS', 'multivendorx'),
-		},
-		{
 			key: 'separator_content_notification_events_handling',
 			type: 'section',
 			icon: 'notification',

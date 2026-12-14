@@ -171,12 +171,6 @@ class Frontend {
             FrontendScripts::localize_scripts( 'catalogx-enquiry-frontend-script' );
             FrontendScripts::enqueue_script( 'catalogx-enquiry-form-script' );
             FrontendScripts::localize_scripts( 'catalogx-enquiry-form-script' );
-
-            // additional css.
-            $custom_css = CatalogX()->setting->get_setting( 'custom_css_product_page' );
-            if ( ! empty( $custom_css ) ) {
-                wp_add_inline_style( 'catalogx-enquiry-form-style', $custom_css );
-            }
         }
     }
 
