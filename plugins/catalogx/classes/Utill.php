@@ -29,6 +29,7 @@ class Utill {
         'enquiry' => 'catalogx_enquiry',
         'rule'    => 'catalogx_rules',
         'message' => 'catalogx_messages',
+        'webhooks' => 'catalogx_webhooks',
     );
 
     /**

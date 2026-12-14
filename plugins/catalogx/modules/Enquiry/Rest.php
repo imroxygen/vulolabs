@@ -280,6 +280,19 @@ class Rest {
                     $attachments
                 );
 
+                do_action(
+                    'catalogx_webhooks_trigger',
+                    'enquiry.submitted',
+                    array(
+                        'enquiry_id'          => absint( $enquiry_id ),
+                        'user_name'           => sanitize_text_field( (string) $enquiry_data['user_name'] ),
+                        'user_email'          => sanitize_email( (string) $enquiry_data['user_email'] ),
+                        'product_id'          => $product_info,
+                        'variations'          => $product_variations,
+                        'user_enquiry_fields' => $additional_fields,
+                    )
+                );
+
                 // Check if page redirection after enquiry is enabled.
 
                 $is_redirect_enabled = CatalogX()->setting->get_setting( 'is_page_redirect' );

@@ -171,6 +171,19 @@ class Quotes extends \WP_REST_Controller {
                 )
             );
 
+            do_action(
+                'catalogx_webhooks_trigger',
+                'quote.submitted',
+                array(
+                    'order_id'         => absint( $order->get_id() ),
+                    'customer_name'    => sanitize_text_field( $customer_name ),
+                    'customer_email'   => sanitize_email( $customer_email ),
+                    'customer_phone'   => sanitize_text_field( $customer_phone ),
+                    'customer_message' => sanitize_textarea_field( $customer_message ),
+                    'products'         => $product_info,
+                )
+            );
+
             // Clear cart if applicable.
             if ( $request->get_param( 'formData' ) ) {
                 CatalogX()->quotecart->clear_quote_cart();

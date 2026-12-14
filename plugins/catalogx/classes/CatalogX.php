@@ -64,6 +64,14 @@ final class CatalogX {
         $this->services['date_format']            = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
         $this->services['logger']                 = new \VuloLabs\Logging\Logger( 'catalogx' );
         $this->services['log_cleanup']             = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
+        $this->services['webhooks']               = new \VuloLabs\Webhooks\Webhooks(
+            array(
+                'table_name'     => Utill::TABLES['webhooks'],
+                'rest_namespace' => $this->services['rest_namespace'],
+                'plugin_slug'    => 'catalogx',
+                'logger'         => $this->services['logger'],
+            )
+        );
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
