@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'wholesale',
 	priority: 3,
-	headerTitle: __('Wholesale', 'multivendorx'),
+	headerTitle: __('Wholesale', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Configure rules for wholesale buyers and pricing.',
 		'multivendorx'
@@ -14,7 +14,7 @@ export default {
 		{
 			key: 'wholesale_buyer_verification',
 			type: 'choice-toggle',
-			label: __('Wholesale buyer verification', 'multivendorx'),
+			label: __('Wholesale buyer verification', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Decide how wholesale buyers are approved before they can access bulk pricing.',
 				'multivendorx'
@@ -26,12 +26,12 @@ export default {
 			options: [
 				{
 					key: 'automatic',
-					label: __('Automatic', 'multivendorx'),
+					label: __('Automatic', 'dc-woocommerce-multi-vendor'),
 					value: 'automatic',
 				},
 				{
 					key: 'manual',
-					label: __('Manual', 'multivendorx'),
+					label: __('Manual', 'dc-woocommerce-multi-vendor'),
 					value: 'manual',
 				},
 			],
@@ -41,7 +41,7 @@ export default {
 		{
 			key: 'wholesale_price_access',
 			type: 'choice-toggle',
-			label: __('Who can see wholesale prices', 'multivendorx'),
+			label: __('Who can see wholesale prices', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose which users can see wholesale pricing in store catalogs.',
 				'multivendorx'
@@ -53,12 +53,12 @@ export default {
 			options: [
 				{
 					key: 'registered',
-					label: __('All registered users', 'multivendorx'),
+					label: __('All registered users', 'dc-woocommerce-multi-vendor'),
 					value: 'registered',
 				},
 				{
 					key: 'wholesale_only',
-					label: __('Approved wholesale buyers only', 'multivendorx'),
+					label: __('Approved wholesale buyers only', 'dc-woocommerce-multi-vendor'),
 					value: 'wholesale_only',
 				},
 			],
@@ -68,7 +68,7 @@ export default {
 		{
 			key: 'wholesale_price_display',
 			type: 'choice-toggle',
-			label: __('How wholesale prices are shown', 'multivendorx'),
+			label: __('How wholesale prices are shown', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Control whether wholesale prices are shown alongside retail prices or separately.',
 				'multivendorx'
@@ -80,12 +80,12 @@ export default {
 			options: [
 				{
 					key: 'with_retail',
-					label: __('Along with retail prices', 'multivendorx'),
+					label: __('Along with retail prices', 'dc-woocommerce-multi-vendor'),
 					value: 'with_retail',
 				},
 				{
 					key: 'wholesale_price',
-					label: __('Wholesale price only', 'multivendorx'),
+					label: __('Wholesale price only', 'dc-woocommerce-multi-vendor'),
 					value: 'wholesale_price',
 				},
 			],

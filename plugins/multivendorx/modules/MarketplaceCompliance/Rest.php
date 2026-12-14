@@ -88,7 +88,7 @@ class Rest extends \WP_REST_Controller {
         // Verify nonce.
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -116,7 +116,7 @@ class Rest extends \WP_REST_Controller {
                 if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                     return new \WP_Error(
                         'rest_forbidden',
-                        __( 'You are not allowed to view this store\'s reports.', 'multivendorx' ),
+                        __( 'You are not allowed to view this store\'s reports.', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 403 )
                     );
                 }
@@ -184,7 +184,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -197,7 +197,7 @@ class Rest extends \WP_REST_Controller {
     public function delete_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -212,7 +212,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $id ) {
                 return new \WP_Error(
                     'invalid_id',
-                    __( 'Invalid report ID', 'multivendorx' ),
+                    __( 'Invalid report ID', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -222,14 +222,14 @@ class Rest extends \WP_REST_Controller {
             if ( ! $report ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Report not found', 'multivendorx' ),
+                    __( 'Report not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
             if ( ! StoreUtil::current_user_can_manage_store( $report['store_id'] ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to delete this report.', 'multivendorx' ),
+                    __( 'You are not allowed to delete this report.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -239,7 +239,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $deleted ) {
                 return new \WP_Error(
                     'delete_failed',
-                    __( 'Failed to delete report', 'multivendorx' ),
+                    __( 'Failed to delete report', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 500 )
                 );
             }
@@ -248,7 +248,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 }

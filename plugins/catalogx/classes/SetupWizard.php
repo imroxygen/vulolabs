@@ -34,7 +34,8 @@ class SetupWizard {
      * @return void
      */
     public function admin_menus() {
-        add_dashboard_page( '', '', 'manage_options', 'catalogx-setup', array( $this, 'render_setup_wizard' ) );
+        add_dashboard_page( __( 'CatalogX Setup', 'catalogx' ), __( 'CatalogX Setup', 'catalogx' ), 'manage_options', 'catalogx-setup', array( $this, 'render_setup_wizard' ) );
+        remove_submenu_page( 'index.php', 'catalogx-setup' );
     }
 
     /**

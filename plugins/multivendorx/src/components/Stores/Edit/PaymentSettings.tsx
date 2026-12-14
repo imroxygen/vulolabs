@@ -116,7 +116,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 								.length > 0,
 					});
 					NoticeManager.add({
-						title: __('Success', 'multivendorx'),
+						title: __('Success', 'dc-woocommerce-multi-vendor'),
 						message: __(
 							'Store saved successfully!',
 							'multivendorx'
@@ -128,7 +128,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 			})
 			.catch(() => {
 				NoticeManager.add({
-					title: __('Error', 'multivendorx'),
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
 					message: __(
 						'Failed to save store settings. Please try again.',
 						'multivendorx'
@@ -143,7 +143,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 			<ContainerComponent>
 				<ColumnComponent grid={8}>
 					<CardComponent
-						title={__('Withdrawal methods', 'multivendorx')}
+						title={__('Withdrawal methods', 'dc-woocommerce-multi-vendor')}
 						titleIcon="withdraw"
 						desc={__(
 							'Where this store’s earnings are paid out. The primary method is used first.',
@@ -198,7 +198,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 				{/* Commission Amount */}
 				<ColumnComponent grid={4}>
 					<CardComponent
-						title={__('Store-specific commission', 'multivendorx')}
+						title={__('Store-specific commission', 'dc-woocommerce-multi-vendor')}
 						titleIcon="commission"
 						desc={__(
 							'A rate for this store only, in place of the marketplace’s.',
@@ -208,7 +208,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 						{/* One setting, one row: what the marketplace keeps from each sale, as a fixed amount plus a percentage. */}
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Commission', 'multivendorx')}
+								label={__('Commission', 'dc-woocommerce-multi-vendor')}
 								htmlFor="commission_fixed"
 								desc={
 									<>
@@ -224,7 +224,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 												'multivendorx'
 											)}
 										</a>
-										{__(' applies.', 'multivendorx')}
+										{__(' applies.', 'dc-woocommerce-multi-vendor')}
 									</>
 								}
 							>

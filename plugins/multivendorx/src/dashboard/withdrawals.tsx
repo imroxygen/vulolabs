@@ -174,7 +174,7 @@ const Withdrawals: React.FC = () => {
 				setRequestWithdrawal(false);
 			}
 			NoticeManager.add({
-				title: __('Great!', 'multivendorx'),
+				title: __('Great!', 'dc-woocommerce-multi-vendor'),
 				message: res.data.message,
 				type: 'success',
 				position: 'float',
@@ -193,7 +193,7 @@ const Withdrawals: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Withdrawals', 'multivendorx')}
+				headerTitle={__('Withdrawals', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'View and keep track of your withdrawals.',
 					'multivendorx'
@@ -202,7 +202,7 @@ const Withdrawals: React.FC = () => {
 
 			<ContainerComponent className="store-withdrawals">
 				<ColumnComponent grid={6}>
-					<CardComponent title={__('Last Withdrawal', 'multivendorx')} titleIcon="withdraw" desc="View your most recent withdrawal details and payment status.">
+					<CardComponent title={__('Last Withdrawal', 'dc-woocommerce-multi-vendor')} titleIcon="withdraw" desc="View your most recent withdrawal details and payment status.">
 						{lastWithdraws && lastWithdraws.length > 0 ? (
 							lastWithdraws.map((item: WithdrawalItem) => (
 								<div
@@ -249,7 +249,7 @@ const Withdrawals: React.FC = () => {
 						<div className="payout-card-wrapper">
 							<div className="price-wrapper">
 								<div className="admin-badge green">
-									{__('Ready to withdraw', 'multivendorx')}
+									{__('Ready to withdraw', 'dc-woocommerce-multi-vendor')}
 								</div>
 								<div className="price">
 									{formatCurrency(
@@ -259,7 +259,7 @@ const Withdrawals: React.FC = () => {
 								{showStoreDeatils && (
 									<>
 										<div className="desc">
-											{__('Minimum required to withdraw - ', 'multivendorx')}
+											{__('Minimum required to withdraw - ', 'dc-woocommerce-multi-vendor')}
 											{data?.threshold > 0 ? (
 												<>
 													<b>
@@ -267,15 +267,15 @@ const Withdrawals: React.FC = () => {
 															data.threshold
 														)}{' '}
 													</b>
-													{__('minimum required to withdraw', 'multivendorx'
+													{__('minimum required to withdraw', 'dc-woocommerce-multi-vendor'
 													)}
 												</>
 											) : (
-												__('No minimum', 'multivendorx')
+												__('No minimum', 'dc-woocommerce-multi-vendor')
 											)}
 										</div>
 										<div className="desc">
-											{__('Reserve balance - ', 'multivendorx')}
+											{__('Reserve balance - ', 'dc-woocommerce-multi-vendor')}
 											{data?.reserve_balance > 0 ? (
 												<>
 													<b>
@@ -289,7 +289,7 @@ const Withdrawals: React.FC = () => {
 													)}
 												</>
 											) : (
-												__('No reserve set', 'multivendorx')
+												__('No reserve set', 'dc-woocommerce-multi-vendor')
 											)}
 										</div>
 									</>
@@ -439,7 +439,7 @@ const Withdrawals: React.FC = () => {
 						className="popup-drawer"
 						header={{
 							icon: 'wallet',
-							title: __('Disburse payment', 'multivendorx'),
+							title: __('Disburse payment', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Release earnings to your stores in a few simple steps - amount, payment processor, and an optional note.',
 								'multivendorx'
@@ -450,7 +450,7 @@ const Withdrawals: React.FC = () => {
 								buttons={[
 									{
 										icon: 'wallet',
-										text: __('Disburse', 'multivendorx'),
+										text: __('Disburse', 'dc-woocommerce-multi-vendor'),
 										color: 'purple',
 										onClick: () => handleWithdrawal(),
 									},
@@ -462,7 +462,7 @@ const Withdrawals: React.FC = () => {
 							{/* start left section */}
 							<FormGroupWrapperComponent>
 								<div className="available-balance">
-									{__('Withdrawable balance', 'multivendorx')}{' '}
+									{__('Withdrawable balance', 'dc-woocommerce-multi-vendor')}{' '}
 									<div>
 										{formatCurrency(data.available_balance)}
 									</div>
@@ -495,7 +495,7 @@ const Withdrawals: React.FC = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Amount', 'multivendorx')}
+									label={__('Amount', 'dc-woocommerce-multi-vendor')}
 									htmlFor="Amount"
 									notice={errors.amount}
 								>

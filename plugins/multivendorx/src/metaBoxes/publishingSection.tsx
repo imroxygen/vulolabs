@@ -25,22 +25,22 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 	}, [starFill]);
 
 	const VISIBILITY_LABELS: Record<string, string> = {
-		visible: __('Shop and search results', 'multivendorx'),
-		catalog: __('Shop only', 'multivendorx'),
-		search: __('Search results only', 'multivendorx'),
-		hidden: __('Hidden', 'multivendorx'),
+		visible: __('Shop and search results', 'dc-woocommerce-multi-vendor'),
+		catalog: __('Shop only', 'dc-woocommerce-multi-vendor'),
+		search: __('Search results only', 'dc-woocommerce-multi-vendor'),
+		hidden: __('Hidden', 'dc-woocommerce-multi-vendor'),
 	};
 
 	const STATUS_LABELS: Record<string, string> = {
-		draft: __('Draft', 'multivendorx'),
-		publish: __('Published', 'multivendorx'),
-		pending: __('Submit', 'multivendorx'),
+		draft: __('Draft', 'dc-woocommerce-multi-vendor'),
+		publish: __('Published', 'dc-woocommerce-multi-vendor'),
+		pending: __('Submit', 'dc-woocommerce-multi-vendor'),
 	};
 
 
 	return (
 		<CardComponent
-			title={__('Publishing', 'multivendorx')}
+			title={__('Publishing', 'dc-woocommerce-multi-vendor')}
 			titleIcon="publish"
 			desc="Manage your product’s visibility and publishing status."
 			action={
@@ -50,7 +50,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 						style={{ cursor: 'pointer' }}
 						className="field-wrapper"
 					>
-						{__('Featured product', 'multivendorx')}
+						{__('Featured product', 'dc-woocommerce-multi-vendor')}
 						<i
 							className={`star-icon ${starFill || product?.featured ? 'adminfont-star' : 'adminfont-star-o'}`}
 						/>
@@ -61,7 +61,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 			<FormGroupWrapperComponent>
 				<FormGroupComponent
 					row
-					label={__('Catalog Visibility', 'multivendorx')}
+					label={__('Catalog Visibility', 'dc-woocommerce-multi-vendor')}
 					htmlFor="catalog-visibility"
 				>
 					<div ref={visibilityRef}>
@@ -115,7 +115,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 										{
 											key: 'hidden',
 											value: 'hidden',
-											label: __('Hidden', 'multivendorx'),
+											label: __('Hidden', 'dc-woocommerce-multi-vendor'),
 										},
 									]}
 									value={product.catalog_visibility}
@@ -133,7 +133,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 				</FormGroupComponent>
 				<FormGroupComponent
 					row
-					label={__('Product Status', 'multivendorx')}
+					label={__('Product Status', 'dc-woocommerce-multi-vendor')}
 					htmlFor="status"
 				>
 					<div ref={visibilityRef}>
@@ -172,12 +172,12 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 										{
 											key: 'draft',
 											value: 'draft',
-											label: __('Draft', 'multivendorx'),
+											label: __('Draft', 'dc-woocommerce-multi-vendor'),
 										},
 										{
 											key: 'pending',
 											value: 'pending',
-											label: __('Submit', 'multivendorx'),
+											label: __('Submit', 'dc-woocommerce-multi-vendor'),
 										},
 									]}
 									value={product.status}
@@ -193,7 +193,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 
 				<FormGroupComponent
 					row
-					label={__('Cataloged at', 'multivendorx')}
+					label={__('Cataloged at', 'dc-woocommerce-multi-vendor')}
 					htmlFor="status"
 				>
 					<div className="catalog-visibility">

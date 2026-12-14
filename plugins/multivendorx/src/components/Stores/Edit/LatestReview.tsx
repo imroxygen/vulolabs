@@ -45,7 +45,7 @@ const LatestReview: React.FC<LatestReviewProps> = ({ store_id }) => {
 
 	const headers = {
 		customer_name: {
-			label: __('Customer', 'multivendorx'),
+			label: __('Customer', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -58,12 +58,12 @@ const LatestReview: React.FC<LatestReviewProps> = ({ store_id }) => {
 		info_icon: 'person',
 		info_descriptions: [
 			{
-				label: __('Rating', 'multivendorx'),
+				label: __('Rating', 'dc-woocommerce-multi-vendor'),
 				icon: 'store-review',
 				value: row.overall_rating ?? '—',
 			},
 			{
-				label: __('Content', 'multivendorx'),
+				label: __('Content', 'dc-woocommerce-multi-vendor'),
 				icon: 'text',
 				value: truncateText(row.review_content, 20) || '—',
 			},

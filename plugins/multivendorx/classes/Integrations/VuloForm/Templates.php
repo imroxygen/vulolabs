@@ -41,14 +41,14 @@ class Templates {
         }
 
         $settings                    = \VuloForm\Forms\Schema::default_settings();
-        $settings['submit_label']    = __( 'Register your store', 'multivendorx' );
+        $settings['submit_label']    = __( 'Register your store', 'dc-woocommerce-multi-vendor' );
         $settings['notifications'][] = \VuloForm\Forms\Templates::admin_notification( 'email' );
 
         $templates[ self::TEMPLATE_ID ] = array(
-            'title'    => __( 'Store registration (MultiVendorX)', 'multivendorx' ),
-            'desc'     => __( 'Store name, description, contact details and address for a new vendor application.', 'multivendorx' ),
+            'title'    => __( 'Store registration (MultiVendorX)', 'dc-woocommerce-multi-vendor' ),
+            'desc'     => __( 'Store name, description, contact details and address for a new vendor application.', 'dc-woocommerce-multi-vendor' ),
             'icon'     => 'store',
-            'category' => __( 'MultiVendorX', 'multivendorx' ),
+            'category' => __( 'MultiVendorX', 'dc-woocommerce-multi-vendor' ),
             // Makes `VuloForm\Forms\Templates::all()` stamp `settings.template` = self::TEMPLATE_ID
             // onto every form created from this template, persisted in that form's own schema --
             // what `Integration::lock_login_field()`'s `vuloform_locked_fields`/`locked` data and
@@ -79,27 +79,27 @@ class Templates {
             array(
                 'type'     => 'text',
                 'key'      => 'name',
-                'label'    => __( 'Store name', 'multivendorx' ),
+                'label'    => __( 'Store name', 'dc-woocommerce-multi-vendor' ),
                 'required' => true,
                 'default'  => '{query:name}',
             ),
             array(
                 'type'     => 'email',
                 'key'      => 'email',
-                'label'    => __( 'Email', 'multivendorx' ),
+                'label'    => __( 'Email', 'dc-woocommerce-multi-vendor' ),
                 'required' => true,
                 'default'  => '{user:email}',
             ),
             array(
                 'type'    => 'textarea',
                 'key'     => 'description',
-                'label'   => __( 'Store description', 'multivendorx' ),
+                'label'   => __( 'Store description', 'dc-woocommerce-multi-vendor' ),
                 'default' => '{query:description}',
             ),
             array(
                 'type'              => 'phone',
                 'key'               => 'phone',
-                'label'             => __( 'Phone', 'multivendorx' ),
+                'label'             => __( 'Phone', 'dc-woocommerce-multi-vendor' ),
                 'default'           => '{query:phone}',
                 // Without this, VuloForm mishandles the field's nested value as a plain string.
                 'show_country_code' => true,
@@ -107,13 +107,13 @@ class Templates {
             array(
                 'type'    => 'email',
                 'key'     => 'paypal_email',
-                'label'   => __( 'PayPal email', 'multivendorx' ),
+                'label'   => __( 'PayPal email', 'dc-woocommerce-multi-vendor' ),
                 'default' => '{query:paypal_email}',
             ),
             array(
                 'type'    => 'text',
                 'key'     => 'address',
-                'label'   => __( 'Address', 'multivendorx' ),
+                'label'   => __( 'Address', 'dc-woocommerce-multi-vendor' ),
                 'default' => '{query:address}',
             ),
         );
@@ -135,8 +135,8 @@ class Templates {
         return array(
             'type'    => 'html',
             'key'     => self::LOGIN_FIELD_KEY,
-            'label'   => __( 'Woocommerce login/registration block', 'multivendorx' ),
-            'content' => __( 'This fields are non editable.', 'multivendorx' ),
+            'label'   => __( 'Woocommerce login/registration block', 'dc-woocommerce-multi-vendor' ),
+            'content' => __( 'This fields are non editable.', 'dc-woocommerce-multi-vendor' ),
         );
     }
 }

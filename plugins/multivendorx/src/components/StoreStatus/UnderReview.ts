@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'under-review',
 	priority: 1,
-	name: __('Under Review', 'multivendorx'),
+	name: __('Under Review', 'dc-woocommerce-multi-vendor'),
 	desc: '',
 	icon: 'adminfont-store-inventory',
 	submitUrl: 'settings',
@@ -11,12 +11,12 @@ export default {
 		{
 			key: 'restriction_for_under_review',
 			type: 'checkbox',
-			label: __('Account capabilities', 'multivendorx'),
+			label: __('Account capabilities', 'dc-woocommerce-multi-vendor'),
 
 			options: [
 				{
 					key: 'hide_store_products',
-					label: __('Hide store and products', 'multivendorx'),
+					label: __('Hide store and products', 'dc-woocommerce-multi-vendor'),
 					value: 'hide_store_products',
 					desc: __(
 						'Removes the store and all its products from the marketplace. Customers cannot view the store, access products, or place orders.',
@@ -25,7 +25,7 @@ export default {
 				},
 				{
 					key: 'disable_product_upload',
-					label: __('Disable product upload', 'multivendorx'),
+					label: __('Disable product upload', 'dc-woocommerce-multi-vendor'),
 					value: 'disable_product',
 					desc: __(
 						'Temporarily disables product sales and order fulfillment while the review is in progress.',
@@ -34,7 +34,7 @@ export default {
 				},
 				{
 					key: 'disable_payouts',
-					label: __('Disable payouts', 'multivendorx'),
+					label: __('Disable payouts', 'dc-woocommerce-multi-vendor'),
 					value: 'DisablePayouts',
 					desc: __(
 						'Suspends payout processing. Earnings will be released once the store successfully clears the review.',
@@ -46,9 +46,9 @@ export default {
 		},
 		{
 			key: 'under_review_msg',
-			label: __('Message shown to stores under review', 'multivendorx'),
+			label: __('Message shown to stores under review', 'dc-woocommerce-multi-vendor'),
 			type: 'text',
-			des: __('What pending stores can do', 'multivendorx'),
+			des: __('What pending stores can do', 'dc-woocommerce-multi-vendor'),
 		},
 	],
 };

@@ -33,13 +33,13 @@ import { applyFilters } from '@wordpress/hooks';
 
 /** A store's status as its pill reads it. */
 const STATUS_LABELS: Record<string, string> = {
-	active: __('Active', 'multivendorx'),
-	pending: __('Pending', 'multivendorx'),
-	rejected: __('Rejected', 'multivendorx'),
-	suspended: __('Suspended', 'multivendorx'),
-	permanently_rejected: __('Permanently rejected', 'multivendorx'),
-	under_review: __('Under review', 'multivendorx'),
-	deactivated: __('Deactivated', 'multivendorx'),
+	active: __('Active', 'dc-woocommerce-multi-vendor'),
+	pending: __('Pending', 'dc-woocommerce-multi-vendor'),
+	rejected: __('Rejected', 'dc-woocommerce-multi-vendor'),
+	suspended: __('Suspended', 'dc-woocommerce-multi-vendor'),
+	permanently_rejected: __('Permanently rejected', 'dc-woocommerce-multi-vendor'),
+	under_review: __('Under review', 'dc-woocommerce-multi-vendor'),
+	deactivated: __('Deactivated', 'dc-woocommerce-multi-vendor'),
 };
 
 const EditStore = () => {
@@ -86,8 +86,8 @@ const EditStore = () => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Great!', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Great!', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -203,8 +203,8 @@ const EditStore = () => {
 			type: 'file',
 			content: {
 				id: 'store-overview',
-				headerTitle: __('Overview', 'multivendorx'),
-				headerDescription: __('Store Information', 'multivendorx'),
+				headerTitle: __('Overview', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Store Information', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -213,8 +213,8 @@ const EditStore = () => {
 			type: 'file',
 			content: {
 				id: 'store',
-				headerTitle: __('General', 'multivendorx'),
-				headerDescription: __('Store Information', 'multivendorx'),
+				headerTitle: __('General', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Store Information', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -223,8 +223,8 @@ const EditStore = () => {
 			type: 'file',
 			content: {
 				id: 'payment',
-				headerTitle: __('Payment', 'multivendorx'),
-				headerDescription: __('Payment Methods', 'multivendorx'),
+				headerTitle: __('Payment', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Payment Methods', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -233,8 +233,8 @@ const EditStore = () => {
 			type: 'file',
 			content: {
 				id: 'staff',
-				headerTitle: __('Staff', 'multivendorx'),
-				headerDescription: __('Store Staff', 'multivendorx'),
+				headerTitle: __('Staff', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Store Staff', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -244,8 +244,8 @@ const EditStore = () => {
 			module: 'store-shipping',
 			content: {
 				id: 'shipping',
-				headerTitle: __('Shipping', 'multivendorx'),
-				headerDescription: __('Store Shipping', 'multivendorx'),
+				headerTitle: __('Shipping', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Store Shipping', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -255,8 +255,8 @@ const EditStore = () => {
 			module: 'store-policy',
 			content: {
 				id: 'store-policy',
-				headerTitle: __('Policy', 'multivendorx'),
-				headerDescription: __('Store Policy', 'multivendorx'),
+				headerTitle: __('Policy', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Store Policy', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -265,8 +265,8 @@ const EditStore = () => {
 			type: 'file',
 			content: {
 				id: 'compliance-records',
-				headerTitle: __('Compliance & records', 'multivendorx'),
-				headerDescription: __('Compliance & records', 'multivendorx'),
+				headerTitle: __('Compliance & records', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Compliance & records', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -276,8 +276,8 @@ const EditStore = () => {
 			module: 'facilitator',
 			content: {
 				id: 'store-facilitator',
-				headerTitle: __('Facilitator', 'multivendorx'),
-				headerDescription: __('Facilitator', 'multivendorx'),
+				headerTitle: __('Facilitator', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Facilitator', 'dc-woocommerce-multi-vendor'),
 				hideSettingHeader: true,
 				headerIcon: 'credit-card',
 			},
@@ -352,8 +352,8 @@ const EditStore = () => {
 				</span>
 				<span className="mvx-upload-state">
 					{data?.[key]
-						? __('Uploaded', 'multivendorx')
-						: __('None', 'multivendorx')}
+						? __('Uploaded', 'dc-woocommerce-multi-vendor')
+						: __('None', 'dc-woocommerce-multi-vendor')}
 				</span>
 				<span className="mvx-upload-actions">
 					<button
@@ -362,8 +362,8 @@ const EditStore = () => {
 						onClick={() => runUploader(key)}
 					>
 						{data?.[key]
-							? __('Replace', 'multivendorx')
-							: __('Upload', 'multivendorx')}
+							? __('Replace', 'dc-woocommerce-multi-vendor')
+							: __('Upload', 'dc-woocommerce-multi-vendor')}
 					</button>
 					{data?.[key] && (
 						<button
@@ -371,7 +371,7 @@ const EditStore = () => {
 							className="mvx-store-more is-danger"
 							onClick={() => removeImage(key)}
 						>
-							{__('Remove', 'multivendorx')}
+							{__('Remove', 'dc-woocommerce-multi-vendor')}
 						</button>
 					)}
 				</span>
@@ -383,7 +383,7 @@ const EditStore = () => {
 	const profileCard = (
 		<CardComponent
 			id="store-profile"
-			title={__('Store profile', 'multivendorx')}
+			title={__('Store profile', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'The name, description and images customers see on the storefront.',
 				'multivendorx'
@@ -391,7 +391,7 @@ const EditStore = () => {
 		>
 			<FormGroupWrapperComponent>
 				<FormGroupComponent
-					label={__('Store name', 'multivendorx')}
+					label={__('Store name', 'dc-woocommerce-multi-vendor')}
 					htmlFor="store-name"
 				>
 					<TextInput
@@ -403,7 +403,7 @@ const EditStore = () => {
 					/>
 				</FormGroupComponent>
 				<FormGroupComponent
-					label={__('Description', 'multivendorx')}
+					label={__('Description', 'dc-woocommerce-multi-vendor')}
 					desc={__(
 						'A sentence or two about what the store sells.',
 						'multivendorx'
@@ -422,12 +422,12 @@ const EditStore = () => {
 				</FormGroupComponent>
 				{imageRow(
 					'image',
-					__('Logo', 'multivendorx'),
-					__('Square, at least 200 × 200 px.', 'multivendorx')
+					__('Logo', 'dc-woocommerce-multi-vendor'),
+					__('Square, at least 200 × 200 px.', 'dc-woocommerce-multi-vendor')
 				)}
 				{imageRow(
 					'banner',
-					__('Banner', 'multivendorx'),
+					__('Banner', 'dc-woocommerce-multi-vendor'),
 					__(
 						'The wide image across the top of the storefront, e.g. 1500 × 900 px.',
 						'multivendorx'
@@ -513,12 +513,12 @@ const EditStore = () => {
 			Math.floor((Date.now() - joinedAt.getTime()) / 86400000)
 		);
 		if (days < 1) {
-			return __('Today', 'multivendorx');
+			return __('Today', 'dc-woocommerce-multi-vendor');
 		}
 		if (days < 31) {
 			return sprintf(
 				/* translators: %s: number of days. */
-				_n('%s day ago', '%s days ago', days, 'multivendorx'),
+				_n('%s day ago', '%s days ago', days, 'dc-woocommerce-multi-vendor'),
 				days
 			);
 		}
@@ -526,14 +526,14 @@ const EditStore = () => {
 		if (months < 12) {
 			return sprintf(
 				/* translators: %s: number of months. */
-				_n('%s month ago', '%s months ago', months, 'multivendorx'),
+				_n('%s month ago', '%s months ago', months, 'dc-woocommerce-multi-vendor'),
 				months
 			);
 		}
 		const years = Math.floor(months / 12);
 		return sprintf(
 			/* translators: %s: number of years. */
-			_n('%s year ago', '%s years ago', years, 'multivendorx'),
+			_n('%s year ago', '%s years ago', years, 'dc-woocommerce-multi-vendor'),
 			years
 		);
 	})();
@@ -552,7 +552,7 @@ const EditStore = () => {
 			key: 'products',
 			icon: 'single-product',
 			value: productCount.toLocaleString(),
-			label: _n('Product', 'Products', productCount, 'multivendorx'),
+			label: _n('Product', 'Products', productCount, 'dc-woocommerce-multi-vendor'),
 			href: data?.id
 				? `${appLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${data.id}`
 				: undefined,
@@ -561,7 +561,7 @@ const EditStore = () => {
 			key: 'orders',
 			icon: 'cart',
 			value: orderCount.toLocaleString(),
-			label: _n('Order', 'Orders', orderCount, 'multivendorx'),
+			label: _n('Order', 'Orders', orderCount, 'dc-woocommerce-multi-vendor'),
 			onClick: () =>
 				navigate('?page=multivendorx#&tab=reports&subtab=store-orders'),
 		},
@@ -593,7 +593,7 @@ const EditStore = () => {
 										),
 										data.total_reviews
 									)
-								: __('No reviews yet', 'multivendorx'),
+								: __('No reviews yet', 'dc-woocommerce-multi-vendor'),
 					},
 				]
 			: []),
@@ -601,7 +601,7 @@ const EditStore = () => {
 
 	const actionItems = [
 		data.status != 'pending' && {
-			title: __('Manage status', 'multivendorx'),
+			title: __('Manage status', 'dc-woocommerce-multi-vendor'),
 			icon: 'form-multi-select',
 			action: () => {
 				navigate(
@@ -620,19 +620,19 @@ const EditStore = () => {
 			},
 		},
 		data.status != 'pending' && {
-			title: __('Products', 'multivendorx'),
+			title: __('Products', 'dc-woocommerce-multi-vendor'),
 			icon: 'single-product',
 			link: `${appLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${data.id}`,
 		},
 		data.status != 'pending' && {
-			title: __('Orders', 'multivendorx'),
+			title: __('Orders', 'dc-woocommerce-multi-vendor'),
 			icon: 'order',
 			action: () => {
 				navigate(`?page=multivendorx#&tab=reports&subtab=store-orders`);
 			},
 		},
 		{
-			title: __('Delete store', 'multivendorx'),
+			title: __('Delete store', 'dc-woocommerce-multi-vendor'),
 			icon: 'delete',
 			className: 'delete',
 			action: () => {
@@ -654,14 +654,14 @@ const EditStore = () => {
 						{/* The page's own breadcrumb: back to the store list, then this store. */}
 						<nav
 							className="mvx-store-breadcrumb"
-							aria-label={__('Breadcrumb', 'multivendorx')}
+							aria-label={__('Breadcrumb', 'dc-woocommerce-multi-vendor')}
 						>
 							<a href="?page=multivendorx#&tab=stores">
-								{__('Stores', 'multivendorx')}
+								{__('Stores', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<span aria-hidden="true">/</span>
 							<span aria-current="page">
-								{data?.name || __('Store', 'multivendorx')}
+								{data?.name || __('Store', 'dc-woocommerce-multi-vendor')}
 							</span>
 						</nav>
 						{/* The store at a glance: who it is, its state, the actions, and its key figures. Its name,
@@ -688,8 +688,8 @@ const EditStore = () => {
 										aria-hidden="true"
 									/>
 									{data?.banner
-										? __('Change cover', 'multivendorx')
-										: __('Add cover', 'multivendorx')}
+										? __('Change cover', 'dc-woocommerce-multi-vendor')
+										: __('Add cover', 'dc-woocommerce-multi-vendor')}
 								</button>
 							</div>
 							<div className="mvx-store-hero-main">
@@ -713,7 +713,7 @@ const EditStore = () => {
 														'Change logo',
 														'multivendorx'
 													)
-												: __('Add logo', 'multivendorx')
+												: __('Add logo', 'dc-woocommerce-multi-vendor')
 										}
 										title={
 											data?.image
@@ -721,7 +721,7 @@ const EditStore = () => {
 														'Change logo',
 														'multivendorx'
 													)
-												: __('Add logo', 'multivendorx')
+												: __('Add logo', 'dc-woocommerce-multi-vendor')
 										}
 									>
 										<i
@@ -952,7 +952,7 @@ const EditStore = () => {
 				className="popup-drawer"
 				header={{
 					icon: 'storefront',
-					title: __('Manage store deletion', 'multivendorx'),
+					title: __('Manage store deletion', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Choose the appropriate action to take when deleting this store.',
 						'multivendorx'
@@ -963,13 +963,13 @@ const EditStore = () => {
 						buttons={[
 							{
 								icon: 'close',
-								text: __('Cancel', 'multivendorx'),
+								text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 								color: 'red',
 								onClick: () => setDeleteModal(false),
 							},
 							{
 								icon: 'delete',
-								text: __('Delete', 'multivendorx'),
+								text: __('Delete', 'dc-woocommerce-multi-vendor'),
 								color: 'red-bg',
 								onClick: () => {
 									if (deleteOption) {
@@ -984,7 +984,7 @@ const EditStore = () => {
 				<>
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
-							label={__('Deletion method', 'multivendorx')}
+							label={__('Deletion method', 'dc-woocommerce-multi-vendor')}
 							htmlFor="deletion-method"
 						>
 							<ToggleInput

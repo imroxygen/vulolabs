@@ -18,21 +18,21 @@ const EditBlock = (props) => {
 	return (
 		<div {...blockProps}>
 			<InspectorControls>
-				<PanelBody title={__('Store Filters', 'multivendorx')}>
+				<PanelBody title={__('Store Filters', 'dc-woocommerce-multi-vendor')}>
 					<SelectControl
-						label={__('Sort by', 'multivendorx')}
+						label={__('Sort by', 'dc-woocommerce-multi-vendor')}
 						value={attributes.orderby}
 						options={[
 							{
-								label: __('Name', 'multivendorx'),
+								label: __('Name', 'dc-woocommerce-multi-vendor'),
 								value: 'name',
 							},
 							{
-								label: __('Category', 'multivendorx'),
+								label: __('Category', 'dc-woocommerce-multi-vendor'),
 								value: 'category',
 							},
 							{
-								label: __('Registered', 'multivendorx'),
+								label: __('Registered', 'dc-woocommerce-multi-vendor'),
 								value: 'create-time',
 							},
 						]}
@@ -40,15 +40,15 @@ const EditBlock = (props) => {
 					/>
 
 					<SelectControl
-						label={__('Order', 'multivendorx')}
+						label={__('Order', 'dc-woocommerce-multi-vendor')}
 						value={attributes.order}
 						options={[
 							{
-								label: __('Ascending', 'multivendorx'),
+								label: __('Ascending', 'dc-woocommerce-multi-vendor'),
 								value: 'asc',
 							},
 							{
-								label: __('Descending', 'multivendorx'),
+								label: __('Descending', 'dc-woocommerce-multi-vendor'),
 								value: 'desc',
 							},
 						]}
@@ -56,13 +56,13 @@ const EditBlock = (props) => {
 					/>
 
 					<TextControl
-						label={__('Category', 'multivendorx')}
+						label={__('Category', 'dc-woocommerce-multi-vendor')}
 						value={attributes.category}
 						onChange={(value) => setAttributes({ category: value })}
 					/>
 
 					<TextControl
-						label={__('Per page', 'multivendorx')}
+						label={__('Per page', 'dc-woocommerce-multi-vendor')}
 						type="number"
 						min={1}
 						value={attributes.perpage}
@@ -74,27 +74,27 @@ const EditBlock = (props) => {
 					/>
 
 					<ToggleControl
-						label={__('Show Map', 'multivendorx')}
+						label={__('Show Map', 'dc-woocommerce-multi-vendor')}
 						help={
 							attributes.showMap
-								? __('Map is visible', 'multivendorx')
-								: __('Map is hidden', 'multivendorx')
+								? __('Map is visible', 'dc-woocommerce-multi-vendor')
+								: __('Map is hidden', 'dc-woocommerce-multi-vendor')
 						}
 						checked={attributes.showMap}
 						onChange={(value) => setAttributes({ showMap: value })}
 					/>
 					<ToggleControl
-						label={__('Hide Empty Stores', 'multivendorx')}
+						label={__('Hide Empty Stores', 'dc-woocommerce-multi-vendor')}
 						help={
 							attributes.hideEmpty
-								? __('Stores without products are hidden', 'multivendorx')
-								: __('Stores without products are shown', 'multivendorx')
+								? __('Stores without products are hidden', 'dc-woocommerce-multi-vendor')
+								: __('Stores without products are shown', 'dc-woocommerce-multi-vendor')
 						}
 						checked={attributes.hideEmpty}
 						onChange={(value) => setAttributes({ hideEmpty: value })}
 					/>
 					<TextControl
-						label={__('Exclude Store IDs', 'multivendorx')}
+						label={__('Exclude Store IDs', 'dc-woocommerce-multi-vendor')}
 						help={__(
 							'Enter store IDs separated by commas. Example: 1,2,5,10',
 							'multivendorx'
@@ -122,7 +122,7 @@ const EditBlock = (props) => {
 
 registerBlockType('multivendorx/marketplace-stores', {
 	apiVersion: 3,
-	title: __('Stores List', 'multivendorx'),
+	title: __('Stores List', 'dc-woocommerce-multi-vendor'),
 	icon: 'store',
 	category: 'multivendorx-shortcodes',
 	supports: { html: false },

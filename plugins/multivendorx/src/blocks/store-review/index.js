@@ -15,6 +15,13 @@ import {
 	ToolbarGroup,
 } from '@wordpress/components';
 
+// Local placeholder avatar for the editor preview - no remote request.
+const PLACEHOLDER_AVATAR =
+	'data:image/svg+xml;utf8,' +
+	encodeURIComponent(
+		'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" fill="#dcdcde"/><circle cx="48" cy="38" r="18" fill="#a7aaad"/><path d="M14 90c3-22 20-34 34-34s31 12 34 34" fill="#a7aaad"/></svg>'
+	);
+
 registerBlockType('multivendorx/store-review', {
 	attributes: {
 		reviewsToShow: {
@@ -66,11 +73,11 @@ registerBlockType('multivendorx/store-review', {
 							value={sortOrder}
 							options={[
 								{
-									label: __('Newest First', 'multivendorx'),
+									label: __('Newest First', 'dc-woocommerce-multi-vendor'),
 									value: 'DESC',
 								},
 								{
-									label: __('Oldest First', 'multivendorx'),
+									label: __('Oldest First', 'dc-woocommerce-multi-vendor'),
 									value: 'ASC',
 								},
 							]}
@@ -111,7 +118,7 @@ registerBlockType('multivendorx/store-review', {
 									<img
 										aria-hidden="true"
 										alt=""
-										src="https://secure.gravatar.com/avatar/be3221a6fac131657111728b4d912a877ec158b123d5db3afef3bd8a59784ece?s=96&d=mm&r=g"
+										src={PLACEHOLDER_AVATAR}
 									/>
 								</div>
 
@@ -130,11 +137,11 @@ registerBlockType('multivendorx/store-review', {
 											role="img"
 										>
 											<span style={{ width: '80%' }}>
-												{__('Rated', 'multivendorx')}{' '}
+												{__('Rated', 'dc-woocommerce-multi-vendor')}{' '}
 												<strong className="rating">
 													4
 												</strong>{' '}
-												{__('out of 5', 'multivendorx')}
+												{__('out of 5', 'dc-woocommerce-multi-vendor')}
 											</span>
 										</div>
 									</div>
@@ -144,19 +151,19 @@ registerBlockType('multivendorx/store-review', {
 											href="http://localhost:8889/product/new-product/"
 											aria-labelledby="review-1"
 										>
-											{__('new product', 'multivendorx')}
+											{__('new product', 'dc-woocommerce-multi-vendor')}
 										</a>
 									</div>
 
 									<div className="wc-block-review-list-item__author wc-block-components-review-list-item__author">
-										{__('admin', 'multivendorx')}
+										{__('admin', 'dc-woocommerce-multi-vendor')}
 									</div>
 
 									<time
 										className="wc-block-review-list-item__published-date wc-block-components-review-list-item__published-date"
 										dateTime="2026-03-05T13:47:31"
 									>
-										{__('March 5, 2026', 'multivendorx')}
+										{__('March 5, 2026', 'dc-woocommerce-multi-vendor')}
 									</time>
 								</div>
 							</div>
@@ -164,7 +171,7 @@ registerBlockType('multivendorx/store-review', {
 							<div className="wc-block-review-list-item__text wc-block-components-review-list-item__text">
 								<div>
 									<div>
-										<p>{__('dd', 'multivendorx')}</p>
+										<p>{__('dd', 'dc-woocommerce-multi-vendor')}</p>
 									</div>
 								</div>
 							</div>
@@ -180,7 +187,7 @@ registerBlockType('multivendorx/store-review', {
 									<img
 										aria-hidden="true"
 										alt=""
-										src="https://secure.gravatar.com/avatar/be3221a6fac131657111728b4d912a877ec158b123d5db3afef3bd8a59784ece?s=96&d=mm&r=g"
+										src={PLACEHOLDER_AVATAR}
 									/>
 								</div>
 
@@ -199,11 +206,11 @@ registerBlockType('multivendorx/store-review', {
 											role="img"
 										>
 											<span style={{ width: '80%' }}>
-												{__('Rated', 'multivendorx')}{' '}
+												{__('Rated', 'dc-woocommerce-multi-vendor')}{' '}
 												<strong className="rating">
 													4
 												</strong>{' '}
-												{__('out of 5', 'multivendorx')}
+												{__('out of 5', 'dc-woocommerce-multi-vendor')}
 											</span>
 										</div>
 									</div>
@@ -213,19 +220,19 @@ registerBlockType('multivendorx/store-review', {
 											href="http://localhost:8889/product/hat/"
 											aria-labelledby="review-2"
 										>
-											{__('Hat', 'multivendorx')}
+											{__('Hat', 'dc-woocommerce-multi-vendor')}
 										</a>
 									</div>
 
 									<div className="wc-block-review-list-item__author wc-block-components-review-list-item__author">
-										{__('admin', 'multivendorx')}
+										{__('admin', 'dc-woocommerce-multi-vendor')}
 									</div>
 
 									<time
 										className="wc-block-review-list-item__published-date wc-block-components-review-list-item__published-date"
 										dateTime="2026-03-02T13:52:43"
 									>
-										{__('March 2, 2026', 'multivendorx')}
+										{__('March 2, 2026', 'dc-woocommerce-multi-vendor')}
 									</time>
 								</div>
 							</div>
@@ -233,7 +240,7 @@ registerBlockType('multivendorx/store-review', {
 							<div className="wc-block-review-list-item__text wc-block-components-review-list-item__text">
 								<div>
 									<div>
-										<p>{__('dgdggdd', 'multivendorx')}</p>
+										<p>{__('dgdggdd', 'dc-woocommerce-multi-vendor')}</p>
 									</div>
 								</div>
 							</div>
@@ -249,7 +256,7 @@ registerBlockType('multivendorx/store-review', {
 									<img
 										aria-hidden="true"
 										alt=""
-										src="https://secure.gravatar.com/avatar/1b8d7f9e3a2c4d5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0?s=96&d=mm&r=g"
+										src={PLACEHOLDER_AVATAR}
 									/>
 								</div>
 
@@ -268,30 +275,30 @@ registerBlockType('multivendorx/store-review', {
 											role="img"
 										>
 											<span style={{ width: '100%' }}>
-												{__('Rated', 'multivendorx')}{' '}
+												{__('Rated', 'dc-woocommerce-multi-vendor')}{' '}
 												<strong className="rating">
 													5
 												</strong>{' '}
-												{__('out of 5', 'multivendorx')}
+												{__('out of 5', 'dc-woocommerce-multi-vendor')}
 											</span>
 										</div>
 									</div>
 
 									<div className="wc-block-review-list-item__product wc-block-components-review-list-item__product">
 										<a aria-labelledby="review-3">
-											{__('T-shirt', 'multivendorx')}
+											{__('T-shirt', 'dc-woocommerce-multi-vendor')}
 										</a>
 									</div>
 
 									<div className="wc-block-review-list-item__author wc-block-components-review-list-item__author">
-										{__('johndoe', 'multivendorx')}
+										{__('johndoe', 'dc-woocommerce-multi-vendor')}
 									</div>
 
 									<time
 										className="wc-block-review-list-item__published-date wc-block-components-review-list-item__published-date"
 										dateTime="2026-03-10T09:15:22"
 									>
-										{__('March 10, 2026', 'multivendorx')}
+										{__('March 10, 2026', 'dc-woocommerce-multi-vendor')}
 									</time>
 								</div>
 							</div>

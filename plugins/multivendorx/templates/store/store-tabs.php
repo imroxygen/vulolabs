@@ -131,7 +131,7 @@ do_action( 'multivendorx_before_store_tabs', $store_id );
                                 <input
                                     type="search"
                                     name="store_search"
-                                    placeholder="<?php esc_attr_e( 'Search products...', 'multivendorx' ); ?>"
+                                    placeholder="<?php esc_attr_e( 'Search products...', 'dc-woocommerce-multi-vendor' ); ?>"
                                     value="<?php echo esc_attr( $search_keyword ); ?>"
                                     autocomplete="off" />
 

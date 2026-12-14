@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'registration',
 	priority: 2,
-	headerTitle: __('Registration', 'multivendorx'),
+	headerTitle: __('Registration', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Preview the store registration form and edit it in VuloForm.',
 		'multivendorx'

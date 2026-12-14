@@ -30,8 +30,8 @@ addFilter(
 			module: 'customer-queries',
 			content: {
 				id: 'customer-queries',
-				headerTitle: __('Queries', 'multivendorx'),
-				settingTitle: __('Product questions in queue', 'multivendorx'),
+				headerTitle: __('Queries', 'dc-woocommerce-multi-vendor'),
+				settingTitle: __('Product questions in queue', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Waiting for your response',
 					'multivendorx'

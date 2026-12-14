@@ -99,7 +99,7 @@ class Notifications extends \WP_REST_Controller {
     public function get_items( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -121,7 +121,7 @@ class Notifications extends \WP_REST_Controller {
                 if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                     return new \WP_Error(
                         'rest_forbidden',
-                        __( 'You are not allowed to view this store\'s notifications.', 'multivendorx' ),
+                        __( 'You are not allowed to view this store\'s notifications.', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 403 )
                     );
                 }
@@ -165,7 +165,7 @@ class Notifications extends \WP_REST_Controller {
                 if ( ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
                     return new \WP_Error(
                         'rest_forbidden',
-                        __( 'You are not allowed to view notification event settings.', 'multivendorx' ),
+                        __( 'You are not allowed to view notification event settings.', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 403 )
                     );
                 }
@@ -244,7 +244,7 @@ class Notifications extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this store\'s notifications.', 'multivendorx' ),
+                    __( 'You are not allowed to view this store\'s notifications.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -303,7 +303,7 @@ class Notifications extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -367,7 +367,7 @@ class Notifications extends \WP_REST_Controller {
     public function update_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -434,7 +434,7 @@ class Notifications extends \WP_REST_Controller {
             }
 
             if ( empty( $notification_data ) || ! is_array( $notification_data ) ) {
-                return new \WP_Error( 'invalid_data', __( 'Invalid notification data', 'multivendorx' ), array( 'status' => 400 ) );
+                return new \WP_Error( 'invalid_data', __( 'Invalid notification data', 'dc-woocommerce-multi-vendor' ), array( 'status' => 400 ) );
             }
 
             foreach ( $notification_data as $notification ) {
@@ -483,14 +483,14 @@ class Notifications extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => true,
-                        'message' => __( 'Notification(s) updated successfully.', 'multivendorx' ),
+                        'message' => __( 'Notification(s) updated successfully.', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -502,7 +502,7 @@ class Notifications extends \WP_REST_Controller {
     public function get_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -520,7 +520,7 @@ class Notifications extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 }

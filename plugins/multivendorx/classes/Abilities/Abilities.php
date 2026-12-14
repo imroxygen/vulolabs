@@ -66,8 +66,8 @@ class Abilities {
         wp_register_ability_category(
             'multivendorx',
             array(
-                'label'       => __( 'MultiVendorX', 'multivendorx' ),
-                'description' => __( 'MultiVendorX marketplace abilities.', 'multivendorx' ),
+                'label'       => __( 'MultiVendorX', 'dc-woocommerce-multi-vendor' ),
+                'description' => __( 'MultiVendorX marketplace abilities.', 'dc-woocommerce-multi-vendor' ),
             )
         );
     }

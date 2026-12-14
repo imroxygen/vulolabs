@@ -30,7 +30,7 @@ class StoreSocial extends Widget_Social_Icons {
 	 * Get widget title
 	 */
 	public function get_title() {
-		return __( 'Store Social', 'multivendorx' );
+		return __( 'Store Social', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**

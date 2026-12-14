@@ -111,7 +111,7 @@ class Rest extends \WP_REST_Controller {
 
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             MultiVendorX()->logger->log( $error );
             return $error;
@@ -188,7 +188,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
     /**
@@ -202,7 +202,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             return new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -213,7 +213,18 @@ class Rest extends \WP_REST_Controller {
         if ( ! $post || Utill::POST_TYPES['knowledge'] !== $post->post_type ) {
             return new \WP_Error(
                 'not_found',
-                __( 'Knowledge Base article not found', 'multivendorx' ),
+                __( 'Knowledge Base article not found', 'dc-woocommerce-multi-vendor' ),
+                array( 'status' => 404 )
+            );
+        }
+
+        // Store owners (gated via 'edit_stores' in multivendorx_get_items_permissions_check) may
+        // only read published articles by id - drafts/pending are for admins managing the
+        // knowledgebase, not store-facing content yet.
+        if ( 'publish' !== $post->post_status && ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
+            return new \WP_Error(
+                'not_found',
+                __( 'Knowledge Base article not found', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 404 )
             );
         }
@@ -230,7 +241,7 @@ class Rest extends \WP_REST_Controller {
 
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             MultiVendorX()->logger->log( $error );
 
@@ -307,7 +318,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -320,7 +331,7 @@ class Rest extends \WP_REST_Controller {
 
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             MultiVendorX()->logger->log( $error );
 
@@ -339,7 +350,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $post || Utill::POST_TYPES['knowledge'] !== $post->post_type ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Knowledge Base article not found', 'multivendorx' ),
+                    __( 'Knowledge Base article not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -383,7 +394,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -397,7 +408,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             return new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -408,7 +419,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! $post || Utill::POST_TYPES['knowledge'] !== $post->post_type ) {
             return new \WP_Error(
                 'not_found',
-                __( 'Knowledge Base article not found', 'multivendorx' ),
+                __( 'Knowledge Base article not found', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 404 )
             );
         }
@@ -419,7 +430,7 @@ class Rest extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
 					'success' => false,
-					'message' => __( 'Failed to delete the Knowledge Base article', 'multivendorx' ),
+					'message' => __( 'Failed to delete the Knowledge Base article', 'dc-woocommerce-multi-vendor' ),
                 )
             );
         }
@@ -428,7 +439,7 @@ class Rest extends \WP_REST_Controller {
             array(
 				'success' => true,
 				'id'      => $post_id,
-				'message' => __( 'Knowledge Base article deleted successfully', 'multivendorx' ),
+				'message' => __( 'Knowledge Base article deleted successfully', 'dc-woocommerce-multi-vendor' ),
             )
         );
     }

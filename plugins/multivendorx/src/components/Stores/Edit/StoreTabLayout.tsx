@@ -77,45 +77,45 @@ const StoreTabLayout = ({
 	const steps: SetupStep[] = [
 		{
 			key: 'image',
-			label: __('Add a logo', 'multivendorx'),
+			label: __('Add a logo', 'dc-woocommerce-multi-vendor'),
 			tab: 'store',
-			field: __('Logo', 'multivendorx'),
+			field: __('Logo', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'banner',
-			label: __('Add a banner', 'multivendorx'),
+			label: __('Add a banner', 'dc-woocommerce-multi-vendor'),
 			tab: 'store',
-			field: __('Banner', 'multivendorx'),
+			field: __('Banner', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'description',
-			label: __('Describe the store', 'multivendorx'),
+			label: __('Describe the store', 'dc-woocommerce-multi-vendor'),
 			tab: 'store',
-			field: __('Description', 'multivendorx'),
+			field: __('Description', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'email',
-			label: __('Add a contact email', 'multivendorx'),
+			label: __('Add a contact email', 'dc-woocommerce-multi-vendor'),
 			tab: 'store',
-			field: __('Store email(s)', 'multivendorx'),
+			field: __('Store email(s)', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'phone',
-			label: __('Add a phone number', 'multivendorx'),
+			label: __('Add a phone number', 'dc-woocommerce-multi-vendor'),
 			tab: 'store',
-			field: __('Phone', 'multivendorx'),
+			field: __('Phone', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'address',
-			label: __('Add the business address', 'multivendorx'),
+			label: __('Add the business address', 'dc-woocommerce-multi-vendor'),
 			tab: 'store',
-			field: __('Street address', 'multivendorx'),
+			field: __('Street address', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'payout',
-			label: __('Set up a withdrawal method', 'multivendorx'),
+			label: __('Set up a withdrawal method', 'dc-woocommerce-multi-vendor'),
 			tab: 'payment',
-			field: __('Withdrawal methods', 'multivendorx'),
+			field: __('Withdrawal methods', 'dc-woocommerce-multi-vendor'),
 		},
 	];
 
@@ -304,10 +304,10 @@ const StoreTabLayout = ({
 				{sections.length > 1 && (
 					<nav
 						className="mvx-aside-card mvx-aside-sections"
-						aria-label={__('Sections on this tab', 'multivendorx')}
+						aria-label={__('Sections on this tab', 'dc-woocommerce-multi-vendor')}
 					>
 						<h2 className="mvx-aside-title">
-							{__('On this tab', 'multivendorx')}
+							{__('On this tab', 'dc-woocommerce-multi-vendor')}
 						</h2>
 						<ul>
 							{sections.map((section, index) => (
@@ -336,12 +336,12 @@ const StoreTabLayout = ({
 				<section className="mvx-aside-card mvx-aside-setup">
 					<div className="mvx-aside-setup-head">
 						<h2 className="mvx-aside-title">
-							{__('Store setup', 'multivendorx')}
+							{__('Store setup', 'dc-woocommerce-multi-vendor')}
 						</h2>
 						<span className="mvx-aside-count">
 							{sprintf(
 								/* translators: 1: steps done, 2: all steps. */
-								__('%1$s of %2$s', 'multivendorx'),
+								__('%1$s of %2$s', 'dc-woocommerce-multi-vendor'),
 								doneCount,
 								steps.length
 							)}
@@ -353,7 +353,7 @@ const StoreTabLayout = ({
 						aria-valuemin={0}
 						aria-valuemax={steps.length}
 						aria-valuenow={doneCount}
-						aria-label={__('Store setup', 'multivendorx')}
+						aria-label={__('Store setup', 'dc-woocommerce-multi-vendor')}
 					>
 						<span style={{ width: `${percent}%` }} />
 					</div>
@@ -396,8 +396,8 @@ const StoreTabLayout = ({
 										</span>
 										<span className="screen-reader-text">
 											{done
-												? __('(done)', 'multivendorx')
-												: __('(to do)', 'multivendorx')}
+												? __('(done)', 'dc-woocommerce-multi-vendor')
+												: __('(to do)', 'dc-woocommerce-multi-vendor')}
 										</span>
 										<i
 											className="adminfont-arrow-right mvx-aside-go"

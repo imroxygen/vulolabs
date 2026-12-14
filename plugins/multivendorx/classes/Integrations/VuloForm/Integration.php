@@ -51,6 +51,11 @@ class Integration extends VuloFormIntegration {
             return;
         }
 
+        if ( ! $user_id ) {
+            MultiVendorX()->logger->log( 'VuloForm store registration submitted while logged out; ignoring.' );
+            return;
+        }
+
         $body = array();
 
         foreach ( $values as $key => $value ) {

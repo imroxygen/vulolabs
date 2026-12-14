@@ -36,7 +36,7 @@ registerBlockType('multivendorx/follow-store', {
 					className="wp-block-button__link has-border-color has-accent-1-border-color wp-element-button"
 				>
 					<FollowIcon />
-					{__('Follow Store', 'multivendorx')}
+					{__('Follow Store', 'dc-woocommerce-multi-vendor')}
 				</button>
 			</div>
 		);

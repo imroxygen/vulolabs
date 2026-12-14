@@ -32,7 +32,7 @@ jQuery(document).ready(function ($) {
 					html += `<div class="star-rating" role="img" aria-label="${__(
 								'Rated',
 								'multivendorx'
-							)} ${ratingValue} ${__('out of 5', 'multivendorx')}">
+							)} ${ratingValue} ${__('out of 5', 'dc-woocommerce-multi-vendor')}">
 							<span style="width: ${ratingPercentage}%;">
 								<strong class="rating">${ratingValue}</strong> ${__(
 												'out of 5',
@@ -42,8 +42,8 @@ jQuery(document).ready(function ($) {
 						</div>`;
 
 					html += `<div class="total-number">${total} ${total !== 1
-							? __('Ratings', 'multivendorx')
-							: __('Rating', 'multivendorx')
+							? __('Ratings', 'dc-woocommerce-multi-vendor')
+							: __('Rating', 'dc-woocommerce-multi-vendor')
 						}</div>
 						</div>
 						<div class="rating-count">`;
@@ -55,9 +55,9 @@ jQuery(document).ready(function ($) {
 							total > 0 ? Math.round((count / total) * 100) : 0;
 						html += `
 							<div class="rating">
-								${i} ${__('Star', 'multivendorx')}</i>
+								${i} ${__('Star', 'dc-woocommerce-multi-vendor')}</i>
 								<div class="bar"><span style="width:${percent}%;"></span></div> 
-								<span>${count} ${count !== 1 ? __('Reviews', 'multivendorx') : __('Review', 'multivendorx')}</span>
+								<span>${count} ${count !== 1 ? __('Reviews', 'dc-woocommerce-multi-vendor') : __('Review', 'dc-woocommerce-multi-vendor')}</span>
 							</div>`;
 					}
 
@@ -72,7 +72,7 @@ jQuery(document).ready(function ($) {
 
 					$('#avg-rating').html(html);
 				} else {
-					$('#avg-rating').html(`<p>${__('No ratings yet.', 'multivendorx')}</p>`);
+					$('#avg-rating').html(`<p>${__('No ratings yet.', 'dc-woocommerce-multi-vendor')}</p>`);
 				}
 			}
 		);
@@ -110,10 +110,10 @@ jQuery(document).ready(function ($) {
 			$('#commentform').prepend(`
 				<div class="woocommerce-error review-message">
 					${!title && !content
-					? __('Please enter both the Review Title and Review Content.', 'multivendorx')
+					? __('Please enter both the Review Title and Review Content.', 'dc-woocommerce-multi-vendor')
 					: !title
-						? __('Please enter a Review Title.', 'multivendorx')
-						: __('Please enter your Review Content.', 'multivendorx')
+						? __('Please enter a Review Title.', 'dc-woocommerce-multi-vendor')
+						: __('Please enter your Review Content.', 'dc-woocommerce-multi-vendor')
 				}
 				</div>
 			`);
@@ -130,7 +130,7 @@ jQuery(document).ready(function ($) {
 		if (!hasRating) {
 			$('#commentform').prepend(`
 				<div class="woocommerce-error review-message">
-					${__('Please select a rating.', 'multivendorx')}
+					${__('Please select a rating.', 'dc-woocommerce-multi-vendor')}
 				</div>
 			`);
 			return;
@@ -164,18 +164,18 @@ jQuery(document).ready(function ($) {
 			beforeSend: function () {
 				$('#review_submit')
 					.prop('disabled', true)
-					.text(__('Submitting...', 'multivendorx'));
+					.text(__('Submitting...', 'dc-woocommerce-multi-vendor'));
 			},
 			success: function (res) {
 				$('#review_submit')
 					.prop('disabled', false)
-					.text(__('Submit Review', 'multivendorx'));
+					.text(__('Submit Review', 'dc-woocommerce-multi-vendor'));
 				$('.review-message').remove();
 
 				if (res.success) {
 					$('#review-form-wrapper').html(`
 						<div class="woocommerce-message review-message">
-							${__('Thank you for your review!', 'multivendorx')}
+							${__('Thank you for your review!', 'dc-woocommerce-multi-vendor')}
 						</div>
 					`);
 					loadAverageRatings();
@@ -184,7 +184,7 @@ jQuery(document).ready(function ($) {
 					const message =
 						res.data && res.data.message
 							? res.data.message
-							: __('Something went wrong. Please try again.', 'multivendorx');
+							: __('Something went wrong. Please try again.', 'dc-woocommerce-multi-vendor');
 					$('#commentform').prepend(`
                     <div class="woocommerce-error review-message">${message}</div>
                 `);
@@ -193,10 +193,10 @@ jQuery(document).ready(function ($) {
 			error: function () {
 				$('#review_submit')
 					.prop('disabled', false)
-					.text(__('Submit Review', 'multivendorx'));
+					.text(__('Submit Review', 'dc-woocommerce-multi-vendor'));
 				$('#commentform').prepend(`
 						<div class="woocommerce-error review-message">
-							${__('Unable to submit review. Please try again later.', 'multivendorx')}
+							${__('Unable to submit review. Please try again later.', 'dc-woocommerce-multi-vendor')}
 						</div>
 					`);
 			},
@@ -269,7 +269,7 @@ jQuery(document).ready(function ($) {
 		$form.slideToggle(300, () => {
 			const formVisible = $form.is(':visible');
 			$('#write-review-btn').text(
-				formVisible ? __('Cancel Review', 'multivendorx') : __('Write a Review', 'multivendorx')
+				formVisible ? __('Cancel Review', 'dc-woocommerce-multi-vendor') : __('Write a Review', 'dc-woocommerce-multi-vendor')
 			);
 		});
 	});

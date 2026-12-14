@@ -63,7 +63,7 @@ const AdditionalInformation = () => {
 			.then((res) => {
 				if (res.data.success) {
 					NoticeManager.add({
-						title: __('Great!', 'multivendorx'),
+						title: __('Great!', 'dc-woocommerce-multi-vendor'),
 						message: __(
 							'Store saved successfully!',
 							'multivendorx'
@@ -80,7 +80,7 @@ const AdditionalInformation = () => {
 			<ContainerComponent general>
 				<ColumnComponent grid={8}>
 					{/* Message to Buyer */}
-					<CardComponent title={__('Message to Buyer', 'multivendorx')} titleIcon="section" desc="Add a message that customers will see with their order.">
+					<CardComponent title={__('Message to Buyer', 'dc-woocommerce-multi-vendor')} titleIcon="section" desc="Add a message that customers will see with their order.">
 						<FormGroupWrapperComponent>
 							<TextAreaInput
 								name="messageToBuyer"
@@ -91,22 +91,22 @@ const AdditionalInformation = () => {
 					</CardComponent>
 
 					{/* Privacy Controls */}
-					<CardComponent title={__('Privacy Controls', 'multivendorx')} titleIcon="privacy" desc="Manage which store details are visible to customers.">
+					<CardComponent title={__('Privacy Controls', 'dc-woocommerce-multi-vendor')} titleIcon="privacy" desc="Manage which store details are visible to customers.">
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Hide Address', 'multivendorx')}
+								label={__('Hide Address', 'dc-woocommerce-multi-vendor')}
 							>
 								<ToggleInput
 									options={[
 										{
 											key: 'yes',
 											value: 'yes',
-											label: __('Yes', 'multivendorx'),
+											label: __('Yes', 'dc-woocommerce-multi-vendor'),
 										},
 										{
 											key: 'no',
 											value: 'no',
-											label: __('No', 'multivendorx'),
+											label: __('No', 'dc-woocommerce-multi-vendor'),
 										},
 									]}
 									value={formData.hideAddress || 'no'}
@@ -116,18 +116,18 @@ const AdditionalInformation = () => {
 								/>
 							</FormGroupComponent>
 
-							<FormGroupComponent label={__('Hide Phone', 'multivendorx')}>
+							<FormGroupComponent label={__('Hide Phone', 'dc-woocommerce-multi-vendor')}>
 								<ToggleInput
 									options={[
 										{
 											key: 'yes',
 											value: 'yes',
-											label: __('Yes', 'multivendorx'),
+											label: __('Yes', 'dc-woocommerce-multi-vendor'),
 										},
 										{
 											key: 'no',
 											value: 'no',
-											label: __('No', 'multivendorx'),
+											label: __('No', 'dc-woocommerce-multi-vendor'),
 										},
 									]}
 									value={formData.hidePhone || 'no'}
@@ -137,18 +137,18 @@ const AdditionalInformation = () => {
 								/>
 							</FormGroupComponent>
 
-							<FormGroupComponent label={__('Hide Phone', 'multivendorx')}>
+							<FormGroupComponent label={__('Hide Phone', 'dc-woocommerce-multi-vendor')}>
 								<ToggleInput
 									options={[
 										{
 											key: 'yes',
 											value: 'yes',
-											label: __('Yes', 'multivendorx'),
+											label: __('Yes', 'dc-woocommerce-multi-vendor'),
 										},
 										{
 											key: 'no',
 											value: 'no',
-											label: __('No', 'multivendorx'),
+											label: __('No', 'dc-woocommerce-multi-vendor'),
 										},
 									]}
 									value={formData.hideEmail || 'no'}

@@ -49,7 +49,7 @@ class Admin {
                         'step' => 'any',
                         'min'  => '1',
                     ),
-                    'label'             => __( 'Minimum quantity to order', 'multivendorx' ),
+                    'label'             => __( 'Minimum quantity to order', 'dc-woocommerce-multi-vendor' ),
                 )
             );
             woocommerce_wp_text_input(
@@ -61,7 +61,7 @@ class Admin {
                         'step' => 'any',
                         'min'  => '1',
                     ),
-                    'label'             => __( 'Maximum quantity to order', 'multivendorx' ),
+                    'label'             => __( 'Maximum quantity to order', 'dc-woocommerce-multi-vendor' ),
                 )
             );
 
@@ -75,7 +75,7 @@ class Admin {
                         'step' => 'any',
                         'min'  => '0',
                     ),
-                    'label'             => __( 'Minimum amount to order', 'multivendorx' ),
+                    'label'             => __( 'Minimum amount to order', 'dc-woocommerce-multi-vendor' ),
                 )
             );
             woocommerce_wp_text_input(
@@ -88,7 +88,7 @@ class Admin {
                         'step' => 'any',
                         'min'  => '0',
                     ),
-                    'label'             => __( 'Maximum amount to order', 'multivendorx' ),
+                    'label'             => __( 'Maximum amount to order', 'dc-woocommerce-multi-vendor' ),
                 )
             );
         echo '</div>';

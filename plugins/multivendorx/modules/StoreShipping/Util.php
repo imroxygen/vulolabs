@@ -110,7 +110,7 @@ class Util {
         if ( empty( $settings ) ) {
             return new \WP_Error(
                 'shipping_method_not_found',
-                __( 'Shipping method not found.', 'multivendorx' ),
+                __( 'Shipping method not found.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 404 )
             );
         }
@@ -142,7 +142,7 @@ class Util {
         if ( ! $existing ) {
             return new \WP_Error(
                 'shipping_method_not_found',
-                __( 'Shipping method not found', 'multivendorx' ),
+                __( 'Shipping method not found', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 404 )
             );
         }

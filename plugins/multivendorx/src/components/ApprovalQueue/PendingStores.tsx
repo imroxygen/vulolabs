@@ -79,14 +79,14 @@ const PendingStores: React.FC<object> = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
 
 	const headers = {
 		store_name: {
-			label: __('Store', 'multivendorx'),
+			label: __('Store', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -96,24 +96,24 @@ const PendingStores: React.FC<object> = () => {
 		action: {
 			key: 'action',
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('View', 'multivendorx'),
+					label: __('View', 'dc-woocommerce-multi-vendor'),
 					icon: 'eye',
 					onClick: (row) => {
 						window.location.assign(getUrl(row.id, 'store', 'edit'));
 					},
 				},
 				{
-					label: __('Approve', 'multivendorx'),
+					label: __('Approve', 'dc-woocommerce-multi-vendor'),
 					icon: 'check',
 					onClick: (row) => {
 						handleSingleAction('active', row.id);
 					},
 				},
 				{
-					label: __('Reject', 'multivendorx'),
+					label: __('Reject', 'dc-woocommerce-multi-vendor'),
 					icon: 'close',
 					onClick: (row) => {
 						handleSingleAction('declined', row.id);
@@ -170,7 +170,7 @@ const PendingStores: React.FC<object> = () => {
 		info_descriptions: row.description
 			? [
 					{
-						label: __('About', 'multivendorx'),
+						label: __('About', 'dc-woocommerce-multi-vendor'),
 						icon: 'text',
 						value: stripHtmlTags(String(row.description))
 							.trim()
@@ -193,7 +193,7 @@ const PendingStores: React.FC<object> = () => {
 		<>
 			<ListGate
 				feature={{
-					title: __('Stores awaiting approval', 'multivendorx'),
+					title: __('Stores awaiting approval', 'dc-woocommerce-multi-vendor'),
 					description: '',
 					icon: 'storefront',
 				}}
@@ -202,7 +202,7 @@ const PendingStores: React.FC<object> = () => {
 						headers={headers}
 						variant="transparent"
 						search={{
-							placeholder: __('Search stores…', 'multivendorx'),
+							placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor'),
 						}}
 						filters={filters}
 						format={appLocalizer.date_format}
@@ -226,13 +226,13 @@ const PendingStores: React.FC<object> = () => {
 								className="mvx-locked-button"
 								href={'#&tab=settings&subtab=registration'}
 							>
-								{__('Registration settings', 'multivendorx')}
+								{__('Registration settings', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
 								className="mvx-locked-link"
 								href={'#&tab=stores'}
 							>
-								{__('View all stores', 'multivendorx')}
+								{__('View all stores', 'dc-woocommerce-multi-vendor')}
 							</a>
 						</>
 					),
@@ -251,7 +251,7 @@ const PendingStores: React.FC<object> = () => {
 					onQueryUpdate={gatedProps.onQueryUpdate}
 					ids={rowIds}
 					search={{
-						placeholder: __('Search stores…', 'multivendorx'),
+						placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor'),
 					}}
 					filters={filters}
 					format={appLocalizer.date_format}
@@ -270,14 +270,14 @@ const PendingStores: React.FC<object> = () => {
 					className="popup-drawer"
 					header={{
 						icon: 'cart',
-						title: __('Reason', 'multivendorx'),
+						title: __('Reason', 'dc-woocommerce-multi-vendor'),
 					}}
 					footer={
 						<ButtonInput
 							buttons={[
 								{
 									icon: 'close',
-									text: __('Cancel', 'multivendorx'),
+									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 									color: 'red',
 									onClick: () => {
 										setRejectPopupOpen(false);
@@ -286,7 +286,7 @@ const PendingStores: React.FC<object> = () => {
 								},
 								{
 									icon: 'permanently-rejected',
-									text: __('Reject', 'multivendorx'),
+									text: __('Reject', 'dc-woocommerce-multi-vendor'),
 									color: 'red-bg',
 									onClick: () => submitReject(),
 								},

@@ -124,7 +124,6 @@ class Utill {
     public static function create_attachment_from_files_array( $uploaded_file ) {
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/image.php';
-        require_once ABSPATH . 'wp-admin/includes/media.php';
 
         // Handle the file upload.
         $upload = wp_handle_upload( $uploaded_file, array( 'test_form' => false ) );

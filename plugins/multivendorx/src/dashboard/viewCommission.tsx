@@ -116,17 +116,17 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 	const popupColumns = {
 		name: {
-			label: __('Product', 'multivendorx'),
+			label: __('Product', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Edit Product', 'multivendorx'),
+					label: __('Edit Product', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row) =>
 						dashNavigate(navigate, [
@@ -144,27 +144,27 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 		info_icon: 'single-product',
 		info_descriptions: [
 			{
-				label: __('SKU', 'multivendorx'),
+				label: __('SKU', 'dc-woocommerce-multi-vendor'),
 				icon: 'single-product',
 				value: row.sku || '—',
 			},
 			{
-				label: __('Cost', 'multivendorx'),
+				label: __('Cost', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.price),
 			},
 			{
-				label: __('Qty', 'multivendorx'),
+				label: __('Qty', 'dc-woocommerce-multi-vendor'),
 				icon: 'cart',
 				value: row.quantity ?? '—',
 			},
 			{
-				label: __('Total', 'multivendorx'),
+				label: __('Total', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.total),
 			},
 			{
-				label: __('Tax', 'multivendorx'),
+				label: __('Tax', 'dc-woocommerce-multi-vendor'),
 				icon: 'tax-compliance',
 				value: formatCurrency(row.total_tax),
 			},
@@ -173,7 +173,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 	const shippingColumns = {
 		method_title: {
-			label: __('Method', 'multivendorx'),
+			label: __('Method', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -185,12 +185,12 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 		info_icon: 'shipping',
 		info_descriptions: [
 			{
-				label: __('Amount', 'multivendorx'),
+				label: __('Amount', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.total),
 			},
 			{
-				label: __('Tax', 'multivendorx'),
+				label: __('Tax', 'dc-woocommerce-multi-vendor'),
 				icon: 'tax-compliance',
 				value: formatCurrency(row.total_tax),
 			},
@@ -206,7 +206,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 			className="popup-drawer"
 			header={{
 				icon: 'commission',
-				title: `${__('View Commission', 'multivendorx')}${commissionId ? ` #${commissionId}` : ''}`,
+				title: `${__('View Commission', 'dc-woocommerce-multi-vendor')}${commissionId ? ` #${commissionId}` : ''}`,
 				description: __(
 					'Details of this commission including stores, order breakdown, and notes.',
 					'multivendorx'
@@ -218,12 +218,12 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 					<div className="order-overview">
 						<FormGroupWrapperComponent>
 							<SectionComponent
-								title={__('Order Overview', 'multivendorx')}
+								title={__('Order Overview', 'dc-woocommerce-multi-vendor')}
 							/>
 
 							<FormGroupComponent
 								row
-								label={__('Associated Order', 'multivendorx')}
+								label={__('Associated Order', 'dc-woocommerce-multi-vendor')}
 								className="space-between"
 							>
 								{commissionData?.order_id ? (
@@ -246,7 +246,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 							<FormGroupComponent
 								row
-								label={__('Order Status', 'multivendorx')}
+								label={__('Order Status', 'dc-woocommerce-multi-vendor')}
 								className="space-between"
 							>
 								<span className="admin-badge blue">
@@ -256,7 +256,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 							{commissionData?.commission_note && (
 								<>
 									<SectionComponent
-										title={__('Commission Notes', 'multivendorx')}
+										title={__('Commission Notes', 'dc-woocommerce-multi-vendor')}
 									/>
 									<NoticeComponent
 										type="info"
@@ -271,12 +271,12 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 					<div className="commission-overview">
 						<FormGroupWrapperComponent>
 							<SectionComponent
-								title={__('Commission Overview', 'multivendorx')}
+								title={__('Commission Overview', 'dc-woocommerce-multi-vendor')}
 							/>
 
 							<FormGroupComponent
 								row
-								label={__('Commission Status', 'multivendorx')}
+								label={__('Commission Status', 'dc-woocommerce-multi-vendor')}
 								className="space-between"
 							>
 								<span
@@ -291,7 +291,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 							<FormGroupComponent
 								row
-								label={__('Commission Amount', 'multivendorx')}
+								label={__('Commission Amount', 'dc-woocommerce-multi-vendor')}
 								className="space-between"
 							>
 								<b>{formatCurrency(
@@ -299,11 +299,11 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 								)}</b>
 							</FormGroupComponent>
 
-							<FormGroupComponent row label={__('Shipping', 'multivendorx')} className="space-between">
+							<FormGroupComponent row label={__('Shipping', 'dc-woocommerce-multi-vendor')} className="space-between">
 								<b>{formatCurrency(commissionData?.shipping_amount)}</b>
 							</FormGroupComponent>
 
-							<FormGroupComponent row label={__('Tax', 'multivendorx')} className="space-between">
+							<FormGroupComponent row label={__('Tax', 'dc-woocommerce-multi-vendor')} className="space-between">
 								<b>{formatCurrency(
 									Number(commissionData?.tax_amount || 0)
 								)}</b>
@@ -312,21 +312,21 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 							{commissionData?.store_refunded > 0 && (
 								<FormGroupComponent
 									row
-									label={__('Commission refund', 'multivendorx')}
+									label={__('Commission refund', 'dc-woocommerce-multi-vendor')}
 									className="space-between"
 								>
 									<b>{formatCurrency(commissionData.store_refunded)}</b>
 								</FormGroupComponent>
 							)}
 
-							<FormGroupComponent row label={__('Total', 'multivendorx')} className="space-between">
+							<FormGroupComponent row label={__('Total', 'dc-woocommerce-multi-vendor')} className="space-between">
 								<b>{formatCurrency(commissionData?.total_order_amount)}</b>
 							</FormGroupComponent>
 						</FormGroupWrapperComponent>
 					</div>
 				</div>
 				<div className="section left">
-					<SectionComponent title={__('Order Details', 'multivendorx')} />
+					<SectionComponent title={__('Order Details', 'dc-woocommerce-multi-vendor')} />
 					<TableCard
 						headers={popupColumns}
 						variant="transparent"
@@ -345,7 +345,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 					{Array.isArray(shippingItems) &&
 					shippingItems.length > 0 && (
 						<TableCard
-							title={__('Shipping', 'multivendorx')}
+							title={__('Shipping', 'dc-woocommerce-multi-vendor')}
 							headers={shippingColumns}
 							variant="transparent"
 							rows={shippingRows}

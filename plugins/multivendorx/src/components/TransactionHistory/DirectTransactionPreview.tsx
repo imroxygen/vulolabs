@@ -13,19 +13,19 @@ import { SAMPLE_DIRECT_TRANSACTIONS } from '../Popup/sampleRows';
  */
 const DirectTransactionPreview: React.FC = () => {
 	const headers = {
-		id: { label: __('ID', 'multivendorx') },
-		commission_id: { label: __('Commission Id', 'multivendorx') },
-		created_at: { label: __('Date', 'multivendorx'), type: 'date' },
-		order_id: { label: __('Order Id', 'multivendorx') },
+		id: { label: __('ID', 'dc-woocommerce-multi-vendor') },
+		commission_id: { label: __('Commission Id', 'dc-woocommerce-multi-vendor') },
+		created_at: { label: __('Date', 'dc-woocommerce-multi-vendor'), type: 'date' },
+		order_id: { label: __('Order Id', 'dc-woocommerce-multi-vendor') },
 		store_gateway_fee: {
-			label: __('Store Gateway fee', 'multivendorx'),
+			label: __('Store Gateway fee', 'dc-woocommerce-multi-vendor'),
 			type: 'currency',
 		},
 		store_gross: {
-			label: __('Store Amount', 'multivendorx'),
+			label: __('Store Amount', 'dc-woocommerce-multi-vendor'),
 			type: 'currency',
 		},
-		narration: { label: __('Narration', 'multivendorx') },
+		narration: { label: __('Narration', 'dc-woocommerce-multi-vendor') },
 	};
 
 	return (
@@ -33,7 +33,7 @@ const DirectTransactionPreview: React.FC = () => {
 			<ColumnComponent>
 				<LockedPreview
 					feature={{
-						title: __('Direct transactions', 'multivendorx'),
+						title: __('Direct transactions', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Track every payment that goes straight to a store through Stripe Connect or PayPal Marketplace, with its order, commission and gateway fee.',
 							'multivendorx'

@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'refunds',
 	priority: 5,
-	headerTitle: __('Refunds', 'multivendorx'),
+	headerTitle: __('Refunds', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Control refund rules, eligibility stages, and valid claim periods.',
 		'multivendorx'
@@ -14,7 +14,7 @@ export default {
 		{
 			key: 'customer_refund_status',
 			type: 'checkbox',
-			label: __('Eligible order status for refund', 'multivendorx'),
+			label: __('Eligible order status for refund', 'dc-woocommerce-multi-vendor'),
 
 			settingDescription: __(
 				'Customers can only request a refund when their order is in the selected status.',
@@ -24,23 +24,23 @@ export default {
 			options: [
 				{
 					key: 'completed',
-					label: __('Completed', 'multivendorx'),
+					label: __('Completed', 'dc-woocommerce-multi-vendor'),
 					value: 'completed',
 				},
 				{
 					key: 'delivered',
-					label: __('Delivered', 'multivendorx'),
+					label: __('Delivered', 'dc-woocommerce-multi-vendor'),
 					value: 'delivered',
 					proSetting: true,
 				},
 				{
 					key: 'processing',
-					label: __('Processing', 'multivendorx'),
+					label: __('Processing', 'dc-woocommerce-multi-vendor'),
 					value: 'processing',
 				},
 				{
 					key: 'shipped',
-					label: __('Shipped', 'multivendorx'),
+					label: __('Shipped', 'dc-woocommerce-multi-vendor'),
 					value: 'shipped',
 					proSetting: true,
 				},
@@ -50,7 +50,7 @@ export default {
 		{
 			key: 'refund_days',
 			type: 'number',
-			label: __('Refund claim period', 'multivendorx'),
+			label: __('Refund claim period', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set the number of days within which a customer can request a refund.',
 				'multivendorx'
@@ -63,8 +63,8 @@ export default {
 		{
 			key: 'refund_reasons',
 			type: 'expandable-panel',
-			label: __('Refund reasons', 'multivendorx'),
-			placeholder: __('Enter refund reasons here…', 'multivendorx'),
+			label: __('Refund reasons', 'dc-woocommerce-multi-vendor'),
+			placeholder: __('Enter refund reasons here…', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Add one or more reasons that stores can select when handling refund requests.',
 				'multivendorx'

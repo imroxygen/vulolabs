@@ -104,7 +104,7 @@ const Compliance = () => {
 					variant={'card'}
 					menuIcon={true}
 					headerIcon="customer-service"
-					headerTitle={__('Compliance', 'multivendorx')}
+					headerTitle={__('Compliance', 'dc-woocommerce-multi-vendor')}
 					headerDescription={__(
 						'Manage store reviews, support requests, financial transactions, and reported issues.',
 						'multivendorx'
@@ -122,7 +122,7 @@ const Compliance = () => {
 								'Enable it to review and manage complaints about stores and products.',
 								'multivendorx'
 							)}
-							buttonText={__('Enable Now', 'multivendorx')}
+							buttonText={__('Enable Now', 'dc-woocommerce-multi-vendor')}
 							buttonLink={`${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=marketplace-compliance`}
 						/>
 					</ColumnComponent>

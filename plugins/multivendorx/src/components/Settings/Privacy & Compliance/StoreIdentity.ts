@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'store-identity',
 	priority: 3,
-	headerTitle: __('Store Identity', 'multivendorx'),
+	headerTitle: __('Store Identity', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Seller verification confirms a store identity with address, contact, and social profiles-building trust and boosting buyer confidence.',
 		'multivendorx'
@@ -18,7 +18,7 @@ export default {
 			key: 'section',
 			type: 'section',
 			icon: 'identity-verification',
-			title: __('Verified badge', 'multivendorx'),
+			title: __('Verified badge', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Show customers which stores have confirmed who they are.',
 				'multivendorx'
@@ -27,7 +27,7 @@ export default {
 		{
 			key: 'badge_img',
 			type: 'choice-toggle',
-			label: __('Verified badge', 'multivendorx'),
+			label: __('Verified badge', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Select a badge from the list above. Once a store is verified, the chosen badge will appear beside its name.',
 				'multivendorx'
@@ -37,32 +37,32 @@ export default {
 			options: [
 				{
 					key: 'adminfont-verification1',
-					value: __('adminfont-verification1', 'multivendorx'),
+					value: __('adminfont-verification1', 'dc-woocommerce-multi-vendor'),
 					icon: 'verification1',
 				},
 				{
 					key: 'adminfont-verification2',
-					value: __('adminfont-verification2', 'multivendorx'),
+					value: __('adminfont-verification2', 'dc-woocommerce-multi-vendor'),
 					icon: 'verification2',
 				},
 				{
 					key: 'adminfont-verification3',
-					value: __('adminfont-verification3', 'multivendorx'),
+					value: __('adminfont-verification3', 'dc-woocommerce-multi-vendor'),
 					icon: 'verification3',
 				},
 				{
 					key: 'adminfont-verification5',
-					value: __('adminfont-verification5', 'multivendorx'),
+					value: __('adminfont-verification5', 'dc-woocommerce-multi-vendor'),
 					icon: 'verification5',
 				},
 				{
 					key: 'adminfont-verification7',
-					value: __('adminfont-verification7', 'multivendorx'),
+					value: __('adminfont-verification7', 'dc-woocommerce-multi-vendor'),
 					icon: 'verification7',
 				},
 				{
 					key: 'adminfont-verification9',
-					value: __('adminfont-verification9', 'multivendorx'),
+					value: __('adminfont-verification9', 'dc-woocommerce-multi-vendor'),
 					icon: 'verification9',
 				},
 			],
@@ -71,7 +71,7 @@ export default {
 			key: 'separator_content_identity_verification',
 			type: 'section',
 			icon: 'seller-verification',
-			title: __('Identity Verification', 'multivendorx'),
+			title: __('Identity Verification', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Verify store identity using government-issued documents or facial recognition. Ensures authenticity of users.'
 			),
@@ -81,7 +81,7 @@ export default {
 			type: 'expandable-panel',
 			moduleEnabled: 'marketplace-compliance',
 			proSetting: true,
-			label: __('Verification methods', 'multivendorx'),
+			label: __('Verification methods', 'dc-woocommerce-multi-vendor'),
 			addNewBtn: true,
 			addNewTemplate: {
 				label: 'New Verification Method',
@@ -112,7 +112,7 @@ export default {
 			key: 'separator_content_social_verification',
 			type: 'section',
 			icon: 'social-share',
-			title: __('Social Verification', 'multivendorx'),
+			title: __('Social Verification', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Allow stores to verify their identity by connecting social media accounts.'
 			),
@@ -137,16 +137,16 @@ export default {
 							type: 'text',
 							label: 'Google Client ID',
 							placeholder: 'Enter Google Client ID',
-							'settingDescription': __( "Unique identifier for your Google OAuth application.", 'multivendorx' ),
-	                        'desc': __( 'Get this from Google Cloud Console → APIs & Services → Credentials.<br/><a href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid" class="link-item" target="_blank">How to generate Google Client ID <i class="adminfont-external"></i></a>', 'multivendorx' ),
+							'settingDescription': __( "Unique identifier for your Google OAuth application.", 'dc-woocommerce-multi-vendor' ),
+	                        'desc': __( 'Get this from Google Cloud Console → APIs & Services → Credentials.<br/><a href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid" class="link-item" target="_blank">How to generate Google Client ID <i class="adminfont-external"></i></a>', 'dc-woocommerce-multi-vendor' ),
 
 						},
 						{
 							key: 'client_secret',
 							type: 'text',
 							label: 'Google Client Secret',
-							'settingDescription': __( 'Private key used to authenticate your application with Google.', 'multivendorx' ),
-	                        'desc': __( 'Keep this secure and do not expose it publicly.<br/><a href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid" class="link-item" target="_blank">Google OAuth credentials guide <i class="adminfont-external"></i></a>', 'multivendorx' ),
+							'settingDescription': __( 'Private key used to authenticate your application with Google.', 'dc-woocommerce-multi-vendor' ),
+	                        'desc': __( 'Keep this secure and do not expose it publicly.<br/><a href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid" class="link-item" target="_blank">Google OAuth credentials guide <i class="adminfont-external"></i></a>', 'dc-woocommerce-multi-vendor' ),
 
 						},
 						{
@@ -171,24 +171,24 @@ export default {
 							type: 'text',
 							label: 'Twitter API Key',
 							placeholder: 'Enter Twitter API Key',
-							'settingDescription': __( 'Public identifier for your Twitter (X) application.', 'multivendorx' ),
-	                        'desc': __( 'Get this from your Twitter Developer Portal → Projects & Apps → Keys and tokens.<br/><a href="https://developer.twitter.com/en/docs/twitter-api/getting-started/getting-access-to-the-twitter-api" class="link-item" target="_blank">How to get Twitter API keys <i class="adminfont-external"></i></a>', 'multivendorx' ),
+							'settingDescription': __( 'Public identifier for your Twitter (X) application.', 'dc-woocommerce-multi-vendor' ),
+	                        'desc': __( 'Get this from your Twitter Developer Portal → Projects & Apps → Keys and tokens.<br/><a href="https://developer.twitter.com/en/docs/twitter-api/getting-started/getting-access-to-the-twitter-api" class="link-item" target="_blank">How to get Twitter API keys <i class="adminfont-external"></i></a>', 'dc-woocommerce-multi-vendor' ),
 
 						},
 						{
 							key: 'api_secret_key',
 							type: 'text',
 							label: 'Twitter API Secret Key',
-							'settingDescription': __( 'Private key used to authenticate your application with Twitter (X).', 'multivendorx' ),
-	                        'desc': __( 'Keep this secure and do not expose it publicly.<br/><a href="https://developer.twitter.com/en/docs/authentication/oauth-1-0a/api-key-and-secret" class="link-item" target="_blank">Twitter authentication guide <i class="adminfont-external"></i></a>', 'multivendorx' ),
+							'settingDescription': __( 'Private key used to authenticate your application with Twitter (X).', 'dc-woocommerce-multi-vendor' ),
+	                        'desc': __( 'Keep this secure and do not expose it publicly.<br/><a href="https://developer.twitter.com/en/docs/authentication/oauth-1-0a/api-key-and-secret" class="link-item" target="_blank">Twitter authentication guide <i class="adminfont-external"></i></a>', 'dc-woocommerce-multi-vendor' ),
 
 						},
 						{
 							key: 'bearer_token',
 							type: 'text',
 							label: 'Bearer Token',
-							'settingDescription': __( 'Token used for app-only authentication to access Twitter (X) APIs.', 'multivendorx' ),
-	                        'desc': __( 'Used for secure API requests without user context.<br/><a href="https://developer.twitter.com/en/docs/authentication/oauth-2-0/bearer-tokens" class="link-item" target="_blank">Learn about Bearer Token <i class="adminfont-external"></i></a>', 'multivendorx' ),
+							'settingDescription': __( 'Token used for app-only authentication to access Twitter (X) APIs.', 'dc-woocommerce-multi-vendor' ),
+	                        'desc': __( 'Used for secure API requests without user context.<br/><a href="https://developer.twitter.com/en/docs/authentication/oauth-2-0/bearer-tokens" class="link-item" target="_blank">Learn about Bearer Token <i class="adminfont-external"></i></a>', 'dc-woocommerce-multi-vendor' ),
 
 						},
 					],

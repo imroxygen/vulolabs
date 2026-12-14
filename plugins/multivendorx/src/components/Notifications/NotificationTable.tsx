@@ -38,8 +38,8 @@ const NotificationTable = (React.FC = () => {
 			.catch((error) => {
 				console.error('Failed to fetch announcements', error);
 				NoticeManager.add({
-					title: __('Error', 'multivendorx'),
-					message: __('Failed to load notifications', 'multivendorx'),
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to load notifications', 'dc-woocommerce-multi-vendor'),
 					type: 'error',
 					position: 'float',
 				});
@@ -51,7 +51,7 @@ const NotificationTable = (React.FC = () => {
 
 	const headers = {
 		store_name: {
-			label: __('Store', 'multivendorx'),
+			label: __('Store', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -66,7 +66,7 @@ const NotificationTable = (React.FC = () => {
 		info_link: getUrl(row.store_id, 'store', 'edit'),
 		info_descriptions: [
 			{
-				label: __('Title', 'multivendorx'),
+				label: __('Title', 'dc-woocommerce-multi-vendor'),
 				icon: 'notification',
 				value: row.title || '—',
 			},

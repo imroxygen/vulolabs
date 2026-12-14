@@ -21,8 +21,8 @@ trait StoreHelper {
 
 		if ( $this->is_edit_or_preview_mode() ) {
 			return array(
-				'storeName'        => __( 'Demo Store', 'multivendorx' ),
-				'storeDescription' => __( 'This is a sample store description shown only in Elementor editor preview.', 'multivendorx' ),
+				'storeName'        => __( 'Demo Store', 'dc-woocommerce-multi-vendor' ),
+				'storeDescription' => __( 'This is a sample store description shown only in Elementor editor preview.', 'dc-woocommerce-multi-vendor' ),
 				'banner'           => array(
 					'id'  => 0,
 					'url' => \Elementor\Utils::get_placeholder_image_src(),

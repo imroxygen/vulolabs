@@ -41,7 +41,7 @@ public function do_migration() {
         // ...
     }
     if ( version_compare( $previous_version, '5.0.7', '<' ) ) {
-        $sql_logs = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}" . Utill::TABLES['activity_logs'] . "` ( ... )";
+        $sql_logs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['activity_logs'] . "` ( ... )";
         if ( ! function_exists( 'dbDelta' ) ) {
             require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         }

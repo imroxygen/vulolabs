@@ -149,7 +149,7 @@ const settings: React.FC<SettingsProps> = () => {
 						groupBySections={settingModal?.groupBySections}
 					/>
 				) : (
-					<>{__('Loading...', 'multivendorx')}</>
+					<>{__('Loading...', 'dc-woocommerce-multi-vendor')}</>
 				)}
 			</>
 		);

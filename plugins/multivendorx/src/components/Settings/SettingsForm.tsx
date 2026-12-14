@@ -98,11 +98,11 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 
 	// A subtab id with no matching settings file (stale bookmark, a renamed setting id) has nothing to render.
 	if (!settingModal) {
-		return <>{__('Settings not found.', 'multivendorx')}</>;
+		return <>{__('Settings not found.', 'dc-woocommerce-multi-vendor')}</>;
 	}
 
 	if (settingName !== currentTab) {
-		return <>{__('Loading...', 'multivendorx')}</>;
+		return <>{__('Loading...', 'dc-woocommerce-multi-vendor')}</>;
 	}
 
 	return (

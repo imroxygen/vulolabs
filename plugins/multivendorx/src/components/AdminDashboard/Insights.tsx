@@ -91,9 +91,9 @@ const TAB = {
 };
 
 const SEVERITY_LABEL: Record<Severity, string> = {
-	critical: __('Critical', 'multivendorx'),
-	warning: __('Warning', 'multivendorx'),
-	info: __('Info', 'multivendorx'),
+	critical: __('Critical', 'dc-woocommerce-multi-vendor'),
+	warning: __('Warning', 'dc-woocommerce-multi-vendor'),
+	info: __('Info', 'dc-woocommerce-multi-vendor'),
 };
 
 const SEVERITY_ICON: Record<Severity, string> = {
@@ -109,13 +109,13 @@ const SEVERITY_ORDER: Record<Severity, number> = {
 };
 
 const STORE_STATUS_LABEL: Record<string, string> = {
-	active: __('Active', 'multivendorx'),
-	pending: __('Pending', 'multivendorx'),
-	rejected: __('Rejected', 'multivendorx'),
-	permanently_rejected: __('Rejected', 'multivendorx'),
-	under_review: __('In review', 'multivendorx'),
-	suspended: __('Suspended', 'multivendorx'),
-	deactivated: __('Deactivated', 'multivendorx'),
+	active: __('Active', 'dc-woocommerce-multi-vendor'),
+	pending: __('Pending', 'dc-woocommerce-multi-vendor'),
+	rejected: __('Rejected', 'dc-woocommerce-multi-vendor'),
+	permanently_rejected: __('Rejected', 'dc-woocommerce-multi-vendor'),
+	under_review: __('In review', 'dc-woocommerce-multi-vendor'),
+	suspended: __('Suspended', 'dc-woocommerce-multi-vendor'),
+	deactivated: __('Deactivated', 'dc-woocommerce-multi-vendor'),
 };
 
 const numberFormat = new Intl.NumberFormat();
@@ -173,7 +173,7 @@ const formatAgo = (isoDateTime: string): string => {
 		}
 	}
 
-	return __('just now', 'multivendorx');
+	return __('just now', 'dc-woocommerce-multi-vendor');
 };
 
 /** One "N things are waiting" item, when there are any. */
@@ -207,7 +207,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'They asked to withdraw their earnings. Approve or reject each request so they know where they stand.',
 				'multivendorx'
 			),
-			cta: __('Review withdrawals', 'multivendorx'),
+			cta: __('Review withdrawals', 'dc-woocommerce-multi-vendor'),
 			link: TAB.queue('withdrawal'),
 		}),
 		...queueInsight(queue.refunds ?? 0, {
@@ -228,7 +228,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'A customer asked for their money back. Answer quickly to keep their trust in your marketplace.',
 				'multivendorx'
 			),
-			cta: __('Review refunds', 'multivendorx'),
+			cta: __('Review refunds', 'dc-woocommerce-multi-vendor'),
 			link: TAB.queue('refund-requests'),
 		}),
 		...queueInsight(queue.stores, {
@@ -249,7 +249,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'They signed up to sell on your marketplace and can’t list products until you approve them.',
 				'multivendorx'
 			),
-			cta: __('Review stores', 'multivendorx'),
+			cta: __('Review stores', 'dc-woocommerce-multi-vendor'),
 			link: TAB.queue('stores'),
 		}),
 		...queueInsight(queue.products, {
@@ -270,7 +270,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'Stores submitted them for sale. Customers can’t buy them until you publish them.',
 				'multivendorx'
 			),
-			cta: __('Review products', 'multivendorx'),
+			cta: __('Review products', 'dc-woocommerce-multi-vendor'),
 			link: TAB.queue('products'),
 		}),
 		...queueInsight(queue.coupons, {
@@ -291,7 +291,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'Stores created them for their customers.',
 				'multivendorx'
 			),
-			cta: __('Review coupons', 'multivendorx'),
+			cta: __('Review coupons', 'dc-woocommerce-multi-vendor'),
 			link: TAB.queue('coupons'),
 		}),
 		...queueInsight(queue.deactivations, {
@@ -312,7 +312,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'Read their reasons: some can be kept with a quick conversation.',
 				'multivendorx'
 			),
-			cta: __('Review requests', 'multivendorx'),
+			cta: __('Review requests', 'dc-woocommerce-multi-vendor'),
 			link: TAB.queue('deactivate-requests'),
 		}),
 	];
@@ -340,7 +340,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'See which stores sold less in Reports, and whether their products are still published.',
 				'multivendorx'
 			),
-			cta: __('Open reports', 'multivendorx'),
+			cta: __('Open reports', 'dc-woocommerce-multi-vendor'),
 			link: TAB.reports,
 		});
 	}
@@ -358,37 +358,37 @@ const buildSetupSteps = (data: DashboardData) => [
 	{
 		id: 'first-store',
 		done: data.totals.stores > 0,
-		title: __('Get your first store', 'multivendorx'),
-		doneTitle: __('First store signed up', 'multivendorx'),
+		title: __('Get your first store', 'dc-woocommerce-multi-vendor'),
+		doneTitle: __('First store signed up', 'dc-woocommerce-multi-vendor'),
 		detail: __(
 			'Sellers sign up from the store registration page, or you add a store yourself. Decide what they fill in under Onboarding.',
 			'multivendorx'
 		),
-		cta: __('Set up onboarding', 'multivendorx'),
+		cta: __('Set up onboarding', 'dc-woocommerce-multi-vendor'),
 		link: TAB.onboarding,
 	},
 	{
 		id: 'active-store',
 		done: data.totals.active_stores > 0,
-		title: __('Approve a store', 'multivendorx'),
-		doneTitle: __('A store is selling', 'multivendorx'),
+		title: __('Approve a store', 'dc-woocommerce-multi-vendor'),
+		doneTitle: __('A store is selling', 'dc-woocommerce-multi-vendor'),
 		detail: __(
 			'A store can list products once it is active. Approve new stores by hand, or let them in automatically.',
 			'multivendorx'
 		),
-		cta: __('Review stores', 'multivendorx'),
+		cta: __('Review stores', 'dc-woocommerce-multi-vendor'),
 		link: TAB.stores,
 	},
 	{
 		id: 'first-sale',
 		done: data.totals.orders > 0,
-		title: __('Make your first marketplace sale', 'multivendorx'),
-		doneTitle: __('First sale made', 'multivendorx'),
+		title: __('Make your first marketplace sale', 'dc-woocommerce-multi-vendor'),
+		doneTitle: __('First sale made', 'dc-woocommerce-multi-vendor'),
 		detail: __(
 			'Set what the marketplace keeps from each sale. When a customer buys from a store, the order and its commission show up here.',
 			'multivendorx'
 		),
-		cta: __('Set commissions', 'multivendorx'),
+		cta: __('Set commissions', 'dc-woocommerce-multi-vendor'),
 		link: TAB.commissions,
 	},
 ];
@@ -404,7 +404,7 @@ const changeBadge = (
 
 	if (null === change) {
 		return period.current > 0
-			? { text: __('New', 'multivendorx'), color: 'gray' }
+			? { text: __('New', 'dc-woocommerce-multi-vendor'), color: 'gray' }
 			: undefined;
 	}
 
@@ -519,7 +519,7 @@ const DailyTrend = ({
 						day: 'numeric',
 					})}
 				</span>
-				<span>{__('Today', 'multivendorx')}</span>
+				<span>{__('Today', 'dc-woocommerce-multi-vendor')}</span>
 			</div>
 			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
 			<div className="screen-reader-text">
@@ -527,7 +527,7 @@ const DailyTrend = ({
 					<caption>{caption.title}</caption>
 					<thead>
 						<tr>
-							<th scope="col">{__('Date', 'multivendorx')}</th>
+							<th scope="col">{__('Date', 'dc-woocommerce-multi-vendor')}</th>
 							<th scope="col">{caption.column}</th>
 						</tr>
 					</thead>
@@ -675,7 +675,7 @@ const Insights: React.FC<InsightsProps> = ({
 			<div
 				className="mvx-insights"
 				aria-busy="true"
-				aria-label={__('Loading dashboard', 'multivendorx')}
+				aria-label={__('Loading dashboard', 'dc-woocommerce-multi-vendor')}
 			>
 				<ContainerComponent className="mvx-insights-grid">
 					<ColumnComponent grid={6} className="mvx-col-60">
@@ -706,7 +706,7 @@ const Insights: React.FC<InsightsProps> = ({
 	const daysBefore = (value: string) =>
 		sprintf(
 			/* translators: 1: a number or amount, 2: number of days. */
-			__('%1$s the %2$s days before', 'multivendorx'),
+			__('%1$s the %2$s days before', 'dc-woocommerce-multi-vendor'),
 			value,
 			periodDays
 		);
@@ -735,7 +735,7 @@ const Insights: React.FC<InsightsProps> = ({
 	const attentionCard =
 		insights.length > 0 ? (
 			<CardComponent
-				title={__('Needs your attention', 'multivendorx')}
+				title={__('Needs your attention', 'dc-woocommerce-multi-vendor')}
 				desc={sprintf(
 					/* translators: %s: number of items. */
 					_n(
@@ -791,10 +791,10 @@ const Insights: React.FC<InsightsProps> = ({
 							onClick={() => setShowAllInsights(!showAllInsights)}
 						>
 							{showAllInsights
-								? __('Show fewer', 'multivendorx')
+								? __('Show fewer', 'dc-woocommerce-multi-vendor')
 								: sprintf(
 										/* translators: %s: number of items. */
-										__('Show all %s', 'multivendorx'),
+										__('Show all %s', 'dc-woocommerce-multi-vendor'),
 										insights.length
 									)}
 						</button>
@@ -806,7 +806,7 @@ const Insights: React.FC<InsightsProps> = ({
 				<p className="mvx-insights-allclear">
 					<i className="adminfont-check" aria-hidden="true" />
 					<span>
-						<strong>{__('All clear.', 'multivendorx')}</strong>{' '}
+						<strong>{__('All clear.', 'dc-woocommerce-multi-vendor')}</strong>{' '}
 						{__(
 							'No store, product or payout is waiting for you.',
 							'multivendorx'
@@ -818,7 +818,7 @@ const Insights: React.FC<InsightsProps> = ({
 
 	const setupCard = setupComplete ? null : (
 		<CardComponent
-			title={__('Get your marketplace selling', 'multivendorx')}
+			title={__('Get your marketplace selling', 'dc-woocommerce-multi-vendor')}
 			desc={sprintf(
 				/* translators: 1: steps done, 2: total steps. */
 				__(
@@ -836,7 +836,7 @@ const Insights: React.FC<InsightsProps> = ({
 					aria-valuemin={0}
 					aria-valuemax={steps.length}
 					aria-valuenow={doneSteps}
-					aria-label={__('Setup progress', 'multivendorx')}
+					aria-label={__('Setup progress', 'dc-woocommerce-multi-vendor')}
 				>
 					<span
 						style={{
@@ -877,7 +877,7 @@ const Insights: React.FC<InsightsProps> = ({
 									{step.done ? step.doneTitle : step.title}
 									{step.done && (
 										<span className="screen-reader-text">
-											{` ${__('(done)', 'multivendorx')}`}
+											{` ${__('(done)', 'dc-woocommerce-multi-vendor')}`}
 										</span>
 									)}
 								</strong>
@@ -952,7 +952,7 @@ const Insights: React.FC<InsightsProps> = ({
 					items={[
 						{
 							icon: 'sales',
-							label: __('Sales', 'multivendorx'),
+							label: __('Sales', 'dc-woocommerce-multi-vendor'),
 							value: money(sales.sales.current),
 							caption: daysBefore(money(sales.sales.previous)),
 							badge: changeBadge(sales.sales),
@@ -961,7 +961,7 @@ const Insights: React.FC<InsightsProps> = ({
 						},
 						{
 							icon: 'commission',
-							label: __('Marketplace earnings', 'multivendorx'),
+							label: __('Marketplace earnings', 'dc-woocommerce-multi-vendor'),
 							value: money(sales.earnings.current),
 							caption: daysBefore(money(sales.earnings.previous)),
 							badge: changeBadge(sales.earnings),
@@ -970,7 +970,7 @@ const Insights: React.FC<InsightsProps> = ({
 						},
 						{
 							icon: 'order',
-							label: __('Orders', 'multivendorx'),
+							label: __('Orders', 'dc-woocommerce-multi-vendor'),
 							value: numberFormat.format(sales.orders.current),
 							caption: daysBefore(
 								numberFormat.format(sales.orders.previous)
@@ -981,7 +981,7 @@ const Insights: React.FC<InsightsProps> = ({
 						},
 						{
 							icon: 'storefront',
-							label: __('New stores', 'multivendorx'),
+							label: __('New stores', 'dc-woocommerce-multi-vendor'),
 							value: numberFormat.format(data.new_stores.current),
 							caption: daysBefore(
 								numberFormat.format(data.new_stores.previous)
@@ -1002,8 +1002,8 @@ const Insights: React.FC<InsightsProps> = ({
 						<CardComponent
 							title={
 								'orders' === chartMetric
-									? __('Orders per day', 'multivendorx')
-									: __('Sales per day', 'multivendorx')
+									? __('Orders per day', 'dc-woocommerce-multi-vendor')
+									: __('Sales per day', 'dc-woocommerce-multi-vendor')
 							}
 							desc={sprintf(
 								/* translators: 1: total sales or number of orders, 2: number of days. */
@@ -1020,17 +1020,17 @@ const Insights: React.FC<InsightsProps> = ({
 								<div
 									className="mvx-insights-range"
 									role="group"
-									aria-label={__('Chart', 'multivendorx')}
+									aria-label={__('Chart', 'dc-woocommerce-multi-vendor')}
 								>
 									{(
 										[
 											[
 												'sales',
-												__('Sales', 'multivendorx'),
+												__('Sales', 'dc-woocommerce-multi-vendor'),
 											],
 											[
 												'orders',
-												__('Orders', 'multivendorx'),
+												__('Orders', 'dc-woocommerce-multi-vendor'),
 											],
 										] as const
 									).map(([key, label]) => (
@@ -1105,7 +1105,7 @@ const Insights: React.FC<InsightsProps> = ({
 												'Sales per day',
 												'multivendorx'
 											),
-											column: __('Sales', 'multivendorx'),
+											column: __('Sales', 'dc-woocommerce-multi-vendor'),
 										}}
 										emptyText={__(
 											'No sales in this period yet. Each order a store receives shows up here.',
@@ -1117,10 +1117,10 @@ const Insights: React.FC<InsightsProps> = ({
 						</CardComponent>
 
 						<CardComponent
-							title={__('Top stores', 'multivendorx')}
+							title={__('Top stores', 'dc-woocommerce-multi-vendor')}
 							desc={sprintf(
 								/* translators: %s: number of days. */
-								__('By sales, last %s days', 'multivendorx'),
+								__('By sales, last %s days', 'dc-woocommerce-multi-vendor'),
 								periodDays
 							)}
 						>
@@ -1129,20 +1129,20 @@ const Insights: React.FC<InsightsProps> = ({
 									<thead>
 										<tr>
 											<th scope="col">
-												{__('Store', 'multivendorx')}
+												{__('Store', 'dc-woocommerce-multi-vendor')}
 											</th>
 											<th scope="col">
-												{__('Sales', 'multivendorx')}
+												{__('Sales', 'dc-woocommerce-multi-vendor')}
 											</th>
 											<th
 												scope="col"
 												className="is-number"
 											>
-												{__('Orders', 'multivendorx')}
+												{__('Orders', 'dc-woocommerce-multi-vendor')}
 											</th>
 											<th scope="col">
 												<span className="screen-reader-text">
-													{__('View', 'multivendorx')}
+													{__('View', 'dc-woocommerce-multi-vendor')}
 												</span>
 											</th>
 										</tr>
@@ -1213,8 +1213,8 @@ const Insights: React.FC<InsightsProps> = ({
 					<div className="mvx-insights-stack">
 						{setupCard}
 						<CardComponent
-							title={__('Newest stores', 'multivendorx')}
-							desc={__('Most recent first', 'multivendorx')}
+							title={__('Newest stores', 'dc-woocommerce-multi-vendor')}
+							desc={__('Most recent first', 'dc-woocommerce-multi-vendor')}
 						>
 							{data.newest_stores.length > 0 ? (
 								<ul className="mvx-insights-recent">
@@ -1256,12 +1256,12 @@ const Insights: React.FC<InsightsProps> = ({
 								</ul>
 							) : (
 								<p className="mvx-insights-empty">
-									{__('No stores yet.', 'multivendorx')}
+									{__('No stores yet.', 'dc-woocommerce-multi-vendor')}
 								</p>
 							)}
 						</CardComponent>
 						<CardComponent
-							title={__('What is switched on', 'multivendorx')}
+							title={__('What is switched on', 'dc-woocommerce-multi-vendor')}
 							desc={sprintf(
 								/* translators: 1: "MultiVendorX Pro" or "MultiVendorX Free", 2: number of modules. */
 								_n(
@@ -1280,7 +1280,7 @@ const Insights: React.FC<InsightsProps> = ({
 									className="mvx-insights-more"
 									href={TAB.modules}
 								>
-									{__('Modules', 'multivendorx')}
+									{__('Modules', 'dc-woocommerce-multi-vendor')}
 									<i
 										className="adminfont-arrow-right"
 										aria-hidden="true"
@@ -1300,7 +1300,7 @@ const Insights: React.FC<InsightsProps> = ({
 														className="mvx-insights-dot is-good"
 														aria-hidden="true"
 													/>
-													{__('On', 'multivendorx')}
+													{__('On', 'dc-woocommerce-multi-vendor')}
 												</dd>
 											</div>
 										))}

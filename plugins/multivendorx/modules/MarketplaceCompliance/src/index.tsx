@@ -29,7 +29,7 @@ addFilter(
 			module: 'marketplace-compliance',
 			content: {
 				id: 'report-abuse',
-				headerTitle: __('Flagged', 'multivendorx'),
+				headerTitle: __('Flagged', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __(
 					'Product reported for assessment',
 					'multivendorx'

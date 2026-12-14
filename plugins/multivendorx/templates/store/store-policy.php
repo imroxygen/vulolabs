@@ -18,14 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 $store_id = $args['store_id'];
 $policies = Util::get_store_policies( $store_id );
 if ( empty( $policies ) ) {
-    echo esc_html__( 'No policy found.', 'multivendorx' );
+    echo esc_html__( 'No policy found.', 'dc-woocommerce-multi-vendor' );
     return;
 }
     $policies_list = array(
-        'store_policy'        => __( 'Store Policy', 'multivendorx' ),
-        'shipping_policy'     => __( 'Shipping Policy', 'multivendorx' ),
-        'refund_policy'       => __( 'Refund Policy', 'multivendorx' ),
-        'cancellation_policy' => __( 'Cancellation / Return / Exchange Policy', 'multivendorx' ),
+        'store_policy'        => __( 'Store Policy', 'dc-woocommerce-multi-vendor' ),
+        'shipping_policy'     => __( 'Shipping Policy', 'dc-woocommerce-multi-vendor' ),
+        'refund_policy'       => __( 'Refund Policy', 'dc-woocommerce-multi-vendor' ),
+        'cancellation_policy' => __( 'Cancellation / Return / Exchange Policy', 'dc-woocommerce-multi-vendor' ),
     );
     ?>
     <div class="woocommerce-Tabs-panel panel entry-content wc-tab">

@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'product-preferences',
 	priority: 2,
-	headerTitle: __('Product/listing preferences', 'multivendorx'),
+	headerTitle: __('Product/listing preferences', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Decide which product/listing types, fields, and features stores can access when creating or managing products/listings in their store.',
 		'multivendorx'
@@ -17,7 +17,7 @@ export default {
 			key: 'section',
 			type: 'section',
 			icon: 'single-product',
-			title: __('Product/listing options', 'multivendorx'),
+			title: __('Product/listing options', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose which product types and editing sections stores can use when creating or updating products.',
 				'multivendorx'
@@ -27,7 +27,7 @@ export default {
 		{
 			key: 'type_options',
 			type: 'checkbox',
-			label: __('Allowed product/listing options', 'multivendorx'),
+			label: __('Allowed product/listing options', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
 				'multivendorx'
@@ -40,12 +40,12 @@ export default {
 			options: [
 				{
 					key: 'virtual',
-					label: __('Virtual', 'multivendorx'),
+					label: __('Virtual', 'dc-woocommerce-multi-vendor'),
 					value: 'virtual',
 				},
 				{
 					key: 'downloadable',
-					label: __('Downloadable', 'multivendorx'),
+					label: __('Downloadable', 'dc-woocommerce-multi-vendor'),
 					value: 'downloadable',
 				},
 			],
@@ -54,7 +54,7 @@ export default {
 		{
 			key: 'products_fields',
 			type: 'checkbox',
-			label: __('Edit product/listing page blocks', 'multivendorx'),
+			label: __('Edit product/listing page blocks', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
 				'multivendorx'
@@ -63,7 +63,7 @@ export default {
 			options: [
 				{
 					key: 'general',
-					label: __('General information', 'multivendorx'),
+					label: __('General information', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Store can add description, and price of the product/listing.',
 						'multivendorx'
@@ -72,7 +72,7 @@ export default {
 				},
 				{
 					key: 'inventory',
-					label: __('Stock & inventory', 'multivendorx'),
+					label: __('Stock & inventory', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Stores can configure stock management options like SKU, stock levels, and availability.',
 						'multivendorx'
@@ -81,7 +81,7 @@ export default {
 				},
 				{
 					key: 'linked_product',
-					label: __('Related product', 'multivendorx'),
+					label: __('Related product', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Let stores link related products, upsells, and cross-sells.',
 						'multivendorx'
@@ -90,7 +90,7 @@ export default {
 				},
 				{
 					key: 'policies',
-					label: __('Policies', 'multivendorx'),
+					label: __('Policies', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Allow stores to add return, refund, or warranty policies to products/listings.',
 						'multivendorx'
@@ -99,7 +99,7 @@ export default {
 				},
 				{
 					key: 'product_tag',
-					label: __('Product tag', 'multivendorx'),
+					label: __('Product tag', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Enable tagging so stores can categorize products/listing for easier search and filtering.',
 						'multivendorx'
@@ -108,7 +108,7 @@ export default {
 				},
 				{
 					key: 'attribute',
-					label: __('Attribute', 'multivendorx'),
+					label: __('Attribute', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Give stores the option to add product/listing features such as size, color, or material.',
 						'multivendorx'
@@ -134,7 +134,7 @@ export default {
 		{
 			key: 'category_selection_method',
 			type: 'choice-toggle',
-			label: __('Product/listing category selection', 'multivendorx'),
+			label: __('Product/listing category selection', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
 				'multivendorx'
@@ -146,12 +146,12 @@ export default {
 			options: [
 				{
 					key: 'yes',
-					label: __('Hierarchical selection', 'multivendorx'),
+					label: __('Hierarchical selection', 'dc-woocommerce-multi-vendor'),
 					value: 'yes',
 				},
 				{
 					key: 'no',
-					label: __('Free selection', 'multivendorx'),
+					label: __('Free selection', 'dc-woocommerce-multi-vendor'),
 					value: 'no',
 				},
 			],
@@ -165,12 +165,12 @@ export default {
 				'Control how SKUs are handled for products/listing.',
 				'multivendorx'
 			),
-			title: __('SKU generation', 'multivendorx'),
+			title: __('SKU generation', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'sku_generator',
 			type: 'choice-toggle',
-			label: __('SKU management for products/listing', 'multivendorx'),
+			label: __('SKU management for products/listing', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
 				'multivendorx'
@@ -182,7 +182,7 @@ export default {
 			options: [
 				{
 					key: 'never',
-					label: __('Never (let me set them)', 'multivendorx'),
+					label: __('Never (let me set them)', 'dc-woocommerce-multi-vendor'),
 					value: 'never',
 				},
 				{
@@ -195,7 +195,7 @@ export default {
 				},
 				{
 					key: 'ids',
-					label: __('Using the product/listing ID', 'multivendorx'),
+					label: __('Using the product/listing ID', 'dc-woocommerce-multi-vendor'),
 					value: 'ids',
 				},
 			],
@@ -203,7 +203,7 @@ export default {
 		{
 			key: 'sku_generator_attribute_spaces',
 			type: 'choice-toggle',
-			label: __('SKU space handling', 'multivendorx'),
+			label: __('SKU space handling', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
 				'multivendorx'
@@ -215,17 +215,17 @@ export default {
 			options: [
 				{
 					key: 'no',
-					label: __('Keep spaces (   )', 'multivendorx'),
+					label: __('Keep spaces (   )', 'dc-woocommerce-multi-vendor'),
 					value: 'no',
 				},
 				{
 					key: 'underscore',
-					label: __('Replace with underscore ( _ )', 'multivendorx'),
+					label: __('Replace with underscore ( _ )', 'dc-woocommerce-multi-vendor'),
 					value: 'underscore',
 				},
 				{
 					key: 'dash',
-					label: __('Replace with dash ( - )', 'multivendorx'),
+					label: __('Replace with dash ( - )', 'dc-woocommerce-multi-vendor'),
 					value: 'dash',
 				},
 			],
@@ -238,12 +238,12 @@ export default {
 				'Products/listings similar in type, category, or stores are displayed as related items to guide customers toward additional purchases.',
 				'multivendorx'
 			),
-			title: __('Related products/listings source', 'multivendorx'),
+			title: __('Related products/listings source', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'recommendation_source',
 			type: 'choice-toggle',
-			label: __('Recommendation source', 'multivendorx'),
+			label: __('Recommendation source', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
 				'multivendorx'
@@ -255,17 +255,17 @@ export default {
 			options: [
 				{
 					key: 'same_store',
-					label: __('Same store', 'multivendorx'),
+					label: __('Same store', 'dc-woocommerce-multi-vendor'),
 					value: 'same_store',
 				},
 				{
 					key: 'all_stores',
-					label: __('All stores', 'multivendorx'),
+					label: __('All stores', 'dc-woocommerce-multi-vendor'),
 					value: 'all_stores',
 				},
 				{
 					key: 'none',
-					label: __('Do not display', 'multivendorx'),
+					label: __('Do not display', 'dc-woocommerce-multi-vendor'),
 					value: 'none',
 				},
 			],

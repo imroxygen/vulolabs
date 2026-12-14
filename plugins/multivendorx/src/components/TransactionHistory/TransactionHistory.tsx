@@ -50,7 +50,7 @@ export const TransactionHistory: React.FC = () => {
 			})
 			.catch((error) => {
 				console.error(
-					__('Error fetching stores:', 'multivendorx'),
+					__('Error fetching stores:', 'dc-woocommerce-multi-vendor'),
 					error
 				);
 			});
@@ -70,7 +70,7 @@ export const TransactionHistory: React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'wallet-transaction',
-				headerTitle: __('Wallet transactions', 'multivendorx'),
+				headerTitle: __('Wallet transactions', 'dc-woocommerce-multi-vendor'),
 				headerIcon: 'wallet-in',
 				hideSettingHeader: true,
 			},
@@ -79,7 +79,7 @@ export const TransactionHistory: React.FC = () => {
 			type: 'file',
 			content: {
 				id: 'direct-transaction',
-				headerTitle: __('Direct transactions', 'multivendorx'),
+				headerTitle: __('Direct transactions', 'dc-woocommerce-multi-vendor'),
 				headerIcon: 'direct-transaction',
 				hideSettingHeader: true,
 			},
@@ -100,7 +100,7 @@ export const TransactionHistory: React.FC = () => {
 		setSelectedStoreLabel(getStoreLabelById(newValue));
 	};
 	const defaultNavigatorMeta = {
-		headerTitle: __('Transaction history', 'multivendorx'),
+		headerTitle: __('Transaction history', 'dc-woocommerce-multi-vendor'),
 
 		headerDescription: selectedStoreLabel
 			? sprintf(
@@ -120,7 +120,7 @@ export const TransactionHistory: React.FC = () => {
 		customContent: (
 			<div className="mvx-store-switcher">
 				<label htmlFor="mvx-transaction-store">
-					{__('Store', 'multivendorx')}
+					{__('Store', 'dc-woocommerce-multi-vendor')}
 				</label>
 				<SelectInput
 					name="store"

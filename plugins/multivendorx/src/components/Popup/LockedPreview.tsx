@@ -59,7 +59,7 @@ export function LockedPreview({
 								className="adminfont-pro-tag"
 								aria-hidden="true"
 							/>
-							{__('Pro', 'multivendorx')}
+							{__('Pro', 'dc-woocommerce-multi-vendor')}
 						</span>
 					) : (
 						<span className="mvx-locked-icon" aria-hidden="true">
@@ -88,7 +88,7 @@ export function LockedPreview({
 									className="mvx-locked-button"
 									onClick={() => setOpen(true)}
 								>
-									{__('Upgrade to Pro', 'multivendorx')}
+									{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
 								</button>
 								<a
 									className="mvx-locked-link"
@@ -96,7 +96,7 @@ export function LockedPreview({
 									target="_blank"
 									rel="noreferrer"
 								>
-									{__('See pricing', 'multivendorx')}
+									{__('See pricing', 'dc-woocommerce-multi-vendor')}
 								</a>
 							</>
 						)}

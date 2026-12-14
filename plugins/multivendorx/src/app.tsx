@@ -212,37 +212,37 @@ const App = () => {
 
 	const profileItems = [
 		{
-			title: __("What's New", 'multivendorx'),
+			title: __("What's New", 'dc-woocommerce-multi-vendor'),
 			icon: 'new',
 			link: 'https://multivendorx.com/release/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx',
 			targetBlank: true,
 		},
 		{
-			title: __('Get Support', 'multivendorx'),
+			title: __('Get Support', 'dc-woocommerce-multi-vendor'),
 			icon: 'customer-support',
 			link: 'https://multivendorx.com/support-forum/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx',
 			targetBlank: true,
 		},
 		{
-			title: __('Community', 'multivendorx'),
+			title: __('Community', 'dc-woocommerce-multi-vendor'),
 			icon: 'global-community',
 			link: 'https://multivendorx.com/community/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx',
 			targetBlank: true,
 		},
 		{
-			title: __('Documentation', 'multivendorx'),
+			title: __('Documentation', 'dc-woocommerce-multi-vendor'),
 			icon: 'knowledgebase',
 			link: 'https://multivendorx.com/docs/knowledgebase/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx',
 			targetBlank: true,
 		},
 		{
-			title: __('Request a Feature', 'multivendorx'),
+			title: __('Request a Feature', 'dc-woocommerce-multi-vendor'),
 			icon: 'blocks',
 			link: 'https://github.com/multivendorx/multivendorx/issues',
 			targetBlank: true,
 		},
 		{
-			title: __('Import Dummy Data', 'multivendorx'),
+			title: __('Import Dummy Data', 'dc-woocommerce-multi-vendor'),
 			icon: 'export',
 			action: handleOpenFeaturePopup,
 		},
@@ -284,28 +284,28 @@ const App = () => {
 	const utilityListWithTab = [
 		{
 			toggleIcon: 'notification',
-			tooltipName: __('Notifications', 'multivendorx'),
+			tooltipName: __('Notifications', 'dc-woocommerce-multi-vendor'),
 			tabs: [
 				{
 					id: 'notifications',
-					label: __('Notifications', 'multivendorx'),
+					label: __('Notifications', 'dc-woocommerce-multi-vendor'),
 					icon: 'notification',
 					content: <NotificationTabContent type="notification" />,
 					footer: {
 						url: '?page=multivendorx#&tab=notifications&subtab=notifications',
 						icon: 'adminfont-eye',
-						text: __('View all notifications', 'multivendorx'),
+						text: __('View all notifications', 'dc-woocommerce-multi-vendor'),
 					},
 				},
 				{
 					id: 'activities',
-					label: __('Activities', 'multivendorx'),
+					label: __('Activities', 'dc-woocommerce-multi-vendor'),
 					icon: 'storefront',
 					content: <NotificationTabContent type="activity" />,
 					footer: {
 						url: '?page=multivendorx#&tab=notifications&subtab=activities',
 						icon: 'adminfont-eye',
-						text: __('View all activities', 'multivendorx'),
+						text: __('View all activities', 'dc-woocommerce-multi-vendor'),
 					},
 				},
 			],
@@ -315,7 +315,7 @@ const App = () => {
 	const utilityList = [
 		{
 			toggleIcon: 'admin-icon adminfont-user-circle',
-			tooltipName: __('Support', 'multivendorx'),
+			tooltipName: __('Support', 'dc-woocommerce-multi-vendor'),
 			tooltipPosition: 'bottom-right',
 			items: profileItems,
 		},
@@ -343,19 +343,19 @@ const App = () => {
 				brandImg={Brand}
 				results={results}
 				search={{
-					placeholder: __('Search...', 'multivendorx'),
+					placeholder: __('Search...', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							value: 'all',
-							label: __('Modules & Settings', 'multivendorx'),
+							label: __('Modules & Settings', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							value: 'modules',
-							label: __('Modules', 'multivendorx'),
+							label: __('Modules', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							value: 'settings',
-							label: __('Settings', 'multivendorx'),
+							label: __('Settings', 'dc-woocommerce-multi-vendor'),
 						},
 					],
 				}}
@@ -375,7 +375,7 @@ const App = () => {
 				className="popup-drawer"
 				header={{
 					icon: 'database',
-					title: __('Import Dummy Data', 'multivendorx'),
+					title: __('Import Dummy Data', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Get a hands-on feel of your marketplace in minutes.',
 						'multivendorx'
@@ -384,21 +384,21 @@ const App = () => {
 			>
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Import Dummy Data', 'multivendorx')}
+						label={__('Import Dummy Data', 'dc-woocommerce-multi-vendor')}
 					></FormGroupComponent>
 					<div className="desc">
 						{__(
 							'Get a hands-on feel of your marketplace in minutes. Import demo stores, store owners, products, and commission data to see how everything works together.',
 							'multivendorx'
 						)}
-						<b>{__('Important:', 'multivendorx')} </b>
+						<b>{__('Important:', 'dc-woocommerce-multi-vendor')} </b>
 						{__(
 							'Delete all demo data before going live so your real marketplace data stays clean and reliable.',
 							'multivendorx'
 						)}
 					</div>
 					<TaskExecutorInput
-						buttonText={__('Import Dummy Data', 'multivendorx')}
+						buttonText={__('Import Dummy Data', 'dc-woocommerce-multi-vendor')}
 						apilink="dummy-data"
 						interval={1000}
 						appLocalizer={appLocalizer}
@@ -556,7 +556,7 @@ const App = () => {
 						className="popup-drawer"
 						header={{
 							icon: 'knowledgebase',
-							title: __('Migration', 'multivendorx'),
+							title: __('Migration', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Get a hands-on feel of your marketplace in minutes.',
 								'multivendorx'
@@ -565,14 +565,14 @@ const App = () => {
 					>
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Migration', 'multivendorx')}
+								label={__('Migration', 'dc-woocommerce-multi-vendor')}
 							></FormGroupComponent>
 							<div className="desc">
 								{appLocalizer.multivendor_plugin ||
 									'No multivendor plugin active currently'}
 							</div>
 							<TaskExecutorInput
-								buttonText={__('Import', 'multivendorx')}
+								buttonText={__('Import', 'dc-woocommerce-multi-vendor')}
 								apilink="migration"
 								interval={1000}
 								appLocalizer={appLocalizer}

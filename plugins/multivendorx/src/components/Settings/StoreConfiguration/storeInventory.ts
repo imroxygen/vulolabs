@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'store-inventory',
 	priority: 6,
-	headerTitle: __('Store Inventory', 'multivendorx'),
+	headerTitle: __('Store Inventory', 'dc-woocommerce-multi-vendor'),
 	settingTitle: 'Store Inventory Notifications',
 	headerDescription: __(
 		'Manage inventory alerts and stock monitoring settings for stores in your marketplace.',
@@ -25,7 +25,7 @@ export default {
 		{
 			key: 'low_stock_notifications', // changed key
 			type: 'nested',
-			label: __('Low stock alerts', 'multivendorx'),
+			label: __('Low stock alerts', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			proSetting: true,
 			moduleEnabled: 'store-inventory',
@@ -57,7 +57,7 @@ export default {
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
-						postText: __('units.', 'multivendorx'),
+						postText: __('units.', 'dc-woocommerce-multi-vendor'),
 					},
 					size: 8,
 					dependent: {
@@ -71,7 +71,7 @@ export default {
 		{
 			key: 'out_of_stock_notifications', // main key for this nested setting
 			type: 'nested',
-			label: __('Out of stock alerts', 'multivendorx'),
+			label: __('Out of stock alerts', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			moduleEnabled: 'store-inventory',
 			proSetting: true,
@@ -103,7 +103,7 @@ export default {
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
-						postText: __('units.', 'multivendorx'),
+						postText: __('units.', 'dc-woocommerce-multi-vendor'),
 					},
 					size: 8,
 					dependent: {
@@ -118,7 +118,7 @@ export default {
 		// {
 		//     key: 'low_stock_alert',
 		//     type: 'checkbox',
-		//     label: __('Low stock alerts', 'multivendorx'),
+		//     label: __('Low stock alerts', 'dc-woocommerce-multi-vendor'),
 		//     desc: __(
 		//         'Automatically notify stores when product inventory drops below a specified level',
 		//         'multivendorx'
@@ -135,7 +135,7 @@ export default {
 		// {
 		//     key: 'low_stock_alert_threshold',
 		//     type: 'number',
-		//     label: __('Low stock alert threshold', 'multivendorx'),
+		//     label: __('Low stock alert threshold', 'dc-woocommerce-multi-vendor'),
 		//     desc: __(
 		//         'Set the minimum inventory count that triggers low stock notifications',
 		//         'multivendorx'
@@ -149,7 +149,7 @@ export default {
 		// {
 		//     key: 'out_of_stock_alert',
 		//     type: 'checkbox',
-		//     label: __('Out of stock alerts', 'multivendorx'),
+		//     label: __('Out of stock alerts', 'dc-woocommerce-multi-vendor'),
 		//     desc: __(
 		//         'Automatically notify stores when products become completely unavailable',
 		//         'multivendorx'
@@ -166,7 +166,7 @@ export default {
 		// {
 		//     key: 'out_of_stock_alert_threshold',
 		//     type: 'number',
-		//     label: __('Out of stock alert threshold', 'multivendorx'),
+		//     label: __('Out of stock alert threshold', 'dc-woocommerce-multi-vendor'),
 		//     desc: __(
 		//         'Set the inventory level (typically 0) that triggers out of stock notifications.',
 		//         'multivendorx'

@@ -88,7 +88,7 @@ class Transactions extends \WP_REST_Controller {
 		if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 			$error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
 			);
 			MultiVendorX()->logger->log( $error );
@@ -136,7 +136,7 @@ class Transactions extends \WP_REST_Controller {
 			if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
 				return new \WP_Error(
 					'rest_forbidden',
-					__( 'You are not allowed to view this store\'s transactions.', 'multivendorx' ),
+					__( 'You are not allowed to view this store\'s transactions.', 'dc-woocommerce-multi-vendor' ),
 					array( 'status' => 403 )
 				);
 			}
@@ -235,7 +235,7 @@ class Transactions extends \WP_REST_Controller {
 
 			return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
 			);
 		}
@@ -251,7 +251,7 @@ class Transactions extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             return new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -271,7 +271,7 @@ class Transactions extends \WP_REST_Controller {
         if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
             return new \WP_Error(
                 'rest_forbidden',
-                __( 'You are not allowed to view this store\'s balance.', 'multivendorx' ),
+                __( 'You are not allowed to view this store\'s balance.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -320,7 +320,7 @@ class Transactions extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             return new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -340,7 +340,7 @@ class Transactions extends \WP_REST_Controller {
         if ( ( $disbursement || $withdraw ) && ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
             return new \WP_Error(
                 'rest_forbidden',
-                __( 'You are not allowed to approve or release this store\'s withdrawal.', 'multivendorx' ),
+                __( 'You are not allowed to approve or release this store\'s withdrawal.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -348,7 +348,7 @@ class Transactions extends \WP_REST_Controller {
         if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
             return new \WP_Error(
                 'rest_forbidden',
-                __( 'You are not allowed to manage this store\'s transactions.', 'multivendorx' ),
+                __( 'You are not allowed to manage this store\'s transactions.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -409,7 +409,7 @@ class Transactions extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'success' => false,
-                    'message' => __( 'Requested amount is invalid or exceeds your available balance.', 'multivendorx' ),
+                    'message' => __( 'Requested amount is invalid or exceeds your available balance.', 'dc-woocommerce-multi-vendor' ),
                     'id'      => $store_id,
                 )
             );
@@ -421,7 +421,7 @@ class Transactions extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'success' => false,
-                    'message' => __( 'You already have a pending withdrawal request.', 'multivendorx' ),
+                    'message' => __( 'You already have a pending withdrawal request.', 'dc-woocommerce-multi-vendor' ),
                     'id'      => $store_id,
                 )
             );
@@ -460,7 +460,7 @@ class Transactions extends \WP_REST_Controller {
             array(
                 'success' => true,
                 'id'      => $store_id,
-                'message' => __( 'Withdrawal request submitted successfully.', 'multivendorx' ),
+                'message' => __( 'Withdrawal request submitted successfully.', 'dc-woocommerce-multi-vendor' ),
             )
         );
     }

@@ -53,7 +53,7 @@ const LatestRefundRequest: React.FC<LatestRefundRequestProps> = ({
 
 	const headers = {
 		order_title: {
-			label: __('Order', 'multivendorx'),
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -67,17 +67,17 @@ const LatestRefundRequest: React.FC<LatestRefundRequestProps> = ({
 		info_icon: 'marketplace-refund',
 		info_descriptions: [
 			{
-				label: __('Customer', 'multivendorx'),
+				label: __('Customer', 'dc-woocommerce-multi-vendor'),
 				icon: 'person',
 				value: row.customer_name || '—',
 			},
 			{
-				label: __('Refund Amount', 'multivendorx'),
+				label: __('Refund Amount', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.amount),
 			},
 			{
-				label: __('Refund Reason', 'multivendorx'),
+				label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
 				icon: 'question',
 				value: truncateText(row.reason, 20) || '—',
 			},

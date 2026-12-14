@@ -47,7 +47,7 @@ class StoreDummyProducts extends Tag {
      * @return string
      */
     public function get_title() {
-        return __( 'Store Dummy Products', 'multivendorx' );
+        return __( 'Store Dummy Products', 'dc-woocommerce-multi-vendor' );
     }
 
     /**

@@ -4,8 +4,8 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'onboarding',
 	priority: 1,
-	headerTitle: __('Onboarding', 'multivendorx'),
-	settingTitle: __('Approval process for new stores','multivendorx'),
+	headerTitle: __('Onboarding', 'dc-woocommerce-multi-vendor'),
+	settingTitle: __('Approval process for new stores','dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Choose how new stores enter your marketplace, review them manually or allow instant access.',
 		'multivendorx'
@@ -19,7 +19,7 @@ export default {
 			key: 'section_store_registration',
 			type: 'section',
 			icon: 'onboarding',
-			title: __('Store registration', 'multivendorx'),
+			title: __('Store registration', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How new store applications are approved.',
 				'multivendorx'
@@ -28,7 +28,7 @@ export default {
 		{
 			key: 'approve_store',
 			type: 'choice-toggle',
-			label: __('Approval method', 'multivendorx'),
+			label: __('Approval method', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Decide how you want to approve new stores for your marketplace:<ul><li>Manual approval - Admin reviews each store request and decides whether to approve or reject it before granting access to the marketplace.</li><li>Automatic approval - Stores are instantly approved, gaining dashboard access right away to upload and sell products/listings.</li></ul>',
 				'multivendorx'
@@ -36,12 +36,12 @@ export default {
 			options: [
 				{
 					key: 'manually',
-					label: __('Manual', 'multivendorx'),
+					label: __('Manual', 'dc-woocommerce-multi-vendor'),
 					value: 'manually',
 				},
 				{
 					key: 'automatically',
-					label: __('Automatic', 'multivendorx'),
+					label: __('Automatic', 'dc-woocommerce-multi-vendor'),
 					value: 'automatically',
 				},
 			],
@@ -50,7 +50,7 @@ export default {
 			key: 'section_setup_wizard_for_stores',
 			type: 'section',
 			icon: 'setup',
-			title: __('Setup wizard for stores', 'multivendorx'),
+			title: __('Setup wizard for stores', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The guided steps a new store follows to get ready to sell.',
 				'multivendorx'
@@ -59,7 +59,7 @@ export default {
 		{
 			key: 'disable_setup_wizard',
 			type: 'choice-toggle',
-			label: __('Guided setup wizard', 'multivendorx'),
+			label: __('Guided setup wizard', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Help stores set up their store quickly with a guided, step-by-step process after registration. If disabled, the setup wizard will not appear.',
 				'multivendorx'
@@ -67,12 +67,12 @@ export default {
 			options: [
 				{
 					key: 'enable_guided_setup',
-					label: __('Enabled', 'multivendorx'),
+					label: __('Enabled', 'dc-woocommerce-multi-vendor'),
 					value: 'enable_guided_setup',
 				},
 				{
 					key: 'skip_to_dashboard',
-					label: __('Disabled', 'multivendorx'),
+					label: __('Disabled', 'dc-woocommerce-multi-vendor'),
 					value: 'skip_to_dashboard',
 				},
 			],
@@ -80,12 +80,12 @@ export default {
 		{
 			key: 'onboarding_steps_configuration',
 			type: 'checkbox',
-			label: __('Onboarding steps', 'multivendorx'),
+			label: __('Onboarding steps', 'dc-woocommerce-multi-vendor'),
 
 			options: [
 				{
 					key: 'store_profile_setup',
-					label: __('Store profile', 'multivendorx'),
+					label: __('Store profile', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Store owners must provide: store name, business description, logo upload, basic branding information.',
 						'multivendorx'
@@ -94,7 +94,7 @@ export default {
 				},
 				{
 					key: 'payment_information',
-					label: __('Payment information', 'multivendorx'),
+					label: __('Payment information', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Requires stores to set up, payout methods (Bank account/ PayPal / Stripe etc).',
 						'multivendorx'
@@ -103,7 +103,7 @@ export default {
 				},
 				{
 					key: 'shipping_configuration',
-					label: __('Shipping setup', 'multivendorx'),
+					label: __('Shipping setup', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Forces stores to complete: Geographic shipping zones, delivery rates and pricing. ',
 						'multivendorx'
@@ -112,7 +112,7 @@ export default {
 				},
 				{
 					key: 'first_product_upload',
-					label: __('First product/listings', 'multivendorx'),
+					label: __('First product/listings', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Mandates that store to upload at least one product/listing, complete product/listing details before going live, ensures the store is not empty when launched.',
 						'multivendorx'
@@ -121,7 +121,7 @@ export default {
 				},
 				{
 					key: 'identity_verification',
-					label: __('Identity verification', 'multivendorx'),
+					label: __('Identity verification', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Requires stores to submit government-issued documents, business address verification, Know Your Customer (KYC) compliance.',
 						'multivendorx'
@@ -132,7 +132,7 @@ export default {
 				},
 				{
 					key: 'store_policies',
-					label: __('Store policies', 'multivendorx'),
+					label: __('Store policies', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Merchants can override refund rules, shipping terms, and general conditions.',
 						'multivendorx'
@@ -151,7 +151,7 @@ export default {
 		{
 			key: 'setup_wizard_introduction',
 			type: 'textarea',
-			label: __('Getting started message', 'multivendorx'),
+			label: __('Getting started message', 'dc-woocommerce-multi-vendor'),
 			value: __(
 				`Welcome aboard, [Store Name]!\nWe’ll guide you through the essential steps to launch your store on [${appLocalizer.marketplace_site}].`,
 				'multivendorx'
@@ -170,7 +170,7 @@ export default {
 			key: 'section_how_stores_sell_products_listings',
 			type: 'section',
 			icon: 'marketplace',
-			title: __('How stores sell products/listings', 'multivendorx'),
+			title: __('How stores sell products/listings', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Whether stores list their own products/listings, share them, or sell as franchises.',
 				'multivendorx'
@@ -179,7 +179,7 @@ export default {
 		{
 			key: 'store_selling_mode',
 			type: 'choice-toggle',
-			label: __('Product listing model', 'multivendorx'),
+			label: __('Product listing model', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Decide how stores are allowed to sell products/listings in your marketplace:<ul><li><strong>Own listing</strong> - Stores can sell only their own products, following standard marketplace rules.</li><li><strong>Shared listing</strong> - Stores can copy existing products and sell them alongside new products they create.</li><li><strong>Franchise</strong> - Franchise stores can sell only their own products and products created by the admin.</li>',
 				'multivendorx'
@@ -187,18 +187,18 @@ export default {
 			options: [
 				{
 					key: 'default',
-					label: __('Own listing', 'multivendorx'),
+					label: __('Own listing', 'dc-woocommerce-multi-vendor'),
 					value: 'default',
 				},
 				{
 					key: 'shared_listing',
-					label: __('Shared listing', 'multivendorx'),
+					label: __('Shared listing', 'dc-woocommerce-multi-vendor'),
 					value: 'shared_listing',
 					moduleEnabled: 'shared-listing',
 				},
 				{
 					key: 'franchise',
-					label: __('Franchise', 'multivendorx'),
+					label: __('Franchise', 'dc-woocommerce-multi-vendor'),
 					value: 'franchise',
 					// proSetting: true,
 					moduleEnabled: 'franchises',
@@ -208,7 +208,7 @@ export default {
 		{
 			key: 'shared_listing_display',
 			type: 'choice-toggle',
-			label: __('Shared listings display priority', 'multivendorx'),
+			label: __('Shared listings display priority', 'dc-woocommerce-multi-vendor'),
 			dependent: {
 				key: 'store_selling_mode',
 				set: true,
@@ -221,22 +221,22 @@ export default {
 			options: [
 				{
 					key: 'min_price',
-					label: __('Lowest price', 'multivendorx'),
+					label: __('Lowest price', 'dc-woocommerce-multi-vendor'),
 					value: 'min_price',
 				},
 				{
 					key: 'max_price',
-					label: __('Highest price', 'multivendorx'),
+					label: __('Highest price', 'dc-woocommerce-multi-vendor'),
 					value: 'max_price',
 				},
 				{
 					key: 'top_rated_store',
-					label: __('Top rated store', 'multivendorx'),
+					label: __('Top rated store', 'dc-woocommerce-multi-vendor'),
 					value: 'top_rated_store',
 				},
 				{
 					key: 'nearby_location',
-					label: __('Based on nearby location', 'multivendorx'),
+					label: __('Based on nearby location', 'dc-woocommerce-multi-vendor'),
 					value: 'nearby_location',
 				},
 			],
@@ -244,7 +244,7 @@ export default {
 		{
 			key: 'more_offers_display_position',
 			type: 'choice-toggle',
-			label: __('More offers display position', 'multivendorx'),
+			label: __('More offers display position', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Decide where additional offers by other stores should be displayed on the single product/listings page to make them visible to customers.',
 				'multivendorx'
@@ -254,21 +254,21 @@ export default {
 				set: true,
 				value: 'shared_listing',
 			},
-			postText: __(' single page product/listings tabs.', 'multivendorx'),
+			postText: __(' single page product/listings tabs.', 'dc-woocommerce-multi-vendor'),
 			options: [
 				{
 					key: 'none',
-					label: __('None', 'multivendorx'),
+					label: __('None', 'dc-woocommerce-multi-vendor'),
 					value: 'none',
 				},
 				{
 					key: 'above',
-					label: __('Above', 'multivendorx'),
+					label: __('Above', 'dc-woocommerce-multi-vendor'),
 					value: 'above',
 				},
 				{
 					key: 'after',
-					label: __('After', 'multivendorx'),
+					label: __('After', 'dc-woocommerce-multi-vendor'),
 					value: 'after',
 				},
 			],
@@ -276,7 +276,7 @@ export default {
 		{
 			key: 'store_assignment_method',
 			type: 'choice-toggle',
-			label: __('Franchise store assignment method', 'multivendorx'),
+			label: __('Franchise store assignment method', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Define how orders are matched to a franchise store:<ul><li><strong>Nearest store</strong> - Orders are automatically assigned to the closest eligible franchise store based on the customer’s delivery address and the store’s configured "location restrictions". Best suited for physical or region-based fulfillment.</li><li><strong>Manual assignment</strong> - The customer picks their preferred franchise store at checkout from the list of active stores. Any cart item not in stock at the selected store is automatically removed with a notice; the whole order is then assigned to that one store. Best suited when customers have a preferred pickup location or an existing relationship with a specific store.</li></ul>',
 				'multivendorx'
@@ -289,12 +289,12 @@ export default {
 			options: [
 				{
 					key: 'nearest_store',
-					label: __('Nearest store', 'multivendorx'),
+					label: __('Nearest store', 'dc-woocommerce-multi-vendor'),
 					value: 'nearest_store',
 				},
 				{
 					key: 'manual_assignment',
-					label: __('Manual assignment', 'multivendorx'),
+					label: __('Manual assignment', 'dc-woocommerce-multi-vendor'),
 					value: 'manual_assignment',
 					dependent: {
 						key: 'store_selling_mode',
@@ -307,7 +307,7 @@ export default {
 		{
 			key: 'location_restriction',
 			type: 'choice-toggle',
-			label: __('Location restriction', 'multivendorx'),
+			label: __('Location restriction', 'dc-woocommerce-multi-vendor'),
 			dependent: {
 				key: 'store_assignment_method',
 				set: true,
@@ -316,17 +316,17 @@ export default {
 			options: [
 				{
 					key: 'city',
-					label: __('City', 'multivendorx'),
+					label: __('City', 'dc-woocommerce-multi-vendor'),
 					value: 'city',
 				},
 				{
 					key: 'state',
-					label: __('State', 'multivendorx'),
+					label: __('State', 'dc-woocommerce-multi-vendor'),
 					value: 'state',
 				},
 				{
 					key: 'postal_code',
-					label: __('Postal code', 'multivendorx'),
+					label: __('Postal code', 'dc-woocommerce-multi-vendor'),
 					value: 'postal_code',
 				},
 			],
@@ -350,7 +350,7 @@ export default {
 			options: [
 				{
 					key: 'store_products_only',
-					label: __('Store products/listings only', 'multivendorx'),
+					label: __('Store products/listings only', 'dc-woocommerce-multi-vendor'),
 					value: 'store_products_only',
 				},
 				{
@@ -366,7 +366,7 @@ export default {
 		{
 			key: 'store_price_override',
 			type: 'checkbox',
-			label: __('Store price override', 'multivendorx'),
+			label: __('Store price override', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Controls whether a franchise store is allowed to set its own Regular/Sale Price for admin-catalog products (a store\'s own products always keep managing price the normal way). When enabled, the customer always sees and pays the assigned store\'s price if that store has set one, otherwise the admin price. When disabled, every store uses the admin price - any price a store had previously set is kept on file but ignored, and reappears if this is turned back on later.',
 				'multivendorx'
@@ -387,7 +387,7 @@ export default {
 		{
             key: 'allow_quantity_split',
             type: 'checkbox',
-            label: __('Allow quantity splitting', 'multivendorx'),
+            label: __('Allow quantity splitting', 'dc-woocommerce-multi-vendor'),
             desc: __(
                 'When no single store has enough stock for a line item, split its quantity across multiple stores rather than treating it as unfulfillable.',
                 'multivendorx'
@@ -408,7 +408,7 @@ export default {
         {
             key: 'default_low_stock_threshold',
             type: 'text',
-            label: __('Default low stock threshold', 'multivendorx'),
+            label: __('Default low stock threshold', 'dc-woocommerce-multi-vendor'),
             desc: __(
                 'Marketplace-wide fallback applied to a newly tracked product before its store sets its own default under Inventory Settings.',
                 'multivendorx'
@@ -422,7 +422,7 @@ export default {
         {
             key: 'default_out_of_stock_threshold',
             type: 'text',
-            label: __('Default out of stock threshold', 'multivendorx'),
+            label: __('Default out of stock threshold', 'dc-woocommerce-multi-vendor'),
             desc: __(
                 'Marketplace-wide fallback applied to a newly tracked product before its store sets its own default under Inventory Settings.',
                 'multivendorx'

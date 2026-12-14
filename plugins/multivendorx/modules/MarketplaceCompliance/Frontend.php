@@ -90,7 +90,7 @@ class Frontend {
         }
 
         if ( apply_filters( 'multivendorx_show_report_abuse_link', true, $product ) ) {
-            $report_abuse_text = apply_filters( 'multivendorx_report_abuse_text', __( 'Report Abuse', 'multivendorx' ), $product );
+            $report_abuse_text = apply_filters( 'multivendorx_report_abuse_text', __( 'Report Abuse', 'dc-woocommerce-multi-vendor' ), $product );
             ?>
             <div class="multivendorx-report-abuse-wrapper">
                 <a href="javascript:void(0);" class="open-popup open-report-abuse"><?php echo esc_html( $report_abuse_text ); ?></a>
@@ -101,7 +101,7 @@ class Frontend {
                             <?php
                             $report_title = sprintf(
                                 /* translators: %s: Product name for abuse report */
-                                esc_html__( 'Report abuse for "%s"', 'multivendorx' ),
+                                esc_html__( 'Report abuse for "%s"', 'dc-woocommerce-multi-vendor' ),
                                 esc_html( $product->get_name() )
                             );
                             printf( '<h3>%s</h3>', esc_html( $report_title ) );
@@ -110,12 +110,12 @@ class Frontend {
 
                         <!-- Name & Email -->
                         <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-                            <label for="report-abuse-name"><?php esc_attr_e( 'Name', 'multivendorx' ); ?></label>
+                            <label for="report-abuse-name"><?php esc_attr_e( 'Name', 'dc-woocommerce-multi-vendor' ); ?></label>
                             <input type="text" name="report-abuse-name"
                                 class="woocommerce-Input woocommerce-Input--text input-text report-abuse-name">
                         </p>
                         <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-                            <label for="report-abuse-email"><?php esc_attr_e( 'Email', 'multivendorx' ); ?></label>
+                            <label for="report-abuse-email"><?php esc_attr_e( 'Email', 'dc-woocommerce-multi-vendor' ); ?></label>
                             <input type="email" name=""
                                 class="report-abuse-email woocommerce-Input woocommerce-Input--text input-text">
                         </p>
@@ -129,14 +129,14 @@ class Frontend {
                         <!-- Custom message textarea (hidden initially) -->
                         <p class="report-abuse-custom-msg woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide" style="display:none;">
                             <textarea class="report-abuse-msg input-text"
-                                placeholder="<?php esc_attr_e( 'Message', 'multivendorx' ); ?>"></textarea>
+                                placeholder="<?php esc_attr_e( 'Message', 'dc-woocommerce-multi-vendor' ); ?>"></textarea>
                         </p>
 
                         <input type="hidden" class="report_abuse_product_id" value="<?php echo esc_attr( $product->get_id() ); ?>">
 
                         <!-- Submit button -->
                         <button type="button" class="submit-report-abuse woocommerce-button button wp-element-button wp-block-button__link">
-                            <?php esc_html_e( 'Report', 'multivendorx' ); ?>
+                            <?php esc_html_e( 'Report', 'dc-woocommerce-multi-vendor' ); ?>
                         </button>
 
                         <div class="report-abuse-msg-box woocommerce-notices-wrapper">

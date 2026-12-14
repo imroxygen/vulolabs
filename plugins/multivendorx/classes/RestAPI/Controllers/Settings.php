@@ -109,7 +109,7 @@ class Settings extends \WP_REST_Controller {
     public function update_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -162,7 +162,7 @@ class Settings extends \WP_REST_Controller {
                 && ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to change role permissions.', 'multivendorx' ),
+                    __( 'You are not allowed to change role permissions.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -225,12 +225,12 @@ class Settings extends \WP_REST_Controller {
 
             return array(
                 'type'    => 'success',
-                'message' => __( 'Settings Saved', 'multivendorx' ),
+                'message' => __( 'Settings Saved', 'dc-woocommerce-multi-vendor' ),
             );
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -242,7 +242,7 @@ class Settings extends \WP_REST_Controller {
     public function set_modules( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -287,7 +287,7 @@ class Settings extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 

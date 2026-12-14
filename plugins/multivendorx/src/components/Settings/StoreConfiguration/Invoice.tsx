@@ -32,7 +32,7 @@ import { applyFilters } from '@wordpress/hooks';
 const invoiceTaxDetailsField = {
 	key: 'tax_details',
 	type: 'expandable-panel',
-	label: __('Tax details', 'multivendorx'),
+	label: __('Tax details', 'dc-woocommerce-multi-vendor'),
 	settingDescription: __(
 		'Define the key factors customers will use to evaluate each store.',
 		'multivendorx'
@@ -45,36 +45,36 @@ const invoiceTaxDetailsField = {
 	modal: [
 		{
 			id: '1',
-			label: __('VAT / Tax number', 'multivendorx'),
-			desc: __('DE987654321', 'multivendorx'),
+			label: __('VAT / Tax number', 'dc-woocommerce-multi-vendor'),
+			desc: __('DE987654321', 'dc-woocommerce-multi-vendor'),
 			isCustom: true,
 			disableBtn: true,
 		},
 		{
 			id: '2',
-			label: __('Marketplace tax ID', 'multivendorx'),
-			desc: __('GB123456789', 'multivendorx'),
+			label: __('Marketplace tax ID', 'dc-woocommerce-multi-vendor'),
+			desc: __('GB123456789', 'dc-woocommerce-multi-vendor'),
 			isCustom: true,
 			disableBtn: true,
 		},
 		{
 			id: '3',
-			label: __('Marketplace registration number', 'multivendorx'),
-			desc: __('GB123456789', 'multivendorx'),
+			label: __('Marketplace registration number', 'dc-woocommerce-multi-vendor'),
+			desc: __('GB123456789', 'dc-woocommerce-multi-vendor'),
 			isCustom: true,
 			disableBtn: true,
 		},
 		{
 			id: '4',
-			label: __('Company registration number', 'multivendorx'),
-			desc: __('GB123456789', 'multivendorx'),
+			label: __('Company registration number', 'dc-woocommerce-multi-vendor'),
+			desc: __('GB123456789', 'dc-woocommerce-multi-vendor'),
 			isCustom: true,
 			disableBtn: true,
 		},
 	],
 	addNewBtn: true,
 	addNewTemplate: {
-		label: __('New Tax Detail', 'multivendorx'),
+		label: __('New Tax Detail', 'dc-woocommerce-multi-vendor'),
 		editableFields: {
 			title: true,
 			description: true,
@@ -204,8 +204,8 @@ const autoSave = (updatedData: Record<string, unknown>) => {
 	})
 		.then((res) => {
 			NoticeManager.add({
-				title: __('Great!', 'multivendorx'),
-				message: __('Settings saved', 'multivendorx'),
+				title: __('Great!', 'dc-woocommerce-multi-vendor'),
+				message: __('Settings saved', 'dc-woocommerce-multi-vendor'),
 				type: 'success',
 				position: 'float',
 			});
@@ -331,7 +331,7 @@ const Invoice: React.FC = () => {
 		<ContainerComponent className="settings-card">
 			<ColumnComponent>
 				<CardComponent
-					title={__('Invoice preview', 'multivendorx')}
+					title={__('Invoice preview', 'dc-woocommerce-multi-vendor')}
 					titleIcon="review"
 					desc={__(
 						'Preview how the invoice layout will appear to customers and stores',
@@ -341,7 +341,7 @@ const Invoice: React.FC = () => {
 					<TabsComponent
 						tabs={[
 							{
-								label: __('Order Invoice', 'multivendorx'),
+								label: __('Order Invoice', 'dc-woocommerce-multi-vendor'),
 								content: (
 									<PickerInput
 										key={formData.invoice_template?.templateKey}
@@ -399,7 +399,7 @@ const Invoice: React.FC = () => {
 								),
 							},
 							{
-								label: __('Commission', 'multivendorx'),
+								label: __('Commission', 'dc-woocommerce-multi-vendor'),
 								content: (
 									<PickerInput
 										key={formData.admin_template?.templateKey}
@@ -450,7 +450,7 @@ const Invoice: React.FC = () => {
 								),
 							},
 							{
-								label: __('Packing Slip', 'multivendorx'),
+								label: __('Packing Slip', 'dc-woocommerce-multi-vendor'),
 								content: (
 									<PickerInput
 										key={formData.packing_template?.templateKey}
@@ -508,20 +508,20 @@ const Invoice: React.FC = () => {
 								<i
 									className={`adminfont-invoice`}
 								/>
-								{__('Invoice', 'multivendorx')}
+								{__('Invoice', 'dc-woocommerce-multi-vendor')}
 								<i className="adminfont-lock" />
 							</span>
 						)}
 					{!isPro && (
 						<span className="admin-pro-tag">
-							<i className="adminfont-pro-tag"></i>{__('Pro', 'multivendorx')}
+							<i className="adminfont-pro-tag"></i>{__('Pro', 'dc-woocommerce-multi-vendor')}
 						</span>
 					)}
 				</CardComponent>
 			</ColumnComponent>
 			<ColumnComponent grid={8}>
 				<CardComponent
-					title={__('Customer invoice', 'multivendorx')}
+					title={__('Customer invoice', 'dc-woocommerce-multi-vendor')}
 					titleIcon="customer-support"
 					desc={__(
 						'Define when invoices should be automatically created and how they are delivered to customers.',
@@ -543,7 +543,7 @@ const Invoice: React.FC = () => {
 										{
 											key: 'main-order',
 											value: 'main-order',
-											label: __('Main order', 'multivendorx'),
+											label: __('Main order', 'dc-woocommerce-multi-vendor'),
 										},
 										{
 											key: 'sub-order',
@@ -575,7 +575,7 @@ const Invoice: React.FC = () => {
 								options={[
 									{
 										key: 'completed',
-										label: __('Completed', 'multivendorx'),
+										label: __('Completed', 'dc-woocommerce-multi-vendor'),
 										value: 'completed',
 										desc: __(
 											'Order is delivered and customer has received all items.',
@@ -584,7 +584,7 @@ const Invoice: React.FC = () => {
 									},
 									{
 										key: 'processing',
-										label: __('Processing', 'multivendorx'),
+										label: __('Processing', 'dc-woocommerce-multi-vendor'),
 										value: 'processing',
 										desc: __(
 											'Payment received and order is being prepared for shipment.',
@@ -593,7 +593,7 @@ const Invoice: React.FC = () => {
 									},
 									{
 										key: 'paid',
-										label: __('Paid', 'multivendorx'),
+										label: __('Paid', 'dc-woocommerce-multi-vendor'),
 										value: 'paid',
 										desc: __(
 											'Payment has been confirmed.',
@@ -602,7 +602,7 @@ const Invoice: React.FC = () => {
 									},
 									{
 										key: 'on-hold',
-										label: __('On Hold', 'multivendorx'),
+										label: __('On Hold', 'dc-woocommerce-multi-vendor'),
 										value: 'on-hold',
 										desc: __(
 											'Order placed on hold pending verification.',
@@ -634,7 +634,7 @@ const Invoice: React.FC = () => {
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
 				</CardComponent>
-				<CardComponent title={__('Packing slip generator', 'multivendorx')} titleIcon="section" desc="Customize the information included in packing slips to simplify order fulfillment.">
+				<CardComponent title={__('Packing slip generator', 'dc-woocommerce-multi-vendor')} titleIcon="section" desc="Customize the information included in packing slips to simplify order fulfillment.">
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
 							cols={6}
@@ -683,7 +683,7 @@ const Invoice: React.FC = () => {
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
 				</CardComponent>
-				<CardComponent title={__('Store commission invoices', 'multivendorx')} titleIcon="commission" desc="Choose how often commission invoices are generated for stores and track marketplace earnings.">
+				<CardComponent title={__('Store commission invoices', 'dc-woocommerce-multi-vendor')} titleIcon="commission" desc="Choose how often commission invoices are generated for stores and track marketplace earnings.">
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
 							label="Commission invoices will be issued"
@@ -697,12 +697,12 @@ const Invoice: React.FC = () => {
 									{
 										key: 'per-order',
 										value: 'per-order',
-										label: __('Per order', 'multivendorx'),
+										label: __('Per order', 'dc-woocommerce-multi-vendor'),
 									},
 									{
 										key: 'monthly',
 										value: 'monthly',
-										label: __('Monthly', 'multivendorx'),
+										label: __('Monthly', 'dc-woocommerce-multi-vendor'),
 									},
 								]}
 								value={
@@ -730,7 +730,7 @@ const Invoice: React.FC = () => {
 				>
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
-							label={__('Invoice footer text', 'multivendorx')}
+							label={__('Invoice footer text', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextAreaInput
 								name="invoice_footer"
@@ -741,7 +741,7 @@ const Invoice: React.FC = () => {
 							/>
 						</FormGroupComponent>
 						<FormGroupComponent
-							label={__('Terms and conditions', 'multivendorx')}
+							label={__('Terms and conditions', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextAreaInput
 								name="invoice_terms"
@@ -786,7 +786,7 @@ const Invoice: React.FC = () => {
 					</FormGroupWrapperComponent>
 				</CardComponent>
 				<CardComponent
-					title={__('Invoices PDF format', 'multivendorx')}
+					title={__('Invoices PDF format', 'dc-woocommerce-multi-vendor')}
 					titleIcon="invoice"
 					desc={__(
 						'Configure the layout and numbering format used for all generated invoices.',
@@ -800,17 +800,17 @@ const Invoice: React.FC = () => {
 									{
 										key: 'a4',
 										value: 'a4',
-										label: __('A4 (210 × 297 mm)', 'multivendorx'),
+										label: __('A4 (210 × 297 mm)', 'dc-woocommerce-multi-vendor'),
 									},
 									{
 										key: 'letter',
 										value: 'letter',
-										label: __('Letter (8.5 × 11 in)', 'multivendorx'),
+										label: __('Letter (8.5 × 11 in)', 'dc-woocommerce-multi-vendor'),
 									},
 									{
 										key: 'legal',
 										value: 'legal',
-										label: __('Legal (8.5 × 14 in)', 'multivendorx'),
+										label: __('Legal (8.5 × 14 in)', 'dc-woocommerce-multi-vendor'),
 									},
 								]}
 								value={formData.page_size || 'a4'}
@@ -874,7 +874,7 @@ const Invoice: React.FC = () => {
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
 							label="Company logo"
-							desc={__('Upload your company logo', 'multivendorx')}
+							desc={__('Upload your company logo', 'dc-woocommerce-multi-vendor')}
 						>
 							<FileInput
 								imageSrc={formData?.invoice_logo || ''}
@@ -885,7 +885,7 @@ const Invoice: React.FC = () => {
 						</FormGroupComponent>
 						<FormGroupComponent
 							label="Invoice signature"
-							desc={__('Upload invoice signature', 'multivendorx')}
+							desc={__('Upload invoice signature', 'dc-woocommerce-multi-vendor')}
 						>
 							<FileInput
 								imageSrc={formData?.invoice_signature|| ''}

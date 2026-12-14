@@ -29,28 +29,33 @@ class Stores {
         wp_register_ability(
             'multivendorx/get-stores',
             array(
-                'label'               => __( 'Get Stores', 'multivendorx' ),
-                'description'         => __( 'Retrieve a specific MultiVendorX store when store_id is given, otherwise the full store list.', 'multivendorx' ),
+                'label'               => __( 'Get Stores', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Retrieve a specific MultiVendorX store when store_id is given, otherwise the full store list.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'       => 'object',
                     'properties' => array(
                         'store_id'      => array(
                             'type'        => 'integer',
-                            'description' => __( 'Store ID. Omit to list all stores.', 'multivendorx' ),
+                            'description' => __( 'Store ID. Omit to list all stores.', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'filter_status' => array(
                             'type'        => 'string',
-                            'description' => __( 'Filter stores by status.', 'multivendorx' ),
+                            'description' => __( 'Filter stores by status.', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'search_value'  => array(
                             'type'        => 'string',
-                            'description' => __( 'Search stores by name.', 'multivendorx' ),
+                            'description' => __( 'Search stores by name.', 'dc-woocommerce-multi-vendor' ),
                         ),
                     ),
                 ),
                 'execute_callback'    => array( $this, 'get_stores' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                // Response includes commission/transaction balances, so membership alone isn't
+                // enough - require at least one finance-viewing capability, same as Dashboard.php's
+                // own gating of that data.
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, array( 'read_shop_earning', 'view_transactions', 'view_commission_history' ) );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );
@@ -58,26 +63,28 @@ class Stores {
         wp_register_ability(
             'multivendorx/update-store',
             array(
-                'label'               => __( 'Update Store', 'multivendorx' ),
-                'description'         => __( 'Update a MultiVendorX store\'s details.', 'multivendorx' ),
+                'label'               => __( 'Update Store', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Update a MultiVendorX store\'s details.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'                 => 'object',
                     'properties'           => array(
                         'store_id' => array(
                             'type'        => 'integer',
-                            'description' => __( 'Store ID.', 'multivendorx' ),
+                            'description' => __( 'Store ID.', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'data'     => array(
                             'type'        => 'object',
-                            'description' => __( 'Store fields to update (e.g. description). Admin-only fields are ignored for non-admin callers.', 'multivendorx' ),
+                            'description' => __( 'Store fields to update (e.g. description). Admin-only fields are ignored for non-admin callers.', 'dc-woocommerce-multi-vendor' ),
                         ),
                     ),
                     'required'             => array( 'store_id', 'data' ),
                     'additionalProperties' => false,
                 ),
                 'execute_callback'    => array( $this, 'update_store' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, 'manage_store_settings' );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );

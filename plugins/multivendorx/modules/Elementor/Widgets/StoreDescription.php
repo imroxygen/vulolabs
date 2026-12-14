@@ -37,7 +37,7 @@ class StoreDescription extends Widget_Heading {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Store Description', 'multivendorx' );
+		return __( 'Store Description', 'dc-woocommerce-multi-vendor' );
 	}
 
 	/**

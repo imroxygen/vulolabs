@@ -29,12 +29,12 @@ const greeting = (): string => {
 	const hour = new Date().getHours();
 
 	if (hour < 12) {
-		return __('Good morning', 'multivendorx');
+		return __('Good morning', 'dc-woocommerce-multi-vendor');
 	}
 
 	return hour < 18
-		? __('Good afternoon', 'multivendorx')
-		: __('Good evening', 'multivendorx');
+		? __('Good afternoon', 'dc-woocommerce-multi-vendor')
+		: __('Good evening', 'dc-woocommerce-multi-vendor');
 };
 
 /**
@@ -77,7 +77,7 @@ const AdminDashboard = () => {
 	const tabs = [
 		{
 			key: 'overview',
-			label: __('Overview', 'multivendorx'),
+			label: __('Overview', 'dc-woocommerce-multi-vendor'),
 			icon: 'module',
 			content: <DashboardTab days={days} onStage={reportStage} />,
 		},
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
 			: [
 					{
 						key: 'free-vs-pro',
-						label: __('Free vs Pro', 'multivendorx'),
+						label: __('Free vs Pro', 'dc-woocommerce-multi-vendor'),
 						icon: 'pros-and-cons',
 						content: <FreeVsProTab />,
 					},
@@ -118,7 +118,7 @@ const AdminDashboard = () => {
 	const mainAction = isRunning ? (
 		<a className="admin-btn btn-purple-bg" href="#&tab=reports">
 			<i className="adminfont-report" aria-hidden="true" />
-			{__('View reports', 'multivendorx')}
+			{__('View reports', 'dc-woocommerce-multi-vendor')}
 		</a>
 	) : (
 		<a
@@ -126,7 +126,7 @@ const AdminDashboard = () => {
 			href={`${appLocalizer.admin_url}admin.php?page=multivendorx-setup`}
 		>
 			<i className="adminfont-import" aria-hidden="true" />
-			{__('Launch setup wizard', 'multivendorx')}
+			{__('Launch setup wizard', 'dc-woocommerce-multi-vendor')}
 		</a>
 	);
 
@@ -135,7 +135,7 @@ const AdminDashboard = () => {
 		<div
 			className="mvx-insights-range"
 			role="group"
-			aria-label={__('Reporting period', 'multivendorx')}
+			aria-label={__('Reporting period', 'dc-woocommerce-multi-vendor')}
 		>
 			{PERIOD_CHOICES.map((choice) => (
 				<button
@@ -155,7 +155,7 @@ const AdminDashboard = () => {
 				>
 					{sprintf(
 						/* translators: %s: number of days; "30d" means 30 days. */
-						__('%sd', 'multivendorx'),
+						__('%sd', 'dc-woocommerce-multi-vendor'),
 						choice
 					)}
 				</button>
@@ -209,7 +209,7 @@ const AdminDashboard = () => {
 						{firstName
 							? sprintf(
 									/* translators: 1: "Good morning" or similar, 2: the admin's first name. */
-									__('%1$s, %2$s', 'multivendorx'),
+									__('%1$s, %2$s', 'dc-woocommerce-multi-vendor'),
 									greeting(),
 									firstName
 								)
@@ -226,10 +226,10 @@ const AdminDashboard = () => {
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{__('Read the docs', 'multivendorx')}
+							{__('Read the docs', 'dc-woocommerce-multi-vendor')}
 							<i className="adminfont-external" aria-hidden="true" />
 							<span className="screen-reader-text">
-								{__('(opens in a new tab)', 'multivendorx')}
+								{__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
 							</span>
 						</a>
 					)}
@@ -241,7 +241,7 @@ const AdminDashboard = () => {
 							onClick={() => setProPopupOpen(true)}
 						>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
-							{__('Upgrade to Pro', 'multivendorx')}
+							{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
 						</button>
 					)}
 					{mainAction}

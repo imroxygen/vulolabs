@@ -102,7 +102,7 @@ class Frontend {
 
         $tabs['customer_queries'] = array(
             /* translators: %d: Number of answered questions for this product */
-            'title'    => sprintf( __( 'Customer Queries (%d)', 'multivendorx' ), $queries_count ),
+            'title'    => sprintf( __( 'Customer Queries (%d)', 'dc-woocommerce-multi-vendor' ), $queries_count ),
             'priority' => 50,
             'callback' => array( $this, 'multivendorx_customer_queries_tab_content' ),
         );

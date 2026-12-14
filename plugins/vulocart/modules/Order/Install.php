@@ -35,10 +35,6 @@ class Install {
      * Current schema version. Bump it together with a new dbDelta() call in maybe_create_tables() when the tables
      * need an additive change.
      *
-     * The CREATE TABLE statements must not use `IF NOT EXISTS`: dbDelta() reads the table name up to the first space
-     * after `CREATE TABLE`, so `CREATE TABLE IF NOT EXISTS `wp_x`` would be read as a table called `IF` and nothing
-     * would happen to the real table.
-     *
      * @var string
      */
     const TABLE_SCHEMA_VERSION = '1.0.0';

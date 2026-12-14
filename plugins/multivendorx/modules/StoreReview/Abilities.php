@@ -37,25 +37,27 @@ class Abilities {
         wp_register_ability(
             'multivendorx/get-reviews',
             array(
-                'label'               => __( 'Get Reviews', 'multivendorx' ),
-                'description'         => __( 'Reviews for a specific store, or every store when store_id is omitted.', 'multivendorx' ),
+                'label'               => __( 'Get Reviews', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Reviews for a specific store, or every store when store_id is omitted.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'       => 'object',
                     'properties' => array(
                         'store_id' => array(
                             'type'        => 'integer',
-                            'description' => __( 'Store ID. Omit for every store (admin only).', 'multivendorx' ),
+                            'description' => __( 'Store ID. Omit for every store (admin only).', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'limit'    => array(
                             'type'        => 'integer',
-                            'description' => __( 'Number of reviews to return.', 'multivendorx' ),
+                            'description' => __( 'Number of reviews to return.', 'dc-woocommerce-multi-vendor' ),
                         ),
                     ),
                 ),
                 'output_schema'       => array( 'type' => 'array' ),
                 'execute_callback'    => array( $this, 'get_reviews' ),
-                'permission_callback' => array( Utill::class, 'store_permissions_check' ),
+                'permission_callback' => static function ( $input ) {
+                    return Utill::store_permissions_check( $input, 'view_store_reviews' );
+                },
                 'meta'                => array( 'public' => true ),
             )
         );
@@ -63,19 +65,19 @@ class Abilities {
         wp_register_ability(
             'multivendorx/reply-to-store-review',
             array(
-                'label'               => __( 'Reply To Store Review', 'multivendorx' ),
-                'description'         => __( 'Reply to a customer review on a store.', 'multivendorx' ),
+                'label'               => __( 'Reply To Store Review', 'dc-woocommerce-multi-vendor' ),
+                'description'         => __( 'Reply to a customer review on a store.', 'dc-woocommerce-multi-vendor' ),
                 'category'            => 'multivendorx',
                 'input_schema'        => array(
                     'type'                 => 'object',
                     'properties'           => array(
                         'id'    => array(
                             'type'        => 'integer',
-                            'description' => __( 'Review ID.', 'multivendorx' ),
+                            'description' => __( 'Review ID.', 'dc-woocommerce-multi-vendor' ),
                         ),
                         'reply' => array(
                             'type'        => 'string',
-                            'description' => __( 'Reply text.', 'multivendorx' ),
+                            'description' => __( 'Reply text.', 'dc-woocommerce-multi-vendor' ),
                         ),
                     ),
                     'required'             => array( 'id', 'reply' ),
@@ -125,7 +127,7 @@ class Abilities {
         $id = (int) $input['id'];
 
         if ( ! reset( Util::query_reviews( array( 'review_id' => $id ) ) ) ) {
-            return new \WP_Error( 'multivendorx_review_not_found', __( 'Review not found.', 'multivendorx' ) );
+            return new \WP_Error( 'multivendorx_review_not_found', __( 'Review not found.', 'dc-woocommerce-multi-vendor' ) );
         }
 
         return (bool) Util::update_review(

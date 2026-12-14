@@ -31,7 +31,7 @@ const EditBlock = (props) => {
 	}, []);
 
 	const storeOptions = [
-		{ label: __('Select Store', 'multivendorx'), value: 0 },
+		{ label: __('Select Store', 'dc-woocommerce-multi-vendor'), value: 0 },
 		...stores.map((store) => ({
 			label: store.store_name,
 			value: store.id,
@@ -42,7 +42,7 @@ const EditBlock = (props) => {
 			<InspectorControls>
 				<PanelBody title="Product Filters" initialOpen={true}>
 					<SelectControl
-						label={__('Select Store', 'multivendorx')}
+						label={__('Select Store', 'dc-woocommerce-multi-vendor')}
 						value={attributes.storeId}
 						options={storeOptions}
 						onChange={(value) =>
@@ -56,23 +56,23 @@ const EditBlock = (props) => {
 						value={attributes.orderBy}
 						options={[
 							{
-								label: __('Popularity', 'multivendorx'),
+								label: __('Popularity', 'dc-woocommerce-multi-vendor'),
 								value: 'popularity',
 							},
 							{
-								label: __('Recent', 'multivendorx'),
+								label: __('Recent', 'dc-woocommerce-multi-vendor'),
 								value: 'recent',
 							},
 							{
-								label: __('By Rating', 'multivendorx'),
+								label: __('By Rating', 'dc-woocommerce-multi-vendor'),
 								value: 'rating',
 							},
 							{
-								label: __('By Price', 'multivendorx'),
+								label: __('By Price', 'dc-woocommerce-multi-vendor'),
 								value: 'price',
 							},
 							{
-								label: __('On Sale', 'multivendorx'),
+								label: __('On Sale', 'dc-woocommerce-multi-vendor'),
 								value: 'on_sale',
 							},
 						]}

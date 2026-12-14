@@ -173,7 +173,7 @@ registerBlockType('multivendorx/contact-info', {
 
 				<div {...blockProps}>
 					<div className="contact-form-block-editor">
-						<h2>{__('Contact store', 'multivendorx')}</h2>
+						<h2>{__('Contact store', 'dc-woocommerce-multi-vendor')}</h2>
 						<p>
 							{__(
 								'Do you need more information? Write to us!',
@@ -183,7 +183,7 @@ registerBlockType('multivendorx/contact-info', {
 
 						<p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
 							<label>
-								{__('Name', 'multivendorx')}
+								{__('Name', 'dc-woocommerce-multi-vendor')}
 								<input
 									type="text"
 									name="name"
@@ -195,7 +195,7 @@ registerBlockType('multivendorx/contact-info', {
 
 						<p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
 							<label>
-								{__('Email', 'multivendorx')}
+								{__('Email', 'dc-woocommerce-multi-vendor')}
 								<input
 									type="email"
 									name="email"
@@ -207,7 +207,7 @@ registerBlockType('multivendorx/contact-info', {
 
 						<p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
 							<label>
-								{__('Message', 'multivendorx')}
+								{__('Message', 'dc-woocommerce-multi-vendor')}
 								<textarea
 									name="message"
 									className="input-text"
@@ -218,7 +218,7 @@ registerBlockType('multivendorx/contact-info', {
 						</p>
 
 						<button type="submit" className="contact-form-submit">
-							{__('Send Message', 'multivendorx')}
+							{__('Send Message', 'dc-woocommerce-multi-vendor')}
 						</button>
 
 						{enableGoogleRecaptcha && (

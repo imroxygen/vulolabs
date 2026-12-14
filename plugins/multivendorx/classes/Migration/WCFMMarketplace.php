@@ -317,23 +317,25 @@ class WCFMMarketplace {
     }
 
     /**
-     * Deactivate the WCFM multivendor/frontend-manager/membership plugins after migration.
+     * Mark the WCFM multivendor/frontend-manager/membership plugins as ready to be deactivated
+     * after migration. Does not deactivate them itself - LegacyPluginDeactivation asks the admin to
+     * confirm first.
      *
      * @return void
      */
 	public function deactive_previous_multivendor() {
-		// WCFM free deactive.
 		require_once ABSPATH . '/wp-admin/includes/plugin.php';
+		// WCFM marketplace.
 		if ( is_plugin_active( 'wc-multivendor-marketplace/wc-multivendor-marketplace.php' ) ) {
-	    	deactivate_plugins( 'wc-multivendor-marketplace/wc-multivendor-marketplace.php' );
+	    	LegacyPluginDeactivation::mark_pending( 'wc-multivendor-marketplace/wc-multivendor-marketplace.php' );
 	    }
-	    // WCFM frontend manager deactive.
+	    // WCFM frontend manager.
 	    if ( is_plugin_active( 'wc-frontend-manager/wc_frontend_manager.php' ) ) {
-	    	deactivate_plugins( 'wc-frontend-manager/wc_frontend_manager.php' );
+	    	LegacyPluginDeactivation::mark_pending( 'wc-frontend-manager/wc_frontend_manager.php' );
 	    }
-	    // WCFM membership deactive.
+	    // WCFM membership.
 	    if ( is_plugin_active( 'wc-multivendor-membership/wc-multivendor-membership.php' ) ) {
-	    	deactivate_plugins( 'wc-multivendor-membership/wc-multivendor-membership.php' );
+	    	LegacyPluginDeactivation::mark_pending( 'wc-multivendor-membership/wc-multivendor-membership.php' );
 	    }
 	}
 }

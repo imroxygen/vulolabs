@@ -162,30 +162,30 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 	const balanceTiles = [
 		{
 			icon: 'wallet',
-			label: __('Wallet balance', 'multivendorx'),
+			label: __('Wallet balance', 'dc-woocommerce-multi-vendor'),
 			value: formatCurrency(storeData?.transactions?.balance ?? 0),
-			caption: __('Ready to pay out', 'multivendorx'),
+			caption: __('Ready to pay out', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			icon: 'dollar',
-			label: __('Upcoming balance', 'multivendorx'),
+			label: __('Upcoming balance', 'dc-woocommerce-multi-vendor'),
 			value: formatCurrency(
 				storeData?.transactions?.locking_balance ?? 0
 			),
-			caption: __('Still in the clearance period', 'multivendorx'),
+			caption: __('Still in the clearance period', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			icon: 'wallet-in',
-			label: __('Requested payout', 'multivendorx'),
+			label: __('Requested payout', 'dc-woocommerce-multi-vendor'),
 			value: formatCurrency(storeData?.request_withdrawal_amount ?? 0),
-			caption: __('Waiting for your approval', 'multivendorx'),
+			caption: __('Waiting for your approval', 'dc-woocommerce-multi-vendor'),
 		},
 	];
 
 	/** A card header's "View all →" link, in place of a bare external-link icon. */
 	const viewAll = (
 		onClick: () => void,
-		label: string = __('View all', 'multivendorx')
+		label: string = __('View all', 'dc-woocommerce-multi-vendor')
 	) => (
 		<button type="button" className="mvx-store-more" onClick={onClick}>
 			{label}
@@ -203,7 +203,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 				<ColumnComponent grid={8}>
 					<TrendStatComponent cols={3} items={balanceTiles} />
 					<CardComponent
-						title={__('Recent payouts', 'multivendorx')}
+						title={__('Recent payouts', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'The latest money paid out to this store.',
 							'multivendorx'
@@ -218,7 +218,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 							recentDebits.map((txn) => (
 								<InformationItemComponent
 									key={txn.id}
-									title={__('Bank Transfer', 'multivendorx')}
+									title={__('Bank Transfer', 'dc-woocommerce-multi-vendor')}
 									descriptions={[
 										{
 											value: new Date(
@@ -243,7 +243,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 						)}
 					</CardComponent>
 					{/* <CardComponent
-						title={__('Store availability', 'multivendorx')}
+						title={__('Store availability', 'dc-woocommerce-multi-vendor')}
 						titleIcon="storefront"
 						desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 						iconName="external icon"
@@ -267,10 +267,10 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 											'Accepting orders from customers',
 											'multivendorx'
 										),
-										value: __('Store', 'multivendorx'),
+										value: __('Store', 'dc-woocommerce-multi-vendor'),
 										tags: (
 											<span className="admin-badge green">
-												{__('Open', 'multivendorx')}
+												{__('Open', 'dc-woocommerce-multi-vendor')}
 											</span>
 										)
 									}
@@ -289,7 +289,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 											'Calculated from working hours',
 											'multivendorx'
 										),
-										value: __('Mon 9:00 AM', 'multivendorx'),
+										value: __('Mon 9:00 AM', 'dc-woocommerce-multi-vendor'),
 									},
 								]}
 							/>
@@ -304,7 +304,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 
 					</CardComponent> */}
 					<CardComponent
-						title={__('Latest products', 'multivendorx')}
+						title={__('Latest products', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'The newest products/listings in this store and their prices.',
 							'multivendorx'
@@ -366,7 +366,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 
 					{modules.includes('store-review') && (
 						<CardComponent
-							title={__('Latest reviews', 'multivendorx')}
+							title={__('Latest reviews', 'dc-woocommerce-multi-vendor')}
 							desc={__(
 								'What customers said about this store most recently.',
 								'multivendorx'
@@ -383,7 +383,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 
 					{modules.includes('marketplace-refund') && (
 						<CardComponent
-							title={__('Latest refunds', 'multivendorx')}
+							title={__('Latest refunds', 'dc-woocommerce-multi-vendor')}
 							desc={__(
 								'Recent refund requests on this store’s orders.',
 								'multivendorx'
@@ -403,12 +403,12 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 				<ColumnComponent grid={4}>
 					{/* The facts an admin checks first, as one list: label left, value right. */}
 					<CardComponent
-						title={__('Store details', 'multivendorx')}
+						title={__('Store details', 'dc-woocommerce-multi-vendor')}
 						className="mvx-store-details"
 					>
 						<dl className="mvx-store-facts">
 							<div>
-								<dt>{__('Owner', 'multivendorx')}</dt>
+								<dt>{__('Owner', 'dc-woocommerce-multi-vendor')}</dt>
 								<dd>
 									{storeData?.primary_owner_info
 										?.display_name || '—'}
@@ -416,7 +416,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 							</div>
 							{storeData?.primary_owner_info?.user_email && (
 								<div>
-									<dt>{__('Owner email', 'multivendorx')}</dt>
+									<dt>{__('Owner email', 'dc-woocommerce-multi-vendor')}</dt>
 									<dd>
 										<a
 											href={`mailto:${storeData.primary_owner_info.user_email}`}
@@ -430,7 +430,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 								</div>
 							)}
 							<div>
-								<dt>{__('Payment method', 'multivendorx')}</dt>
+								<dt>{__('Payment method', 'dc-woocommerce-multi-vendor')}</dt>
 								<dd>
 									{primaryMethodId ? (
 										<span className="admin-badge purple method">
@@ -450,7 +450,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 													navigate(
 														`?page=multivendorx#&tab=stores&edit/${id}/&subtab=payment`
 													),
-												__('Set up', 'multivendorx')
+												__('Set up', 'dc-woocommerce-multi-vendor')
 											)}
 										</>
 									)}
@@ -458,7 +458,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 							</div>
 							<div>
 								<dt>
-									{__('Compliance & records', 'multivendorx')}
+									{__('Compliance & records', 'dc-woocommerce-multi-vendor')}
 								</dt>
 								<dd>
 									{viewAll(
@@ -466,7 +466,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 											navigate(
 												`?page=multivendorx#&tab=stores&edit/${id}/&subtab=compliance-records`
 											),
-										__('View', 'multivendorx')
+										__('View', 'dc-woocommerce-multi-vendor')
 									)}
 								</dd>
 							</div>

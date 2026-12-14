@@ -63,10 +63,6 @@ class Install {
     /**
      * Creates `vulocart_products`.
      *
-     * The CREATE TABLE statement must not use `IF NOT EXISTS`: dbDelta() reads the table name up to the first space
-     * after `CREATE TABLE`, so `CREATE TABLE IF NOT EXISTS ...` is read as a table called `IF` and nothing happens to
-     * the real table.
-     *
      * @return void
      */
     private static function create_product_table() {

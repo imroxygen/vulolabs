@@ -24,7 +24,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 	{
 		selector: '.card-content',
 		placement: 'auto',
-		title: __('Dashboard', 'multivendorx'),
+		title: __('Dashboard', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
 			'multivendorx'
@@ -38,7 +38,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 		selector:
 			'.form-group:has(.settings-form-label[for="commission_type"])',
 		placement: 'right',
-		title: __('Marketplace commissions', 'multivendorx'),
+		title: __('Marketplace commissions', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
 			'multivendorx'
@@ -52,7 +52,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 		selector:
 			'.form-group:has(.settings-form-label[for="disbursement_order_status"])',
 		placement: 'right',
-		title: __('Store Configure', 'multivendorx'),
+		title: __('Store Configure', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
 			'multivendorx'
@@ -65,7 +65,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 	{
 		selector: '.form-group:has(.settings-form-label[for="approve_store"])',
 		placement: 'right',
-		title: __('Commission Value', 'multivendorx'),
+		title: __('Commission Value', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
 			'multivendorx'
@@ -78,7 +78,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 	{
 		selector: '.category-filter .category-item:nth-child(3)',
 		placement: 'right',
-		title: __('Modules', 'multivendorx'),
+		title: __('Modules', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'Here you can enable or disable marketplace modules.',
 			'multivendorx'
@@ -91,7 +91,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 	{
 		selector: '[data-tour="simple-showcase-tour"]',
 		placement: 'right',
-		title: __('Modules', 'multivendorx'),
+		title: __('Modules', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'Here you can enable or disable marketplace modules.',
 			'multivendorx'
@@ -104,7 +104,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 	{
 		selector: '.category-filter .category-item:nth-child(5)',
 		placement: 'right',
-		title: __('Modules', 'multivendorx'),
+		title: __('Modules', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'Here you can enable or disable marketplace modules.',
 			'multivendorx'

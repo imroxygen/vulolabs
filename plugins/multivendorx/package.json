@@ -56,7 +56,7 @@
         "version": "node ../../tools/scripts/version-replace.mjs",
         "textdomain": "node ../../tools/scripts/update-textdomain.mjs",
         "changelog": "composer exec -- changelogger",
-        "makepot": "pnpm exec wp i18n make-pot --domain='multivendorx' --include='assets/js,public, classes,templates,modules,config.php,dc_product_vendor.php' . --headers='{\"Report-Msgid-Bugs-To\":\"https://multivendorx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx\"}' --file-comment=\"Copyright (c) $(date +'%Y') MultiVendorX Inc. All Rights Reserved.\" languages/multivendorx.pot",
+        "makepot": "pnpm exec wp i18n make-pot --domain='dc-woocommerce-multi-vendor' --include='assets/js,public, classes,templates,modules,config.php,dc_product_vendor.php' . --headers='{\"Report-Msgid-Bugs-To\":\"https://multivendorx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx\"}' --file-comment=\"Copyright (c) $(date +'%Y') MultiVendorX Inc. All Rights Reserved.\" languages/dc-woocommerce-multi-vendor.pot",
         "makejson": "pnpm exec wp i18n make-json languages --pretty-print",
         "composer": "composer dump-autoload && composer update",
 		"preinstall": "npx only-allow pnpm"

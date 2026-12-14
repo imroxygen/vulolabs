@@ -211,7 +211,7 @@ const EmailTemplateField = ({
 	const previewFrameEl = (
 		<iframe
 			ref={previewFrame}
-			title={__('Email template preview', 'multivendorx')}
+			title={__('Email template preview', 'dc-woocommerce-multi-vendor')}
 			sandbox="allow-same-origin"
 			srcDoc={previewDocument}
 			onLoad={fitPreviewHeight}
@@ -264,8 +264,8 @@ const EmailTemplateField = ({
 								href={appLocalizer.vulomail?.plugin_url}
 							>
 								{appLocalizer.vulomail?.can_activate
-									? __('Activate VuloMail', 'multivendorx')
-									: __('Install VuloMail for free', 'multivendorx')}
+									? __('Activate VuloMail', 'dc-woocommerce-multi-vendor')
+									: __('Install VuloMail for free', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
 								className="mvx-locked-link"
@@ -273,7 +273,7 @@ const EmailTemplateField = ({
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{__('See what it adds', 'multivendorx')}
+								{__('See what it adds', 'dc-woocommerce-multi-vendor')}
 							</a>
 						</div>
 					</div>
@@ -288,7 +288,7 @@ const EmailTemplateField = ({
 
 			<ButtonInput
 				buttons={{
-					text: __('Customize email template', 'multivendorx'),
+					text: __('Customize email template', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					color: 'purple-bg',
 					onClick: () => setOpen(true),
@@ -304,7 +304,7 @@ const EmailTemplateField = ({
 					className="popup-drawer"
 					header={{
 						icon: 'email',
-						title: __('Customize email template', 'multivendorx'),
+						title: __('Customize email template', 'dc-woocommerce-multi-vendor'),
 					}}
 				>
 					<EmailBuilder

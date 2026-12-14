@@ -38,7 +38,7 @@ registerBlockType('multivendorx/store-address', {
 
 				<div {...blockProps}>
 					{showIcon && <LocationIcon />}
-					<span>{__('Kolkata, India', 'multivendorx')}</span>
+					<span>{__('Kolkata, India', 'dc-woocommerce-multi-vendor')}</span>
 				</div>
 			</>
 		);

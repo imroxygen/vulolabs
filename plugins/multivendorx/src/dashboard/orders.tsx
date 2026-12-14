@@ -173,7 +173,7 @@ const Orders: React.FC = () => {
 						value: status,
 						label:
 							status === 'all'
-								? __('All', 'multivendorx')
+								? __('All', 'dc-woocommerce-multi-vendor')
 								: formatStatusLabel(status),
 						count: total,
 					};
@@ -204,27 +204,27 @@ const Orders: React.FC = () => {
 	}, []);
 
 	const bulkActions = [
-		{ label: __('Pending Payment', 'multivendorx'), value: 'pending' },
-		{ label: __('Processing', 'multivendorx'), value: 'processing' },
-		{ label: __('On Hold', 'multivendorx'), value: 'on-hold' },
-		{ label: __('Completed', 'multivendorx'), value: 'completed' },
-		{ label: __('Cancelled', 'multivendorx'), value: 'cancelled' },
-		{ label: __('Refunded', 'multivendorx'), value: 'refunded' },
-		{ label: __('Failed', 'multivendorx'), value: 'failed' },
+		{ label: __('Pending Payment', 'dc-woocommerce-multi-vendor'), value: 'pending' },
+		{ label: __('Processing', 'dc-woocommerce-multi-vendor'), value: 'processing' },
+		{ label: __('On Hold', 'dc-woocommerce-multi-vendor'), value: 'on-hold' },
+		{ label: __('Completed', 'dc-woocommerce-multi-vendor'), value: 'completed' },
+		{ label: __('Cancelled', 'dc-woocommerce-multi-vendor'), value: 'cancelled' },
+		{ label: __('Refunded', 'dc-woocommerce-multi-vendor'), value: 'refunded' },
+		{ label: __('Failed', 'dc-woocommerce-multi-vendor'), value: 'failed' },
 	];
 
 	const showCustomer = Boolean(privacy?.includes('name'));
 
 	const headers = {
 		order_title: {
-			label: __('Order ID', 'multivendorx'),
+			label: __('Order ID', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 		total: {
-			label: __('Total', 'multivendorx'),
+			label: __('Total', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'currency',
 		},
@@ -236,7 +236,7 @@ const Orders: React.FC = () => {
 				...(appLocalizer.edit_order_capability
 					? [
 							{
-								label: __('View', 'multivendorx'),
+								label: __('View', 'dc-woocommerce-multi-vendor'),
 								icon: 'eye',
 								onClick: (row) => {
 									dashNavigate(navigate, [
@@ -250,7 +250,7 @@ const Orders: React.FC = () => {
 					: []),
 
 				{
-					label: __('Download', 'multivendorx'),
+					label: __('Download', 'dc-woocommerce-multi-vendor'),
 					icon: 'download',
 					onClick: (row) => {
 						const singleOrderQuery = {
@@ -260,7 +260,7 @@ const Orders: React.FC = () => {
 					},
 				},
 				{
-					label: __('Shipping', 'multivendorx'),
+					label: __('Shipping', 'dc-woocommerce-multi-vendor'),
 					icon: 'shipping',
 					onClick: (row) => {
 						setTracking(true);
@@ -286,11 +286,11 @@ const Orders: React.FC = () => {
 				...(showCustomer
 					? [
 							{
-								label: __('Customer', 'multivendorx'),
+								label: __('Customer', 'dc-woocommerce-multi-vendor'),
 								icon: 'person',
 								value: row.billing?.first_name
 									? `${row.billing.first_name} ${row.billing.last_name || ''}`
-									: __('Guest', 'multivendorx'),
+									: __('Guest', 'dc-woocommerce-multi-vendor'),
 							},
 						]
 					: []),
@@ -309,7 +309,7 @@ const Orders: React.FC = () => {
 		{
 			key: 'status',
 			type: 'select',
-			label: __('Select Status', 'multivendorx'),
+			label: __('Select Status', 'dc-woocommerce-multi-vendor'),
 			options: [
 				'pending',
 				'processing',
@@ -482,14 +482,14 @@ const Orders: React.FC = () => {
 	// lists its columns explicitly (and flattens nested API fields) instead
 	// of reusing `headers`. Customer fields respect the privacy setting.
 	const csvHeaders = {
-		id: { label: __('Order ID', 'multivendorx') },
+		id: { label: __('Order ID', 'dc-woocommerce-multi-vendor') },
 		...(showCustomer && {
-			customer_name: { label: __('Customer', 'multivendorx') },
-			customer_email: { label: __('Email', 'multivendorx') },
+			customer_name: { label: __('Customer', 'dc-woocommerce-multi-vendor') },
+			customer_email: { label: __('Email', 'dc-woocommerce-multi-vendor') },
 		}),
-		status: { label: __('Status', 'multivendorx') },
-		date_created: { label: __('Date', 'multivendorx') },
-		total: { label: __('Total', 'multivendorx') },
+		status: { label: __('Status', 'dc-woocommerce-multi-vendor') },
+		date_created: { label: __('Date', 'dc-woocommerce-multi-vendor') },
+		total: { label: __('Total', 'dc-woocommerce-multi-vendor') },
 	};
 
 	const downloadCSVByQuery = (query: QueryProps) => {
@@ -505,7 +505,7 @@ const Orders: React.FC = () => {
 					...order,
 					customer_name: order.billing?.first_name
 						? `${order.billing.first_name} ${order.billing.last_name || ''}`.trim()
-						: __('Guest', 'multivendorx'),
+						: __('Guest', 'dc-woocommerce-multi-vendor'),
 					customer_email: order.billing?.email || '',
 					status: formatStatusLabel(order.status),
 				}));
@@ -522,7 +522,7 @@ const Orders: React.FC = () => {
 	};
 	const buttonActions = [
 		{
-			label: __('Download CSV', 'multivendorx'),
+			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
 			onClickWithQuery: downloadCSVByQuery,
 		},
@@ -531,19 +531,19 @@ const Orders: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Orders', 'multivendorx')}
+				headerTitle={__('Orders', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'View, track, and manage all your store orders and earnings in one place.',
 					'multivendorx'
 				)}
 				buttons={[
 					// {
-					// 	label: __('Export', 'multivendorx'),
+					// 	label: __('Export', 'dc-woocommerce-multi-vendor'),
 					// 	icon: 'export',
 					// 	onClick: exportAllOrders,
 					// },
 					{
-						label: __('Add New', 'multivendorx'),
+						label: __('Add New', 'dc-woocommerce-multi-vendor'),
 						icon: 'plus',
 						onClick: () => {
 							dashNavigate(navigate, ['orders', 'add']);
@@ -559,24 +559,24 @@ const Orders: React.FC = () => {
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
 				search={{
-					placeholder: __('Search...', 'multivendorx'),
+					placeholder: __('Search...', 'dc-woocommerce-multi-vendor'),
 					size: 10,
 					options: [
-						{ label: __('All', 'multivendorx'), value: 'all' },
+						{ label: __('All', 'dc-woocommerce-multi-vendor'), value: 'all' },
 						{
-							label: __('Order Id', 'multivendorx'),
+							label: __('Order Id', 'dc-woocommerce-multi-vendor'),
 							value: 'order_id',
 						},
 						{
-							label: __('Products', 'multivendorx'),
+							label: __('Products', 'dc-woocommerce-multi-vendor'),
 							value: 'products',
 						},
 						{
-							label: __('Customer Email', 'multivendorx'),
+							label: __('Customer Email', 'dc-woocommerce-multi-vendor'),
 							value: 'customer_email',
 						},
 						{
-							label: __('Customer', 'multivendorx'),
+							label: __('Customer', 'dc-woocommerce-multi-vendor'),
 							value: 'customer',
 						},
 					],
@@ -617,14 +617,14 @@ const Orders: React.FC = () => {
 					className="popup-drawer"
 					header={{
 						icon: 'shipping',
-						title: __('Tracking', 'multivendorx'),
+						title: __('Tracking', 'dc-woocommerce-multi-vendor'),
 					}}
 					footer={
 						<ButtonInput
 							buttons={[
 								{
 									icon: 'close',
-									text: __('Cancel', 'multivendorx'),
+									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 									color: 'red',
 									onClick: () => {
 										setTracking(false);
@@ -633,7 +633,7 @@ const Orders: React.FC = () => {
 								{
 									icon: 'send',
 									color: 'purple',
-									text: __('Send', 'multivendorx'),
+									text: __('Send', 'dc-woocommerce-multi-vendor'),
 									onClick: handleTracking,
 								},
 							]}
@@ -643,7 +643,7 @@ const Orders: React.FC = () => {
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
 							cols={6}
-							label={__('Shipping Providers', 'multivendorx')}
+							label={__('Shipping Providers', 'dc-woocommerce-multi-vendor')}
 							htmlFor="provider"
 						>
 							<SelectInput
@@ -658,7 +658,7 @@ const Orders: React.FC = () => {
 						</FormGroupComponent>
 						<FormGroupComponent
 							cols={6}
-							label={__('Date', 'multivendorx')}
+							label={__('Date', 'dc-woocommerce-multi-vendor')}
 							htmlFor="tracking_date"
 						>
 							<TextInput
@@ -671,7 +671,7 @@ const Orders: React.FC = () => {
 						</FormGroupComponent>
 						<FormGroupComponent
 							cols={6}
-							label={__('Tracking URL', 'multivendorx')}
+							label={__('Tracking URL', 'dc-woocommerce-multi-vendor')}
 							htmlFor="tracking_url"
 						>
 							<TextInput
@@ -684,7 +684,7 @@ const Orders: React.FC = () => {
 						</FormGroupComponent>
 						<FormGroupComponent
 							cols={6}
-							label={__('Tracking Number', 'multivendorx')}
+							label={__('Tracking Number', 'dc-woocommerce-multi-vendor')}
 							htmlFor="title"
 						>
 							<TextInput

@@ -38,33 +38,33 @@ if ( $is_logged_in && $store_id ) {
     <div id="review-form-wrapper">
         <?php if ( ! $is_logged_in ) : ?>
             <div class="woocommerce-info">
-                <?php esc_html_e( 'Please login to submit a review.', 'multivendorx' ); ?>
+                <?php esc_html_e( 'Please login to submit a review.', 'dc-woocommerce-multi-vendor' ); ?>
             </div>
 
             <?php elseif ( 'pending' === $review_status || 'rejected' === $review_status ) : ?>
             <div class="woocommerce-info">
-                <?php esc_html_e( 'You have already submitted a review for this store.', 'multivendorx' ); ?>
+                <?php esc_html_e( 'You have already submitted a review for this store.', 'dc-woocommerce-multi-vendor' ); ?>
             </div>
 
         <?php elseif ( empty( $review_status ) ) : ?>
             <?php if ( $is_verified_buyer_only && ! $is_verified_buyer ) : ?>
                 <div class="woocommerce-info">
-                    <?php esc_html_e( 'Only verified buyers can leave a review for this store.', 'multivendorx' ); ?>
+                    <?php esc_html_e( 'Only verified buyers can leave a review for this store.', 'dc-woocommerce-multi-vendor' ); ?>
                 </div>
             <?php else : ?>
                 <button id="write-review-btn" type="button">
-                    <?php esc_html_e( 'Write a review', 'multivendorx' ); ?>
+                    <?php esc_html_e( 'Write a review', 'dc-woocommerce-multi-vendor' ); ?>
                 </button>
                 <!--Show form only if no review submitted and verified -->
                 <form id="commentform" class="comment-form" class="comment-form" style="display:none;">
                     <div class="form-wrapper">
-                        <label><?php esc_html_e( 'Review Title', 'multivendorx' ); ?></label>
+                        <label><?php esc_html_e( 'Review Title', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <input type="text" id="review_title" name="review_title" />
                     </div>
 
                     <div class="form-wrapper">
 
-                        <label><?php esc_html_e( 'Your Review', 'multivendorx' ); ?></label>
+                        <label><?php esc_html_e( 'Your Review', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <textarea id="review_content" name="review_content"></textarea>
                     </div>
 
@@ -91,13 +91,13 @@ if ( $is_logged_in && $store_id ) {
                         <?php endforeach; ?>
                     <?php endif; ?>
                     <div class="form-wrapper">
-                        <label><?php esc_html_e( 'Upload Images', 'multivendorx' ); ?></label>
+                        <label><?php esc_html_e( 'Upload Images', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <input type="file" id="review_images" name="review_images[]" multiple accept="image/*" />
                     </div>
 
                     <p>
                         <button id="review_submit" class="elementor-button" type="button">
-                            <?php esc_html_e( 'Submit Review', 'multivendorx' ); ?>
+                            <?php esc_html_e( 'Submit Review', 'dc-woocommerce-multi-vendor' ); ?>
                         </button>
                     </p>
                 </form>

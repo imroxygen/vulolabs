@@ -71,17 +71,17 @@ const MinMax = ({ product, setProduct }) => {
 
 	return (
 		<CardComponent
-			title={__('Min/Max', 'multivendorx')}
+			title={__('Min/Max', 'dc-woocommerce-multi-vendor')}
 			titleIcon="cart"
-			desc={__('Define the minimum and maximum values.', 'multivendorx')}
+			desc={__('Define the minimum and maximum values.', 'dc-woocommerce-multi-vendor')}
 		>
 			<FormGroupWrapperComponent>
 				{/* Quantity */}
-				<FormGroupComponent cols={6} label={__('Quantity', 'multivendorx')}>
+				<FormGroupComponent cols={6} label={__('Quantity', 'dc-woocommerce-multi-vendor')}>
 					<TextInput
 						name="min_quantity"
 						type="number"
-						preText={__('Min', 'multivendorx')}
+						preText={__('Min', 'dc-woocommerce-multi-vendor')}
 						value={minMaxMeta.min_quantity}
 						onChange={(value) =>
 							handleQuantityChange('min_quantity', value)
@@ -92,7 +92,7 @@ const MinMax = ({ product, setProduct }) => {
 					<TextInput
 						name="max_quantity"
 						type="number"
-						preText={__('Max', 'multivendorx')}
+						preText={__('Max', 'dc-woocommerce-multi-vendor')}
 						value={minMaxMeta.max_quantity}
 						onChange={(value) =>
 							handleQuantityChange('max_quantity', value)
@@ -101,11 +101,11 @@ const MinMax = ({ product, setProduct }) => {
 				</FormGroupComponent>
 
 				{/* Amount */}
-				<FormGroupComponent cols={6} label={__('Amount', 'multivendorx')}>
+				<FormGroupComponent cols={6} label={__('Amount', 'dc-woocommerce-multi-vendor')}>
 					<TextInput
 						name="min_amount"
 						type="number"
-						preText={__('Min', 'multivendorx')}
+						preText={__('Min', 'dc-woocommerce-multi-vendor')}
 						value={minMaxMeta.min_amount}
 						onChange={(value) =>
 							handleQuantityChange('min_amount', value)
@@ -116,7 +116,7 @@ const MinMax = ({ product, setProduct }) => {
 					<TextInput
 						name="max_amount"
 						type="number"
-						preText={__('Max', 'multivendorx')}
+						preText={__('Max', 'dc-woocommerce-multi-vendor')}
 						value={minMaxMeta.max_amount}
 						onChange={(value) =>
 							handleQuantityChange('max_amount', value)

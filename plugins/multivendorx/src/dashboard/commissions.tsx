@@ -47,7 +47,7 @@ const StoreCommission: React.FC = () => {
 		// Everything below folds into this one info column; the plain
 		// `tableDisplay: false` columns stay only for the CSV export.
 		commission_title: {
-			label: __('Commission', 'multivendorx'),
+			label: __('Commission', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -56,7 +56,7 @@ const StoreCommission: React.FC = () => {
 			csvDisplay: false,
 		},
 		commission_amounts: {
-			label: __('Amounts', 'multivendorx'),
+			label: __('Amounts', 'dc-woocommerce-multi-vendor'),
 			width: '20%',
 			csvDisplay: false,
 			render: (row: any) => (
@@ -65,12 +65,12 @@ const StoreCommission: React.FC = () => {
 					items={[
 						{
 							id: 'order-amount',
-							title: __('Order Amount', 'multivendorx'),
+							title: __('Order Amount', 'dc-woocommerce-multi-vendor'),
 							value: formatCurrency(row.total_order_amount),
 						},
 						{
 							id: 'total-earned',
-							title: __('Total Earned', 'multivendorx'),
+							title: __('Total Earned', 'dc-woocommerce-multi-vendor'),
 							value: formatCurrency(row.store_payable),
 						},
 					]}
@@ -78,65 +78,65 @@ const StoreCommission: React.FC = () => {
 			),
 		},
 		id: {
-			label: __('ID', 'multivendorx'),
+			label: __('ID', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 		},
 		order_id: {
-			label: __('Order', 'multivendorx'),
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 		},
 		total_order_amount: {
-			label: __('Order Amount', 'multivendorx'),
+			label: __('Order Amount', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 		},
 		store_payable: {
-			label: __('Total Earned', 'multivendorx'),
+			label: __('Total Earned', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 		},
 		tax_amount: {
-			label: __('Tax Amount', 'multivendorx'),
+			label: __('Tax Amount', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 			condition: appLocalizer.taxes_enabled === 'yes',
 		},
 		shipping_tax_amount: {
-			label: __('Shipping Tax', 'multivendorx'),
+			label: __('Shipping Tax', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 			condition: modules.includes('store-shipping'),
 		},
 		shipping_amount: {
-			label: __('Shipping Amount', 'multivendorx'),
+			label: __('Shipping Amount', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 			condition: modules.includes('store-shipping'),
 		},
 		platform_fee: {
-			label: __('Platform Fee', 'multivendorx'),
+			label: __('Platform Fee', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 			condition: modules.includes('marketplace-fee'),
 		},
 		facilitator_fee: {
-			label: __('Facilitator Fee', 'multivendorx'),
+			label: __('Facilitator Fee', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 			condition: modules.includes('facilitator'),
 		},
 		gateway_fee: {
-			label: __('Gateway Fee', 'multivendorx'),
+			label: __('Gateway Fee', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 			condition: modules.includes('payment-gateway-charge'),
 		},
 		created_at: {
-			label: __('Date', 'multivendorx'),
+			label: __('Date', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 		},
 		status: {
-			label: __('Status', 'multivendorx'),
+			label: __('Status', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
 		},
 		action: {
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			type: 'action',
 			actions: [
 				{
-					label: __('View Commission', 'multivendorx'),
+					label: __('View Commission', 'dc-woocommerce-multi-vendor'),
 					icon: 'eye',
 					onClick: (row) => {
 						setModalCommission(row);
@@ -173,31 +173,31 @@ const StoreCommission: React.FC = () => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'paid',
-						label: __('Paid', 'multivendorx'),
+						label: __('Paid', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-paid']) || 0,
 					},
 					{
 						value: 'unpaid',
-						label: __('Unpaid', 'multivendorx'),
+						label: __('Unpaid', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-unpaid']) || 0,
 					},
 					{
 						value: 'refunded',
-						label: __('Refunded', 'multivendorx'),
+						label: __('Refunded', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-refunded']) ||
 							0,
 					},
 					{
 						value: 'partially_refunded',
-						label: __('Partially Refunded', 'multivendorx'),
+						label: __('Partially Refunded', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(
 								response.headers[
@@ -207,7 +207,7 @@ const StoreCommission: React.FC = () => {
 					},
 					{
 						value: 'cancelled',
-						label: __('Cancelled', 'multivendorx'),
+						label: __('Cancelled', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-cancelled']) ||
 							0,
@@ -227,7 +227,7 @@ const StoreCommission: React.FC = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -304,7 +304,7 @@ const StoreCommission: React.FC = () => {
 	};
 	const buttonActions = [
 		{
-			label: __('Download CSV', 'multivendorx'),
+			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
 			onClickWithQuery: downloadCommissionsCSVByQuery,
 		},
@@ -316,7 +316,7 @@ const StoreCommission: React.FC = () => {
 		info_icon: 'commission',
 		info_descriptions: [
 			{
-				label: __('Order', 'multivendorx'),
+				label: __('Order', 'dc-woocommerce-multi-vendor'),
 				icon: 'order',
 				value: (
 					<span
@@ -346,7 +346,7 @@ const StoreCommission: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Commission', 'multivendorx')}
+				headerTitle={__('Commission', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Details of commissions earned by your store for every order, including order amount, commission rate and payout status.',
 					'multivendorx'
@@ -363,14 +363,14 @@ const StoreCommission: React.FC = () => {
 				ids={rowIds}
 				categoryCounts={categoryCounts}
 				search={{
-					placeholder: __('Search...', 'multivendorx'),
+					placeholder: __('Search...', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
-							label: __('Commission Id', 'multivendorx'),
+							label: __('Commission Id', 'dc-woocommerce-multi-vendor'),
 							value: 'commission_id',
 						},
 						{
-							label: __('Order Id', 'multivendorx'),
+							label: __('Order Id', 'dc-woocommerce-multi-vendor'),
 							value: 'order_id',
 						},
 					],

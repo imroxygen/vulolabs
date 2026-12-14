@@ -128,11 +128,11 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 	const [newAddress, setNewAddress] = useState<LocationData | null>(null);
 
 	const statusOptions = [
-		{ label: __('Under Review', 'multivendorx'), value: 'under_review' },
-		{ label: __('Suspended', 'multivendorx'), value: 'suspended' },
-		{ label: __('Active', 'multivendorx'), value: 'active' },
+		{ label: __('Under Review', 'dc-woocommerce-multi-vendor'), value: 'under_review' },
+		{ label: __('Suspended', 'dc-woocommerce-multi-vendor'), value: 'suspended' },
+		{ label: __('Active', 'dc-woocommerce-multi-vendor'), value: 'active' },
 		{
-			label: __('Permanently Deactivated', 'multivendorx'),
+			label: __('Permanently Deactivated', 'dc-woocommerce-multi-vendor'),
 			value: 'deactivated',
 		},
 	];
@@ -369,7 +369,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 				if (!cleanValue.trim()) {
 					setErrorMsg((prev) => ({
 						...prev,
-						slug: __('Slug cannot be blank', 'multivendorx'),
+						slug: __('Slug cannot be blank', 'dc-woocommerce-multi-vendor'),
 					}));
 					return;
 				}
@@ -406,7 +406,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			} else {
 				setErrorMsg((prev) => ({
 					...prev,
-					phone: __('Invalid phone number', 'multivendorx'),
+					phone: __('Invalid phone number', 'dc-woocommerce-multi-vendor'),
 				}));
 			}
 			return;
@@ -434,8 +434,8 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 					address: !!(updatedData.address && updatedData.city),
 				});
 				NoticeManager.add({
-					title: __('Success', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Success', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -482,7 +482,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			{/* Manage Store Status */}
 			<CardComponent
 				id="store-status"
-				title={__('Manage store status', 'multivendorx')}
+				title={__('Manage store status', 'dc-woocommerce-multi-vendor')}
 				titleIcon="storefront"
 				desc={__(
 					'Whether this store can sell, and what it can do in its dashboard.',
@@ -491,7 +491,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			>
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Current status', 'multivendorx')}
+						label={__('Current status', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'What each status allows is set in Settings → Store status.',
 							'multivendorx'
@@ -520,7 +520,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			{/* Manage Storefront Link */}
 			<CardComponent
 				id="store-slug"
-				title={__('Manage storefront link', 'multivendorx')}
+				title={__('Manage storefront link', 'dc-woocommerce-multi-vendor')}
 				titleIcon="storefront"
 				desc={__(
 					'The web address of this store’s public page.',
@@ -529,7 +529,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			>
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Storefront link', 'multivendorx')}
+						label={__('Storefront link', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Letters, numbers and hyphens. Changing it breaks links shared before.',
 							'multivendorx'
@@ -542,7 +542,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 							onChange={(val) => handleChange('slug', val)}
 						/>
 						<div className="mvx-store-url">
-							{__('Store URL', 'multivendorx')} :{' '}
+							{__('Store URL', 'dc-woocommerce-multi-vendor')} :{' '}
 							<a
 								className="link-item"
 								target="_blank"
@@ -559,7 +559,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 
 			{/* Contact Information */}
 			<CardComponent
-				title={__('Contact information', 'multivendorx')}
+				title={__('Contact information', 'dc-woocommerce-multi-vendor')}
 				titleIcon="mail"
 				desc={__(
 					'How customers and the marketplace reach this store.',
@@ -568,7 +568,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			>
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Store email(s)', 'multivendorx')}
+						label={__('Store email(s)', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Every address gets the store’s notifications. The starred one is shown on the storefront.',
 							'multivendorx'
@@ -585,7 +585,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 					</FormGroupComponent>
 
 					<FormGroupComponent
-						label={__('Phone', 'multivendorx')}
+						label={__('Phone', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Country code, then the number.',
 							'multivendorx'
@@ -632,7 +632,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			</CardComponent>
 			{/* Communication Address */}
 			<CardComponent
-				title={__('Communication address', 'multivendorx')}
+				title={__('Communication address', 'dc-woocommerce-multi-vendor')}
 				titleIcon="location"
 				desc={__(
 					'The store’s business address, used on invoices and the storefront.',
@@ -641,7 +641,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			>
 				<FormGroupWrapperComponent>
 					<FormGroupComponent
-						label={__('Street address', 'multivendorx')}
+						label={__('Street address', 'dc-woocommerce-multi-vendor')}
 						htmlFor="address"
 					>
 						<TextInput
@@ -655,7 +655,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 
 					<FormGroupComponent
 						cols={6}
-						label={__('City', 'multivendorx')}
+						label={__('City', 'dc-woocommerce-multi-vendor')}
 						htmlFor="City"
 					>
 						<TextInput
@@ -668,7 +668,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 					</FormGroupComponent>
 					<FormGroupComponent
 						cols={6}
-						label={__('Zip code', 'multivendorx')}
+						label={__('Zip code', 'dc-woocommerce-multi-vendor')}
 						htmlFor="zip"
 					>
 						<TextInput
@@ -683,7 +683,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 					{/* Country and State */}
 					<FormGroupComponent
 						cols={6}
-						label={__('Country', 'multivendorx')}
+						label={__('Country', 'dc-woocommerce-multi-vendor')}
 						htmlFor="country"
 					>
 						<SelectInput
@@ -695,7 +695,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 					</FormGroupComponent>
 					<FormGroupComponent
 						cols={6}
-						label={__('State', 'multivendorx')}
+						label={__('State', 'dc-woocommerce-multi-vendor')}
 						htmlFor="state"
 					>
 						<SelectInput
@@ -724,7 +724,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 			</CardComponent>
 			{/* Social Information */}
 			<CardComponent
-				title={__('Social links', 'multivendorx')}
+				title={__('Social links', 'dc-woocommerce-multi-vendor')}
 				titleIcon="social-share"
 				desc={__(
 					'Shown on the storefront so customers can follow the store.',

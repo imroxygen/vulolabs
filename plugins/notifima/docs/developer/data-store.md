@@ -5,7 +5,7 @@
 This plugin used to store subscriber data as a custom post type (`woostockalert` posts, migrated away from — see `Install::old_migration()`/`Install::subscriber_migration()`, `classes/Install.php:63-249`). Today, subscriber data lives in a single dedicated `$wpdb` table, created in `Install::create_database_table()` (`classes/Install.php:256-282`):
 
 ```php
-CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}notifima_subscribers` (
+CREATE TABLE `{$wpdb->prefix}notifima_subscribers` (
     `id` bigint(20) NOT NULL AUTO_INCREMENT,
     `product_id` bigint(20) NOT NULL,
     `user_id` bigint(20) NOT NULL DEFAULT 0,

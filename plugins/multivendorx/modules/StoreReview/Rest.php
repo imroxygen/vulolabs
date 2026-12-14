@@ -125,7 +125,7 @@ class Rest extends \WP_REST_Controller {
     public function get_items( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -276,7 +276,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -288,7 +288,7 @@ class Rest extends \WP_REST_Controller {
     public function get_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -318,7 +318,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $review['store_id'] ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this review.', 'multivendorx' ),
+                    __( 'You are not allowed to view this review.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -328,7 +328,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -347,7 +347,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             return new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -363,7 +363,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $store_id || empty( $ratings ) ) {
                 return new \WP_Error(
                     'missing_fields',
-                    __( 'Missing required fields.', 'multivendorx' ),
+                    __( 'Missing required fields.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -371,7 +371,7 @@ class Rest extends \WP_REST_Controller {
             if ( Util::has_reviewed( $store_id, $user_id ) ) {
                 return new \WP_Error(
                     'already_reviewed',
-                    __( 'You have already reviewed this store.', 'multivendorx' ),
+                    __( 'You have already reviewed this store.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -402,7 +402,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $review ) {
                 return new \WP_Error(
                     'creation_failed',
-                    __( 'Review could not be created.', 'multivendorx' ),
+                    __( 'Review could not be created.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 500 )
                 );
             }
@@ -419,7 +419,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -433,7 +433,7 @@ class Rest extends \WP_REST_Controller {
     public function update_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -448,7 +448,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $id ) {
                 return new \WP_Error(
                     'invalid_id',
-                    __( 'Invalid review ID', 'multivendorx' ),
+                    __( 'Invalid review ID', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -458,7 +458,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $review ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Review not found', 'multivendorx' ),
+                    __( 'Review not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -466,7 +466,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $review['store_id'] ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to manage this review.', 'multivendorx' ),
+                    __( 'You are not allowed to manage this review.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -491,7 +491,7 @@ class Rest extends \WP_REST_Controller {
                 } else {
                     return new \WP_Error(
                         'invalid_status',
-                        __( 'Invalid status value', 'multivendorx' ),
+                        __( 'Invalid status value', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 400 )
                     );
                 }
@@ -500,7 +500,7 @@ class Rest extends \WP_REST_Controller {
             if ( empty( $data_to_update ) ) {
                 return new \WP_Error(
                     'nothing_to_update',
-                    __( 'No valid fields to update', 'multivendorx' ),
+                    __( 'No valid fields to update', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -538,7 +538,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -550,7 +550,7 @@ class Rest extends \WP_REST_Controller {
     public function delete_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -565,7 +565,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $id ) {
                 return new \WP_Error(
                     'invalid_id',
-                    __( 'Invalid review ID', 'multivendorx' ),
+                    __( 'Invalid review ID', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -575,7 +575,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $review ) {
                 return new \WP_Error(
                     'not_found',
-                    __( 'Review not found', 'multivendorx' ),
+                    __( 'Review not found', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 404 )
                 );
             }
@@ -586,7 +586,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $deleted ) {
                 return new \WP_Error(
                     'delete_failed',
-                    __( 'Failed to delete review', 'multivendorx' ),
+                    __( 'Failed to delete review', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 500 )
                 );
             }
@@ -596,7 +596,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -608,7 +608,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function prepare_rest_item_for_response( $review ) {
         $customer      = get_userdata( $review['customer_id'] );
-        $customer_name = $customer ? $customer->display_name : __( 'Guest', 'multivendorx' );
+        $customer_name = $customer ? $customer->display_name : __( 'Guest', 'dc-woocommerce-multi-vendor' );
         $store_obj     = MultiVendorX()->store->get_store( (int) $review['store_id'] );
 
         return array(

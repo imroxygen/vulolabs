@@ -448,7 +448,7 @@ class Install {
         }
 
         $table           = $wpdb->prefix . Utill::TABLES['subscribers'];
-        $sql_subscribers = "CREATE TABLE IF NOT EXISTS `{$table}` (
+        $sql_subscribers = "CREATE TABLE `{$table}` (
                 `id` bigint(20) NOT NULL AUTO_INCREMENT,
                 `product_id` bigint(20) NOT NULL,
                 `user_id` bigint(20) NOT NULL DEFAULT 0,

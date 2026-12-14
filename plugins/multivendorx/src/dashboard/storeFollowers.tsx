@@ -14,7 +14,7 @@ const StoreFollower: React.FC = () => {
 
 	const headers = {
 		name: {
-			label: __('Name', 'multivendorx'),
+			label: __('Name', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -27,7 +27,7 @@ const StoreFollower: React.FC = () => {
 		info_icon: 'person',
 		info_descriptions: [
 			{
-				label: __('Email', 'multivendorx'),
+				label: __('Email', 'dc-woocommerce-multi-vendor'),
 				icon: 'mail',
 				value: row.email || '—',
 			},
@@ -66,7 +66,7 @@ const StoreFollower: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Store Followers', 'multivendorx')}
+				headerTitle={__('Store Followers', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'See all your store followers, engage with them, and grow your loyal customer base.',
 					'multivendorx'

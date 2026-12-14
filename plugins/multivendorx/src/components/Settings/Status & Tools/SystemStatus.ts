@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'system-status',
 	priority: 1,
-	headerTitle: __('System Status', 'multivendorx'),
+	headerTitle: __('System Status', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Website technical details are displayed to ensure optimal performance and compatibility.',
 		'multivendorx'

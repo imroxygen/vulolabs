@@ -44,7 +44,7 @@ class Admin {
         $post_status = sanitize_text_field( $post_status );
         if ( empty( $post_status ) || 'trash' !== $post_status ) {
             $suborder         = array(
-                'multivendorx_suborder' => __( 'Suborders', 'multivendorx' ),
+                'multivendorx_suborder' => __( 'Suborders', 'dc-woocommerce-multi-vendor' ),
             );
             $title_number_pos = array_search( 'order_number', array_keys( $columns ), true );
             $columns          = array_slice( $columns, 0, $title_number_pos + 1, true )
@@ -72,7 +72,7 @@ class Admin {
                             continue;
                         }
                         $store            = Store::get_store( $suborder->get_meta( Utill::POST_META_SETTINGS['store_id'], true ) );
-                        $store_page_title = ( $store ) ? $store->get( 'name' ) : esc_html__( 'Deleted store', 'multivendorx' );
+                        $store_page_title = ( $store ) ? $store->get( 'name' ) : esc_html__( 'Deleted store', 'dc-woocommerce-multi-vendor' );
 
                         $order_uri = apply_filters( 'multivendorx_admin_store_shop_order_edit_url', esc_url( 'admin.php?page=wc-orders&action=edit&id=' . $suborder->get_id() . '' ), $suborder->get_id() );
 
@@ -83,7 +83,7 @@ class Admin {
                             esc_html( $suborder->get_status() ),
                             esc_url( $order_uri ),
                             esc_html( $suborder->get_order_number() ),
-                            esc_html_x( 'for', 'Order table details', 'multivendorx' ),
+                            esc_html_x( 'for', 'Order table details', 'dc-woocommerce-multi-vendor' ),
                             esc_html( $store_page_title )
                         );
 
@@ -105,10 +105,10 @@ class Admin {
      */
     public function woocommerce_order_actions( $actions, $order ) {
         if ( $order && $order->get_parent_id() ) {
-            $actions['regenerate_order_commissions'] = __( 'Regenerate order commissions', 'multivendorx' );
+            $actions['regenerate_order_commissions'] = __( 'Regenerate order commissions', 'dc-woocommerce-multi-vendor' );
         }
         if ( $order && ! $order->get_parent_id() ) {
-            $actions['regenerate_suborders'] = __( 'Regenerate suborders', 'multivendorx' );
+            $actions['regenerate_suborders'] = __( 'Regenerate suborders', 'dc-woocommerce-multi-vendor' );
         }
 
         return $actions;

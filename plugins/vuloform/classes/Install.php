@@ -39,7 +39,6 @@ class Install {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		}
 
-		// No "IF NOT EXISTS": dbDelta would read "IF" as the table name and never diff the real table.
 		dbDelta(
 			"CREATE TABLE {$wpdb->prefix}" . Utill::TABLES['form'] . " (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,

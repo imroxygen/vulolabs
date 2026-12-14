@@ -148,7 +148,7 @@ class StoreUtil {
 
         $tabs = array(
             'products' => array(
-                'title' => __( 'Products', 'multivendorx' ),
+                'title' => __( 'Products', 'dc-woocommerce-multi-vendor' ),
                 'url'   => $this->get_store_url( $store_id ),
             ),
         );
@@ -458,7 +458,6 @@ class StoreUtil {
 	public static function create_attachment_from_files_array( $files_array ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
 
 		$files_array = array(
 			'name'     => sanitize_file_name( (string) ( $files_array['name'] ?? '' ) ),

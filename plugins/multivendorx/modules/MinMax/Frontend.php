@@ -118,46 +118,54 @@ class Frontend {
         $rules = $this->get_rules( $product_id, $context );
 
         if ( $rules['min'] && $value < $rules['min'] ) {
+            if ( $return_number ) {
+                return $rules['min'];
+            }
+
             if ( 'quantity' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['min'] : __( 'Minimum product ' . $context . ' required is ' . $rules['min'], 'multivendorx' );
+                /* translators: %s: minimum product quantity required. */
+                return sprintf( __( 'Minimum product quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
 
             if ( 'amount' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['min'] : __( 'Minimum product ' . $context . ' required is ' . $rules['min'], 'multivendorx' );
+                /* translators: %s: minimum product amount required. */
+                return sprintf( __( 'Minimum product amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
 
             if ( 'order_quantity' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['min'] : __( 'Minimum order quantity required is ' . $rules['min'], 'multivendorx' );
+                /* translators: %s: minimum order quantity required. */
+                return sprintf( __( 'Minimum order quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
 
             if ( 'order_amount' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['min'] : __( 'Minimum order amount required is ' . $rules['min'], 'multivendorx' );
+                /* translators: %s: minimum order amount required. */
+                return sprintf( __( 'Minimum order amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['min'] );
             }
         }
 
         if ( $rules['max'] && $value > $rules['max'] ) {
+            if ( $return_number ) {
+                return $rules['max'];
+            }
+
             if ( 'quantity' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['max'] : __( 'Maximum product ' . $context . ' required is ' . $rules['max'], 'multivendorx' );
+                /* translators: %s: maximum product quantity required. */
+                return sprintf( __( 'Maximum product quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
 
             if ( 'amount' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['max'] : __( 'Maximum product ' . $context . ' required is ' . $rules['max'], 'multivendorx' );
+                /* translators: %s: maximum product amount required. */
+                return sprintf( __( 'Maximum product amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
 
             if ( 'order_quantity' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['max'] : __( 'Maximum order quantity required is ' . $rules['max'], 'multivendorx' );
+                /* translators: %s: maximum order quantity required. */
+                return sprintf( __( 'Maximum order quantity required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
 
             if ( 'order_amount' === $context ) {
-                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                return $return_number ? $rules['max'] : __( 'Maximum order amount required is ' . $rules['max'], 'multivendorx' );
+                /* translators: %s: maximum order amount required. */
+                return sprintf( __( 'Maximum order amount required is %s', 'dc-woocommerce-multi-vendor' ), $rules['max'] );
             }
         }
 
@@ -186,10 +194,10 @@ class Frontend {
 
         $html = '<div class="required">';
         if ( $min_qty ) {
-            $html .= __( 'Min Qty: ', 'multivendorx' ) . $min_qty . ' ';
+            $html .= __( 'Min Qty: ', 'dc-woocommerce-multi-vendor' ) . $min_qty . ' ';
         }
         if ( $min_amt ) {
-            $html .= __( 'Min Amount: ', 'multivendorx' ) . wc_price( $min_amt );
+            $html .= __( 'Min Amount: ', 'dc-woocommerce-multi-vendor' ) . wc_price( $min_amt );
         }
         $html .= '</div>';
 
@@ -214,7 +222,7 @@ class Frontend {
 			wc_add_notice(
                 sprintf(
                 /* translators: %d: minimum quantity required */
-                    __( 'Minimum quantity required is %d', 'multivendorx' ),
+                    __( 'Minimum quantity required is %d', 'dc-woocommerce-multi-vendor' ),
                     $limit
                 ),
                 'error'

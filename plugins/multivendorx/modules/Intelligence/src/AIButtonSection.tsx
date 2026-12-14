@@ -211,7 +211,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 
 		addFilter('multivendorx_product_button', B_HOOK, (buttons) => [
 			{
-				label: __('Generate with AI', 'multivendorx'),
+				label: __('Generate with AI', 'dc-woocommerce-multi-vendor'),
 				icon: 'ai',
 				color: 'border-yellow',
 				onClick: openPopup,
@@ -317,7 +317,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 			height={80}
 			header={{
 				icon: 'ai',
-				title: __('Create Product With AI', 'multivendorx'),
+				title: __('Create Product With AI', 'dc-woocommerce-multi-vendor'),
 			}}
 			footer={
 				hasSuggestions ? (
@@ -353,7 +353,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 						<div className="product-details">
 							{/* product name */}
 							<div className="text-wrapper name">
-								<div className="title">{__('Product Name', 'multivendorx')}</div>
+								<div className="title">{__('Product Name', 'dc-woocommerce-multi-vendor')}</div>
 								{AISuggestions.productName?.map(
 									(name: string, index: number) => (
 										<div
@@ -373,7 +373,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 							</div>
 							{/* Short Description */}
 							<div className="text-wrapper short-description">
-								<div className="title">{__('Short Description', 'multivendorx')}</div>
+								<div className="title">{__('Short Description', 'dc-woocommerce-multi-vendor')}</div>
 								{AISuggestions.shortDescription?.map(
 									(text: string, index: number) => (
 										<div
@@ -406,7 +406,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 						)}
 					</div>
 					<div className="text-wrapper description">
-						<div className="title">{__('Description', 'multivendorx')}</div>
+						<div className="title">{__('Description', 'dc-woocommerce-multi-vendor')}</div>
 						{AISuggestions.productDescription?.map(
 							(text: string, index: number) => (
 								<div

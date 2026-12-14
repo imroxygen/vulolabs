@@ -101,7 +101,7 @@ const CustomersFeedback = () => {
 					variant={'card'}
 					menuIcon={true}
 					headerIcon="customer-service"
-					headerTitle={__('Customer Support', 'multivendorx')}
+					headerTitle={__('Customer Support', 'dc-woocommerce-multi-vendor')}
 					headerDescription={__(
 						'Manage store reviews, support requests, financial transactions, and reported issues.',
 						'multivendorx'
@@ -119,7 +119,7 @@ const CustomersFeedback = () => {
 								'Turn on a support module to start assisting your customers.',
 								'multivendorx'
 							)}
-							buttonText={__('Enable Now', 'multivendorx')}
+							buttonText={__('Enable Now', 'dc-woocommerce-multi-vendor')}
 							buttonLink={`${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=customer-queries`}
 						/>
 					</ColumnComponent>

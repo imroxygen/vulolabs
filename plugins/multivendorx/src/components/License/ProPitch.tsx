@@ -41,13 +41,13 @@ const ProPitch: React.FC = () => {
 						className="mvx-pitch-button"
 						onClick={() => setOpen(true)}
 					>
-						{__('Upgrade to Pro', 'multivendorx')}
+						{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
 					</button>
 					<a
 						className="mvx-pitch-link"
 						href="#&tab=dashboard&view=free-vs-pro"
 					>
-						{__('Compare Free vs Pro', 'multivendorx')}
+						{__('Compare Free vs Pro', 'dc-woocommerce-multi-vendor')}
 						<i
 							className="adminfont-arrow-right"
 							aria-hidden="true"
@@ -64,7 +64,7 @@ const ProPitch: React.FC = () => {
 			</section>
 
 			<section className="mvx-pitch-section">
-				<h3>{__('What Pro adds', 'multivendorx')}</h3>
+				<h3>{__('What Pro adds', 'dc-woocommerce-multi-vendor')}</h3>
 				<ul className="mvx-pitch-features">
 					{PRO_FEATURES.map((feature) => (
 						<li key={feature.title}>
@@ -81,7 +81,7 @@ const ProPitch: React.FC = () => {
 			</section>
 
 			<section className="mvx-pitch-section">
-				<h3>{__('Pick a plan', 'multivendorx')}</h3>
+				<h3>{__('Pick a plan', 'dc-woocommerce-multi-vendor')}</h3>
 				<p className="mvx-pitch-section-desc">
 					{__(
 						'Every plan includes every Pro feature. Plans differ only in how many sites you can activate.',
@@ -115,7 +115,7 @@ const ProPitch: React.FC = () => {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									{__('Buy now', 'multivendorx')}
+									{__('Buy now', 'dc-woocommerce-multi-vendor')}
 									<span className="screen-reader-text">
 										{` ${label} `}
 										{__(
@@ -132,7 +132,7 @@ const ProPitch: React.FC = () => {
 
 			<section className="mvx-pitch-section">
 				<h3>
-					{__('Already bought MultiVendorX Pro?', 'multivendorx')}
+					{__('Already bought MultiVendorX Pro?', 'dc-woocommerce-multi-vendor')}
 				</h3>
 				<ol className="mvx-pitch-steps">
 					<li>
@@ -143,7 +143,7 @@ const ProPitch: React.FC = () => {
 							1
 						</span>
 						<span>
-							<strong>{__('Download it', 'multivendorx')}</strong>
+							<strong>{__('Download it', 'dc-woocommerce-multi-vendor')}</strong>
 							<span>
 								{__(
 									'Get the plugin file and your license key from your account.',
@@ -177,7 +177,7 @@ const ProPitch: React.FC = () => {
 						</span>
 						<span>
 							<strong>
-								{__('Install and activate it', 'multivendorx')}
+								{__('Install and activate it', 'dc-woocommerce-multi-vendor')}
 							</strong>
 							<span>
 								{__(
@@ -187,7 +187,7 @@ const ProPitch: React.FC = () => {
 								<a
 									href={`${appLocalizer.admin_url}plugin-install.php?tab=upload`}
 								>
-									{__('Upload plugin', 'multivendorx')}
+									{__('Upload plugin', 'dc-woocommerce-multi-vendor')}
 								</a>
 							</span>
 						</span>
@@ -201,7 +201,7 @@ const ProPitch: React.FC = () => {
 						</span>
 						<span>
 							<strong>
-								{__('Enter your license key', 'multivendorx')}
+								{__('Enter your license key', 'dc-woocommerce-multi-vendor')}
 							</strong>
 							<span>
 								{__(

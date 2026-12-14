@@ -9,7 +9,6 @@ For where settings, post meta and user meta live, see [Other storage](#other-sto
 - Tables are declared in `Utill::TABLES` (key => table name) and created in `classes/Install.php` with `dbDelta()`. Every table name is prefixed with `$wpdb->prefix`.
 - `Install::install()` runs on activation and whenever the stored version (option `vulopilot_version`) differs from the plugin version. It is safe to run repeatedly: `dbDelta()` only creates what is missing and adds new columns.
 - New columns are added by editing the `CREATE TABLE` statement. Do not drop or repurpose a column in a later release.
-- Some `CREATE TABLE` statements deliberately omit `IF NOT EXISTS`. `dbDelta()` mis-reads the table name when that clause is present and then skips adding new columns on existing sites. If you add a column to one of those tables, keep the statement without it.
 - Always go through the matching repository class in `classes/*`, never raw `$wpdb` queries scattered in features. Repositories use prepared statements.
 
 ## Conventions

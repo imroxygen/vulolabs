@@ -229,25 +229,53 @@ Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/m
 
 == External services ==
 
-MultiVendorX does not connect to any external service by default. The services below are used only if you choose to enable them, for the shipping-zone map in the Store Shipping module.
+= Store visitor geolocation (always on) =
+
+Sends visitor IPs to ip-api.com for country/city lookup, shown to store owners. Always on; cached 2 months per IP.
+
+* Service: ip-api.com - [Terms](https://ip-api.com/docs/legal) | [Privacy Policy](https://ip-api.com/docs/legal)
+
+Each service below is used only if you choose to enable and configure it.
+
+= Usage diagnostics (optional) =
+
+Opt-in only. Shares site/server info (URL, admin email, plugins, theme, PHP/WP/DB version, hosting, marketplace config) with VuloCloud (VuloLabs) to improve the plugin. No customer or store data collected.
+
+* Service: VuloCloud (VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 
 = Google Maps (optional) =
 
-If you enter a Google Maps API key and choose Google Maps as your shipping-zone map provider, the page loads Google's Maps JavaScript API for every visitor who views that map, and Google receives information about the visitor's device and browsing behaviour while the map is displayed.
+If set as your map provider, loads Google Maps JS API per visitor; Google receives their device/browsing info.
 
-* Service: Google Maps Platform
-* Terms of Service: https://cloud.google.com/maps-platform/terms
-* Privacy Policy: https://policies.google.com/privacy
+* Service: Google Maps Platform - [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
 
 = Mapbox (optional) =
 
-If you enter a Mapbox access token and choose Mapbox as your shipping-zone map provider, the page loads Mapbox GL JS and its stylesheet from Mapbox's servers, and sends map-tile and, for address lookups, geocoding requests to Mapbox for every visitor who views that map.
+If set as your map provider, loads Mapbox GL JS and sends tile/geocoding requests per visitor.
 
-* Service: Mapbox
-* Terms of Service: https://www.mapbox.com/legal/tos
-* Privacy Policy: https://www.mapbox.com/legal/privacy
+* Service: Mapbox - [Terms](https://www.mapbox.com/legal/tos) | [Privacy Policy](https://www.mapbox.com/legal/privacy)
 
-Mention whichever of these you enable in your own privacy policy. Without a configured API key/token, no map loads and nothing is sent to either service.
+Disclose whichever you enable in your privacy policy. No key/token = no map, nothing sent.
+
+= AI Intelligence (optional) =
+
+Off until you add your own API key (Settings → AI Intelligence). Sends only your prompt text to your chosen provider.
+
+* Service: Google Gemini API - [Terms](https://ai.google.dev/gemini-api/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* Service: OpenAI - [Terms](https://openai.com/policies/terms-of-use) | [Privacy Policy](https://openai.com/policies/privacy-policy)
+* Service: OpenRouter - [Terms](https://openrouter.ai/terms) | [Privacy Policy](https://openrouter.ai/privacy)
+
+= Stripe Connect (optional) =
+
+If connected under Payment Settings, shares store/account details to link Stripe, then order amount, currency and account id per payout. Disconnecting deauthorizes it.
+
+* Service: Stripe Connect - [Terms](https://stripe.com/legal/ssa) | [Connected Account Agreement](https://stripe.com/legal/connect-account) | [Privacy Policy](https://stripe.com/privacy)
+
+= PayPal Payouts (optional) =
+
+If enabled with your credentials, sends seller's PayPal email, amount and currency per payout.
+
+* Service: PayPal - [User Agreement](https://www.paypal.com/us/legalhub/useragreement-full) | [Privacy Statement](https://www.paypal.com/us/webapps/mpp/ua/privacy-full) (PayPal blocks automated link verification - please confirm these resolve for you)
 
 == Source Code ==
 

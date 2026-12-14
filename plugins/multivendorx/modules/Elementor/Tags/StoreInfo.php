@@ -38,7 +38,7 @@ class StoreInfo extends Tag {
      * @return string
      */
     public function get_title() {
-        return __( 'Store Info', 'multivendorx' );
+        return __( 'Store Info', 'dc-woocommerce-multi-vendor' );
     }
 
     /**
@@ -72,7 +72,7 @@ class StoreInfo extends Tag {
         $store_info = array(
             array(
                 'key'         => 'address',
-                'title'       => __( 'Address', 'multivendorx' ),
+                'title'       => __( 'Address', 'dc-woocommerce-multi-vendor' ),
                 'text'        => $store_data['storeAddress'],
                 'icon'        => 'multivendorx-font ico-location-icon',
                 'show'        => true,
@@ -82,7 +82,7 @@ class StoreInfo extends Tag {
             ),
             array(
                 'key'         => 'email',
-                'title'       => __( 'Email', 'multivendorx' ),
+                'title'       => __( 'Email', 'dc-woocommerce-multi-vendor' ),
                 'text'        => $store_data['storeEmail'],
                 'icon'        => 'multivendorx-font ico-mail-icon',
                 'show'        => true,
@@ -92,7 +92,7 @@ class StoreInfo extends Tag {
             ),
             array(
                 'key'         => 'phone',
-                'title'       => __( 'Phone No.', 'multivendorx' ),
+                'title'       => __( 'Phone No.', 'dc-woocommerce-multi-vendor' ),
                 'text'        => $store_data['storePhone'],
                 'icon'        => 'multivendorx-font ico-call-icon',
                 'show'        => true,

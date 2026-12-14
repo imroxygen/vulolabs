@@ -17,12 +17,12 @@ import {
 import { applyFilters } from '@wordpress/hooks';
 
 const STATUS_LABELS: Record<string, string> = {
-	all: __('All', 'multivendorx'),
-	publish: __('Published', 'multivendorx'),
-	draft: __('Draft', 'multivendorx'),
-	pending: __('Pending', 'multivendorx'),
-	private: __('Private', 'multivendorx'),
-	trash: __('Trash', 'multivendorx'),
+	all: __('All', 'dc-woocommerce-multi-vendor'),
+	publish: __('Published', 'dc-woocommerce-multi-vendor'),
+	draft: __('Draft', 'dc-woocommerce-multi-vendor'),
+	pending: __('Pending', 'dc-woocommerce-multi-vendor'),
+	private: __('Private', 'dc-woocommerce-multi-vendor'),
+	trash: __('Trash', 'dc-woocommerce-multi-vendor'),
 };
 interface Language {
 	code: string;
@@ -75,7 +75,7 @@ const AllProduct: React.FC = () => {
 			.post(
 				`${appLocalizer.apiUrl}/wc/v3/products/`,
 				{
-					name: __('Auto Draft', 'multivendorx'),
+					name: __('Auto Draft', 'dc-woocommerce-multi-vendor'),
 					status: 'draft',
 					meta_data: [{ key: '_is_auto_draft', value: true }, { key: 'multivendorx_store_id', value: appLocalizer.store_id }],
 				},
@@ -221,7 +221,7 @@ const AllProduct: React.FC = () => {
 			),
 			{
 				value: 'all',
-				label: __('All Languages', 'multivendorx'),
+				label: __('All Languages', 'dc-woocommerce-multi-vendor'),
 				count: totalCount,
 			},
 			...languageItems,
@@ -336,7 +336,7 @@ const AllProduct: React.FC = () => {
 		{
 			key: 'category',
 			type: 'select',
-			label: __('Select Category', 'multivendorx'),
+			label: __('Select Category', 'dc-woocommerce-multi-vendor'),
 			options: categoriesList.map((cat) => ({
 				value: cat.id,
 				label: cat.name,
@@ -345,52 +345,52 @@ const AllProduct: React.FC = () => {
 		{
 			key: 'productType',
 			type: 'select',
-			label: __('Select Product Type', 'multivendorx'),
+			label: __('Select Product Type', 'dc-woocommerce-multi-vendor'),
 			options: [
 				{
 					value: 'simple',
-					label: __('Simple Product', 'multivendorx'),
+					label: __('Simple Product', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					value: 'variable',
-					label: __('Variable Product', 'multivendorx'),
+					label: __('Variable Product', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					value: 'grouped',
-					label: __('Grouped Product', 'multivendorx'),
+					label: __('Grouped Product', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					value: 'external',
-					label: __('External/Affiliate Product', 'multivendorx'),
+					label: __('External/Affiliate Product', 'dc-woocommerce-multi-vendor'),
 				},
 			],
 		},
 		{
 			key: 'stockStatus',
 			type: 'select',
-			label: __('Select Stock Status', 'multivendorx'),
+			label: __('Select Stock Status', 'dc-woocommerce-multi-vendor'),
 			options: [
-				{ value: 'instock', label: __('In Stock', 'multivendorx') },
+				{ value: 'instock', label: __('In Stock', 'dc-woocommerce-multi-vendor') },
 				{
 					value: 'outofstock',
-					label: __('Out of Stock', 'multivendorx'),
+					label: __('Out of Stock', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					value: 'onbackorder',
-					label: __('On Backorder', 'multivendorx'),
+					label: __('On Backorder', 'dc-woocommerce-multi-vendor'),
 				},
 			],
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
 
 	const headers = {
 		name: {
-			label: __('Product Name', 'multivendorx'),
+			label: __('Product Name', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			imageKey: 'info_image',
@@ -399,18 +399,18 @@ const AllProduct: React.FC = () => {
 			width: '50%',
 		},
 		price: {
-			label: __('Price', 'multivendorx'),
+			label: __('Price', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'currency',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: applyFilters(
 				'multivendorx_products_table_actions',
 				[
 					{
-						label: __('Edit', 'multivendorx'),
+						label: __('Edit', 'dc-woocommerce-multi-vendor'),
 						icon: 'edit',
 						onClick: (row: ProductRow) =>
 							dashNavigate(navigate, [
@@ -420,13 +420,13 @@ const AllProduct: React.FC = () => {
 							]),
 					},
 					{
-						label: __('View', 'multivendorx'),
+						label: __('View', 'dc-woocommerce-multi-vendor'),
 						icon: 'eye',
 						onClick: (row: ProductRow) =>
 							window.location.assign(row.permalink),
 					},
 					{
-						label: __('Copy URL', 'multivendorx'),
+						label: __('Copy URL', 'dc-woocommerce-multi-vendor'),
 						icon: 'copy',
 						onClick: (row: ProductRow) =>
 							navigator.clipboard
@@ -434,7 +434,7 @@ const AllProduct: React.FC = () => {
 								.catch(() => { }),
 					},
 					{
-						label: __('Delete', 'multivendorx'),
+						label: __('Delete', 'dc-woocommerce-multi-vendor'),
 						icon: 'delete delete',
 						onClick: (row: ProductRow) => handleDelete(row.id),
 					},
@@ -454,12 +454,12 @@ const AllProduct: React.FC = () => {
 			info_descriptions: [
 				...(badge ? [{ value: badge }] : []),
 				{
-					label: __('SKU', 'multivendorx'),
+					label: __('SKU', 'dc-woocommerce-multi-vendor'),
 					icon: 'single-product',
 					value: row.sku || '—',
 				},
 				{
-					label: __('Categories', 'multivendorx'),
+					label: __('Categories', 'dc-woocommerce-multi-vendor'),
 					icon: 'category',
 					value:
 						Array.isArray(row.categories) && row.categories.length
@@ -507,7 +507,7 @@ const AllProduct: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('All Products', 'multivendorx')}
+				headerTitle={__('All Products', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Products are created, updated, and managed for your store.',
 					'multivendorx'
@@ -516,7 +516,7 @@ const AllProduct: React.FC = () => {
 					'multivendorx_product_list_header_buttons',
 					[
 						{
-							label: __('Add New', 'multivendorx'),
+							label: __('Add New', 'dc-woocommerce-multi-vendor'),
 							icon: 'plus',
 							onClick: () => {
 								if (

@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'payouts',
 	priority: 2,
-	headerTitle: __('Payouts', 'multivendorx'),
+	headerTitle: __('Payouts', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Tailor your marketplace commission plan to fit your revenue sharing preferences.',
 		'multivendorx'
@@ -17,7 +17,7 @@ export default {
 			key: 'section_payout_schedule',
 			type: 'section',
 			icon: 'dollar',
-			title: __('Payout Schedule', 'multivendorx'),
+			title: __('Payout Schedule', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'When store earnings become payable, and how often they are paid out.',
 				'multivendorx'
@@ -48,23 +48,23 @@ export default {
 			options: [
 				{
 					key: 'completed',
-					label: __('Completed', 'multivendorx'),
+					label: __('Completed', 'dc-woocommerce-multi-vendor'),
 					value: 'completed',
 				},
 				{
 					key: 'delivered',
-					label: __('Delivered', 'multivendorx'),
+					label: __('Delivered', 'dc-woocommerce-multi-vendor'),
 					value: 'delivered',
 					proSetting: true,
 				},
 				{
 					key: 'processing',
-					label: __('Processing', 'multivendorx'),
+					label: __('Processing', 'dc-woocommerce-multi-vendor'),
 					value: 'processing',
 				},
 				{
 					key: 'shipped',
-					label: __('Shipped', 'multivendorx'),
+					label: __('Shipped', 'dc-woocommerce-multi-vendor'),
 					value: 'shipped',
 					proSetting: true,
 				},
@@ -73,7 +73,7 @@ export default {
 		},
 		{
 			key: 'commission_lock_period',
-			label: __('Clearance period', 'multivendorx'),
+			label: __('Clearance period', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set a clearance period to ensure transaction stability before releasing earnings. During this time, completed order payments remain in a pending balance to cover potential refunds, cancellations, or disputes. Once the clearance period ends, the pending funds automatically move to the store’s available wallet balance.',
 				'multivendorx'
@@ -91,11 +91,11 @@ export default {
 				postText:
 					'as the clearance period before pending earnings become available for payout.',
 			},
-			postText: __('days', 'multivendorx'),
+			postText: __('days', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'payout_threshold_amount',
-			label: __('Minimum payout threshold', 'multivendorx'),
+			label: __('Minimum payout threshold', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set the minimum balance a store must reach in their wallet before receiving payouts.',
 				'multivendorx'
@@ -123,7 +123,7 @@ export default {
 
 		{
 			key: 'wallet_threshold_amount',
-			label: __('Minimum wallet reserve', 'multivendorx'),
+			label: __('Minimum wallet reserve', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Always keep a fixed balance in the store’s wallet as a reserve. This amount cannot be withdrawn.',
 				'multivendorx'
@@ -151,7 +151,7 @@ export default {
 		{
 			key: 'payment_schedules',
 			type: 'choice-toggle',
-			label: __('Automatic payout frequency', 'multivendorx'),
+			label: __('Automatic payout frequency', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Define how and when store earnings are automatically released from their wallet.',
 				'multivendorx'
@@ -163,32 +163,32 @@ export default {
 			options: [
 				{
 					key: 'mannual',
-					label: __('Manual', 'multivendorx'),
+					label: __('Manual', 'dc-woocommerce-multi-vendor'),
 					value: 'mannual',
 				},
 				{
 					key: 'hourly',
-					label: __('Hourly', 'multivendorx'),
+					label: __('Hourly', 'dc-woocommerce-multi-vendor'),
 					value: 'hourly',
 				},
 				{
 					key: 'daily',
-					label: __('Daily', 'multivendorx'),
+					label: __('Daily', 'dc-woocommerce-multi-vendor'),
 					value: 'daily',
 				},
 				{
 					key: 'weekly',
-					label: __('Weekly', 'multivendorx'),
+					label: __('Weekly', 'dc-woocommerce-multi-vendor'),
 					value: 'weekly',
 				},
 				{
 					key: 'fortnightly',
-					label: __('Fortnightly', 'multivendorx'),
+					label: __('Fortnightly', 'dc-woocommerce-multi-vendor'),
 					value: 'fortnightly',
 				},
 				{
 					key: 'monthly',
-					label: __('Monthly', 'multivendorx'),
+					label: __('Monthly', 'dc-woocommerce-multi-vendor'),
 					value: 'monthly',
 				},
 			],
@@ -196,7 +196,7 @@ export default {
 		//Hourly
 		{
 			key: 'disbursement_hourly',
-			label: __('Hourly payouts', 'multivendorx'),
+			label: __('Hourly payouts', 'dc-woocommerce-multi-vendor'),
 			type: 'number',
 			size: 8,
 			options: [
@@ -205,11 +205,11 @@ export default {
 					value: 'payouts_every_hour',
 				},
 			],
-			postText: __('th', 'multivendorx'),
+			postText: __('th', 'dc-woocommerce-multi-vendor'),
 			beforeElement: {
 				type: 'preposttext',
 				textType: 'pre',
-				preText: __('At', 'multivendorx'),
+				preText: __('At', 'dc-woocommerce-multi-vendor'),
 			},
 			afterElement: {
 				type: 'preposttext',
@@ -226,8 +226,8 @@ export default {
 		{
 			key: 'disbursement_fortnightly', // updated key
 			type: 'nested',
-			label: __('Fortnightly disbursement', 'multivendorx'), // updated label
-			before: __('Of', 'multivendorx'),
+			label: __('Fortnightly disbursement', 'dc-woocommerce-multi-vendor'), // updated label
+			before: __('Of', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			desc: __(
 				'Commissions are automatically sent to stores every 14 days based on your selected schedule. For example, if you choose "1st week Friday", payouts will occur on the first Friday of each two-week cycle.',
@@ -237,17 +237,17 @@ export default {
 				{
 					key: 'payout_frequency',
 					type: 'choice-toggle',
-					label: __('On', 'multivendorx'),
-					// label: __('Payout frequency', 'multivendorx'),
+					label: __('On', 'dc-woocommerce-multi-vendor'),
+					// label: __('Payout frequency', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'first',
-							label: __('1st', 'multivendorx'),
+							label: __('1st', 'dc-woocommerce-multi-vendor'),
 							value: 'first',
 						},
 						{
 							key: 'second',
-							label: __('2nd', 'multivendorx'),
+							label: __('2nd', 'dc-woocommerce-multi-vendor'),
 							value: 'second',
 						},
 					],
@@ -255,43 +255,43 @@ export default {
 				{
 					key: 'payout_day',
 					type: 'select',
-					// label: __('Payout Day', 'multivendorx'),
-					// settingDescription: __("Select the day of the week to release store commissions:", 'multivendorx'),
-					// desc: __("<ul><li>Choose the specific day when store commissions should be disbursed.</li></ul>", 'multivendorx'),
+					// label: __('Payout Day', 'dc-woocommerce-multi-vendor'),
+					// settingDescription: __("Select the day of the week to release store commissions:", 'dc-woocommerce-multi-vendor'),
+					// desc: __("<ul><li>Choose the specific day when store commissions should be disbursed.</li></ul>", 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							key: 'monday',
-							label: __('Monday', 'multivendorx'),
+							label: __('Monday', 'dc-woocommerce-multi-vendor'),
 							value: 'monday',
 						},
 						{
 							key: 'tuesday',
-							label: __('Tuesday', 'multivendorx'),
+							label: __('Tuesday', 'dc-woocommerce-multi-vendor'),
 							value: 'tuesday',
 						},
 						{
 							key: 'wednesday',
-							label: __('Wednesday', 'multivendorx'),
+							label: __('Wednesday', 'dc-woocommerce-multi-vendor'),
 							value: 'wednesday',
 						},
 						{
 							key: 'thursday',
-							label: __('Thursday', 'multivendorx'),
+							label: __('Thursday', 'dc-woocommerce-multi-vendor'),
 							value: 'thursday',
 						},
 						{
 							key: 'friday',
-							label: __('Friday', 'multivendorx'),
+							label: __('Friday', 'dc-woocommerce-multi-vendor'),
 							value: 'friday',
 						},
 						{
 							key: 'saturday',
-							label: __('Saturday', 'multivendorx'),
+							label: __('Saturday', 'dc-woocommerce-multi-vendor'),
 							value: 'saturday',
 						},
 						{
 							key: 'sunday',
-							label: __('Sunday', 'multivendorx'),
+							label: __('Sunday', 'dc-woocommerce-multi-vendor'),
 							value: 'sunday',
 						},
 					],
@@ -301,11 +301,11 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('at', 'multivendorx'),
+						preText: __('at', 'dc-woocommerce-multi-vendor'),
 					},
 					type: 'time',
-					// label: __('Store Opening Time', 'multivendorx'),
-					// description: __('Select the time your store opens.', 'multivendorx'),
+					// label: __('Store Opening Time', 'dc-woocommerce-multi-vendor'),
+					// description: __('Select the time your store opens.', 'dc-woocommerce-multi-vendor'),
 				},
 			],
 			dependent: {
@@ -318,7 +318,7 @@ export default {
 		{
 			key: 'disbursement_monthly', // main key for monthly nested
 			type: 'nested',
-			label: __('Monthly disbursement', 'multivendorx'), // main label
+			label: __('Monthly disbursement', 'dc-woocommerce-multi-vendor'), // main label
 			single: true,
 			desc: __(
 				'Date of the month: (defaults to last day if shorter month)<br>Once per month: Set the day of the month and time for store commissions payout.',
@@ -330,7 +330,7 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('On', 'multivendorx'),
+						preText: __('On', 'dc-woocommerce-multi-vendor'),
 					},
 					type: 'number',
 					size: 8,
@@ -340,7 +340,7 @@ export default {
 							value: 'payouts_every_month',
 						},
 					],
-					postText: __('day', 'multivendorx'),
+					postText: __('day', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					key: 'monthly_payout_time', // time of day
@@ -348,7 +348,7 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('at', 'multivendorx'),
+						preText: __('at', 'dc-woocommerce-multi-vendor'),
 					},
 					description: __(
 						'Select the time of day your monthly payout should occur.',
@@ -367,13 +367,13 @@ export default {
 		{
 			key: 'daily_payout_time', // unique key for daily payout time
 			type: 'time', // links to TimeSelect component
-			label: __('Daily payout time', 'multivendorx'),
+			label: __('Daily payout time', 'dc-woocommerce-multi-vendor'),
 			beforeElement: {
 				type: 'preposttext',
 				textType: 'pre',
-				preText: __('At', 'multivendorx'),
+				preText: __('At', 'dc-woocommerce-multi-vendor'),
 			},
-			description: __('Once per day<br/>Run payouts at:', 'multivendorx'),
+			description: __('Once per day<br/>Run payouts at:', 'dc-woocommerce-multi-vendor'),
 			defaultValue: '09:00', // optional: default payout time
 			dependent: {
 				key: 'payment_schedules', // only show if payment schedule is daily
@@ -386,7 +386,7 @@ export default {
 		{
 			key: 'disbursement_weekly', // main key for weekly nested
 			type: 'nested',
-			label: __('Weekly disbursement', 'multivendorx'), // main label
+			label: __('Weekly disbursement', 'dc-woocommerce-multi-vendor'), // main label
 			single: true,
 			desc: __(
 				'Once per week: Select the day and time of the week for store commissions payout.',
@@ -399,7 +399,7 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('On', 'multivendorx'),
+						preText: __('On', 'dc-woocommerce-multi-vendor'),
 					},
 					description: __(
 						'Select the day of the week for payouts:',
@@ -408,37 +408,37 @@ export default {
 					options: [
 						{
 							key: 'sunday',
-							label: __('Sunday', 'multivendorx'),
+							label: __('Sunday', 'dc-woocommerce-multi-vendor'),
 							value: 'sunday',
 						},
 						{
 							key: 'monday',
-							label: __('Monday', 'multivendorx'),
+							label: __('Monday', 'dc-woocommerce-multi-vendor'),
 							value: 'monday',
 						},
 						{
 							key: 'tuesday',
-							label: __('Tuesday', 'multivendorx'),
+							label: __('Tuesday', 'dc-woocommerce-multi-vendor'),
 							value: 'tuesday',
 						},
 						{
 							key: 'wednesday',
-							label: __('Wednesday', 'multivendorx'),
+							label: __('Wednesday', 'dc-woocommerce-multi-vendor'),
 							value: 'wednesday',
 						},
 						{
 							key: 'thursday',
-							label: __('Thursday', 'multivendorx'),
+							label: __('Thursday', 'dc-woocommerce-multi-vendor'),
 							value: 'thursday',
 						},
 						{
 							key: 'friday',
-							label: __('Friday', 'multivendorx'),
+							label: __('Friday', 'dc-woocommerce-multi-vendor'),
 							value: 'friday',
 						},
 						{
 							key: 'saturday',
-							label: __('Saturday', 'multivendorx'),
+							label: __('Saturday', 'dc-woocommerce-multi-vendor'),
 							value: 'saturday',
 						},
 					],
@@ -449,7 +449,7 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('at', 'multivendorx'),
+						preText: __('at', 'dc-woocommerce-multi-vendor'),
 					},
 					description: __(
 						'Select the time of day for weekly payouts.',
@@ -468,7 +468,7 @@ export default {
 			key: 'section_withdrawal_rules_limits',
 			type: 'section',
 			icon: 'withdraw',
-			title: __('Withdrawal Rules & Limits', 'multivendorx'),
+			title: __('Withdrawal Rules & Limits', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How stores ask for their money, and what each withdrawal costs.',
 				'multivendorx'
@@ -477,7 +477,7 @@ export default {
 		{
 			key: 'withdraw_type',
 			type: 'choice-toggle',
-			label: __('Withdrawal request approval', 'multivendorx'),
+			label: __('Withdrawal request approval', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Control how withdrawl requests are handled when stores initiate withdrawals manually.',
 				'multivendorx'
@@ -490,17 +490,17 @@ export default {
 			options: [
 				{
 					key: 'automatic',
-					label: __('Automatic', 'multivendorx'),
+					label: __('Automatic', 'dc-woocommerce-multi-vendor'),
 					value: 'automatic',
 				},
 				{
 					key: 'manual',
-					label: __('Manual', 'multivendorx'),
+					label: __('Manual', 'dc-woocommerce-multi-vendor'),
 					value: 'manual',
 				},
 				{
 					key: 'disable',
-					label: __('Block withdrawal', 'multivendorx'),
+					label: __('Block withdrawal', 'dc-woocommerce-multi-vendor'),
 					value: 'disable',
 				},
 			],
@@ -508,7 +508,7 @@ export default {
 		{
 			key: 'withdrawals_fees',
 			type: 'nested',
-			label: __('Free withdrawals and fees', 'multivendorx'),
+			label: __('Free withdrawals and fees', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			settingDescription: __(
 				'Define how many withdrawal requests a store can make without incurring additional fees. After the free limit is reached, a small service fee can be applied to each subsequent withdrawal to discourage frequent small payouts.',
@@ -532,7 +532,7 @@ export default {
 					beforeElement: {
 						type: 'preposttext',
 						textType: 'pre',
-						preText: __('Stores get', 'multivendorx'),
+						preText: __('Stores get', 'dc-woocommerce-multi-vendor'),
 					},
 					afterElement: {
 						type: 'preposttext',
@@ -551,14 +551,14 @@ export default {
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
-						postText: __('+', 'multivendorx'),
+						postText: __('+', 'dc-woocommerce-multi-vendor'),
 					},
 				},
 				{
 					key: 'withdrawal_percentage', // updated key
 					type: 'number',
 					size: 8,
-					postText: __('%', 'multivendorx'),
+					postText: __('%', 'dc-woocommerce-multi-vendor'),
 				},
 			],
 		},

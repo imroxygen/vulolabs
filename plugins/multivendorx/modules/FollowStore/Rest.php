@@ -104,7 +104,7 @@ class Rest extends \WP_REST_Controller {
 
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             MultiVendorX()->logger->log( $error );
             return $error;
@@ -126,7 +126,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this store\'s followers.', 'multivendorx' ),
+                    __( 'You are not allowed to view this store\'s followers.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -188,7 +188,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -204,7 +204,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -223,7 +223,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $store_id ) {
                 return new \WP_Error(
                     'invalid_store',
-                    __( 'Invalid store ID', 'multivendorx' ),
+                    __( 'Invalid store ID', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -249,7 +249,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -265,7 +265,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -283,7 +283,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! $store_id || ! $user_id ) {
                 return new \WP_Error(
                     'invalid_data',
-                    __( 'Invalid data.', 'multivendorx' ),
+                    __( 'Invalid data.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 400 )
                 );
             }
@@ -361,7 +361,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }

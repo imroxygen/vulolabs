@@ -8,7 +8,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'license',
 	priority: 15,
-	headerTitle: __('License', 'multivendorx'),
+	headerTitle: __('License', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Activate MultiVendorX Pro on this site with your license key.',
 		'multivendorx'

@@ -74,7 +74,7 @@ const SpmvProducts: React.FC = () => {
 		}
 
 		const payload = {
-			name: __('Auto Draft', 'multivendorx'),
+			name: __('Auto Draft', 'dc-woocommerce-multi-vendor'),
 			status: 'draft',
 			meta_data: [{ key: '_is_auto_draft', value: true }],
 		};
@@ -141,7 +141,7 @@ const SpmvProducts: React.FC = () => {
 			<div className="product-category-select-wrapper">
 				<div className="header">
 					<div className="title">
-						{__('Add listings to your shop', 'multivendorx')}
+						{__('Add listings to your shop', 'dc-woocommerce-multi-vendor')}
 					</div>
 
 					<div className="search-section-wrapper">
@@ -163,21 +163,21 @@ const SpmvProducts: React.FC = () => {
 
 					<div className="buttons-wrapper center">
 						<div className="desc">
-							{__('Search by', 'multivendorx')}
+							{__('Search by', 'dc-woocommerce-multi-vendor')}
 						</div>
 
 						<span className="admin-badge blue">
-							{__('Name', 'multivendorx')}
+							{__('Name', 'dc-woocommerce-multi-vendor')}
 						</span>
 						<span className="admin-badge pink">
-							{__('UPC', 'multivendorx')}
+							{__('UPC', 'dc-woocommerce-multi-vendor')}
 						</span>
 						<span className="admin-badge teal">
-							{__('ISBN', 'multivendorx')}
+							{__('ISBN', 'dc-woocommerce-multi-vendor')}
 						</span>
 
 						<div className="desc">
-							{__('to locate the right listing.', 'multivendorx')}
+							{__('to locate the right listing.', 'dc-woocommerce-multi-vendor')}
 						</div>
 					</div>
 
@@ -187,7 +187,7 @@ const SpmvProducts: React.FC = () => {
 							'multivendorx'
 						)}{' '}
 						<span onClick={createAutoDraftProduct}>
-							{__('Create New listing', 'multivendorx')}
+							{__('Create New listing', 'dc-woocommerce-multi-vendor')}
 						</span>
 					</div>
 				</div>
@@ -247,7 +247,7 @@ const SpmvProducts: React.FC = () => {
 											}
 										>
 											<i className="adminfont-vendor-form-copy"></i>
-											{__('Copy', 'multivendorx')}
+											{__('Copy', 'dc-woocommerce-multi-vendor')}
 										</div>
 									</div>
 
@@ -255,7 +255,7 @@ const SpmvProducts: React.FC = () => {
 
 									<div className="category">
 										{product.categories?.[0]?.name ||
-											__('No Category', 'multivendorx')}
+											__('No Category', 'dc-woocommerce-multi-vendor')}
 									</div>
 
 									<div className="price">
@@ -269,7 +269,7 @@ const SpmvProducts: React.FC = () => {
 
 					{!isLoading && paginatedProducts.length === 0 && (
 						<ModuleGuardComponent
-							title={__('Not found', 'multivendorx')}
+							title={__('Not found', 'dc-woocommerce-multi-vendor')}
 						/>
 					)}
 				</div>

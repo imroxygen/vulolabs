@@ -353,81 +353,81 @@ registerBlockType('multivendorx/store-banner', {
         return (
             <>
                 <InspectorControls>
-                    <PanelBody title={__('Banner Settings', 'multivendorx')} initialOpen={true}>
+                    <PanelBody title={__('Banner Settings', 'dc-woocommerce-multi-vendor')} initialOpen={true}>
 
                         <SelectControl
-                            label={__('Template', 'multivendorx')}
+                            label={__('Template', 'dc-woocommerce-multi-vendor')}
                             value={template}
                             onChange={handleTemplateChange}
                             options={[
-                                { label: __('Luxe Display', 'multivendorx'), value: 'luxe-display' },
-                                { label: __('Signature View', 'multivendorx'), value: 'signature-view' },
-                                { label: __('Dynamic Showcase', 'multivendorx'), value: 'dynamic-showcase' },
-                                { label: __('Custom', 'multivendorx'), value: 'empty' }
+                                { label: __('Luxe Display', 'dc-woocommerce-multi-vendor'), value: 'luxe-display' },
+                                { label: __('Signature View', 'dc-woocommerce-multi-vendor'), value: 'signature-view' },
+                                { label: __('Dynamic Showcase', 'dc-woocommerce-multi-vendor'), value: 'dynamic-showcase' },
+                                { label: __('Custom', 'dc-woocommerce-multi-vendor'), value: 'empty' }
                             ]}
                         />
 
                         <SelectControl
-                            label={__('Height', 'multivendorx')}
+                            label={__('Height', 'dc-woocommerce-multi-vendor')}
                             value={height}
                             onChange={(value) => setAttributes({ height: value })}
                             options={[
-                                { label: __('Small (18.75rem)', 'multivendorx'), value: '18.75rem' },
-                                { label: __('Medium (25rem)', 'multivendorx'), value: '25rem' },
-                                { label: __('Large (31.25rem)', 'multivendorx'), value: '31.25rem' },
-                                { label: __('Extra Large (37.5rem)', 'multivendorx'), value: '37.5rem' },
-                                { label: __('Auto', 'multivendorx'), value: 'auto' }
+                                { label: __('Small (18.75rem)', 'dc-woocommerce-multi-vendor'), value: '18.75rem' },
+                                { label: __('Medium (25rem)', 'dc-woocommerce-multi-vendor'), value: '25rem' },
+                                { label: __('Large (31.25rem)', 'dc-woocommerce-multi-vendor'), value: '31.25rem' },
+                                { label: __('Extra Large (37.5rem)', 'dc-woocommerce-multi-vendor'), value: '37.5rem' },
+                                { label: __('Auto', 'dc-woocommerce-multi-vendor'), value: 'auto' }
                             ]}
                         />
 
                         <SelectControl
-                            label={__('Min Height', 'multivendorx')}
+                            label={__('Min Height', 'dc-woocommerce-multi-vendor')}
                             value={minHeight}
                             onChange={(value) => setAttributes({ minHeight: value })}
                             options={[
-                                { label: __('Small (12.5rem)', 'multivendorx'), value: '12.5rem' },
-                                { label: __('Medium (18.75rem)', 'multivendorx'), value: '18.75rem' },
-                                { label: __('Large (25rem)', 'multivendorx'), value: '25rem' },
-                                { label: __('Extra Large (31.25rem)', 'multivendorx'), value: '31.25rem' }
+                                { label: __('Small (12.5rem)', 'dc-woocommerce-multi-vendor'), value: '12.5rem' },
+                                { label: __('Medium (18.75rem)', 'dc-woocommerce-multi-vendor'), value: '18.75rem' },
+                                { label: __('Large (25rem)', 'dc-woocommerce-multi-vendor'), value: '25rem' },
+                                { label: __('Extra Large (31.25rem)', 'dc-woocommerce-multi-vendor'), value: '31.25rem' }
                             ]}
                         />
 
                         <SelectControl
-                            label={__('Background Position', 'multivendorx')}
+                            label={__('Background Position', 'dc-woocommerce-multi-vendor')}
                             value={backgroundPosition}
                             onChange={(value) => setAttributes({ backgroundPosition: value })}
                             options={[
-                                { label: __('Center', 'multivendorx'), value: 'center' },
-                                { label: __('Top', 'multivendorx'), value: 'top' },
-                                { label: __('Bottom', 'multivendorx'), value: 'bottom' },
-                                { label: __('Left', 'multivendorx'), value: 'left' },
-                                { label: __('Right', 'multivendorx'), value: 'right' },
-                                { label: __('Top Left', 'multivendorx'), value: 'top left' },
-                                { label: __('Top Right', 'multivendorx'), value: 'top right' },
-                                { label: __('Bottom Left', 'multivendorx'), value: 'bottom left' },
-                                { label: __('Bottom Right', 'multivendorx'), value: 'bottom right' }
+                                { label: __('Center', 'dc-woocommerce-multi-vendor'), value: 'center' },
+                                { label: __('Top', 'dc-woocommerce-multi-vendor'), value: 'top' },
+                                { label: __('Bottom', 'dc-woocommerce-multi-vendor'), value: 'bottom' },
+                                { label: __('Left', 'dc-woocommerce-multi-vendor'), value: 'left' },
+                                { label: __('Right', 'dc-woocommerce-multi-vendor'), value: 'right' },
+                                { label: __('Top Left', 'dc-woocommerce-multi-vendor'), value: 'top left' },
+                                { label: __('Top Right', 'dc-woocommerce-multi-vendor'), value: 'top right' },
+                                { label: __('Bottom Left', 'dc-woocommerce-multi-vendor'), value: 'bottom left' },
+                                { label: __('Bottom Right', 'dc-woocommerce-multi-vendor'), value: 'bottom right' }
                             ]}
                         />
 
                         <SelectControl
-                            label={__('Content Position', 'multivendorx')}
+                            label={__('Content Position', 'dc-woocommerce-multi-vendor')}
                             value={contentPosition}
                             onChange={(value) => setAttributes({ contentPosition: value })}
                             options={[
-                                { label: __('Center Center', 'multivendorx'), value: 'center center' },
-                                { label: __('Center Left', 'multivendorx'), value: 'center flex-start' },
-                                { label: __('Center Right', 'multivendorx'), value: 'center flex-end' },
-                                { label: __('Top Center', 'multivendorx'), value: 'flex-start center' },
-                                { label: __('Top Left', 'multivendorx'), value: 'flex-start flex-start' },
-                                { label: __('Top Right', 'multivendorx'), value: 'flex-start flex-end' },
-                                { label: __('Bottom Center', 'multivendorx'), value: 'flex-end center' },
-                                { label: __('Bottom Left', 'multivendorx'), value: 'flex-end flex-start' },
-                                { label: __('Bottom Right', 'multivendorx'), value: 'flex-end flex-end' }
+                                { label: __('Center Center', 'dc-woocommerce-multi-vendor'), value: 'center center' },
+                                { label: __('Center Left', 'dc-woocommerce-multi-vendor'), value: 'center flex-start' },
+                                { label: __('Center Right', 'dc-woocommerce-multi-vendor'), value: 'center flex-end' },
+                                { label: __('Top Center', 'dc-woocommerce-multi-vendor'), value: 'flex-start center' },
+                                { label: __('Top Left', 'dc-woocommerce-multi-vendor'), value: 'flex-start flex-start' },
+                                { label: __('Top Right', 'dc-woocommerce-multi-vendor'), value: 'flex-start flex-end' },
+                                { label: __('Bottom Center', 'dc-woocommerce-multi-vendor'), value: 'flex-end center' },
+                                { label: __('Bottom Left', 'dc-woocommerce-multi-vendor'), value: 'flex-end flex-start' },
+                                { label: __('Bottom Right', 'dc-woocommerce-multi-vendor'), value: 'flex-end flex-end' }
                             ]}
                         />
 
                         <div style={{ marginTop: '1.25em' }}>
-                            <label>{__('Content Text Color', 'multivendorx')}</label>
+                            <label>{__('Content Text Color', 'dc-woocommerce-multi-vendor')}</label>
                             <ColorPalette
                                 value={contentColor}
                                 onChange={(color) => setAttributes({ contentColor: color })}
@@ -435,7 +435,7 @@ registerBlockType('multivendorx/store-banner', {
                         </div>
 
                         <div style={{ marginTop: '1.25em' }}>
-                            <label>{__('Overlay Color', 'multivendorx')}</label>
+                            <label>{__('Overlay Color', 'dc-woocommerce-multi-vendor')}</label>
                             <ColorPalette
                                 value={overlayColor}
                                 onChange={(color) => setAttributes({ overlayColor: color })}
@@ -443,7 +443,7 @@ registerBlockType('multivendorx/store-banner', {
                         </div>
 
                         <RangeControl
-                            label={__('Overlay Opacity (%)', 'multivendorx')}
+                            label={__('Overlay Opacity (%)', 'dc-woocommerce-multi-vendor')}
                             value={overlayOpacity}
                             onChange={(value) => setAttributes({ overlayOpacity: value })}
                             min={0}

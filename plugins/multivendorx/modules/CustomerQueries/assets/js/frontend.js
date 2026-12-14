@@ -26,7 +26,7 @@ jQuery(document).ready(function ($) {
 
 		$btn
 			.prop('disabled', true)
-			.text(__('Submitting...', 'multivendorx'));
+			.text(__('Submitting...', 'dc-woocommerce-multi-vendor'));
 
 		let question = $(this).data('question');
 
@@ -54,13 +54,13 @@ jQuery(document).ready(function ($) {
 							loadQuestions('');
 							$btn
 								.prop('disabled', false)
-								.text(__('Ask now', 'multivendorx'));
+								.text(__('Ask now', 'dc-woocommerce-multi-vendor'));
 						});
 				} else {
 					alert(res.data.message);
 					$btn
 						.prop('disabled', false)
-						.text(__('Ask now', 'multivendorx'));
+						.text(__('Ask now', 'dc-woocommerce-multi-vendor'));
 				}
 			}
 		);

@@ -30,7 +30,7 @@ class Frontend {
     public function add_knowledgebase_menu( $submenus ) {
         $new_item = array(
             'knowledgebase' => array(
-                'name'     => __( 'Knowledgebase', 'multivendorx' ),
+                'name'     => __( 'Knowledgebase', 'dc-woocommerce-multi-vendor' ),
                 'subtab'   => '',
                 'priority' => 95,
             ),

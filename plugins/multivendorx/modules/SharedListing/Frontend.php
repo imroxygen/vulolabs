@@ -285,7 +285,7 @@ class Frontend {
 
         if ( get_post_meta( $product->get_id(), Utill::POST_META_SETTINGS['shared_listing_id'], true ) ) {
             $tabs['singleproductmultistore'] = array(
-                'title'    => __( 'More Offers', 'multivendorx' ),
+                'title'    => __( 'More Offers', 'dc-woocommerce-multi-vendor' ),
                 'priority' => 50,
                 'callback' => array( $this, 'woocommerce_product_more_offers_tab' ),
             );
@@ -352,7 +352,7 @@ class Frontend {
         global $product;
 
         if ( get_post_meta( $product->get_id(), Utill::POST_META_SETTINGS['shared_listing_id'], true ) ) {
-			echo '<button type="button" class="goto-more-offer-tab single_add_to_cart_button button">' . esc_html__( 'More Stores', 'multivendorx' ) . '</button>';        }
+			echo '<button type="button" class="goto-more-offer-tab single_add_to_cart_button button">' . esc_html__( 'More Stores', 'dc-woocommerce-multi-vendor' ) . '</button>';        }
 	}
 
     /**

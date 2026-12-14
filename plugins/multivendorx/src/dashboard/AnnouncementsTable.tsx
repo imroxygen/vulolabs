@@ -17,7 +17,7 @@ const AnnouncementsTable = (React.FC = () => {
 
 	const headers = {
 		title: {
-			label: __('Title', 'multivendorx'),
+			label: __('Title', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -30,7 +30,7 @@ const AnnouncementsTable = (React.FC = () => {
 		info_icon: 'announcement',
 		info_descriptions: [
 			{
-				label: __('Content', 'multivendorx'),
+				label: __('Content', 'dc-woocommerce-multi-vendor'),
 				icon: 'text',
 				value: truncateText(row.content, 20) || '—',
 			},

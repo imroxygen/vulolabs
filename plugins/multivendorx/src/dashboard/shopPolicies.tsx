@@ -52,8 +52,8 @@ const ShopPolicies = () => {
 		}).then((res) => {
 			if (res.data.success) {
 				NoticeManager.add({
-					title: __('Great!', 'multivendorx'),
-					message: __('Store saved successfully!', 'multivendorx'),
+					title: __('Great!', 'dc-woocommerce-multi-vendor'),
+					message: __('Store saved successfully!', 'dc-woocommerce-multi-vendor'),
 					type: 'success',
 					position: 'float',
 				});
@@ -64,7 +64,7 @@ const ShopPolicies = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Policy', 'multivendorx')}
+				headerTitle={__('Policy', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Manage your store information and preferences',
 					'multivendorx'
@@ -73,10 +73,10 @@ const ShopPolicies = () => {
 
 			<ContainerComponent>
 				<ColumnComponent>
-					<CardComponent title={__('Shipping Policy', 'multivendorx')} titleIcon="shipping" desc="Describe shipping methods, delivery timelines, and shipping costs.">
+					<CardComponent title={__('Shipping Policy', 'dc-woocommerce-multi-vendor')} titleIcon="shipping" desc="Describe shipping methods, delivery timelines, and shipping costs.">
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Title', 'multivendorx')}
+								label={__('Title', 'dc-woocommerce-multi-vendor')}
 								htmlFor="title"
 							>
 								<TextAreaInput
@@ -88,7 +88,7 @@ const ShopPolicies = () => {
 						</FormGroupWrapperComponent>
 					</CardComponent>
 
-					<CardComponent title={__('Refund Policy', 'multivendorx')} titleIcon="store-policy" desc="Outline refund eligibility, conditions, and processing timelines.">
+					<CardComponent title={__('Refund Policy', 'dc-woocommerce-multi-vendor')} titleIcon="store-policy" desc="Outline refund eligibility, conditions, and processing timelines.">
 						<FormGroupWrapperComponent>
 							<TextAreaInput
 								name="refund_policy"

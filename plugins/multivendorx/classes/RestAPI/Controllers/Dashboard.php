@@ -109,46 +109,46 @@ class Dashboard extends \WP_REST_Controller {
         // Default endpoints.
         $all_endpoints = array(
             'dashboard'     => array(
-                'name'       => __( 'Dashboard', 'multivendorx' ),
+                'name'       => __( 'Dashboard', 'dc-woocommerce-multi-vendor' ),
                 'icon'       => 'module',
                 'slug'       => '',
                 'submenu'    => array(),
                 'capability' => array( 'create_stores', 'manage_store_settings' ),
             ),
             'products'      => array(
-                'name'       => __( 'Products', 'multivendorx' ),
+                'name'       => __( 'Products', 'dc-woocommerce-multi-vendor' ),
                 'slug'       => 'products',
                 'icon'       => 'single-product',
                 'submenu'    => array(),
                 'capability' => array( 'read_products', 'add_products', 'publish_products', 'edit_published_products', 'upload_files' ),
             ),
             'coupons'       => array(
-                'name'       => __( 'Coupons', 'multivendorx' ),
+                'name'       => __( 'Coupons', 'dc-woocommerce-multi-vendor' ),
                 'slug'       => 'coupons',
                 'icon'       => 'coupon',
                 'capability' => array( 'read_shop_coupons', 'add_shop_coupons', 'publish_coupons' ),
             ),
             'sales'         => array(
-                'name'       => __( 'Sales', 'multivendorx' ),
+                'name'       => __( 'Sales', 'dc-woocommerce-multi-vendor' ),
                 'slug'       => 'sales',
                 'icon'       => 'sales',
                 'submenu'    => array(
                     array(
                         'key'        => 'orders',
-                        'name'       => __( 'Orders', 'multivendorx' ),
+                        'name'       => __( 'Orders', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'orders',
                         'capability' => array( 'view_shop_orders', 'edit_shop_orders', 'delete_shop_orders', 'add_shop_orders_note' ),
                     ),
                     array(
                         'key'        => 'refund',
-                        'name'       => __( 'Refund', 'multivendorx' ),
+                        'name'       => __( 'Refund', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'refund',
                         'capability' => array( 'view_shop_orders', 'edit_shop_orders' ),
                         'module'     => array( 'marketplace-refund' ),
                     ),
                     array(
                         'key'        => 'commissions',
-                        'name'       => __( 'Commissions', 'multivendorx' ),
+                        'name'       => __( 'Commissions', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'commissions',
                         'capability' => array( 'view_commission_history' ),
                     ),
@@ -157,19 +157,19 @@ class Dashboard extends \WP_REST_Controller {
 
             ),
             'wallet'        => array(
-                'name'       => __( 'Wallet', 'multivendorx' ),
+                'name'       => __( 'Wallet', 'dc-woocommerce-multi-vendor' ),
                 'icon'       => 'wallet',
                 'slug'       => 'wallet',
                 'submenu'    => array(
                     array(
                         'key'        => 'transactions',
-                        'name'       => __( 'Transactions', 'multivendorx' ),
+                        'name'       => __( 'Transactions', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'transactions',
                         'capability' => array( 'read_shop_earning', 'view_transactions' ),
                     ),
                     array(
                         'key'        => 'withdrawals',
-                        'name'       => __( 'Withdrawals', 'multivendorx' ),
+                        'name'       => __( 'Withdrawals', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'withdrawals',
                         'capability' => array( 'read_shop_earning', 'edit_withdrawl_request' ),
                     ),
@@ -178,34 +178,34 @@ class Dashboard extends \WP_REST_Controller {
             ),
 
             'store_support' => array(
-                'name'    => __( 'Store Support', 'multivendorx' ),
+                'name'    => __( 'Store Support', 'dc-woocommerce-multi-vendor' ),
                 'icon'    => 'customer-service',
                 'slug'    => 'store-support',
                 'submenu' => array(
                     array(
                         'key'        => 'support-tickets',
-                        'name'       => __( 'Support Tickets', 'multivendorx' ),
+                        'name'       => __( 'Support Tickets', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'support-tickets',
                         'capability' => array( 'view_support_tickets', 'reply_support_tickets' ),
                         'module'     => array( 'store-support' ),
                     ),
                     array(
                         'key'        => 'customer-questions',
-                        'name'       => __( 'Product Questions', 'multivendorx' ),
+                        'name'       => __( 'Product Questions', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'customer-questions',
                         'capability' => array( 'view_customer_questions', 'reply_customer_questions','store_support' ),
                         'module'     => array( 'customer-queries' ),
                     ),
                     array(
                         'key'        => 'store-followers',
-                        'name'       => __( 'Followers', 'multivendorx' ),
+                        'name'       => __( 'Followers', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'store-followers',
                         'capability' => array( 'view_store_followers','store_support' ),
                         'module'     => array( 'follow-store' ),
                     ),
                     array(
                         'key'        => 'store-review',
-                        'name'       => __( 'Customer Reviews', 'multivendorx' ),
+                        'name'       => __( 'Customer Reviews', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'store-review',
                         'capability' => array( 'view_store_reviews', 'reply_store_reviews','store_support' ),
                         'module'     => array( 'store-review' ),
@@ -213,20 +213,20 @@ class Dashboard extends \WP_REST_Controller {
                 ),
             ),
             'resources'     => array(
-                'name'       => __( 'Resources', 'multivendorx' ),
+                'name'       => __( 'Resources', 'dc-woocommerce-multi-vendor' ),
                 'icon'       => 'resources',
                 'slug'       => 'resources',
                 'submenu'    => array(
                     array(
                         'key'        => 'documentation',
-                        'name'       => __( 'Documentation', 'multivendorx' ),
+                        'name'       => __( 'Documentation', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'documentation',
                         'capability' => array( 'view_documentation' ),
                         'module'     => array( 'knowledgebase' ),
                     ),
                     array(
                         'key'        => 'tools',
-                        'name'       => __( 'Tools', 'multivendorx' ),
+                        'name'       => __( 'Tools', 'dc-woocommerce-multi-vendor' ),
                         'slug'       => 'tools',
                         'capability' => array( 'access_tools' ),
                     ),
@@ -234,7 +234,7 @@ class Dashboard extends \WP_REST_Controller {
                 'capability' => array( 'view_documentation' ),
             ),
             'settings'      => array(
-                'name'       => __( 'Settings', 'multivendorx' ),
+                'name'       => __( 'Settings', 'dc-woocommerce-multi-vendor' ),
                 'slug'       => 'settings',
                 'icon'       => 'setting',
                 'capability' => array( 'manage_store_settings' ),

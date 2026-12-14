@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'developer-tools',
 	priority: 3,
-	headerTitle: __('Developer Tools', 'multivendorx'),
+	headerTitle: __('Developer Tools', 'dc-woocommerce-multi-vendor'),
 	tabTitle: 'Dashboard Caching',
 	headerDescription: __(
 		'Site errors and events are logged for easy troubleshooting.',
@@ -18,7 +18,7 @@ export default {
 			key: 'section',
 			type: 'section',
 			icon: 'database',
-			title: __('Cache & Database Tools', 'multivendorx'),
+			title: __('Cache & Database Tools', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Clear cached data and reset stored statistics.',
 				'multivendorx'
@@ -27,8 +27,8 @@ export default {
 		{
 			key: 'transients',
 			type: 'button',
-			name: __('Clear Transients', 'multivendorx'),
-			label: __('Dashbaord transients', 'multivendorx'),
+			name: __('Clear Transients', 'dc-woocommerce-multi-vendor'),
+			label: __('Dashbaord transients', 'dc-woocommerce-multi-vendor'),
 			position: 'left',
 			color: 'red',
 			desc: __(
@@ -42,8 +42,8 @@ export default {
 			key: 'visitor',
 			type: 'button',
 			position: 'left',
-			name: __('Reset Database', 'multivendorx'),
-			label: __('Reset visitors stats table', 'multivendorx'),
+			name: __('Reset Database', 'dc-woocommerce-multi-vendor'),
+			label: __('Reset visitors stats table', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Clear all the table data of MultivendorX visitors stats.',
 				'multivendorx'
@@ -55,7 +55,7 @@ export default {
 			key: 'separator_content_maintenance_tools',
 			type: 'section',
 			icon: 'tools',
-			title: __('Maintenance Tools', 'multivendorx'),
+			title: __('Maintenance Tools', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Recreate the MultiVendorX pages and turn on detailed logging.',
 				'multivendorx'
@@ -65,8 +65,8 @@ export default {
 			key: 'default_pages',
 			type: 'button',
 			position: 'left',
-			name: __('Create Default MultiVendorX Page', 'multivendorx'),
-			label: __('MultiVendorX page', 'multivendorx'),
+			name: __('Create Default MultiVendorX Page', 'dc-woocommerce-multi-vendor'),
+			label: __('MultiVendorX page', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'This tool will install all the missing MultiVendorX pages. Pages already defined and set up will not be replaced.',
 				'multivendorx'
@@ -94,7 +94,7 @@ export default {
 			key: 'separator_content_version_control',
 			type: 'section',
 			icon: 'version-control',
-			title: __('Version Control', 'multivendorx'),
+			title: __('Version Control', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Go back to an earlier MultiVendorX version if an update causes trouble.',
 				'multivendorx'
@@ -103,7 +103,7 @@ export default {
 		{
 			key: 'store_registration_page',
 			type: 'select',
-			label: __('Rollback version', 'multivendorx'),
+			label: __('Rollback version', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose the previous MultiVendorX version you want to switch to.<br>Use this option if you are facing issues after an update and need to restore an earlier version.',
 				'multivendorx'
@@ -113,36 +113,17 @@ export default {
 			options: [
 				{
 					key: 'kilometers',
-					label: __('5.0.0', 'multivendorx'),
+					label: __('5.0.0', 'dc-woocommerce-multi-vendor'),
 					value: 'kilometers',
 				},
 			],
-		},
-		{
-			key: 'separator_content_store_dashboard_styling',
-			type: 'section',
-			icon: 'css',
-			title: __('Store dashboard styling', 'multivendorx'),
-			desc: __(
-				'Add your own CSS to change how the store dashboard looks.',
-				'multivendorx'
-			),
-		},
-		{
-			key: 'custom_css_product_page',
-			type: 'textarea',
-			desc: __(
-				'Add additional styling CSS to customize the store dashboard’s layoutand and adjust how it looks for sellers.',
-				'multivendorx'
-			),
-			label: __('Store dashboard custom CSS', 'multivendorx'),
 		},
 		{
 			key: 'separator_content_notification_events_handling',
 			type: 'section',
 			icon: 'notification',
 			wrapperClass: 'danger',
-			title: __('Notification Events Handling', 'multivendorx'),
+			title: __('Notification Events Handling', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How long notifications are kept, and which of their fields stores can change.',
 				'multivendorx'
@@ -152,18 +133,18 @@ export default {
 			key: 'clear_notifications',
 			type: 'number',
 			wrapperClass: 'red-text',
-			label: __('Notification storage period', 'multivendorx'),
+			label: __('Notification storage period', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'<ul>MultiVendorX stores system notifications for both admins and stores.<br>By default, notifications are saved for 180 days. Only notifications within this period are retained; older notifications are automatically deleted.<br>You can set a custom retention period, which will override the default.',
 				'multivendorx'
 			),
 			size: 7,
-			postText: __('days', 'multivendorx'),
+			postText: __('days', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'sync_notifications',
 			type: 'choice-toggle',
-			label: __('Notification events rules', 'multivendorx'),
+			label: __('Notification events rules', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'MultiVendorX includes predefined notification events by default. Additional notification events added via custom code are not listed automatically. Select a synchronization rules below to define how notifications are synced, then click Sync.<ul>\
                         <li><strong>Restore default</strong> - Clears all existing events and inserts the full default event list.<br></li>\
@@ -174,12 +155,12 @@ export default {
 			options: [
 				{
 					key: 'sync_only_new_entry',
-					label: __('Restore Default', 'multivendorx'),
+					label: __('Restore Default', 'dc-woocommerce-multi-vendor'),
 					value: 'sync_only_new_entry',
 				},
 				{
 					key: 'sync_existing_entry',
-					label: __('Overwrite and Update', 'multivendorx'),
+					label: __('Overwrite and Update', 'dc-woocommerce-multi-vendor'),
 					value: 'sync_existing_entry',
 				},
 			],
@@ -187,12 +168,12 @@ export default {
 		{
 			key: 'override_existing_fields',
 			type: 'checkbox',
-			label: __('Fields available for override', 'multivendorx'),
+			label: __('Fields available for override', 'dc-woocommerce-multi-vendor'),
 
 			options: [
 				{
 					key: 'override_notifiers',
-					label: __('Recipients', 'multivendorx'),
+					label: __('Recipients', 'dc-woocommerce-multi-vendor'),
 					value: 'override_notifiers',
 					desc: __(
 						'Sync the assigned recipients for the notification. Options: Store, Admin.',
@@ -201,7 +182,7 @@ export default {
 				},
 				{
 					key: 'override_custom',
-					label: __('Additional Emails', 'multivendorx'),
+					label: __('Additional Emails', 'dc-woocommerce-multi-vendor'),
 					value: 'override_custom',
 					desc: __(
 						'any additional email addresses added to the notification.',
@@ -210,13 +191,13 @@ export default {
 				},
 				{
 					key: 'override_email_content',
-					label: __('Email Content', 'multivendorx'),
+					label: __('Email Content', 'dc-woocommerce-multi-vendor'),
 					value: 'override_email_content',
-					desc: __('Subject and body of the email.', 'multivendorx'),
+					desc: __('Subject and body of the email.', 'dc-woocommerce-multi-vendor'),
 				},
 				{
 					key: 'override_sms_content',
-					label: __('SMS Content', 'multivendorx'),
+					label: __('SMS Content', 'dc-woocommerce-multi-vendor'),
 					value: 'override_sms_content',
 					desc: __(
 						'Text message content sent via SMS.',
@@ -225,7 +206,7 @@ export default {
 				},
 				{
 					key: 'override_system_content',
-					label: __('System Content', 'multivendorx'),
+					label: __('System Content', 'dc-woocommerce-multi-vendor'),
 					value: 'override_system_content',
 					desc: __(
 						'Notification message displayed in the system.',
@@ -245,7 +226,7 @@ export default {
 			type: 'button',
 			position: 'left',
 			label: ' ',
-			name: __('Sync Now', 'multivendorx'),
+			name: __('Sync Now', 'dc-woocommerce-multi-vendor'),
 			apilink: 'notifications',
 			method: 'POST',
 			dependent: {

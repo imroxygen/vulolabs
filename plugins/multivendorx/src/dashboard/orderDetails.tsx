@@ -140,7 +140,7 @@ const OrderDetails: React.FC = () => {
 	// 		!refundDetails.refundAmount ||
 	// 		Number(refundDetails.refundAmount) <= 0
 	// 	) {
-	// 		setRefundError(__('Invalid refund amount', 'multivendorx'));
+	// 		setRefundError(__('Invalid refund amount', 'dc-woocommerce-multi-vendor'));
 	// 		return;
 	// 	}
 
@@ -169,7 +169,7 @@ const OrderDetails: React.FC = () => {
 	// 		.catch((err) => {
 	// 			const message =
 	// 				err?.response?.data?.message ||
-	// 				__('Refund failed. Please try again.', 'multivendorx');
+	// 				__('Refund failed. Please try again.', 'dc-woocommerce-multi-vendor');
 
 	// 			setRefundError(message);
 	// 		})
@@ -284,11 +284,11 @@ const OrderDetails: React.FC = () => {
 
 		// Add order note.
 		const noteContent = `
-			${__('Shipment Details:', 'multivendorx')}
-			${__('Provider:', 'multivendorx')} ${shipmentData.provider}
-			${__('Date:', 'multivendorx')} ${shipmentData.tracking_date}
-			${__('Tracking URL:', 'multivendorx')} ${shipmentData.tracking_url}
-			${__('Tracking ID:', 'multivendorx')} ${shipmentData.tracking_id}
+			${__('Shipment Details:', 'dc-woocommerce-multi-vendor')}
+			${__('Provider:', 'dc-woocommerce-multi-vendor')} ${shipmentData.provider}
+			${__('Date:', 'dc-woocommerce-multi-vendor')} ${shipmentData.tracking_date}
+			${__('Tracking URL:', 'dc-woocommerce-multi-vendor')} ${shipmentData.tracking_url}
+			${__('Tracking ID:', 'dc-woocommerce-multi-vendor')} ${shipmentData.tracking_id}
 		`;
 
 		await sendApiResponse(
@@ -381,7 +381,7 @@ const OrderDetails: React.FC = () => {
 	// Table headers configuration
 	const tableHeaders = {
 		item: {
-			label: __('Item', 'multivendorx'),
+			label: __('Item', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'line_item') {
 					return (
@@ -430,7 +430,7 @@ const OrderDetails: React.FC = () => {
 			},
 		},
 		cost: {
-			label: __('Cost', 'multivendorx'),
+			label: __('Cost', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'line_item') {
 					return formatCurrency(row.price);
@@ -439,7 +439,7 @@ const OrderDetails: React.FC = () => {
 			},
 		},
 		qty: {
-			label: __('Qty', 'multivendorx'),
+			label: __('Qty', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'line_item') {
 					return (
@@ -471,7 +471,7 @@ const OrderDetails: React.FC = () => {
 			},
 		},
 		total: {
-			label: __('Total', 'multivendorx'),
+			label: __('Total', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'line_item') {
 					return (
@@ -519,7 +519,7 @@ const OrderDetails: React.FC = () => {
 			},
 		},
 		tax: {
-			label: __('Tax', 'multivendorx'),
+			label: __('Tax', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'line_item') {
 					return (
@@ -576,20 +576,20 @@ const OrderDetails: React.FC = () => {
 					message={refundError}
 					type="error"
 					displayPosition="float"
-					title={__('Error!', 'multivendorx')}
+					title={__('Error!', 'dc-woocommerce-multi-vendor')}
 				/>
 			)}
 
 			{!appLocalizer.edit_order_capability ? (
 				<ModuleGuardComponent
-					title={__('No access to view the order', 'multivendorx')}
+					title={__('No access to view the order', 'dc-woocommerce-multi-vendor')}
 				/>
 			) : (
 				<>
 					<NavigatorHeaderComponent
 						headerTitle={
 							<div className="order-view-title">
-								{__('Order #', 'multivendorx')}{' '}
+								{__('Order #', 'dc-woocommerce-multi-vendor')}{' '}
 								{orderData?.number ?? orderId ?? '—'}
 								{!statusSelect && orderData?.status?.trim() && (
 									<div
@@ -620,7 +620,7 @@ const OrderDetails: React.FC = () => {
 						)}
 						buttons={[
 							{
-								label: __('Back to Orders', 'multivendorx'),
+								label: __('Back to Orders', 'dc-woocommerce-multi-vendor'),
 								icon: 'arrow-right',
 								onClick: () =>
 									dashNavigate(navigate, ['orders']),
@@ -640,7 +640,7 @@ const OrderDetails: React.FC = () => {
 								) : (
 									<div>
 										{' '}
-										{__('No items found.', 'multivendorx')}
+										{__('No items found.', 'dc-woocommerce-multi-vendor')}
 									</div>
 								)}
 
@@ -670,7 +670,7 @@ const OrderDetails: React.FC = () => {
 													position="left"
 													buttons={[
 														{
-															text: `${__('Refund', 'multivendorx')} $${refundDetails.refundAmount.toFixed(2)} ${__('manually', 'multivendorx')}`,
+															text: `${__('Refund', 'dc-woocommerce-multi-vendor')} $${refundDetails.refundAmount.toFixed(2)} ${__('manually', 'dc-woocommerce-multi-vendor')}`,
 															color: 'green',
 															onClick:
 																handleRefundSubmit,
@@ -936,7 +936,7 @@ const OrderDetails: React.FC = () => {
 														#{orderData.id}
 													</div>
 													<div className="desc">
-														{__("Order ID", 'multivendorx')}
+														{__("Order ID", 'dc-woocommerce-multi-vendor')}
 													</div>
 												</div>
 												<div className="details">
@@ -946,7 +946,7 @@ const OrderDetails: React.FC = () => {
 														)}
 													</div>
 													<div className="desc">
-														{__("Refund requested", 'multivendorx')}
+														{__("Refund requested", 'dc-woocommerce-multi-vendor')}
 													</div>
 												</div>
 												<div className="details">
@@ -969,7 +969,7 @@ const OrderDetails: React.FC = () => {
 														)}
 													</div>
 													<div className="desc">
-														{__("Requested amount", 'multivendorx')}
+														{__("Requested amount", 'dc-woocommerce-multi-vendor')}
 													</div>
 												</div>
 											</div>
@@ -1008,7 +1008,7 @@ const OrderDetails: React.FC = () => {
 											)?.value.length > 0 && (
 													<div className="refund-images-wrapper">
 														<div className="title">
-															{__("Supporting images", 'multivendorx')}
+															{__("Supporting images", 'dc-woocommerce-multi-vendor')}
 														</div>
 														<div className="images">
 															{orderData.meta_data
@@ -1058,7 +1058,7 @@ const OrderDetails: React.FC = () => {
 											{/* Customer Reason */}
 											<div className="reason additional">
 												<div className="title">
-													{__("Additional details", 'multivendorx')}
+													{__("Additional details", 'dc-woocommerce-multi-vendor')}
 												</div>
 												<div className="desc">
 													{
@@ -1072,7 +1072,7 @@ const OrderDetails: React.FC = () => {
 											</div>
 											<div className="reason red">
 												<div className="title">
-													{__("Customer's Reason", 'multivendorx')}
+													{__("Customer's Reason", 'dc-woocommerce-multi-vendor')}
 												</div>
 												<div className="desc">
 													{
@@ -1438,7 +1438,7 @@ const OrderDetails: React.FC = () => {
 								)}
 
 							<CardComponent
-								title={__('Shipping Tracking', 'multivendorx')}
+								title={__('Shipping Tracking', 'dc-woocommerce-multi-vendor')}
 								titleIcon="shipping"
 								desc="Add shipment details and tracking information to keep customers informed."
 							>
@@ -1466,7 +1466,7 @@ const OrderDetails: React.FC = () => {
 									</FormGroupComponent>
 									<FormGroupComponent
 										cols={6}
-										label={__('Date', 'multivendorx')}
+										label={__('Date', 'dc-woocommerce-multi-vendor')}
 										htmlFor="title"
 									>
 										<TextInput

@@ -51,21 +51,21 @@ class Communications {
 				'source'   => 'multivendorx',
 				'priority' => 100,
 				'content'  => array(
-					'title'       => __( 'Customize Your Registration Forms with VuloForm!', 'multivendorx' ),
-					'description' => __( 'Want more flexibility in your marketplace registration? Install and activate VuloForm to access advanced form fields and create customized seller registration forms that fit your business needs.', 'multivendorx' ),
+					'title'       => __( 'Customize Your Registration Forms with VuloForm!', 'dc-woocommerce-multi-vendor' ),
+					'description' => __( 'Want more flexibility in your marketplace registration? Install and activate VuloForm to access advanced form fields and create customized seller registration forms that fit your business needs.', 'dc-woocommerce-multi-vendor' ),
 				),
 				'actions'  => array_filter(
 					array(
-						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'multivendorx' ) ),
+						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'dc-woocommerce-multi-vendor' ) ),
 						array(
 							'id'    => 'learn_more',
-							'label' => __( 'Learn more', 'multivendorx' ),
+							'label' => __( 'Learn more', 'dc-woocommerce-multi-vendor' ),
 							'type'  => 'url',
 							'url'   => 'https://wordpress.org/plugins/vuloform/',
 						),
 						array(
 							'id'    => 'dismiss',
-							'label' => __( 'Dismiss', 'multivendorx' ),
+							'label' => __( 'Dismiss', 'dc-woocommerce-multi-vendor' ),
 							'type'  => 'dismiss',
 						),
 					)
@@ -93,21 +93,21 @@ class Communications {
 				'source'   => 'multivendorx',
 				'priority' => 100,
 				'content'  => array(
-					'title'       => __( 'Personalize Your Marketplace Emails with VuloMail!', 'multivendorx' ),
-					'description' => __( 'Make your email notifications reflect your brand! Install and activate VuloMail to customize email templates and tailor your marketplace communication to your business needs.', 'multivendorx' ),
+					'title'       => __( 'Personalize Your Marketplace Emails with VuloMail!', 'dc-woocommerce-multi-vendor' ),
+					'description' => __( 'Make your email notifications reflect your brand! Install and activate VuloMail to customize email templates and tailor your marketplace communication to your business needs.', 'dc-woocommerce-multi-vendor' ),
 				),
 				'actions'  => array_filter(
 					array(
-						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'multivendorx' ) ),
+						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'dc-woocommerce-multi-vendor' ) ),
 						array(
 							'id'    => 'learn_more',
-							'label' => __( 'Learn more', 'multivendorx' ),
+							'label' => __( 'Learn more', 'dc-woocommerce-multi-vendor' ),
 							'type'  => 'url',
 							'url'   => 'https://wordpress.org/plugins/vulomail/',
 						),
 						array(
 							'id'    => 'dismiss',
-							'label' => __( 'Dismiss', 'multivendorx' ),
+							'label' => __( 'Dismiss', 'dc-woocommerce-multi-vendor' ),
 							'type'  => 'dismiss',
 						),
 					)
@@ -143,10 +143,10 @@ class Communications {
 				'type'    => 'operational',
 				'source'  => 'multivendorx',
 				'content' => array(
-					'title'       => __( 'MultiVendorX Pro needs an update', 'multivendorx' ),
+					'title'       => __( 'MultiVendorX Pro needs an update', 'dc-woocommerce-multi-vendor' ),
 					'description' => sprintf(
 						/* translators: %s: Minimum required MultiVendorX Pro version. */
-						__( 'This version of MultiVendorX needs MultiVendorX Pro %s or later. Update Pro to keep every feature working.', 'multivendorx' ),
+						__( 'This version of MultiVendorX needs MultiVendorX Pro %s or later. Update Pro to keep every feature working.', 'dc-woocommerce-multi-vendor' ),
 						MULTIVENDORX_REQUIRED_PRO_VERSION
 					),
 					'layout'      => 'inline',
@@ -154,13 +154,13 @@ class Communications {
 				'actions' => array(
 					array(
 						'id'    => 'update',
-						'label' => __( 'Update now', 'multivendorx' ),
+						'label' => __( 'Update now', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'url',
 						'url'   => admin_url( 'plugins.php' ),
 					),
 					array(
 						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'multivendorx' ),
+						'label' => __( 'Dismiss', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'dismiss',
 					),
 				),
@@ -193,7 +193,7 @@ class Communications {
 			return array(
 				'id'    => 'activate_' . $slug,
 				/* translators: %s: Plugin name. */
-				'label' => sprintf( __( 'Activate %s', 'multivendorx' ), $label ),
+				'label' => sprintf( __( 'Activate %s', 'dc-woocommerce-multi-vendor' ), $label ),
 				'type'  => 'url',
 				'url'   => wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . $plugin_file ), 'activate-plugin_' . $plugin_file ),
 			);
@@ -202,7 +202,7 @@ class Communications {
 		return array(
 			'id'    => 'install_' . $slug,
 			/* translators: %s: Plugin name. */
-			'label' => sprintf( __( 'Install %s', 'multivendorx' ), $label ),
+			'label' => sprintf( __( 'Install %s', 'dc-woocommerce-multi-vendor' ), $label ),
 			'type'  => 'url',
 			'url'   => admin_url( 'plugin-install.php?s=' . $slug . '&tab=search&type=term' ),
 		);

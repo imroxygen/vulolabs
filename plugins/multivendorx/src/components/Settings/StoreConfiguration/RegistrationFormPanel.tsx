@@ -15,7 +15,7 @@ import '../../Popup/locked-preview.scss';
 const DefaultRegistrationFields: React.FC = () => (
 	<>
 		<CardComponent
-			title={__('Registration form', 'multivendorx')}
+			title={__('Registration form', 'dc-woocommerce-multi-vendor')}
 			titleIcon="form"
 			desc={__(
 				'Store name and store email are collected by default.',
@@ -34,13 +34,13 @@ const DefaultRegistrationFields: React.FC = () => (
 			<FormGroupWrapperComponent>
 				<FormGroupComponent
 					row
-					label={__('Store name', 'multivendorx')}
+					label={__('Store name', 'dc-woocommerce-multi-vendor')}
 				>
 					<TextInput value="" disabled onChange={() => {}} />
 				</FormGroupComponent>
 				<FormGroupComponent
 					row
-					label={__('Store email', 'multivendorx')}
+					label={__('Store email', 'dc-woocommerce-multi-vendor')}
 				>
 					<TextInput value="" disabled onChange={() => {}} />
 				</FormGroupComponent>
@@ -56,25 +56,25 @@ const DefaultRegistrationFields: React.FC = () => (
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
 							row
-							label={__('Store description', 'multivendorx')}
+							label={__('Store description', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextInput value="" disabled onChange={() => {}} />
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('Phone', 'multivendorx')}
+							label={__('Phone', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextInput value="" disabled onChange={() => {}} />
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('PayPal email', 'multivendorx')}
+							label={__('PayPal email', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextInput value="" disabled onChange={() => {}} />
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('Address', 'multivendorx')}
+							label={__('Address', 'dc-woocommerce-multi-vendor')}
 						>
 							<TextInput value="" disabled onChange={() => {}} />
 						</FormGroupComponent>
@@ -108,7 +108,7 @@ const DefaultRegistrationFields: React.FC = () => (
 											'Activate VuloForm',
 											'multivendorx'
 										)
-									: __('Install VuloForm for free', 'multivendorx')}
+									: __('Install VuloForm for free', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
 								className="mvx-locked-link"
@@ -116,7 +116,7 @@ const DefaultRegistrationFields: React.FC = () => (
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{__('See what it adds', 'multivendorx')}
+								{__('See what it adds', 'dc-woocommerce-multi-vendor')}
 							</a>
 						</div>
 					</div>
@@ -152,14 +152,14 @@ const RegistrationFormPanel: React.FC = () => {
 			formId={appLocalizer.vuloform.form_id}
 			embed={embed}
 			error={error}
-			companionTitle={__('Enable VuloForm', 'multivendorx')}
+			companionTitle={__('Enable VuloForm', 'dc-woocommerce-multi-vendor')}
 			companionDesc={__(
 				'This form is built with VuloForm. Activate the plugin to show it and edit it here.',
 				'multivendorx'
 			)}
-			activateLabel={__('Activate VuloForm', 'multivendorx')}
-			installLabel={__('Install VuloForm for free', 'multivendorx')}
-			editLabel={__('Edit form', 'multivendorx')}
+			activateLabel={__('Activate VuloForm', 'dc-woocommerce-multi-vendor')}
+			installLabel={__('Install VuloForm for free', 'dc-woocommerce-multi-vendor')}
+			editLabel={__('Edit form', 'dc-woocommerce-multi-vendor')}
 			noticeText={sprintf(
 				/* translators: %s: VuloForm link. */
 				__(

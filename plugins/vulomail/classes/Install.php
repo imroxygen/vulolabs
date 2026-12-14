@@ -58,7 +58,6 @@ class Install {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		}
 
-		// No "IF NOT EXISTS": dbDelta would read "IF" as the table name and never diff it.
 		$sql_logs = "CREATE TABLE {$wpdb->prefix}" . Utill::TABLES['log'] . " (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			channel varchar(10) NOT NULL DEFAULT 'email',

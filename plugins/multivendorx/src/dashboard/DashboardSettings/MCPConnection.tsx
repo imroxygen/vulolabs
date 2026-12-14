@@ -82,7 +82,7 @@ const MCPConnection = () => {
 				loadAppPasswords();
 				notify(
 					'success',
-					__('Success', 'multivendorx'),
+					__('Success', 'dc-woocommerce-multi-vendor'),
 					__(
 						'MCP connection generated successfully.',
 						'multivendorx'
@@ -92,7 +92,7 @@ const MCPConnection = () => {
 			.catch(() => {
 				notify(
 					'error',
-					__('Error', 'multivendorx'),
+					__('Error', 'dc-woocommerce-multi-vendor'),
 					__(
 						'Could not create a connection credential.',
 						'multivendorx'
@@ -112,7 +112,7 @@ const MCPConnection = () => {
 				loadAppPasswords();
 				notify(
 					'success',
-					__('Revoked', 'multivendorx'),
+					__('Revoked', 'dc-woocommerce-multi-vendor'),
 					__(
 						'The MCP connection has been revoked.',
 						'multivendorx'
@@ -122,8 +122,8 @@ const MCPConnection = () => {
 			.catch(() => {
 				notify(
 					'error',
-					__('Error', 'multivendorx'),
-					__('Could not revoke this connection.', 'multivendorx')
+					__('Error', 'dc-woocommerce-multi-vendor'),
+					__('Could not revoke this connection.', 'dc-woocommerce-multi-vendor')
 				);
 			});
 	}, [loadAppPasswords]);
@@ -131,18 +131,18 @@ const MCPConnection = () => {
 	const tableHeaders = useMemo(
 		() => ({
 			name: {
-				label: __('Name', 'multivendorx'),
+				label: __('Name', 'dc-woocommerce-multi-vendor'),
 			},
 			created: {
-				label: __('Created', 'multivendorx'),
+				label: __('Created', 'dc-woocommerce-multi-vendor'),
 				render: (row: AppPassword) => formatDate(row.created),
 			},
 			last_used: {
-				label: __('Last used', 'multivendorx'),
+				label: __('Last used', 'dc-woocommerce-multi-vendor'),
 				render: (row: AppPassword) =>
 					row.last_used
 						? formatDate(row.last_used)
-						: __('Never', 'multivendorx'),
+						: __('Never', 'dc-woocommerce-multi-vendor'),
 			},
 			actions: {
 				label: '',
@@ -152,7 +152,7 @@ const MCPConnection = () => {
 						buttons={[
 							{
 								icon: 'trash',
-								text: __('Revoke', 'multivendorx'),
+								text: __('Revoke', 'dc-woocommerce-multi-vendor'),
 								onClick: () => revokeConnection(row.uuid),
 							},
 						]}
@@ -166,7 +166,7 @@ const MCPConnection = () => {
 	return (
 		<>
 			<FormGroupWrapperComponent>
-				<FormGroupComponent label={__('Site URL', 'multivendorx')}>
+				<FormGroupComponent label={__('Site URL', 'dc-woocommerce-multi-vendor')}>
 					<TextInput
 						value={window.location.origin}
 						onChange={noop}
@@ -174,7 +174,7 @@ const MCPConnection = () => {
 					/>
 				</FormGroupComponent>
 
-				<FormGroupComponent label={__('Username', 'multivendorx')}>
+				<FormGroupComponent label={__('Username', 'dc-woocommerce-multi-vendor')}>
 					<TextInput
 						value={getCurrentUsername()}
 						onChange={noop}
@@ -195,7 +195,7 @@ const MCPConnection = () => {
 								'Copy Password',
 								'multivendorx'
 							)}
-							copiedLabel={__('Copied!', 'multivendorx')}
+							copiedLabel={__('Copied!', 'dc-woocommerce-multi-vendor')}
 						/>
 					</FormGroupComponent>
 				)}

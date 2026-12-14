@@ -42,7 +42,7 @@ const RefundedOrderReport: React.FC = () => {
 
 	const headers = {
 		order_title: {
-			label: __('Order', 'multivendorx'),
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -51,12 +51,12 @@ const RefundedOrderReport: React.FC = () => {
 			width: '50%',
 		},
 		amount: {
-			label: __('Refund Amount', 'multivendorx'),
+			label: __('Refund Amount', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'currency',
 		},
 		customer_reason: {
-			label: __('Refund Reason', 'multivendorx'),
+			label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 			valueType: 'text',
 		},
@@ -65,13 +65,13 @@ const RefundedOrderReport: React.FC = () => {
 	// The table folds these fields into one info column, so the CSV
 	// export lists its columns explicitly instead of reusing `headers`.
 	const csvHeaders = {
-		order_id: { label: __('Order', 'multivendorx') },
-		customer_name: { label: __('Customer', 'multivendorx') },
-		store_name: { label: __('Store', 'multivendorx') },
-		amount: { label: __('Refund Amount', 'multivendorx') },
-		customer_reason: { label: __('Refund Reason', 'multivendorx') },
-		status: { label: __('Status', 'multivendorx') },
-		date_created: { label: __('Date', 'multivendorx') },
+		order_id: { label: __('Order', 'dc-woocommerce-multi-vendor') },
+		customer_name: { label: __('Customer', 'dc-woocommerce-multi-vendor') },
+		store_name: { label: __('Store', 'dc-woocommerce-multi-vendor') },
+		amount: { label: __('Refund Amount', 'dc-woocommerce-multi-vendor') },
+		customer_reason: { label: __('Refund Reason', 'dc-woocommerce-multi-vendor') },
+		status: { label: __('Status', 'dc-woocommerce-multi-vendor') },
+		date_created: { label: __('Date', 'dc-woocommerce-multi-vendor') },
 	};
 
 	const infoRows = rows.map((row: any) => ({
@@ -81,7 +81,7 @@ const RefundedOrderReport: React.FC = () => {
 		info_link: getUrl(row.order_id, 'order'),
 		info_descriptions: [
 			{
-				label: __('Store', 'multivendorx'),
+				label: __('Store', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: (
 					<a
@@ -93,7 +93,7 @@ const RefundedOrderReport: React.FC = () => {
 				),
 			},
 			{
-				label: __('Customer', 'multivendorx'),
+				label: __('Customer', 'dc-woocommerce-multi-vendor'),
 				icon: 'person',
 				value: row.customer_name || '—',
 			},
@@ -110,13 +110,13 @@ const RefundedOrderReport: React.FC = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Stores', 'multivendorx'),
+			label: __('Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -145,7 +145,7 @@ const RefundedOrderReport: React.FC = () => {
 
 	const buttonActions = [
 		{
-			label: __('Download CSV', 'multivendorx'),
+			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
 			onClickWithQuery: downloadCSVByQuery,
 		},
@@ -220,11 +220,11 @@ const RefundedOrderReport: React.FC = () => {
 					size: 8,
 					options: [
 						{
-							label: __('Order ID', 'multivendorx'),
+							label: __('Order ID', 'dc-woocommerce-multi-vendor'),
 							value: 'order_id',
 						},
 						{
-							label: __('Customer', 'multivendorx'),
+							label: __('Customer', 'dc-woocommerce-multi-vendor'),
 							value: 'customer',
 						},
 					],

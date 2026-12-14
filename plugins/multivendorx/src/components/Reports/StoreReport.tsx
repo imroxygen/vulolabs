@@ -81,20 +81,20 @@ const StoreReport: React.FC = () => {
 				setOverviewData([
 					{
 						id: 'all',
-						label: __('All Stores', 'multivendorx'),
+						label: __('All Stores', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 						icon: 'storefront blue',
 					},
 					{
 						id: 'active',
-						label: __('Active Stores', 'multivendorx'),
+						label: __('Active Stores', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-active']) || 0,
 						icon: 'store-policy green',
 					},
 					{
 						id: 'pending',
-						label: __('Pending Stores', 'multivendorx'),
+						label: __('Pending Stores', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-pending']) ||
 							0,
@@ -102,7 +102,7 @@ const StoreReport: React.FC = () => {
 					},
 					{
 						id: 'deactivated',
-						label: __('Deactivated Stores', 'multivendorx'),
+						label: __('Deactivated Stores', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(
 								response.headers['x-wp-status-deactivated']
@@ -156,18 +156,18 @@ const StoreReport: React.FC = () => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'active',
-						label: __('Active', 'multivendorx'),
+						label: __('Active', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-active']) || 0,
 					},
 					{
 						value: 'under_review',
-						label: __('Under Review', 'multivendorx'),
+						label: __('Under Review', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(
 								response.headers['x-wp-status-under-review']
@@ -175,14 +175,14 @@ const StoreReport: React.FC = () => {
 					},
 					{
 						value: 'suspended',
-						label: __('Suspended', 'multivendorx'),
+						label: __('Suspended', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-suspended']) ||
 							0,
 					},
 					{
 						value: 'deactivated',
-						label: __('Deactivated', 'multivendorx'),
+						label: __('Deactivated', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(
 								response.headers['x-wp-status-deactivated']
@@ -203,7 +203,7 @@ const StoreReport: React.FC = () => {
 
 	const headers = {
 		store_name: {
-			label: __('Store', 'multivendorx'),
+			label: __('Store', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -212,7 +212,7 @@ const StoreReport: React.FC = () => {
 		},
 		primary_owner: {
 			key: 'primary_owner',
-			label: __('Primary Owner', 'multivendorx'),
+			label: __('Primary Owner', 'dc-woocommerce-multi-vendor'),
 			render: (row) => (
 				<InformationItemComponent
 					title={row.primary_owner?.display_name}
@@ -223,7 +223,7 @@ const StoreReport: React.FC = () => {
 					}}
 					descriptions={[
 						{
-							label: __('Email', 'multivendorx'),
+							label: __('Email', 'dc-woocommerce-multi-vendor'),
 							value: row.primary_owner?.user_email || '—',
 						},
 					]}
@@ -231,23 +231,23 @@ const StoreReport: React.FC = () => {
 			),
 		},
 		commission_summary: {
-			label: __('Commission Summary', 'multivendorx'),
+			label: __('Commission Summary', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				const earningItems = [
 					{
-						title: __('Order Total', 'multivendorx'),
+						title: __('Order Total', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.total_order_amount),
 					},
 					{
-						title: __('Shipping', 'multivendorx'),
+						title: __('Shipping', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.shipping_amount),
 					},
 					{
-						title: __('Tax', 'multivendorx'),
+						title: __('Tax', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.tax_amount),
 					},
 					{
-						title: __('Store Commission', 'multivendorx'),
+						title: __('Store Commission', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.commission_total),
 					},
 				];
@@ -261,7 +261,7 @@ const StoreReport: React.FC = () => {
 			},
 		},
 		admin_earning: {
-			label: __('Admin Earnings', 'multivendorx'),
+			label: __('Admin Earnings', 'dc-woocommerce-multi-vendor'),
 			render: (row) =>
 				formatCurrency(
 					Number(row.commission?.total_order_amount || 0) -
@@ -273,7 +273,7 @@ const StoreReport: React.FC = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -284,12 +284,12 @@ const StoreReport: React.FC = () => {
 		info_icon: 'store-inventory',
 		info_descriptions: [
 			{
-				label: __('Since', 'multivendorx'),
+				label: __('Since', 'dc-woocommerce-multi-vendor'),
 				icon: 'calendar',
 				value: row.date || '—',
 			},
 			{
-				label: __('Contact', 'multivendorx'),
+				label: __('Contact', 'dc-woocommerce-multi-vendor'),
 				icon: 'email',
 				value: row.email || row.primary_owner?.user_email || '—',
 			},
@@ -311,14 +311,14 @@ const StoreReport: React.FC = () => {
 						data={overviewData.map((item) => ({
 							icon: item.icon,
 							number: <Counter value={item.count} />,
-							text: __(item.label, 'multivendorx'),
+							text: __(item.label, 'dc-woocommerce-multi-vendor'),
 						}))}
 						isLoading={isLoading}
 					/>
 				</ColumnComponent>
 				<ColumnComponent grid={7}>
 					<CardComponent
-						title={__('Top revenue generating stores', 'multivendorx')}
+						title={__('Top revenue generating stores', 'dc-woocommerce-multi-vendor')}
 						titleIcon="star"
 						desc="Compare store contributions to total marketplace revenue."
 					>
@@ -353,7 +353,7 @@ const StoreReport: React.FC = () => {
 				</ColumnComponent>
 
 				<CardComponent
-					title={__('Account Overview', 'multivendorx')}
+					title={__('Account Overview', 'dc-woocommerce-multi-vendor')}
 					titleIcon="analytics"
 					desc="Monitor store status, ownership, commissions, and admin earnings at a glance. elit."
 				>

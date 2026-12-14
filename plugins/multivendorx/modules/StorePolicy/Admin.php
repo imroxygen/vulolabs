@@ -37,7 +37,7 @@ class Admin {
      */
     public function add_policy_tab_in_product( $product_data_tabs ) {
 		$product_data_tabs['policy'] = array(
-			'label'  => __( 'Policy', 'multivendorx' ),
+			'label'  => __( 'Policy', 'dc-woocommerce-multi-vendor' ),
 			'target' => 'multivendorx-policy-tab',
 		);
 		return $product_data_tabs;
@@ -59,7 +59,7 @@ class Admin {
                     <?php
                     if ( function_exists( 'wp_editor' ) ) {
 						?>
-                        <label><?php echo esc_html__( 'Cancellation Policy', 'multivendorx' ); ?></label>
+                        <label><?php echo esc_html__( 'Cancellation Policy', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <?php
                         // Show TinyMCE editor.
                         wp_editor(
@@ -76,8 +76,8 @@ class Admin {
                         woocommerce_wp_text_input(
                             array(
                                 'id'          => 'shipping_policy',
-                                'label'       => __( 'Shipping Policy', 'multivendorx' ),
-                                'description' => __( 'Shipping Policy.', 'multivendorx' ),
+                                'label'       => __( 'Shipping Policy', 'dc-woocommerce-multi-vendor' ),
+                                'description' => __( 'Shipping Policy.', 'dc-woocommerce-multi-vendor' ),
                                 'desc_tip'    => true,
                                 'value'       => $shipping_policy ?? '',
                             )
@@ -91,7 +91,7 @@ class Admin {
                     <?php
                     if ( function_exists( 'wp_editor' ) ) {
                         ?>
-                        <label><?php echo esc_html__( 'Refund Policy', 'multivendorx' ); ?></label>
+                        <label><?php echo esc_html__( 'Refund Policy', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <?php
                         // Show TinyMCE editor.
                         wp_editor(
@@ -108,8 +108,8 @@ class Admin {
                         woocommerce_wp_text_input(
                             array(
                                 'id'          => Utill::POST_META_SETTINGS['refund_policy'],
-                                'label'       => __( 'Refund Policy', 'multivendorx' ),
-                                'description' => __( 'Refund Policy.', 'multivendorx' ),
+                                'label'       => __( 'Refund Policy', 'dc-woocommerce-multi-vendor' ),
+                                'description' => __( 'Refund Policy.', 'dc-woocommerce-multi-vendor' ),
                                 'desc_tip'    => true,
                                 'value'       => $refund_policy ?? '',
                             )
@@ -124,7 +124,7 @@ class Admin {
                     <?php
                     if ( function_exists( 'wp_editor' ) ) {
 						?>
-                        <label><?php echo esc_html__( 'Cancellation Policy', 'multivendorx' ); ?></label>
+                        <label><?php echo esc_html__( 'Cancellation Policy', 'dc-woocommerce-multi-vendor' ); ?></label>
                         <?php
                         // Show TinyMCE editor.
                         wp_editor(
@@ -141,8 +141,8 @@ class Admin {
                         woocommerce_wp_text_input(
                             array(
                                 'id'          => 'cancellation_policy',
-                                'label'       => __( 'Cancellation Policy', 'multivendorx' ),
-                                'description' => __( 'Cancellation Policy.', 'multivendorx' ),
+                                'label'       => __( 'Cancellation Policy', 'dc-woocommerce-multi-vendor' ),
+                                'description' => __( 'Cancellation Policy.', 'dc-woocommerce-multi-vendor' ),
                                 'desc_tip'    => true,
                                 'value'       => $cancellation_policy ?? '',
                             )

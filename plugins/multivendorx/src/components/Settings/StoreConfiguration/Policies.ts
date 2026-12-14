@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'policies',
 	priority: 9,
-	headerTitle: __('Policies', 'multivendorx'),
+	headerTitle: __('Policies', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Define and publish the rules and guidelines that apply to your marketplace.',
 		'multivendorx'
@@ -19,7 +19,7 @@ export default {
 				'multivendorx'
 			),
 			usePlainText: false,
-			label: __('Store policy', 'multivendorx'),
+			label: __('Store policy', 'dc-woocommerce-multi-vendor'),
 			moduleEnabled: 'store-policy',
 		},
 		{
@@ -30,7 +30,7 @@ export default {
 				'multivendorx'
 			),
 			usePlainText: false,
-			label: __('Shipping policy', 'multivendorx'),
+			label: __('Shipping policy', 'dc-woocommerce-multi-vendor'),
 			moduleEnabled: 'store-policy',
 		},
 		{
@@ -41,7 +41,7 @@ export default {
 				'multivendorx'
 			),
 			usePlainText: false,
-			label: __('Refund policy', 'multivendorx'),
+			label: __('Refund policy', 'dc-woocommerce-multi-vendor'),
 			moduleEnabled: 'store-policy',
 		},
 		{

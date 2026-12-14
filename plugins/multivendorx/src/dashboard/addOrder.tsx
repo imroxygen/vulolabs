@@ -140,7 +140,7 @@ const AddOrder = () => {
 	}, []);
 
 	const customerOptions = [
-		{ label: __('Choose customer...', 'multivendorx'), value: '' },
+		{ label: __('Choose customer...', 'dc-woocommerce-multi-vendor'), value: '' },
 		...(customers
 			? customers.map((c) => ({
 				label: `${c.first_name} ${c.last_name}`.trim() || c.email,
@@ -248,7 +248,7 @@ const AddOrder = () => {
 	);
 
 	const paymentOptions = [
-		{ label: __('Select Payment Method', 'multivendorx'), value: '' },
+		{ label: __('Select Payment Method', 'dc-woocommerce-multi-vendor'), value: '' },
 		...paymentMethods,
 	];
 
@@ -454,7 +454,7 @@ const AddOrder = () => {
 	// Single table headers that handle both products and shipping
 	const tableHeaders = {
 		item: {
-			label: __('Item', 'multivendorx'),
+			label: __('Item', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'product') {
 					return (
@@ -470,7 +470,7 @@ const AddOrder = () => {
 								<div className="name">{row.name}</div>
 								{row?.sku && (
 									<div className="sku">
-										{__('SKU:', 'multivendorx')} {row.sku}
+										{__('SKU:', 'dc-woocommerce-multi-vendor')} {row.sku}
 									</div>
 								)}
 							</div>
@@ -484,7 +484,7 @@ const AddOrder = () => {
 							</div>
 							<div className="detail">
 								<div className="name">
-									{__('Shipping', 'multivendorx')}
+									{__('Shipping', 'dc-woocommerce-multi-vendor')}
 								</div>
 								<SelectInput
 									name="shipping_method"
@@ -520,7 +520,7 @@ const AddOrder = () => {
 			},
 		},
 		price: {
-			label: __('Price', 'multivendorx'),
+			label: __('Price', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'product') {
 					return formatCurrency(row.price);
@@ -529,7 +529,7 @@ const AddOrder = () => {
 			},
 		},
 		qty: {
-			label: __('Qty', 'multivendorx'),
+			label: __('Qty', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'product') {
 					return (
@@ -552,7 +552,7 @@ const AddOrder = () => {
 			},
 		},
 		total: {
-			label: __('Total', 'multivendorx'),
+			label: __('Total', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				if (row.rowType === 'product') {
 					return formatCurrency(row.price * (row.qty || 1));
@@ -580,17 +580,17 @@ const AddOrder = () => {
 	// Tax headers
 	const taxTableHeaders = {
 		name: {
-			label: __('Rate name', 'multivendorx'),
+			label: __('Rate name', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Select', 'multivendorx'),
+					label: __('Select', 'dc-woocommerce-multi-vendor'),
 					icon: 'check',
 					onClick: (row) => {
 						if (row) {
@@ -607,15 +607,15 @@ const AddOrder = () => {
 		info_icon: 'tax-compliance',
 		info_descriptions: [
 			{
-				label: __('Tax class', 'multivendorx'),
+				label: __('Tax class', 'dc-woocommerce-multi-vendor'),
 				value: row.class || '—',
 			},
 			{
-				label: __('Rate code', 'multivendorx'),
+				label: __('Rate code', 'dc-woocommerce-multi-vendor'),
 				value: row.code || '—',
 			},
 			{
-				label: __('Rate %', 'multivendorx'),
+				label: __('Rate %', 'dc-woocommerce-multi-vendor'),
 				value: row.rate ?? '—',
 			},
 		],
@@ -634,7 +634,7 @@ const AddOrder = () => {
 
 		return (
 			<CardComponent
-				title={__(title, 'multivendorx')}
+				title={__(title, 'dc-woocommerce-multi-vendor')}
 				titleIcon="section"
 				desc="Select or enter the customer's address to ensure the order is delivered to the correct location."
 				iconName={hasCustomer && !isEditMode ? 'edit' : ''}
@@ -643,29 +643,29 @@ const AddOrder = () => {
 				{!hasCustomer && (
 					<span>
 						{type === 'billing'
-							? __('No billing address found', 'multivendorx')
-							: __('Please Select a customer', 'multivendorx')}
+							? __('No billing address found', 'dc-woocommerce-multi-vendor')
+							: __('Please Select a customer', 'dc-woocommerce-multi-vendor')}
 					</span>
 				)}
 
 				{hasCustomer && !isEditMode && (
 					<FormGroupWrapperComponent>
-						<FormGroupComponent row label={__('Address', 'multivendorx')}>
+						<FormGroupComponent row label={__('Address', 'dc-woocommerce-multi-vendor')}>
 							{address.address_1}
 						</FormGroupComponent>
-						<FormGroupComponent row label={__('City', 'multivendorx')}>
+						<FormGroupComponent row label={__('City', 'dc-woocommerce-multi-vendor')}>
 							{address.city}
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('Postcode / ZIP', 'multivendorx')}
+							label={__('Postcode / ZIP', 'dc-woocommerce-multi-vendor')}
 						>
 							{address.postcode}
 						</FormGroupComponent>
-						<FormGroupComponent row label={__('State', 'multivendorx')}>
+						<FormGroupComponent row label={__('State', 'dc-woocommerce-multi-vendor')}>
 							{address.state}
 						</FormGroupComponent>
-						<FormGroupComponent row label={__('Country', 'multivendorx')}>
+						<FormGroupComponent row label={__('Country', 'dc-woocommerce-multi-vendor')}>
 							{address.country}
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
@@ -675,7 +675,7 @@ const AddOrder = () => {
 					<div ref={editRef}>
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
-								label={__('Address', 'multivendorx')}
+								label={__('Address', 'dc-woocommerce-multi-vendor')}
 								htmlFor={`${type}-address`}
 							>
 								<TextInput
@@ -703,7 +703,7 @@ const AddOrder = () => {
 
 							<FormGroupComponent
 								cols={6}
-								label={__('City', 'multivendorx')}
+								label={__('City', 'dc-woocommerce-multi-vendor')}
 								htmlFor={`${type}-city`}
 							>
 								<TextInput
@@ -731,7 +731,7 @@ const AddOrder = () => {
 
 							<FormGroupComponent
 								cols={6}
-								label={__('Postcode / ZIP', 'multivendorx')}
+								label={__('Postcode / ZIP', 'dc-woocommerce-multi-vendor')}
 								htmlFor={`${type}-postcode`}
 							>
 								<TextInput
@@ -759,7 +759,7 @@ const AddOrder = () => {
 
 							<FormGroupComponent
 								cols={6}
-								label={__('Country / Region', 'multivendorx')}
+								label={__('Country / Region', 'dc-woocommerce-multi-vendor')}
 								htmlFor={`${type}-country`}
 							>
 								<SelectInput
@@ -790,7 +790,7 @@ const AddOrder = () => {
 
 							<FormGroupComponent
 								cols={6}
-								label={__('State / County', 'multivendorx')}
+								label={__('State / County', 'dc-woocommerce-multi-vendor')}
 								htmlFor={`${type}-state`}
 							>
 								<SelectInput
@@ -827,14 +827,14 @@ const AddOrder = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Add Order', 'multivendorx')}
+				headerTitle={__('Add Order', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Create a new order manually by adding products, charges, and customer details.',
 					'multivendorx'
 				)}
 				buttons={[
 					{
-						label: __('Create Order', 'multivendorx'),
+						label: __('Create Order', 'dc-woocommerce-multi-vendor'),
 						icon: 'plus',
 						onClick: () => createOrder(),
 					},
@@ -855,14 +855,14 @@ const AddOrder = () => {
 									<div className="total-summary">
 										<div className="row">
 											<span>
-												{__('Subtotal:', 'multivendorx')}
+												{__('Subtotal:', 'dc-woocommerce-multi-vendor')}
 											</span>
 											<span>{formatCurrency(subtotal)}</span>
 										</div>
 
 										<div className="row">
 											<span>
-												{__('Tax:', 'multivendorx')}
+												{__('Tax:', 'dc-woocommerce-multi-vendor')}
 											</span>
 											<span>
 												{formatCurrency(
@@ -876,7 +876,7 @@ const AddOrder = () => {
 
 										<div className="row">
 											<span>
-												{__('Shipping:', 'multivendorx')}
+												{__('Shipping:', 'dc-woocommerce-multi-vendor')}
 											</span>
 											<span>
 												{formatCurrency(totalShipping)}
@@ -885,7 +885,7 @@ const AddOrder = () => {
 
 										<div className="row total">
 											<strong>
-												{__('Grand Total:', 'multivendorx')}
+												{__('Grand Total:', 'dc-woocommerce-multi-vendor')}
 											</strong>
 											<strong>{formatCurrency(grandTotal)}</strong>
 										</div>
@@ -926,7 +926,7 @@ const AddOrder = () => {
 							{showAddProduct && (
 								<FormGroupComponent
 									row
-									label={__('Select Product', 'multivendorx')}
+									label={__('Select Product', 'dc-woocommerce-multi-vendor')}
 								>
 									<SelectInput
 										name="product_select"
@@ -969,7 +969,7 @@ const AddOrder = () => {
 						{showAddTax && (
 							<div className="tax-wrapper">
 								<div className="title">
-									{__('Add tax', 'multivendorx')}
+									{__('Add tax', 'dc-woocommerce-multi-vendor')}
 								</div>
 
 								{taxRates.length > 0 ? (
@@ -1011,11 +1011,11 @@ const AddOrder = () => {
 					</CardComponent>
 				</ColumnComponent>
 				<ColumnComponent grid={4}>
-					<CardComponent title={__('Payment Method', 'multivendorx')} titleIcon="payment" desc="Choose how the order will be paid.">
+					<CardComponent title={__('Payment Method', 'dc-woocommerce-multi-vendor')} titleIcon="payment" desc="Choose how the order will be paid.">
 						<FormGroupWrapperComponent>
 							<FormGroupComponent
 								row
-								label={__('Payment Method', 'multivendorx')}
+								label={__('Payment Method', 'dc-woocommerce-multi-vendor')}
 								htmlFor="payment-method"
 							>
 								<SelectInput
@@ -1034,7 +1034,7 @@ const AddOrder = () => {
 						</FormGroupWrapperComponent>
 					</CardComponent>
 
-					<CardComponent title={__('Customer details', 'multivendorx')} titleIcon="customer-support" desc="Select an existing customer or create a new one.">
+					<CardComponent title={__('Customer details', 'dc-woocommerce-multi-vendor')} titleIcon="customer-support" desc="Select an existing customer or create a new one.">
 						{!selectedCustomer && (
 							<>
 								<FormGroupWrapperComponent>
@@ -1091,7 +1091,7 @@ const AddOrder = () => {
 								title={
 									[selectedCustomer.first_name, selectedCustomer.last_name]
 										.filter(Boolean)
-										.join(' ') || __('Guest Customer', 'multivendorx')
+										.join(' ') || __('Guest Customer', 'dc-woocommerce-multi-vendor')
 								}
 								avatar={{
 									text: selectedCustomer.first_name?.[0] || 'C',
@@ -1133,7 +1133,7 @@ const AddOrder = () => {
 								}
 								badges={[
 									{
-										text: __('Edit', 'multivendorx'),
+										text: __('Edit', 'dc-woocommerce-multi-vendor'),
 										className: 'blue',
 										onClick: () =>
 											setSelectedCustomer(null),
@@ -1144,11 +1144,11 @@ const AddOrder = () => {
 					</CardComponent>
 
 					{showCreateCustomer && !selectedCustomer && (
-						<CardComponent title={__('Create customer', 'multivendorx')} titleIcon="customer-support" desc="Add a new customer to your marketplace.">
+						<CardComponent title={__('Create customer', 'dc-woocommerce-multi-vendor')} titleIcon="customer-support" desc="Add a new customer to your marketplace.">
 							<FormGroupWrapperComponent>
 								<FormGroupComponent
 									cols={6}
-									label={__('First name', 'multivendorx')}
+									label={__('First name', 'dc-woocommerce-multi-vendor')}
 									htmlFor="Select-customer"
 								>
 									<TextInput
@@ -1165,7 +1165,7 @@ const AddOrder = () => {
 
 								<FormGroupComponent
 									cols={6}
-									label={__('Last name', 'multivendorx')}
+									label={__('Last name', 'dc-woocommerce-multi-vendor')}
 									htmlFor="last-name"
 								>
 									<TextInput
@@ -1181,7 +1181,7 @@ const AddOrder = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Email', 'multivendorx')}
+									label={__('Email', 'dc-woocommerce-multi-vendor')}
 									htmlFor="email"
 								>
 									<EmailInput
@@ -1205,7 +1205,7 @@ const AddOrder = () => {
 								</FormGroupComponent>
 
 								<FormGroupComponent
-									label={__('Phone number', 'multivendorx')}
+									label={__('Phone number', 'dc-woocommerce-multi-vendor')}
 									htmlFor="phone-number"
 								>
 									<TextInput
@@ -1225,7 +1225,7 @@ const AddOrder = () => {
 							<ButtonInput
 								buttons={{
 									icon: 'plus',
-									text: __('Create', 'multivendorx'),
+									text: __('Create', 'dc-woocommerce-multi-vendor'),
 									onClick: () => createCustomer(),
 								}}
 							/>
@@ -1250,7 +1250,7 @@ const AddOrder = () => {
 						'billing'
 					)}
 
-					<CardComponent title={__('Order note', 'multivendorx')} titleIcon="order" desc="Add an internal note or special instructions for this order.">
+					<CardComponent title={__('Order note', 'dc-woocommerce-multi-vendor')} titleIcon="order" desc="Add an internal note or special instructions for this order.">
 						<FormGroupComponent>
 							<TextAreaInput
 								name="order_note"

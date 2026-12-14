@@ -86,7 +86,7 @@ const breakdownRow = (
 
 export const salesReport = {
 	id: 'store-registration',
-	name: __('Sales Report', 'multivendorx'),
+	name: __('Sales Report', 'dc-woocommerce-multi-vendor'),
 	previewText: __(
 		'Your weekly sales summary from {siteName}',
 		'multivendorx'
@@ -97,7 +97,7 @@ export const salesReport = {
 			id: 3,
 			type: 'heading',
 			name: 'email-greeting',
-			text: __('Hi {storeName},', 'multivendorx'),
+			text: __('Hi {storeName},', 'dc-woocommerce-multi-vendor'),
 			level: 2,
 			style: {
 				fontSize: 20,
@@ -138,12 +138,12 @@ export const salesReport = {
 				marginRight: 24,
 			},
 			columns: [
-				stat(6, '{totalOrders}', __('Total orders', 'multivendorx')),
-				stat(8, '{totalSales}', __('Total sales', 'multivendorx')),
+				stat(6, '{totalOrders}', __('Total orders', 'dc-woocommerce-multi-vendor')),
+				stat(8, '{totalSales}', __('Total sales', 'dc-woocommerce-multi-vendor')),
 				stat(
 					10,
 					'{storeEarnings}',
-					__('Your earnings', 'multivendorx'),
+					__('Your earnings', 'dc-woocommerce-multi-vendor'),
 					'#2f8a3b'
 				),
 			],
@@ -154,7 +154,7 @@ export const salesReport = {
 			id: 12,
 			type: 'heading',
 			name: 'email-breakdown-title',
-			text: __('Earnings breakdown', 'multivendorx'),
+			text: __('Earnings breakdown', 'dc-woocommerce-multi-vendor'),
 			level: 3,
 			style: {
 				fontSize: 16,
@@ -167,23 +167,23 @@ export const salesReport = {
 		},
 		breakdownRow(
 			13,
-			__('Total sales', 'multivendorx'),
+			__('Total sales', 'dc-woocommerce-multi-vendor'),
 			'{totalSales}'
 		),
 		breakdownRow(
 			16,
-			__('Marketplace commission ({commissionRate})', 'multivendorx'),
+			__('Marketplace commission ({commissionRate})', 'dc-woocommerce-multi-vendor'),
 			'−{commissionAmount}'
 		),
 		breakdownRow(
 			19,
-			__('Total refunds', 'multivendorx'),
+			__('Total refunds', 'dc-woocommerce-multi-vendor'),
 			'−{totalRefunds}',
 			'#d90d0d'
 		),
 		breakdownRow(
 			22,
-			__('Net earnings', 'multivendorx'),
+			__('Net earnings', 'dc-woocommerce-multi-vendor'),
 			'{netEarnings}',
 			'#2f8a3b',
 			true
@@ -217,7 +217,7 @@ export const salesReport = {
 			id: 27,
 			type: 'richtext',
 			name: 'email-signoff',
-			html: __('Best regards,', 'multivendorx'),
+			html: __('Best regards,', 'dc-woocommerce-multi-vendor'),
 			style: {
 				color: '#718096',
 				fontSize: 14,
@@ -230,7 +230,7 @@ export const salesReport = {
 			id: 28,
 			type: 'heading',
 			name: 'email-signature',
-			text: __('The {siteName} Team', 'multivendorx'),
+			text: __('The {siteName} Team', 'dc-woocommerce-multi-vendor'),
 			level: 4,
 			style: {
 				fontSize: 15,

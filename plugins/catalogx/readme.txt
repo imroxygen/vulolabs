@@ -223,6 +223,14 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/user)
 
+== External services ==
+
+= Usage diagnostics (optional) =
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, catalog/enquiry config) with VuloCloud (VuloLabs) to improve CatalogX. No customer enquiry data is collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 == Screenshots ==
 
 1. Catalog Mode in action

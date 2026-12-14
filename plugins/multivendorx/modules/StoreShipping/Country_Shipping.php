@@ -44,7 +44,7 @@ class Country_Shipping extends \WC_Shipping_Method {
             ?? $this->get_option( 'title' );
 
         if ( empty( $this->title ) ) {
-            $this->title = __( 'Shipping Cost', 'multivendorx' );
+            $this->title = __( 'Shipping Cost', 'dc-woocommerce-multi-vendor' );
         }
 
         // Tax setting.
@@ -67,7 +67,7 @@ class Country_Shipping extends \WC_Shipping_Method {
             echo wp_kses_post(
                 sprintf(
                     /* translators: %s: URL to MultiVendorX shipping settings page */
-                    __( 'This shipping method is fully managed in the <a href="%s" target="_blank">MultiVendorX Shipping Settings</a>.', 'multivendorx' ),
+                    __( 'This shipping method is fully managed in the <a href="%s" target="_blank">MultiVendorX Shipping Settings</a>.', 'dc-woocommerce-multi-vendor' ),
                     esc_url( $url )
                 )
             );
@@ -314,7 +314,7 @@ class Country_Shipping extends \WC_Shipping_Method {
             $this->add_rate(
                 array(
                     'id'    => $this->id . ':' . $store_id,
-                    'label' => __( 'Free Shipping', 'multivendorx' ),
+                    'label' => __( 'Free Shipping', 'dc-woocommerce-multi-vendor' ),
                     'cost'  => 0,
                     'taxes' => $tax_rate,
                 )
@@ -337,7 +337,7 @@ class Country_Shipping extends \WC_Shipping_Method {
             $this->add_rate(
                 array(
                     'id'    => 'local_pickup:' . $store_id,
-                    'label' => __( 'Pickup from Store', 'multivendorx' ),
+                    'label' => __( 'Pickup from Store', 'dc-woocommerce-multi-vendor' ),
                     'cost'  => $local_pickup_cost,
                     'taxes' => $tax_rate,
                 )

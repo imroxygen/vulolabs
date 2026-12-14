@@ -84,7 +84,7 @@ class ImportDummyData extends \WP_REST_Controller {
 
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             if ( is_wp_error( $error ) ) {
                 MultiVendorX()->logger->log( $error );
@@ -149,11 +149,15 @@ class ImportDummyData extends \WP_REST_Controller {
             $user = get_user_by( 'login', $username );
 
             if ( $user ) {
-                $user_id = $user->ID;
+                $user_id  = $user->ID;
+                $password = '';
             } else {
+                // Generated per install rather than taken from the bundled dummy-data file -
+                // a shared, bundled password would give every import the same known credentials.
+                $password = wp_generate_password();
                 $userdata = array(
                     'user_login'    => $username,
-                    'user_pass'     => (string) $store->password,
+                    'user_pass'     => $password,
                     'user_email'    => $email,
                     'user_nicename' => (string) $store->nickname,
                     'first_name'    => (string) $store->firstname,
@@ -172,14 +176,14 @@ class ImportDummyData extends \WP_REST_Controller {
             $store_owners[] = array(
                 'id'       => (int) $user_id,
                 'username' => $username,
-                'password' => (string) $store->password,
+                'password' => $password,
                 'email'    => $email,
             );
 
             // Image handling.
             if ( isset( $store->images->image ) ) {
                 foreach ( $store->images->image as $image ) {
-                    $src    = plugins_url( 'multivendorx/' . (string) $image->src );
+                    $src    = MultiVendorX()->plugin_url . (string) $image->src;
                     $upload = wc_rest_upload_image_from_url( esc_url_raw( $src ) );
 
                     if ( is_wp_error( $upload ) ) {
@@ -202,7 +206,7 @@ class ImportDummyData extends \WP_REST_Controller {
             $response_data = array(
 				'success' => true,
 				'data'    => $store_owners,
-				'message' => __( 'Store owners imported successfully.', 'multivendorx' ),
+				'message' => __( 'Store owners imported successfully.', 'dc-woocommerce-multi-vendor' ),
 			);
 
 			$response = rest_ensure_response( $response_data );
@@ -226,7 +230,7 @@ class ImportDummyData extends \WP_REST_Controller {
                 'file_not_found',
                 sprintf(
                     // translators: %s is a comma-separated list of XML filenames being checked.
-                    __( '%s XML file not found.', 'multivendorx' ),
+                    __( '%s XML file not found.', 'dc-woocommerce-multi-vendor' ),
                     ucfirst( str_replace( '_', ' ', $filename ) )
                 ),
                 array( 'status' => 404 )
@@ -239,7 +243,7 @@ class ImportDummyData extends \WP_REST_Controller {
         if ( ! $xml ) {
             return new \WP_Error(
                 'invalid_xml',
-                __( 'Invalid XML structure.', 'multivendorx' ),
+                __( 'Invalid XML structure.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 400 )
             );
         }
@@ -333,7 +337,7 @@ class ImportDummyData extends \WP_REST_Controller {
         $response_data = array(
             'success' => true,
             'data'    => $created_store_ids,
-            'message' => __( 'Stores imported successfully.', 'multivendorx' ),
+            'message' => __( 'Stores imported successfully.', 'dc-woocommerce-multi-vendor' ),
         );
 
         $response = rest_ensure_response( $response_data );
@@ -514,7 +518,7 @@ class ImportDummyData extends \WP_REST_Controller {
         $response_data = array(
             'success' => true,
             'data'    => $created_products,
-            'message' => __( 'Products imported successfully.', 'multivendorx' ),
+            'message' => __( 'Products imported successfully.', 'dc-woocommerce-multi-vendor' ),
         );
 
         $response = rest_ensure_response( $response_data );
@@ -611,7 +615,7 @@ class ImportDummyData extends \WP_REST_Controller {
 
         $response_data = array(
             'success' => true,
-            'message' => __( 'Commissions imported successfully.', 'multivendorx' ),
+            'message' => __( 'Commissions imported successfully.', 'dc-woocommerce-multi-vendor' ),
         );
 
         $response = rest_ensure_response( $response_data );
@@ -715,7 +719,7 @@ class ImportDummyData extends \WP_REST_Controller {
         $response_data = array(
             'success' => true,
             'data'    => $order,
-            'message' => __( 'Orders imported successfully.', 'multivendorx' ),
+            'message' => __( 'Orders imported successfully.', 'dc-woocommerce-multi-vendor' ),
         );
 
         $response = rest_ensure_response( $response_data );
@@ -811,7 +815,7 @@ class ImportDummyData extends \WP_REST_Controller {
         $response_data = array(
             'success' => true,
             'data'    => $comment_id,
-            'message' => __( 'Reviews imported successfully.', 'multivendorx' ),
+            'message' => __( 'Reviews imported successfully.', 'dc-woocommerce-multi-vendor' ),
         );
 
         $response = rest_ensure_response( $response_data );

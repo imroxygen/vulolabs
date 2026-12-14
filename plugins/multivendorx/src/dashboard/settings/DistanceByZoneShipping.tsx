@@ -174,7 +174,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		if (
 			!confirm(
 				/* translators: %s: Shipping method title. */
-				sprintf(__('Are you sure you want to delete "%s"?', 'multivendorx'), method.title)
+				sprintf(__('Are you sure you want to delete "%s"?', 'dc-woocommerce-multi-vendor'), method.title)
 			)
 		) {
 			return;
@@ -196,12 +196,12 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 				fetchZones();
 			} else {
 				/* translators: %s: Shipping method title. */
-				alert(sprintf(__('Failed to delete "%s".', 'multivendorx'), method.title));
+				alert(sprintf(__('Failed to delete "%s".', 'dc-woocommerce-multi-vendor'), method.title));
 			}
 		} catch (err) {
 			console.error('Error deleting shipping method:', err);
 			/* translators: %s: Shipping method title. */
-			alert(sprintf(__('Error deleting "%s".', 'multivendorx'), method.title));
+			alert(sprintf(__('Error deleting "%s".', 'dc-woocommerce-multi-vendor'), method.title));
 		}
 	};
 
@@ -218,23 +218,23 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 
 			if (formData.shippingMethod === 'local_pickup') {
 				shippingData.settings = {
-					title: __('Local Pickup', 'multivendorx'),
+					title: __('Local Pickup', 'dc-woocommerce-multi-vendor'),
 					cost: formData.localPickupCost || '0',
-					description: __('Local pickup shipping method', 'multivendorx'),
+					description: __('Local pickup shipping method', 'dc-woocommerce-multi-vendor'),
 				};
 			} else if (formData.shippingMethod === 'free_shipping') {
 				shippingData.settings = {
-					title: __('Free Shipping', 'multivendorx'),
+					title: __('Free Shipping', 'dc-woocommerce-multi-vendor'),
 					requires: formData.freeShippingType || '',
 					min_amount: formData.minOrderCost || '0',
-					description: __('Free shipping method', 'multivendorx'),
+					description: __('Free shipping method', 'dc-woocommerce-multi-vendor'),
 				};
 			} else if (formData.shippingMethod === 'flat_rate') {
 				shippingData.settings = {
-					title: __('Flat Rate', 'multivendorx'),
+					title: __('Flat Rate', 'dc-woocommerce-multi-vendor'),
 					cost: formData.flatRateCost || '0',
 					class_cost: formData.flatRateClassCost || '',
-					description: __('Flat rate shipping method', 'multivendorx'),
+					description: __('Flat rate shipping method', 'dc-woocommerce-multi-vendor'),
 				};
 			}
 
@@ -309,7 +309,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 
 	const headers = {
 		zone_name: {
-			label: __('Zone Name', 'multivendorx'),
+			label: __('Zone Name', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -318,7 +318,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		// the row; with no `valueType`, the labeled cell renders the node
 		// as-is under the column label.
 		shipping_methods_cell: {
-			label: __('Shipping Method(s)', 'multivendorx'),
+			label: __('Shipping Method(s)', 'dc-woocommerce-multi-vendor'),
 			type: 'labeled',
 		},
 	};
@@ -335,7 +335,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 						onClick={() => handleAdd(zone)}
 					>
 						<i className="adminfont-plus"></i>{' '}
-						{__('Add Shipping Method', 'multivendorx')}
+						{__('Add Shipping Method', 'dc-woocommerce-multi-vendor')}
 					</button>
 				</div>
 			);
@@ -363,7 +363,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 					style={{ marginTop: '10px' }}
 				>
 					<i className="adminfont-plus"></i>{' '}
-					{__('Add New Method', 'multivendorx')}
+					{__('Add New Method', 'dc-woocommerce-multi-vendor')}
 				</button>
 			</div>
 		);
@@ -375,7 +375,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		info_icon: 'zone-wise-shipping',
 		info_descriptions: [
 			{
-				label: __('Region(s)', 'multivendorx'),
+				label: __('Region(s)', 'dc-woocommerce-multi-vendor'),
 				icon: 'global-community',
 				value: zone.formatted_zone_location || '—',
 			},
@@ -387,7 +387,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		<>
 			<div className="settings-section-group">
 				<div className="settings-left-section">
-					<SectionComponent icon='zone-wise-shipping' title={__('Zone-wise Shipping Configuration', 'multivendorx')} />
+					<SectionComponent icon='zone-wise-shipping' title={__('Zone-wise Shipping Configuration', 'dc-woocommerce-multi-vendor')} />
 				</div>
 				<div className="settings-right-section">
 					<FormGroupComponent>
@@ -398,7 +398,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 							isLoading={false}
 							showMenu={false}
 							onQueryUpdate={() => { }}
-							emptyMessage={__('No shipping zones found', 'multivendorx')}
+							emptyMessage={__('No shipping zones found', 'dc-woocommerce-multi-vendor')}
 						/>
 					</FormGroupComponent>
 					{addShipping && selectedZone && (
@@ -411,8 +411,8 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 							header={{
 								icon: 'shipping',
 								title: `${isEditing
-									? __('Edit Shipping', 'multivendorx')
-									: __('Add Shipping', 'multivendorx')
+									? __('Edit Shipping', 'dc-woocommerce-multi-vendor')
+									: __('Add Shipping', 'dc-woocommerce-multi-vendor')
 									} - ${selectedZone.zone_name}`,
 							}}
 							footer={
@@ -420,15 +420,15 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 									buttons={[
 										{
 											icon: 'close',
-											text: __('Cancel', 'multivendorx'),
+											text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 											color: 'red',
 											onClick: () => setAddShipping(false),
 										},
 										{
 											icon: 'save',
 											text: isEditing
-												? __('Update', 'multivendorx')
-												: __('Save', 'multivendorx'),
+												? __('Update', 'dc-woocommerce-multi-vendor')
+												: __('Save', 'dc-woocommerce-multi-vendor'),
 											onClick: handleSave,
 										},
 									]}
@@ -437,7 +437,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 						>
 							<FormGroupWrapperComponent>
 								<FormGroupComponent
-									label={__('Shipping Method', 'multivendorx')}
+									label={__('Shipping Method', 'dc-woocommerce-multi-vendor')}
 								>
 									<ToggleInput
 										value={formData.shippingMethod}
@@ -501,11 +501,11 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 
 								{/* Local Pickup */}
 								{formData.shippingMethod === 'local_pickup' && (
-									<FormGroupComponent label={__('Cost', 'multivendorx')}>
+									<FormGroupComponent label={__('Cost', 'dc-woocommerce-multi-vendor')}>
 										<TextInput
 											type="number"
 											name="localPickupCost"
-											placeholder={__("Enter cost", 'multivendorx')}
+											placeholder={__("Enter cost", 'dc-woocommerce-multi-vendor')}
 											value={formData.localPickupCost}
 											onChange={(val: string) =>
 												handleChange('localPickupCost', val)
@@ -590,23 +590,23 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 								{/* Flat Rate */}
 								{formData.shippingMethod === 'flat_rate' && (
 									<>
-										<FormGroupComponent label={__('Cost', 'multivendorx')}>
+										<FormGroupComponent label={__('Cost', 'dc-woocommerce-multi-vendor')}>
 											<TextInput
 												type="number"
 												name="flatRateCost"
-												placeholder={__("Enter cost", 'multivendorx')}
+												placeholder={__("Enter cost", 'dc-woocommerce-multi-vendor')}
 												value={formData.flatRateCost}
 												onChange={(value) =>
 													handleChange('flatRateCost', value)
 												}
 											/>
 											<div className="desc">
-												{__('Enter a ', 'multivendorx')}
+												{__('Enter a ', 'dc-woocommerce-multi-vendor')}
 												<b>
-													{__('fixed amount', 'multivendorx')}
+													{__('fixed amount', 'dc-woocommerce-multi-vendor')}
 												</b>
-												{__(' or use a ', 'multivendorx')}
-												<b>{__('formula', 'multivendorx')}</b>
+												{__(' or use a ', 'dc-woocommerce-multi-vendor')}
+												<b>{__('formula', 'dc-woocommerce-multi-vendor')}</b>
 												{__(
 													' if you want shipping to change based on the number of items or order value.',
 													'multivendorx'
@@ -631,7 +631,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 											<TextInput
 												type="text"
 												name="flatRateClassCost"
-												placeholder={__("Enter class cost", 'multivendorx')}
+												placeholder={__("Enter class cost", 'dc-woocommerce-multi-vendor')}
 												value={formData.flatRateClassCost}
 												onChange={(value) =>
 													handleChange(
@@ -641,7 +641,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 												}
 											/>
 											<div className="desc">
-												{__('This amount is ', 'multivendorx')}
+												{__('This amount is ', 'dc-woocommerce-multi-vendor')}
 												<b>
 													{__(
 														'added to the base shipping cost.',

@@ -252,7 +252,7 @@ class Frontend {
     public function restrict_products_from_cart( $passed, $product_id ) {
 
         if ( StoreUtil::get_excluded_products( $product_id ) ) {
-            wc_add_notice( __( 'This product cannot be purchased at the moment.', 'multivendorx' ), 'error' );
+            wc_add_notice( __( 'This product cannot be purchased at the moment.', 'dc-woocommerce-multi-vendor' ), 'error' );
             return false;
         }
 
@@ -284,7 +284,7 @@ class Frontend {
             $product_id = $item['product_id'];
 
             if ( StoreUtil::get_excluded_products( $product_id ) ) {
-                wc_add_notice( __( 'Checkout blocked: your cart contains products from a restricted store.', 'multivendorx' ), 'error' );
+                wc_add_notice( __( 'Checkout blocked: your cart contains products from a restricted store.', 'dc-woocommerce-multi-vendor' ), 'error' );
                 break;
             }
         }
@@ -344,7 +344,7 @@ class Frontend {
     public function message_multiple_stores_cart() {
         $stores_in_cart = $this->get_stores_in_cart();
         if ( count( $stores_in_cart ) > 1 ) {
-            wc_print_notice( esc_html__( 'Your cart has products from various stores. They’ll be processed and shipped individually, so expect more than one delivery.', 'multivendorx' ), 'notice' );
+            wc_print_notice( esc_html__( 'Your cart has products from various stores. They’ll be processed and shipped individually, so expect more than one delivery.', 'dc-woocommerce-multi-vendor' ), 'notice' );
         }
     }
 
@@ -359,7 +359,7 @@ class Frontend {
         $message        = '';
         $stores_in_cart = $this->get_stores_in_cart();
         if ( count( $stores_in_cart ) > 1 ) {
-            $message = __( 'Your cart has products from various stores. They’ll be processed and shipped individually, so expect more than one delivery.', 'multivendorx' );
+            $message = __( 'Your cart has products from various stores. They’ll be processed and shipped individually, so expect more than one delivery.', 'dc-woocommerce-multi-vendor' );
         }
         return $message . $block_content;
     }
@@ -675,7 +675,7 @@ class Frontend {
             <?php
             printf(
                 /* translators: %s: Current user display name */
-                esc_html__( " %s you're one step away from setting up your store. Fill in your business information below to get started.", 'multivendorx' ),
+                esc_html__( " %s you're one step away from setting up your store. Fill in your business information below to get started.", 'dc-woocommerce-multi-vendor' ),
                 esc_html( MultiVendorX()->current_user->display_name )
             );
 			?>
@@ -700,24 +700,11 @@ class Frontend {
             $login_form = (string) preg_replace( '/<input[^>]*\bname=(["\'])_wp_http_referer\1[^>]*>/i', '', $login_form );
 			?>
 			<div class="multivendorx-registration woocommerce">
-            <h3><?php esc_html_e( 'Create your account', 'multivendorx' ); ?></h3>
-            <p><?php esc_html_e( 'Start by setting up a free account. If you already have one, just sign in.', 'multivendorx' ); ?></p>
-
-            <?php
-            $myaccount_url = wc_get_page_permalink( 'myaccount' );
-            $register_url  = add_query_arg( 'action', 'register', $myaccount_url );
-            ?>
-
+            <h3><?php esc_html_e( 'Create your account', 'dc-woocommerce-multi-vendor' ); ?></h3>
+            <p><?php esc_html_e( 'Start by setting up a free account. If you already have one, just sign in.', 'dc-woocommerce-multi-vendor' ); ?></p>
             <div class="multivendorx-tabs">
-                <div class="multivendorx-tab active" data-tab="login">
-                    <?php esc_html_e( 'Already have an account', 'multivendorx' ); ?>
-                </div>
-
-                <a class="multivendorx-tab"
-                data-tab="register"
-                href="<?php echo esc_url( $register_url ); ?>">
-                    <?php esc_html_e( 'New here? Sign up', 'multivendorx' ); ?>
-                </a>
+                <div class="multivendorx-tab active" data-tab="login"><?php esc_html_e( 'Already have an account', 'dc-woocommerce-multi-vendor' ); ?></div>
+                <div class="multivendorx-tab" data-tab="register"><?php esc_html_e( 'New here? Sign up', 'dc-woocommerce-multi-vendor' ); ?></div>
             </div>
 
             <?php echo $login_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_get_template()'s own output, already escaped by that WooCommerce template; only the <form>/<div> wrapper tag is replaced above. ?>
@@ -835,12 +822,12 @@ class Frontend {
 
         $dashboard_url = get_permalink( MultiVendorX()->setting->get_setting( 'store_dashboard_page' ) );
 
-        echo '<h3>' . esc_html__( 'Manage your store', 'multivendorx' ) . '</h3>';
+        echo '<h3>' . esc_html__( 'Manage your store', 'dc-woocommerce-multi-vendor' ) . '</h3>';
 
-        echo '<p>' . esc_html__( 'To view orders, manage products, and access your full store settings, visit your store dashboard.', 'multivendorx' ) . '</p>';
+        echo '<p>' . esc_html__( 'To view orders, manage products, and access your full store settings, visit your store dashboard.', 'dc-woocommerce-multi-vendor' ) . '</p>';
 
         echo '<a href="' . esc_url( $dashboard_url ) . '" class="button button-primary">';
-        echo esc_html__( 'Go to store dashboard', 'multivendorx' );
+        echo esc_html__( 'Go to store dashboard', 'dc-woocommerce-multi-vendor' );
         echo '</a>';
     }
 }

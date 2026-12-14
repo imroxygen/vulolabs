@@ -104,7 +104,7 @@ class Frontend {
      */
     public function add_store_policy_tab( $tabs, $store_id ) {
         $tabs['policy'] = array(
-			'title' => __( 'Policy', 'multivendorx' ),
+			'title' => __( 'Policy', 'dc-woocommerce-multi-vendor' ),
 			'url'   => $this->get_store_policy_url( $store_id ),
 		);
         return $tabs;
@@ -134,7 +134,7 @@ class Frontend {
             $policies = Util::get_store_policies( 0, $product->get_id() );
             if ( count( $policies ) > 0 ) {
                 $tabs['policies'] = array(
-                    'title'    => __( 'Policies', 'multivendorx' ),
+                    'title'    => __( 'Policies', 'dc-woocommerce-multi-vendor' ),
                     'priority' => 30,
                     'callback' => array( $this, 'woocommerce_product_policies_tab' ),
                 );

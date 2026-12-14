@@ -44,7 +44,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 
 	const headers = {
 		store_name: {
-			label: __('Store', 'multivendorx'),
+			label: __('Store', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -52,21 +52,21 @@ const PendingWithdrawal: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => {
 				return (
 					<ButtonInput
 						buttons={[
 							{
 								icon: 'check',
-								text: __('Approve', 'multivendorx'),
+								text: __('Approve', 'dc-woocommerce-multi-vendor'),
 								color: 'purple',
 								onClick: () =>
 									handleSingleAction('approve', row),
 							},
 							{
 								icon: 'close',
-								text: __('Reject', 'multivendorx'),
+								text: __('Reject', 'dc-woocommerce-multi-vendor'),
 								color: 'red',
 								onClick: () =>
 									handleSingleAction('reject', row),
@@ -117,7 +117,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 		info_link: getUrl(row.store_id, 'store', 'edit'),
 		info_descriptions: [
 			{
-				label: __('Withdraw Amount', 'multivendorx'),
+				label: __('Withdraw Amount', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.withdraw_amount),
 			},
@@ -141,7 +141,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 	return (
 		<ListGate
 			feature={{
-				title: __('Withdrawal requests', 'multivendorx'),
+				title: __('Withdrawal requests', 'dc-woocommerce-multi-vendor'),
 				description: '',
 				icon: 'wallet',
 			}}
@@ -163,7 +163,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 			}
 			isEmpty={hasNoRecords}
 			empty={{
-				heading: __('No withdrawal requests', 'multivendorx'),
+				heading: __('No withdrawal requests', 'dc-woocommerce-multi-vendor'),
 				description: __(
 					'Stores ask to be paid what is in their wallet. Each request waits here until you approve it.',
 					'multivendorx'
@@ -174,13 +174,13 @@ const PendingWithdrawal: React.FC<object> = () => {
 							className="mvx-locked-button"
 							href={'#&tab=settings&subtab=payouts'}
 						>
-							{__('Payout settings', 'multivendorx')}
+							{__('Payout settings', 'dc-woocommerce-multi-vendor')}
 						</a>
 						<a
 							className="mvx-locked-link"
 							href={'#&tab=transaction-history'}
 						>
-							{__('Transaction history', 'multivendorx')}
+							{__('Transaction history', 'dc-woocommerce-multi-vendor')}
 						</a>
 					</>
 				),

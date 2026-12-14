@@ -113,7 +113,7 @@ class Rest extends \WP_REST_Controller {
     public function get_items( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -127,7 +127,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this store\'s shipping settings.', 'multivendorx' ),
+                    __( 'You are not allowed to view this store\'s shipping settings.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -136,7 +136,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -148,7 +148,7 @@ class Rest extends \WP_REST_Controller {
     public function create_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -162,7 +162,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to manage this store.', 'multivendorx' ),
+                    __( 'You are not allowed to manage this store.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -174,7 +174,7 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => false,
-                        'message' => __( 'Shipping method is required', 'multivendorx' ),
+                        'message' => __( 'Shipping method is required', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
@@ -183,7 +183,7 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => false,
-                        'message' => __( 'Zone ID is required', 'multivendorx' ),
+                        'message' => __( 'Zone ID is required', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
@@ -192,7 +192,7 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => false,
-                        'message' => __( 'Store ID is required', 'multivendorx' ),
+                        'message' => __( 'Store ID is required', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
@@ -222,7 +222,7 @@ class Rest extends \WP_REST_Controller {
 			return rest_ensure_response(
                 array(
 					'success'  => true,
-					'message'  => __( 'Shipping method settings saved successfully', 'multivendorx' ),
+					'message'  => __( 'Shipping method settings saved successfully', 'dc-woocommerce-multi-vendor' ),
 					'store_id' => $store_id,
 					'zone_id'  => $zone_id,
 					'meta_key' => $meta_key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
@@ -231,7 +231,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -243,7 +243,7 @@ class Rest extends \WP_REST_Controller {
     public function get_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -261,7 +261,7 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => false,
-                        'message' => __( 'store_id, method_id and zone_id are required', 'multivendorx' ),
+                        'message' => __( 'store_id, method_id and zone_id are required', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
@@ -269,7 +269,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to view this store\'s shipping settings.', 'multivendorx' ),
+                    __( 'You are not allowed to view this store\'s shipping settings.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -280,7 +280,7 @@ class Rest extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -292,7 +292,7 @@ class Rest extends \WP_REST_Controller {
     public function update_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -306,7 +306,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to manage this store.', 'multivendorx' ),
+                    __( 'You are not allowed to manage this store.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -318,7 +318,7 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => false,
-                        'message' => __( 'Missing required parameters', 'multivendorx' ),
+                        'message' => __( 'Missing required parameters', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
@@ -339,7 +339,7 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => false,
-                        'message' => __( 'Failed to save shipping method', 'multivendorx' ),
+                        'message' => __( 'Failed to save shipping method', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
@@ -355,14 +355,14 @@ class Rest extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'success' => true,
-                    'message' => __( 'Shipping method saved successfully', 'multivendorx' ),
+                    'message' => __( 'Shipping method saved successfully', 'dc-woocommerce-multi-vendor' ),
                     'data'    => $updated,
                 )
             );
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 
@@ -374,7 +374,7 @@ class Rest extends \WP_REST_Controller {
     public function delete_item( $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
@@ -388,7 +388,7 @@ class Rest extends \WP_REST_Controller {
             if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                 return new \WP_Error(
                     'rest_forbidden',
-                    __( 'You are not allowed to manage this store.', 'multivendorx' ),
+                    __( 'You are not allowed to manage this store.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }
@@ -399,7 +399,7 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response(
                     array(
                         'success' => false,
-                        'message' => __( 'Missing required parameters', 'multivendorx' ),
+                        'message' => __( 'Missing required parameters', 'dc-woocommerce-multi-vendor' ),
                     )
                 );
             }
@@ -418,13 +418,13 @@ class Rest extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'success' => true,
-                    'message' => __( 'Shipping method deleted successfully', 'multivendorx' ),
+                    'message' => __( 'Shipping method deleted successfully', 'dc-woocommerce-multi-vendor' ),
                 )
             );
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
 
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ), array( 'status' => 500 ) );
         }
     }
 }

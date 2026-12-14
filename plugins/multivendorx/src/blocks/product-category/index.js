@@ -26,11 +26,11 @@ registerBlockType('multivendorx/product-category', {
 		});
 
 		const categories = [
-			{ id: 1, name: __('Electronics', 'multivendorx'), count: 12 },
-			{ id: 2, name: __('Clothing', 'multivendorx'), count: 8 },
-			{ id: 3, name: __('Home & Kitchen', 'multivendorx'), count: 15 },
-			{ id: 4, name: __('Books', 'multivendorx'), count: 23 },
-			{ id: 5, name: __('Sports', 'multivendorx'), count: 7 },
+			{ id: 1, name: __('Electronics', 'dc-woocommerce-multi-vendor'), count: 12 },
+			{ id: 2, name: __('Clothing', 'dc-woocommerce-multi-vendor'), count: 8 },
+			{ id: 3, name: __('Home & Kitchen', 'dc-woocommerce-multi-vendor'), count: 15 },
+			{ id: 4, name: __('Books', 'dc-woocommerce-multi-vendor'), count: 23 },
+			{ id: 5, name: __('Sports', 'dc-woocommerce-multi-vendor'), count: 7 },
 		];
 
 		return (
@@ -45,7 +45,7 @@ registerBlockType('multivendorx/product-category', {
 				</BlockControls>
 
 				<div {...blockProps}>
-					<h3>{__('Product Categories', 'multivendorx')}</h3>
+					<h3>{__('Product Categories', 'dc-woocommerce-multi-vendor')}</h3>
 					<div className="wp-block-multivendorx-product-category multivendorx-product-categories">
 						<ul className="wc-block-product-categories-list">
 							{categories.map((category) => (

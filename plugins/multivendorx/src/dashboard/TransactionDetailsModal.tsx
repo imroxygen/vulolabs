@@ -40,7 +40,7 @@ const TransactionDetailsModal: React.FC<Props> = ({ transaction, onClose }) => {
 				className="popup-drawer"
 				header={{
 					icon: 'wallet-in',
-					title: __('Transaction Details', 'multivendorx'),
+					title: __('Transaction Details', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Track your order commissions and watch your earnings grow.',
 						'multivendorx'
@@ -48,15 +48,15 @@ const TransactionDetailsModal: React.FC<Props> = ({ transaction, onClose }) => {
 				}}
 			>
 				<>
-					<SectionComponent title={__('Order Overview', 'multivendorx')} />
+					<SectionComponent title={__('Order Overview', 'dc-woocommerce-multi-vendor')} />
 
 					<FormGroupWrapperComponent>
-						<FormGroupComponent row label={__('Date', 'multivendorx')}>
+						<FormGroupComponent row label={__('Date', 'dc-woocommerce-multi-vendor')}>
 							{formatDate(transaction.created_at)}
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('Order Details', 'multivendorx')}
+							label={__('Order Details', 'dc-woocommerce-multi-vendor')}
 						>
 							{transaction.order_details ? (
 								<a
@@ -70,26 +70,26 @@ const TransactionDetailsModal: React.FC<Props> = ({ transaction, onClose }) => {
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('Transaction Type', 'multivendorx')}
+							label={__('Transaction Type', 'dc-woocommerce-multi-vendor')}
 						>
 							{transaction.transaction_type}
 						</FormGroupComponent>
 						<FormGroupComponent
 							row
-							label={__('Payment Mode', 'multivendorx')}
+							label={__('Payment Mode', 'dc-woocommerce-multi-vendor')}
 						>
 							{transaction.payment_mode}
 						</FormGroupComponent>
-						<FormGroupComponent row label={__('Credit', 'multivendorx')}>
+						<FormGroupComponent row label={__('Credit', 'dc-woocommerce-multi-vendor')}>
 							{formatCurrency(transaction.credit)}
 						</FormGroupComponent>
-						<FormGroupComponent row label={__('Debit', 'multivendorx')}>
+						<FormGroupComponent row label={__('Debit', 'dc-woocommerce-multi-vendor')}>
 							{formatCurrency(transaction.debit)}
 						</FormGroupComponent>
-						<FormGroupComponent row label={__('Balance', 'multivendorx')}>
+						<FormGroupComponent row label={__('Balance', 'dc-woocommerce-multi-vendor')}>
 							{formatCurrency(transaction.balance)}
 						</FormGroupComponent>
-						<FormGroupComponent row label={__('Status', 'multivendorx')}>
+						<FormGroupComponent row label={__('Status', 'dc-woocommerce-multi-vendor')}>
 							<span
 								className={`admin-badge ${
 									transaction.status === 'Completed'

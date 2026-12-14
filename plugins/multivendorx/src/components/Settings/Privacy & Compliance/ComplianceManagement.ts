@@ -4,8 +4,8 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'compliance',
 	priority: 2,
-	headerTitle: __('Compliance Management', 'multivendorx'),
-	settingTitle: __('Store Compliance', 'multivendorx'),
+	headerTitle: __('Compliance Management', 'dc-woocommerce-multi-vendor'),
+	settingTitle: __('Store Compliance', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Control store access based on verification status. Ensure only compliant stores can operate fully on your marketplace.',
 		'multivendorx'
@@ -19,7 +19,7 @@ export default {
 			key: 'section',
 			type: 'section',
 			icon: 'compliance',
-			title: __('Store Compliance', 'multivendorx'),
+			title: __('Store Compliance', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'What happens when a store is missing documents or breaks the marketplace rules.',
 				'multivendorx'
@@ -38,7 +38,7 @@ export default {
 					disableBtn: true,
 					...(!appLocalizer.khali_dabba && {
 						badgeColor: 'purple',
-						badgeText: __('PRO', 'multivendorx'),
+						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Verify store identity and business legitimacy',
 					moduleEnabled: 'marketplace-compliance',
@@ -57,7 +57,7 @@ export default {
 										'Store is verified through official business documents like trade license or permit.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -68,14 +68,14 @@ export default {
 										'Store authenticity is validated using connected social media accounts.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},
 						{
 							key: 'non_compliance_action',
 							type: 'checkbox',
-							label: __('Non-Compliance action', 'multivendorx'),
+							label: __('Non-Compliance action', 'dc-woocommerce-multi-vendor'),
 							options: [
 								{
 									key: 'restrict_store_access',
@@ -129,7 +129,7 @@ export default {
 					disableBtn: true,
 					...(!appLocalizer.khali_dabba && {
 						badgeColor: 'purple',
-						badgeText: __('PRO', 'multivendorx'),
+						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Require acceptance of platform terms and policies',
 					formFields: [
@@ -147,7 +147,7 @@ export default {
 										'Require stores to accept platform terms and conditions before proceeding.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -158,7 +158,7 @@ export default {
 										'Ensure stores acknowledge and agree to your platform’s data handling policies.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -169,7 +169,7 @@ export default {
 										'Collect signed seller agreements as part of the onboarding process.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -180,14 +180,14 @@ export default {
 										'Ensure stores follow the marketplace’s standard refund and return guidelines.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},
 						{
 							key: 'non_compliance_action',
 							type: 'checkbox',
-							label: __('Non-Compliance action', 'multivendorx'),
+							label: __('Non-Compliance action', 'dc-woocommerce-multi-vendor'),
 							options: [
 								{
 									key: 'restrict_store_access',
@@ -227,7 +227,7 @@ export default {
 					proSetting: true,
 					...(!appLocalizer.khali_dabba && {
 						badgeColor: 'purple',
-						badgeText: __('PRO', 'multivendorx'),
+						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Verify tax information and monitor transactions',
 					formFields: [
@@ -245,7 +245,7 @@ export default {
 										'Require stores to provide valid TIN, VAT, GST, EIN, or other tax identification.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -256,14 +256,14 @@ export default {
 										'Collect verified bank details to ensure secure and accurate payouts.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},
 						{
 							key: 'non_compliance_action',
 							type: 'checkbox',
-							label: __('Non-Compliance action', 'multivendorx'),
+							label: __('Non-Compliance action', 'dc-woocommerce-multi-vendor'),
 							options: [
 								{
 									key: 'hide_store_products',
@@ -328,7 +328,7 @@ export default {
 				'Product compliance settings.',
 				'multivendorx'
 			),
-			title: __('Product Compliance', 'multivendorx'),
+			title: __('Product Compliance', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			key: 'product_compliance_management',
@@ -342,7 +342,7 @@ export default {
 					disableBtn: true,
 					...(!appLocalizer.khali_dabba && {
 						badgeColor: 'purple',
-						badgeText: __('PRO', 'multivendorx'),
+						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Ensure product listings meet marketplace standards',
 					moduleEnabled: 'marketplace-compliance',
@@ -362,7 +362,7 @@ export default {
 										'Block restricted or banned products to maintain marketplace compliance.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -373,7 +373,7 @@ export default {
 										'Approve product reviews before publishing to ensure quality and consistency.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -384,24 +384,24 @@ export default {
 										'Enforce product image and description standards for authenticity and trust.',
 										'multivendorx'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'multivendorx')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-purple" href="${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},
 						{
 							key: 'product_compliance_total_count',
 							type: 'number',
-							label: __('Product Compliance count', 'multivendorx'),
+							label: __('Product Compliance count', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							key: 'product_compliance_active_count',
 							type: 'number',
-							label: __('Product Compliance Active count', 'multivendorx'),
+							label: __('Product Compliance Active count', 'dc-woocommerce-multi-vendor'),
 						},
 						{
 							key: 'non_compliance_action',
 							type: 'checkbox',
-							label: __('Non-Compliance action', 'multivendorx'),
+							label: __('Non-Compliance action', 'dc-woocommerce-multi-vendor'),
 							options: [
 								{
 									key: 'disable_product_upload',

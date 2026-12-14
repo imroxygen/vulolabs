@@ -3,27 +3,27 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'rejected',
 	priority: 1,
-	name: __('Rejected', 'multivendorx'),
+	name: __('Rejected', 'dc-woocommerce-multi-vendor'),
 	desc: '',
 	icon: 'adminfont-store-inventory',
 	submitUrl: 'settings',
 	modal: [
 		{
 			key: 'paid_promotion_limit',
-			label: __('Account capabilities', 'multivendorx'),
+			label: __('Account capabilities', 'dc-woocommerce-multi-vendor'),
 			type: 'itemlist',
 			className: 'checklist',
 			items: [
 				{
-					title: __('Log in to dashboard', 'multivendorx'),
+					title: __('Log in to dashboard', 'dc-woocommerce-multi-vendor'),
 					icon: 'success',
 				},
 				{
-					title: __('View rejection reason', 'multivendorx'),
+					title: __('View rejection reason', 'dc-woocommerce-multi-vendor'),
 					icon: 'success',
 				},
 				{
-					title: __('Submit new application', 'multivendorx'),
+					title: __('Submit new application', 'dc-woocommerce-multi-vendor'),
 					icon: 'success',
 				},
 				{
@@ -34,16 +34,16 @@ export default {
 					icon: 'cross',
 				},
 				{
-					title: __('Cannot sell or fulfill orders', 'multivendorx'),
+					title: __('Cannot sell or fulfill orders', 'dc-woocommerce-multi-vendor'),
 					icon: 'cross',
 				},
 			],
 		},
 		{
 			key: 'rejected_msg',
-			label: __('Message shown to rejected stores', 'multivendorx'),
+			label: __('Message shown to rejected stores', 'dc-woocommerce-multi-vendor'),
 			type: 'textarea',
-			des: __('What rejected stores can do', 'multivendorx'),
+			des: __('What rejected stores can do', 'dc-woocommerce-multi-vendor'),
 		},
 	],
 };

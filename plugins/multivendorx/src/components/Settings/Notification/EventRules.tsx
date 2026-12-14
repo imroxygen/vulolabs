@@ -315,7 +315,7 @@ const EventRules: React.FC = () => {
 	};
 	const headers = {
 		event: {
-			label: __('Event', 'multivendorx'),
+			label: __('Event', 'dc-woocommerce-multi-vendor'),
 			width: '55%',
 			render: (row: Notification) => (
 				<div className="notification-details">
@@ -344,7 +344,7 @@ const EventRules: React.FC = () => {
 			),
 		},
 		recipients: {
-			label: __('Recipients', 'multivendorx'),
+			label: __('Recipients', 'dc-woocommerce-multi-vendor'),
 			width: '15%',
 			render: (row: Notification) => (
 				<div className="recipients-list">
@@ -360,7 +360,7 @@ const EventRules: React.FC = () => {
 			),
 		},
 		system: {
-			label: __('System', 'multivendorx'),
+			label: __('System', 'dc-woocommerce-multi-vendor'),
 			width: '10%',
 			render: (row: Notification) => (
 				<div className="system-column">
@@ -388,10 +388,10 @@ const EventRules: React.FC = () => {
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Edit', 'multivendorx'),
+					label: __('Edit', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row: Notification) => {
 						setEditingNotification(row.id);
@@ -537,10 +537,10 @@ const EventRules: React.FC = () => {
 						icon: 'notification',
 						title: `${
 							openChannel === 'system'
-								? __('System Notification', 'multivendorx')
+								? __('System Notification', 'dc-woocommerce-multi-vendor')
 								: openChannel === 'sms'
-									? __('SMS Message', 'multivendorx')
-									: __('Email Message', 'multivendorx')
+									? __('SMS Message', 'dc-woocommerce-multi-vendor')
+									: __('Email Message', 'dc-woocommerce-multi-vendor')
 						} - ${editNotification?.event ?? ''}`,
 					}}
 				>
@@ -577,7 +577,7 @@ const EventRules: React.FC = () => {
 						<FormGroupWrapperComponent>
 							{openChannel === 'sms' && (
 								<FormGroupComponent
-									label={__('SMS Content', 'multivendorx')}
+									label={__('SMS Content', 'dc-woocommerce-multi-vendor')}
 									htmlFor="sms-content"
 								>
 									<TextAreaInput
@@ -630,7 +630,7 @@ const EventRules: React.FC = () => {
 									</FormGroupComponent>
 									<FormGroupComponent
 										cols={6}
-										label={__('Email Body', 'multivendorx')}
+										label={__('Email Body', 'dc-woocommerce-multi-vendor')}
 										htmlFor="email-body"
 									>
 										<TextAreaInput
@@ -680,13 +680,13 @@ const EventRules: React.FC = () => {
 					className="popup-drawer"
 					header={{
 						icon: 'notification',
-						title: `${__('Settings', 'multivendorx')} - ${editNotification?.event ?? ''}`,
+						title: `${__('Settings', 'dc-woocommerce-multi-vendor')} - ${editNotification?.event ?? ''}`,
 						description: editNotification?.description,
 					}}
 				>
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
-							label={__('Delivery method', 'multivendorx')}
+							label={__('Delivery method', 'dc-woocommerce-multi-vendor')}
 						>
 							<div className="buttons-wrapper left">
 								{Object.entries(
@@ -719,7 +719,7 @@ const EventRules: React.FC = () => {
 								})}
 							</div>
 						</FormGroupComponent>
-						<FormGroupComponent label={__('Recipients', 'multivendorx')}>
+						<FormGroupComponent label={__('Recipients', 'dc-woocommerce-multi-vendor')}>
 							<div className="buttons-wrapper left">
 								{defaultRecipients?.map((r: Recipient) => {
 									const { icon } =
@@ -747,7 +747,7 @@ const EventRules: React.FC = () => {
 							</div>
 						</FormGroupComponent>
 						<FormGroupComponent
-							label={__('Additional Recipients', 'multivendorx')}
+							label={__('Additional Recipients', 'dc-woocommerce-multi-vendor')}
 						>
 							<EmailInput
 								mode="multiple"

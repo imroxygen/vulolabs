@@ -53,7 +53,7 @@ class Product {
 
             // Insert the custom column 'store_id' after 'name'.
             if ( 'name' === $key ) {
-                $new_columns['store_id'] = __( 'Store', 'multivendorx' );
+                $new_columns['store_id'] = __( 'Store', 'dc-woocommerce-multi-vendor' );
             }
         }
         return $new_columns;
@@ -174,9 +174,9 @@ class Product {
         ?>
         <div class="inline-edit-group">
             <label class="alignleft">
-                <span class="title"><?php esc_html_e( 'Assign Store', 'multivendorx' ); ?></span>
+                <span class="title"><?php esc_html_e( 'Assign Store', 'dc-woocommerce-multi-vendor' ); ?></span>
                 <select name="multivendorx_store_id">
-                    <option value=""><?php esc_html_e( '— No change —', 'multivendorx' ); ?></option>
+                    <option value=""><?php esc_html_e( '— No change —', 'dc-woocommerce-multi-vendor' ); ?></option>
                     <?php
                     if ( ! empty( $stores ) ) {
                         foreach ( $stores as $store ) {
@@ -196,9 +196,14 @@ class Product {
      * @param object $product Product object.
      */
     public function save_product_store_bulk_edit( $product ) {
+        // WooCommerce's own bulk-edit nonce is verified before this action fires.
+        if ( ! current_user_can( 'edit_post', $product->get_id() ) ) {
+            return;
+        }
+
         $store_id = filter_input( INPUT_GET, Utill::POST_META_SETTINGS['store_id'], FILTER_SANITIZE_NUMBER_INT );
 
-        if ( $store_id ) {
+        if ( $store_id && ( current_user_can( 'manage_options' ) || StoreUtil::current_user_can_manage_store( $store_id ) ) ) {
             update_post_meta( $product->get_id(), Utill::POST_META_SETTINGS['store_id'], $store_id );
         }
     }

@@ -54,7 +54,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function get_items( $request ) {
         if ( ! wp_verify_nonce( $request->get_header( 'X-WP-Nonce' ), 'wp_rest' ) ) {
-            return $this->error_response( 'invalid_nonce', __( 'Invalid nonce.', 'multivendorx' ), 401 );
+            return $this->error_response( 'invalid_nonce', __( 'Invalid nonce.', 'dc-woocommerce-multi-vendor' ), 401 );
         }
 
         try {
@@ -68,7 +68,7 @@ class Rest extends \WP_REST_Controller {
             }
         } catch ( \Exception $e ) {
             MultiVendorX()->logger->log( $e );
-            return $this->error_response( 'exception', __( 'Server error.', 'multivendorx' ), 500 );
+            return $this->error_response( 'exception', __( 'Server error.', 'dc-woocommerce-multi-vendor' ), 500 );
         }
     }
 

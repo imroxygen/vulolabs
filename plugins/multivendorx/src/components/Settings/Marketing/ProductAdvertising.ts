@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'product-advertising',
 	priority: 1,
-	headerTitle: __('Product Advertising', 'multivendorx'),
+	headerTitle: __('Product Advertising', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Let stores promote their top products or unique offerings in site-wide placements.',
 		'multivendorx'
@@ -13,7 +13,7 @@ export default {
 	modal: [
 		{
 			key: 'store_promotion_limit',
-			label: __('Store promotion limit', 'multivendorx'),
+			label: __('Store promotion limit', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Define how many products a store can promote for free and the cost for additional paid promotions.',
 				'multivendorx'
@@ -64,7 +64,7 @@ export default {
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
-						postText: __('per promotion slot.', 'multivendorx'),
+						postText: __('per promotion slot.', 'dc-woocommerce-multi-vendor'),
 					},
 				},
 			],
@@ -73,7 +73,7 @@ export default {
 		{
 			key: 'expire_after_days',
 			type: 'number',
-			label: __('Promotion duration', 'multivendorx'),
+			label: __('Promotion duration', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set the maximum number of days a product can be promoted.',
 				'multivendorx'
@@ -86,7 +86,7 @@ export default {
 					'multivendorx'
 				),
 			},
-			postText: __('days', 'multivendorx'),
+			postText: __('days', 'dc-woocommerce-multi-vendor'),
 			size: 8,
 			moduleEnabled: 'product-advertising',
 			proSetting: true,
@@ -94,7 +94,7 @@ export default {
 		{
 			key: 'store_advertisement_advanced_settings',
 			type: 'checkbox',
-			label: __('Advanced advertising settings', 'multivendorx'),
+			label: __('Advanced advertising settings', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Manage how promoted products appear. Control featured status, catalog placement, subscription inclusion, and out-of-stock visibility for advertised items.',
 				'multivendorx'

@@ -92,7 +92,7 @@ const ProductReport: React.FC = () => {
 						setIsDashboardLoading(false);
 					})
 					.catch(() => {
-						setError(__('Failed to load stores', 'multivendorx'));
+						setError(__('Failed to load stores', 'dc-woocommerce-multi-vendor'));
 						setStore([]);
 						setIsDashboardLoading(false);
 					});
@@ -221,7 +221,7 @@ const ProductReport: React.FC = () => {
 				});
 			} catch (err) {
 				console.error('Dashboard fetch failed:', err);
-				setError(__('Failed to load dashboard data', 'multivendorx'));
+				setError(__('Failed to load dashboard data', 'dc-woocommerce-multi-vendor'));
 			}
 		};
 
@@ -231,25 +231,25 @@ const ProductReport: React.FC = () => {
 	const overview = [
 		{
 			id: 'sales',
-			label: __('Total Products', 'multivendorx'),
+			label: __('Total Products', 'dc-woocommerce-multi-vendor'),
 			count: totalRows,
 			icon: 'single-product',
 		},
 		{
 			id: 'in_stock',
-			label: __('In Stock', 'multivendorx'),
+			label: __('In Stock', 'dc-woocommerce-multi-vendor'),
 			count: inStockCount,
 			icon: 'per-product-shipping',
 		},
 		{
 			id: 'on_backorder',
-			label: __('On Backorder', 'multivendorx'),
+			label: __('On Backorder', 'dc-woocommerce-multi-vendor'),
 			count: onBackorderCount,
 			icon: 'multi-product',
 		},
 		{
 			id: 'out_of_stock',
-			label: __('Out of Stock', 'multivendorx'),
+			label: __('Out of Stock', 'dc-woocommerce-multi-vendor'),
 			count: outOfStockCount,
 			icon: 'out-of-stock',
 		},
@@ -257,7 +257,7 @@ const ProductReport: React.FC = () => {
 
 	const headers = {
 		name: {
-			label: __('Product', 'multivendorx'),
+			label: __('Product', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -265,7 +265,7 @@ const ProductReport: React.FC = () => {
 			width: '40%',
 		},
 		store_name: {
-			label: __('Store', 'multivendorx'),
+			label: __('Store', 'dc-woocommerce-multi-vendor'),
 			width: '25%',
 			render: (row) => {
 				if (!row.store_name) {
@@ -289,11 +289,11 @@ const ProductReport: React.FC = () => {
 			},
 		},
 		price: {
-			label: __('Net sales', 'multivendorx'),
+			label: __('Net sales', 'dc-woocommerce-multi-vendor'),
 			type: 'currency',
 		},
 		date_created: {
-			label: __('Date Created', 'multivendorx'),
+			label: __('Date Created', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'date',
 		},
@@ -331,13 +331,13 @@ const ProductReport: React.FC = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'multivendorx'),
+			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -345,14 +345,14 @@ const ProductReport: React.FC = () => {
 	// The table folds product details into one info column, so the CSV
 	// export lists its columns explicitly instead of reusing `headers`.
 	const csvHeaders = {
-		id: { label: __('ID', 'multivendorx') },
-		name: { label: __('Product', 'multivendorx') },
-		sku: { label: __('SKU', 'multivendorx') },
-		total_sales: { label: __('Items Sold', 'multivendorx') },
-		category_names: { label: __('Categories', 'multivendorx') },
-		store_name: { label: __('Store', 'multivendorx') },
-		price: { label: __('Net sales', 'multivendorx') },
-		date_created: { label: __('Date Created', 'multivendorx') },
+		id: { label: __('ID', 'dc-woocommerce-multi-vendor') },
+		name: { label: __('Product', 'dc-woocommerce-multi-vendor') },
+		sku: { label: __('SKU', 'dc-woocommerce-multi-vendor') },
+		total_sales: { label: __('Items Sold', 'dc-woocommerce-multi-vendor') },
+		category_names: { label: __('Categories', 'dc-woocommerce-multi-vendor') },
+		store_name: { label: __('Store', 'dc-woocommerce-multi-vendor') },
+		price: { label: __('Net sales', 'dc-woocommerce-multi-vendor') },
+		date_created: { label: __('Date Created', 'dc-woocommerce-multi-vendor') },
 	};
 
 	const downloadCSVByQuery = (query: QueryProps) => {
@@ -383,7 +383,7 @@ const ProductReport: React.FC = () => {
 	};
 	const buttonActions = [
 		{
-			label: __('Download CSV', 'multivendorx'),
+			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
 			onClickWithQuery: downloadCSVByQuery,
 		},
@@ -420,7 +420,7 @@ const ProductReport: React.FC = () => {
 		const soldCount = Number(row.total_sales) || 0;
 
 		const soldBadge = {
-			text: `${soldCount} ${__('item sold', 'multivendorx')}`,
+			text: `${soldCount} ${__('item sold', 'dc-woocommerce-multi-vendor')}`,
 			color: soldCount === 0 ? 'red' : 'blue',
 		};
 
@@ -436,7 +436,7 @@ const ProductReport: React.FC = () => {
 					}))
 				: [
 						{
-							text: __('Uncategorized', 'multivendorx'),
+							text: __('Uncategorized', 'dc-woocommerce-multi-vendor'),
 							color: 'grey',
 						},
 					];
@@ -446,7 +446,7 @@ const ProductReport: React.FC = () => {
 			info_icon: 'single-product',
 			info_descriptions: [
 				{
-					label: __('SKU', 'multivendorx'),
+					label: __('SKU', 'dc-woocommerce-multi-vendor'),
 					icon: 'info',
 					value: row.sku || '—',
 				},
@@ -466,14 +466,14 @@ const ProductReport: React.FC = () => {
 							icon: item.icon,
 							iconClass: `admin-color${idx + 2}`,
 							number: <Counter value={item.count} />,
-							text: __(item.label, 'multivendorx'),
+							text: __(item.label, 'dc-woocommerce-multi-vendor'),
 						}))}
 						isLoading={isDashboardLoading}
 					/>
 				</ColumnComponent>
 				<ColumnComponent grid={7}>
 					<CardComponent
-						title={__('Revenue & Sales Comparison', 'multivendorx')}
+						title={__('Revenue & Sales Comparison', 'dc-woocommerce-multi-vendor')}
 						titleIcon="sales"
 						desc="Compare product sales and net revenue across marketplace stores."
 					>
@@ -490,12 +490,12 @@ const ProductReport: React.FC = () => {
 									<Bar
 										dataKey="net_sales"
 										fill="var(--color-secondary)"
-										name={__('Net Sales', 'multivendorx')}
+										name={__('Net Sales', 'dc-woocommerce-multi-vendor')}
 									/>
 									<Bar
 										dataKey="items_sold"
 										fill="var(--color-accent)"
-										name={__('Items Sold', 'multivendorx')}
+										name={__('Items Sold', 'dc-woocommerce-multi-vendor')}
 									/>
 								</BarChart>
 							</ResponsiveContainer>
@@ -587,7 +587,7 @@ const ProductReport: React.FC = () => {
 				</ColumnComponent>
 
 				<CardComponent
-					title={__('Revenue Distribution', 'multivendorx')}
+					title={__('Revenue Distribution', 'dc-woocommerce-multi-vendor')}
 					titleIcon="revenue"
 					desc="Review product-level sales and revenue across your marketplace."
 				>

@@ -23,54 +23,54 @@ const Reports = () => {
 	];
 
 	const overviewData = [
-		{ name: __('Jan', 'multivendorx'), orders: 120, sold_out: 30 },
-		{ name: __('Feb', 'multivendorx'), orders: 90, sold_out: 20 },
-		{ name: __('Mar', 'multivendorx'), orders: 150, sold_out: 40 },
-		{ name: __('Apr', 'multivendorx'), orders: 170, sold_out: 35 },
-		{ name: __('May', 'multivendorx'), orders: 140, sold_out: 25 },
-		{ name: __('Jun', 'multivendorx'), orders: 180, sold_out: 50 },
-		{ name: __('Jul', 'multivendorx'), orders: 200, sold_out: 45 },
-		{ name: __('Aug', 'multivendorx'), orders: 160, sold_out: 30 },
+		{ name: __('Jan', 'dc-woocommerce-multi-vendor'), orders: 120, sold_out: 30 },
+		{ name: __('Feb', 'dc-woocommerce-multi-vendor'), orders: 90, sold_out: 20 },
+		{ name: __('Mar', 'dc-woocommerce-multi-vendor'), orders: 150, sold_out: 40 },
+		{ name: __('Apr', 'dc-woocommerce-multi-vendor'), orders: 170, sold_out: 35 },
+		{ name: __('May', 'dc-woocommerce-multi-vendor'), orders: 140, sold_out: 25 },
+		{ name: __('Jun', 'dc-woocommerce-multi-vendor'), orders: 180, sold_out: 50 },
+		{ name: __('Jul', 'dc-woocommerce-multi-vendor'), orders: 200, sold_out: 45 },
+		{ name: __('Aug', 'dc-woocommerce-multi-vendor'), orders: 160, sold_out: 30 },
 	];
 
 	const overview = [
 		{
 			id: 'total_orders',
-			label: __('No. of Orders', 'multivendorx'),
+			label: __('No. of Orders', 'dc-woocommerce-multi-vendor'),
 			count: '7896',
 			icon: 'adminfont-order green',
 		},
 		{
 			id: 'admin_commission',
-			label: __('Admin Commission', 'multivendorx'),
+			label: __('Admin Commission', 'dc-woocommerce-multi-vendor'),
 			count: '85669',
 			icon: 'adminfont-commission blue',
 		},
 		{
 			id: 'vendor_payout_pending',
-			label: __('Vendor Payout Pending', 'multivendorx'),
+			label: __('Vendor Payout Pending', 'dc-woocommerce-multi-vendor'),
 			count: '88200',
 			icon: 'adminfont-vendor-shipping red',
 		},
 		{
 			id: 'amount_refunds',
-			label: __('Amount Refunds', 'multivendorx'),
+			label: __('Amount Refunds', 'dc-woocommerce-multi-vendor'),
 			count: '600',
 			icon: 'adminfont-marketplace-refund green',
 		},
 		{
 			id: 'total_refunds',
-			label: __('No. of Refunds', 'multivendorx'),
+			label: __('No. of Refunds', 'dc-woocommerce-multi-vendor'),
 			count: '600',
 			icon: 'adminfont-calendar blue',
 		},
 	];
 	const pieData = [
-		{ name: __('Admin Net Earning', 'multivendorx'), value: 1200 },
-		{ name: __('Vendor Commission', 'multivendorx'), value: 2400 },
-		{ name: __('Vendor Net Commission', 'multivendorx'), value: 800 },
-		{ name: __('Sub Total', 'multivendorx'), value: 200 },
-		{ name: __('Shipping', 'multivendorx'), value: 200 },
+		{ name: __('Admin Net Earning', 'dc-woocommerce-multi-vendor'), value: 1200 },
+		{ name: __('Vendor Commission', 'dc-woocommerce-multi-vendor'), value: 2400 },
+		{ name: __('Vendor Net Commission', 'dc-woocommerce-multi-vendor'), value: 800 },
+		{ name: __('Sub Total', 'dc-woocommerce-multi-vendor'), value: 200 },
+		{ name: __('Shipping', 'dc-woocommerce-multi-vendor'), value: 200 },
 	];
 
 	const location = new URLSearchParams(useLocation().hash.substring(1));
@@ -80,7 +80,7 @@ const Reports = () => {
 			type: 'file',
 			content: {
 				id: 'marketplace',
-				headerTitle: __('Marketplace','multivendorx'),
+				headerTitle: __('Marketplace','dc-woocommerce-multi-vendor'),
 				headerIcon: 'marketplace-membership',
 				hideSettingHeader: true,
 			},
@@ -89,7 +89,7 @@ const Reports = () => {
 			type: 'file',
 			content: {
 				id: 'products',
-				headerTitle: __('Products','multivendorx'),
+				headerTitle: __('Products','dc-woocommerce-multi-vendor'),
 				headerIcon: 'multi-product',
 				hideSettingHeader: true,
 			},
@@ -98,7 +98,7 @@ const Reports = () => {
 			type: 'file',
 			content: {
 				id: 'stores',
-				headerTitle: __('Stores','multivendorx'),
+				headerTitle: __('Stores','dc-woocommerce-multi-vendor'),
 				headerIcon: 'store-inventory',
 				hideSettingHeader: true,
 			},
@@ -107,7 +107,7 @@ const Reports = () => {
 			type: 'file',
 			content: {
 				id: 'store-orders',
-				headerTitle: __('Store Orders','multivendorx'),
+				headerTitle: __('Store Orders','dc-woocommerce-multi-vendor'),
 				headerIcon: 'order',
 				hideSettingHeader: true,
 			},
@@ -116,7 +116,7 @@ const Reports = () => {
 			type: 'file',
 			content: {
 				id: 'refunded-orders',
-				headerTitle: __('Refunded Orders','multivendorx'),
+				headerTitle: __('Refunded Orders','dc-woocommerce-multi-vendor'),
 				headerIcon: 'marketplace-refund',
 				hideSettingHeader: true,
 			},
@@ -160,7 +160,7 @@ const Reports = () => {
 				variant={'compact'}
 				menuIcon={true}
 				headerIcon="report"
-				headerTitle={__('Reports', 'multivendorx')}
+				headerTitle={__('Reports', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track sales, earnings, and store performance with real-time marketplace insights.',
 					'multivendorx'

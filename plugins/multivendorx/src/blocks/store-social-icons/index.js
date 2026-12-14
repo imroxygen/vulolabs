@@ -152,11 +152,11 @@ registerBlockType('multivendorx/store-social-icons', {
 
 				<InspectorControls>
 					<PanelBody
-						title={__('Icon Settings', 'multivendorx')}
+						title={__('Icon Settings', 'dc-woocommerce-multi-vendor')}
 						initialOpen={true}
 					>
 						<RangeControl
-							label={__('Icon Size', 'multivendorx')}
+							label={__('Icon Size', 'dc-woocommerce-multi-vendor')}
 							value={iconSize}
 							onChange={(value) =>
 								setAttributes({ iconSize: value })
@@ -167,7 +167,7 @@ registerBlockType('multivendorx/store-social-icons', {
 						/>
 
 						<RangeControl
-							label={__('Icon Gap', 'multivendorx')}
+							label={__('Icon Gap', 'dc-woocommerce-multi-vendor')}
 							value={iconGap}
 							onChange={(value) =>
 								setAttributes({ iconGap: value })
@@ -178,7 +178,7 @@ registerBlockType('multivendorx/store-social-icons', {
 						/>
 
 						<ToggleControl
-							label={__('Use Theme Colors', 'multivendorx')}
+							label={__('Use Theme Colors', 'dc-woocommerce-multi-vendor')}
 							checked={useThemeColors}
 							onChange={() =>
 								setAttributes({
@@ -191,14 +191,14 @@ registerBlockType('multivendorx/store-social-icons', {
 											'Using platform-specific colors',
 											'multivendorx'
 										)
-									: __('Using custom color', 'multivendorx')
+									: __('Using custom color', 'dc-woocommerce-multi-vendor')
 							}
 						/>
 
 						{!useThemeColors && (
 							<BaseControl>
 								<BaseControl.VisualLabel>
-									{__('Custom Color', 'multivendorx')}
+									{__('Custom Color', 'dc-woocommerce-multi-vendor')}
 								</BaseControl.VisualLabel>
 								<ColorPalette
 									value={iconColor}

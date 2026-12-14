@@ -75,7 +75,7 @@ class Migrations extends \WP_REST_Controller {
 
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+            $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
 
             if ( is_wp_error( $error ) ) {
                 MultiVendorX()->logger->log( $error );
@@ -118,7 +118,7 @@ class Migrations extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
 					'success' => false,
-					'message' => __( 'No active plugin found.', 'multivendorx' ),
+					'message' => __( 'No active plugin found.', 'dc-woocommerce-multi-vendor' ),
                 )
             );
         }
@@ -133,7 +133,7 @@ class Migrations extends \WP_REST_Controller {
         $response_data = array(
             'success' => true,
             'data'    => $created_store_ids,
-            'message' => __( 'Stores imported successfully.', 'multivendorx' ),
+            'message' => __( 'Stores imported successfully.', 'dc-woocommerce-multi-vendor' ),
         );
 
         $response = rest_ensure_response( $response_data );
@@ -152,7 +152,7 @@ class Migrations extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
 					'success' => false,
-					'message' => __( 'No active plugin found.', 'multivendorx' ),
+					'message' => __( 'No active plugin found.', 'dc-woocommerce-multi-vendor' ),
                 )
             );
         }
@@ -167,7 +167,7 @@ class Migrations extends \WP_REST_Controller {
         $response_data = array(
             'success' => true,
             'data'    => $created_products,
-            'message' => __( 'Products imported successfully.', 'multivendorx' ),
+            'message' => __( 'Products imported successfully.', 'dc-woocommerce-multi-vendor' ),
         );
 
         $response = rest_ensure_response( $response_data );

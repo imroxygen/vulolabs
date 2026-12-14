@@ -34,7 +34,7 @@ class StoreRating extends Widget_Base {
 	 * @return string
 	 */
     public function get_title() {
-        return __( 'Store Rating', 'multivendorx' );
+        return __( 'Store Rating', 'dc-woocommerce-multi-vendor' );
     }
 	/**
 	 * Get widget icon.
@@ -70,7 +70,7 @@ class StoreRating extends Widget_Base {
         $this->start_controls_section(
             'section_content',
             array(
-                'label' => __( 'Content', 'multivendorx' ),
+                'label' => __( 'Content', 'dc-woocommerce-multi-vendor' ),
                 'tab'   => Controls_Manager::TAB_CONTENT,
             )
         );
@@ -78,7 +78,7 @@ class StoreRating extends Widget_Base {
         $this->add_control(
             'rating',
             array(
-                'label'   => __( 'Rating', 'multivendorx' ),
+                'label'   => __( 'Rating', 'dc-woocommerce-multi-vendor' ),
                 'type'    => Controls_Manager::NUMBER,
                 'min'     => 0,
                 'max'     => 5,
@@ -94,7 +94,7 @@ class StoreRating extends Widget_Base {
         $this->add_control(
             'rating_scale',
             array(
-                'label'   => __( 'Rating Scale', 'multivendorx' ),
+                'label'   => __( 'Rating Scale', 'dc-woocommerce-multi-vendor' ),
                 'type'    => Controls_Manager::SELECT,
                 'options' => array(
                     '5' => '0 - 5',
@@ -106,10 +106,10 @@ class StoreRating extends Widget_Base {
         $this->add_control(
             'show_rating_text',
             array(
-                'label'        => __( 'Show Rating Text', 'multivendorx' ),
+                'label'        => __( 'Show Rating Text', 'dc-woocommerce-multi-vendor' ),
                 'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => __( 'Show', 'multivendorx' ),
-                'label_off'    => __( 'Hide', 'multivendorx' ),
+                'label_on'     => __( 'Show', 'dc-woocommerce-multi-vendor' ),
+                'label_off'    => __( 'Hide', 'dc-woocommerce-multi-vendor' ),
                 'return_value' => 'yes',
                 'default'      => 'yes',
             )
@@ -121,7 +121,7 @@ class StoreRating extends Widget_Base {
         $this->start_controls_section(
             'section_style',
             array(
-                'label' => __( 'Style', 'multivendorx' ),
+                'label' => __( 'Style', 'dc-woocommerce-multi-vendor' ),
                 'tab'   => Controls_Manager::TAB_STYLE,
             )
         );
@@ -129,7 +129,7 @@ class StoreRating extends Widget_Base {
         $this->add_control(
             'star_color',
             array(
-                'label'     => __( 'Star Color', 'multivendorx' ),
+                'label'     => __( 'Star Color', 'dc-woocommerce-multi-vendor' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffcc00',
                 'selectors' => array(
@@ -141,7 +141,7 @@ class StoreRating extends Widget_Base {
         $this->add_control(
             'unmarked_star_color',
             array(
-                'label'     => __( 'Unmarked Star Color', 'multivendorx' ),
+                'label'     => __( 'Unmarked Star Color', 'dc-woocommerce-multi-vendor' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#d3ced2',
                 'selectors' => array(
@@ -153,7 +153,7 @@ class StoreRating extends Widget_Base {
         $this->add_control(
             'star_size',
             array(
-                'label'     => __( 'Star Size', 'multivendorx' ),
+                'label'     => __( 'Star Size', 'dc-woocommerce-multi-vendor' ),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => array(
                     'px' => array(
@@ -175,7 +175,7 @@ class StoreRating extends Widget_Base {
         $this->add_responsive_control(
             'stars_spacing',
             array(
-                'label'     => __( 'Stars Spacing', 'multivendorx' ),
+                'label'     => __( 'Stars Spacing', 'dc-woocommerce-multi-vendor' ),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => array(
                     'px' => array(
@@ -198,7 +198,7 @@ class StoreRating extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name'      => 'text_typography',
-                'label'     => __( 'Text Typography', 'multivendorx' ),
+                'label'     => __( 'Text Typography', 'dc-woocommerce-multi-vendor' ),
                 'selector'  => '{{WRAPPER}} .star-rating-text',
                 'condition' => array(
                     'show_rating_text' => 'yes',
@@ -209,7 +209,7 @@ class StoreRating extends Widget_Base {
         $this->add_control(
             'text_color',
             array(
-                'label'     => __( 'Text Color', 'multivendorx' ),
+                'label'     => __( 'Text Color', 'dc-woocommerce-multi-vendor' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#333333',
                 'selectors' => array(
@@ -224,7 +224,7 @@ class StoreRating extends Widget_Base {
         $this->add_responsive_control(
             'text_spacing',
             array(
-                'label'     => __( 'Text Spacing', 'multivendorx' ),
+                'label'     => __( 'Text Spacing', 'dc-woocommerce-multi-vendor' ),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => array(
                     'px' => array(
@@ -248,19 +248,19 @@ class StoreRating extends Widget_Base {
         $this->add_responsive_control(
             'alignment',
             array(
-                'label'     => __( 'Alignment', 'multivendorx' ),
+                'label'     => __( 'Alignment', 'dc-woocommerce-multi-vendor' ),
                 'type'      => Controls_Manager::CHOOSE,
                 'options'   => array(
                     'left'   => array(
-                        'title' => __( 'Left', 'multivendorx' ),
+                        'title' => __( 'Left', 'dc-woocommerce-multi-vendor' ),
                         'icon'  => 'eicon-text-align-left',
                     ),
                     'center' => array(
-                        'title' => __( 'Center', 'multivendorx' ),
+                        'title' => __( 'Center', 'dc-woocommerce-multi-vendor' ),
                         'icon'  => 'eicon-text-align-center',
                     ),
                     'right'  => array(
-                        'title' => __( 'Right', 'multivendorx' ),
+                        'title' => __( 'Right', 'dc-woocommerce-multi-vendor' ),
                         'icon'  => 'eicon-text-align-right',
                     ),
                 ),
@@ -299,13 +299,13 @@ class StoreRating extends Widget_Base {
         <?php
 		$aria_label = sprintf(
 		/* translators: %s is the rating value out of 5. */
-            __( 'Rated %s out of 5', 'multivendorx' ),
+            __( 'Rated %s out of 5', 'dc-woocommerce-multi-vendor' ),
             number_format( $rating, 1 )
 		);
         ?>
         <div class="star-rating" role="img" aria-label="<?php echo esc_attr( $aria_label ); ?>">
             <span style="width: <?php echo esc_attr( $width ); ?>%;">
-                <strong class="rating"><?php echo esc_html( number_format( $rating, 1 ) ); ?></strong> <?php esc_html_e( 'out of 5', 'multivendorx' ); ?>
+                <strong class="rating"><?php echo esc_html( number_format( $rating, 1 ) ); ?></strong> <?php esc_html_e( 'out of 5', 'dc-woocommerce-multi-vendor' ); ?>
             </span>
         </div>
 

@@ -31,7 +31,7 @@ const Refund: React.FC = () => {
 
 	const headers = {
 		order_title: {
-			label: __('Order', 'multivendorx'),
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
@@ -39,10 +39,10 @@ const Refund: React.FC = () => {
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('View Order', 'multivendorx'),
+					label: __('View Order', 'dc-woocommerce-multi-vendor'),
 					icon: 'eye',
 					onClick: (row) =>
 						dashNavigate(navigate, [
@@ -63,24 +63,24 @@ const Refund: React.FC = () => {
 			...(showCustomer
 				? [
 						{
-							label: __('Customer', 'multivendorx'),
+							label: __('Customer', 'dc-woocommerce-multi-vendor'),
 							icon: 'person',
 							value: row.customer_name || '—',
 						},
 						{
-							label: __('Email', 'multivendorx'),
+							label: __('Email', 'dc-woocommerce-multi-vendor'),
 							icon: 'mail',
 							value: row.email || '—',
 						},
 					]
 				: []),
 			{
-				label: __('Refund Amount', 'multivendorx'),
+				label: __('Refund Amount', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.amount),
 			},
 			{
-				label: __('Refund Reason', 'multivendorx'),
+				label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
 				icon: 'question',
 				value: truncateText(row.customer_reason, 20) || '—',
 			},
@@ -146,7 +146,7 @@ const Refund: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Refund', 'multivendorx')}
+				headerTitle={__('Refund', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Manage and process refund requests from customers.',
 					'multivendorx'
@@ -165,11 +165,11 @@ const Refund: React.FC = () => {
 					size: 8,
 					options: [
 						{
-							label: __('Order Id', 'multivendorx'),
+							label: __('Order Id', 'dc-woocommerce-multi-vendor'),
 							value: 'order_id',
 						},
 						{
-							label: __('Customer', 'multivendorx'),
+							label: __('Customer', 'dc-woocommerce-multi-vendor'),
 							value: 'customer',
 						},
 					],

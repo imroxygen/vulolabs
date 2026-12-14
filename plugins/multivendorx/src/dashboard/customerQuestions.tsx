@@ -104,34 +104,34 @@ const CustomerQuestions: React.FC = () => {
 
 	const headers = {
 		product_name: {
-			label: __('Product', 'multivendorx'),
+			label: __('Product', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 		question_text: {
-			label: __('Question', 'multivendorx'),
+			label: __('Question', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => (
 				<div className="question-wrapper">
 					<div className="question">
-						{__('Q:', 'multivendorx')} {row.question_text}{' '}
+						{__('Q:', 'dc-woocommerce-multi-vendor')} {row.question_text}{' '}
 						<BadgeComponent
 							color="blue"
 							text={sprintf(
 								/* translators: %d: number of votes. */
-								_n('%d vote', '%d votes', Number(row.total_votes) || 0, 'multivendorx'),
+								_n('%d vote', '%d votes', Number(row.total_votes) || 0, 'dc-woocommerce-multi-vendor'),
 								Number(row.total_votes) || 0
 							)}
 						/>
 					</div>
 					{row.answer_text && (
 						<div className="answer">
-							{__('A:', 'multivendorx')} {row.answer_text}
+							{__('A:', 'dc-woocommerce-multi-vendor')} {row.answer_text}
 						</div>
 					)}
 					<div className="desc">
-						{__('Asked by', 'multivendorx')} {row.author_name || '—'}
+						{__('Asked by', 'dc-woocommerce-multi-vendor')} {row.author_name || '—'}
 					</div>
 				</div>
 			),
@@ -140,15 +140,15 @@ const CustomerQuestions: React.FC = () => {
 		action: {
 			key: 'action',
 			type: 'action',
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			actions: [
 				{
-					label: __('Answer', 'multivendorx'),
+					label: __('Answer', 'dc-woocommerce-multi-vendor'),
 					icon: 'answer',
 					onClick: (row) => fetchQueriesById(row.id),
 				},
 				{
-					label: __('Edit Product', 'multivendorx'),
+					label: __('Edit Product', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
 					onClick: (row) =>
 						dashNavigate(navigate, [
@@ -166,7 +166,7 @@ const CustomerQuestions: React.FC = () => {
 		info_icon: 'single-product',
 		info_descriptions: [
 			{
-				label: __('By', 'multivendorx'),
+				label: __('By', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: row.store_name || '—',
 			},
@@ -182,17 +182,17 @@ const CustomerQuestions: React.FC = () => {
 	const filters = [
 		{
 			key: 'questionVisibility',
-			label: __('Select Status', 'multivendorx'),
+			label: __('Select Status', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: [
-				{ label: __('All', 'multivendorx'), value: '' },
-				{ label: __('Public', 'multivendorx'), value: 'public' },
-				{ label: __('Private', 'multivendorx'), value: 'private' },
+				{ label: __('All', 'dc-woocommerce-multi-vendor'), value: '' },
+				{ label: __('Public', 'dc-woocommerce-multi-vendor'), value: 'public' },
+				{ label: __('Private', 'dc-woocommerce-multi-vendor'), value: 'private' },
 			],
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -232,19 +232,19 @@ const CustomerQuestions: React.FC = () => {
 				setCategoryCounts([
 					{
 						value: 'all',
-						label: __('All', 'multivendorx'),
+						label: __('All', 'dc-woocommerce-multi-vendor'),
 						count: Number(response.headers['x-wp-total']) || 0,
 					},
 					{
 						value: 'has_answer',
-						label: __('Answered', 'multivendorx'),
+						label: __('Answered', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(response.headers['x-wp-status-answered']) ||
 							0,
 					},
 					{
 						value: 'no_answer',
-						label: __('Unanswered', 'multivendorx'),
+						label: __('Unanswered', 'dc-woocommerce-multi-vendor'),
 						count:
 							Number(
 								response.headers['x-wp-status-unanswered']
@@ -265,7 +265,7 @@ const CustomerQuestions: React.FC = () => {
 	return (
 		<>
 			<NavigatorHeaderComponent
-				headerTitle={__('Customer Questions', 'multivendorx')}
+				headerTitle={__('Customer Questions', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track and respond to customer product questions.',
 					'multivendorx'
@@ -294,7 +294,7 @@ const CustomerQuestions: React.FC = () => {
 					className="popup-drawer"
 					header={{
 						icon: 'question',
-						title: __('Answer Question', 'multivendorx'),
+						title: __('Answer Question', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Ensure unanswered customer questions are addressed and helpful information is available to buyers.',
 							'multivendorx'
@@ -305,15 +305,15 @@ const CustomerQuestions: React.FC = () => {
 							buttons={[
 								{
 									icon: 'close',
-									text: __('Cancel', 'multivendorx'),
+									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 									color: 'red',
 									onClick: () => setSelectedQueries(null),
 								},
 								{
 									icon: 'save',
 									text: saving
-										? __('Saving...', 'multivendorx')
-										: __('Save Answer', 'multivendorx'),
+										? __('Saving...', 'dc-woocommerce-multi-vendor')
+										: __('Save Answer', 'dc-woocommerce-multi-vendor'),
 									disabled: saving,
 									onClick: handleSaveAnswer,
 								},
@@ -323,7 +323,7 @@ const CustomerQuestions: React.FC = () => {
 				>
 					<FormGroupWrapperComponent>
 						<FormGroupComponent
-							label={__('Question', 'multivendorx')}
+							label={__('Question', 'dc-woocommerce-multi-vendor')}
 							htmlFor="question"
 						>
 							<TextInput
@@ -334,7 +334,7 @@ const CustomerQuestions: React.FC = () => {
 						</FormGroupComponent>
 
 						<FormGroupComponent
-							label={__('Answer', 'multivendorx')}
+							label={__('Answer', 'dc-woocommerce-multi-vendor')}
 							htmlFor="ans"
 						>
 							<TextAreaInput

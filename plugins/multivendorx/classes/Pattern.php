@@ -43,7 +43,7 @@ class Pattern {
         register_block_pattern_category(
             'multivendorx',
             array(
-                'label' => __( 'MultiVendorX', 'multivendorx' ),
+                'label' => __( 'MultiVendorX', 'dc-woocommerce-multi-vendor' ),
             )
         );
     }

@@ -72,7 +72,7 @@ class Tracking extends \WP_REST_Controller {
         if ( ! $order ) {
             return new \WP_Error(
                 'invalid_order',
-                __( 'Invalid order.', 'multivendorx' ),
+                __( 'Invalid order.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 400 )
             );
         }
@@ -81,7 +81,7 @@ class Tracking extends \WP_REST_Controller {
         if ( ! $store_id || $store_id !== absint( $order->get_meta( Utill::POST_META_SETTINGS['store_id'] ) ) ) {
             return new \WP_Error(
                 'rest_forbidden',
-                __( 'You are not allowed to add tracking to this order.', 'multivendorx' ),
+                __( 'You are not allowed to add tracking to this order.', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
         }
@@ -117,7 +117,7 @@ class Tracking extends \WP_REST_Controller {
         return rest_ensure_response(
             array(
                 'success' => true,
-                'message' => __( 'Shipment tracking added successfully.', 'multivendorx' ),
+                'message' => __( 'Shipment tracking added successfully.', 'dc-woocommerce-multi-vendor' ),
             )
         );
     }

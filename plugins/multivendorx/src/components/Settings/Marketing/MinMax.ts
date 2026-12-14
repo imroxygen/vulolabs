@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 export default {
 	id: 'min-max',
 	priority: 6,
-	headerTitle: __('Min/Max', 'multivendorx'),
+	headerTitle: __('Min/Max', 'dc-woocommerce-multi-vendor'),
 	settingTitle: 'Per-product/listing purchase limits',
 	headerDescription: __(
 		'Set purchase limits for individual products to prevent bulk buying or ensure minimum order quantities.',
@@ -19,7 +19,7 @@ export default {
 			key: 'section_product_purchase_limits',
 			type: 'section',
 			icon: 'min-max',
-			title: __('Product Purchase Limits', 'multivendorx'),
+			title: __('Product Purchase Limits', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The smallest and largest quantity or amount a customer can buy of a product/listing.',
 				'multivendorx'
@@ -28,7 +28,7 @@ export default {
 		{
 			key: 'product_quantity_rules',
 			type: 'nested',
-			label: __('Purchase quantity limits', 'multivendorx'),
+			label: __('Purchase quantity limits', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			settingDescription: __(
 				'Set purchase limits for individual products/listing to prevent bulk buying or ensure minimum order quantities.',
@@ -43,13 +43,13 @@ export default {
 			nestedFields: [
 				{
 					key: 'product_min_quantity',
-					preText: __('Min', 'multivendorx'),
+					preText: __('Min', 'dc-woocommerce-multi-vendor'),
 					size: 10,
 					type: 'number',
 				},
 				{
 					key: 'product_max_quantity',
-					preText: __('Max', 'multivendorx'),
+					preText: __('Max', 'dc-woocommerce-multi-vendor'),
 					size: 10,
 					type: 'number',
 				},
@@ -58,7 +58,7 @@ export default {
 		{
 			key: 'product_amount_rules',
 			type: 'nested',
-			label: __('Product/listing purchase amount', 'multivendorx'),
+			label: __('Product/listing purchase amount', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			settingDescription: __(
 				'Control how much a customer can spend on an individual product/listing by defining minimum and maximum purchase values.',
@@ -72,14 +72,14 @@ export default {
 			nestedFields: [
 				{
 					key: 'product_min_amount',
-					preText: __('Min', 'multivendorx'),
+					preText: __('Min', 'dc-woocommerce-multi-vendor'),
 					postText: appLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',
 				},
 				{
 					key: 'product_max_amount',
-					preText: __('Max', 'multivendorx'),
+					preText: __('Max', 'dc-woocommerce-multi-vendor'),
 					postText: appLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',
@@ -90,7 +90,7 @@ export default {
 			key: 'section_order_purchase_limits',
 			type: 'section',
 			icon: 'cart',
-			title: __('Order Purchase Limits', 'multivendorx'),
+			title: __('Order Purchase Limits', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Set limits on the total quantity or total value of an order to control bulk purchases or enforce minimum order requirements.',
 				'multivendorx'
@@ -99,7 +99,7 @@ export default {
 		{
 			key: 'order_quantity_rules',
 			type: 'nested',
-			label: __('Total Items', 'multivendorx'),
+			label: __('Total Items', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			settingDescription: __(
 				'Set the minimum and maximum number of items a customer can include in their cart.',
@@ -114,13 +114,13 @@ export default {
 			nestedFields: [
 				{
 					key: 'order_min_quantity',
-					preText: __('Min', 'multivendorx'),
+					preText: __('Min', 'dc-woocommerce-multi-vendor'),
 					size: 10,
 					type: 'number',
 				},
 				{
 					key: 'order_max_quantity',
-					preText: __('Max', 'multivendorx'),
+					preText: __('Max', 'dc-woocommerce-multi-vendor'),
 					size: 10,
 					type: 'number',
 				},
@@ -129,7 +129,7 @@ export default {
 		{
 			key: 'order_amount_rules',
 			type: 'nested',
-			label: __('Order Value', 'multivendorx'),
+			label: __('Order Value', 'dc-woocommerce-multi-vendor'),
 			single: true,
 			settingDescription: __(
 				'Set the minimum and maximum total spend allowed for an order.',
@@ -144,14 +144,14 @@ export default {
 			nestedFields: [
 				{
 					key: 'order_min_amount',
-					preText: __('Min', 'multivendorx'),
+					preText: __('Min', 'dc-woocommerce-multi-vendor'),
 					postText: appLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',
 				},
 				{
 					key: 'order_max_amount',
-					preText: __('Max', 'multivendorx'),
+					preText: __('Max', 'dc-woocommerce-multi-vendor'),
 					postText: appLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',

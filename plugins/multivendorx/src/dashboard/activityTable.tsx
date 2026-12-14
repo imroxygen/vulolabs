@@ -13,7 +13,7 @@ const ActivitiesTable = (React.FC = () => {
 	const [isLoading, setIsLoading] = useState(false);
 	const headers = {
 		title: {
-			label: __('Title', 'multivendorx'),
+			label: __('Title', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			badgesKey: 'info_badges',
@@ -46,8 +46,8 @@ const ActivitiesTable = (React.FC = () => {
 			})
 			.catch(() => {
 				NoticeManager.add({
-					title: __('Error', 'multivendorx'),
-					message: __('Failed to load activities', 'multivendorx'),
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to load activities', 'dc-woocommerce-multi-vendor'),
 					type: 'error',
 					position: 'float',
 				});

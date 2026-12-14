@@ -13,7 +13,7 @@ const Notifications = () => {
 			type: 'file',
 			content: {
 				id: 'notifications',
-				headerTitle: __('Notifications', 'multivendorx'),
+				headerTitle: __('Notifications', 'dc-woocommerce-multi-vendor'),
 				headerIcon: 'marketplace-membership',
 				hideSettingHeader: true,
 			},
@@ -22,7 +22,7 @@ const Notifications = () => {
 			type: 'file',
 			content: {
 				id: 'activities',
-				headerTitle: __('Activities', 'multivendorx'),
+				headerTitle: __('Activities', 'dc-woocommerce-multi-vendor'),
 				headerIcon: 'marketplace-membership',
 				hideSettingHeader: true,
 			},
@@ -51,9 +51,9 @@ const Notifications = () => {
 			appLocalizer={appLocalizer}
 			menuIcon={true}
 			headerIcon="report"
-			headerTitle={__('Notifications', 'multivendorx')}
+			headerTitle={__('Notifications', 'dc-woocommerce-multi-vendor')}
 			headerDescription={__(
-				'Track important marketplace updates and activities, including order alerts, store notifications, and recent actions across the platform.','multivendorx')}
+				'Track important marketplace updates and activities, including order alerts, store notifications, and recent actions across the platform.','dc-woocommerce-multi-vendor')}
 			variant={'compact'}
 			Link={Link}
 		/>

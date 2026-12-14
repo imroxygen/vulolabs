@@ -309,7 +309,7 @@ const BusinessAddress = () => {
 			<FormGroupWrapperComponent>
 				{/* Address */}
 				<FormGroupComponent
-					label={__('Address *', 'multivendorx')}
+					label={__('Address *', 'dc-woocommerce-multi-vendor')}
 					htmlFor="address"
 				>
 					<TextInput
@@ -322,7 +322,7 @@ const BusinessAddress = () => {
 				{/* City */}
 				<FormGroupComponent
 					cols={6}
-					label={__('City', 'multivendorx')}
+					label={__('City', 'dc-woocommerce-multi-vendor')}
 					htmlFor="city"
 				>
 					<TextInput
@@ -336,7 +336,7 @@ const BusinessAddress = () => {
 				{/* Zip */}
 				<FormGroupComponent
 					cols={6}
-					label={__('Zip code', 'multivendorx')}
+					label={__('Zip code', 'dc-woocommerce-multi-vendor')}
 					htmlFor="zip"
 				>
 					<TextInput
@@ -350,7 +350,7 @@ const BusinessAddress = () => {
 				{/* Country */}
 				<FormGroupComponent
 					cols={6}
-					label={__('Country', 'multivendorx')}
+					label={__('Country', 'dc-woocommerce-multi-vendor')}
 					htmlFor="country"
 				>
 					<SelectInput
@@ -365,7 +365,7 @@ const BusinessAddress = () => {
 				{/* State */}
 				<FormGroupComponent
 					cols={6}
-					label={__('State', 'multivendorx')}
+					label={__('State', 'dc-woocommerce-multi-vendor')}
 					htmlFor="state"
 				>
 					<SelectInput

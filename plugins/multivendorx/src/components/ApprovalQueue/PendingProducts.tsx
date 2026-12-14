@@ -105,7 +105,7 @@ const PendingProducts: React.FC<object> = () => {
 
 	const headers = {
 		name: {
-			label: __('Product Name', 'multivendorx'),
+			label: __('Product Name', 'dc-woocommerce-multi-vendor'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
@@ -113,21 +113,21 @@ const PendingProducts: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
-			label: __('Action', 'multivendorx'),
+			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				return (
 					<ButtonInput
 						buttons={[
 							{
 								icon: 'check',
-								text: __('Approve', 'multivendorx'),
+								text: __('Approve', 'dc-woocommerce-multi-vendor'),
 								color: 'purple',
 								onClick: () =>
 									handleSingleAction('publish', row.id),
 							},
 							{
 								icon: 'close',
-								text: __('Reject', 'multivendorx'),
+								text: __('Reject', 'dc-woocommerce-multi-vendor'),
 								color: 'red',
 								onClick: () =>
 									handleSingleAction('reject', row.id),
@@ -142,13 +142,13 @@ const PendingProducts: React.FC<object> = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'multivendorx'),
+			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'multivendorx'),
+			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -212,17 +212,17 @@ const PendingProducts: React.FC<object> = () => {
 		info_link: getUrl(row.id, 'product') || '',
 		info_descriptions: [
 			{
-				label: __('SKU', 'multivendorx'),
+				label: __('SKU', 'dc-woocommerce-multi-vendor'),
 				icon: 'single-product',
 				value: row.sku || '—',
 			},
 			{
-				label: __('By', 'multivendorx'),
+				label: __('By', 'dc-woocommerce-multi-vendor'),
 				icon: 'storefront',
 				value: row.store_name || '—',
 			},
 			{
-				label: __('Price', 'multivendorx'),
+				label: __('Price', 'dc-woocommerce-multi-vendor'),
 				icon: 'dollar',
 				value: formatCurrency(row.price),
 			},
@@ -248,7 +248,7 @@ const PendingProducts: React.FC<object> = () => {
 		<>
 			<ListGate
 				feature={{
-					title: __('Products awaiting review', 'multivendorx'),
+					title: __('Products awaiting review', 'dc-woocommerce-multi-vendor'),
 					description: '',
 					icon: 'single-product',
 				}}
@@ -257,7 +257,7 @@ const PendingProducts: React.FC<object> = () => {
 						headers={headers}
 						variant="transparent"
 						search={{
-							placeholder: __('Search products…', 'multivendorx'),
+							placeholder: __('Search products…', 'dc-woocommerce-multi-vendor'),
 						}}
 						filters={filters}
 						format={appLocalizer.date_format}
@@ -288,13 +288,13 @@ const PendingProducts: React.FC<object> = () => {
 								className="mvx-locked-button"
 								href={'#&tab=settings&subtab=store-permissions'}
 							>
-								{__('Store permissions', 'multivendorx')}
+								{__('Store permissions', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
 								className="mvx-locked-link"
 								href={`${appLocalizer.admin_url}edit.php?post_type=product`}
 							>
-								{__('View products', 'multivendorx')}
+								{__('View products', 'dc-woocommerce-multi-vendor')}
 							</a>
 						</>
 					),
@@ -313,7 +313,7 @@ const PendingProducts: React.FC<object> = () => {
 					onQueryUpdate={gatedProps.onQueryUpdate}
 					ids={rowIds}
 					search={{
-						placeholder: __('Search products…', 'multivendorx'),
+						placeholder: __('Search products…', 'dc-woocommerce-multi-vendor'),
 					}}
 					filters={filters}
 					format={appLocalizer.date_format}
@@ -339,14 +339,14 @@ const PendingProducts: React.FC<object> = () => {
 					className="popup-drawer"
 					header={{
 						icon: 'cart',
-						title: __('Reason', 'multivendorx'),
+						title: __('Reason', 'dc-woocommerce-multi-vendor'),
 					}}
 					footer={
 						<ButtonInput
 							buttons={[
 								{
 									icon: 'close',
-									text: __('Cancel', 'multivendorx'),
+									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
 									color: 'red',
 									onClick: () => {
 										setRejectPopupOpen(false);
@@ -357,8 +357,8 @@ const PendingProducts: React.FC<object> = () => {
 								{
 									icon: 'cross',
 									text: isSubmitting
-										? __('Submitting...', 'multivendorx')
-										: __('Reject', 'multivendorx'),
+										? __('Submitting...', 'dc-woocommerce-multi-vendor')
+										: __('Reject', 'dc-woocommerce-multi-vendor'),
 									disabled: isSubmitting,
 									onClick: submitReject,
 								},

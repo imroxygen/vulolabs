@@ -42,23 +42,5 @@ export default {
             apiLink: 'logs',
             fileName: 'error.txt',
         },
-        {
-            key: 'custom_css_section',
-            type: 'section',
-            icon: 'css',
-            title: __('Additional CSS', 'catalogx'),
-            desc: __(
-                'Add custom CSS to customize the appearance of the enquiry form.',
-                'catalogx'
-            ),
-        },
-        {
-            key: 'custom_css_product_page',
-            type: 'textarea',
-            desc: __(
-                'Enter your custom CSS here to customize the enquiry form.',
-                'catalogx'
-            ),
-        },
     ],
 };

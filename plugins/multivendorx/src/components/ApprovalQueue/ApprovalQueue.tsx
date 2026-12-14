@@ -112,9 +112,9 @@ const ApprovalQueue = () => {
 			condition: settings?.onboarding?.approve_store === 'manually',
 			content: {
 				id: 'stores',
-				headerTitle: __('Stores', 'multivendorx'),
-				headerDescription: __('New store applications', 'multivendorx'),
-				settingTitle: __('Stores waiting for approval', 'multivendorx'),
+				headerTitle: __('Stores', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('New store applications', 'dc-woocommerce-multi-vendor'),
+				settingTitle: __('Stores waiting for approval', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Approve a store to open it on your marketplace, or reject it with a reason.',
 					'multivendorx'
@@ -130,12 +130,12 @@ const ApprovalQueue = () => {
 			// 	),
 			content: {
 				id: 'products',
-				headerTitle: __('Products', 'multivendorx'),
+				headerTitle: __('Products', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __(
 					'New listings from stores',
 					'multivendorx'
 				),
-				settingTitle: __('Products waiting for review', 'multivendorx'),
+				settingTitle: __('Products waiting for review', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Publish a listing to put it on sale, or reject it so the store can fix it.',
 					'multivendorx'
@@ -151,12 +151,12 @@ const ApprovalQueue = () => {
 				),
 			content: {
 				id: 'coupons',
-				headerTitle: __('Coupons', 'multivendorx'),
+				headerTitle: __('Coupons', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __(
 					'Discounts stores created',
 					'multivendorx'
 				),
-				settingTitle: __('Coupons waiting for review', 'multivendorx'),
+				settingTitle: __('Coupons waiting for review', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Publish a coupon so shoppers can use it, or reject it before it goes live.',
 					'multivendorx'
@@ -169,7 +169,7 @@ const ApprovalQueue = () => {
 			condition: settings?.payouts?.withdraw_type === 'manual',
 			content: {
 				id: 'withdrawal',
-				headerTitle: __('Withdrawals', 'multivendorx'),
+				headerTitle: __('Withdrawals', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __(
 					'Stores asking to be paid',
 					'multivendorx'
@@ -189,9 +189,9 @@ const ApprovalQueue = () => {
 			type: 'file',
 			content: {
 				id: 'deactivate-requests',
-				headerTitle: __('Deactivations', 'multivendorx'),
-				headerDescription: __('Stores asking to close', 'multivendorx'),
-				settingTitle: __('Stores asking to close', 'multivendorx'),
+				headerTitle: __('Deactivations', 'dc-woocommerce-multi-vendor'),
+				headerDescription: __('Stores asking to close', 'dc-woocommerce-multi-vendor'),
+				settingTitle: __('Stores asking to close', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Approve to close the store for good, or reject to keep it open.',
 					'multivendorx'
@@ -262,7 +262,7 @@ const ApprovalQueue = () => {
 			Link={Link}
 			variant={'card'}
 			headerIcon="approval"
-			headerTitle={__('Approval Queue', 'multivendorx')}
+			headerTitle={__('Approval Queue', 'dc-woocommerce-multi-vendor')}
 			headerDescription={__(
 				'Everything stores are waiting on you for: new stores, listings, coupons, payouts and closures.',
 				'multivendorx'
