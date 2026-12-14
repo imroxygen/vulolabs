@@ -29,7 +29,7 @@ class Webhooks {
      * @return array
      */
     public function register_topics( $topics ) {
-        $topics['subscriber.subscribed'] = array(
+        $topics['subscriber.added'] = array(
             'label' => __( 'Subscriber Subscribed', 'notifima' ),
         );
 
