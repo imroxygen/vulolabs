@@ -4,6 +4,15 @@
 'plugin: vulocart':
   - plugins/vulocart/**/*
 
+'plugin: vuloform':
+  - plugins/vuloform/**/*
+
+'plugin: vulomail':
+  - plugins/vulomail/**/*
+
+'plugin: vulobackup':
+  - plugins/vulobackup/**/*
+
 'plugin: multivendorx':
   - plugins/multivendorx/**/*
 

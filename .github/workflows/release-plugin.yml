@@ -114,8 +114,12 @@ jobs:
           chmod +x wp-cli.phar
           sudo mv wp-cli.phar /usr/local/bin/wp
 
-      # zyra is consumed as the published '@multivendorx/zyra' npm package,
-      # not a local workspace package - no "Build Zyra" step needed here.
+      # zyra lives in its own repository (github.com/multivendorx/zyra) and is
+      # consumed as the published '@multivendorx/zyra' package from the public
+      # npm registry - not a local workspace package, so there's no "Build Zyra"
+      # step here. It publishes with `npm publish --access public`, so installing
+      # it needs no auth at all (unlike GitHub Packages, which requires a token
+      # for every install regardless of visibility).
       - name: Install Dependencies
         run: pnpm install --no-frozen-lockfile
 
@@ -133,6 +137,10 @@ jobs:
           cd plugins/${{ github.event.inputs.plugin }}
           pnpm run build
 
+      # No separate POT-generation step here - build:zip already runs the
+      # plugin's own `makepot` script (correct per-plugin --include list,
+      # domain, and headers), so a standalone `wp i18n make-pot` step here
+      # would just generate a POT that gets immediately overwritten.
       - name: Create ZIP
         run: |
           cd plugins/${{ github.event.inputs.plugin }}

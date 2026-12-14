@@ -12,12 +12,12 @@ const createWebpackConfig = require(
 module.exports = createWebpackConfig( __dirname, {
 	vendorPatterns: [
 		{
-			from: path.resolve( __dirname, '../../packages/js/vulocart-sdk/dist/vulocart-sdk.js' ),
+			from: path.resolve( __dirname, 'packages/sdk/dist/vulocart-sdk.js' ),
 			to: path.resolve( __dirname, 'assets/js/vulocart-sdk.js' ),
 			noErrorOnMissing: true,
 		},
 		{
-			from: path.resolve( __dirname, '../../packages/js/vulocart-sdk/dist/vulocart-sdk.js.map' ),
+			from: path.resolve( __dirname, 'packages/sdk/dist/vulocart-sdk.js.map' ),
 			to: path.resolve( __dirname, 'assets/js/vulocart-sdk.js.map' ),
 			noErrorOnMissing: true,
 		},

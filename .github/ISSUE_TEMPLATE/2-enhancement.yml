@@ -10,8 +10,9 @@ body:
 
         Please provide us with the information requested in this form.
 
-        Make sure to look through existing `type: enhancement` issues to see whether your idea is already being discussed.
+        Make sure to look through [existing `type: enhancement` issues](https://github.com/vulolabs/vulolabs/issues?q=is%3Aopen+is%3Aissue+label%3A%22Enhancement%22) to see whether your idea is already being discussed.
         Feel free to contribute to any existing issues.
+        Search tip: You can filter our issues using [our enhancement label](https://github.com/vulolabs/vulolabs/issues?q=is%3Aissue+label%3A%22Enhancement%22).
         Search tip: Make use of [GitHub's search syntax to refine your search](https://help.github.com/en/github/searching-for-information-on-github/searching-issues-and-pull-requests).
   - type: dropdown
     id: plugin
@@ -20,6 +21,13 @@ body:
       options:
         - VuloPilot
         - VuloCart
+        - VuloForm
+        - VuloMail
+        - VuloBackup
+        - MultiVendorX
+        - CatalogX
+        - MooWoodle
+        - Notifima
     validations:
       required: true
   - type: textarea

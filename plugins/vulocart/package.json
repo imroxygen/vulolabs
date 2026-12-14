@@ -70,7 +70,7 @@
 				"modules/**/*.{js,jsx,ts,tsx,scss,png,jpg,jpeg,gif,svg,webp}",
 				"webpack.config.js",
 				"tsconfig.json",
-				"../../packages/js/vulocart-sdk/dist/vulocart-sdk.js"
+				"packages/sdk/dist/vulocart-sdk.js"
 			],
 			"output": [
 				"assets/**"
