@@ -94,40 +94,6 @@ const formatWordPressDate = (value?: string): string => {
     );
 };
 
-const normalizeTopic = (topic: string): string =>
-    topic.replace(/[^a-z0-9]/gi, '').toLowerCase();
-
-const resolveTopicValue = (
-    topic: string,
-    topicOptions: TopicOption[]
-): string => {
-    const exact = topicOptions.find((option) => option.value === topic);
-
-    if (exact) {
-        return exact.value;
-    }
-
-    const normalizedTopic = normalizeTopic(topic);
-    return (
-        topicOptions.find(
-            (option) => normalizeTopic(option.value) === normalizedTopic
-        )?.value || topic
-    );
-};
-
-const formatTopicLabel = (
-    topic: string,
-    topicOptions: TopicOption[]
-): string => {
-    const resolvedTopic = resolveTopicValue(topic, topicOptions);
-    return (
-        topicOptions.find((option) => option.value === resolvedTopic)?.label ||
-        topic.replace(/[._-]+/g, ' ').replace(/\b\w/g, (character) =>
-            character.toUpperCase()
-        )
-    );
-};
-
 const WebhooksPanel: React.FC = () => {
     const [webhooks, setWebhooks] = useState<Webhook[]>([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -151,12 +117,8 @@ const WebhooksPanel: React.FC = () => {
         'X-WP-Nonce': appLocalizer.nonce,
     };
 
-    const topicOptions: TopicOption[] = (
-        (appLocalizer as any).webhooks?.topics || []
-    ).map((topic: TopicOption) => ({
-        value: String(topic.value),
-        label: String(topic.label),
-    }));
+    const topicOptions: TopicOption[] =
+        appLocalizer.webhooks?.topics || [];
 
     /**
      * Refresh webhook table data.
@@ -265,9 +227,7 @@ const WebhooksPanel: React.FC = () => {
         setFormData({
             name: webhook.name || '',
             delivery_url: webhook.delivery_url || '',
-            topic: webhook.topic
-                ? resolveTopicValue(webhook.topic, topicOptions)
-                : '',
+            topic: webhook.topic || '',
             status: webhook.status || 'active',
             secret: webhook.secret || '',
         });
@@ -421,9 +381,9 @@ const WebhooksPanel: React.FC = () => {
                         {
                             icon: 'clock',
                             label: __('Event', 'moowoodle'),
-                            value: row.topic
-                                ? formatTopicLabel(row.topic, topicOptions)
-                                : '-',
+                            value: topicOptions.find(
+                                (topic) => topic.value === row.topic
+                            )?.label || row.topic || '-',
                         },
                         {
                             icon: 'calendar',
