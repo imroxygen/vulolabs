@@ -27,11 +27,11 @@ class Sender {
 	private $logger;
 
 	/**
-	 * Registered webhook events.
+	 * Registered webhook topics.
 	 *
 	 * @var array
 	 */
-	private $events = array();
+	private $topics = array();
 
 	/**
 	 * Constructor.
@@ -44,7 +44,7 @@ class Sender {
 
 		$plugin_slug = $this->webhooks->get_service( 'plugin_slug' );
 
-		$this->events = apply_filters( $plugin_slug . '_webhooks_topics', array() );
+		$this->topics = apply_filters( $plugin_slug . '_webhooks_topics', array() );
 
 		add_action( $plugin_slug . '_webhooks_trigger', array( $this, 'handle_event' ), 10, 2 );
 	}
@@ -58,7 +58,7 @@ class Sender {
 	 */
 	public function handle_event( $topic, $resource = null ) {
 
-		if ( ! is_string( $topic ) || ! array_key_exists( $topic, $this->events ) ) {
+		if ( ! is_string( $topic ) || ! array_key_exists( $topic, $this->topics ) ) {
 			return;
 		}
 

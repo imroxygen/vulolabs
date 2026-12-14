@@ -132,9 +132,7 @@ class RESTController {
 	}
 
 	/**
-	 * Create webhook subscriptions.
-	 *
-	 * Creates one database row for each selected topic.
+	 * Create a webhook subscription.
 	 *
 	 * @param \WP_REST_Request $request REST request.
 	 * @return \WP_REST_Response|\WP_Error
@@ -142,37 +140,15 @@ class RESTController {
 	public function create_item( $request ) {
 		$data = $request->get_json_params();
 
-		if ( ! is_array( $data ) || empty( $data['name'] ) || empty( $data['delivery_url'] ) || empty( $data['topics'] ) ) {
+		if ( ! is_array( $data ) || empty( $data['name'] ) || empty( $data['delivery_url'] ) || empty( $data['topic'] ) ) {
 			return new \WP_Error(
 				'rest_invalid_webhook',
-				__( 'Name, delivery URL, and topics are required.', 'vulolabs-webhooks' ),
+				__( 'Name, delivery URL, and topic are required.', 'vulolabs-webhooks' ),
 				array( 'status' => 400 )
 			);
 		}
 
-		if ( ! is_array( $data['topics'] ) ) {
-			return new \WP_Error(
-				'rest_invalid_topics',
-				__( 'Topics must be an array.', 'vulolabs-webhooks' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		$event_manager = $this->webhooks->get_service( 'event_manager' );
-		$repository    = $this->webhooks->get_service( 'repository' );
-		$topics        = $event_manager->get_topics();
-
-		$selected_topics = array_unique( $data['topics'] );
-
-		foreach ( $selected_topics as $topic ) {
-			if ( ! is_string( $topic ) || ! array_key_exists( $topic, $topics ) ) {
-				return new \WP_Error(
-					'rest_invalid_topic',
-					__( 'One or more selected topics are invalid.', 'vulolabs-webhooks' ),
-					array( 'status' => 400 )
-				);
-			}
-		}
+		$repository = $this->webhooks->get_service( 'repository' );
 
 		if ( ! wp_http_validate_url( $data['delivery_url'] ) ) {
 			return new \WP_Error(
@@ -182,40 +158,40 @@ class RESTController {
 			);
 		}
 
+		$status = isset( $data['status'] ) ? sanitize_key( $data['status'] ) : 'active';
+
+		if ( ! in_array( $status, array( 'active', 'inactive' ), true ) ) {
+			return new \WP_Error(
+				'rest_invalid_status',
+				__( 'The selected status is invalid.', 'vulolabs-webhooks' ),
+				array( 'status' => 400 )
+			);
+		}
+
 		$secret = ! empty( $data['secret'] ) ? sanitize_text_field( $data['secret'] ) : wp_generate_password( 32, false );
 
-		$created_ids = array();
+		$id = $repository->create(
+			array(
+				'user_id'      => get_current_user_id(),
+				'name'         => sanitize_text_field( $data['name'] ),
+				'delivery_url' => esc_url_raw( $data['delivery_url'] ),
+				'secret'       => $secret,
+				'topic'        => sanitize_text_field( $data['topic'] ),
+				'status'       => $status,
+			)
+		);
 
-		foreach ( $selected_topics as $topic ) {
-			$id = $repository->create(
-				array(
-					'user_id'      => get_current_user_id(),
-					'name'         => sanitize_text_field( $data['name'] ),
-					'delivery_url' => esc_url_raw( $data['delivery_url'] ),
-					'secret'       => $secret,
-					'topic'        => sanitize_text_field( $topic ),
-					'status'       => 'active',
-				)
+		if ( false === $id ) {
+			return new \WP_Error(
+				'rest_webhook_create_failed',
+				__( 'Unable to create webhook subscription.', 'vulolabs-webhooks' ),
+				array( 'status' => 500 )
 			);
-
-			if ( false === $id ) {
-				foreach ( $created_ids as $created_id ) {
-					$repository->delete( $created_id );
-				}
-
-				return new \WP_Error(
-					'rest_webhook_create_failed',
-					__( 'Unable to create webhook subscriptions.', 'vulolabs-webhooks' ),
-					array( 'status' => 500 )
-				);
-			}
-
-			$created_ids[] = $id;
 		}
 
 		return rest_ensure_response(
 			array(
-				'ids'    => $created_ids,
+				'id'     => $id,
 				'secret' => $secret,
 			)
 		);
@@ -230,7 +206,7 @@ class RESTController {
 	public function update_item( $request ) {
 		$id         = absint( $request['id'] );
 		$repository = $this->webhooks->get_service( 'repository' );
-		$webhook = $repository->get_webhooks( array( 'id' => $id ) );
+		$webhook    = $repository->get_webhooks( array( 'id' => $id ) );
 
 		if ( empty( $webhook ) || (int) $webhook['user_id'] !== get_current_user_id() ) {
 			return new \WP_Error(
@@ -250,35 +226,36 @@ class RESTController {
 			);
 		}
 
-		if ( isset( $data['topic'] ) ) {
-			$event_manager = $this->webhooks->get_service( 'event_manager' );
-			$topics        = $event_manager->get_topics();
+		if ( isset( $data['name'] ) ) {
+			$data['name'] = sanitize_text_field( $data['name'] );
+		}
 
-			if ( ! is_string( $data['topic'] ) || ! array_key_exists( $data['topic'], $topics ) ) {
-				return new \WP_Error(
-					'rest_invalid_topic',
-					__( 'The selected topic is invalid.', 'vulolabs-webhooks' ),
-					array( 'status' => 400 )
-				);
-			}
-
-			$data['topic'] = sanitize_text_field( $data['topic'] );
+		if ( isset( $data['delivery_url'] ) && ! wp_http_validate_url( $data['delivery_url'] ) ) {
+			return new \WP_Error(
+				'rest_invalid_delivery_url',
+				__( 'Please provide a valid delivery URL.', 'vulolabs-webhooks' ),
+				array( 'status' => 400 )
+			);
 		}
 
 		if ( isset( $data['delivery_url'] ) ) {
-			if ( ! wp_http_validate_url( $data['delivery_url'] ) ) {
-				return new \WP_Error(
-					'rest_invalid_delivery_url',
-					__( 'Please provide a valid delivery URL.', 'vulolabs-webhooks' ),
-					array( 'status' => 400 )
-				);
-			}
-
 			$data['delivery_url'] = esc_url_raw( $data['delivery_url'] );
 		}
 
-		if ( isset( $data['name'] ) ) {
-			$data['name'] = sanitize_text_field( $data['name'] );
+		if ( isset( $data['topic'] ) ) {
+			$data['topic'] = sanitize_text_field( $data['topic'] );
+		}
+
+		if ( isset( $data['status'] ) ) {
+			$data['status'] = sanitize_key( $data['status'] );
+
+			if ( ! in_array( $data['status'], array( 'active', 'inactive' ), true ) ) {
+				return new \WP_Error(
+					'rest_invalid_status',
+					__( 'The selected status is invalid.', 'vulolabs-webhooks' ),
+					array( 'status' => 400 )
+				);
+			}
 		}
 
 		if ( isset( $data['secret'] ) && '' !== $data['secret'] ) {
