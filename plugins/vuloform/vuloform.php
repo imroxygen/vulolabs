@@ -3,8 +3,8 @@
  * Plugin Name: VuloForm
  * Plugin URI: https://vuloform.com/
  * Description: Every form your website needs. One simple builder. Drag-and-drop forms with conditional logic, multi-step pages, file uploads, submissions, notifications and webhooks.
- * Author: VuloLabs
  * Version: 1.0.4
+ * Author: VuloLabs
  * Author URI: https://vulolabs.com/
  * Requires at least: 6.4
  * Requires PHP: 8.0
