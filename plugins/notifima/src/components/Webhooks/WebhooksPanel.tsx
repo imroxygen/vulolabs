@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
@@ -77,7 +77,7 @@ const formatLocalDate = (value?: string): string => {
         return value;
     }
 
-    const dateFormat = String((appLocalizer as any).date_format || 'YYYY-MM-DD');
+    const dateFormat = String((notifimaAppLocalizer as any).date_format || 'YYYY-MM-DD');
     const parts: Record<string, string> = {
         YYYY: String(date.getFullYear()),
         YY: String(date.getFullYear()).slice(-2),
@@ -114,14 +114,14 @@ const WebhooksPanel: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
 
-    const endpoint = getApiLink(appLocalizer, 'webhooks');
+    const endpoint = getApiLink(notifimaAppLocalizer, 'webhooks');
 
     const requestHeaders = {
-        'X-WP-Nonce': appLocalizer.nonce,
+        'X-WP-Nonce': notifimaAppLocalizer.nonce,
     };
 
     const topicOptions: TopicOption[] =
-        appLocalizer.webhooks?.topics || [];
+        notifimaAppLocalizer.webhooks?.topics || [];
 
     /**
      * Refresh webhook table data.
@@ -253,7 +253,7 @@ const WebhooksPanel: React.FC = () => {
         setError(null);
 
         const url = editId
-            ? getApiLink(appLocalizer, `webhooks/${editId}`)
+            ? getApiLink(notifimaAppLocalizer, `webhooks/${editId}`)
             : endpoint;
 
         const commonPayload = {
@@ -272,7 +272,7 @@ const WebhooksPanel: React.FC = () => {
 
         try {
             await sendApiResponse<WebhookResponse>(
-                appLocalizer,
+                notifimaAppLocalizer,
                 url,
                 payload,
                 { headers: requestHeaders }
@@ -303,8 +303,8 @@ const WebhooksPanel: React.FC = () => {
 
         try {
             await sendApiResponse(
-                appLocalizer,
-                getApiLink(appLocalizer, `webhooks/${webhook.id}`),
+                notifimaAppLocalizer,
+                getApiLink(notifimaAppLocalizer, `webhooks/${webhook.id}`),
                 { status: newStatus },
                 { headers: requestHeaders }
             );
@@ -338,7 +338,7 @@ const WebhooksPanel: React.FC = () => {
 
         try {
             const response = await fetch(
-                getApiLink(appLocalizer, `webhooks/${deleteId}`),
+                getApiLink(notifimaAppLocalizer, `webhooks/${deleteId}`),
                 {
                     method: 'DELETE',
                     headers: requestHeaders,
