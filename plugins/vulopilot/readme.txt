@@ -6,7 +6,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -504,6 +504,10 @@ VuloPilot's admin interface, scanners and dashboard widgets are built with React
 11. Website activity timeline.
 
 == Changelog ==
+
+= 1.0.2 - 2026-12-15 =
+
+* Added     - Compatibility of WordPress 7.2.
 
 = 1.0.1 - 2026-11-23 =
 
