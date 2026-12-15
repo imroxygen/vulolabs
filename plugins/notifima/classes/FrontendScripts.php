@@ -290,6 +290,7 @@ class FrontendScripts {
 						'data_populated' => Utill::notifima_is_populated(),
 						'pro_url'       => esc_url( NOTIFIMA_PRO_SHOP_URL ),
 						'free_version'  => Notifima()->version,
+						'date_format'   => Utill::wp_to_react_date_format( get_option( 'date_format' ) ),
 						// The dashboard greets the admin by name ("Good morning, Ana"); empty when no one is logged in.
 						'user_first_name' => $first_name,
                         'pro_data'      => apply_filters(

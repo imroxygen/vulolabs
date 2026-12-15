@@ -4,7 +4,7 @@ import WebhooksPanel from '../Webhooks/WebhooksPanel';
 
 export default {
 	id: 'webhooks',
-	priority: 6,
+	priority: 16,
 	headerTitle: __('Webhooks', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Manage webhook endpoints and marketplace events.',

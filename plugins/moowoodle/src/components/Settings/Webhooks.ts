@@ -4,7 +4,7 @@ import WebhooksPanel from './WebhooksPanel';
 
 export default {
 	id: 'webhooks',
-	priority: 6,
+	priority: 7,
 	headerTitle: __('Webhooks', 'moowoodle'),
 	headerDescription: __(
 		'Manage webhook endpoints and the events sent to external services.',

@@ -4,7 +4,7 @@ import WebhooksPanel from '../Webhooks/WebhooksPanel';
 
 export default {
     id: 'webhooks',
-    priority: 5,
+    priority: 6,
     headerTitle: __('Webhooks', 'notifima'),
     headerDescription: __(
         'Send Notifima subscription events to external services.',

@@ -5,6 +5,7 @@ import {
     getApiLink,
     getApiResponse,
     sendApiResponse,
+    formatDate,
 } from '@zyra/core';
 
 import {
@@ -64,37 +65,6 @@ const emptyForm: WebhookForm = {
     topic: '',
     status: 'active',
     secret: '',
-};
-
-const formatLocalDate = (value?: string): string => {
-    if (!value) {
-        return '-';
-    }
-
-    const date = new Date(value.replace(' ', 'T'));
-
-    if (Number.isNaN(date.getTime())) {
-        return value;
-    }
-
-    const dateFormat = String((notifimaAppLocalizer as any).date_format || 'YYYY-MM-DD');
-    const parts: Record<string, string> = {
-        YYYY: String(date.getFullYear()),
-        YY: String(date.getFullYear()).slice(-2),
-        MMMM: date.toLocaleString(undefined, { month: 'long' }),
-        MMM: date.toLocaleString(undefined, { month: 'short' }),
-        MM: String(date.getMonth() + 1).padStart(2, '0'),
-        M: String(date.getMonth() + 1),
-        DD: String(date.getDate()).padStart(2, '0'),
-        D: String(date.getDate()),
-        dddd: date.toLocaleString(undefined, { weekday: 'long' }),
-        ddd: date.toLocaleString(undefined, { weekday: 'short' }),
-    };
-
-    return dateFormat.replace(
-        /YYYY|MMMM|dddd|MMM|ddd|YY|MM|DD|M|D/g,
-        (token) => parts[token] || token
-    );
 };
 
 const WebhooksPanel: React.FC = () => {
@@ -400,7 +370,12 @@ const WebhooksPanel: React.FC = () => {
                         {
                             icon: 'calendar',
                             label: __('Created', 'notifima'),
-                            value: formatLocalDate(row.created_at),
+                            value: row.created_at
+                                ? formatDate(
+                                    row.created_at,
+                                    notifimaAppLocalizer.date_format
+                                )
+                                : '-',
                         },
                     ]}
                 />

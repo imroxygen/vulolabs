@@ -4,7 +4,7 @@ import WebhooksPanel from '../Webhooks/WebhooksPanel';
 
 export default {
     id: 'webhooks',
-    priority: 5,
+    priority: 14,
     headerTitle: __('Webhooks', 'catalogx'),
     headerDescription: __(
         'Send CatalogX enquiry and quote events to external services.',
