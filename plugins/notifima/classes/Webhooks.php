@@ -18,8 +18,8 @@ class Webhooks {
      * Constructor.
      */
     public function __construct() {
-        add_filter( 'notifima_webhooks_topics', array( $this, 'register_topics' ) );
-        add_filter( 'notifima_localize_scripts', array( $this, 'localize_topics' ) );
+        add_filter( 'notifima_webhooks_topics', array( $this, 'notifima_register_webhook_topics' ) );
+        add_filter( 'notifima_localize_scripts', array( $this, 'notifima_localize_webhook_topics' ) );
     }
 
     /**
@@ -28,7 +28,7 @@ class Webhooks {
      * @param array $topics Existing webhook topics.
      * @return array
      */
-    public function register_topics( $topics ) {
+    public function notifima_register_webhook_topics( $topics ) {
         $topics['subscriber.added'] = array(
             'label' => __( 'Subscriber Subscribed', 'notifima' ),
         );
@@ -42,7 +42,7 @@ class Webhooks {
      * @param array $scripts Localization scripts.
      * @return array
      */
-    public function localize_topics( $scripts ) {
+    public function notifima_localize_webhook_topics( $scripts ) {
         if ( ! isset( $scripts['notifima-admin-script']['data'] ) ) {
             return $scripts;
         }

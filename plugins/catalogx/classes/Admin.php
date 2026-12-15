@@ -25,13 +25,13 @@ class Admin {
         // Register admin menu.
         add_action( 'admin_menu', array( $this, 'add_menus' ), 10 );
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_script' ), 20 );
-        add_filter( 'catalogx_localize_scripts', array( $this, 'localize_webhook_topics' ) );
 		// Allow external redirect host.
         add_filter( 'allowed_redirect_hosts', array( $this, 'allow_catalogx_redirect_host' ) );
         // For load translation.
         add_action( 'load_script_textdomain_relative_path', array( $this, 'textdomain_relative_path' ), 10, 2 );
         // Style the "Upgrade to Pro" submenu label (rendered in every admin page's sidebar).
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_upgrade_menu_style' ) );
+        add_filter( 'catalogx_localize_scripts', array( $this, 'catalogx_localize_webhook_topics' ) );
     }
 
     /**
@@ -40,7 +40,7 @@ class Admin {
      * @param array $scripts Localization scripts.
      * @return array
      */
-    public function localize_webhook_topics( $scripts ) {
+    public function catalogx_localize_webhook_topics( $scripts ) {
         if ( ! isset( $scripts['catalogx-admin-script']['data'] ) ) {
             return $scripts;
         }

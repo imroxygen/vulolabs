@@ -18,8 +18,8 @@ class Webhooks {
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_filter( 'moowoodle_webhooks_topics', array( $this, 'register_topics' ) );
-		add_filter( 'moowoodle_localize_scripts', array( $this, 'localize_topics' ) );
+		add_filter( 'moowoodle_webhooks_topics', array( $this, 'moowoodle_register_webhook_topics' ) );
+		add_filter( 'moowoodle_localize_scripts', array( $this, 'moowoodle_localize_webhook_topics' ) );
 	}
 
 	/**
@@ -28,7 +28,7 @@ class Webhooks {
 	 * @param array $topics Existing webhook topics.
 	 * @return array
 	 */
-	public function register_topics( $topics ) {
+	public function moowoodle_register_webhook_topics( $topics ) {
 		$topics['student.enrolled'] = array(
 			'label' => __( 'Student Enrolled', 'moowoodle' ),
 		);
@@ -42,7 +42,7 @@ class Webhooks {
 	 * @param array $scripts Localization scripts.
 	 * @return array
 	 */
-	public function localize_topics( $scripts ) {
+	public function moowoodle_localize_webhook_topics( $scripts ) {
 		if ( ! isset( $scripts['moowoodle-admin']['data'] ) ) {
 			return $scripts;
 		}
