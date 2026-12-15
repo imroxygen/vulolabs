@@ -98,25 +98,12 @@ class Subscribers extends \WP_REST_Controller {
                 return true;
             }
 
-            // `unsubscribe` mutates an existing record - a guest has no account to
-            // verify ownership with, so require the token the subscribe response
-            // handed back for this exact email/product pair, proving the request
-            // isn't just guessing someone else's email.
-            $customer_email = sanitize_email( (string) $request->get_param( 'customer_email' ) );
-            $product_id     = absint( $request->get_param( 'product_id' ) );
-            $variation_id   = absint( $request->get_param( 'variation_id' ) );
-            $token          = sanitize_text_field( (string) $request->get_param( 'unsubscribe_token' ) );
-
-            $expected = Utill::get_unsubscribe_token( $customer_email, $variation_id > 0 ? $variation_id : $product_id );
-
-            if ( ! empty( $customer_email ) && hash_equals( $expected, $token ) ) {
-                return true;
-            }
-
+            // `unsubscribe` mutates an existing record - a guest has no account to verify
+            // ownership with, so guests must log in to unsubscribe.
             return new \WP_Error(
                 'notifima_forbidden_subscriber_action',
-                __( 'You are not allowed to modify this subscription.', 'woocommerce-product-stock-alert' ),
-                array( 'status' => 403 )
+                __( 'You must be logged in to unsubscribe from stock alerts.', 'woocommerce-product-stock-alert' ),
+                array( 'status' => 401 )
             );
         }
 
@@ -285,20 +272,26 @@ class Subscribers extends \WP_REST_Controller {
                 $settings_array['alert_email_exist']
             );
 
-            return rest_ensure_response(
-                array(
-                    'status'             => false,
-                    'message'            => $message,
-                    'already_subscribed' => true,
-                    'customer_email'     => $customer_email,
-                    'product_id'         => $product_id,
-                    'variation_id'       => $variation_id,
-                    'unsubscribe_button' => array(
-                        'text' => $settings_array['unsubscribe_button_text'],
-                    ),
-                    'unsubscribe_token'  => Utill::get_unsubscribe_token( $customer_email, $product_id ),
-                )
+            $response = array(
+                'status'             => false,
+                'message'            => $message,
+                'already_subscribed' => true,
+                'customer_email'     => $customer_email,
+                'product_id'         => $product_id,
+                'variation_id'       => $variation_id,
             );
+
+            // Only a logged-in visitor who owns this email gets the unsubscribe token.
+            $current_user = Notifima()->current_user;
+
+            if ( ! empty( $current_user->ID ) && ! empty( $current_user->user_email ) && 0 === strcasecmp( $current_user->user_email, $customer_email ) ) {
+                $response['unsubscribe_button'] = array(
+                    'text' => $settings_array['unsubscribe_button_text'],
+                );
+                $response['unsubscribe_token']  = Utill::get_unsubscribe_token( $customer_email, $product_id );
+            }
+
+            return rest_ensure_response( $response );
         }
 
         $subscription_status = apply_filters(

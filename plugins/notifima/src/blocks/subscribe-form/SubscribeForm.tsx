@@ -264,7 +264,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                 </form>
             )}
 
-            {response?.already_subscribed && (
+            {response?.already_subscribed && response.unsubscribe_token && (
                 <button
                     type="button"
                     className="notifima-unsubscribe woocommerce-button button wp-element-button wp-block-button__link"
@@ -275,6 +275,15 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                         ? __('Please wait...', 'woocommerce-product-stock-alert')
                         : response.unsubscribe_button?.text ?? __('Unsubscribe', 'woocommerce-product-stock-alert')}
                 </button>
+            )}
+
+            {response?.already_subscribed && !response.unsubscribe_token && (
+                <p className="notifima-unsubscribe-login-notice">
+                    {__(
+                        'You need to log in to unsubscribe.',
+                        'woocommerce-product-stock-alert'
+                    )}
+                </p>
             )}
         </>
     );

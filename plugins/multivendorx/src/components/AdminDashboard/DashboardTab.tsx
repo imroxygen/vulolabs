@@ -244,7 +244,6 @@ interface DashboardTabProps {
 }
 
 const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
-	const [installing, setInstalling] = useState<string>('');
 	const [pluginStatus, setPluginStatus] = useState<Record<string, boolean>>(
 		{}
 	);
@@ -279,7 +278,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 	}, []);
 
 	const installOrActivatePlugin = (slug: string) => {
-		if (!slug || installing) {
+		if (!slug) {
 			return;
 		}
 
@@ -301,30 +300,10 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			return;
 		}
 
-		setInstalling(slug);
-
-		axios
-			.post(
-				`${multivendorxAppLocalizer.apiUrl}/wp/v2/plugins`,
-				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
-			)
-			.then(() => {
-				window.location.reload();
-			})
-			.catch(() => {
-				NoticeManager.add({
-					title: __('Error!', 'dc-woocommerce-multi-vendor'),
-					message: sprintf(
-						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'dc-woocommerce-multi-vendor'),
-						slug
-					),
-					type: 'error',
-					position: 'float',
-				});
-			})
-			.finally(() => setInstalling(''));
+		window.open(
+			`${multivendorxAppLocalizer.admin_url}plugin-install.php?s=${slug}&tab=search&type=term`,
+			'_blank'
+		);
 	};
 
 	const proCard = isPro ? null : (
@@ -417,7 +396,6 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			<ul className="mvx-dash-list">
 				{COMPANION_PLUGINS.map((companion) => {
 					const isActive = !!pluginStatus[companion.slug];
-					const isBusy = installing === companion.slug;
 
 					return (
 						<li key={companion.slug} className="mvx-dash-row">
@@ -462,14 +440,11 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 								<button
 									type="button"
 									className="mvx-dash-action"
-									disabled={!!installing}
 									onClick={() =>
 										installOrActivatePlugin(companion.slug)
 									}
 								>
-									{isBusy
-										? __('Installing…', 'dc-woocommerce-multi-vendor')
-										: __('Install', 'dc-woocommerce-multi-vendor')}
+									{__('Install', 'dc-woocommerce-multi-vendor')}
 								</button>
 							)}
 						</li>
