@@ -52,23 +52,24 @@ class Webhooks {
 	 * @return void
 	 */
 	public function multivendorx_trigger_store_created_webhook( $store_id ) {
-		$store_id = (int) $store_id;
-		$store    = Store::get_store( $store_id );
-		$user_id  = StoreUtil::get_primary_owner( $store_id );
+		$store   = Store::get_store( $store_id );
+		$user_id = StoreUtil::get_primary_owner( $store_id );
+
+		$settings = $store ? $store->get_data() : array();
 
 		do_action(
 			'multivendorx_webhooks_trigger',
 			'store.created',
 			array(
-				'store_id' => (int) $store_id,
-				'user_id'  => (int) $user_id,
-				'name'     => $store ? $store->get( Utill::STORE_SETTINGS_KEYS['name'] ) : '',
-				'slug'     => $store ? $store->get( Utill::STORE_SETTINGS_KEYS['slug'] ) : '',
-				'status'   => $store ? $store->get( Utill::STORE_SETTINGS_KEYS['status'] ) : '',
+				'store_id' => $store_id,
+				'user_id'  => $user_id,
+				'name'     => $settings[ Utill::STORE_SETTINGS_KEYS['name'] ] ?? '',
+				'slug'     => $settings[ Utill::STORE_SETTINGS_KEYS['slug'] ] ?? '',
+				'status'   => $settings[ Utill::STORE_SETTINGS_KEYS['status'] ] ?? '',
 			)
 		);
 	}
-
+	
 	/**
 	 * Dispatch the commission-created webhook.
 	 *
@@ -78,22 +79,22 @@ class Webhooks {
 	 * @return void
 	 */
 	public function multivendorx_trigger_commission_created_webhook( $commission_id, $store_order, $main_order ) {
-		$commission = CommissionUtil::get_commission_db( (int) $commission_id );
+		$commission = CommissionUtil::get_commission_db( $commission_id );
 
 		do_action(
 			'multivendorx_webhooks_trigger',
 			'commission.created',
 			array(
-				'commission_id'          => (int) $commission_id,
-				'store_id'               => (int) ( is_object( $store_order ) ? $store_order->get_meta( Utill::POST_META_SETTINGS['store_id'] ) : 0 ),
-				'order_id'               => is_object( $store_order ) ? (int) $store_order->get_id() : 0,
-				'main_order_id'          => is_object( $main_order ) ? (int) $main_order->get_id() : 0,
-				'customer_id'            => isset( $commission->customer_id ) ? (int) $commission->customer_id : 0,
-				'marketplace_commission' => isset( $commission->marketplace_commission ) ? (float) $commission->marketplace_commission : 0,
-				'store_earning'          => isset( $commission->store_earning ) ? (float) $commission->store_earning : 0,
-				'store_payable'          => isset( $commission->store_payable ) ? (float) $commission->store_payable : 0,
-				'currency'               => isset( $commission->currency ) ? (string) $commission->currency : '',
-				'status'                 => isset( $commission->status ) ? (string) $commission->status : '',
+				'commission_id'          => $commission_id,
+				'store_id'               => $store_order->get_meta( Utill::POST_META_SETTINGS['store_id'] ),
+				'order_id'               => $store_order->get_id(),
+				'main_order_id'          => $main_order->get_id(),
+				'customer_id'            => $commission->customer_id ?? 0,
+				'marketplace_commission' => $commission->marketplace_commission ?? 0,
+				'store_earning'          => $commission->store_earning ?? 0,
+				'store_payable'          => $commission->store_payable ?? 0,
+				'currency'               => $commission->currency ?? '',
+				'status'                 => $commission->status ?? '',
 			)
 		);
 	}
