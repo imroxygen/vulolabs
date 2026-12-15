@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Store Identity', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Seller verification confirms a store identity with address, contact, and social profiles-building trust and boosting buyer confidence.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'identity-verification',
 	groupBySections: true,
@@ -21,7 +21,7 @@ export default {
 			title: __('Verified badge', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Show customers which stores have confirmed who they are.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -30,7 +30,7 @@ export default {
 			label: __('Verified badge', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Select a badge from the list above. Once a store is verified, the chosen badge will appear beside its name.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'marketplace-compliance',
 			proSetting: true,
@@ -209,7 +209,7 @@ export default {
 							placeholder: 'Enter Facebook App ID',
 							desc: __(
 								'<a href="https://docs.mapbox.com/help/getting-started/access-tokens/" target="_blank">Click here to generate access token.</a>',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						},
 						{
@@ -235,7 +235,7 @@ export default {
 							placeholder: 'Enter LinkedIn Client ID',
 							desc: __(
 								'<a href="https://docs.mapbox.com/help/getting-started/access-tokens/" target="_blank">Click here to generate access token.</a>',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						},
 						{

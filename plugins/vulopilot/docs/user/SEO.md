@@ -215,10 +215,8 @@ A title you type for one page in the post editor panel always wins over these pa
 **What it does.** Search engines want proof that you own a site before they show you private data. Go to **Settings → Integrations**.
 
 - **Webmaster Tools:** paste the code Google, Bing, Pinterest, Baidu, Yandex or Norton Safe Web gives you, then click **Verify**.
-- **Google Services:** connect your Google account to see Search Console, Analytics and AdSense information inside VuloPilot. VuloPilot only reads the data and stores it on your own site.
-- **Tag Manager:** enter your container ID (looks like `GTM-XXXXXXX`) to add Google Tag Manager.
-
-**Why it matters.** Verified sites get accurate search data, which VuloPilot uses to give better advice. If you turn on Analytics or Tag Manager, Google scripts load on your site, so tell visitors as your privacy rules require.
+- **Google Services:** connect your Google account to see Search Console, Analytics, AdSense and Tag Manager information inside VuloPilot. VuloPilot only reads the data and stores it on your own site; for Tag Manager, it can also install a container you pick, without pasting in an ID by hand.
+**Why it matters.** Verified sites get accurate search data, which VuloPilot uses to give better advice. If you turn on Analytics, Google scripts load on your site, so tell visitors as your privacy rules require.
 
 ---
 

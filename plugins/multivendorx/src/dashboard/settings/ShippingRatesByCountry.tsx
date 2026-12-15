@@ -213,7 +213,7 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 									value={countryRow.states}
 									addLabel={__(
 										'Add State/Region',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									onChange={(
 										updatedStates: ShippingStateRate[]

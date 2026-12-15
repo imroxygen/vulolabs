@@ -60,24 +60,6 @@ export const useContentGate = (
 		setIsPopupOpen(true);
 	};
 
-	const handleSectionKeyDown = (event: KeyboardEvent) => {
-		if ('Enter' === event.key || ' ' === event.key) {
-			event.preventDefault();
-			handleActivate();
-		}
-	};
-
-	const renderTag = (): ReactNode => {
-		const moduleName = (moduleId && MODULE_CATALOG_BY_ID.get(moduleId)?.name) ?? moduleId ?? '';
-
-		return (
-			<span className="admin-tag module-tag">
-				<i className="adminfont-lock" />
-				{moduleName}
-			</span>
-		);
-	};
-
 	const wrap = (realContent: ReactNode, dummyContent: ReactNode = DEFAULT_DUMMY_CONTENT): ReactNode => {
 		if (null === gateReason) {
 			return realContent;

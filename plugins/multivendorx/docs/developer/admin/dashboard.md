@@ -53,9 +53,9 @@ The tab list itself comes from a single filter (`classes/Admin.php:80-144`):
 $submenus = apply_filters(
     'multivendorx_submenus',
     array(
-        'dashboard'   => array( 'name' => __( 'Dashboard', 'multivendorx' ), 'subtab' => '', 'priority' => 10 ),
-        'stores'      => array( 'name' => __( 'Stores', 'multivendorx' ), 'subtab' => '', 'priority' => 20 ),
-        'commissions' => array( 'name' => __( 'Commissions', 'multivendorx' ), 'subtab' => '', 'priority' => 30 ),
+        'dashboard'   => array( 'name' => __( 'Dashboard', 'dc-woocommerce-multi-vendor' ), 'subtab' => '', 'priority' => 10 ),
+        'stores'      => array( 'name' => __( 'Stores', 'dc-woocommerce-multi-vendor' ), 'subtab' => '', 'priority' => 20 ),
+        'commissions' => array( 'name' => __( 'Commissions', 'dc-woocommerce-multi-vendor' ), 'subtab' => '', 'priority' => 30 ),
         // ...transaction-history, approval-queue, compliance, customers, reports,
         //    settings (subtab: 'overview'), modules, status-tools (subtab: 'system-status'), help-support
     )

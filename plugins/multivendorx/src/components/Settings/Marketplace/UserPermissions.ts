@@ -16,7 +16,7 @@ export default {
 	headerTitle: __('User Capabilities', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Define what each store role can access and manage within the marketplace.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'user-network-icon',
 	submitUrl: 'settings',

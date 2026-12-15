@@ -13,19 +13,6 @@ import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 import { ModuleRequired } from '../../components/EngineScreen/EngineScreen';
 import '../Products/products-page.scss';
 
-interface ReviewRow {
-	id: number;
-	product_id: number;
-	product_title: string | null;
-	customer_name: string | null;
-	customer_email: string | null;
-	rating: number;
-	title: string | null;
-	content: string | null;
-	status: string;
-	created_at: string;
-}
-
 const STATUS_OPTIONS = [
 	{ label: __( 'Pending', 'vulocart' ), value: 'pending' },
 	{ label: __( 'Approved', 'vulocart' ), value: 'approved' },

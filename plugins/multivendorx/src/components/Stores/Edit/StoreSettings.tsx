@@ -359,7 +359,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 					...prev,
 					slug: __(
 						'Special characters are not allowed.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}));
 				return;
@@ -465,7 +465,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 				onLocationUpdate={handleLocationUpdate}
 				placeholderSearch={__(
 					'Search for a location...',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				stores={null}
 				mapProvider={mapConfig.provider}
@@ -486,7 +486,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 				titleIcon="storefront"
 				desc={__(
 					'Whether this store can sell, and what it can do in its dashboard.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				<FormGroupWrapperComponent>
@@ -494,7 +494,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 						label={__('Current status', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'What each status allows is set in Settings → Store status.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						<SelectInput
@@ -524,7 +524,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 				titleIcon="storefront"
 				desc={__(
 					'The web address of this store’s public page.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				<FormGroupWrapperComponent>
@@ -532,7 +532,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 						label={__('Storefront link', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Letters, numbers and hyphens. Changing it breaks links shared before.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						notice={errorMsg.slug}
 					>
@@ -563,7 +563,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 				titleIcon="mail"
 				desc={__(
 					'How customers and the marketplace reach this store.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				<FormGroupWrapperComponent>
@@ -571,7 +571,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 						label={__('Store email(s)', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Every address gets the store’s notifications. The starred one is shown on the storefront.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						<EmailInput
@@ -588,7 +588,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 						label={__('Phone', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Country code, then the number.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						notice={errorMsg.phone}
 					>
@@ -636,7 +636,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 				titleIcon="location"
 				desc={__(
 					'The store’s business address, used on invoices and the storefront.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				<FormGroupWrapperComponent>
@@ -728,7 +728,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 				titleIcon="social-share"
 				desc={__(
 					'Shown on the storefront so customers can follow the store.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				{(

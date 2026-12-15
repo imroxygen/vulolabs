@@ -206,7 +206,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 						title={__('Recent payouts', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'The latest money paid out to this store.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						action={viewAll(() =>
 							navigate(
@@ -237,7 +237,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 							<p className="mvx-store-empty">
 								{__(
 									'No payouts yet. Each one this store receives shows up here.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							</p>
 						)}
@@ -307,7 +307,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 						title={__('Latest products', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'The newest products/listings in this store and their prices.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						action={viewAll(() =>
 							window.open(
@@ -343,7 +343,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 											{
 												label: __(
 													'sku',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: product.sku,
 											},
@@ -358,7 +358,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 							<p className="mvx-store-empty">
 								{__(
 									'No products/listings yet.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							</p>
 						)}
@@ -369,7 +369,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 							title={__('Latest reviews', 'dc-woocommerce-multi-vendor')}
 							desc={__(
 								'What customers said about this store most recently.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							action={viewAll(() =>
 								navigate(
@@ -386,7 +386,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 							title={__('Latest refunds', 'dc-woocommerce-multi-vendor')}
 							desc={__(
 								'Recent refund requests on this store’s orders.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							action={viewAll(() =>
 								navigate(
@@ -442,7 +442,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 											<span className="mvx-store-muted">
 												{__(
 													'None saved',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											</span>
 											{viewAll(

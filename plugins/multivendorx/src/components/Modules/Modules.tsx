@@ -28,7 +28,7 @@ export const MODULE_GRID_LABELS = {
 	requiredPluginsTitle: __('Required plugins missing', 'dc-woocommerce-multi-vendor'),
 	requiredPluginsDesc: __(
 		'This module needs the following plugins to work.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	pluginsRequired: __('Plugins required', 'dc-woocommerce-multi-vendor'),
 	successTitle: __('Saved', 'dc-woocommerce-multi-vendor'),
@@ -54,7 +54,7 @@ const PluginModules: React.FC = () => (
 			headerTitle={__('Modules', 'dc-woocommerce-multi-vendor')}
 			headerDescription={__(
 				'Turn on only the features your marketplace uses. A module’s settings and pages appear once it is on; turning it off hides them from the admin and from stores.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 		/>
 		<ContainerComponent general>

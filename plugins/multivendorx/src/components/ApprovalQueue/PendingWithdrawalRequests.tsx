@@ -166,7 +166,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 				heading: __('No withdrawal requests', 'dc-woocommerce-multi-vendor'),
 				description: __(
 					'Stores ask to be paid what is in their wallet. Each request waits here until you approve it.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				actions: (
 					<>
@@ -186,7 +186,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 				),
 				note: __(
 					'A preview with sample requests. Real ones show here.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 			}}
 		>

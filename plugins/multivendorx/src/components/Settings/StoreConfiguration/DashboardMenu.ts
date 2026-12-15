@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Dashboard Menu', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Choose which menus to show or hide in the store dashboard and arrange their display order.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'menu-manager',
 	submitUrl: 'settings',

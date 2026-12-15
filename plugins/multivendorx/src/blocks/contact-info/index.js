@@ -177,7 +177,7 @@ registerBlockType('multivendorx/contact-info', {
 						<p>
 							{__(
 								'Do you need more information? Write to us!',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
 

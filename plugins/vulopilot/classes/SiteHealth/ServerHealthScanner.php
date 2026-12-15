@@ -72,7 +72,7 @@ class ServerHealthScanner extends ScannerUtil {
 		}
 
 		if ( ! function_exists( 'wp_check_php_version' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/misc.php';
+			require_once ABSPATH . 'wp-admin/includes/update.php';
 		}
 	}
 

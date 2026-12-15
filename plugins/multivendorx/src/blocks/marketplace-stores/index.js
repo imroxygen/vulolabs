@@ -97,7 +97,7 @@ const EditBlock = (props) => {
 						label={__('Exclude Store IDs', 'dc-woocommerce-multi-vendor')}
 						help={__(
 							'Enter store IDs separated by commas. Example: 1,2,5,10',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						value={attributes.excludeIds}
 						onChange={(value) =>

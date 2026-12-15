@@ -29,7 +29,7 @@ export default {
 				{
 					title: __(
 						'Cannot modify products or settings',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'cross',
 				},

@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Payouts', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Tailor your marketplace commission plan to fit your revenue sharing preferences.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'dollar',
 	groupBySections: true,
@@ -20,7 +20,7 @@ export default {
 			title: __('Payout Schedule', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'When store earnings become payable, and how often they are paid out.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -28,7 +28,7 @@ export default {
 			type: 'notice',
 			message: __(
 				'From MultiVendorX 5.0.0, Wallet Support has been introduced. <b> Workflow: Customer makes a purchase ➝ Commission is credited to the store wallet ➝ Payout is released from the wallet based on the configured payout frequency.</b>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			noticeType: 'info',
 			display: 'notice',
@@ -38,11 +38,11 @@ export default {
 			type: 'checkbox',
 			label: __(
 				'Eligible order statuses for store earning payout',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			settingDescription: __(
 				'Select the order statuses after which earning will be added to the store wallet.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			options: [
@@ -76,7 +76,7 @@ export default {
 			label: __('Clearance period', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set a clearance period to ensure transaction stability before releasing earnings. During this time, completed order payments remain in a pending balance to cover potential refunds, cancellations, or disputes. Once the clearance period ends, the pending funds automatically move to the store’s available wallet balance.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			type: 'number',
 			size: 8,
@@ -98,7 +98,7 @@ export default {
 			label: __('Minimum payout threshold', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set the minimum balance a store must reach in their wallet before receiving payouts.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			type: 'number',
 			preText: multivendorxAppLocalizer.currency_symbol,
@@ -126,7 +126,7 @@ export default {
 			label: __('Minimum wallet reserve', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Always keep a fixed balance in the store’s wallet as a reserve. This amount cannot be withdrawn.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			type: 'number',
 			preText: multivendorxAppLocalizer.currency_symbol,
@@ -154,11 +154,11 @@ export default {
 			label: __('Automatic payout frequency', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Define how and when store earnings are automatically released from their wallet.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>If Manual is selected, stores must request payouts from their dashboard. The admin can also manually release payouts to stores when needed.</li><li>Otherwise, commissions are automatically disbursed to stores based on the chosen schedule.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -231,7 +231,7 @@ export default {
 			single: true,
 			desc: __(
 				'Commissions are automatically sent to stores every 14 days based on your selected schedule. For example, if you choose "1st week Friday", payouts will occur on the first Friday of each two-week cycle.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields: [
 				{
@@ -322,7 +322,7 @@ export default {
 			single: true,
 			desc: __(
 				'Date of the month: (defaults to last day if shorter month)<br>Once per month: Set the day of the month and time for store commissions payout.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields: [
 				{
@@ -352,7 +352,7 @@ export default {
 					},
 					description: __(
 						'Select the time of day your monthly payout should occur.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					defaultValue: '09:00',
 				},
@@ -390,7 +390,7 @@ export default {
 			single: true,
 			desc: __(
 				'Once per week: Select the day and time of the week for store commissions payout.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields: [
 				{
@@ -403,7 +403,7 @@ export default {
 					},
 					description: __(
 						'Select the day of the week for payouts:',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					options: [
 						{
@@ -453,7 +453,7 @@ export default {
 					},
 					description: __(
 						'Select the time of day for weekly payouts.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					defaultValue: '09:00',
 				},
@@ -471,7 +471,7 @@ export default {
 			title: __('Withdrawal Rules & Limits', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How stores ask for their money, and what each withdrawal costs.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -480,11 +480,11 @@ export default {
 			label: __('Withdrawal request approval', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Control how withdrawl requests are handled when stores initiate withdrawals manually.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				"<strong>Depending on your chosen approval mode:</strong><br><br><strong>Automatic</strong><br> If the payment method is <em>Stripe Connect</em> or <em>PayPal Payout</em>, the withdrawal is automatically approved and transferred to the store's account as soon as it's requested. For all other payment methods, withdrawals must be processed manually.<br><strong>Example:</strong>A store's $150 commission becomes available after a 7-day clearance period. Once they request a withdrawal, Stripe instantly transfers the amount to their connected account.<br><br><strong>Manual</strong><br>The store submits a withdrawal request, and the admin must manually review and disburse the funds.<br><strong>Example:</strong> The same $150 request appears in the admin dashboard. The admin verifies the transaction and manually releases the payment.<br><br><strong>Block withdrawal</strong><br>Stores cannot request withdrawals themselves. The admin has full control over fund disbursement and must manually initiate payouts when needed.",
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			options: [
@@ -512,11 +512,11 @@ export default {
 			single: true,
 			settingDescription: __(
 				'Define how many withdrawal requests a store can make without incurring additional fees. After the free limit is reached, a small service fee can be applied to each subsequent withdrawal to discourage frequent small payouts.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Example:</strong> You set <em>2 free withdrawals</em>.<br> If a store withdraws once or twice, no fee is applied.<br> On the <em>third withdrawal</em>, a processing fee (for example, $2 or 1% of the amount) is deducted before payout.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields: [
 				{
@@ -539,7 +539,7 @@ export default {
 						textType: 'post',
 						postText: __(
 							'free withdrawals. After that, each withdrawal costs fixed',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					},
 				},

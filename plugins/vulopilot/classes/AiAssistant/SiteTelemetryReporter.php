@@ -1,12 +1,16 @@
 <?php
 namespace VuloPilot\AiAssistant;
 
-use VuloPilot\Utill\ServerRequest;
+use VuloPilot\Utill;
+use VuloPilot\Utill\FindingRepository;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Reports this site's WordPress, PHP, theme and plugin details.
+ * Reports this site's aggregate, anonymized scan-finding counts - never their content, URLs
+ * or any other identifying detail. Basic site identification (site id, WordPress/PHP/plugin
+ * versions) is already captured once, at connect time, by the VuloCloud connect broker itself;
+ * this daily ping is only for the issue counts that change over time.
  *
  * @class       SiteTelemetryReporter class
  * @version     1.0.0
@@ -55,6 +59,13 @@ class SiteTelemetryReporter {
 			return false;
 		}
 
+		// Settings → Developer Tools → "Anonymous usage data" - a separate, off-by-default
+		// opt-in from the VuloCloud AI connection itself.
+		$settings = get_option( Utill::VULOPILOT_SETTINGS_KEY, array() );
+		if ( empty( $settings['anonymous_usage_data'] ) || 'enabled' !== $settings['anonymous_usage_data'] ) {
+			return false;
+		}
+
 		$response = wp_remote_post(
 			untrailingslashit( VULOPILOT_VULOCLOUD_URL ) . '/connected-sites/ingest',
 			array(
@@ -78,67 +89,18 @@ class SiteTelemetryReporter {
 	}
 
 	/**
-	 * The tracker payload itself.
+	 * The tracker payload itself - aggregate open-finding counts only, no finding content,
+	 * URLs, or any other site-identifying detail.
 	 *
 	 * @return array
 	 */
 	private function build_payload(): array {
-		global $wpdb;
-		$theme = wp_get_theme();
+		$findings = new FindingRepository();
 
 		return array(
-			'Site Name'      => get_bloginfo( 'name' ),
-			'Site Version'   => get_bloginfo( 'version' ),
-			'Site Language'  => get_bloginfo( 'language' ),
-			'Charset'        => get_bloginfo( 'charset' ),
-			'Php Version'    => phpversion(),
-			'Multisite'      => is_multisite(),
-			'File Location'  => ABSPATH,
-			'Email'          => get_bloginfo( 'admin_email' ),
-			'Server'         => ServerRequest::get( 'SERVER_SOFTWARE' ),
-			'Text Direction' => is_rtl() ? 'rtl' : 'ltr',
-			'Plugin'         => VULOPILOT_PLUGIN_NAME,
-			'Version'        => VULOPILOT_PLUGIN_VERSION,
-			'Status'         => 'active',
-			'Theme'          => $theme->get( 'Name' ),
-			'Theme Version'  => $theme->get( 'Version' ),
-			'Platform'       => 'WordPress',
-			// $wpdb->db_version() is the server's raw MySQL/MariaDB protocol version.
-			'Database'       => $wpdb->db_version(),
-			// Core since WP 5.5.
-			'Environment'    => wp_get_environment_type(),
-			'Hosting Type'   => $this->detect_hosting_type(),
-			// Commerce/LMS Platform, Framework Version and Site Type are deliberately omitted.
+			'Open Findings By Severity' => $findings->get_priority_counts(),
+			'Open Findings By Category' => $findings->get_category_group_counts(),
+			'Status Counts'             => $findings->get_status_counts(),
 		);
-	}
-
-	/**
-	 * Best-effort recognition of a handful of hosts that identify themselves via a well- known constant/function in wp-config.php or an mu-plugin.
-	 *
-	 * @return string
-	 */
-	private function detect_hosting_type(): string {
-		if ( defined( 'WPE_APIKEY' ) ) {
-			return 'WP Engine';
-		}
-		if ( defined( 'KINSTAMYSQLTUNNEL' ) || function_exists( 'kinsta_cache_purge' ) ) {
-			return 'Kinsta';
-		}
-		if ( defined( 'PANTHEON_ENVIRONMENT' ) ) {
-			return 'Pantheon';
-		}
-		if ( defined( 'IS_PRESSABLE' ) && IS_PRESSABLE ) {
-			return 'Pressable';
-		}
-		if ( defined( 'FLYWHEEL_CONFIG_DIR' ) ) {
-			return 'Flywheel';
-		}
-		if ( defined( 'GD_SYSTEM_PLUGIN_DIR' ) ) {
-			return 'GoDaddy';
-		}
-		if ( defined( 'WPCOMSH__FILE__' ) ) {
-			return 'WordPress.com';
-		}
-		return '';
 	}
 }

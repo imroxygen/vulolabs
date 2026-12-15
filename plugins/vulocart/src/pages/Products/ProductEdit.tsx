@@ -669,7 +669,6 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					type: product.type || 'physical',
 					// Products saved before subtypes existed keep the options card they may already be using.
 					subtype: meta.subtype || ( 'physical' === product.type ? 'variable' : '' ),
-					subtype: meta.subtype || '',
 					title: product.title || '',
 					sku: product.sku || '',
 					price: product.price !== null && product.price !== undefined ? String( product.price ) : '',

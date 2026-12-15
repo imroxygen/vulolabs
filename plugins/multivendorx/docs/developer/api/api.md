@@ -109,7 +109,7 @@ public function get_items( $request ) {
     // Nonce verification.
     $nonce = $request->get_header( 'X-WP-Nonce' );
     if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-        $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
+        $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ), array( 'status' => 403 ) );
         MultiVendorX()->util->log( $error );
         return $error;
     }

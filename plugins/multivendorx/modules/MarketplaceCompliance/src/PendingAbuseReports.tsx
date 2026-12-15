@@ -240,7 +240,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 					heading: __('No reported products', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Shoppers can report a listing from its product page. Each report waits here with who sent it and why.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					actions: (
 						<>
@@ -256,7 +256,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 					),
 					note: __(
 						'A preview with sample reports. Real ones show here.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -283,7 +283,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 					title={__('Are you sure?', 'dc-woocommerce-multi-vendor')}
 					confirmMessage={__(
 						'Are you sure you want to delete this abuse report?',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
 					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}

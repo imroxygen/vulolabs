@@ -185,15 +185,13 @@ final class VuloPilot {
 		$this->container['robots_txt_manager']    = new \VuloPilot\SeoVisibility\RobotsTxtManager();
 		$this->container['html_sitemap_renderer'] = new \VuloPilot\SeoVisibility\HtmlSitemapRenderer();
 
-		// Scanning → SEO & Content → Tag Manager.
-		$this->container['tag_manager_service'] = new \VuloPilot\SeoVisibility\TagManagerService();
-
 		// Scanning → Webmaster Tools - real `wp_head` verification `meta` tag output.
 		$this->container['webmaster_tools_manager'] = new \VuloPilot\Settings\WebmasterToolsManager();
 
-		// Connections → Google Services (Search Console/Analytics/AdSense).
+		// Connections → Google Services (Search Console/Analytics/AdSense/Tag Manager).
 		$this->container['gsc_oauth_callback_handler'] = new \VuloPilot\Settings\GoogleSearchConsoleOAuthCallbackHandler();
 		$this->container['google_analytics_tracker']   = new \VuloPilot\Settings\GoogleAnalyticsTracker();
+		$this->container['google_tag_manager_installer'] = new \VuloPilot\Settings\GoogleTagManagerInstaller();
 
 		$this->container['connect_broker_callback_handler'] = new \VuloPilot\AiAssistant\ConnectBrokerCallbackHandler();
 

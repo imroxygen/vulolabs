@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T14:03:37+00:00\n"
+"POT-Creation-Date: 2026-12-14T14:27:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dc-woocommerce-multi-vendor\n"
@@ -10849,6 +10849,10 @@ msgstr ""
 msgid "Autopilot notifications"
 msgstr ""
 
+#: assets/modules/StoreShipping/block/view.js:1
+msgid "Search for a location..."
+msgstr ""
+
 #: modules/FollowStore/assets/js/frontend.js:46
 #: modules/FollowStore/assets/js/frontend.js:103
 msgid "Follower"
@@ -10912,4 +10916,9 @@ msgstr ""
 
 #: modules/StoreReview/assets/js/frontend.js:272
 msgid "Write a Review"
+msgstr ""
+
+#: assets/js/block/store-provider/block.json
+msgctxt "block title"
+msgid "Store Provider"
 msgstr ""

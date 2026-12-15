@@ -26,7 +26,7 @@
 			window.localStorage.setItem( TOKEN_KEY, token );
 
 			return token;
-		} catch ( e ) {
+		} catch {
 			return 'vulocart-' + Date.now();
 		}
 	}
@@ -365,7 +365,7 @@
 			var value = JSON.parse( window.localStorage.getItem( key ) || '[]' );
 
 			return Array.isArray( value ) ? value.map( Number ).filter( Boolean ) : [];
-		} catch ( e ) {
+		} catch {
 			return [];
 		}
 	}
@@ -373,7 +373,7 @@
 	function save( key, value ) {
 		try {
 			window.localStorage.setItem( key, JSON.stringify( value ) );
-		} catch ( e ) {}
+		} catch {}
 	}
 
 	// Recently viewed: remember this product, then show the others.

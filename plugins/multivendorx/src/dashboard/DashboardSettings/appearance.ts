@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('Appearance', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Manage your store’s profile image, banner, and video.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'appearance',
 	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,

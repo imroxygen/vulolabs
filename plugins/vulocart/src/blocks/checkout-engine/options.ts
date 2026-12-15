@@ -1,4 +1,3 @@
-/* global vulocartFrontendData */
 
 /** What a checkout shows: which steps (in order) and which optional fields. */
 export interface CheckoutOptions {

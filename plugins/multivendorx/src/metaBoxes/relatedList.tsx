@@ -41,12 +41,12 @@ const RelatedList = ({ product, setProduct, handleChange }) => {
 			<CardComponent
 				title={__(
 					'Related products - Suggest other products from your shop',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				titleIcon="multi-product"
 				desc={__(
 					'Help customers discover more of what you sell - great for increasing your average order size.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				<FormGroupWrapperComponent>
@@ -54,11 +54,11 @@ const RelatedList = ({ product, setProduct, handleChange }) => {
 						cols={6}
 						label={__(
 							'Recommend alongside this product',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						desc={__(
 							'Shown as "You might also like" on the product page.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						<SelectInput
@@ -73,11 +73,11 @@ const RelatedList = ({ product, setProduct, handleChange }) => {
 						cols={6}
 						label={__(
 							'Offer as an add-on at checkout',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						desc={__(
 							'Suggested when a customer adds this item to their cart.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						<SelectInput

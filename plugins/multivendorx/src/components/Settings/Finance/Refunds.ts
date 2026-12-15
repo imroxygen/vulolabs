@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Refunds', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Control refund rules, eligibility stages, and valid claim periods.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'marketplace-refund',
 	submitUrl: 'settings',
@@ -18,7 +18,7 @@ export default {
 
 			settingDescription: __(
 				'Customers can only request a refund when their order is in the selected status.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'marketplace-refund',
 			options: [
@@ -53,7 +53,7 @@ export default {
 			label: __('Refund claim period', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set the number of days within which a customer can request a refund.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'marketplace-refund',
 			size: 8,
@@ -67,7 +67,7 @@ export default {
 			placeholder: __('Enter refund reasons here…', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Add one or more reasons that stores can select when handling refund requests.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			addNewBtn: true,
 			min: 1,

@@ -103,7 +103,7 @@ const StoreCouponList = ({
 	}
 	return (
 		<>
-			<h3>{__('Coupons', 'multivendorx')}</h3>
+			<h3>{__('Coupons', 'dc-woocommerce-multi-vendor')}</h3>
 			<div className={`store-coupon-list ${!isWidget ? 'shortcode' : ''}`}>
 				{coupons.map((coupon) => {
 					const discountLabel =
@@ -115,7 +115,7 @@ const StoreCouponList = ({
 						<div key={coupon.id} className="coupon-card">
 							<p>
 								{discountLabel}{' '}
-								{__('off on all orders', 'multivendorx')}
+								{__('off on all orders', 'dc-woocommerce-multi-vendor')}
 							</p>
 
 							<h4>
@@ -172,7 +172,7 @@ const StoreCouponList = ({
 							{coupon?.date_expires && (
 								<p>
 									<strong>
-										{__('Expires', 'multivendorx')}:
+										{__('Expires', 'dc-woocommerce-multi-vendor')}:
 									</strong>{' '}
 									{formatDate(coupon.date_expires)}
 								</p>

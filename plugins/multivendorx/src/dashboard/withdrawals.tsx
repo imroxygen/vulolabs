@@ -129,7 +129,7 @@ const Withdrawals: React.FC = () => {
 		if (!storeData?.payment_method || storeData.payment_method === '') {
 			newErrors.payment = __(
 				'Please configure a valid payment method before requesting a withdrawal.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			);
 		}
 
@@ -196,7 +196,7 @@ const Withdrawals: React.FC = () => {
 				headerTitle={__('Withdrawals', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'View and keep track of your withdrawals.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 
@@ -226,7 +226,7 @@ const Withdrawals: React.FC = () => {
 							<div className="no-data">
 								{__(
 									'Earnings will appear here once you make a withdrawal.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							</div>
 						)}
@@ -236,7 +236,7 @@ const Withdrawals: React.FC = () => {
 								icon: 'eye',
 								text: __(
 									'View transaction history',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								onClick: () =>
 									(window.location.href = `${multivendorxAppLocalizer.site_url}/dashboard/transactions/`),
@@ -285,7 +285,7 @@ const Withdrawals: React.FC = () => {
 													</b>
 													{__(
 														'reserve balance',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												</>
 											) : (
@@ -307,13 +307,13 @@ const Withdrawals: React.FC = () => {
 													{
 														title: __(
 															'Upcoming Balance',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 														desc: (
 															<>
 																{__(
 																	'This amount is being processed and will be released ',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																)}
 																{data?.payment_schedules ? (
 																	<>
@@ -322,14 +322,14 @@ const Withdrawals: React.FC = () => {
 																		}{' '}
 																		{__(
 																			' by the admin.',
-																			'multivendorx'
+																			'dc-woocommerce-multi-vendor'
 																		)}
 																	</>
 																) : (
 																	<>
 																		{__(
 																			'automatically every hour.',
-																			'multivendorx'
+																			'dc-woocommerce-multi-vendor'
 																		)}
 																	</>
 																)}
@@ -348,7 +348,7 @@ const Withdrawals: React.FC = () => {
 											displayPosition="inline-notice"
 											title={__(
 												'No pending earning in clearence',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 									)}
@@ -362,13 +362,13 @@ const Withdrawals: React.FC = () => {
 												{
 													title: __(
 														'Free Withdrawals',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 													desc: (
 														<>
 															{__(
 																'Then',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)}{' '}
 															{Number(
 																data
@@ -385,7 +385,7 @@ const Withdrawals: React.FC = () => {
 															)}{' '}
 															{__(
 																'fee',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)}
 														</>
 													),
@@ -403,7 +403,7 @@ const Withdrawals: React.FC = () => {
 															<span>
 																{__(
 																	'Left',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																)}
 															</span>
 														</>
@@ -419,7 +419,7 @@ const Withdrawals: React.FC = () => {
 									icon: 'withdraw',
 									text: __(
 										'Request Withdrawal',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									onClick: () => setRequestWithdrawal(true),
 								}}
@@ -442,7 +442,7 @@ const Withdrawals: React.FC = () => {
 							title: __('Disburse payment', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Release earnings to your stores in a few simple steps - amount, payment processor, and an optional note.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}}
 						footer={
@@ -470,7 +470,7 @@ const Withdrawals: React.FC = () => {
 								<FormGroupComponent
 									label={__(
 										'Payment Processor',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									htmlFor="payment_method"
 									notice={errors.payment}
@@ -487,7 +487,7 @@ const Withdrawals: React.FC = () => {
 											<span>
 												{__(
 													'No payment method saved',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											</span>
 										)}

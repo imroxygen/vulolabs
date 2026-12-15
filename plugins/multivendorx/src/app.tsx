@@ -250,35 +250,35 @@ const App = () => {
 	const bannerItem = [
 		__(
 			'<b>Earn from store memberships:</b> Create paid plans and charge stores to join or access special features on your marketplace.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		__(
 			'<b>Automatic tax invoices:</b> Generate clear invoices for orders, commissions, and payouts so your records stay organized.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		__(
 			'<b>Franchise marketplaces:</b> Let partners operate their own local version of your marketplace under your brand.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		__(
 			'<b>Earn recurring income:</b> Allow stores to sell subscription products and generate regular monthly or yearly revenue.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		__(
 			'<b>Sell services and bookings:</b> Let stores accept bookings for services, appointments, rentals, or experiences.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		__(
 			'<b>Create a rental marketplace:</b> Allow products to be rented for specific dates instead of being purchased permanently.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		__(
 			'<b>Verified stores:</b> Verify store identities using documents and badges to help customers trust your marketplace.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		__(
 			'<b>Vacation mode for stores:</b> Stores can temporarily pause orders during holidays while keeping their products visible.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	];
 	const utilityListWithTab = [
@@ -378,7 +378,7 @@ const App = () => {
 					title: __('Import Dummy Data', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Get a hands-on feel of your marketplace in minutes.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -389,12 +389,12 @@ const App = () => {
 					<div className="desc">
 						{__(
 							'Get a hands-on feel of your marketplace in minutes. Import demo stores, store owners, products, and commission data to see how everything works together.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						<b>{__('Important:', 'dc-woocommerce-multi-vendor')} </b>
 						{__(
 							'Delete all demo data before going live so your real marketplace data stays clean and reliable.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					</div>
 					<TaskExecutorInput
@@ -404,101 +404,101 @@ const App = () => {
 						multivendorxAppLocalizer={multivendorxAppLocalizer}
 						successMessage={__(
 							'Dummy data imported successfully!',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						failureMessage={__(
 							'Failed to import dummy data.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						tasks={[
 							{
 								action: 'import_store_owners',
 								message: __(
 									'Importing store owners...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								successMessage: __(
 									'Store owners imported',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								failureMessage: __(
 									'Failed to import store owners',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 							},
 							{
 								action: 'import_stores',
 								message: __(
 									'Creating stores...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								successMessage: __(
 									'Stores created',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								failureMessage: __(
 									'Failed to create stores',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 							},
 							{
 								action: 'import_products',
 								message: __(
 									'Importing products...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								successMessage: __(
 									'Products imported',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								failureMessage: __(
 									'Failed to import products',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 							},
 							{
 								action: 'import_commissions',
 								message: __(
 									'Creating commissions...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								successMessage: __(
 									'Commissions created',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								failureMessage: __(
 									'Failed to create commissions',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 							},
 							{
 								action: 'import_orders',
 								message: __(
 									'Creating orders...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								successMessage: __(
 									'Orders created',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								failureMessage: __(
 									'Failed to create orders',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 							},
 							{
 								action: 'import_reviews',
 								message: __(
 									'Creating reviews...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								successMessage: __(
 									'Reviews created',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								failureMessage: __(
 									'Failed to create reviews',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 							},
 						]}
@@ -559,7 +559,7 @@ const App = () => {
 							title: __('Migration', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Get a hands-on feel of your marketplace in minutes.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}}
 					>
@@ -578,41 +578,41 @@ const App = () => {
 								multivendorxAppLocalizer={multivendorxAppLocalizer}
 								successMessage={__(
 									'Migrate successfully!',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								failureMessage={__(
 									'Failed to migrate.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								tasks={[
 									{
 										action: 'import_stores',
 										message: __(
 											'Creating stores...',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										successMessage: __(
 											'Stores created',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										failureMessage: __(
 											'Failed to create stores',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
 										action: 'import_products',
 										message: __(
 											'Importing products...',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										successMessage: __(
 											'Products imported',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										failureMessage: __(
 											'Failed to import products',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 								]}

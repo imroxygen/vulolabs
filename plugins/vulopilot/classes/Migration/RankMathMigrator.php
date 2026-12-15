@@ -195,7 +195,11 @@ class RankMathMigrator implements MigratorInterface {
 		++$migrated;
 
 		// Same WordPress architecture fact YoastSeoMigrator's own robots.txt step warns about.
-		if ( file_exists( trailingslashit( ABSPATH ) . 'robots.txt' ) ) {
+		if ( ! function_exists( 'get_home_path' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+
+		if ( file_exists( get_home_path() . 'robots.txt' ) ) {
 			$errors[] = __(
 				'robots.txt content was copied into VuloPilot, but a real robots.txt file still exists on your server - WordPress serves that file directly and ignores every plugin\'s own robots.txt output (VuloPilot\'s included) while it\'s there. Remove or rename the physical robots.txt file at your site\'s root for VuloPilot\'s version to take effect.',
 				'vulopilot'

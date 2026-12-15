@@ -362,14 +362,14 @@ const StoreTabLayout = ({
 							<i className="adminfont-check" aria-hidden="true" />
 							{__(
 								'All set: customers see a complete store.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
 					) : (
 						<p className="mvx-aside-note">
 							{__(
 								'A complete store earns more trust from customers.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
 					)}

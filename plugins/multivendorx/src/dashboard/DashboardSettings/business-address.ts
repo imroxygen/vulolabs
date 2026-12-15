@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Business Address', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Manage your store’s business-address method, pricing rules, and location-based rates.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'location',
 	modal: [],

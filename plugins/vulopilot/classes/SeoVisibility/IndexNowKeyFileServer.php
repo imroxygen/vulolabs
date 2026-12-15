@@ -67,23 +67,6 @@ class IndexNowKeyFileServer {
 	}
 
 	/**
-	 * Writes the key straight to a real `/{key}.txt` at the site root.
-	 *
-	 * @param string $key The key to write a file for.
-	 * @return bool True if the file was written.
-	 */
-	public function write_key_file( string $key ): bool {
-		if ( '' === $key || ! wp_is_writable( ABSPATH ) ) {
-			return false;
-		}
-
-		$file_path = trailingslashit( ABSPATH ) . $key . '.txt';
-
-        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, PluginCheck.CodeAnalysis.WriteFile.ABSPATHDetected -- the IndexNow protocol itself requires this key file to be served from the site root, not wp_upload_dir(); a virtual-route fallback also exists above for hosts where ABSPATH isn't writable.
-		return false !== file_put_contents( $file_path, $key );
-	}
-
-	/**
 	 * Generates a fresh 32-character lowercase hex key.
 	 *
 	 * @return string

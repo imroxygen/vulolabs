@@ -19,7 +19,7 @@
 	function token() {
 		try {
 			return window.localStorage.getItem( TOKEN_KEY ) || '';
-		} catch ( e ) {
+		} catch {
 			return '';
 		}
 	}

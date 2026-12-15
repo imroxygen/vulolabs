@@ -48,9 +48,7 @@ class Module {
 
 		$content = VuloPilot()->llms_txt_generator->generate();
 
-		VuloPilot()->llms_txt_generator->write_file( $content );
-
-		// Keeps Settings → GEO's textarea showing the same content the live file now has, not the pre-publish version, next time an admin opens it.
+		// Keeps Settings → GEO's textarea showing the same content /llms.txt now serves, not the pre-publish version, next time an admin opens it.
 		$settings['llms_txt_content'] = $content;
 		update_option( Utill::VULOPILOT_SETTINGS_KEY, $settings );
 	}

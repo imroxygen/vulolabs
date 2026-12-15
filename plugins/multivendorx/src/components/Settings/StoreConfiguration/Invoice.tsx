@@ -35,12 +35,12 @@ const invoiceTaxDetailsField = {
 	label: __('Tax details', 'dc-woocommerce-multi-vendor'),
 	settingDescription: __(
 		'Define the key factors customers will use to evaluate each store.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	min: 3,
 	desc: __(
 		'Give customers a fair way to share feedback! Define what they rate, like product/listing quality, delivery, or service. You’ll start with five default parameters that can be edited or removed, but make sure at least three stay active for balanced, detailed reviews.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	modal: [
 		{
@@ -335,7 +335,7 @@ const Invoice: React.FC = () => {
 					titleIcon="review"
 					desc={__(
 						'Preview how the invoice layout will appear to customers and stores',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<TabsComponent
@@ -525,7 +525,7 @@ const Invoice: React.FC = () => {
 					titleIcon="customer-support"
 					desc={__(
 						'Define when invoices should be automatically created and how they are delivered to customers.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<FormGroupWrapperComponent>
@@ -535,7 +535,7 @@ const Invoice: React.FC = () => {
 								cols={6}
 								label={__(
 									'Invoices will be created based on',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							>
 								<ToggleInput
@@ -550,7 +550,7 @@ const Invoice: React.FC = () => {
 											value: 'sub-order',
 											label: __(
 												'Store sub-order',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 									]}
@@ -567,7 +567,7 @@ const Invoice: React.FC = () => {
 						<FormGroupComponent
 							label={__(
 								'Generate invoice when order status becomes',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						>
 							<MultiCheckboxInput
@@ -579,7 +579,7 @@ const Invoice: React.FC = () => {
 										value: 'completed',
 										desc: __(
 											'Order is delivered and customer has received all items.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
@@ -588,7 +588,7 @@ const Invoice: React.FC = () => {
 										value: 'processing',
 										desc: __(
 											'Payment received and order is being prepared for shipment.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
@@ -597,7 +597,7 @@ const Invoice: React.FC = () => {
 										value: 'paid',
 										desc: __(
 											'Payment has been confirmed.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
@@ -606,19 +606,19 @@ const Invoice: React.FC = () => {
 										value: 'on-hold',
 										desc: __(
 											'Order placed on hold pending verification.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
 										key: 'pending-payment',
 										label: __(
 											'Pending Payment',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										value: 'pending-payment',
 										desc: __(
 											'Order created but awaiting payment (useful for bank transfers, checks)',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 								]}
@@ -640,7 +640,7 @@ const Invoice: React.FC = () => {
 							cols={6}
 							label={__(
 								'What appears on packing slips',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						>
 							<MultiCheckboxInput
@@ -650,11 +650,11 @@ const Invoice: React.FC = () => {
 										key: 'include_prices',
 										label: __(
 											'Include prices on packing slips',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										desc: __(
 											'Show item prices on packing slips',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										value: 'include_prices',
 									},
@@ -662,11 +662,11 @@ const Invoice: React.FC = () => {
 										key: 'use_store_address',
 										label: __(
 											'Use store address',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										desc: __(
 											'Use store address instead of marketplace address',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										value: 'use_store_address',
 									},
@@ -689,7 +689,7 @@ const Invoice: React.FC = () => {
 							label="Commission invoices will be issued"
 							desc={__(
 								'Choose how often store receive commission invoices from the marketplace:<ul><li>Per order - Generate a commission invoice for each order.</li><li>Monthly - Generate a single consolidated commission invoice at the end of each month.</li></ul>',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						>
 							<ToggleInput
@@ -720,12 +720,12 @@ const Invoice: React.FC = () => {
 				<CardComponent
 					title={__(
 						'Invoices will include these additional notes',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					titleIcon="invoice"
 					desc={__(
 						'Customize additional text that appears on the invoice document when customers download it.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<FormGroupWrapperComponent>
@@ -759,7 +759,7 @@ const Invoice: React.FC = () => {
 				<CardComponent
 					title={__(
 						'Invoices will display these tax details',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					titleIcon="tax-compliance"
 					desc="Manage the tax and registration details displayed on marketplace and store invoices."
@@ -768,7 +768,7 @@ const Invoice: React.FC = () => {
 						<FormGroupComponent
 							desc={__(
 								'Choose which tax details invoices can include. <br> <b> For each field you enable: </b> <br> <ul> <li>Stores can enter their own value for their invoices. </li> <li>You can enter the marketplace value for marketplace invoices. </li> </ul> <b> How the values appear: </b><br>  <ul><li> Main order invoices show the marketplace value entered here. </li> <li> Store order invoices show the value provided by the store.</li> </ul>',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						>
 							<ExpandablePanelInput
@@ -790,7 +790,7 @@ const Invoice: React.FC = () => {
 					titleIcon="invoice"
 					desc={__(
 						'Configure the layout and numbering format used for all generated invoices.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<FormGroupWrapperComponent>
@@ -825,7 +825,7 @@ const Invoice: React.FC = () => {
 										value: 'portrait',
 										label: __(
 											'Portrait (Vertical)',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
@@ -833,7 +833,7 @@ const Invoice: React.FC = () => {
 										value: 'landscape',
 										label: __(
 											'Landscape (Horizontal)',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 								]}
@@ -846,7 +846,7 @@ const Invoice: React.FC = () => {
 							label="Invoice numbers will include this prefix"
 							desc={__(
 								'<b>Example results:</b> INV-2026-0001, INV-ORD-0001',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						>
 							<TextInput
@@ -857,7 +857,7 @@ const Invoice: React.FC = () => {
 								}
 								placeholder={__(
 									'Enter invoice prefix',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						</FormGroupComponent>
@@ -866,7 +866,7 @@ const Invoice: React.FC = () => {
 				<CardComponent
 					title={__(
 						'Invoice branding: logo & signature',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					titleIcon="invoice"
 					desc="Add your company logo and signature to create professional, branded invoices."

@@ -590,7 +590,7 @@ const Dashboard: React.FC = () => {
 									<div>
 										{__(
 											'Previous 30 days:',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}{' '}
 										<span className={`${item.color}-color`}>
 											{item.prev30}
@@ -643,7 +643,7 @@ const Dashboard: React.FC = () => {
 											radius={[6, 6, 0, 0]}
 											name={__(
 												entry.name,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 									))}
@@ -660,7 +660,7 @@ const Dashboard: React.FC = () => {
 							<ModuleGuardComponent
 								title={__(
 									'Your first sale is just around the corner!',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -686,13 +686,13 @@ const Dashboard: React.FC = () => {
 													  'bank-transfer'
 													? __(
 															'Direct to Local Bank (INR)',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)
 													: item.payment_method ===
 														  'paypal-payout'
 														? __(
 																'PayPal',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)
 														: ''
 										}
@@ -705,7 +705,7 @@ const Dashboard: React.FC = () => {
 								<ModuleGuardComponent
 									title={__(
 										'Earnings will appear here once you make a withdrawal.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								/>
 							)}
@@ -717,7 +717,7 @@ const Dashboard: React.FC = () => {
 									icon: 'preview',
 									text: __(
 										'View transaction history',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									onClick: () => {
 										window.open(
@@ -779,7 +779,7 @@ const Dashboard: React.FC = () => {
 							<ModuleGuardComponent
 								title={__(
 									'Ready to receive your first order!',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -814,7 +814,7 @@ const Dashboard: React.FC = () => {
 							<ModuleGuardComponent
 								title={__(
 									'Start selling to discover your top products!',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -913,7 +913,7 @@ const Dashboard: React.FC = () => {
 								<ModuleGuardComponent
 									title={__(
 										"You're all caught up - check back for updates!",
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								/>
 							)}
@@ -961,7 +961,7 @@ const Dashboard: React.FC = () => {
 								<ModuleGuardComponent
 									title={__(
 										'Refund requests will appear here when submitted.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								/>
 							)}
@@ -1005,7 +1005,7 @@ const Dashboard: React.FC = () => {
 									<ModuleGuardComponent
 										title={__(
 											'Top customers will appear here once you receive orders.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									/>
 								)}
@@ -1032,7 +1032,7 @@ const Dashboard: React.FC = () => {
 								<ModuleGuardComponent
 									title={__(
 										'Activity will show up here as your store grows!',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								/>
 							)}
@@ -1095,7 +1095,7 @@ const Dashboard: React.FC = () => {
 									<ModuleGuardComponent
 										title={__(
 											"No reviews yet - they'll show up here once received.",
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									/>
 								)}

@@ -9,7 +9,7 @@ export default {
 	headerTitle: __('Policies', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Define your store’s policies so customers clearly understand your shipping, refund, and return terms.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	module: 'privacy',
 	headerIcon: 'privacy',
@@ -48,7 +48,7 @@ export default {
 			key: 'cancellation_policy',
 			label: __(
 				'Cancellation / return / exchange policy',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			usePlainText: false,
 			readOnly: !settings.includes('cancellation_return'),

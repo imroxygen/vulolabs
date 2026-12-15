@@ -119,7 +119,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 						title: __('Success', 'dc-woocommerce-multi-vendor'),
 						message: __(
 							'Store saved successfully!',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 						type: 'success',
 						position: 'float',
@@ -131,7 +131,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 					title: __('Error', 'dc-woocommerce-multi-vendor'),
 					message: __(
 						'Failed to save store settings. Please try again.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					type: 'error',
 					position: 'float',
@@ -147,7 +147,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 						titleIcon="withdraw"
 						desc={__(
 							'Where this store’s earnings are paid out. The primary method is used first.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						{paymentAddNewOptions.length > 0 &&
@@ -157,7 +157,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 								<p className="mvx-store-empty">
 									{__(
 										'No withdrawal methods yet. Add one so the store can be paid.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								</p>
 							)}
@@ -169,7 +169,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 									/* translators: %s: link to payment integration settings */
 									__(
 										'You haven’t enabled any payment methods yet. Configure payout options <a href="%s">from here</a> to allow stores to receive their earnings.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									'?page=multivendorx#&tab=settings&subtab=withdrawal-methods'
 								)}
@@ -202,7 +202,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 						titleIcon="commission"
 						desc={__(
 							'A rate for this store only, in place of the marketplace’s.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						{/* One setting, one row: what the marketplace keeps from each sale, as a fixed amount plus a percentage. */}
@@ -214,14 +214,14 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 									<>
 										{__(
 											'What the marketplace keeps from each sale. Empty: the ',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										<a
 											href={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=store-commissions`}
 										>
 											{__(
 												'global commission',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										</a>
 										{__(' applies.', 'dc-woocommerce-multi-vendor')}

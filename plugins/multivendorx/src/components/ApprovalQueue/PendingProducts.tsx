@@ -276,11 +276,11 @@ const PendingProducts: React.FC<object> = () => {
 				empty={{
 					heading: __(
 						'No products waiting for review',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					description: __(
 						'When stores need approval to publish, each product they submit waits here until you publish or reject it.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					actions: (
 						<>
@@ -300,7 +300,7 @@ const PendingProducts: React.FC<object> = () => {
 					),
 					note: __(
 						'A preview with sample products. Submissions show here.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -373,7 +373,7 @@ const PendingProducts: React.FC<object> = () => {
 							onChange={(value: string) => setRejectReason(value)}
 							placeholder={__(
 								'Enter reason for rejecting this product...',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							rows={4}
 						/>

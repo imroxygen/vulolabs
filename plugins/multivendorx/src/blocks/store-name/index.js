@@ -1,4 +1,3 @@
-/* global StoreInfo */
 import { registerBlockType } from '@wordpress/blocks';
 import {
 	useBlockProps,

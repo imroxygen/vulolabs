@@ -74,7 +74,7 @@ export function LockedPreview({
 								/* translators: %s: page title, e.g. "Direct transactions". */
 								__(
 									'%s comes with MultiVendorX Pro',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								feature.title
 							)}
@@ -106,7 +106,7 @@ export function LockedPreview({
 						{note ??
 							__(
 								'A preview with sample data. Your own records show here once it is on.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 					</p>
 				</div>

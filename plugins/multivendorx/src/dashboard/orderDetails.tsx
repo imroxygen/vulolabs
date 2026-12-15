@@ -37,8 +37,6 @@ import { applyFilters } from '@wordpress/hooks';
 import './orders.scss';
 
 const OrderDetails: React.FC = () => {
-	const [isRefundLoading, setIsRefundLoading] = useState(false);
-	const [refundError, setRefundError] = useState('');
 	const [orderData, setOrderData] = useState(null);
 	const [customerData, setCustomerData] = useState();
 	const { context_id } = useParams();
@@ -46,13 +44,6 @@ const OrderDetails: React.FC = () => {
 	const [popupOpen, setPopupOpen] = useState(false);
 	const [rejectNote, setRejectNote] = useState('');
 	const [statusSelect, setStatusSelect] = useState(false);
-	const [isRefund, setIsRefund] = useState(false);
-	const [refundItems, setRefundItems] = useState({});
-	const [refundDetails, setRefundDetails] = useState({
-		refundAmount: 0,
-		restock: true,
-		reason: '',
-	});
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 	const [shipmentData, setShipmentData] = useState({
 		provider: '',
@@ -78,105 +69,6 @@ const OrderDetails: React.FC = () => {
 
 	const navigate = useNavigate();
 
-	// When any item total changes, recalculate refundAmount
-	const handleItemChange = (id, field, value) => {
-		setRefundItems((prev) => {
-			const item = orderData.line_items.find((i) => i.id === id);
-			if (!item) {
-				return prev;
-			}
-
-			const maxQty = Number(item.quantity);
-			const unitPrice = Number(item.subtotal) / maxQty;
-
-			let quantity = prev[id]?.quantity ?? 0;
-			let total = prev[id]?.total ?? '';
-			let tax = prev[id]?.tax ?? '';
-
-			//Qty is numeric and restricted
-			if (field === 'quantity') {
-				const qty = Math.min(Math.max(Math.floor(value), 0), maxQty);
-				quantity = qty;
-				total = (qty * unitPrice).toFixed(2);
-			}
-
-			//Total: allow empty, NO restriction
-			if (field === 'total') {
-				total = value === '' ? '' : value;
-			}
-
-			// Tax: allow empty, NO restriction
-			if (field === 'tax') {
-				tax = value === '' ? '' : value;
-			}
-
-			const updated = {
-				...prev,
-				[id]: { quantity, total, tax },
-			};
-
-			const refundAmount = Object.values(updated).reduce(
-				(sum, row) =>
-					sum + Number(row.total || 0) + Number(row.tax || 0),
-				0
-			);
-
-			setRefundDetails((prevDetails) => ({
-				...prevDetails,
-				refundAmount,
-			}));
-
-			return updated;
-		});
-	};
-	// const handleRefundSubmit = () => {
-	// 	if (isRefundLoading) {
-	// 		return;
-	// 	}
-
-	// 	setRefundError('');
-
-	// 	if (
-	// 		!refundDetails.refundAmount ||
-	// 		Number(refundDetails.refundAmount) <= 0
-	// 	) {
-	// 		setRefundError(__('Invalid refund amount', 'dc-woocommerce-multi-vendor'));
-	// 		return;
-	// 	}
-
-	// 	// Set loading state
-	// 	setIsRefundLoading(true);
-
-	// 	const payload = {
-	// 		orderId: orderId,
-	// 		items: refundItems,
-	// 		refundAmount: refundDetails.refundAmount,
-	// 		restock: refundDetails.restock,
-	// 		reason: refundDetails.reason,
-	// 	};
-
-	// 	axios({
-	// 		method: 'POST',
-	// 		url: getApiLink(multivendorxAppLocalizer, 'refund'),
-	// 		headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
-	// 		data: { payload },
-	// 	})
-	// 		.then((response) => {
-	// 			if (response.data.success) {
-	// 				window.location.reload();
-	// 			}
-	// 		})
-	// 		.catch((err) => {
-	// 			const message =
-	// 				err?.response?.data?.message ||
-	// 				__('Refund failed. Please try again.', 'dc-woocommerce-multi-vendor');
-
-	// 			setRefundError(message);
-	// 		})
-	// 		.finally(() => {
-	// 			setIsRefundLoading(false);
-	// 		});
-	// };
 	const fetchOrder = () => {
 		axios
 			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}`, {
@@ -219,11 +111,6 @@ const OrderDetails: React.FC = () => {
 		}
 		return map;
 	}, [orderData]);
-
-	const totalRefunded = (orderData?.refunds ?? []).reduce((sum, item) => {
-		const total = Math.abs(Number(item.total ?? 0));
-		return sum + total;
-	}, 0);
 
 	const handleStatusChange = (newStatus) => {
 		axios
@@ -445,20 +332,6 @@ const OrderDetails: React.FC = () => {
 					return (
 						<div>
 							<div className="price">x {row.quantity}</div>
-							{isRefund && (
-								<TextInput
-									name="refund-amount"
-									type="number"
-									value={refundItems[row.id]?.quantity ?? 0}
-									onChange={(value) =>
-										handleItemChange(
-											row.id,
-											'quantity',
-											+value
-										)
-									}
-								/>
-							)}
 							{refundMap[row.id]?.refunded_line_total !== 0 && (
 								<div>
 									{refundMap[row.id]?.refunded_line_total}
@@ -479,33 +352,12 @@ const OrderDetails: React.FC = () => {
 							<div className="price">
 								{formatCurrency(row.subtotal)}
 							</div>
-							{isRefund && (
-								<TextInput
-									name="refund-amount"
-									type="number"
-									value={refundItems[row.id]?.total ?? 0}
-									onChange={(value) =>
-										handleItemChange(row.id, 'total', value)
-									}
-								/>
-							)}
 						</div>
 					);
 				} else if (row.rowType === 'shipping') {
 					return (
 						<div>
-							{!isRefund ? (
-								row.total
-							) : (
-								<TextInput
-									name="refund"
-									type="number"
-									value={refundItems[row.id]?.total ?? 0}
-									onChange={(value) =>
-										handleItemChange(row.id, 'total', value)
-									}
-								/>
-							)}
+							{row.total}
 							{refundMap[row.id]?.refunded_shipping !== 0 && (
 								<div>
 									{refundMap[row.id]?.refunded_shipping}
@@ -527,16 +379,6 @@ const OrderDetails: React.FC = () => {
 							<div className="price">
 								{formatCurrency(row.subtotal_tax)}
 							</div>
-							{isRefund && (
-								<TextInput
-									name="refund-amount"
-									type="number"
-									value={refundItems[row.id]?.tax ?? 0}
-									onChange={(value) =>
-										handleItemChange(row.id, 'tax', value)
-									}
-								/>
-							)}
 							{refundMap[row.id]?.refunded_tax !== 0 && (
 								<div>{refundMap[row.id]?.refunded_tax}</div>
 							)}
@@ -545,18 +387,7 @@ const OrderDetails: React.FC = () => {
 				} else if (row.rowType === 'shipping') {
 					return (
 						<div>
-							{!isRefund ? (
-								row.total_tax
-							) : (
-								<TextInput
-									name="refund"
-									type="number"
-									value={refundItems[row.id]?.tax ?? 0}
-									onChange={(value) =>
-										handleItemChange(row.id, 'tax', value)
-									}
-								/>
-							)}
+							{row.total_tax}
 							{refundMap[row.id]?.refunded_shipping_tax !== 0 && (
 								<div>
 									{refundMap[row.id]?.refunded_shipping_tax}
@@ -571,14 +402,6 @@ const OrderDetails: React.FC = () => {
 	};
 	return (
 		<>
-			{refundError && (
-				<NoticeComponent
-					message={refundError}
-					type="error"
-					displayPosition="float"
-					title={__('Error!', 'dc-woocommerce-multi-vendor')}
-				/>
-			)}
 
 			{!multivendorxAppLocalizer.edit_order_capability ? (
 				<ModuleGuardComponent
@@ -645,247 +468,71 @@ const OrderDetails: React.FC = () => {
 								)}
 
 								<div className="coupons-calculation-wrapper">
-									{/* <div className="left">
-										{modules.includes(
-											'marketplace-refund'
-										) &&
-											(!isRefund ? (
-												<ButtonInput
-													buttons={[
-														{
-															text: __(
-																'Refund',
-																'multivendorx'
-															),
-															color: 'purple',
-															onClick: () =>
-																setIsRefund(
-																	true
-																),
-														},
-													]}
-												/>
-											) : (
-												<ButtonInput
-													position="left"
-													buttons={[
-														{
-															text: `${__('Refund', 'dc-woocommerce-multi-vendor')} $${refundDetails.refundAmount.toFixed(2)} ${__('manually', 'dc-woocommerce-multi-vendor')}`,
-															color: 'green',
-															onClick:
-																handleRefundSubmit,
-															disabled:
-																isRefundLoading,
-														},
-														{
-															text: __(
-																'Cancel',
-																'multivendorx'
-															),
-															color: 'red',
-															onClick: () =>
-																setIsRefund(
-																	false
-																),
-														},
-													]}
-												/>
-											))}
-									</div> */}
-
-									{/* {isRefund && (
-										<div className="right">
-											<table className="refund-table">
-												<tbody>
-													<tr>
-														<td>
-															{__(
-																'Restock refunded items:',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															<input
-																type="checkbox"
-																checked={
-																	refundDetails.restock
-																}
-																onChange={(e) =>
-																	setRefundDetails(
-																		{
-																			...refundDetails,
-																			restock:
-																				e
-																					.target
-																					.checked,
-																		}
-																	)
-																}
-															/>
-														</td>
-													</tr>
-
-													<tr>
-														<td>
-															{__(
-																'Amount already refunded:',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															-{' '}
-															{formatCurrency(
-																totalRefunded
-															)}
-														</td>
-													</tr>
-
-													<tr>
-														<td>
-															{__(
-																'Total available to refund:',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															{formatCurrency(
-																orderData?.commission_total -
-																totalRefunded
-															)}
-														</td>
-													</tr>
-
-													<tr>
-														<td>
-															{__(
-																'Refund amount:',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															<TextInput
-																name="refund-amount"
-																type="number"
-																value={
-																	refundDetails.refundAmount
-																}
-																onChange={(
-																	value
-																) =>
-																	setRefundDetails(
-																		{
-																			...refundDetails,
-																			refundAmount:
-																				+value,
-																		}
-																	)
-																}
-															/>
-														</td>
-													</tr>
-
-													<tr>
-														<td>
-															{__(
-																'Reason for refund (optional):',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															<TextAreaInput
-																value={
-																	refundDetails.reason
-																}
-																placeholder={__(
-																	'Reason for refund',
-																	'multivendorx'
-																)}
-																onChange={(
-																	value
-																) =>
-																	setRefundDetails(
-																		{
-																			...refundDetails,
-																			reason: value,
-																		}
-																	)
-																}
-															/>
-														</td>
-													</tr>
-												</tbody>
-											</table>
-										</div>
-									)} */}
-									{!isRefund ? (
-										<div className="right">
-											<table>
-												<tbody>
-													<tr>
-														<td>
-															{__(
-																'Commission:',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															{formatCurrency(
-																orderData?.commission_amount
-															)}
-														</td>
-													</tr>
-
-													{modules.includes(
-														'store-shipping'
-													) && (
-															<tr>
-																<td>
-																	{__(
-																		'Shipping:',
-																		'multivendorx'
-																	)}
-																</td>
-																<td>
-																	{formatCurrency(
-																		orderData?.shipping_total
-																	)}
-																</td>
-															</tr>
+									<div className="right">
+										<table>
+											<tbody>
+												<tr>
+													<td>
+														{__(
+															'Commission:',
+															'dc-woocommerce-multi-vendor'
 														)}
+													</td>
+													<td>
+														{formatCurrency(
+															orderData?.commission_amount
+														)}
+													</td>
+												</tr>
 
-													<tr>
-														<td>
-															{__(
-																'Total:',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															{formatCurrency(
-																orderData?.total
-															)}
-														</td>
-													</tr>
+												{modules.includes(
+													'store-shipping'
+												) && (
+														<tr>
+															<td>
+																{__(
+																	'Shipping:',
+																	'dc-woocommerce-multi-vendor'
+																)}
+															</td>
+															<td>
+																{formatCurrency(
+																	orderData?.shipping_total
+																)}
+															</td>
+														</tr>
+													)}
 
-													<tr>
-														<td>
-															{__(
-																'Total Earned:',
-																'multivendorx'
-															)}
-														</td>
-														<td>
-															{formatCurrency(
-																orderData?.commission_total
-															)}
-														</td>
-													</tr>
-												</tbody>
-											</table>
-										</div>
-									) : (
-										<></>
-									)}
+												<tr>
+													<td>
+														{__(
+															'Total:',
+															'dc-woocommerce-multi-vendor'
+														)}
+													</td>
+													<td>
+														{formatCurrency(
+															orderData?.total
+														)}
+													</td>
+												</tr>
+
+												<tr>
+													<td>
+														{__(
+															'Total Earned:',
+															'dc-woocommerce-multi-vendor'
+														)}
+													</td>
+													<td>
+														{formatCurrency(
+															orderData?.commission_total
+														)}
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
 								</div>
 							</CardComponent>
 							{orderData &&
@@ -893,7 +540,7 @@ const OrderDetails: React.FC = () => {
 									<CardComponent
 										title={__(
 											'Refund Request - Action Required',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										titleIcon="refund"
 										desc="Review pending refund requests and take the necessary action."
@@ -905,7 +552,7 @@ const OrderDetails: React.FC = () => {
 															icon: 'refund',
 															text: __(
 																'Refund Accepted',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															color: 'green',
 															onClick: () =>
@@ -917,7 +564,7 @@ const OrderDetails: React.FC = () => {
 															icon: 'save',
 															text: __(
 																'Reject',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															color: 'red',
 															onClick: () =>
@@ -1095,11 +742,11 @@ const OrderDetails: React.FC = () => {
 												icon: 'announcement',
 												title: __(
 													'Refund Request Details',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												description: __(
 													'Review refund details before taking action.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 											}}
 											footer={
@@ -1109,7 +756,7 @@ const OrderDetails: React.FC = () => {
 															icon: 'save',
 															text: __(
 																'Reject',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															onClick: () =>
 																handleRefundReject(
@@ -1124,7 +771,7 @@ const OrderDetails: React.FC = () => {
 												<FormGroupComponent
 													label={__(
 														'Reject Message',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 													htmlFor="content"
 												>
@@ -1132,7 +779,7 @@ const OrderDetails: React.FC = () => {
 														value={rejectNote}
 														placeholder={__(
 															'Reject Note',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 														onChange={(value) =>
 															setRejectNote(value)
@@ -1153,7 +800,7 @@ const OrderDetails: React.FC = () => {
 										<CardComponent
 											title={__(
 												'Customer details',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											titleIcon="customer-support"
 											desc="View customer information and contact details for this order."
@@ -1175,11 +822,11 @@ const OrderDetails: React.FC = () => {
 															? `${orderData?.billing?.first_name ?? ''} ${orderData?.billing?.last_name ?? ''}`
 															: __(
 																'Guest Customer',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)
 														: __(
 															'Customer',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)
 												}
 												avatar={{
@@ -1189,7 +836,7 @@ const OrderDetails: React.FC = () => {
 													{
 														label: __(
 															'Customer ID',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 														value:
 															orderData?.customer_id &&
@@ -1253,7 +900,7 @@ const OrderDetails: React.FC = () => {
 										<CardComponent
 											title={__(
 												'Billing address',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											titleIcon="location"
 											desc="Review the customer's billing information."
@@ -1263,7 +910,7 @@ const OrderDetails: React.FC = () => {
 													row
 													label={__(
 														'Address',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												>
 													<div className="details">
@@ -1380,7 +1027,7 @@ const OrderDetails: React.FC = () => {
 															<div className="address">
 																{__(
 																	'No billing address provided',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																)}
 															</div>
 														)}
@@ -1390,14 +1037,14 @@ const OrderDetails: React.FC = () => {
 													row
 													label={__(
 														'Payment method',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												>
 													<div className="admin-badge blue">
 														{orderData?.payment_method_title ||
 															__(
 																'Not specified',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)}
 													</div>
 												</FormGroupComponent>
@@ -1413,7 +1060,7 @@ const OrderDetails: React.FC = () => {
 									<CardComponent
 										title={__(
 											'Shipping address',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										titleIcon="shipping"
 										desc="View the delivery address for this order."
@@ -1447,7 +1094,7 @@ const OrderDetails: React.FC = () => {
 										cols={6}
 										label={__(
 											'Shipping Providers',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="title"
 									>
@@ -1483,7 +1130,7 @@ const OrderDetails: React.FC = () => {
 									<FormGroupComponent
 										label={__(
 											'Enter Tracking Url ',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="tracking-number"
 									>
@@ -1500,7 +1147,7 @@ const OrderDetails: React.FC = () => {
 									<FormGroupComponent
 										label={__(
 											'Enter Tracking ID',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="tracking-number"
 									>
@@ -1528,11 +1175,11 @@ const OrderDetails: React.FC = () => {
 														''
 														? __(
 															'Update Shipment',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)
 														: __(
 															'Create Shipment',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 												onClick: saveShipmentToOrder,
 											},
@@ -1553,7 +1200,7 @@ const OrderDetails: React.FC = () => {
 									<CardComponent
 										title={__(
 											'Order notes',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										titleIcon="order"
 										desc="View order updates, system messages, and important activity."
@@ -1573,7 +1220,7 @@ const OrderDetails: React.FC = () => {
 																note.author ||
 																__(
 																	'System Note',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 															desc: note.content,
 															icon: note.is_customer_note
@@ -1598,7 +1245,7 @@ const OrderDetails: React.FC = () => {
 											<ModuleGuardComponent
 												title={__(
 													'No order notes found.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											/>
 										)}

@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Event Rules','dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Help customers discover stores and products near them by enabling location-based search and maps.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'notification',
 	submitUrl: 'settings',

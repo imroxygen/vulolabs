@@ -21,14 +21,14 @@ export default {
 				{
 					title: __(
 						'Cannot access selling privileges',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'cross',
 				},
 				{
 					title: __(
 						'Cannot view or manage product listings',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'cross',
 				},

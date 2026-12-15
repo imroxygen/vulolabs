@@ -45,10 +45,22 @@ interface AdSenseAccount {
 	display_name: string;
 }
 
+interface GtmAccount {
+	account_id: string;
+	account_name: string;
+}
+
+interface GtmContainer {
+	container_id: string;
+	container_name: string;
+	public_id: string;
+}
+
 interface TestResults {
 	search_console: boolean;
 	analytics: boolean;
 	adsense: boolean;
+	tag_manager: boolean;
 }
 
 const nonceHeaders = { headers: { 'X-WP-Nonce': vulopilotAppLocalizer.nonce } };
@@ -58,12 +70,14 @@ const BENEFITS = [
 	__( 'See real Search Console properties without leaving your WP dashboard.', 'vulopilot' ),
 	__( 'Set up Google Analytics (GA4) tracking without another 3rd-party plugin.', 'vulopilot' ),
 	__( 'Read your real AdSense account, if this site has one.', 'vulopilot' ),
+	__( 'Connect Google Tag Manager and install a container without pasting its ID in by hand.', 'vulopilot' ),
 ];
 
 const TEST_RESULT_LABEL: Record<keyof TestResults, string> = {
 	search_console: __( 'Search Console', 'vulopilot' ),
 	analytics: __( 'Analytics', 'vulopilot' ),
 	adsense: __( 'AdSense', 'vulopilot' ),
+	tag_manager: __( 'Tag Manager', 'vulopilot' ),
 };
 
 interface GoogleServiceCardProps {
@@ -178,9 +192,12 @@ const GoogleServicesPanel = () => {
 	const [ ga4Accounts, setGa4Accounts ] = useState<Ga4Account[] | null>( null );
 	const [ ga4Streams, setGa4Streams ] = useState<Ga4DataStream[] | null>( null );
 	const [ adsenseAccounts, setAdsenseAccounts ] = useState<AdSenseAccount[] | null>( null );
+	const [ gtmAccounts, setGtmAccounts ] = useState<GtmAccount[] | null>( null );
+	const [ gtmContainers, setGtmContainers ] = useState<GtmContainer[] | null>( null );
 
 	const [ selectedAccountId, setSelectedAccountId ] = useState( '' );
 	const [ selectedPropertyId, setSelectedPropertyId ] = useState( '' );
+	const [ selectedGtmAccountId, setSelectedGtmAccountId ] = useState( '' );
 
 	const [ expandedCard, setExpandedCard ] = useState<string | null>( null );
 	const [ openMenu, setOpenMenu ] = useState<string | null>( null );
@@ -191,6 +208,7 @@ const GoogleServicesPanel = () => {
 	const anonymizeIp = ( ( setting.ga_anonymize_ip as string[] ) || [] ).length > 0;
 	const selfHostedJs = ( ( setting.ga_self_hosted_js as string[] ) || [] ).length > 0;
 	const excludeLoggedInUsers = ( ( setting.ga_exclude_logged_in_users as string[] ) || [] ).length > 0;
+	const gtmInstallTrackingCode = ( ( setting.gtm_install_tracking_code as string[] ) || [] ).length > 0;
 
 	const toggleSetting = ( key: string, isOn: boolean ) => {
 		const newValue = isOn ? [] : [ key ];
@@ -232,7 +250,30 @@ const GoogleServicesPanel = () => {
 				nonceHeaders
 			).then( ( response ) => setAdsenseAccounts( response ?? [] ) );
 		}
+
+		if ( null === gtmAccounts && ! status.gtm_container_id ) {
+			getApiResponse<GtmAccount[]>(
+				getApiLink( vulopilotAppLocalizer, 'google-services/gtm-accounts' ),
+				nonceHeaders
+			).then( ( response ) => setGtmAccounts( response ?? [] ) );
+		}
 	}, [ status?.connected ] );
+
+	// Real containers load whenever the selected Tag Manager account changes.
+	useEffect( () => {
+		if ( ! selectedGtmAccountId ) {
+			setGtmContainers( null );
+			return;
+		}
+
+		getApiResponse<GtmContainer[]>(
+			getApiLink(
+				vulopilotAppLocalizer,
+				`google-services/gtm-containers?account_id=${ encodeURIComponent( selectedGtmAccountId ) }`
+			),
+			nonceHeaders
+		).then( ( response ) => setGtmContainers( response ?? [] ) );
+	}, [ selectedGtmAccountId ] );
 
 	// Real data streams load whenever the selected property changes.
 	useEffect( () => {
@@ -263,8 +304,11 @@ const GoogleServicesPanel = () => {
 			setGa4Accounts( null );
 			setGa4Streams( null );
 			setAdsenseAccounts( null );
+			setGtmAccounts( null );
+			setGtmContainers( null );
 			setSelectedAccountId( '' );
 			setSelectedPropertyId( '' );
+			setSelectedGtmAccountId( '' );
 			setTestResults( null );
 		} );
 		setOpenMenu( null );
@@ -332,6 +376,22 @@ const GoogleServicesPanel = () => {
 				property_id: selectedPropertyId,
 				data_stream_id: dataStreamId,
 			}
+		).then( ( response ) => {
+			if ( response ) {
+				setStatus( response );
+			}
+		} );
+	};
+
+	const handleSelectGtmContainer = ( containerId: string ) => {
+		if ( ! selectedGtmAccountId ) {
+			return;
+		}
+
+		sendApiResponse<GoogleServicesStatus>(
+			vulopilotAppLocalizer,
+			getApiLink( vulopilotAppLocalizer, 'google-services/select-gtm-container' ),
+			{ account_id: selectedGtmAccountId, container_id: containerId }
 		).then( ( response ) => {
 			if ( response ) {
 				setStatus( response );
@@ -651,10 +711,100 @@ const GoogleServicesPanel = () => {
 				) }
 			</GoogleServiceCard>
 
+			<GoogleServiceCard
+				icon="link"
+				title={ __( 'Tag Manager', 'vulopilot' ) }
+				desc={ __( 'Connect a Google Tag Manager container and install it on this site.', 'vulopilot' ) }
+				isConnected={ !! status.gtm_container_id }
+				statusLines={
+					status.gtm_container_id ? (
+						<>
+							<div>
+								{ __( 'Container:', 'vulopilot' ) } <strong>{ status.gtm_container_name }</strong>
+							</div>
+							<div className="desc">
+								{ __( 'Container ID:', 'vulopilot' ) } <code>{ status.gtm_public_id }</code>
+							</div>
+							<div className="desc">
+								{ gtmInstallTrackingCode
+									? __( 'Installed on this site.', 'vulopilot' )
+									: __( 'Connected, but not installed yet - turn on “Install on this site” below.', 'vulopilot' ) }
+							</div>
+						</>
+					) : (
+						<div className="desc">
+							{ __( 'Choose an account and container to finish connecting Tag Manager.', 'vulopilot' ) }
+						</div>
+					)
+				}
+				manageLabel={
+					status.gtm_container_id ? __( 'Manage Connection', 'vulopilot' ) : __( 'Connect Tag Manager', 'vulopilot' )
+				}
+				onManage={ () => setExpandedCard( expandedCard === 'gtm' ? null : 'gtm' ) }
+				isMenuOpen={ openMenu === 'gtm' }
+				onToggleMenu={ () => setOpenMenu( openMenu === 'gtm' ? null : 'gtm' ) }
+				onTest={ () => handleTestConnections( 'tag_manager' ) }
+				onReconnect={ handleConnect }
+				onDisconnect={ disconnectAndResetPickers }
+				isDisconnecting={ isDisconnecting }
+				isExpanded={ 'gtm' === expandedCard }
+			>
+				{ status.gtm_container_id ? (
+					<div className="gsc-toggle-row">
+						<ToggleInput
+							options={ [
+								{
+									key: 'gtm_install_tracking_code',
+									value: 'gtm_install_tracking_code',
+									label: __( 'Install on this site', 'vulopilot' ),
+								},
+							] }
+							value={ gtmInstallTrackingCode ? [ 'gtm_install_tracking_code' ] : [] }
+							multiSelect
+							modules={ [] }
+							onChange={ () => toggleSetting( 'gtm_install_tracking_code', gtmInstallTrackingCode ) }
+						/>
+						<div className="desc">
+							{ __(
+								'Outputs the real GTM container snippet in <head> and right after <body> on every page.',
+								'vulopilot'
+							) }
+						</div>
+					</div>
+				) : (
+					<div className="gsc-select-row">
+						<SelectInput
+							type="single-select"
+							name="gtm_account"
+							placeholder={ __( 'Account', 'vulopilot' ) }
+							value={ selectedGtmAccountId }
+							options={ ( gtmAccounts ?? [] ).map( ( account ) => ( {
+								label: account.account_name,
+								value: account.account_id,
+							} ) ) }
+							onChange={ ( value ) => setSelectedGtmAccountId( value as string ) }
+							size="14rem"
+						/>
+						<SelectInput
+							type="single-select"
+							name="gtm_container"
+							placeholder={ __( 'Container', 'vulopilot' ) }
+							value={ status.gtm_container_id }
+							options={ ( gtmContainers ?? [] ).map( ( container ) => ( {
+								label: `${ container.container_name } (${ container.public_id })`,
+								value: container.container_id,
+							} ) ) }
+							onChange={ ( value ) => handleSelectGtmContainer( value as string ) }
+							size="16rem"
+						/>
+					</div>
+				) }
+			</GoogleServiceCard>
+
 			{ testResults && (
 				<div className="gsc-test-results">
 					{ (
-						[ 'search_console', 'analytics', 'adsense' ] as const
+						[ 'search_console', 'analytics', 'adsense', 'tag_manager' ] as const
 					).map( ( key ) => (
 						<span
 							key={ key }
@@ -697,7 +847,7 @@ const GoogleServicesPanel = () => {
 					confirmMode
 					title={ __( 'Disconnect Google Account', 'vulopilot' ) }
 					confirmMessage={ __(
-						'Disconnect your Google account? This affects Search Console, Analytics, and AdSense all at once - they share one connection.',
+						'Disconnect your Google account? This affects Search Console, Analytics, AdSense, and Tag Manager all at once - they share one connection.',
 						'vulopilot'
 					) }
 					confirmYesText={ __( 'Disconnect', 'vulopilot' ) }

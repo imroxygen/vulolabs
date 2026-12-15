@@ -8,7 +8,7 @@ export default {
 	settingTitle: __('Approval process for new stores','dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Choose how new stores enter your marketplace, review them manually or allow instant access.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'onboarding',
 	groupBySections: true,
@@ -22,7 +22,7 @@ export default {
 			title: __('Store registration', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How new store applications are approved.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -31,7 +31,7 @@ export default {
 			label: __('Approval method', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Decide how you want to approve new stores for your marketplace:<ul><li>Manual approval - Admin reviews each store request and decides whether to approve or reject it before granting access to the marketplace.</li><li>Automatic approval - Stores are instantly approved, gaining dashboard access right away to upload and sell products/listings.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -53,7 +53,7 @@ export default {
 			title: __('Setup wizard for stores', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The guided steps a new store follows to get ready to sell.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -62,7 +62,7 @@ export default {
 			label: __('Guided setup wizard', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Help stores set up their store quickly with a guided, step-by-step process after registration. If disabled, the setup wizard will not appear.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -88,7 +88,7 @@ export default {
 					label: __('Store profile', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Store owners must provide: store name, business description, logo upload, basic branding information.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'store_profile_setup',
 				},
@@ -97,7 +97,7 @@ export default {
 					label: __('Payment information', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Requires stores to set up, payout methods (Bank account/ PayPal / Stripe etc).',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'payment_information',
 				},
@@ -106,7 +106,7 @@ export default {
 					label: __('Shipping setup', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Forces stores to complete: Geographic shipping zones, delivery rates and pricing. ',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'shipping_configuration',
 				},
@@ -115,7 +115,7 @@ export default {
 					label: __('First product/listings', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Mandates that store to upload at least one product/listing, complete product/listing details before going live, ensures the store is not empty when launched.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'first_product_upload',
 				},
@@ -124,7 +124,7 @@ export default {
 					label: __('Identity verification', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Requires stores to submit government-issued documents, business address verification, Know Your Customer (KYC) compliance.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'identity_verification',
 					proSetting: true,
@@ -135,7 +135,7 @@ export default {
 					label: __('Store policies', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Merchants can override refund rules, shipping terms, and general conditions.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'store_policies',
 					moduleEnabled: 'store-policy',
@@ -154,11 +154,11 @@ export default {
 			label: __('Getting started message', 'dc-woocommerce-multi-vendor'),
 			value: __(
 				`Welcome aboard, [Store Name]!\nWe’ll guide you through the essential steps to launch your store on [${multivendorxAppLocalizer.marketplace_site}].`,
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'This message appears at the beginning of the setup process to set expectations and encourage completion.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			dependent: {
 				key: 'disable_setup_wizard', // parent dependent key
@@ -173,7 +173,7 @@ export default {
 			title: __('How stores sell products/listings', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Whether stores list their own products/listings, share them, or sell as franchises.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -182,7 +182,7 @@ export default {
 			label: __('Product listing model', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Decide how stores are allowed to sell products/listings in your marketplace:<ul><li><strong>Own listing</strong> - Stores can sell only their own products, following standard marketplace rules.</li><li><strong>Shared listing</strong> - Stores can copy existing products and sell them alongside new products they create.</li><li><strong>Franchise</strong> - Franchise stores can sell only their own products and products created by the admin.</li>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -216,7 +216,7 @@ export default {
 			},
 			desc: __(
 				'Choose which version of co-listed products will be shown as the main listing on the shop page (e.g., top-rated store, min / max priced product).',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -247,7 +247,7 @@ export default {
 			label: __('More offers display position', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Decide where additional offers by other stores should be displayed on the single product/listings page to make them visible to customers.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			dependent: {
 				key: 'store_selling_mode',
@@ -279,7 +279,7 @@ export default {
 			label: __('Franchise store assignment method', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Define how orders are matched to a franchise store:<ul><li><strong>Nearest store</strong> - Orders are automatically assigned to the closest eligible franchise store based on the customer’s delivery address and the store’s configured "location restrictions". Best suited for physical or region-based fulfillment.</li><li><strong>Manual assignment</strong> - The customer picks their preferred franchise store at checkout from the list of active stores. Any cart item not in stock at the selected store is automatically removed with a notice; the whole order is then assigned to that one store. Best suited when customers have a preferred pickup location or an existing relationship with a specific store.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			dependent: {
 				key: 'store_selling_mode',
@@ -336,11 +336,11 @@ export default {
 			type: 'choice-toggle',
 			label: __(
 				'Products available for franchise orders',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'Decide what franchise stores can do and how it affects marketplace operations:<ul><li><strong>Store Order Creation</strong> – Franchise stores can create orders manually (phone sales, walk-ins, offline transactions). These orders follow marketplace commission rules.</li><li><strong>Admin Product/listings Access</strong> – Franchise stores can order products/listings from the admin catalog for resale or restocking. </li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			dependent: {
 				key: 'store_selling_mode',
@@ -357,7 +357,7 @@ export default {
 					key: 'store_and_admin_products',
 					label: __(
 						'Store and admin products/listings',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'store_and_admin_products',
 				},
@@ -369,7 +369,7 @@ export default {
 			label: __('Store price override', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Controls whether a franchise store is allowed to set its own Regular/Sale Price for admin-catalog products (a store\'s own products always keep managing price the normal way). When enabled, the customer always sees and pays the assigned store\'s price if that store has set one, otherwise the admin price. When disabled, every store uses the admin price - any price a store had previously set is kept on file but ignored, and reappears if this is turned back on later.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -390,7 +390,7 @@ export default {
             label: __('Allow quantity splitting', 'dc-woocommerce-multi-vendor'),
             desc: __(
                 'When no single store has enough stock for a line item, split its quantity across multiple stores rather than treating it as unfulfillable.',
-                'multivendorx'
+                'dc-woocommerce-multi-vendor'
             ),
             options: [
                 {
@@ -411,7 +411,7 @@ export default {
             label: __('Default low stock threshold', 'dc-woocommerce-multi-vendor'),
             desc: __(
                 'Marketplace-wide fallback applied to a newly tracked product before its store sets its own default under Inventory Settings.',
-                'multivendorx'
+                'dc-woocommerce-multi-vendor'
             ),
 			dependent: {
 				key: 'store_selling_mode',
@@ -425,7 +425,7 @@ export default {
             label: __('Default out of stock threshold', 'dc-woocommerce-multi-vendor'),
             desc: __(
                 'Marketplace-wide fallback applied to a newly tracked product before its store sets its own default under Inventory Settings.',
-                'multivendorx'
+                'dc-woocommerce-multi-vendor'
             ),
 			dependent: {
 				key: 'store_selling_mode',

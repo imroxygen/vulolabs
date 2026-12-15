@@ -80,7 +80,7 @@ const ViewNotifications = (React.FC = () => {
 				headerTitle={__('Notifications', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track important marketplace updates and activities, including order alerts, store notifications, and recent actions across the platform.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				getForm={getForm}
 				prepareUrl={prepareUrl}

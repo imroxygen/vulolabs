@@ -8,7 +8,7 @@ export default {
 	settingTitle: __('Store Compliance', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Control store access based on verification status. Ensure only compliant stores can operate fully on your marketplace.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'compliance',
 	groupBySections: true,
@@ -22,7 +22,7 @@ export default {
 			title: __('Store Compliance', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'What happens when a store is missing documents or breaks the marketplace rules.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -51,22 +51,22 @@ export default {
 								{
 									title: __(
 										'Identity verification',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Store is verified through official business documents like trade license or permit.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
 										'Social verification',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Store authenticity is validated using connected social media accounts.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
@@ -81,24 +81,24 @@ export default {
 									key: 'restrict_store_access',
 									label: __(
 										'Restrict Store Access',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'restrict_store_access',
 									desc: __(
 										'Prevents the store from accessing its dashboard until verification is completed.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								{
 									key: 'hide_store_products',
 									label: __(
 										'Hide store and products',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'hide_store_products',
 									desc: __(
 										'Hides the store from customers until verification is completed.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									dependent: 'restrict_store_access',
 								},
@@ -106,12 +106,12 @@ export default {
 									key: 'disable_product_upload',
 									label: __(
 										'Disable product upload',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'disable_product_upload',
 									desc: __(
 										'Temporarily disables product sales and order fulfillment while the review is in progress.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									dependent: 'restrict_store_access',
 								},
@@ -141,44 +141,44 @@ export default {
 								{
 									title: __(
 										'Terms & Conditions',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Require stores to accept platform terms and conditions before proceeding.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
 										'Privacy policy consent',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Ensure stores acknowledge and agree to your platform’s data handling policies.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
 										'Seller agreement upload',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Collect signed seller agreements as part of the onboarding process.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
 										'Return policy compliance',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Ensure stores follow the marketplace’s standard refund and return guidelines.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
@@ -193,24 +193,24 @@ export default {
 									key: 'restrict_store_access',
 									label: __(
 										'Restrict Store Access',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'restrict_store_access',
 									desc: __(
 										'Limits specific store features while still allowing basic access.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								{
 									key: 'notify_admin_only',
 									label: __(
 										'Notify admin only',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'NotifyAdmin',
 									desc: __(
 										'Alerts the admin about the compliance issue without restricting the stores activity.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 							],
@@ -239,22 +239,22 @@ export default {
 								{
 									title: __(
 										'Tax information',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Require stores to provide valid TIN, VAT, GST, EIN, or other tax identification.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
 										'Bank account details',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Collect verified bank details to ensure secure and accurate payouts.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
@@ -269,48 +269,48 @@ export default {
 									key: 'hide_store_products',
 									label: __(
 										'Hide store and products',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'hide_store_products',
 									desc: __(
 										'Removes the store and all its products from the marketplace. Customers cannot view the store, access products, or place orders.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								{
 									key: 'disable_product_upload',
 									label: __(
 										'Disable product upload',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'disable_product',
 									desc: __(
 										'Temporarily disables product sales and order fulfillment while the review is in progress.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								{
 									key: 'disable_payouts',
 									label: __(
 										'Disable payouts',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'disable_payouts',
 									desc: __(
 										'Suspends payout processing. Earnings will be released once the store successfully clears the review.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								{
 									key: 'notify_admin_only',
 									label: __(
 										'Notify admin only',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'NotifyAdmin',
 									desc: __(
 										'Sends a notification to the admin about the compliance issue without restricting the store’s activity.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 							],
@@ -326,7 +326,7 @@ export default {
 			icon: 'product',
 			desc: __(
 				'Product compliance settings.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			title: __('Product Compliance', 'dc-woocommerce-multi-vendor'),
 		},
@@ -356,33 +356,33 @@ export default {
 								{
 									title: __(
 										'Prohibited items check',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Block restricted or banned products to maintain marketplace compliance.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
 										'Product images & descriptions',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Approve product reviews before publishing to ensure quality and consistency.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
 										'Product authenticity certificates',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									desc: __(
 										'Enforce product image and description standards for authenticity and trust.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
@@ -407,36 +407,36 @@ export default {
 									key: 'disable_product_upload',
 									label: __(
 										'Disable product upload',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'disable_product_upload',
 									desc: __(
 										'Temporarily disables product sales and order fulfillment while the review is in progress.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								{
 									key: 'restrict_store_access',
 									label: __(
 										'Restrict Store Access',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'restrict_store_access',
 									desc: __(
 										'Limits specific store features while still allowing basic access.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								{
 									key: 'notify_admin_only',
 									label: __(
 										'Notify admin only',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									value: 'NotifyAdmin',
 									desc: __(
 										'Sends a notification to the admin about the compliance issue without restricting the store’s activity.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 							],

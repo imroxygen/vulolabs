@@ -386,7 +386,7 @@ const EditStore = () => {
 			title={__('Store profile', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'The name, description and images customers see on the storefront.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 		>
 			<FormGroupWrapperComponent>
@@ -406,7 +406,7 @@ const EditStore = () => {
 					label={__('Description', 'dc-woocommerce-multi-vendor')}
 					desc={__(
 						'A sentence or two about what the store sells.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					htmlFor="store-description"
 				>
@@ -430,7 +430,7 @@ const EditStore = () => {
 					__('Banner', 'dc-woocommerce-multi-vendor'),
 					__(
 						'The wide image across the top of the storefront, e.g. 1500 × 900 px.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)
 				)}
 			</FormGroupWrapperComponent>
@@ -589,7 +589,7 @@ const EditStore = () => {
 											'%s review',
 											'%s reviews',
 											data.total_reviews,
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										data.total_reviews
 									)
@@ -711,7 +711,7 @@ const EditStore = () => {
 											data?.image
 												? __(
 														'Change logo',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)
 												: __('Add logo', 'dc-woocommerce-multi-vendor')
 										}
@@ -719,7 +719,7 @@ const EditStore = () => {
 											data?.image
 												? __(
 														'Change logo',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)
 												: __('Add logo', 'dc-woocommerce-multi-vendor')
 										}
@@ -804,7 +804,7 @@ const EditStore = () => {
 												<span>
 													{__(
 														'Owned by',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}{' '}
 													<button
 														type="button"
@@ -836,7 +836,7 @@ const EditStore = () => {
 													/* translators: %s: the date the store joined, e.g. "Nov 19, 2026". */
 													__(
 														'Member since %s',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 													joinedAt.toLocaleDateString(
 														undefined,
@@ -867,7 +867,7 @@ const EditStore = () => {
 													/>
 													{__(
 														'View storefront',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												</a>
 											)}
@@ -876,7 +876,7 @@ const EditStore = () => {
 											toggleIcon="more-vertical"
 											tooltipName={__(
 												'More actions',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											tooltipPosition="bottom-right"
 										>
@@ -955,7 +955,7 @@ const EditStore = () => {
 					title: __('Manage store deletion', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Choose the appropriate action to take when deleting this store.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 				footer={
@@ -994,7 +994,7 @@ const EditStore = () => {
 										key: 'set_store_owner',
 										label: __(
 											'Change store owner',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
@@ -1002,7 +1002,7 @@ const EditStore = () => {
 										key: 'product_assign_admin',
 										label: __(
 											'Assign product to Admin',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									{
@@ -1010,7 +1010,7 @@ const EditStore = () => {
 										key: 'permanent_delete',
 										label: __(
 											'Permanently Delete',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 								]}
@@ -1025,7 +1025,7 @@ const EditStore = () => {
 							<FormGroupComponent
 								label={__(
 									'Assign new store owner',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							>
 								<SelectInput

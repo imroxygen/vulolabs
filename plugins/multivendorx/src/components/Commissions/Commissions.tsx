@@ -490,7 +490,7 @@ const Commission: React.FC = () => {
 				headerTitle={__('Commissions', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Details of commissions earned by each store for every order, including order amount, commission rate, and payout status.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 			<ContainerComponent general>
@@ -513,7 +513,7 @@ const Commission: React.FC = () => {
 										unpaid: __('Unpaid', 'dc-woocommerce-multi-vendor'),
 										refunded: __(
 											'Refunded',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									},
 									__('All', 'dc-woocommerce-multi-vendor')
@@ -525,7 +525,7 @@ const Commission: React.FC = () => {
 							heading: __('No commissions yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Every order a store fulfils records a commission: the store’s earning and your marketplace’s share. They show here after the first sale.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							actions: (
 								<>
@@ -535,7 +535,7 @@ const Commission: React.FC = () => {
 									>
 										{__(
 											'Set commission rates',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</a>
 									<a
@@ -548,7 +548,7 @@ const Commission: React.FC = () => {
 							),
 							note: __(
 								'A preview with sample commissions. Yours show here once stores make sales.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}}
 					>

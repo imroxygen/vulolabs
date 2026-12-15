@@ -55,7 +55,7 @@ const sections: Section[] = [
 			free(
 				__(
 					'Approve new stores, products and coupons before they go live',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			free(__('Orders split by store automatically', 'dc-woocommerce-multi-vendor')),
@@ -68,19 +68,19 @@ const sections: Section[] = [
 			free(
 				__(
 					'Email and on-site notifications you can customize',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(
 				__(
 					'Store membership plans with their own limits and capabilities',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(
 				__(
 					'Franchise ordering, with orders assigned to the nearest store',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 		],
@@ -92,7 +92,7 @@ const sections: Section[] = [
 			free(
 				__(
 					'One product sold by several stores (shared listing)',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			free(__('Minimum and maximum order quantities', 'dc-woocommerce-multi-vendor')),
@@ -113,7 +113,7 @@ const sections: Section[] = [
 			pro(
 				__(
 					'Product add-ons, like gift wrap or engraving',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				needs('Product Add-Ons')
 			),
@@ -159,7 +159,7 @@ const sections: Section[] = [
 			free(
 				__(
 					'Privacy controls to show or hide store details',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(__('Media library for each store', 'dc-woocommerce-multi-vendor')),
@@ -167,7 +167,7 @@ const sections: Section[] = [
 			pro(
 				__(
 					'Stock management, low-stock alerts and waitlists',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(__('Opening hours shown on the store', 'dc-woocommerce-multi-vendor')),
@@ -187,57 +187,57 @@ const sections: Section[] = [
 			free(
 				__(
 					'Commission per order or per item, with tiers by price or order value',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			free(
 				__(
 					'Split tax and shipping between marketplace and store',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			free(
 				__(
 					'Store wallets with clearing period, reserve and payout minimum',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			free(
 				__(
 					'Automatic payouts: hourly, daily, weekly or monthly',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			free(
 				__(
 					'Pay stores by bank transfer, PayPal Payouts, Stripe Connect or cash',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			free(__('Pass payment gateway fees to stores', 'dc-woocommerce-multi-vendor')),
 			free(
 				__(
 					'Choose who pays for coupons: marketplace or store',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(
 				__(
 					'Instant split payments with Stripe Marketplace',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(
 				__(
 					'Instant split payments with PayPal Marketplace',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(__('Marketplace fees per order or per store', 'dc-woocommerce-multi-vendor')),
 			pro(
 				__(
 					'Share a commission with a facilitator or agent',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 		],
@@ -251,13 +251,13 @@ const sections: Section[] = [
 			pro(
 				__(
 					'Delivery stages: processing, shipped, delivered',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(
 				__(
 					'Shipping by weight, order value or quantity',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				needs('Table Rate Shipping')
 			),
@@ -292,7 +292,7 @@ const sections: Section[] = [
 			pro(
 				__(
 					'Wholesale prices for selected customer groups',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			),
 			pro(
@@ -398,13 +398,13 @@ const FreeVsProTab: React.FC = () => {
 					<h2>
 						{__(
 							'Everything in Free, plus memberships, verified stores and new ways to sell',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					</h2>
 					<p>
 						{__(
 							'Keep every store, product and setting you have today. Pro adds store memberships, verification, bookings, subscriptions and more on top.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					</p>
 					<div className="mvx-fvp-hero-actions">
@@ -443,7 +443,7 @@ const FreeVsProTab: React.FC = () => {
 					<p>
 						{__(
 							'Pro includes every Free feature. Rows marked Pro are what you unlock.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					</p>
 				</header>
@@ -477,7 +477,7 @@ const FreeVsProTab: React.FC = () => {
 													/* translators: %d: number of features only in Pro. */
 													__(
 														'+%d with Pro',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 													added
 												)}
@@ -531,7 +531,7 @@ const FreeVsProTab: React.FC = () => {
 							/* translators: %d: number of features only in Pro. */
 							__(
 								'Unlock all %d Pro features today',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							proOnlyCount
 						)}
@@ -539,7 +539,7 @@ const FreeVsProTab: React.FC = () => {
 					<p>
 						{__(
 							'Every plan includes every Pro feature. Plans differ only in how many sites you activate.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					</p>
 				</div>

@@ -44,9 +44,8 @@ registerBlockType('multivendorx/store-address', {
 		);
 	},
 
-	save: ({ attributes }) => {
+	save: () => {
 		const blockProps = useBlockProps.save();
-		const showIcon = attributes.showIcon !== false;
 
 		return (
 			<div {...blockProps} className="multivendorx-store-details">

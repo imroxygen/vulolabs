@@ -43,7 +43,7 @@ const TransactionDetailsModal: React.FC<Props> = ({ transaction, onClose }) => {
 					title: __('Transaction Details', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Track your order commissions and watch your earnings grow.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>

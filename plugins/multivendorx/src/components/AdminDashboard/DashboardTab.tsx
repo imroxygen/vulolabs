@@ -48,7 +48,7 @@ const LEARN: HelpLink[] = [
 		title: __('Documentation', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Step-by-step guides to set up and run your marketplace.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: DOCS_URL,
 	},
@@ -57,7 +57,7 @@ const LEARN: HelpLink[] = [
 		title: __('FAQs', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Quick answers to the questions marketplace owners ask most.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: FAQS_URL,
 	},
@@ -66,7 +66,7 @@ const LEARN: HelpLink[] = [
 		title: __('Video tutorials', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Watch setup, store management and payments explained on YouTube.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: YOUTUBE_URL,
 	},
@@ -75,7 +75,7 @@ const LEARN: HelpLink[] = [
 		title: __('Setup wizard', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Walk through the main choices again, one screen at a time.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: `${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx-setup`,
 	},
@@ -84,7 +84,7 @@ const LEARN: HelpLink[] = [
 		title: __('Developer community', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Talk to our team and other builders on Discord.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: DISCORD_URL,
 	},
@@ -103,7 +103,7 @@ const TROUBLESHOOT: HelpLink[] = [
 		title: __('Check which modules are on', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'A feature and its settings only appear once its module is switched on.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: '#&tab=settings&subtab=modules',
 	},
@@ -112,7 +112,7 @@ const TROUBLESHOOT: HelpLink[] = [
 		title: __('Review store permissions', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'A store missing a menu or an action is often a capability its role doesn’t have.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: '#&tab=settings&subtab=store-permissions',
 	},
@@ -121,7 +121,7 @@ const TROUBLESHOOT: HelpLink[] = [
 		title: __('Check the log', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Errors MultiVendorX recorded. Attach them when you contact support.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: '#&tab=settings&subtab=log',
 	},
@@ -134,7 +134,7 @@ const CONTACT: HelpLink[] = [
 		title: __('Support forum', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Ask our team and get an answer in the forum.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: SUPPORT_URL,
 	},
@@ -143,7 +143,7 @@ const CONTACT: HelpLink[] = [
 		title: __('Live chat', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Chat with our team for setup and troubleshooting help.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: LIVE_CHAT_URL,
 	},
@@ -152,7 +152,7 @@ const CONTACT: HelpLink[] = [
 		title: __('WordPress.org forum', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Ask in the free plugin’s public support forum.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: WPORG_FORUM_URL,
 	},
@@ -161,7 +161,7 @@ const CONTACT: HelpLink[] = [
 		title: __('Expert consultation', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Book our marketplace specialists for setup advice or a custom feature.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: EXPERTS_URL,
 	},
@@ -170,7 +170,7 @@ const CONTACT: HelpLink[] = [
 		title: __('Community', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'See how other marketplace owners set things up.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		link: COMMUNITY_URL,
 	},
@@ -183,7 +183,7 @@ const COMPANION_PLUGINS = [
 		name: 'CatalogX',
 		desc: __(
 			'Turn your store into a product catalog with enquiry-based sales.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		logo: catalogxIcon,
 		proUrl: `https://catalogx.com/pricing/?${UTM}`,
@@ -193,7 +193,7 @@ const COMPANION_PLUGINS = [
 		name: 'Notifima',
 		desc: __(
 			'Back-in-stock alerts and wishlists for WooCommerce.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		logo: notifimaIcon,
 		proUrl: `https://notifima.com/pricing/?${UTM}`,
@@ -288,7 +288,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				title: __('Redirecting...', 'dc-woocommerce-multi-vendor'),
 				message: __(
 					'Plugin already installed. Redirecting to activate...',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				type: 'info',
 				position: 'float',
@@ -332,7 +332,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			title={__('Do more with MultiVendorX Pro', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Memberships, verified stores, bookings and subscriptions, in the admin you already use.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 			className="mvx-dash-pro"
 			action={
@@ -377,7 +377,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			title={__('Help & resources', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Learn MultiVendorX, check the usual causes when something is missing, or ask us.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 		>
 			<div className="mvx-dash-help-groups">
@@ -454,7 +454,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 									<span className="screen-reader-text">
 										{__(
 											'(opens in a new tab)',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</span>
 								</a>
@@ -486,7 +486,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			title={__('Modules', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Switch the features your marketplace uses on and off.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 			action={
 				<a

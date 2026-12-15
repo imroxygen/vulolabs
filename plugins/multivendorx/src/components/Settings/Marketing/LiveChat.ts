@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Live Chat', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Set up and manage live chat options for customer interaction.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'live-chat',
 	submitUrl: 'settings',
@@ -17,7 +17,7 @@ export default {
 			label: __('Chat button position', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose where the chat button will appear on product/listing pages.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'live-chat',
 			options: [
@@ -45,7 +45,7 @@ export default {
 			label: __('Chat platform integration', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Select the chat provider you want to connect with your store. For step-by-step setup instructions, please check our documentation.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'live-chat',
@@ -83,7 +83,7 @@ export default {
 			label: __('TalkJS App ID', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Enter your TalkJS App ID. Go to the <a href="https://talkjs.com/dashboard" target="_blank">TalkJS dashboard</a> → select your project → copy the App ID.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			dependent: {
 				key: 'chat_provider',
@@ -99,7 +99,7 @@ export default {
 			label: __('TalkJS App Secret', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Enter the App Secret for the selected TalkJS project. Copy it from the project settings in your <a href="https://talkjs.com/dashboard" target="_blank">TalkJS dashboard.</a>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			dependent: {
 				key: 'chat_provider',

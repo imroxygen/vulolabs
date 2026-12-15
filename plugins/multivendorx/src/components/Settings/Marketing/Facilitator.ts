@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('Facilitator', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Facilitators are users who assist stores and earn a commission or fee for their role. You can define a global facilitator, assign store-specific facilitators, and configure payment rules for each.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'facilitator',
 	submitUrl: 'settings',
@@ -20,13 +20,13 @@ export default {
 			label: __('Facilitators', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Assign a user as a facilitator who will receive the facilitator fee.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'Configure the facilitator fee structure directly from <a href="' +
 				multivendorxAppLocalizer.site_url +
 				'/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=commissions">this section</a>.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'facilitator',
 			size: '40%',
@@ -38,7 +38,7 @@ export default {
 			label: __('Facilitator permissions', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Define what financial and commission-related capabilities are available to facilitators.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -46,7 +46,7 @@ export default {
 					label: __('View wallet', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Allow facilitators to access and view wallet earnings.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'read_shop_earning',
 				},
@@ -55,7 +55,7 @@ export default {
 					label: __('View transactions', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Allow facilitators to view all wallet transaction records.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'view_transactions',
 				},
@@ -64,7 +64,7 @@ export default {
 					label: __('Request withdrawals', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Allow facilitators to submit withdrawal requests from wallet balance.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'edit_withdrawl_request',
 				},
@@ -73,7 +73,7 @@ export default {
 					label: __('Payout Settings', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Allow facilitators to submit withdrawal requests from wallet balance.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'read_payout_section',
 				},

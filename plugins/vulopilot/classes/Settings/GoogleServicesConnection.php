@@ -6,7 +6,9 @@ use VuloPilot\AiAssistant\CredentialEncryption;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Google OAuth 2.0 connection shared by Search Console, Analytics (GA4), and AdSense.
+ * Google OAuth 2.0 connection shared by Search Console, Analytics (GA4), AdSense, and Tag Manager.
+ * Scopes requested (must match the VuloCloud broker's own `SCOPES` exactly):
+ * webmasters.readonly, analytics.readonly, adsense.readonly, tagmanager.readonly.
  *
  * @class       GoogleServicesConnection class
  * @version     1.0.0
@@ -42,6 +44,10 @@ class GoogleServicesConnection {
 				'ga4_measurement_id'   => '',
 				'adsense_account_id'   => '',
 				'adsense_account_name' => '',
+				'gtm_account_id'       => '',
+				'gtm_container_id'     => '',
+				'gtm_container_name'   => '',
+				'gtm_public_id'        => '',
 				'connected_at'         => '',
 			)
 		);
@@ -324,6 +330,21 @@ class GoogleServicesConnection {
 	}
 
 	/**
+	 * @param array $container One of GoogleTagManagerClient::list_containers()'s own real container rows.
+	 * @return void
+	 */
+	public function select_gtm_container( array $container ): void {
+		$this->save_connection(
+			array(
+				'gtm_account_id'     => $container['account_id'],
+				'gtm_container_id'   => $container['container_id'],
+				'gtm_container_name' => $container['container_name'],
+				'gtm_public_id'      => $container['public_id'],
+			)
+		);
+	}
+
+	/**
 	 * Clears tokens/selected properties but keeps the saved Client ID/Secret.
 	 *
 	 * @return void
@@ -342,6 +363,10 @@ class GoogleServicesConnection {
 				'ga4_measurement_id'   => '',
 				'adsense_account_id'   => '',
 				'adsense_account_name' => '',
+				'gtm_account_id'       => '',
+				'gtm_container_id'     => '',
+				'gtm_container_name'   => '',
+				'gtm_public_id'        => '',
 				'connected_at'         => '',
 			)
 		);
@@ -364,6 +389,10 @@ class GoogleServicesConnection {
 			'ga4_measurement_id'   => $connection['ga4_measurement_id'],
 			'adsense_account_id'   => $connection['adsense_account_id'],
 			'adsense_account_name' => $connection['adsense_account_name'],
+			'gtm_account_id'       => $connection['gtm_account_id'],
+			'gtm_container_id'     => $connection['gtm_container_id'],
+			'gtm_container_name'   => $connection['gtm_container_name'],
+			'gtm_public_id'        => $connection['gtm_public_id'],
 			'connected_at'         => $connection['connected_at'],
 			// URL to register as the "Authorized redirect URI" on the Google Cloud OAuth Client.
 			'redirect_uri'         => $this->get_redirect_uri(),

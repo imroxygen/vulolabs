@@ -69,11 +69,11 @@ export default {
 	headerTitle: __('Commissions', 'dc-woocommerce-multi-vendor'),
 	settingTitle: __(
 		'Commission share from the seller’s product/listing',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerDescription: __(
 		'Decide how your marketplace takes commission from sales.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'commission',
 	groupBySections: true,
@@ -87,7 +87,7 @@ export default {
 			title: __('Marketplace commission', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How much the marketplace keeps from each sale, and how it is worked out.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -95,7 +95,7 @@ export default {
 			type: 'notice',
 			message: __(
 				'You are currently using the older vendor-specific commission system from previous versions of MultiVendorX. Because of that, the <b>Marketplace commission</b> and <b>Commission value</b> fields shown below will continue to work as vendor-specific until you update or modify this settings page.<br><br>Once you make any change, your marketplace will automatically switch to the new <b>Marketplace commission</b> model. From that point onward, all commissions will be calculated using the updated system, and this notice will no longer appear.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			noticeType: 'info',
 			displayPosition: 'notice',
@@ -106,11 +106,11 @@ export default {
 			label: __('Marketplace commission', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Decide how the system should calculate the marketplace commission.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>Store order based - Calculated on the full order amount of each store. Example: A customer buys from 3 stores → commission applies separately to each store’s order.</li><li>Per item based - Applied to each product/listing in the order. Example: An order with 5 items → commission applies 5 times, once per item.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -131,7 +131,7 @@ export default {
 			label: __('Commission value', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Set your default commission rate that will apply to all orders. You can choose between a fixed amount ($) or a percentage (%) of the order value. Additionally, you can create advanced commission rules below to automatically adjust rates based on specific conditions like product/listing price, quantity, or total order value.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			addButtonLabel: __('Add New', 'dc-woocommerce-multi-vendor'),
 			deleteButtonLabel: __('Remove', 'dc-woocommerce-multi-vendor'),
@@ -151,7 +151,7 @@ export default {
 							value: 'quantity',
 							label: __(
 								'Product/listing quantity',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						},
 						{
@@ -273,7 +273,7 @@ export default {
 			single: true,
 			desc: __(
 				'Set global commission rates that apply to each individual item quantity. Commission will be calculated by multiplying the rate with the total number of items across all products/listing in the order.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields: [
 				{
@@ -311,11 +311,11 @@ export default {
 			icon: 'delivery',
 			title: __(
 				'Shipping & tax distribution in store earnings',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'Choose which order components are factored into commission calculations.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -327,11 +327,11 @@ export default {
 				'page=wc-settings&tab=general#taxes_and_coupons_options-description',
 			settingDescription: __(
 				'Configure how taxes are treated in commission calculations.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Example setup:</strong><br> Product price = $1,000<br> Tax rate = 10% → $100<br> Marketplace commission rate = 10%<ul> <li><strong>Marketplace share</strong><br> Customer pays = $1,100 ($1,000 + $100 tax)<br> Marketplace commission = 10% of $1,000 = $100<br> Marketplace receives tax = $100<br> Marketplace total earning = $200 (commission + tax)<br> Store payout = $900 (tax not included)</li> <li><strong>Store share</strong><br> Customer pays = $1,100 ($1,000 + $100 tax)<br> Marketplace commission = 10% of $1,000 = $100<br> Store earnings before tax = $900<br> Tax added to store earnings = $100<br> Final store payout = $1,000<br> Marketplace earning = $100 (commission only)</li> <li><strong>Commission based tax</strong><br> Customer pays = $1,100 ($1,000 + $100 tax)<br> Marketplace commission = 10% of $1,000 = $100<br> Tax on marketplace commission = $10<br> Tax on store earnings = $90<br> Marketplace total earning = $110 (commission + tax share)<br> Store payout = $990 (earnings + tax share)</li> </ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -358,7 +358,7 @@ export default {
 				'Allow each store to manage its own shipping methods, zones, and rates, and to pass shipping amounts to stores, please enable the <a href="' +
 					multivendorxAppLocalizer.site_url +
 					'/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules"> "Shipping module".</a></b>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			noticeType: 'info',
 			display: 'notice',
@@ -368,7 +368,7 @@ export default {
 			label: __('Charge tax on shipping cost', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Shipping charges will be treated as taxable items during checkout. Otherwise shipping costs will be tax-free.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			type: 'checkbox',
 			moduleEnabled: 'store-shipping',
@@ -387,7 +387,7 @@ export default {
 			title: __('Fees deducted from store earnings', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Determine which fees to deduct from the store earning.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -398,7 +398,7 @@ export default {
 			proSetting: true,
 			settingDescription: __(
 				'Set a marketplace fee as a fixed, percentage, or combined rate calculated on the product/listing price. Choose whether the fee is paid by the customer at checkout or deducted from the store’s commission.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Example setup:</strong><br>' +
@@ -417,7 +417,7 @@ export default {
 					'Platform fee = 5% of $100 = $5<br>' +
 					'Store receives = $100 − (12 + 5) = $83</li>' +
 					'</ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields: [
 				{
@@ -471,13 +471,13 @@ export default {
 			proSetting: true,
 			settingDescription: __(
 				'Set facilitator fees as a fixed amount, a percentage, or both. These fees are calculated only on the product/listing price and then deducted from the store’s earnings.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Global facilitator:</strong> Assign a single facilitator for the entire marketplace from <a href="' +
 					multivendorxAppLocalizer.site_url +
 					'/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=facilitator">here</a>.<br><strong>Individual facilitators:</strong> Set facilitators for specific stores from the <em>Facilitator Settings</em> section or the <em>Store Edit</em> page.<br>	Marketplace commission = 20%<br>Facilitator fee = $50 + 5%<br><em>(Facilitator fee is calculated on the total product/listing price)</em><ul><li><strong>Marketplace commission :</strong> = 20% of $1,000 = $200</li><li><strong>Facilitator fee :</strong> $50 + 5% of $1,000 = $100</li><li><strong>Final store payout:</strong> = $1,000 − ($200 + $100) = $700</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields: [
 				{
@@ -511,14 +511,14 @@ export default {
 			label: __('Gateway fees', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Set up gateway fees to recover the transaction costs charged by your payment provider. These fees are deducted from the store’s commission so your earnings remain unaffected.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			rowClass: 'single-line',
 			moduleEnabled: 'payment-gateway-charge',
 			single: true,
 			desc: __(
 				'<strong>Use this setting</strong> to manage transaction fees for different payment methods. You can set a default fee or define specific fees for each payment mode, such as bank transfer or cash on delivery.<br><strong>Example setup:</strong><br> Total order price = $100<br> Marketplace commission rate = 20%<br> Gateway fees = $10 + 5% <ul> <li>Customer pays = $100</li> <li>Marketplace commission = 20% of $100 = $20</li> <li>Gateway fees = $10 + 5% of $100 = $15</li> <li>Total marketplace earning = $20 + $15 = $35</li> <li>Store receives = $100 - $35 = $65</li> </ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			nestedFields,
 		},

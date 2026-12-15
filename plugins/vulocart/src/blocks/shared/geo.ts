@@ -44,7 +44,7 @@ export function getCountries(): Option[] {
 
 		try {
 			names = new Intl.DisplayNames( [ document.documentElement.lang || 'en' ], { type: 'region' } );
-		} catch ( e ) {
+		} catch {
 			names = null;
 		}
 

@@ -36,7 +36,7 @@ const DirectTransactionPreview: React.FC = () => {
 						title: __('Direct transactions', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Track every payment that goes straight to a store through Stripe Connect or PayPal Marketplace, with its order, commission and gateway fee.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 						icon: 'store-reactivated',
 					}}

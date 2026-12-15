@@ -194,7 +194,7 @@ const Stores = () => {
 				'name',
 				__(
 					'Something went wrong while saving the store.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			);
 		}
@@ -231,7 +231,7 @@ const Stores = () => {
 						headerTitle={__('Stores', 'dc-woocommerce-multi-vendor')}
 						headerDescription={__(
 							'Manage marketplace stores with ease. Review, edit, or add new stores anytime.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						buttons={[
 							{
@@ -257,7 +257,7 @@ const Stores = () => {
 								title: __('Add Store', 'dc-woocommerce-multi-vendor'),
 								description: __(
 									'Create a new store and set it up with essential details.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 							}}
 							footer={
@@ -312,7 +312,7 @@ const Stores = () => {
 										buttons={{
 											text: __(
 												'Check Slug',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											onClick: handleSlugCheck,
 										}}
@@ -397,7 +397,7 @@ const Stores = () => {
 										imageHeight={75}
 										openUploader={__(
 											'Upload Image',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										onChange={(val) => {
 											const [file] = Array.isArray(val)

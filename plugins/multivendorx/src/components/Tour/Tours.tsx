@@ -27,7 +27,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Dashboard', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=commissions`,
@@ -41,7 +41,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Marketplace commissions', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=payouts`,
@@ -55,7 +55,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Store Configure', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=onboarding`,
@@ -68,7 +68,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Commission Value', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'View and configure your disbursement settings here.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
@@ -81,7 +81,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Modules', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'Here you can enable or disable marketplace modules.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
@@ -94,7 +94,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Modules', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'Here you can enable or disable marketplace modules.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
@@ -107,7 +107,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Modules', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'Here you can enable or disable marketplace modules.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		finish: true,
 	},

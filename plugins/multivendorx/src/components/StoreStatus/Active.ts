@@ -20,7 +20,7 @@ export default {
 					name: __('Configure store permissions', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Control what dashboard sections and tools are available to active stores.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					redirect_url: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-permissions`,
 				},

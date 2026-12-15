@@ -7,7 +7,7 @@ export default {
 	settingTitle: 'Email & SMS delivery',
 	headerDescription: __(
 		'Get notified about important updates by email. Sender identity, SMS gateways, and the admin SMS number are now configured in VuloMail.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'notification',
 	groupBySections: true,
@@ -21,7 +21,7 @@ export default {
 			title: __('Notification recipients', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Where admin notifications are sent.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -32,11 +32,11 @@ export default {
 			placeholder: __('noreply@yourstore.com', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'The primary email address that will receive system and marketplace notifications. VuloMail has no equivalent setting, so this stays here.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'You can add multiple email addresses separated by commas to notify additional recipients.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 	],

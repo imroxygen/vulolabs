@@ -7,7 +7,7 @@ export default {
 	settingTitle: 'Automatic invoice generation',
 	headerDescription: __(
 		'Choose at which order stages invoices should be generated automatically.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'invoice',
 	submitUrl: 'settings',

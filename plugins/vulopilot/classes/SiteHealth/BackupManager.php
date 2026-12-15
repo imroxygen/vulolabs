@@ -122,8 +122,9 @@ class BackupManager {
 			array(
 				'backup_id' => $backup_id,
 				'zip_path'  => $zip_path,
-				// Kept in the system temp dir, not the web-accessible uploads folder.
-				'sql_path'  => trailingslashit( get_temp_dir() ) . 'vulopilot-tmp-' . wp_generate_password( 16, false, false ) . '.sql',
+				// Kept inside the already index-protected backups directory, not the system temp
+				// dir - get_temp_dir() can resolve to a publicly accessible, unguarded location.
+				'sql_path'  => $this->get_backup_dir() . 'vulopilot-tmp-' . wp_generate_password( 16, false, false ) . '.sql',
 				'steps'     => $this->build_steps(),
 				'started'   => false,
 			),
@@ -505,10 +506,17 @@ class BackupManager {
 			return new \WP_Error( 'vulopilot_backup_file_missing', __( 'This backup\'s file could not be found on disk.', 'vulopilot' ), array( 'status' => 404 ) );
 		}
 
-		$tmp_dir = trailingslashit( get_temp_dir() ) . 'vulopilot-restore-' . $backup_id . '-' . wp_generate_password( 6, false, false ) . '/';
+		// Extracted under the already index-protected backups directory, not the system temp
+		// dir - get_temp_dir() can resolve to a publicly accessible, unguarded location.
+		$tmp_dir = $this->get_backup_dir() . 'restore-' . $backup_id . '-' . wp_generate_password( 12, false, false ) . '/';
 
 		if ( ! wp_mkdir_p( $tmp_dir ) ) {
 			return new \WP_Error( 'vulopilot_restore_tmp_dir_failed', __( 'Could not create a temporary directory to extract the backup into.', 'vulopilot' ), array( 'status' => 500 ) );
+		}
+
+		foreach ( self::PROTECTION_FILES as $name => $contents ) {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- writing fixed access-protection stubs into this extraction dir, not arbitrary user input.
+			file_put_contents( $tmp_dir . $name, $contents );
 		}
 
 		$zip = new \ZipArchive();

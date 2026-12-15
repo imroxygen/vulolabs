@@ -13,7 +13,7 @@ export default {
 	settingTitle: 'Marketplace Branding',
 	headerDescription: __(
 		'Set a marketplace logo to strengthen brand identity across all connected stores.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'appearance',
 	groupBySections: true,
@@ -27,7 +27,7 @@ export default {
 			title: __('Marketplace Branding', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The logo shown across the store dashboard and marketplace emails.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -37,7 +37,7 @@ export default {
 			size: 'small',
 			settingDescription: __(
 				'Upload the logo that will be displayed in all store dashboards to highlight your marketplace’s branding. If not provided, the site name will be used.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -47,7 +47,7 @@ export default {
 			title: __('Store Customizer', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Control how your store looks and feels. Set the banner style, logo placement, and customize the dashboard color scheme to match your brand identity.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -55,7 +55,7 @@ export default {
 			type: 'notice',
 			message: __(
 				'Choose how the store page displays its banner, logo, and description. </br> <b>Note: </b>Applicable only for non-block themes. For block themes, customize the layout through the Block Editor template settings.</br> <b>Read more: </b> <a class="link-item" href="https://multivendorx.com/docs/knowledgebase/configure-store-template-layout-for-block-based-themes/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx" >Block theme layout guide</a>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			noticeType: 'info',
 			displayPosition: 'notice',

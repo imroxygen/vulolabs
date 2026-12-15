@@ -223,7 +223,7 @@ const Overview: React.FC<OverviewProps> = () => {
 				headerTitle={__('Overview', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Manage your store information and preferences',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 

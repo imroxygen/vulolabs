@@ -163,7 +163,7 @@ const Reports = () => {
 				headerTitle={__('Reports', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track sales, earnings, and store performance with real-time marketplace insights.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 		</>

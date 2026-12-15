@@ -25,17 +25,6 @@ import {
 import { applyFilters } from '@wordpress/hooks';
 import './orders.scss';
 
-const fetchOrderById = async (orderId: number) => {
-	const res = await axios.get(
-		`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
-		{
-			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
-		}
-	);
-
-	return res.data;
-};
-
 const Orders: React.FC = () => {
 	const [rows, setRows] = useState<TableRow[][]>([]);
 	const [totalRows, setTotalRows] = useState(0);
@@ -47,7 +36,7 @@ const Orders: React.FC = () => {
 	const [confirmOpen, setConfirmOpen] = useState(false);
 	const [tracking, setTracking] = useState(false);
 	const [trackingOrderId, setTrackingOrderId] = useState<number | false>(false);
-	const [message, setMessage] = useState('');
+	const [message] = useState('');
 	const { modules } = useModules();
 	const location = useLocation();
 	const navigate = useNavigate();
@@ -56,82 +45,6 @@ const Orders: React.FC = () => {
 		multivendorxAppLocalizer.admin_settings?.privacy?.[
 			'customer_information_access'
 		];
-
-	const exportAllOrders = () => {
-		let allOrders = [];
-		let page = 1;
-		const perPage = 100;
-
-		const fetchPage = () => {
-			return axios
-				.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
-					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
-					params: {
-						per_page: perPage,
-						page,
-						meta_key: 'multivendorx_store_id',
-						value: multivendorxAppLocalizer.store_id,
-					},
-				})
-				.then((res) => {
-					allOrders = allOrders.concat(res.data);
-
-					const totalPages = parseInt(
-						res.headers['x-wp-totalpages'] || '1'
-					);
-
-					if (page < totalPages) {
-						page++;
-						return fetchPage(); // recursively fetch next page
-					}
-				});
-		};
-		fetchPage()
-			.then(() => {
-				if (allOrders.length === 0) {
-					setMessage('No orders found to export');
-					setConfirmOpen(true);
-					return;
-				}
-
-				const csvRows: string[] = [];
-				csvRows.push('Order ID,Customer,Email,Total,Status,Date');
-
-				allOrders.forEach((order) => {
-					const customer = order.billing?.first_name
-						? `${order.billing.first_name} ${order.billing.last_name || ''}`
-						: 'Guest';
-
-					const email = order.billing?.email || '';
-					const total = order.total || '';
-					const status = order.status || '';
-					const date = order.date_created || '';
-
-					csvRows.push(
-						[order.id, customer, email, total, status, date]
-							.map(
-								(field) =>
-									`"${String(field).replace(/"/g, '""')}"`
-							)
-							.join(',')
-					);
-				});
-
-				const csvString = csvRows.join('\n');
-
-				const blob = new Blob([csvString], {
-					type: 'text/csv;charset=utf-8;',
-				});
-				const link = document.createElement('a');
-				link.href = URL.createObjectURL(blob);
-				link.download = `orders_${multivendorxAppLocalizer.store_id}_${new Date().toISOString()}.csv`;
-				link.click();
-				URL.revokeObjectURL(link.href);
-			})
-			.catch((err) => {
-				console.error('Error exporting orders:', err);
-			});
-	};
 
 	const fetchOrderStatusCounts = () => {
 		const statuses = [
@@ -534,7 +447,7 @@ const Orders: React.FC = () => {
 				headerTitle={__('Orders', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'View, track, and manage all your store orders and earnings in one place.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				buttons={[
 					// {

@@ -28,7 +28,6 @@ class LlmsTxtGenerator {
 		add_action( 'init', array( $this, 'register_rewrite_rule' ) );
 		add_filter( 'query_vars', array( $this, 'add_query_var' ) );
 		add_action( 'template_redirect', array( $this, 'maybe_serve' ) );
-		add_action( 'init', array( $this, 'maybe_bootstrap_physical_file' ), 20 );
 	}
 
 	/**
@@ -62,56 +61,12 @@ class LlmsTxtGenerator {
 		}
 
 		// Prefer an admin's saved edits over the auto-generated version.
-		$file_path = trailingslashit( ABSPATH ) . 'llms.txt';
-
-		if ( ! file_exists( $file_path ) ) {
-			$this->write_file( empty( $settings['llms_txt_content'] ) ? $this->generate() : $settings['llms_txt_content'] );
-		}
-
-		if ( ! file_exists( $file_path ) ) {
-			return;
-		}
+		$content = empty( $settings['llms_txt_content'] ) ? $this->generate() : $settings['llms_txt_content'];
 
 		header( 'Content-Type: text/plain; charset=utf-8' );
 		header( 'X-Content-Type-Options: nosniff' );
-		readfile( $file_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- streams this plugin's own llms.txt.
+		echo wp_strip_all_tags( $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plain-text response (not HTML); tags stripped, no markup can execute.
 		exit;
-	}
-
-	/**
-	 * Writes content to /llms.txt at the site root.
-	 *
-	 * @param string $content Content to persist.
-	 * @return bool True if the file was written.
-	 */
-	public function write_file( string $content ): bool {
-		if ( ! wp_is_writable( ABSPATH ) ) {
-			return false;
-		}
-
-		$file_path = trailingslashit( ABSPATH ) . 'llms.txt';
-
-        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, PluginCheck.CodeAnalysis.WriteFile.ABSPATHDetected -- llms.txt is a site-root convention file (same as robots.txt/ads.txt), not wp_upload_dir()-appropriate; a virtual-route fallback also exists above for hosts where ABSPATH isn't writable. Not a value that needs WP_Filesystem's FTP-credential fallback either; matches the existing precedent in Reports/Exporters/JsonExporter.php.
-		return false !== file_put_contents( $file_path, $content );
-	}
-
-	/**
-	 * Bootstraps /llms.txt on disk the first time it's missing.
-	 *
-	 * @return void
-	 */
-	public function maybe_bootstrap_physical_file(): void {
-		$settings = wp_parse_args( get_option( \VuloPilot\Utill::VULOPILOT_SETTINGS_KEY, array() ), \VuloPilot\Utill::VULOPILOT_SETTINGS_DEFAULTS );
-
-		if ( empty( $settings['enable_llms_txt'] ) ) {
-			return;
-		}
-
-		if ( file_exists( trailingslashit( ABSPATH ) . 'llms.txt' ) ) {
-			return;
-		}
-
-		$this->write_file( empty( $settings['llms_txt_content'] ) ? $this->generate() : $settings['llms_txt_content'] );
 	}
 
 	/**

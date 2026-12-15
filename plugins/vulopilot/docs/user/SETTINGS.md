@@ -108,8 +108,7 @@ Connect VuloPilot to other services. Connect only what you need.
 | Panel | What it does | Why connect it |
 |---|---|---|
 | **VuloCloud AI** | Connects your site to VuloCloud. Status: **Connected**, **Not Connected** or **Key needed** | Turns on AI features |
-| **Google Services** | Connects one Google account for Search Console, Analytics and AdSense. VuloPilot only reads the data and keeps it on your site | Shows real search and visitor data inside VuloPilot |
-| **Tag Manager** | Add your Google Tag Manager container ID (`GTM-XXXXXXX`) | Runs your tracking tags |
+| **Google Services** | Connects one Google account for Search Console, Analytics, AdSense and Tag Manager. VuloPilot only reads the data and keeps it on your site; Tag Manager containers can be installed, but never created or edited | Shows real search and visitor data inside VuloPilot, and installs a GTM container without pasting an ID by hand |
 | **PageSpeed Insights** | Add a Google API key | Real speed scores |
 | **Webmaster Tools** | Paste verification codes from Google, Bing, Pinterest, Baidu, Yandex or Norton, or your own `meta` tags | Proves you own the site |
 

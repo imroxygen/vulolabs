@@ -60,7 +60,7 @@ const RegistrationPdf: React.FC<RegistrationPdfProps> = ({
 					<Text>
 						{__(
 							'Store submitted application without filling out registration form.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					</Text>
 				) : (
@@ -202,7 +202,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 							? __('Store approved successfully!', 'dc-woocommerce-multi-vendor')
 							: __(
 								'Store rejected successfully!',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 					type: 'success',
 					position: 'float',
@@ -241,7 +241,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 													{displayValue ||
 														__(
 															'[Not Provided]',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 												</FormGroupComponent>
 											);
@@ -251,7 +251,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 									<FormGroupComponent row label="">
 										{__(
 											'No store details available.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</FormGroupComponent>
 								)}
@@ -308,7 +308,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 												name="store_application_note"
 												placeholder={__(
 													'Optional note for approval or rejection',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.store_application_note ||
@@ -338,7 +338,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 												/>
 												{__(
 													'Reject store permanently',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											</label>
 										</FormGroupComponent>
@@ -347,7 +347,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 												{
 													text: __(
 														'Approve',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 													color: 'green',
 													onClick: () =>
@@ -356,7 +356,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 												{
 													text: __(
 														'Reject',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 													color: 'red',
 													onClick: () =>
@@ -430,7 +430,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 												value ||
 												__(
 													'[Not Provided]',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)
 											)}
 										</FormGroupComponent>
@@ -443,7 +443,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 								displayPosition="inline-notice"
 								message={__(
 									'Store submitted application without filling out registration form.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -467,7 +467,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 							<ModuleGuardComponent
 								title={__(
 									'Activity will show up here as your store grows!',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}

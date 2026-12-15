@@ -151,7 +151,7 @@ const SpmvProducts: React.FC = () => {
 									type="text"
 									placeholder={__(
 										'Search by an existing listing',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									value={query}
 									onChange={(value) => setQuery(value)}
@@ -184,7 +184,7 @@ const SpmvProducts: React.FC = () => {
 					<div className="desc">
 						{__(
 							'Find and add existing marketplace listings to start selling instantly or',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}{' '}
 						<span onClick={createAutoDraftProduct}>
 							{__('Create New listing', 'dc-woocommerce-multi-vendor')}

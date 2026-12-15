@@ -56,7 +56,6 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 	const [product, setProduct] = useState<[]>([]);
 	const [page, setPage] = useState(1);
 	const [total, setTotal] = useState(0);
-	const [apiKey, setApiKey] = useState('');
 	const [viewMode, setViewMode] = useState<'list' | 'split' | 'map'>('list');
 	const isWidget = !!storesList?.storeDetails?.storeId;
 
@@ -292,7 +291,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 				onLocationUpdate={handleLocationUpdate}
 				placeholderSearch={__(
 					'Search for a location...',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				stores={mapStores}
 				mapProvider={mapConfig.provider}
@@ -338,7 +337,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 																		aria-label={sprintf(
 																			__(
 																				'Rated %s out of 5',
-																				'multivendorx'
+																				'dc-woocommerce-multi-vendor'
 																			),
 																			store.rating.toFixed(
 																				2
@@ -352,7 +351,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 																		>
 																			{__(
 																				'Rated',
-																				'multivendorx'
+																				'dc-woocommerce-multi-vendor'
 																			)}{' '}
 																			<strong className="rating">
 																				{store.rating.toFixed(
@@ -361,7 +360,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 																			</strong>{' '}
 																			{__(
 																				'out of 5',
-																				'multivendorx'
+																				'dc-woocommerce-multi-vendor'
 																			)}
 																		</span>
 																	</div>
@@ -424,7 +423,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 					</div>
 
 					<div className="store-filter-wrapper">
-						{apiKey != '' && (
+						{mapConfig.apiKey != '' && (
 							<>
 								<div className="woocommerce-widget-layered-nav-list">
 									<div className="woocommerce-product-search">
@@ -435,7 +434,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 											onChange={handleInputChange}
 											placeholder={__(
 												'Enter Address',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 										<button
@@ -610,7 +609,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 																	aria-label={sprintf(
 																		__(
 																			'Rated %s out of 5',
-																			'multivendorx'
+																			'dc-woocommerce-multi-vendor'
 																		),
 																		store.rating.toFixed(
 																			2
@@ -624,7 +623,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 																	>
 																		{__(
 																			'Rated',
-																			'multivendorx'
+																			'dc-woocommerce-multi-vendor'
 																		)}{' '}
 																		<strong className="rating">
 																			{store.rating.toFixed(
@@ -633,7 +632,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 																		</strong>{' '}
 																		{__(
 																			'out of 5',
-																			'multivendorx'
+																			'dc-woocommerce-multi-vendor'
 																		)}
 																	</span>
 																</div>
@@ -676,7 +675,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 													{' '}
 													{__(
 														'Products',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}{' '}
 												</h4>
 												{storeTopProducts[store.id]

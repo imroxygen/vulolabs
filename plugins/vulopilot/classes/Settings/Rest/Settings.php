@@ -238,16 +238,6 @@ class Settings extends \WP_REST_Controller {
 			'message' => $changed ? __( 'Settings saved.', 'vulopilot' ) : '',
 		);
 
-		// Editing llms.txt's content is meant to take effect immediately, not just on the next dynamic /llms.txt request.
-		if ( array_key_exists( 'llms_txt_content', $tab_fields ) ) {
-			$response['file_saved'] = VuloPilot()->llms_txt_generator->write_file( $updated['llms_txt_content'] );
-		}
-
-		// Instant Indexing tab's "Change key" button.
-		if ( array_key_exists( 'indexnow_api_key', $tab_fields ) && ! empty( $updated['indexnow_api_key'] ) ) {
-			VuloPilot()->indexnow_key_file_server->write_key_file( $updated['indexnow_api_key'] );
-		}
-
 		return rest_ensure_response( $response );
 	}
 
@@ -609,7 +599,6 @@ class Settings extends \WP_REST_Controller {
 		if ( empty( $settings['indexnow_api_key'] ) ) {
 			$settings['indexnow_api_key'] = \VuloPilot\SeoVisibility\IndexNowKeyFileServer::generate_new_key();
 			update_option( Utill::VULOPILOT_SETTINGS_KEY, $settings );
-			VuloPilot()->indexnow_key_file_server->write_key_file( $settings['indexnow_api_key'] );
 		}
 
 		return $settings;

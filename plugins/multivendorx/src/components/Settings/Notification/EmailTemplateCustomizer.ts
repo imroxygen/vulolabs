@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('Email Template Customizer', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Edit and manage individual email templates used across the marketplace.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'search-discovery',
 	submitUrl: 'settings',

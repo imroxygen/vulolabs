@@ -34,7 +34,7 @@ addFilter(
 				settingTitle: __('Product questions in queue', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Waiting for your response',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				headerIcon: 'question yellow',
 			},

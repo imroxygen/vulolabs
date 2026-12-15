@@ -329,7 +329,7 @@ const Transactions: React.FC = () => {
 				headerTitle={__('Transactions', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track your earnings, withdrawals, and current balance at a glance.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 

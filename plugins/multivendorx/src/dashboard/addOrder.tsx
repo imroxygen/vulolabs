@@ -830,7 +830,7 @@ const AddOrder = () => {
 				headerTitle={__('Add Order', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Create a new order manually by adding products, charges, and customer details.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				buttons={[
 					{
@@ -935,7 +935,7 @@ const AddOrder = () => {
 											{
 												label: __(
 													'Select a product',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: '',
 											},
@@ -987,7 +987,7 @@ const AddOrder = () => {
 												{
 													text: __(
 														'Apply Tax',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 													icon: 'plus',
 													onClick: () => {
@@ -1002,7 +1002,7 @@ const AddOrder = () => {
 									<div className="desc">
 										{__(
 											'No tax rates set. Contact admin.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</div>
 								)}
@@ -1042,7 +1042,7 @@ const AddOrder = () => {
 										row
 										label={__(
 											'Select Customer',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="Select-customer"
 									>
@@ -1076,7 +1076,7 @@ const AddOrder = () => {
 										icon: 'plus',
 										text: __(
 											'Add New Customer',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										onClick: () =>
 											setShowCreateCustomer(
@@ -1102,7 +1102,7 @@ const AddOrder = () => {
 										{
 											label: __(
 												'Customer ID',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											value: `#${selectedCustomer.id}`,
 											boldLabel: true,
@@ -1193,7 +1193,7 @@ const AddOrder = () => {
 										}
 										placeholder={__(
 											'Enter email...',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										onChange={(emails) => {
 											setNewCustomer({
@@ -1257,7 +1257,7 @@ const AddOrder = () => {
 								value={orderNote}
 								placeholder={__(
 									'Enter order note...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								onChange={(value) => setOrderNote(value)}
 							/>

@@ -11,7 +11,7 @@ export default {
 	headerTitle: __('General', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Update your store’s core information - name, slug, description, and buyer message',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'tools',
 	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,

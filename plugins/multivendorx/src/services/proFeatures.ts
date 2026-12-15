@@ -10,7 +10,7 @@ export const PRO_FEATURES = [
 		title: __('Membership rewards & commission', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Charge stores a monthly or yearly fee to sell on your marketplace: predictable revenue every month.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	},
 	{
@@ -18,7 +18,7 @@ export const PRO_FEATURES = [
 		title: __('Verified stores only', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Screen stores with document verification and approval, so buyers trust your marketplace from day one.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	},
 	{
@@ -26,7 +26,7 @@ export const PRO_FEATURES = [
 		title: __('Diversified marketplace', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Bookings, subscriptions and auctions alongside simple products.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	},
 	{
@@ -34,7 +34,7 @@ export const PRO_FEATURES = [
 		title: __('Vacation mode for stores', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Stores pause for a while and buyers are told automatically.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	},
 	{
@@ -42,7 +42,7 @@ export const PRO_FEATURES = [
 		title: __('Never run out of stock', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Inventory tracking with low-stock alerts keeps stores ready and buyers happy.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	},
 	{
@@ -50,7 +50,7 @@ export const PRO_FEATURES = [
 		title: __('Autopilot notifications', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Emails and alerts for every order, refund and payout, so everyone stays in the loop.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	},
 ];

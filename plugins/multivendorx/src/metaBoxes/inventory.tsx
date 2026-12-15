@@ -23,7 +23,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 			titleIcon="out-of-stock"
 			desc={__(
 				"Track your available quantity and let customers know what's in stock.",
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 			action={
 				<>
@@ -54,7 +54,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 					label={__('SKU', 'dc-woocommerce-multi-vendor')}
 					desc={__(
 						'Used to identify this product in your inventory.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<TextInput
@@ -68,7 +68,7 @@ const Inventory = ({ product, setProduct, handleChange }) => {
 					label={__('GTIN, UPC, EAN, or ISBN', 'dc-woocommerce-multi-vendor')}
 					desc={__(
 						'Enter the product identifier (GTIN, UPC, EAN, or ISBN).',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<TextInput

@@ -556,13 +556,13 @@ const Dashboard = () => {
 									toggleIcon="notification"
 									tooltipName={__(
 										'Notifications',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									width={24}
 									header={{
 										title: __(
 											'Notifications',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 									}}
 								>
@@ -572,7 +572,7 @@ const Dashboard = () => {
 												id: 'notifications',
 												label: __(
 													'Notifications',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												icon: 'adminfont-notification',
 												content: (
@@ -587,7 +587,7 @@ const Dashboard = () => {
 													icon: 'adminfont-eye',
 													text: __(
 														'View all notifications',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 												},
 											},
@@ -595,7 +595,7 @@ const Dashboard = () => {
 												id: 'activities',
 												label: __(
 													'Activities',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												icon: 'adminfont-activity',
 												content: (
@@ -609,7 +609,7 @@ const Dashboard = () => {
 													icon: 'adminfont-eye',
 													text: __(
 														'View all activities',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 												},
 											},

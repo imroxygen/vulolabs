@@ -136,7 +136,7 @@ class StripeConnect {
                         /* translators: %1$s: Stripe OAuth callback URL. */
                         __(
                             'Copy this URL exactly into your Stripe Connect app settings:<br/>%1$s<br/><a href="https://docs.stripe.com/connect/oauth-reference" class="link-item" target="_blank">Stripe OAuth redirect setup <i class="adminfont-external"></i></a>',
-                            'multivendorx'
+                            'dc-woocommerce-multi-vendor'
                         ),
                         esc_url( admin_url( 'admin-post.php?action=multivendorx_stripe_oauth_callback' ) )
                     ),

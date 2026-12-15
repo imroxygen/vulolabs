@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Connect MCP', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Generate your own credential to connect an MCP client (such as Claude) to your store data.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'link',
 	modal: [],

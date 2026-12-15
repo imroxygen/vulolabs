@@ -5,7 +5,6 @@ import VuloCloudAiConnectionPanel from './VuloCloudAiConnectionPanel';
 import GoogleServicesPanel from './GoogleServicesPanel';
 import SiteVerificationPanel from './SiteVerificationPanel';
 import PageSpeedStatusPanel from './PageSpeedStatusPanel';
-import TagManagerPanel from './TagManagerPanel';
 
 /** One `SectionComponent` (left) + arbitrary content (right) row. */
 const SectionRow = ({
@@ -50,16 +49,6 @@ const IntegrationsPanel = () => {
 				)}
 			>
 				<GoogleServicesPanel />
-			</SectionRow>
-			<SectionRow
-				icon="shortcode"
-				title={__('Tag Manager', 'vulopilot')}
-				desc={__(
-					'Add your Google Tag Manager container and VuloPilot loads it on every page - Google Analytics and your other tags included.',
-					'vulopilot'
-				)}
-			>
-				<TagManagerPanel />
 			</SectionRow>
 			<SectionRow
 				icon="web-page-website"

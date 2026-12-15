@@ -98,6 +98,52 @@ export const isPortFree = async (port) => {
 };
 
 /**
+ * Finds this plugin directory's own running container for a wp-env compose `service`, regardless
+ * of how wp-env happened to name that project. Older/fresh caches get the descriptive
+ * `wp-env-{dir}-{hash}` name `isOwnWpEnvContainer()` matches, but @wordpress/env's own
+ * `loadConfig()` (lib/config/load-config.js) prefers a pre-existing "legacy" cache directory -  a
+ * bare, unprefixed md5 hash with no plugin name in it at all - whenever one already exists for this
+ * config file, so a plugin can end up on either scheme depending on cache history. The fallback
+ * below doesn't guess from the name: every wp-env docker-compose.yml bind-mounts the plugin's own
+ * source directory into its containers, so reading that file for the current working directory
+ * identifies the right container regardless of naming.
+ *
+ * @param {string} service Compose service, e.g. `wordpress`, `tests-wordpress`, `mysql`.
+ * @return {{ name: string, ports: string }|null} The container, or null when this plugin has none running.
+ */
+export const findOwnWpEnvContainer = (service) => {
+	const candidates = runningContainers(`com.docker.compose.service=${service}`);
+
+	const byName = candidates.find(({ name }) => isOwnWpEnvContainer(name, service));
+
+	if (byName) {
+		return byName;
+	}
+
+	const cwd = process.cwd();
+
+	for (const candidate of candidates) {
+		try {
+			const composeFilePath = execSync(
+				`docker inspect -f '{{index .Config.Labels "com.docker.compose.project.config_files"}}' ${candidate.name}`,
+				{ encoding: 'utf8' }
+			).trim();
+
+			if (
+				composeFilePath &&
+				fs.readFileSync(composeFilePath, 'utf8').includes(`${cwd}:`)
+			) {
+				return candidate;
+			}
+		} catch {
+			// Container gone, or its compose file unreadable - just not a match.
+		}
+	}
+
+	return null;
+};
+
+/**
  * Running containers, as `{ name, ports }` rows, optionally filtered by a docker label.
  *
  * @param {string} [label] A `key=value` docker label filter.
@@ -145,9 +191,7 @@ export const publishedPort = (ports, containerPort) => {
  * @return {number|null} The port, or null when that service isn't running.
  */
 export const runningServicePort = (service) => {
-	const container = runningContainers(
-		`com.docker.compose.service=${service}`
-	).find(({ name }) => isOwnWpEnvContainer(name, service));
+	const container = findOwnWpEnvContainer(service);
 
 	return container ? publishedPort(container.ports, 80) : null;
 };

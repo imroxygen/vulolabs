@@ -510,7 +510,7 @@ const AllProduct: React.FC = () => {
 				headerTitle={__('All Products', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Products are created, updated, and managed for your store.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				buttons={applyFilters(
 					'multivendorx_product_list_header_buttons',

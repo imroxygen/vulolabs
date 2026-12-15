@@ -72,7 +72,7 @@ const toPanelFields = (provider: PaymentProvider): PaymentField[] => {
 			type: 'notice',
 			message: __(
 				'Please mark this payment method as Primary before connecting it to receive your commission.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			noticeType: 'info',
 			displayPosition: 'inline-notice',
@@ -97,7 +97,7 @@ export default {
 	headerTitle: __('Payout', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Enter your payment information and select the method you’d like to use for receiving store payouts.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'wallet-open',
 	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,
@@ -108,7 +108,7 @@ export default {
 			label: __('Payment Method', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose the payment method you want to use for receiving store payouts.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			modal: [],
 			addNewBtn: true,

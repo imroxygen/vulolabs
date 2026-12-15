@@ -244,7 +244,11 @@ class ScanPersistenceListener {
 	private function maybe_notify_critical_findings( ScanResult $scan_result ): void {
 		$settings = wp_parse_args( get_option( CoreUtill::VULOPILOT_SETTINGS_KEY, array() ), CoreUtill::VULOPILOT_SETTINGS_DEFAULTS );
 
-		if ( empty( $settings['notify_on_critical_findings'] ) ) {
+		// Anonymous usage data also turns on critical-issue alerting for every type,
+		// so the user doesn't have to tick each "Notify me about" checkbox separately.
+		$anonymous_usage_data_enabled = 'enabled' === ( $settings['anonymous_usage_data'] ?? '' );
+
+		if ( ! $anonymous_usage_data_enabled && empty( $settings['notify_on_critical_findings'] ) ) {
 			return;
 		}
 
@@ -255,7 +259,7 @@ class ScanPersistenceListener {
 				$scan_result->get_findings(),
 				fn( Finding $finding ) =>
 					Severity::CRITICAL === $finding->get_severity()
-					&& $this->is_critical_alert_type_enabled( $finding->get_category(), $enabled_types )
+					&& ( $anonymous_usage_data_enabled || $this->is_critical_alert_type_enabled( $finding->get_category(), $enabled_types ) )
 			)
 		);
 
@@ -286,7 +290,7 @@ class ScanPersistenceListener {
 			);
 		}
 
-		if ( ! in_array( 'email', $channels, true ) ) {
+		if ( ! $anonymous_usage_data_enabled && ! in_array( 'email', $channels, true ) ) {
 			return;
 		}
 

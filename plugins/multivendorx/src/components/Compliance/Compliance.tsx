@@ -107,7 +107,7 @@ const Compliance = () => {
 					headerTitle={__('Compliance', 'dc-woocommerce-multi-vendor')}
 					headerDescription={__(
 						'Manage store reviews, support requests, financial transactions, and reported issues.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				/>
 			) : (
@@ -116,11 +116,11 @@ const Compliance = () => {
 						<ModuleGuardComponent
 							title={__(
 								'Looks like the compliance module isn’t active yet!',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							desc={__(
 								'Enable it to review and manage complaints about stores and products.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							buttonText={__('Enable Now', 'dc-woocommerce-multi-vendor')}
 							buttonLink={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=marketplace-compliance`}

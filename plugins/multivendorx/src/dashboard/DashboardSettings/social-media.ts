@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('Social Media', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Add your store’s social media links to help buyers connect with you across platforms.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'social-media-content',
 	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,

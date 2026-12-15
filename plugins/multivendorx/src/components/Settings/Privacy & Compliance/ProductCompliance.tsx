@@ -65,11 +65,6 @@ const ProductCompliance: React.FC = () => {
 		{ name: 'food' },
 	];
 
-	// Generate unique ID for new items
-	const generateUniqueId = () => {
-		return 'item_' + Math.random().toString(36).substr(2, 9);
-	};
-
 	const productOptions = [
 		{ label: 'Electronics', value: 'electronics' },
 		{ label: 'Clothing', value: 'clothing' },
@@ -91,7 +86,7 @@ const ProductCompliance: React.FC = () => {
 					label: __('Hold listing until reviewed', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Require review for food & health products',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					options: [
 						{
@@ -330,7 +325,7 @@ const ratingsField = {
 	placeholder: __('Add prohibited product category', 'dc-woocommerce-multi-vendor'),
 	settingDescription: __(
 		'Define one or more product categories that are not allowed to be listed on your marketplace.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	modal: [
 		{
@@ -445,11 +440,11 @@ const abuseReportReasons = {
 	placeholder: __('Add a reason for reporting a product', 'dc-woocommerce-multi-vendor'),
 	settingDescription: __(
 		'Define one or more preset reasons that stores can choose from when submitting an abuse report.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	desc: __(
 		'<b>Note</b>: Users can report products for various issues. When enabling logged-in user restriction, anonymous reports will be blocked. Abuse reports are reviewed by administrators who can take appropriate action including product removal or store penalties.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	name: 'abuse_report_reasons',
 	moduleEnabled: 'marketplace-compliance',

@@ -160,7 +160,7 @@ const Withdrawl: React.FC = () => {
 						paymentOptions && paymentOptions.length === 0
 							? __(
 									'You haven’t enabled any payment methods yet.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)
 							: ''
 					}
@@ -226,7 +226,7 @@ const Withdrawl: React.FC = () => {
 																	console.error(
 																		__(
 																			'Failed to update onboarding status',
-																			'multivendorx'
+																			'dc-woocommerce-multi-vendor'
 																		),
 																		res.data
 																	);
@@ -309,7 +309,7 @@ const Withdrawl: React.FC = () => {
 										field.placeholder
 											? __(
 													field.placeholder,
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)
 											: ''
 									}

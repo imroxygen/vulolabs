@@ -64,7 +64,7 @@ const ShippingCard = ({
 				className="full-width"
 				desc={__(
 					'Choose how customers receive this product after purchase.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				{/* Dimensions */}
@@ -81,11 +81,11 @@ const ShippingCard = ({
 										value: 'physical',
 										label: __(
 											'Physical - I pack and post it',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										desc: __(
 											'Item is packed and shipped to the customer address.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'delivery-person'
 									},
@@ -96,11 +96,11 @@ const ShippingCard = ({
 												value: 'downloadable',
 												label: __(
 													'Downloadable',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												desc: __(
 													'Customer receives digital file - e.g. a PDF, software etc.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												icon: 'download'
 											},
@@ -113,11 +113,11 @@ const ShippingCard = ({
 												value: 'digital_product_service',
 												label: __(
 													'Digital service - Delivered online',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												desc: __(
 													'Remote service only. No shipping or downloadable files.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												icon: 'digital-service'
 											},
@@ -129,7 +129,7 @@ const ShippingCard = ({
 										label: __('Something else', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											"Anything that does not fit the above.",
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'link'
 									},
@@ -166,11 +166,11 @@ const ShippingCard = ({
 							<SectionComponent
 								title={__(
 									'Package dimensions & weight',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								desc={__(
 									'Used to calculate accurate shipping rates at checkout.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 							{/* Weight & Shipping class */}
@@ -191,7 +191,7 @@ const ShippingCard = ({
 								cols={6}
 								label={__(
 									'Shipping classes',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								htmlFor="shipping-classes"
 							>
@@ -216,7 +216,7 @@ const ShippingCard = ({
 									value={product.dimensions?.length || ''}
 									placeholder={__(
 										'Length',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									onChange={(value) =>
 										handleChange('dimensions', {
@@ -236,7 +236,7 @@ const ShippingCard = ({
 									value={product.dimensions?.width}
 									placeholder={__(
 										'Width',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									onChange={(value) =>
 										handleChange('dimensions', {
@@ -256,7 +256,7 @@ const ShippingCard = ({
 									value={product.dimensions?.height}
 									placeholder={__(
 										'Height',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									onChange={(value) =>
 										handleChange('dimensions', {

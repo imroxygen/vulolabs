@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Delivery', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Define the steps orders follow from purchase to completion. Set what customers see in tracking and choose whether orders complete automatically or after customer confirmation.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'delivery',
 	submitUrl: 'settings',
@@ -19,7 +19,7 @@ export default {
 			label: __('Delivery progress stages', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Steps customers see as their order moves toward delivery. These stages show up in order tracking so customers know where their package is.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			name: 'abuse_report_reasons',
 			addNewBtn: true,
@@ -57,12 +57,12 @@ export default {
 			label: __('When orders are marked complete', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Specifies how orders are finalized and transitioned from Delivered to Completed after the package has reached the customer',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			proSetting: true,
 			desc: __(
 				'<ul><li>Auto complete on delivery - completes orders automatically when delivery happens (system-controlled).</li><li>Customer confirm delivery - completes orders only if the customer confirms (buyer-controlled).</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{

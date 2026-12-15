@@ -34,7 +34,7 @@ const staticOptions = [
 		title: __('What stores can change after approval', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Store details that stay editable once a store is live, and which changes need your approval.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 	},
 	{
@@ -43,7 +43,7 @@ const staticOptions = [
 		label: __('Post-activation edit controls', 'dc-woocommerce-multi-vendor'),
 		desc: __(
 			'Control which store information fields can be modified after a store has been activated.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		options: [
 			{
@@ -91,7 +91,7 @@ export default {
 	headerTitle: __('Store Permissions', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Control which features and actions are available to each store role.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'wholesale',
 	groupBySections: true,
