@@ -421,16 +421,6 @@ class Stores extends \WP_REST_Controller {
                 throw new \Exception( 'Store save failed' );
             }
 
-            $store_owner_id = ! empty( $store_data['store_owners'] )
-                ? (int) $store_data['store_owners']
-                : (int) $current_user->ID;
-
-            do_action(
-                'multivendorx_store_created',
-                $store_owner_id,
-                $store_id
-            );
-
             // Metadata allowed during registration.
             $registration_allowed_meta = array(
                 Utill::STORE_SETTINGS_KEYS['phone'],

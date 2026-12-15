@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 use MultiVendorX\Commission\CommissionUtil;
 use MultiVendorX\Store\Store;
+use MultiVendorX\Store\StoreUtil;
 
 /**
  * Registers MultiVendorX webhook topics and admin localization data.
@@ -23,7 +24,7 @@ class Webhooks {
 	public function __construct() {
 		add_filter( 'multivendorx_webhooks_topics', array( $this, 'multivendorx_register_webhook_topics' ) );
 		add_filter( 'multivendorx_localize_scripts', array( $this, 'multivendorx_localize_webhook_topics' ) );
-		add_action( 'multivendorx_store_created', array( $this, 'multivendorx_trigger_store_created_webhook' ), 10, 2 );
+		add_action( 'multivendorx_after_store_active', array( $this, 'multivendorx_trigger_store_created_webhook' ) );
 		add_action( 'multivendorx_after_calculate_commission', array( $this, 'multivendorx_trigger_commission_created_webhook' ), 10, 3 );
 	}
 
@@ -47,12 +48,13 @@ class Webhooks {
 	/**
 	 * Dispatch the store-created webhook.
 	 *
-	 * @param int $user_id Store owner user ID.
 	 * @param int $store_id Store ID.
 	 * @return void
 	 */
-	public function multivendorx_trigger_store_created_webhook( $user_id, $store_id ) {
-		$store = Store::get_store( (int) $store_id );
+	public function multivendorx_trigger_store_created_webhook( $store_id ) {
+		$store_id = (int) $store_id;
+		$store    = Store::get_store( $store_id );
+		$user_id  = StoreUtil::get_primary_owner( $store_id );
 
 		do_action(
 			'multivendorx_webhooks_trigger',
