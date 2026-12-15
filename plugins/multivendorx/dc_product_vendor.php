@@ -3,17 +3,18 @@
  * Plugin Name: MultiVendorX
  * Plugin URI: https://multivendorx.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx
  * Description: An AI-powered WooCommerce multivendor marketplace solution to build, manage, and scale your platform.
- * Author: VuloLabs
  * Version: 5.1.3
+ * Author: VuloLabs
  * Author URI: https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx
  * Requires at least: 6.4
  * Requires PHP: 8.0
  * WC requires at least: 8.2.0
  * WC tested up to: 11.3.1
- *
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: dc-woocommerce-multi-vendor
- * Requires Plugins: woocommerce
  * Domain Path: /languages/
+ * Requires Plugins: woocommerce
  *
  * @package MultiVendorX
  */
