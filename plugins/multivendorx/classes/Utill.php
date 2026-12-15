@@ -49,6 +49,7 @@ class Utill {
         'system_events'    => 'multivendorx_system_events',
         'visitors_stats'   => 'multivendorx_visitors_stats',
         'activity_logs'    => 'multivendorx_activity_logs',
+        'webhooks'         => 'multivendorx_webhooks',
     );
 
     const MULTIVENDORX_SETTINGS = array(

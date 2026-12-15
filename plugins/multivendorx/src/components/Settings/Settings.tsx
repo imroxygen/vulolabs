@@ -16,6 +16,7 @@ import PluginModules from '../Modules/Modules.tsx';
 import LicensePanel from '../License/LicensePanel';
 import SettingsForm from './SettingsForm';
 import useCollapsibleMenu from './useCollapsibleMenu';
+import WebhooksPanel from '../Webhooks/WebhooksPanel';
 
 interface SettingsProps {
 	id: string;
@@ -35,6 +36,7 @@ const PANELS: Record<string, React.ComponentType> = applyFilters(
 		modules: PluginModules,
 		license: LicensePanel,
 		registration: RegistrationFormPanel,
+		webhooks: WebhooksPanel,
 	}
 ) as Record<string, React.ComponentType>;
 

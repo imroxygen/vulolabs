@@ -63,6 +63,14 @@ final class MultiVendorX {
         $this->container['date_format']           = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
         $this->container['logger']                = new \VuloLabs\Logging\Logger( 'multivendorx' );
         $this->container['log_cleanup']           = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+        $this->container['webhooks']              = new \VuloLabs\Webhooks\Webhooks(
+            array(
+                'table_name'     => Utill::TABLES['webhooks'],
+                'rest_namespace' => $this->container['rest_namespace'],
+                'plugin_slug'    => 'multivendorx',
+                'logger'         => $this->container['logger'],
+            )
+        );
 
         // "Advanced" log level: off by default, toggled in Settings > Log.
         $this->container['logger']->set_advanced_resolver(
@@ -191,6 +199,7 @@ final class MultiVendorX {
         $this->container['vuloform']        = new Integrations\VuloForm\Integration();
         $this->container['abilities']       = new Abilities();
         $this->container['engagement_provider'] = new EngagementProvider();
+        $this->container['webhooks_panel']      = new \MultiVendorX\Webhooks();
 
         // Load all active modules.
         $this->container['modules']->load_active_modules();
