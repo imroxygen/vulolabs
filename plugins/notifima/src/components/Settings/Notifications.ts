@@ -94,7 +94,7 @@ export default {
             options: [
                 {
                     key: 'never',
-                    label: __('Never', 'notifima'),
+                    label: __('Never', 'woocommerce-product-stock-alert'),
                     value: 'never',
                 },
                 {

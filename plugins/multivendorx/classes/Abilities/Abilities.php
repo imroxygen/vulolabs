@@ -40,8 +40,8 @@ class Abilities {
 
         add_action( 'wp_abilities_api_categories_init', array( $this, 'register_categories' ) );
         add_action( 'wp_abilities_api_init', array( $this, 'register_abilities' ) );
-        add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_store_query_filters' ) );
-        add_filter( 'wp_ability_normalize_input', array( $this, 'resolve_store_query_filter' ), 10, 2);
+        add_action( 'woocommerce_extensible_abilities_init', array( $this, 'multivendorx_register_store_filters' ) );
+        add_filter( 'wp_ability_normalize_input', array( $this, 'multivendorx_validate_store_filters' ), 10, 2);
     }
 
     /**
@@ -90,7 +90,7 @@ class Abilities {
      *
      * @return void
      */
-    public function register_store_query_filters() {
+    public function multivendorx_register_store_filters() {
         foreach ( array( 'product', 'order' ) as $resource ) {
             ExtensibleAbilities::register_query_filter(
                 array(
@@ -102,7 +102,7 @@ class Abilities {
                         'description' => 'Optional store ID. Administrators can query all stores or select a specific store. Store owners are restricted to stores they manage.',
                         'default'     => 0,
                     ),
-                    'callback'  => array( $this, 'get_store_query_args' ),
+                    'callback'  => array( $this, 'multivendorx_build_store_query_args' ),
                 )
             );
         }
@@ -115,7 +115,7 @@ class Abilities {
      * @param string $ability_name Ability name.
      * @return array
      */
-    public function resolve_store_query_filter( $input, $ability_name ) {
+    public function multivendorx_validate_store_filters( $input, $ability_name ) {
         if ( ! in_array( $ability_name, array( 'woocommerce/products-query', 'woocommerce/orders-query' ), true ) ) {
             return $input;
         }
@@ -134,7 +134,7 @@ class Abilities {
      * @param int $store_id Vendor store ID.
      * @return array|\WP_Error
      */
-    public function get_store_query_args( $store_id ) {
+    public function multivendorx_build_store_query_args( $store_id ) {
 
         if( empty( $store_id ) && Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
             return array();
