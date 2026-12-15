@@ -3,7 +3,7 @@
  * Plugin Name: VuloPilot
  * Plugin URI: https://vulopilot.com/
  * Description: An AI Operating System for WordPress - monitor, optimize, secure, and automate your website.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: VuloLabs
  * Author URI: https://vulolabs.com/
  * Requires at least: 6.4
