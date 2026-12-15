@@ -3,8 +3,8 @@ import { __ } from '@wordpress/i18n';
 export default {
     id: 'tools',
     priority: 7,
-    headerTitle: __('System', 'catalogx'),
-    headerDescription: __('Review all system logs and errors', 'catalogx'),
+    headerTitle: __('System', 'woocommerce-catalog-enquiry'),
+    headerDescription: __('Review all system logs and errors', 'woocommerce-catalog-enquiry'),
     groupBySections: true,
     hideSettingHeader: true,
     headerIcon: 'desktop-pc-valuation',
@@ -14,10 +14,10 @@ export default {
             key: 'system_section',
             type: 'section',
             icon: 'desktop-pc-valuation',
-            title: __('System', 'catalogx'),
+            title: __('System', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'Logs, diagnostics - for troubleshooting, not day-to-day configuration.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
         },
         {
@@ -25,20 +25,20 @@ export default {
             type: 'log',
             classes: 'log-section full-width',
             toggle: true,
-            modeTitle: __('What to record', 'catalogx'),
+            modeTitle: __('What to record', 'woocommerce-catalog-enquiry'),
             modeDesc: __(
                 'Basic records usual messages and errors. Advanced also records every catalog sync and import step in detail.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             modeWarning: __(
                 'Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             modeLabels: {
-                on: __('Advanced', 'catalogx'),
-                off: __('Basic', 'catalogx'),
+                on: __('Advanced', 'woocommerce-catalog-enquiry'),
+                off: __('Basic', 'woocommerce-catalog-enquiry'),
             },
-            pluginLabel: __('CatalogX', 'catalogx'),
+            pluginLabel: __('CatalogX', 'woocommerce-catalog-enquiry'),
             apiLink: 'logs',
             fileName: 'error.txt',
         },

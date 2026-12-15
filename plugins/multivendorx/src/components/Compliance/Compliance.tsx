@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 
 import { useModules } from '@zyra/core';
 import {
@@ -57,7 +57,7 @@ const Compliance = () => {
 		apiConfigs = applyFilters(
 			'multivendorx_compliance_api_configs',
 			apiConfigs,
-			{ appLocalizer }
+			{ multivendorxAppLocalizer }
 		);
 
 		fetchQueueCounts(apiConfigs, (id, count) => store.setCount(id, count));
@@ -99,7 +99,7 @@ const Compliance = () => {
 						`?page=multivendorx#&tab=compliance&subtab=${subTab}`
 					}
 					onNavigate={navigate}
-					appLocalizer={appLocalizer}
+					multivendorxAppLocalizer={multivendorxAppLocalizer}
 					Link={Link}
 					variant={'card'}
 					menuIcon={true}
@@ -123,7 +123,7 @@ const Compliance = () => {
 								'multivendorx'
 							)}
 							buttonText={__('Enable Now', 'dc-woocommerce-multi-vendor')}
-							buttonLink={`${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=marketplace-compliance`}
+							buttonLink={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=marketplace-compliance`}
 						/>
 					</ColumnComponent>
 				</ContainerComponent>

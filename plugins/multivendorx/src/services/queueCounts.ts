@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import axios from 'axios';
 
 /**
@@ -32,7 +32,7 @@ export const fetchQueueCounts = (
 	configs: QueueCountConfig[],
 	setCount: (id: string, count: number) => void
 ): void => {
-	const activeModules: string[] = appLocalizer.active_modules || [];
+	const activeModules: string[] = multivendorxAppLocalizer.active_modules || [];
 
 	configs
 		.filter(
@@ -42,7 +42,7 @@ export const fetchQueueCounts = (
 			axios({
 				method: config.method || 'GET',
 				url: config.url,
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: config.params || {},
 			})
 				.then((response) => {

@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export const Starlight = {
 	id: 'royal-indigo',
-	name: __('Royal Indigo', 'catalogx'),
+	name: __('Royal Indigo', 'woocommerce-catalog-enquiry'),
 	blocks: [
 		// Header
 		{
@@ -25,7 +25,7 @@ export const Starlight = {
 						id: 2,
 						type: 'heading',
 						name: 'email-heading',
-						text: __('New Enquiry Received', 'catalogx'),
+						text: __('New Enquiry Received', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 2,
@@ -45,7 +45,7 @@ export const Starlight = {
 			id: 3,
 			type: 'richtext',
 			name: 'greeting',
-			html: __('Hello Admin,', 'catalogx'),
+			html: __('Hello Admin,', 'woocommerce-catalog-enquiry'),
 			style: {
 				fontSize: 1.1,
 				lineHeight: 1.5,
@@ -65,7 +65,7 @@ export const Starlight = {
 			name: 'message',
 			html: __(
 				'A customer has submitted a new product enquiry. Please review the details below.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 0.95,
@@ -99,7 +99,7 @@ export const Starlight = {
 						id: 6,
 						type: 'heading',
 						name: 'section-title',
-						text: __('Enquiry Details', 'catalogx'),
+						text: __('Enquiry Details', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 1.25,
@@ -130,7 +130,7 @@ export const Starlight = {
 						id: 8,
 						type: 'richtext',
 						name: 'customer-name-label',
-						html: __('Customer Name', 'catalogx'),
+						html: __('Customer Name', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 0.75,
 							lineHeight: 1.3,
@@ -145,7 +145,7 @@ export const Starlight = {
 						id: 9,
 						type: 'richtext',
 						name: 'customer-name',
-						html: __('[{name_enter_your_name}]', 'catalogx'),
+						html: __('[{name_enter_your_name}]', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 1.1,
 							lineHeight: 1.4,
@@ -160,7 +160,7 @@ export const Starlight = {
 						id: 10,
 						type: 'richtext',
 						name: 'customer-email-label',
-						html: __('Email Address', 'catalogx'),
+						html: __('Email Address', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 0.75,
 							lineHeight: 1.3,
@@ -175,7 +175,7 @@ export const Starlight = {
 						id: 11,
 						type: 'richtext',
 						name: 'customer-email',
-						html: __('[{email_enter_your_email}]', 'catalogx'),
+						html: __('[{email_enter_your_email}]', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 1.1,
 							lineHeight: 1.4,
@@ -221,7 +221,7 @@ export const Starlight = {
 						id: 22,
 						type: 'richtext',
 						name: 'footer-text',
-						html: __('This is an automated notification.', 'catalogx'),
+						html: __('This is an automated notification.', 'woocommerce-catalog-enquiry'),
 						style: {
 							textAlign: 'center',
 							fontSize: 0.85,

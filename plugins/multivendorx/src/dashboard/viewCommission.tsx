@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -78,8 +78,8 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 		}
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `commissions/${commissionId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `commissions/${commissionId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		})
 			.then((res) => {
 				const commission = res.data || {};
@@ -89,8 +89,8 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 				if (commission.order_id) {
 					axios({
 						method: 'GET',
-						url: `${appLocalizer.apiUrl}/wc/v3/orders/${commission.order_id}`,
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${commission.order_id}`,
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					})
 						.then((orderRes) => {
 							const order = orderRes.data || {};
@@ -333,11 +333,11 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 						rows={orderItemRows}
 						isLoading={loading}
 						currency={{
-							currencySymbol: appLocalizer.currency_symbol,
-							priceDecimals: appLocalizer.price_decimals,
-							decimalSeparator: appLocalizer.decimal_separator,
-							thousandSeparator: appLocalizer.thousand_separator,
-							currencyPosition: appLocalizer.currency_position,
+							currencySymbol: multivendorxAppLocalizer.currency_symbol,
+							priceDecimals: multivendorxAppLocalizer.price_decimals,
+							decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+							thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+							currencyPosition: multivendorxAppLocalizer.currency_position,
 						}}
 						showMenu={false}
 					/>
@@ -352,14 +352,14 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 							isLoading={loading}
 							currency={{
 								currencySymbol:
-									appLocalizer.currency_symbol,
-								priceDecimals: appLocalizer.price_decimals,
+									multivendorxAppLocalizer.currency_symbol,
+								priceDecimals: multivendorxAppLocalizer.price_decimals,
 								decimalSeparator:
-									appLocalizer.decimal_separator,
+									multivendorxAppLocalizer.decimal_separator,
 								thousandSeparator:
-									appLocalizer.thousand_separator,
+									multivendorxAppLocalizer.thousand_separator,
 								currencyPosition:
-									appLocalizer.currency_position,
+									multivendorxAppLocalizer.currency_position,
 							}}
 							showMenu={false}
 						/>

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -51,9 +51,9 @@ const PendingReportAbuse: React.FC<object> = () => {
 
 		axios
 			.delete(
-				getApiLink(appLocalizer, `compliance/report-abuse/${deleteId}`),
+				getApiLink(multivendorxAppLocalizer, `compliance/report-abuse/${deleteId}`),
 				{
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				}
 			)
 			.then(() => {
@@ -70,8 +70,8 @@ const PendingReportAbuse: React.FC<object> = () => {
 
 	useEffect(() => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -168,9 +168,9 @@ const PendingReportAbuse: React.FC<object> = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'compliance/report-abuse'), {
+			.get(getApiLink(multivendorxAppLocalizer, 'compliance/report-abuse'), {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: {
 					page: query.paged,
@@ -230,7 +230,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 						headers={headers}
 						variant="transparent"
 						filters={filters}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						rows={sampleRowsData.map(toInfoRow)}
 						totalRows={sampleRowsData.length}
 					/>
@@ -269,7 +269,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 					onQueryUpdate={gatedProps.onQueryUpdate}
 					ids={rowIds}
 					filters={filters}
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 				/>
 			</ListGate>
 			<PopupComponent

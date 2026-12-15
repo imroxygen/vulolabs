@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -22,7 +22,7 @@ export default {
 						'Control what dashboard sections and tools are available to active stores.',
 						'multivendorx'
 					),
-					redirect_url: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-permissions`,
+					redirect_url: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-permissions`,
 				},
 			],
 		},

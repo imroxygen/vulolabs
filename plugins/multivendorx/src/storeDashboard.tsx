@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useEffect, useState, useMemo, useRef } from 'react';
 import axios from 'axios';
 
@@ -85,7 +85,7 @@ const Dashboard = () => {
 		if (overrideResult !== null) {
 			return overrideResult;
 		}
-		const userCaps = appLocalizer.current_user?.allcaps || {};
+		const userCaps = multivendorxAppLocalizer.current_user?.allcaps || {};
 		if (Array.isArray(capability)) {
 			return capability.some((cap) => userCaps[cap] === true);
 		}
@@ -99,7 +99,7 @@ const Dashboard = () => {
 		return requiredModules.some((m: string) => modules.includes(m));
 	};
 
-	const storefrontUrl = `${appLocalizer.store_page_url}${storeData?.slug}`;
+	const storefrontUrl = `${multivendorxAppLocalizer.store_page_url}${storeData?.slug}`;
 
 	const createAutoDraftProduct = () => {
 		const validation = applyFilters(
@@ -112,13 +112,13 @@ const Dashboard = () => {
 		}
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wc/v3/products/`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/`,
 				{
 					name:__('Auto Draft', 'dc-woocommerce-multi-vendor'),
 					status: 'draft',
 					meta_data: [{ key: '_is_auto_draft', value: true }],
 				},
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then((res) => setNewProductId(res.data.id))
 			.catch((err) =>
@@ -136,23 +136,23 @@ const Dashboard = () => {
 	useEffect(() => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `stores/${appLocalizer.store_id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${multivendorxAppLocalizer.store_id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => setStoreData(res.data || null));
-	}, [appLocalizer.store_id]);
+	}, [multivendorxAppLocalizer.store_id]);
 
 	useEffect(() => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'dashboard-menu'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'dashboard-menu'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => setMenu(res.data || {}));
 	}, []);
 
 	// Dark mode
 	useEffect(() => {
 		const palette =
-			appLocalizer?.admin_settings?.appearance
+			multivendorxAppLocalizer?.admin_settings?.appearance
 				?.store_color_settings?.selectedPalette;
 		if (palette) {
 			document.body.classList.add(palette);
@@ -292,7 +292,7 @@ const Dashboard = () => {
 
 					if (sub.key === 'withdrawals') {
 						hasSetting =
-							appLocalizer.admin_settings?.['payouts']
+							multivendorxAppLocalizer.admin_settings?.['payouts']
 								?.withdraw_type !== 'disable';
 					}
 
@@ -308,19 +308,19 @@ const Dashboard = () => {
 	}, [menu, modules]);
 
 	const tabHref = (tab: string): string => {
-		if (appLocalizer.permalink_structure) {
-			return `${appLocalizer.site_url.replace(/\/$/, '')}/${appLocalizer.dashboard_slug}/${tab}`;
+		if (multivendorxAppLocalizer.permalink_structure) {
+			return `${multivendorxAppLocalizer.site_url.replace(/\/$/, '')}/${multivendorxAppLocalizer.dashboard_slug}/${tab}`;
 		}
-		return `${appLocalizer.site_url.replace(/\/$/, '')}/?page_id=${appLocalizer.dashboard_page_id}&segment=${tab}`;
+		return `${multivendorxAppLocalizer.site_url.replace(/\/$/, '')}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=${tab}`;
 	};
 
 	const store_dashboard_logo =
-		appLocalizer?.admin_settings?.appearance?.store_dashboard_site_logo?.url ||
-		appLocalizer?.admin_settings?.appearance?.store_dashboard_site_logo ||
+		multivendorxAppLocalizer?.admin_settings?.appearance?.store_dashboard_site_logo?.url ||
+		multivendorxAppLocalizer?.admin_settings?.appearance?.store_dashboard_site_logo ||
 		'';
-	const availableStores = appLocalizer.store_ids.filter((store) => {
-		return appLocalizer.store_id
-			? store.id !== String(appLocalizer.store_id)
+	const availableStores = multivendorxAppLocalizer.store_ids.filter((store) => {
+		return multivendorxAppLocalizer.store_id
+			? store.id !== String(multivendorxAppLocalizer.store_id)
 			: true;
 	});
 
@@ -329,8 +329,8 @@ const Dashboard = () => {
 	const switchStore = (storeId: string) => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `stores/${storeId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${storeId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: { action: 'switch' },
 		}).then((res) => {
 			window.location.assign(res.data.redirect);
@@ -363,11 +363,11 @@ const Dashboard = () => {
 				.filter(Boolean)
 				.join(' ')}
 		>
-			{appLocalizer?.current_user?.roles.includes('store_owner') && storeData?.status === 'active' && (
+			{multivendorxAppLocalizer?.current_user?.roles.includes('store_owner') && storeData?.status === 'active' && (
 				<TourComponent
-					appLocalizer={appLocalizer}
-					steps={getTourSteps(appLocalizer)}
-					storeId={appLocalizer.store_id}
+					multivendorxAppLocalizer={multivendorxAppLocalizer}
+					steps={getTourSteps(multivendorxAppLocalizer)}
+					storeId={multivendorxAppLocalizer.store_id}
 				/>
 			)}
 			<div className={`dashboard-tabs-wrapper ${isMenuResponsive ? 'show' : ''}`}
@@ -376,7 +376,7 @@ const Dashboard = () => {
 				>
 				<div className="logo-wrapper">
 					<a
-					href={appLocalizer.site_url}
+					href={multivendorxAppLocalizer.site_url}
 					target="_blank"
 					rel="noopener noreferrer"
 					className="site-name"
@@ -386,8 +386,8 @@ const Dashboard = () => {
 						) : (
 							<>
 								{isMenuCollapsed && isMenuMinimize
-									? appLocalizer.site_name.charAt(0).toUpperCase()
-									: appLocalizer.site_name}
+									? multivendorxAppLocalizer.site_name.charAt(0).toUpperCase()
+									: multivendorxAppLocalizer.site_name}
 							</>
 						)}
 					</a>
@@ -673,10 +673,10 @@ const Dashboard = () => {
 													<div className="user-avatar">
 														<img
 															src={
-																appLocalizer.current_user_image
+																multivendorxAppLocalizer.current_user_image
 															}
 															alt={
-																appLocalizer
+																multivendorxAppLocalizer
 																	.current_user
 																	?.data
 																	?.display_name
@@ -688,7 +688,7 @@ const Dashboard = () => {
 													<div className="user-info">
 														<span className="user-name">
 															{
-																appLocalizer
+																multivendorxAppLocalizer
 																	.current_user
 																	?.data
 																	?.display_name
@@ -696,7 +696,7 @@ const Dashboard = () => {
 														</span>
 														<span className="user-email">
 															{
-																appLocalizer
+																multivendorxAppLocalizer
 																	.current_user
 																	?.data
 																	?.user_email
@@ -706,7 +706,7 @@ const Dashboard = () => {
 												</div>
 											</div>
 
-											{appLocalizer?.current_user?.roles.includes('store_owner') && (
+											{multivendorxAppLocalizer?.current_user?.roles.includes('store_owner') && (
 												<div className="dropdown-body">
 													<ul>
 														<li>
@@ -846,7 +846,7 @@ const Dashboard = () => {
 												<a
 													className="admin-btn btn-red"
 													href={
-														appLocalizer.user_logout_url
+														multivendorxAppLocalizer.user_logout_url
 													}
 												>
 													<i className="adminfont-sign-out"></i>{' '}
@@ -877,21 +877,21 @@ const Dashboard = () => {
 					{storeData && storeData.status !== 'active' ? (
 						storeData.status === 'pending' ? (
 							<ModuleGuardComponent
-								title={appLocalizer.admin_settings['pending']?.pending_msg}
+								title={multivendorxAppLocalizer.admin_settings['pending']?.pending_msg}
 							/>
 						) : storeData.status === 'suspended' ? (
 							<ModuleGuardComponent
-								title={appLocalizer.admin_settings['suspended']?.suspended_msg}
+								title={multivendorxAppLocalizer.admin_settings['suspended']?.suspended_msg}
 							/>
 						) : storeData.status === 'under_review' ? (
 							<ModuleGuardComponent
-								title={appLocalizer.admin_settings['under-review']?.under_review_msg}
+								title={multivendorxAppLocalizer.admin_settings['under-review']?.under_review_msg}
 							/>
 						) : storeData.status === 'rejected' ? (
 							<ModuleGuardComponent
-								title={appLocalizer.admin_settings['rejected']?.rejected_msg}
+								title={multivendorxAppLocalizer.admin_settings['rejected']?.rejected_msg}
 								buttonText={__('Click here to reapply', 'dc-woocommerce-multi-vendor')}
-								buttonLink={appLocalizer.registration_page}
+								buttonLink={multivendorxAppLocalizer.registration_page}
 								buttonTarget="_blank"
 							/>
 						) : (
@@ -899,7 +899,7 @@ const Dashboard = () => {
 								title={__('No active store selected for this user.', 'dc-woocommerce-multi-vendor')}
 								desc={__('To get started, register your store.', 'dc-woocommerce-multi-vendor')}
 								buttonText={__('Create your store', 'dc-woocommerce-multi-vendor')}
-								buttonLink={appLocalizer.registration_page}
+								buttonLink={multivendorxAppLocalizer.registration_page}
 								buttonTarget="_blank"
 							/>
 						)

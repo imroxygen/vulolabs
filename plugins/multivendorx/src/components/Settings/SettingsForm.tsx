@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { InputRenderer } from '@zyra/inputs';
@@ -24,7 +24,7 @@ interface SettingsFormProps {
  * @return The store-permissions setting, for InputRenderer's `storeTabSetting`, or null when not saved yet.
  */
 const syncStorePermissions = () => {
-	const storeCapability = appLocalizer.admin_settings['store-permissions'];
+	const storeCapability = multivendorxAppLocalizer.admin_settings['store-permissions'];
 
 	if (!storeCapability) {
 		return null;
@@ -38,7 +38,7 @@ const syncStorePermissions = () => {
 	});
 
 	const userCapability =
-		appLocalizer.admin_settings['user-permissions'] || {};
+		multivendorxAppLocalizer.admin_settings['user-permissions'] || {};
 	Object.entries(userCapability).forEach(([role, caps]) => {
 		if (role !== 'store_owner' && Array.isArray(caps)) {
 			userCapability[role] = caps.filter((cap: string) =>
@@ -47,7 +47,7 @@ const syncStorePermissions = () => {
 		}
 	});
 
-	appLocalizer.admin_settings['user-permissions'] = {
+	multivendorxAppLocalizer.admin_settings['user-permissions'] = {
 		...userCapability,
 		store_owner: storeOwnerCaps,
 	};
@@ -77,14 +77,14 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 		if (settingName !== currentTab) {
 			setSetting(
 				currentTab,
-				appLocalizer.admin_settings[currentTab] || {}
+				multivendorxAppLocalizer.admin_settings[currentTab] || {}
 			);
 		}
 	}, [currentTab, settingName, setSetting]);
 
 	useEffect(() => {
 		if (settingName === currentTab) {
-			appLocalizer.admin_settings[settingName] = setting;
+			multivendorxAppLocalizer.admin_settings[settingName] = setting;
 		}
 		setStoreTabSetting(syncStorePermissions());
 	}, [setting, settingName, currentTab]);
@@ -108,10 +108,10 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 	return (
 		<InputRenderer
 			settings={settingModal}
-			proSetting={appLocalizer.pro_settings_list}
+			proSetting={multivendorxAppLocalizer.pro_settings_list}
 			setting={setting}
 			updateSetting={updateSetting}
-			appLocalizer={appLocalizer}
+			multivendorxAppLocalizer={multivendorxAppLocalizer}
 			modules={modules}
 			Popup={ShowProPopup}
 			storeTabSetting={storeTabSetting}

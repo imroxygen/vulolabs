@@ -4,16 +4,16 @@ import LicensePanel from '../License/LicensePanel';
 
 /**
  * Settings → License. Formerly CatalogX Pro's own "License" submenu. The form comes from CatalogX Pro
- * (`appLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
+ * (`catalogxAppLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
  * exactly as the old page did; without Pro the tab says how to get it.
  */
 export default {
 	id: 'license',
 	priority: 13,
-	headerTitle: __('License', 'catalogx'),
+	headerTitle: __('License', 'woocommerce-catalog-enquiry'),
 	headerDescription: __(
 		'Activate CatalogX Pro on this site with your license key.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	headerIcon: 'lock',
 	hideSettingHeader: true,

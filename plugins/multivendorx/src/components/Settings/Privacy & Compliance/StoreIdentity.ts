@@ -153,7 +153,7 @@ export default {
 							key: 'redirect_uri',
 							type: 'copy-to-clipboard',
 							label: 'Redirect URI',
-							text: appLocalizer.site_url,
+							text: multivendorxAppLocalizer.site_url,
 						}
 					],
 				},
@@ -248,7 +248,7 @@ export default {
 							key: 'redirect_uri',
 							type: 'copy-to-clipboard',
 							label: 'Redirect URI',
-							text: appLocalizer.site_url,
+							text: multivendorxAppLocalizer.site_url,
 						}
 					],
 				},

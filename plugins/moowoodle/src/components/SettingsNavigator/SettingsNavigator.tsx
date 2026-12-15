@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React, { useEffect, useState, JSX, type ComponentProps } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useLocation, Link } from 'react-router-dom';
@@ -144,7 +144,7 @@ interface SettingsFormProps {
 }
 
 /**
- * One tab's fields. When the tab changes, an effect copies that tab's stored values (`appLocalizer.admin_settings`)
+ * One tab's fields. When the tab changes, an effect copies that tab's stored values (`moowoodleAppLocalizer.admin_settings`)
  * into the settings context; doing it in the render body would trigger React's "Cannot update a component while
  * rendering a different component" warning and a visible double render.
  */
@@ -171,13 +171,13 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 
 	useEffect(() => {
 		if (settingName !== storageId) {
-			setSetting(storageId, appLocalizer.admin_settings[storageId] || {});
+			setSetting(storageId, moowoodleAppLocalizer.admin_settings[storageId] || {});
 		}
 	}, [storageId, settingName, setSetting]);
 
 	useEffect(() => {
 		if (settingName === storageId) {
-			appLocalizer.admin_settings[settingName] = setting;
+			moowoodleAppLocalizer.admin_settings[settingName] = setting;
 		}
 	}, [setting, settingName, storageId]);
 
@@ -199,7 +199,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 			key={currentTab}
 			// zyra saves a form under `settings.id`: a sub-tab saves as its parent tab, so both share one option.
 			settings={{ ...settingModal, id: storageId } as RendererSettings}
-			proSetting={appLocalizer.pro_settings_list}
+			proSetting={moowoodleAppLocalizer.pro_settings_list}
 			setting={setting}
 			updateSetting={updateSetting}
 			modules={modules}

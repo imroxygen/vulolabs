@@ -4,7 +4,7 @@ import LicensePanel from '../License/LicensePanel';
 
 /**
  * Settings → License. Formerly MooWoodle Pro's own "License" submenu. The form comes from MooWoodle Pro
- * (`appLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
+ * (`moowoodleAppLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
  * exactly as the old page did; without Pro the tab says how to get it.
  */
 export default {

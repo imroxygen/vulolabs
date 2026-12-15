@@ -1,10 +1,10 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import { createRoot } from '@wordpress/element';
 import { BrowserRouter } from 'react-router-dom';
 import App from './app';
 import { configureZyra } from '@zyra/core';
 
-configureZyra(appLocalizer);
+configureZyra(moowoodleAppLocalizer);
 
 /**
  * Mounts the admin app into `#admin-main-wrapper` (printed by Admin::create_settings_page()).

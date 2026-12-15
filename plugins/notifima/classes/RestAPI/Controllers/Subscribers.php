@@ -88,7 +88,7 @@ class Subscribers extends \WP_REST_Controller {
             if ( 'everyone' !== Notifima()->setting->get_setting( 'is_guest_subscriptions_enable', '' ) ) {
                 return new \WP_Error(
                     'notifima_forbidden_subscriber_action',
-                    __( 'You must be logged in to manage stock alert subscriptions.', 'notifima' ),
+                    __( 'You must be logged in to manage stock alert subscriptions.', 'woocommerce-product-stock-alert' ),
                     array( 'status' => 401 )
                 );
             }
@@ -115,7 +115,7 @@ class Subscribers extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'notifima_forbidden_subscriber_action',
-                __( 'You are not allowed to modify this subscription.', 'notifima' ),
+                __( 'You are not allowed to modify this subscription.', 'woocommerce-product-stock-alert' ),
                 array( 'status' => 403 )
             );
         }
@@ -150,7 +150,7 @@ class Subscribers extends \WP_REST_Controller {
 
         return new \WP_Error(
             'notifima_forbidden_subscriber_action',
-            __( 'You are not allowed to modify this subscription.', 'notifima' ),
+            __( 'You are not allowed to modify this subscription.', 'woocommerce-product-stock-alert' ),
             array( 'status' => 403 )
         );
     }
@@ -205,7 +205,7 @@ class Subscribers extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'notifima' ),
+                __( 'Unexpected server error', 'woocommerce-product-stock-alert' ),
                 array( 'status' => 500 ),
             );
         }
@@ -236,7 +236,7 @@ class Subscribers extends \WP_REST_Controller {
         } catch ( \Exception $e ) {
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'notifima' ),
+                __( 'Unexpected server error', 'woocommerce-product-stock-alert' ),
                 array( 'status' => 500 )
             );
         }
@@ -271,7 +271,7 @@ class Subscribers extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'status'  => false,
-                    'message' => __( 'Invalid product.', 'notifima' ),
+                    'message' => __( 'Invalid product.', 'woocommerce-product-stock-alert' ),
                 )
             );
         }
@@ -359,7 +359,7 @@ class Subscribers extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'status'  => false,
-                    'message' => __( 'Customer email is required.', 'notifima' ),
+                    'message' => __( 'Customer email is required.', 'woocommerce-product-stock-alert' ),
                 )
             );
         }
@@ -368,7 +368,7 @@ class Subscribers extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'status'  => false,
-                    'message' => __( 'Invalid product.', 'notifima' ),
+                    'message' => __( 'Invalid product.', 'woocommerce-product-stock-alert' ),
                 )
             );
         }
@@ -385,7 +385,7 @@ class Subscribers extends \WP_REST_Controller {
             return rest_ensure_response(
                 array(
                     'status'  => false,
-                    'message' => __( 'Something went wrong. Please try again.', 'notifima' ),
+                    'message' => __( 'Something went wrong. Please try again.', 'woocommerce-product-stock-alert' ),
                 )
             );
         }

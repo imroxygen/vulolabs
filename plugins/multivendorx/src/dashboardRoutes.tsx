@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { Suspense } from 'react';
 import { Routes, Route, Navigate, MemoryRouter } from 'react-router-dom';
 import Dashboard from './storeDashboard';
@@ -37,7 +37,7 @@ const AppRoutes = () => (
 			{/* Redirect bare root to /dashboard */}
 			{/* <Route path="/" element={<Navigate to="/dashboard" replace />} /> */}
 			<Route path="/" element={<Dashboard />} />
-            <Route path={`/${appLocalizer.dashboard_slug}`} element={<Navigate to="/" replace />} /> 
+            <Route path={`/${multivendorxAppLocalizer.dashboard_slug}`} element={<Navigate to="/" replace />} /> 
 
 
 			{/* All tab variations */}
@@ -59,7 +59,7 @@ const AppRoutes = () => (
  *                      works in-memory while URL bar stays as the WP query-param URL.
  */
 const DashboardRoutes = () => {
-	if (appLocalizer.permalink_structure) {
+	if (multivendorxAppLocalizer.permalink_structure) {
 		// BrowserRouter is already provided by index.tsx
 		return <AppRoutes />;
 	}

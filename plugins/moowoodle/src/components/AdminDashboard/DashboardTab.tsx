@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
@@ -147,7 +147,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: `https://dualcube.com/custom-development/?${UTM}`,
 	},
-	...(appLocalizer.khali_dabba
+	...(moowoodleAppLocalizer.data_populated
 		? [
 				{
 					icon: 'person',
@@ -230,12 +230,12 @@ const DashboardTab: React.FC<object> = () => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!moowoodleAppLocalizer.data_populated;
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wp/v2/plugins`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${moowoodleAppLocalizer.apiUrl}/wp/v2/plugins`, {
+				headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const pluginList: WPPlugin[] = response.data;
@@ -274,7 +274,7 @@ const DashboardTab: React.FC<object> = () => {
 			});
 
 			window.open(
-				`${appLocalizer.admin_url}plugins.php?s=${slug}`,
+				`${moowoodleAppLocalizer.admin_url}plugins.php?s=${slug}`,
 				'_blank'
 			);
 			return;
@@ -284,9 +284,9 @@ const DashboardTab: React.FC<object> = () => {
 
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wp/v2/plugins`,
+				`${moowoodleAppLocalizer.apiUrl}/wp/v2/plugins`,
 				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce } }
 			)
 			.then(() => {
 				window.location.reload();

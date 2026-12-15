@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
@@ -51,9 +51,9 @@ const StoreReport: React.FC = () => {
 		const fetchOverviewAndPie = async () => {
 			try {
 				const response = await axios.get(
-					getApiLink(appLocalizer, 'stores'),
+					getApiLink(multivendorxAppLocalizer, 'stores'),
 					{
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 						params: {
 							page: 1,
 							row: 1000,
@@ -123,8 +123,8 @@ const StoreReport: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -367,13 +367,13 @@ const StoreReport: React.FC = () => {
 						categoryCounts={categoryCounts}
 						search={{}}
 						filters={filters}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						currency={{
-							currencySymbol: appLocalizer.currency_symbol,
-							priceDecimals: appLocalizer.price_decimals,
-							decimalSeparator: appLocalizer.decimal_separator,
-							thousandSeparator: appLocalizer.thousand_separator,
-							currencyPosition: appLocalizer.currency_position,
+							currencySymbol: multivendorxAppLocalizer.currency_symbol,
+							priceDecimals: multivendorxAppLocalizer.price_decimals,
+							decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+							thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+							currencyPosition: multivendorxAppLocalizer.currency_position,
 						}}
 					/>
 				</CardComponent>

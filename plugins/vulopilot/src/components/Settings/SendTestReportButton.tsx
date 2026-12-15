@@ -21,7 +21,7 @@ const nonceHeaders = { headers: { 'X-WP-Nonce': vulopilotAppLocalizer.nonce } };
 
 /** Settings → Reports' own "Send Test Report" button. */
 const SendTestReportButton = () => {
-	const isPro = Boolean(vulopilotAppLocalizer.khali_dabba);
+	const isPro = Boolean(vulopilotAppLocalizer.data_populated);
 	const [lastSentAt, setLastSentAt] = useState<string | null>(null);
 	const [isSending, setIsSending] = useState(false);
 	const [result, setResult] = useState<TestReportResult | null>(null);

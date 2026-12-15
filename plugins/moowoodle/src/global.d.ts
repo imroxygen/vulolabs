@@ -8,7 +8,7 @@ declare global {
 		shop_url: string;
 		video_url: string;
 		tab_name: string;
-		khali_dabba: boolean;
+		data_populated: boolean;
 		account_menu: any;
 		admin_settings: any; // Use a more specific type if possible
 		wc_email_url: string;
@@ -48,6 +48,6 @@ declare global {
 	declare module '*.jpg';
 	declare module '*.jpeg';
 
-	var appLocalizer: AppLocalizer;
+	var moowoodleAppLocalizer: AppLocalizer;
 	var courseMyAcc: CourseMyAcc;
 }

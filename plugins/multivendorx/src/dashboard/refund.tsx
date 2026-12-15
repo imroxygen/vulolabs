@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -24,7 +24,7 @@ const Refund: React.FC = () => {
 	const [rowIds, setRowIds] = useState<number[]>([]);
 	const navigate = useNavigate();
 	const privacy =
-		appLocalizer.admin_settings?.privacy?.[
+		multivendorxAppLocalizer.admin_settings?.privacy?.[
 			'customer_information_access'
 		];
 	const showCustomer = Boolean(privacy?.includes('name'));
@@ -104,15 +104,15 @@ const Refund: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'refunds'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'refunds'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
 					status: query.categoryFilter || '',
 					search_action: query.searchAction || 'order_id',
 					search_value: query.searchValue || '',
-					store_id: appLocalizer.store_id,
+					store_id: multivendorxAppLocalizer.store_id,
 					start_date: query.filter?.created_at?.startDate
 						? formatLocalDate(query.filter.created_at.startDate)
 						: '',
@@ -175,13 +175,13 @@ const Refund: React.FC = () => {
 					],
 				}}
 				filters={filters}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 		</>

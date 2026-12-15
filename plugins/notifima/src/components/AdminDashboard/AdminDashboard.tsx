@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import {
 	ColumnComponent,
 	ContainerComponent,
@@ -18,12 +18,12 @@ const greeting = (): string => {
 	const hour = new Date().getHours();
 
 	if (hour < 12) {
-		return __('Good morning', 'notifima');
+		return __('Good morning', 'woocommerce-product-stock-alert');
 	}
 
 	return hour < 18
-		? __('Good afternoon', 'notifima')
-		: __('Good evening', 'notifima');
+		? __('Good afternoon', 'woocommerce-product-stock-alert')
+		: __('Good evening', 'woocommerce-product-stock-alert');
 };
 
 /**
@@ -32,16 +32,16 @@ const greeting = (): string => {
  * the Overview shows without a tab bar.
  */
 const AdminDashboard = () => {
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!notifimaAppLocalizer.data_populated;
 	const [proPopupOpen, setProPopupOpen] = useState(false);
-	const firstName = appLocalizer.user_first_name ?? '';
+	const firstName = notifimaAppLocalizer.user_first_name ?? '';
 	const location = useLocation();
 	const navigate = useNavigate();
 
 	const tabs = [
 		{
 			key: 'overview',
-			label: __('Overview', 'notifima'),
+			label: __('Overview', 'woocommerce-product-stock-alert'),
 			icon: 'module',
 			content: <DashboardTab />,
 		},
@@ -50,7 +50,7 @@ const AdminDashboard = () => {
 			: [
 					{
 						key: 'free-vs-pro',
-						label: __('Free vs Pro', 'notifima'),
+						label: __('Free vs Pro', 'woocommerce-product-stock-alert'),
 						icon: 'pros-and-cons',
 						content: <FreeVsProTab />,
 					},
@@ -81,7 +81,7 @@ const AdminDashboard = () => {
 	const actions = isPro ? (
 		<a className="admin-btn btn-purple" href="#&tab=subscribers-list">
 			<i className="adminfont-subscriber" aria-hidden="true"></i>
-			{__('View subscribers', 'notifima')}
+			{__('View subscribers', 'woocommerce-product-stock-alert')}
 		</a>
 	) : (
 		<button
@@ -90,7 +90,7 @@ const AdminDashboard = () => {
 			onClick={() => setProPopupOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true"></i>
-			{__('Upgrade to Pro', 'notifima')}
+			{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
 		</button>
 	);
 
@@ -106,7 +106,7 @@ const AdminDashboard = () => {
 					firstName
 						? sprintf(
 								/* translators: 1: "Good morning" or similar, 2: the admin's first name. */
-								__('%1$s, %2$s', 'notifima'),
+								__('%1$s, %2$s', 'woocommerce-product-stock-alert'),
 								greeting(),
 								firstName
 							)
@@ -114,7 +114,7 @@ const AdminDashboard = () => {
 				}
 				headerDescription={__(
 					'Who is waiting for which product, what needs a look, and the next step to take.',
-					'notifima'
+					'woocommerce-product-stock-alert'
 				)}
 				headerCustomContent={actions}
 			/>

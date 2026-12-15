@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { FormGroupComponent, FormGroupWrapperComponent, PopupComponent, NoticeComponent, TourComponent, HeaderComponent } from '@zyra/components';
@@ -321,7 +321,7 @@ const App = () => {
 		},
 	];
 
-	const isBannerDismissed = !!appLocalizer.khali_dabba || localStorage.getItem('banner_dismissed') === 'true';
+	const isBannerDismissed = !!multivendorxAppLocalizer.show_placeholder || localStorage.getItem('banner_dismissed') === 'true';
 
 	useEffect(() => {
 		const handler = (e: any) => {
@@ -361,8 +361,8 @@ const App = () => {
 				}}
 				onQueryUpdate={handleQueryUpdate}
 				onResultClick={handleResultClick}
-				free={appLocalizer.freeVersion}
-				pro={appLocalizer.pro_data.version}
+				free={multivendorxAppLocalizer.freeVersion}
+				pro={multivendorxAppLocalizer.pro_data.version}
 				utilityList={utilityList}
 				utilityListWithTab={utilityListWithTab}
 			/>
@@ -401,7 +401,7 @@ const App = () => {
 						buttonText={__('Import Dummy Data', 'dc-woocommerce-multi-vendor')}
 						apilink="dummy-data"
 						interval={1000}
-						appLocalizer={appLocalizer}
+						multivendorxAppLocalizer={multivendorxAppLocalizer}
 						successMessage={__(
 							'Dummy data imported successfully!',
 							'multivendorx'
@@ -529,8 +529,8 @@ const App = () => {
 			</PopupComponent>
 
 			<TourComponent
-				appLocalizer={appLocalizer}
-				steps={getTourSteps(appLocalizer)}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
+				steps={getTourSteps(multivendorxAppLocalizer)}
 			/>
 			{!isBannerDismissed && (
 				<NoticeComponent
@@ -541,7 +541,7 @@ const App = () => {
 					message={bannerItem}
 					actionLabel="Upgrade Now"
 					onAction={() => {
-						window.location.href = appLocalizer.shop_url;
+						window.location.href = multivendorxAppLocalizer.shop_url;
 					}}
 				/>
 			)}
@@ -568,14 +568,14 @@ const App = () => {
 								label={__('Migration', 'dc-woocommerce-multi-vendor')}
 							></FormGroupComponent>
 							<div className="desc">
-								{appLocalizer.multivendor_plugin ||
+								{multivendorxAppLocalizer.multivendor_plugin ||
 									'No multivendor plugin active currently'}
 							</div>
 							<TaskExecutorInput
 								buttonText={__('Import', 'dc-woocommerce-multi-vendor')}
 								apilink="migration"
 								interval={1000}
-								appLocalizer={appLocalizer}
+								multivendorxAppLocalizer={multivendorxAppLocalizer}
 								successMessage={__(
 									'Migrate successfully!',
 									'multivendorx'

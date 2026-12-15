@@ -4,14 +4,14 @@
  * Plugin URI: https://catalogx.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx
  * Description: Convert your WooCommerce store into a catalog website in a click.
  * Author: VuloLabs
- * Version: 6.2.2
+ * Version: 6.2.3
  * Author URI: https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx
  * Requires at least: 6.4
  * Requires PHP: 8.0
  * WC requires at least: 8.2.0
  * WC tested up to: 11.3.1
  *
- * Text Domain: catalogx
+ * Text Domain: woocommerce-catalog-enquiry
  * Requires Plugins: woocommerce
  * Domain Path: /languages/
  *

@@ -5,10 +5,10 @@ import WholesaleEmailPanel from './WholesaleEmailPanel';
 export default {
     id: 'wholesale-email-template',
     priority: 3,
-    headerTitle: __('Wholesale', 'catalogx'),
+    headerTitle: __('Wholesale', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the wholesale registration email and edit it in VuloMail.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'wholesale',
     hideSettingHeader: true,

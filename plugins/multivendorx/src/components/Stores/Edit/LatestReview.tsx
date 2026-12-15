@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -21,8 +21,8 @@ const LatestReview: React.FC<LatestReviewProps> = ({ store_id }) => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'reviews'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'reviews'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: 3,
@@ -79,7 +79,7 @@ const LatestReview: React.FC<LatestReviewProps> = ({ store_id }) => {
 			isLoading={isLoading}
 			onQueryUpdate={doRefreshTableData}
 			showMenu={false}
-			format={appLocalizer.date_format}
+			format={multivendorxAppLocalizer.date_format}
 		/>
 	);
 };

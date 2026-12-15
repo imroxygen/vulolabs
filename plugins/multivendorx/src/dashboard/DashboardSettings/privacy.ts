@@ -1,7 +1,7 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 const settings =
-	appLocalizer.admin_settings['privacy'].store_policy_override ||
+	multivendorxAppLocalizer.admin_settings['privacy'].store_policy_override ||
 	[];
 export default {
 	id: 'privacy',
@@ -13,7 +13,7 @@ export default {
 	),
 	module: 'privacy',
 	headerIcon: 'privacy',
-	submitUrl: `stores/${appLocalizer.store_id}`,
+	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,
 	modal: [
 		// Store Policy
 		{

@@ -6,8 +6,8 @@ import VuloFormPanel from '../../VuloForm/VuloFormPanel';
 export default {
     id: 'subscription-form-designer',
     priority: 1,
-    headerTitle: __('Subscription Form Designer', 'notifima'),
-    headerDescription: __('Choose or build the form visitors fill in to request a back-in-stock notification, using VuloForm.', 'notifima'),
+    headerTitle: __('Subscription Form Designer', 'woocommerce-product-stock-alert'),
+    headerDescription: __('Choose or build the form visitors fill in to request a back-in-stock notification, using VuloForm.', 'woocommerce-product-stock-alert'),
     headerIcon: 'form',
     submitUrl: 'settings',
     modal: [],

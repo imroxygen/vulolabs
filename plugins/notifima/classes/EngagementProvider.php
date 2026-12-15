@@ -110,20 +110,20 @@ class EngagementProvider {
                     'event' => 'setup_completed',
                 ),
                 'content'   => array(
-                    'title'       => __( 'Explore more stock alert capabilities', 'notifima' ),
-                    'description' => __( 'Notifima Pro adds waitlists, bulk back-in-stock exports and automated follow-ups.', 'notifima' ),
+                    'title'       => __( 'Explore more stock alert capabilities', 'woocommerce-product-stock-alert' ),
+                    'description' => __( 'Notifima Pro adds waitlists, bulk back-in-stock exports and automated follow-ups.', 'woocommerce-product-stock-alert' ),
                     'layout'      => 'card',
                 ),
                 'actions'   => array(
                     array(
                         'id'    => 'explore',
-                        'label' => __( 'Explore Notifima Pro', 'notifima' ),
+                        'label' => __( 'Explore Notifima Pro', 'woocommerce-product-stock-alert' ),
                         'type'  => 'url',
                         'url'   => NOTIFIMA_PRO_SHOP_URL,
                     ),
                     array(
                         'id'    => 'dismiss',
-                        'label' => __( 'Dismiss', 'notifima' ),
+                        'label' => __( 'Dismiss', 'woocommerce-product-stock-alert' ),
                         'type'  => 'dismiss',
                     ),
                 ),

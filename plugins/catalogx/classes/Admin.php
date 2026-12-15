@@ -39,7 +39,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::is_khali_dabba() ) {
+        if ( Utill::catalogx_is_populated() ) {
             return;
         }
 
@@ -68,32 +68,32 @@ class Admin {
 
         $submenu_items = array(
             'dashboard'        => array(
-                'name'     => __( 'Dashboard', 'catalogx' ),
+                'name'     => __( 'Dashboard', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 10,
             ),
             'enquiry-messages' => array(
-                'name'     => __( 'Enquiry Messages', 'catalogx' ),
+                'name'     => __( 'Enquiry Messages', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 20,
             ),
             'quote-requests'   => array(
-                'name'     => __( 'Quotation Requests', 'catalogx' ),
+                'name'     => __( 'Quotation Requests', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 30,
             ),
             'wholesale-users'  => array(
-                'name'     => __( 'Wholesale Users', 'catalogx' ),
+                'name'     => __( 'Wholesale Users', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 40,
             ),
             'rules'            => array(
-                'name'     => __( 'Dynamic Pricing Rules', 'catalogx' ),
+                'name'     => __( 'Dynamic Pricing Rules', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => '',
                 'priority' => 50,
             ),
             'settings'         => array(
-                'name'     => __( 'Settings', 'catalogx' ),
+                'name'     => __( 'Settings', 'woocommerce-catalog-enquiry' ),
                 'subtab'   => 'pages-shortcodes',
                 'priority' => 60,
             ),
@@ -122,11 +122,11 @@ class Admin {
             );
         }
 
-        if ( ! Utill::is_khali_dabba() ) {
+        if ( ! Utill::catalogx_is_populated() ) {
             add_submenu_page(
                 'catalogx',
-                __( 'Upgrade to Pro', 'catalogx' ),
-                '<div class="upgrade-to-pro"><i style="margin-right: 0.25rem" class="dashicons dashicons-awards"></i>' . __( 'Upgrade to pro', 'catalogx' ) . '</div>',
+                __( 'Upgrade to Pro', 'woocommerce-catalog-enquiry' ),
+                '<div class="upgrade-to-pro"><i style="margin-right: 0.25rem" class="dashicons dashicons-awards"></i>' . __( 'Upgrade to pro', 'woocommerce-catalog-enquiry' ) . '</div>',
                 'manage_woocommerce',
                 'catalogx-upgrade',
                 array( $this, 'handle_external_redirects' )

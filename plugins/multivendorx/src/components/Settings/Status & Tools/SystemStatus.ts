@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -17,7 +17,7 @@ export default {
 			type: 'system-info',
 			classes: 'system-info-section',
 			apiLink: 'status',
-			appLocalizer,
+			multivendorxAppLocalizer,
 			copyButtonLabel: 'Copy All',
 			copiedLabel: 'Copied!',
 		},

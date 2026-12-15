@@ -33,7 +33,7 @@ declare global {
 		date_format_js: string;
 		active_plugins: string[];
 		plugins_url: string;
-		khali_dabba: boolean;
+		data_populated: boolean;
 		active_modules: string[];
 		email_sources: EmailSource[];
 	}

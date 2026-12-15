@@ -37,10 +37,10 @@ export interface RuleRow {
 
 /** This page, as the Pro card and the Pro popup name it. */
 const FEATURE: ProFeature = {
-    title: __('Dynamic Pricing Rules', 'catalogx'),
+    title: __('Dynamic Pricing Rules', 'woocommerce-catalog-enquiry'),
     description: __(
         'Set prices by role, customer, product, category or quantity, and order the rules by priority.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     icon: 'rules',
 };
@@ -50,15 +50,15 @@ const Rules = () => {
     let tableProps: any = {};
     const headers = {
         order_id: {
-            label: __('Name', 'catalogx'),
+            label: __('Name', 'woocommerce-catalog-enquiry'),
             render: (row) => (
                 <InformationItemComponent
                     title={`${row.name}`}
                     badges={[
                         {
                             text: String(row.active) === '1'
-                                ? __('Active', 'catalogx')
-                                : __('Suspended', 'catalogx'),
+                                ? __('Active', 'woocommerce-catalog-enquiry')
+                                : __('Suspended', 'woocommerce-catalog-enquiry'),
                             className: `badge-${String(row.active) === '1' ? 'active' : 'suspended'}`,
                         },
                     ]}
@@ -66,7 +66,7 @@ const Rules = () => {
             ),
         },
         applicable_for: {
-            label: __('Applicable For', 'catalogx'),
+            label: __('Applicable For', 'woocommerce-catalog-enquiry'),
             render: (row: any) => {
 
                 const getLabel = (list: any[], id: any, fallback: string) => {
@@ -80,14 +80,14 @@ const Rules = () => {
                     return found?.label || id;
                 };
 
-                const product = getLabel(appLocalizer.products_data, row.product_id, 'Products');
-                const category = getLabel(appLocalizer.all_product_categories, row.category_id, 'Categories');
-                const brand = getLabel(appLocalizer.product_brands, row.brand_id, 'Brands');
+                const product = getLabel(catalogxAppLocalizer.products_data, row.product_id, 'Products');
+                const category = getLabel(catalogxAppLocalizer.all_product_categories, row.category_id, 'Categories');
+                const brand = getLabel(catalogxAppLocalizer.product_brands, row.brand_id, 'Brands');
 
                 const lines = [
-                    product && (<span><b>{__('Product:', 'catalogx')}</b> {product}</span>),
-                    category && (<span><b>{__('Category:', 'catalogx')}</b> {category}</span>),
-                    brand && (<span><b>{__('Brand:', 'catalogx')}</b> {brand}</span>),
+                    product && (<span><b>{__('Product:', 'woocommerce-catalog-enquiry')}</b> {product}</span>),
+                    category && (<span><b>{__('Category:', 'woocommerce-catalog-enquiry')}</b> {category}</span>),
+                    brand && (<span><b>{__('Brand:', 'woocommerce-catalog-enquiry')}</b> {brand}</span>),
                 ].filter(Boolean);
 
                 return (
@@ -98,7 +98,7 @@ const Rules = () => {
             }
         },
         for_whom: {
-            label: __('For Whom', 'catalogx'),
+            label: __('For Whom', 'woocommerce-catalog-enquiry'),
             render: (row: any) => {
 
                 const getLabel = (list: any[], id: any, fallback: string) => {
@@ -112,12 +112,12 @@ const Rules = () => {
                     return found?.label || id;
                 };
 
-                const user = getLabel(appLocalizer.users_data, row.user_id, 'Users');
-                const role = getLabel(appLocalizer.role_array, row.role_id, 'Roles');
+                const user = getLabel(catalogxAppLocalizer.users_data, row.user_id, 'Users');
+                const role = getLabel(catalogxAppLocalizer.role_array, row.role_id, 'Roles');
 
                 const lines = [
-                    user && (<span><b>{__('User:', 'catalogx')}</b> {user}</span>),
-                    role && (<span><b>{__('Role:', 'catalogx')}</b> {role}</span>),
+                    user && (<span><b>{__('User:', 'woocommerce-catalog-enquiry')}</b> {user}</span>),
+                    role && (<span><b>{__('Role:', 'woocommerce-catalog-enquiry')}</b> {role}</span>),
                 ].filter(Boolean);
 
                 return (
@@ -126,7 +126,7 @@ const Rules = () => {
             }
         },
         discount: {
-            label: __('Rule', 'catalogx'),
+            label: __('Rule', 'woocommerce-catalog-enquiry'),
             render: (row: any) => {
                 const amount = row.amount ?? 0;
                 const quantity = Number(row.quantity);
@@ -134,28 +134,28 @@ const Rules = () => {
                 const price =
                     row.type === 'percentage'
                         ? `${amount} Percent`
-                        : `${amount} ${appLocalizer.currency}`;
+                        : `${amount} ${catalogxAppLocalizer.currency}`;
 
                 return `${price} for min ${quantity || ''} quantity`;
             }
         },
         action: {
             type: 'action',
-            label: __('Action', 'catalogx'),
+            label: __('Action', 'woocommerce-catalog-enquiry'),
             actions: [
                 {
                     label: (row: any) =>
                         row.active === '1'
-                            ? __('Suspend', 'catalogx')
-                            : __('Activate', 'catalogx'),
+                            ? __('Suspend', 'woocommerce-catalog-enquiry')
+                            : __('Activate', 'woocommerce-catalog-enquiry'),
                     icon: 'refresh',
                 },
                 {
-                    label: __('Edit', 'catalogx'),
+                    label: __('Edit', 'woocommerce-catalog-enquiry'),
                     icon: 'edit',
                 },
                 {
-                    label: __('Delete', 'catalogx'),
+                    label: __('Delete', 'woocommerce-catalog-enquiry'),
                     icon: 'delete',
                 },
             ],
@@ -165,23 +165,23 @@ const Rules = () => {
     const filters = [
         {
             key: 'applicable_for',
-            label: __('Applicable For', 'catalogx'),
+            label: __('Applicable For', 'woocommerce-catalog-enquiry'),
             type: 'select',
             options: [
-                { label: __('All', 'catalogx'), value: '' },
-                { label: __('Product', 'catalogx'), value: 'product' },
-                { label: __('Category', 'catalogx'), value: 'category' },
-                { label: __('Brand', 'catalogx'), value: 'brand' },
+                { label: __('All', 'woocommerce-catalog-enquiry'), value: '' },
+                { label: __('Product', 'woocommerce-catalog-enquiry'), value: 'product' },
+                { label: __('Category', 'woocommerce-catalog-enquiry'), value: 'category' },
+                { label: __('Brand', 'woocommerce-catalog-enquiry'), value: 'brand' },
             ],
         },
         {
             key: 'for_whom',
-            label: __('For Whom', 'catalogx'),
+            label: __('For Whom', 'woocommerce-catalog-enquiry'),
             type: 'select',
             options: [
-                { label: __('All', 'catalogx'), value: '' },
-                { label: __('User', 'catalogx'), value: 'user' },
-                { label: __('Role', 'catalogx'), value: 'role' },
+                { label: __('All', 'woocommerce-catalog-enquiry'), value: '' },
+                { label: __('User', 'woocommerce-catalog-enquiry'), value: 'user' },
+                { label: __('Role', 'woocommerce-catalog-enquiry'), value: 'role' },
             ],
         },
     ];
@@ -221,12 +221,12 @@ const Rules = () => {
                 headerIcon="rules"
                 headerDescription={__(
                     'Create and manage rules to control product visibility, pricing behavior, and catalog conditions.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 )}
-                headerTitle={__('Rules', 'catalogx')}
+                headerTitle={__('Rules', 'woocommerce-catalog-enquiry')}
                 buttons={[
                     {
-                        label: __('Add New Rule', 'catalogx'),
+                        label: __('Add New Rule', 'woocommerce-catalog-enquiry'),
                         icon: 'plus',
                         onClick: () => {
                             if (tableProps?.setAddingNewRule) {
@@ -245,14 +245,14 @@ const Rules = () => {
                 <ColumnComponent>
                     <ListGate
                         feature={FEATURE}
-                        module={{ id: 'rules', name: __('Rules', 'catalogx') }}
+                        module={{ id: 'rules', name: __('Rules', 'woocommerce-catalog-enquiry') }}
                         sample={sampleTable}
                         isEmpty={hasNoRecords && !tableProps.addingNewRule}
                         empty={{
-                            heading: __('No pricing rules yet', 'catalogx'),
+                            heading: __('No pricing rules yet', 'woocommerce-catalog-enquiry'),
                             description: __(
                                 'A rule changes the price for a role, a customer, a product, a category or a quantity. Add the first one to start.',
-                                'catalogx'
+                                'woocommerce-catalog-enquiry'
                             ),
                             actions: tableProps?.setAddingNewRule ? (
                                 <button
@@ -262,12 +262,12 @@ const Rules = () => {
                                         tableProps.setAddingNewRule(true)
                                     }
                                 >
-                                    {__('Add the first rule', 'catalogx')}
+                                    {__('Add the first rule', 'woocommerce-catalog-enquiry')}
                                 </button>
                             ) : null,
                             note: __(
                                 'A preview with sample rules. Yours show here once you add them.',
-                                'catalogx'
+                                'woocommerce-catalog-enquiry'
                             ),
                         }}
                     >

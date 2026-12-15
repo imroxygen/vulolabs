@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -34,7 +34,7 @@ export default {
 				'multivendorx'
 			),
 			size: 30,
-			options: appLocalizer.pages_list,
+			options: multivendorxAppLocalizer.pages_list,
 		},
 		{
 			key: 'store_dashboard_page',
@@ -45,7 +45,7 @@ export default {
 				'multivendorx'
 			),
 			size: 30,
-			options: appLocalizer.pages_list,
+			options: multivendorxAppLocalizer.pages_list,
 		},
 		{
 			key: 'store_url',
@@ -59,7 +59,7 @@ export default {
 			beforeElement: {
 				type: 'preposttext',
 				textType: 'pre',
-				preText: appLocalizer.site_url + '/',
+				preText: multivendorxAppLocalizer.site_url + '/',
 			},
 			afterElement: {
 				type: 'preposttext',

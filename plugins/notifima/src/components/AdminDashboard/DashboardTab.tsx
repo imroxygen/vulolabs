@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
@@ -32,28 +32,28 @@ interface HelpLink {
 const LEARN: HelpLink[] = [
 	{
 		icon: 'knowledgebase',
-		title: __('Documentation', 'notifima'),
+		title: __('Documentation', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Guides for the subscription form, the emails and every setting.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		link: DOCS_URL,
 	},
 	{
 		icon: 'forum',
-		title: __('Community forum', 'notifima'),
+		title: __('Community forum', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Ask on WordPress.org and get answers from our team and other users.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		link: 'https://wordpress.org/support/plugin/woocommerce-product-stock-alert/',
 	},
 	{
 		icon: 'customer-support',
-		title: __('Expert consultation', 'notifima'),
+		title: __('Expert consultation', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Book a free call for advice tailored to your store.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		link: CONSULTATION_URL,
 	},
@@ -63,19 +63,19 @@ const LEARN: HelpLink[] = [
 const TROUBLESHOOT: HelpLink[] = [
 	{
 		icon: 'mail',
-		title: __('Check the back-in-stock email', 'notifima'),
+		title: __('Check the back-in-stock email', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Make sure it is enabled in WooCommerce, and preview what subscribers receive.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
-		link: `${appLocalizer.admin_url}admin.php?page=wc-settings&tab=email`,
+		link: `${notifimaAppLocalizer.admin_url}admin.php?page=wc-settings&tab=email`,
 	},
 	{
 		icon: 'automation',
-		title: __('Review who sees the form', 'notifima'),
+		title: __('Review who sees the form', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Guests or logged-in shoppers only, out-of-stock or backorder products too.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		link: '#&tab=settings&subtab=automation',
 	},
@@ -85,21 +85,21 @@ const TROUBLESHOOT: HelpLink[] = [
 const CONTACT: HelpLink[] = [
 	{
 		icon: 'customer-support',
-		title: __('Contact support', 'notifima'),
+		title: __('Contact support', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Send our team a message and get a reply by email.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		link: CONTACT_URL,
 	},
-	...(appLocalizer.khali_dabba
+	...(notifimaAppLocalizer.data_populated
 		? [
 				{
 					icon: 'person',
-					title: __('Manage plan', 'notifima'),
+					title: __('Manage plan', 'woocommerce-product-stock-alert'),
 					desc: __(
 						'Download Notifima Pro, manage license keys and renew.',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					),
 					link: ACCOUNT_URL,
 				},
@@ -114,7 +114,7 @@ const COMPANION_PLUGINS = [
 		name: 'CatalogX',
 		desc: __(
 			'Turn your store into a catalog with enquiry-based sales.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		logo: catalogx,
 		proUrl: `https://catalogx.com/pricing/?${UTM}`,
@@ -124,7 +124,7 @@ const COMPANION_PLUGINS = [
 		name: 'MultiVendorX',
 		desc: __(
 			'Let other sellers open stores on your WooCommerce site.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		logo: multivendorx,
 		proUrl: `https://multivendorx.com/pricing/?${UTM}`,
@@ -156,7 +156,7 @@ const LinkRow = ({ item }: { item: HelpLink }) => (
 			/>
 			{isExternal(item.link) && (
 				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'notifima')}
+					{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
 				</span>
 			)}
 		</a>
@@ -175,12 +175,12 @@ const DashboardTab: React.FC<object> = () => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!notifimaAppLocalizer.data_populated;
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wp/v2/plugins`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${notifimaAppLocalizer.apiUrl}/wp/v2/plugins`, {
+				headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const pluginList: WPPlugin[] = response.data;
@@ -210,17 +210,17 @@ const DashboardTab: React.FC<object> = () => {
 		if (plugins.some((plugin) => plugin.plugin?.includes(slug))) {
 			NoticeManager.add({
 				uniqueKey: `notifima-plugin-redirect-${slug}`,
-				title: __('Redirecting...', 'notifima'),
+				title: __('Redirecting...', 'woocommerce-product-stock-alert'),
 				message: __(
 					'Plugin already installed. Redirecting to activate...',
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				type: 'info',
 				position: 'float',
 			});
 
 			window.open(
-				`${appLocalizer.admin_url}plugins.php?s=${slug}`,
+				`${notifimaAppLocalizer.admin_url}plugins.php?s=${slug}`,
 				'_blank'
 			);
 			return;
@@ -230,9 +230,9 @@ const DashboardTab: React.FC<object> = () => {
 
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wp/v2/plugins`,
+				`${notifimaAppLocalizer.apiUrl}/wp/v2/plugins`,
 				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce } }
 			)
 			.then(() => {
 				window.location.reload();
@@ -240,10 +240,10 @@ const DashboardTab: React.FC<object> = () => {
 			.catch(() => {
 				NoticeManager.add({
 					uniqueKey: `notifima-plugin-install-${slug}`,
-					title: __('Error!', 'notifima'),
+					title: __('Error!', 'woocommerce-product-stock-alert'),
 					message: sprintf(
 						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'notifima'),
+						__('Could not install "%s".', 'woocommerce-product-stock-alert'),
 						slug
 					),
 					type: 'error',
@@ -255,16 +255,16 @@ const DashboardTab: React.FC<object> = () => {
 
 	const proCard = isPro ? null : (
 		<CardComponent
-			title={__('Do more with Notifima Pro', 'notifima')}
+			title={__('Do more with Notifima Pro', 'woocommerce-product-stock-alert')}
 			desc={__(
 				'Cleaner waitlists, a full subscriber list, Mailchimp and an inventory manager, in the admin you already use.',
-				'notifima'
+				'woocommerce-product-stock-alert'
 			)}
 			className="nf-dash-pro"
 			action={
 				<span className="nf-dash-pro-cta">
 					<span>
-						{__('15-day money-back guarantee', 'notifima')}
+						{__('15-day money-back guarantee', 'woocommerce-product-stock-alert')}
 					</span>
 					<button
 						type="button"
@@ -272,7 +272,7 @@ const DashboardTab: React.FC<object> = () => {
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
-						{__('Upgrade to Pro', 'notifima')}
+						{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
 					</button>
 				</span>
 			}
@@ -307,8 +307,8 @@ const DashboardTab: React.FC<object> = () => {
 
 	const learnCard = (
 		<CardComponent
-			title={__('Learn Notifima', 'notifima')}
-			desc={__('Guides, the community and our team', 'notifima')}
+			title={__('Learn Notifima', 'woocommerce-product-stock-alert')}
+			desc={__('Guides, the community and our team', 'woocommerce-product-stock-alert')}
 		>
 			<ul className="nf-dash-list">
 				{LEARN.map((item) => (
@@ -322,15 +322,15 @@ const DashboardTab: React.FC<object> = () => {
 	const helpCard = (
 		<CardComponent
 			id="notifima-help-support"
-			title={__('Help & Support', 'notifima')}
+			title={__('Help & Support', 'woocommerce-product-stock-alert')}
 			desc={__(
 				'Most problems are an email that isn’t sent or a form that doesn’t show. Still stuck? We are a message away.',
-				'notifima'
+				'woocommerce-product-stock-alert'
 			)}
 		>
 			<div className="nf-dash-help-groups">
 				<section>
-					<h3>{__('Troubleshoot first', 'notifima')}</h3>
+					<h3>{__('Troubleshoot first', 'woocommerce-product-stock-alert')}</h3>
 					<ul className="nf-dash-list">
 						{TROUBLESHOOT.map((item) => (
 							<LinkRow key={item.title} item={item} />
@@ -338,7 +338,7 @@ const DashboardTab: React.FC<object> = () => {
 					</ul>
 				</section>
 				<section>
-					<h3>{__('Talk to our team', 'notifima')}</h3>
+					<h3>{__('Talk to our team', 'woocommerce-product-stock-alert')}</h3>
 					<ul className="nf-dash-list">
 						{CONTACT.map((item) => (
 							<LinkRow key={item.title} item={item} />
@@ -351,8 +351,8 @@ const DashboardTab: React.FC<object> = () => {
 
 	const teamCard = (
 		<CardComponent
-			title={__('More from the Notifima team', 'notifima')}
-			desc={__('Free plugins for your WooCommerce store', 'notifima')}
+			title={__('More from the Notifima team', 'woocommerce-product-stock-alert')}
+			desc={__('Free plugins for your WooCommerce store', 'woocommerce-product-stock-alert')}
 		>
 			<ul className="nf-dash-list">
 				{COMPANION_PLUGINS.map((companion) => {
@@ -373,8 +373,8 @@ const DashboardTab: React.FC<object> = () => {
 										className={`nf-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
 									>
 										{isActive
-											? __('Active', 'notifima')
-											: __('Free', 'notifima')}
+											? __('Active', 'woocommerce-product-stock-alert')
+											: __('Free', 'woocommerce-product-stock-alert')}
 									</span>
 								</strong>
 								<span>{companion.desc}</span>
@@ -388,11 +388,11 @@ const DashboardTab: React.FC<object> = () => {
 								>
 									{sprintf(
 										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'notifima'),
+										__('Get %s Pro', 'woocommerce-product-stock-alert'),
 										companion.name
 									)}
 									<span className="screen-reader-text">
-										{__('(opens in a new tab)', 'notifima')}
+										{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
 									</span>
 								</a>
 							) : (
@@ -405,8 +405,8 @@ const DashboardTab: React.FC<object> = () => {
 									}
 								>
 									{isBusy
-										? __('Installing…', 'notifima')
-										: __('Install', 'notifima')}
+										? __('Installing…', 'woocommerce-product-stock-alert')
+										: __('Install', 'woocommerce-product-stock-alert')}
 								</button>
 							)}
 						</li>

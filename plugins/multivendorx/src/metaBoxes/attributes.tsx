@@ -25,8 +25,8 @@ const Attributes = ({ product, setProduct, productFields }) => {
         if (alreadyExists) return;
 
         axios
-            .get(`${appLocalizer.apiUrl}/wc/v3/products/attributes/${selectedAttribute.value}/terms?per_page=100`, {
-                headers: { 'X-WP-Nonce': appLocalizer.nonce },
+            .get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/attributes/${selectedAttribute.value}/terms?per_page=100`, {
+                headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
             })
             .then((res) => {
                 setAttribute((prev) => [
@@ -43,8 +43,8 @@ const Attributes = ({ product, setProduct, productFields }) => {
 
     useEffect(() => {
         axios
-            .get(`${appLocalizer.apiUrl}/wc/v3/products/attributes`, {
-                headers: { 'X-WP-Nonce': appLocalizer.nonce },
+            .get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/attributes`, {
+                headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
             })
             .then((res) => setExistingAttributes(res.data));
     }, []);
@@ -124,8 +124,8 @@ const Attributes = ({ product, setProduct, productFields }) => {
 
         // Step 1: fetch all existing variations
         axios
-            .get(`${appLocalizer.apiUrl}/wc/v3/products/${product.id}/variations`, {
-                headers: { 'X-WP-Nonce': appLocalizer.nonce },
+            .get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${product.id}/variations`, {
+                headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
             })
             .then((res) => {
                 const existingIds = res.data.map((v) => v.id);
@@ -170,9 +170,9 @@ const Attributes = ({ product, setProduct, productFields }) => {
 
         axios
             .post(
-                `${appLocalizer.apiUrl}/wc/v3/products/${product.id}`,
+                `${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${product.id}`,
                 { attributes: formattedAttributes },
-                { headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+                { headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
             )
             .then(() => {
                 if (autoGenerate) {

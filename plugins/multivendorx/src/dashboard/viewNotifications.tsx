@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { NavigatorComponent } from '@zyra/components';
@@ -85,7 +85,7 @@ const ViewNotifications = (React.FC = () => {
 				getForm={getForm}
 				prepareUrl={prepareUrl}
 				menuIcon={true}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				settingName="Settings"
 				variant={'compact'}
 				Link={SimpleLink}

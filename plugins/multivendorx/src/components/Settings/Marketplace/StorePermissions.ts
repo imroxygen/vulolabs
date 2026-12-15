@@ -1,8 +1,8 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
-const capabilityOptions = appLocalizer?.capabilities
-	? Object.entries(appLocalizer.capabilities).map(([key, group]) => {
+const capabilityOptions = multivendorxAppLocalizer?.capabilities
+	? Object.entries(multivendorxAppLocalizer.capabilities).map(([key, group]) => {
 			return {
 				key,
 				type: 'checkbox',
@@ -11,7 +11,7 @@ const capabilityOptions = appLocalizer?.capabilities
 				options: Object.entries(group.capability || {}).map(
 					([capKey, capLabel]) => {
 						const proData =
-							appLocalizer.capability_pro?.[capKey] || {};
+							multivendorxAppLocalizer.capability_pro?.[capKey] || {};
 						return {
 							key: capKey,
 							label: capLabel,

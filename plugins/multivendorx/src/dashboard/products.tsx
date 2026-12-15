@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 
@@ -73,13 +73,13 @@ const AllProduct: React.FC = () => {
 		}
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wc/v3/products/`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/`,
 				{
 					name: __('Auto Draft', 'dc-woocommerce-multi-vendor'),
 					status: 'draft',
-					meta_data: [{ key: '_is_auto_draft', value: true }, { key: 'multivendorx_store_id', value: appLocalizer.store_id }],
+					meta_data: [{ key: '_is_auto_draft', value: true }, { key: 'multivendorx_store_id', value: multivendorxAppLocalizer.store_id }],
 				},
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then((res) => setNewProductId(res.data.id))
 			.catch((err) =>
@@ -97,8 +97,8 @@ const AllProduct: React.FC = () => {
 	const fetchCategories = async () => {
 		try {
 			const response = await axios.get(
-				`${appLocalizer.apiUrl}/wc/v3/products/categories`,
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/categories`,
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			);
 			setCategoriesList(response.data);
 		} catch (error) {
@@ -115,16 +115,16 @@ const AllProduct: React.FC = () => {
 					const params = {
 						per_page: 1,
 						meta_key: 'multivendorx_store_id',
-						value: appLocalizer.store_id,
+						value: multivendorxAppLocalizer.store_id,
 					};
 					if (status !== 'all') {
 						params.status = status;
 					}
 
 					const res = await axios.get(
-						`${appLocalizer.apiUrl}/wc/v3/products`,
+						`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
 						{
-							headers: { 'X-WP-Nonce': appLocalizer.nonce },
+							headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 							params,
 						}
 					);
@@ -159,8 +159,8 @@ const AllProduct: React.FC = () => {
 		}
 
 		axios
-			.get(getApiLink(appLocalizer, 'wpml'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'wpml'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const langs = response.data || [];
@@ -181,14 +181,14 @@ const AllProduct: React.FC = () => {
 		const fetchCount = async (lang: Language) => {
 			try {
 				const res = await axios.get(
-					`${appLocalizer.apiUrl}/wc/v3/products`,
+					`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
 					{
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 						params: {
 							per_page: 1,
 							lang: lang.code,
 							meta_key: 'multivendorx_store_id',
-							value: appLocalizer.store_id,
+							value: multivendorxAppLocalizer.store_id,
 						},
 					}
 				);
@@ -237,9 +237,9 @@ const AllProduct: React.FC = () => {
 	const handleDelete = async (productId: number) => {
 		const product = rows.find((row: any) => row.id === productId);
 		await axios.delete(
-			`${appLocalizer.apiUrl}/wc/v3/products/${productId}`,
+			`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${productId}`,
 			{
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					force: product?.status === 'trash',
 				},
@@ -252,9 +252,9 @@ const AllProduct: React.FC = () => {
 		if (action === 'delete') {
 			axios
 				.post(
-					`${appLocalizer.apiUrl}/wc/v3/products/batch`,
+					`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/batch`,
 					{ delete: selectedIds },
-					{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+					{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 				)
 				.then(() => {
 					fetchCategories();
@@ -270,7 +270,7 @@ const AllProduct: React.FC = () => {
 			null,
 			action,
 			selectedIds,
-			appLocalizer,
+			multivendorxAppLocalizer,
 		);
 		setBulkActionContent(result);
 	};
@@ -278,8 +278,8 @@ const AllProduct: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -305,7 +305,7 @@ const AllProduct: React.FC = () => {
 						? toWcIsoDate(query.filter.created_at.endDate, 'end')
 						: undefined,
 					meta_key: 'multivendorx_store_id',
-					value: appLocalizer.store_id,
+					value: multivendorxAppLocalizer.store_id,
 				},
 			})
 			.then((response) => {
@@ -521,7 +521,7 @@ const AllProduct: React.FC = () => {
 							onClick: () => {
 								if (
 									modules.includes('shared-listing') &&
-									appLocalizer.admin_settings
+									multivendorxAppLocalizer.admin_settings
 										.onboarding?.store_selling_mode ==
 									'shared_listing'
 								) {
@@ -567,13 +567,13 @@ const AllProduct: React.FC = () => {
 				onBulkActionApply={(action: string, selectedIds: []) =>
 					handleBulkAction(action, selectedIds)
 				}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 			{bulkActionContent}

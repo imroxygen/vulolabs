@@ -5,10 +5,10 @@ import EnquiryEmailPanel from './EnquiryEmailPanel';
 export default {
     id: 'enquiry-email-template',
     priority: 1,
-    headerTitle: __('Enquiry', 'catalogx'),
+    headerTitle: __('Enquiry', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the enquiry email and edit it in VuloMail.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'enquiry',
     hideSettingHeader: true,

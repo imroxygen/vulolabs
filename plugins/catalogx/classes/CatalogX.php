@@ -72,7 +72,6 @@ final class CatalogX {
         add_action( 'woocommerce_loaded', array( $this, 'load_plugin' ) );
         add_action( 'plugins_loaded', array( $this, 'handle_plugin_migration' ) );
 
-        add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
     }
 
     /**
@@ -98,6 +97,8 @@ final class CatalogX {
         if ( get_option( Utill::CATALOGX_OTHER_SETTINGS['run_installer'] ) ) {
             new Installer();
             delete_option( Utill::CATALOGX_OTHER_SETTINGS['run_installer'] );
+            // Flush once, after rewrite rules are registered on init, instead of on every request.
+            add_action( 'wp_loaded', 'flush_rewrite_rules' );
         }
 
         add_action( 'init', array( $this, 'catalogx_register_strings_and_setup_wizard' ) );
@@ -110,7 +111,7 @@ final class CatalogX {
         new SetupWizard();
         if ( get_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] ) ) {
             delete_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] );
-            wp_safe_redirect( admin_url( 'admin.php?page=catalogx-setup' ) );
+            wp_safe_redirect( admin_url( 'index.php?page=catalogx-setup' ) );
             exit;
         }
 
@@ -119,9 +120,9 @@ final class CatalogX {
         }
 
         $strings = array(
-            'add_to_quote'    => __( 'Add to Quote', 'catalogx' ),
-            'view_quote'      => __( 'View Quote', 'catalogx' ),
-            'send_an_enquiry' => __( 'Send an enquiry', 'catalogx' ),
+            'add_to_quote'    => __( 'Add to Quote', 'woocommerce-catalog-enquiry' ),
+            'view_quote'      => __( 'View Quote', 'woocommerce-catalog-enquiry' ),
+            'send_an_enquiry' => __( 'Send an enquiry', 'woocommerce-catalog-enquiry' ),
         );
 
         foreach ( $strings as $key => $value ) {
@@ -201,7 +202,6 @@ final class CatalogX {
         $this->services['vulomail']        = new Integrations\VuloMail\Integration();
 
         do_action( 'catalogx_loaded' );
-        flush_rewrite_rules();
     }
 
     /**
@@ -243,21 +243,6 @@ final class CatalogX {
         flush_rewrite_rules();
 
         $this->services['log_cleanup']->unschedule();
-    }
-
-    /**
-     * Load Localisation files.
-     * Note: the first-loaded translation file overrides any following ones if the same translation is present
-     *
-     * @return void
-     */
-    public function load_plugin_textdomain() {
-        global $wp_version;
-        if ( version_compare( $wp_version, '6.7', '<' ) ) {
-            load_plugin_textdomain( 'catalogx', false, plugin_basename( dirname( __DIR__ ) ) . '/languages' );
-        } else {
-            load_textdomain( 'catalogx', WP_LANG_DIR . '/plugins/catalogx-' . determine_locale() . '.mo' );
-        }
     }
 
     /**

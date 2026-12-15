@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -27,9 +27,9 @@ import './orders.scss';
 
 const fetchOrderById = async (orderId: number) => {
 	const res = await axios.get(
-		`${appLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
+		`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
 		{
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}
 	);
 
@@ -53,7 +53,7 @@ const Orders: React.FC = () => {
 	const navigate = useNavigate();
 	const hash = location.hash.replace(/^#/, '') || '';
 	const privacy =
-		appLocalizer.admin_settings?.privacy?.[
+		multivendorxAppLocalizer.admin_settings?.privacy?.[
 			'customer_information_access'
 		];
 
@@ -64,13 +64,13 @@ const Orders: React.FC = () => {
 
 		const fetchPage = () => {
 			return axios
-				.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: {
 						per_page: perPage,
 						page,
 						meta_key: 'multivendorx_store_id',
-						value: appLocalizer.store_id,
+						value: multivendorxAppLocalizer.store_id,
 					},
 				})
 				.then((res) => {
@@ -124,7 +124,7 @@ const Orders: React.FC = () => {
 				});
 				const link = document.createElement('a');
 				link.href = URL.createObjectURL(blob);
-				link.download = `orders_${appLocalizer.store_id}_${new Date().toISOString()}.csv`;
+				link.download = `orders_${multivendorxAppLocalizer.store_id}_${new Date().toISOString()}.csv`;
 				link.click();
 				URL.revokeObjectURL(link.href);
 			})
@@ -154,7 +154,7 @@ const Orders: React.FC = () => {
 			const params = {
 				per_page: 1,
 				meta_key: 'multivendorx_store_id',
-				value: appLocalizer.store_id,
+				value: multivendorxAppLocalizer.store_id,
 			};
 
 			if (status !== 'all') {
@@ -162,8 +162,8 @@ const Orders: React.FC = () => {
 			}
 
 			return axios
-				.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params,
 				})
 				.then((res) => {
@@ -233,7 +233,7 @@ const Orders: React.FC = () => {
 			type: 'action',
 			label: 'Action',
 			actions: applyFilters('multivendorx_store_order_actions', [
-				...(appLocalizer.edit_order_capability
+				...(multivendorxAppLocalizer.edit_order_capability
 					? [
 							{
 								label: __('View', 'dc-woocommerce-multi-vendor'),
@@ -334,9 +334,9 @@ const Orders: React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: buildOrderQueryParams(query),
 			})
@@ -370,9 +370,9 @@ const Orders: React.FC = () => {
 		};
 
 		axios
-			.post(`${appLocalizer.apiUrl}/wc/v3/orders/batch`, updatePayload, {
+			.post(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/batch`, updatePayload, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 			})
 			.then(() => {
@@ -395,7 +395,7 @@ const Orders: React.FC = () => {
 			orderby: query.orderby || 'date',
 			order: query.order || 'desc',
 			meta_key: 'multivendorx_store_id',
-			value: appLocalizer.store_id,
+			value: multivendorxAppLocalizer.store_id,
 			after: query.filter?.created_at?.startDate
 				? toWcIsoDate(query.filter.created_at.startDate, 'start')
 				: undefined,
@@ -420,21 +420,21 @@ const Orders: React.FC = () => {
 
 	const fetchOrder = () => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders/${trackingOrderId}`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${trackingOrderId}`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				const meta = (key: string) =>
 					res.data.meta_data.find((m) => m.key === key)?.value ?? '';
 				setFormData({
 					provider: meta(
-						appLocalizer.order_meta['shipping_provider']
+						multivendorxAppLocalizer.order_meta['shipping_provider']
 					),
 					tracking_date: meta(
-						appLocalizer.order_meta['tracking_date']
+						multivendorxAppLocalizer.order_meta['tracking_date']
 					),
-					tracking_url: meta(appLocalizer.order_meta['tracking_url']),
-					tracking_id: meta(appLocalizer.order_meta['tracking_id']),
+					tracking_url: meta(multivendorxAppLocalizer.order_meta['tracking_url']),
+					tracking_id: meta(multivendorxAppLocalizer.order_meta['tracking_id']),
 				});
 			});
 	};
@@ -457,8 +457,8 @@ const Orders: React.FC = () => {
 	const handleTracking = () => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `tracking`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `tracking`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				...formData,
 				order_id: trackingOrderId,
@@ -469,7 +469,7 @@ const Orders: React.FC = () => {
 	};
 
 	const providers =
-		appLocalizer.admin_settings?.shipping?.shipping_providers || [];
+		multivendorxAppLocalizer.admin_settings?.shipping?.shipping_providers || [];
 
 	const formattedProviders = providers.map((provider) => ({
 		value: provider,
@@ -494,9 +494,9 @@ const Orders: React.FC = () => {
 
 	const downloadCSVByQuery = (query: QueryProps) => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: buildOrderQueryParams(query, false),
 			})
@@ -589,13 +589,13 @@ const Orders: React.FC = () => {
 				onBulkActionApply={(action: string, selectedIds: []) => {
 					handleBulkAction(action, selectedIds);
 				}}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 

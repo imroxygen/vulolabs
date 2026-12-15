@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -48,8 +48,8 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 	const autoSave = (updatedData: { [key: string]: string }) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {
@@ -76,7 +76,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 							}
 							usePlainText={false}
 							tinymceApiKey={
-								appLocalizer.admin_settings[
+								multivendorxAppLocalizer.admin_settings[
 									'overview'
 								]['tinymce_api_section'] ?? ''
 							}
@@ -93,7 +93,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 							}
 							usePlainText={false}
 							tinymceApiKey={
-								appLocalizer.admin_settings[
+								multivendorxAppLocalizer.admin_settings[
 									'overview'
 								]['tinymce_api_section'] ?? ''
 							}
@@ -112,7 +112,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 							}
 							usePlainText={false}
 							tinymceApiKey={
-								appLocalizer.admin_settings[
+								multivendorxAppLocalizer.admin_settings[
 									'overview'
 								]['tinymce_api_section'] ?? ''
 							}
@@ -136,7 +136,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 							}
 							usePlainText={false}
 							tinymceApiKey={
-								appLocalizer.admin_settings[
+								multivendorxAppLocalizer.admin_settings[
 									'overview'
 								]['tinymce_api_section'] ?? ''
 							}

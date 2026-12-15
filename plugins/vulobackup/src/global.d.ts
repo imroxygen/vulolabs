@@ -17,7 +17,7 @@ declare global {
 		/** Largest piece of an imported backup the server accepts in one request. */
 		chunk_bytes: number;
 		active_plugins: string[];
-		khali_dabba: boolean;
+		data_populated: boolean;
 		active_modules: string[];
 	}
 

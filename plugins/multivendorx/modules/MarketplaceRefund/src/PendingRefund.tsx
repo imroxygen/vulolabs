@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -70,8 +70,8 @@ const PendingRefund: React.FC<object> = () => {
 
 	useEffect(() => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -112,8 +112,8 @@ const PendingRefund: React.FC<object> = () => {
 			//Add order note
 			await axios({
 				method: 'POST',
-				url: `${appLocalizer.apiUrl}/wc/v3/orders/${orderId}/notes`,
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}/notes`,
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				data: {
 					note: formData.content,
 					customer_note: false,
@@ -123,8 +123,8 @@ const PendingRefund: React.FC<object> = () => {
 			//Update order status + meta
 			await axios({
 				method: 'POST',
-				url: `${appLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				data: {
 					status: 'processing',
 					meta_data: [
@@ -218,9 +218,9 @@ const PendingRefund: React.FC<object> = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: {
 					page: query.paged,
@@ -274,7 +274,7 @@ const PendingRefund: React.FC<object> = () => {
 		refund_reason:
 			getMetaValue(
 				row.meta_data,
-				appLocalizer.order_meta.customer_refund_reason
+				multivendorxAppLocalizer.order_meta.customer_refund_reason
 			) || '—',
 		info_icon: 'marketplace-refund',
 		info_link: getUrl(row.id, 'order'),
@@ -315,7 +315,7 @@ const PendingRefund: React.FC<object> = () => {
 	const infoRows = rows.map(toInfoRow);
 
 	const sampleRowsData = sampleRefunds(
-		appLocalizer.order_meta?.customer_refund_reason ?? ''
+		multivendorxAppLocalizer.order_meta?.customer_refund_reason ?? ''
 	);
 	const { props: gatedProps, hasNoRecords } = useNoRecordsYet({
 		rows: infoRows,
@@ -337,13 +337,13 @@ const PendingRefund: React.FC<object> = () => {
 						variant="transparent"
 						search={{}}
 						filters={filters}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						currency={{
-							currencySymbol: appLocalizer.currency_symbol,
-							priceDecimals: appLocalizer.price_decimals,
-							decimalSeparator: appLocalizer.decimal_separator,
-							thousandSeparator: appLocalizer.thousand_separator,
-							currencyPosition: appLocalizer.currency_position,
+							currencySymbol: multivendorxAppLocalizer.currency_symbol,
+							priceDecimals: multivendorxAppLocalizer.price_decimals,
+							decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+							thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+							currencyPosition: multivendorxAppLocalizer.currency_position,
 						}}
 						rows={sampleRowsData.map(toInfoRow)}
 						totalRows={sampleRowsData.length}
@@ -382,13 +382,13 @@ const PendingRefund: React.FC<object> = () => {
 					ids={rowIds}
 					search={{}}
 					filters={filters}
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 					currency={{
-						currencySymbol: appLocalizer.currency_symbol,
-						priceDecimals: appLocalizer.price_decimals,
-						decimalSeparator: appLocalizer.decimal_separator,
-						thousandSeparator: appLocalizer.thousand_separator,
-						currencyPosition: appLocalizer.currency_position,
+						currencySymbol: multivendorxAppLocalizer.currency_symbol,
+						priceDecimals: multivendorxAppLocalizer.price_decimals,
+						decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+						thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+						currencyPosition: multivendorxAppLocalizer.currency_position,
 					}}
 				/>
 			</ListGate>
@@ -420,7 +420,7 @@ const PendingRefund: React.FC<object> = () => {
 										return;
 									}
 									window.open(
-										`${appLocalizer.site_url.replace(/\/$/, '')}/wp-admin/post.php?post=${viewOrder.id}&action=edit`,
+										`${multivendorxAppLocalizer.site_url.replace(/\/$/, '')}/wp-admin/post.php?post=${viewOrder.id}&action=edit`,
 										'_blank'
 									);
 								},
@@ -455,7 +455,7 @@ const PendingRefund: React.FC<object> = () => {
 							<div className="refund-reason-box">
 								{getMetaValue(
 									viewOrder.meta_data,
-									appLocalizer.order_meta
+									multivendorxAppLocalizer.order_meta
 										.customer_refund_reason
 								)}
 							</div>
@@ -466,7 +466,7 @@ const PendingRefund: React.FC<object> = () => {
 							<div className="refund-additional-info">
 								{getMetaValue(
 									viewOrder.meta_data,
-									appLocalizer.order_meta
+									multivendorxAppLocalizer.order_meta
 										.multivendorx_customer_refund_addi_info
 								)}
 							</div>
@@ -523,7 +523,7 @@ const PendingRefund: React.FC<object> = () => {
 								}
 								usePlainText={false}
 								tinymceApiKey={
-									appLocalizer.admin_settings['overview'][
+									multivendorxAppLocalizer.admin_settings['overview'][
 										'tinymce_api_section'
 									] ?? ''
 								}

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import DistanceByZoneShipping from '@/dashboard/settings/DistanceByZoneShipping';
 import ShippingRatesByCountry from '@/dashboard/settings/ShippingRatesByCountry';
 import { __ } from '@wordpress/i18n';
@@ -41,8 +41,8 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 		}
 
 		axios
-			.get(getApiLink(appLocalizer, `stores/${id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `stores/${id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				const data = res.data || {};
@@ -93,8 +93,8 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 	const autoSave = (updatedData: Record<string, unknown>) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {
@@ -107,13 +107,13 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 			}
 		});
 	};
-	const selectedMethodExists = appLocalizer.shipping_methods.some(
+	const selectedMethodExists = multivendorxAppLocalizer.shipping_methods.some(
 		(method) => method.value === formData.shipping_options
 	);
 	return (
 		<ContainerComponent>
-			{appLocalizer.shipping_methods &&
-			appLocalizer.shipping_methods.length > 0 ? (
+			{multivendorxAppLocalizer.shipping_methods &&
+			multivendorxAppLocalizer.shipping_methods.length > 0 ? (
 				<ColumnComponent>
 					<CardComponent title={__('Method type', 'dc-woocommerce-multi-vendor')} titleIcon="section" desc="Choose how shipping rates are calculated for your store.">
 						<FormGroupWrapperComponent>
@@ -125,7 +125,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 								)}
 							>
 								<ToggleInput
-									options={appLocalizer.shipping_methods}
+									options={multivendorxAppLocalizer.shipping_methods}
 									value={formData.shipping_options || ''}
 									onChange={(value: string) =>
 										handleToggleChange(
@@ -161,7 +161,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										{/* Default Shipping Price */}
 										<FormGroupComponent
 											label={__(
-												`Default Shipping Price (${appLocalizer.currency_symbol})`,
+												`Default Shipping Price (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="multivendorx_shipping_type_price"
@@ -199,7 +199,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Per Product Additional Price (${appLocalizer.currency_symbol})`,
+												`Per Product Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="multivendorx_additional_product"
@@ -233,7 +233,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Per Qty Additional Price (${appLocalizer.currency_symbol})`,
+												`Per Qty Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="multivendorx_additional_qty"
@@ -267,7 +267,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Free Shipping Minimum Order Amount (${appLocalizer.currency_symbol})`,
+												`Free Shipping Minimum Order Amount (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="free_shipping_amount"
@@ -301,7 +301,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Local Pickup Cost (${appLocalizer.currency_symbol})`,
+												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="local_pickup_cost"
@@ -360,7 +360,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Default Cost (${appLocalizer.currency_symbol}) *`,
+												`Default Cost (${multivendorxAppLocalizer.currency_symbol}) *`,
 												'multivendorx'
 											)}
 											htmlFor="distance_default_cost"
@@ -458,7 +458,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Local Pickup Cost (${appLocalizer.currency_symbol}) (Optional)`,
+												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol}) (Optional)`,
 												'multivendorx'
 											)}
 											htmlFor="distance_local_pickup_cost"
@@ -524,11 +524,11 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 															key: 'cost',
 															type: 'number',
 															// label: __(
-															// 	`Cost (${appLocalizer.currency_symbol})`,
+															// 	`Cost (${multivendorxAppLocalizer.currency_symbol})`,
 															// 	'multivendorx'
 															// ),
 															placeholder: __(
-																`Cost ${appLocalizer.currency_symbol}`,
+																`Cost ${multivendorxAppLocalizer.currency_symbol}`,
 																'multivendorx'
 															),
 															step: '0.01',

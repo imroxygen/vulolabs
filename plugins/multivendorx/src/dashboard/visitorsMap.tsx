@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { _n, sprintf } from '@wordpress/i18n';
@@ -6,7 +6,7 @@ import { getApiLink } from '@zyra/core';
 import { ComposableMap, Geographies, Geography } from 'react-simple-maps';
 import { formatLocalDate } from '@/services/commonFunction';
 
-const GEO_URL = appLocalizer.world_atlas_url;
+const GEO_URL = multivendorxAppLocalizer.world_atlas_url;
 
 type MapStats = {
 	[countryCode: string]: {
@@ -35,11 +35,11 @@ const VisitorsMap: React.FC<VisitorsMapProps> = ({ dateRange }) => {
 		setLoading(true);
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'stores'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'stores'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				visitorMap: true,
-				id: appLocalizer.store_id,
+				id: multivendorxAppLocalizer.store_id,
 				start_date: formatLocalDate(dateRange.startDate),
 				end_date: formatLocalDate(dateRange.endDate),
 			},

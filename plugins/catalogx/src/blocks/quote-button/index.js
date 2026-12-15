@@ -35,12 +35,12 @@ const EditBlock = ( { attributes, setAttributes } ) => {
                 headers: { 'X-WP-Nonce': quoteButton.nonce },
             } ).then( ( response ) => {
                 setContentHtml(
-                    response.data.html || __( 'Failed to load.', 'catalogx' )
+                    response.data.html || __( 'Failed to load.', 'woocommerce-catalog-enquiry' )
                 );
             } );
         } else {
            `<button class="single_add_to_cart_button alt wp-element-button ">
-                ${__('Add to Quote', 'catalogx')}
+                ${__('Add to Quote', 'woocommerce-catalog-enquiry')}
             </button>`
         }
     }, [ productId ] );

@@ -149,12 +149,12 @@ class Utill {
     );
 
     /**
-     * Whether VuloCart Pro is installed, active and licensed. Asks Pro through the `kothay_dabba_vulocart` filter
+     * Whether VuloCart Pro is installed, active and licensed. Asks Pro through the `vulocart_is_data_populated` filter
      * (false when Pro is not present) instead of checking for the plugin directly.
      *
      * @return bool
      */
-    public function is_khali_dabba(): bool {
-        return (bool) apply_filters( 'kothay_dabba_vulocart', false );
+    public function vulocart_is_populated(): bool {
+        return (bool) apply_filters( 'vulocart_is_data_populated', false );
     }
 }

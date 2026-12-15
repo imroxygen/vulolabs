@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import { useEffect, useMemo, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { TourComponent } from '@zyra/components';
@@ -40,7 +40,7 @@ const POPOVER_STYLES = {
 };
 
 /** A screen of the CatalogX admin page (every screen is a `#&tab=…` hash of admin.php?page=catalogx). */
-const screen = (hash: string) => `${appLocalizer.admin_url}#&${hash}`;
+const screen = (hash: string) => `${catalogxAppLocalizer.admin_url}#&${hash}`;
 
 /**
  * The guided tour, in screen order so it changes screen only twice: the dashboard, then the Enquiry and Quote module
@@ -54,50 +54,50 @@ const buildSteps = (): TourStep[] => {
 		{
 			selector: '.admin-main-wrapper > .title-section',
 			position: 'bottom',
-			title: __('Your CatalogX dashboard', 'catalogx'),
+			title: __('Your CatalogX dashboard', 'woocommerce-catalog-enquiry'),
 			description: __(
 				'New enquiries, open quote requests and quote value at a glance, plus anything waiting on your reply. Next, pick the features your store uses.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			next: { link: modules, step: 1 },
 		},
 		{
 			selector: '[data-tour="enquiry-showcase-tour"]',
 			position: 'bottom',
-			title: __('Enquiry & Communication', 'catalogx'),
+			title: __('Enquiry & Communication', 'woocommerce-catalog-enquiry'),
 			description: __(
 				'Adds an enquiry button to product pages, so shoppers can ask about a product before they buy. Switch it on or off here; the gear opens its settings.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			next: { link: modules, step: 2 },
 		},
 		{
 			selector: '[data-tour="quote-showcase-tour"]',
 			position: 'bottom',
-			title: __('Quotation', 'catalogx'),
+			title: __('Quotation', 'woocommerce-catalog-enquiry'),
 			description: __(
 				'Lets shoppers ask for a price on one or more products. Each request lands in Quotation Requests, where you reply with a quote.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			next: { link: engagement, step: 3 },
 		},
 		{
 			selector: '.form-group:has(.settings-form-label[for="enquiry_user_permission"])',
 			position: 'bottom',
-			title: __('Who can submit enquiries', 'catalogx'),
+			title: __('Who can submit enquiries', 'woocommerce-catalog-enquiry'),
 			description: __(
 				'Let every visitor send an enquiry, or only logged-in customers. Logged in only cuts spam and ties each enquiry to a customer account.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			next: { link: engagement, step: 4 },
 		},
 		{
 			selector: '.form-group:has(.settings-form-label[for="quote_user_permission"])',
 			position: 'bottom',
-			title: __('Who can request quotations', 'catalogx'),
+			title: __('Who can request quotations', 'woocommerce-catalog-enquiry'),
 			description: __(
 				'The same choice for quote requests: everyone, or logged-in users only. Changes save automatically, so you’re set up. Finish the tour to start taking enquiries and quotes.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 		},
 	];
@@ -172,13 +172,13 @@ const GuidedTour = () => {
 	return (
 		<TourComponent
 			key={restartCount}
-			appLocalizer={appLocalizer}
+			catalogxAppLocalizer={catalogxAppLocalizer}
 			steps={steps}
 			styles={POPOVER_STYLES}
 			labels={{
-				endTour: __('End tour', 'catalogx'),
-				next: __('Next', 'catalogx'),
-				finishTour: __('Finish tour', 'catalogx'),
+				endTour: __('End tour', 'woocommerce-catalog-enquiry'),
+				next: __('Next', 'woocommerce-catalog-enquiry'),
+				finishTour: __('Finish tour', 'woocommerce-catalog-enquiry'),
 			}}
 		/>
 	);

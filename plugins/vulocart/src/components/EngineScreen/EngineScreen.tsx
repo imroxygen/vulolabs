@@ -136,9 +136,9 @@ export function renderEngineView(
 export function ModuleRequired( { view, compact = false, previewKey, previewNode }: { view: EngineView; compact?: boolean; previewKey?: string; /** A page's own sample layout, drawn instead of a table preview (the AI page's cards). */ previewNode?: ReactNode } ) {
 	const [ busy, setBusy ] = useState( false );
 	const [ failed, setFailed ] = useState( false );
-	// `pro_version` is set only while vulocart-pro is active; `khali_dabba` is true when it is also licensed
-	// (Utill::is_khali_dabba()). Either missing, a Pro page shows what Pro adds and the Pro popup.
-	const needsUpgrade = !! view.pro && ( ! vulocartLocalizer.pro_version || ! vulocartLocalizer.khali_dabba );
+	// `pro_version` is set only while vulocart-pro is active; `data_populated` is true when it is also licensed
+	// (Utill::is_data_populated()). Either missing, a Pro page shows what Pro adds and the Pro popup.
+	const needsUpgrade = !! view.pro && ( ! vulocartLocalizer.pro_version || ! vulocartLocalizer.data_populated );
 	// The name Settings → Modules shows for it, so the message says exactly which module to switch on.
 	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( module ) => module.id === moduleCardId( view.module ) )?.name;
 	const settingsUrl = `${ vulocartLocalizer.adminUrl }admin.php?page=vulocart#&tab=settings&subtab=`;

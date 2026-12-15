@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -48,7 +48,7 @@ interface DistanceByZoneShippingProps {
 const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 	id,
 }) => {
-	let store_id = appLocalizer.store_id ? appLocalizer.store_id : id;
+	let store_id = multivendorxAppLocalizer.store_id ? multivendorxAppLocalizer.store_id : id;
 	const { modules } = useModules();
 	const [data, setData] = useState<Zone[]>([]);
 	const [addShipping, setAddShipping] = useState<boolean>(false);
@@ -75,8 +75,8 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		try {
 			const res = await axios({
 				method: 'GET',
-				url: getApiLink(appLocalizer, 'zone-shipping'),
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				url: getApiLink(multivendorxAppLocalizer, 'zone-shipping'),
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { store_id: store_id },
 			});
 
@@ -115,10 +115,10 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 			const response = await axios({
 				method: 'GET',
 				url: getApiLink(
-					appLocalizer,
+					multivendorxAppLocalizer,
 					`zone-shipping/${zone.zone_id}`
 				),
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					store_id: store_id,
 					method_id: method.id,
@@ -183,8 +183,8 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		try {
 			const response = await axios({
 				method: 'DELETE',
-				url: getApiLink(appLocalizer, `zone-shipping/${zone.zone_id}`),
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				url: getApiLink(multivendorxAppLocalizer, `zone-shipping/${zone.zone_id}`),
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				data: {
 					store_id: store_id,
 					zone_id: zone.zone_id,
@@ -246,10 +246,10 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 			const isUpdate = isEditing && editingMethod;
 			const url = isUpdate
 				? getApiLink(
-					appLocalizer,
+					multivendorxAppLocalizer,
 					`zone-shipping/${selectedZone.zone_id}`
 				)
-				: getApiLink(appLocalizer, 'zone-shipping');
+				: getApiLink(multivendorxAppLocalizer, 'zone-shipping');
 
 			const requestData = {
 				store_id: store_id,
@@ -269,7 +269,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 				method: 'POST',
 				url: url,
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					'Content-Type': 'application/json',
 				},
 				data: requestData,

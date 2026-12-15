@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -24,13 +24,13 @@ export default {
 			),
 			desc: __(
 				'Configure the facilitator fee structure directly from <a href="' +
-				appLocalizer.site_url +
+				multivendorxAppLocalizer.site_url +
 				'/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=commissions">this section</a>.',
 				'multivendorx'
 			),
 			moduleEnabled: 'facilitator',
 			size: '40%',
-			options: appLocalizer.facilitators_list,
+			options: multivendorxAppLocalizer.facilitators_list,
 		},
 		{
 			key: 'facilitator_permissions',

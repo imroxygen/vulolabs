@@ -10,8 +10,8 @@ const ProductTag = ({ product, setProduct }) => {
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products/tags`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/tags`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				setExistingTags(res.data);

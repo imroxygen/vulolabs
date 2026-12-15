@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -32,8 +32,8 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -168,8 +168,8 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${selectedIds[0]}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${selectedIds[0]}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: { action, ids: selectedIds },
 		}).then(() => {
 			doRefreshTableData({});
@@ -220,13 +220,13 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 		variant: 'transparent',
 		search: {},
 		filters,
-		format: appLocalizer.date_format,
+		format: multivendorxAppLocalizer.date_format,
 		currency: {
-			currencySymbol: appLocalizer.currency_symbol,
-			priceDecimals: appLocalizer.price_decimals,
-			decimalSeparator: appLocalizer.decimal_separator,
-			thousandSeparator: appLocalizer.thousand_separator,
-			currencyPosition: appLocalizer.currency_position,
+			currencySymbol: multivendorxAppLocalizer.currency_symbol,
+			priceDecimals: multivendorxAppLocalizer.price_decimals,
+			decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+			thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+			currencyPosition: multivendorxAppLocalizer.currency_position,
 		},
 	};
 

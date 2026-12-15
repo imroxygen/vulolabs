@@ -11,9 +11,9 @@ import { __ } from '@wordpress/i18n';
 
 /** Sample conversations for the preview: name, product asked about, last message, when, unread replies. */
 const SAMPLE_CONVERSATIONS = [
-	{ name: 'Sophia Williams', product: 'Oak dining table + 1 more', preview: 'Could you share the exact dimensions?', date: __('Today', 'catalogx'), unread: 2 },
-	{ name: 'Michael Johnson', product: 'Linen armchair', preview: 'Bulk pricing starts from 50 units.', date: __('Today', 'catalogx'), unread: 0 },
-	{ name: 'Emily Carter', product: 'Walnut bookshelf', preview: 'Yes, it is in stock and ready to ship.', date: __('Yesterday', 'catalogx'), unread: 1 },
+	{ name: 'Sophia Williams', product: 'Oak dining table + 1 more', preview: 'Could you share the exact dimensions?', date: __('Today', 'woocommerce-catalog-enquiry'), unread: 2 },
+	{ name: 'Michael Johnson', product: 'Linen armchair', preview: 'Bulk pricing starts from 50 units.', date: __('Today', 'woocommerce-catalog-enquiry'), unread: 0 },
+	{ name: 'Emily Carter', product: 'Walnut bookshelf', preview: 'Yes, it is in stock and ready to ship.', date: __('Yesterday', 'woocommerce-catalog-enquiry'), unread: 1 },
 	{ name: 'Daniel Brown', product: 'Rattan pendant lamp', preview: 'Back in stock next week.', date: 'Mon', unread: 0 },
 	{ name: 'Olivia Taylor', product: 'Ceramic vase set', preview: 'I have sent the quotation for 100 units.', date: 'Nov 9', unread: 0 },
 	{ name: 'James Anderson', product: 'Velvet sofa', preview: 'Can you confirm the delivery time?', date: 'Nov 8', unread: 0 },
@@ -21,20 +21,20 @@ const SAMPLE_CONVERSATIONS = [
 
 /** The open sample conversation: the enquiry form, then the replies. */
 const SAMPLE_FORM = [
-	{ label: __('Name', 'catalogx'), value: 'Sophia Williams' },
-	{ label: __('Email', 'catalogx'), value: 'sophia@example.com' },
-	{ label: __('Message', 'catalogx'), value: 'We are furnishing a café. Is the oak table available in a 6-seat size, and do you offer trade prices?' },
+	{ label: __('Name', 'woocommerce-catalog-enquiry'), value: 'Sophia Williams' },
+	{ label: __('Email', 'woocommerce-catalog-enquiry'), value: 'sophia@example.com' },
+	{ label: __('Message', 'woocommerce-catalog-enquiry'), value: 'We are furnishing a café. Is the oak table available in a 6-seat size, and do you offer trade prices?' },
 ];
 
 const SAMPLE_MESSAGES = [
-	{ own: true, author: __('You', 'catalogx'), time: '10:12 AM', text: 'Hi Sophia, yes, the 6-seat version is in stock. For 4 tables or more we offer 12% off.' },
+	{ own: true, author: __('You', 'woocommerce-catalog-enquiry'), time: '10:12 AM', text: 'Hi Sophia, yes, the 6-seat version is in stock. For 4 tables or more we offer 12% off.' },
 	{ own: false, author: 'Sophia Williams', time: '10:40 AM', text: 'That works. Could you share the exact dimensions?' },
 	{ own: false, author: 'Sophia Williams', time: '10:41 AM', text: 'And a quote for 5 tables with the chairs, please.' },
 ];
 
 const SAMPLE_PRODUCTS = [
-	{ name: 'Oak dining table', meta: '$480 × 5', stock: __('In stock', 'catalogx'), stockClass: 'is-good' },
-	{ name: 'Linen dining chair', meta: '$95 × 20', stock: __('On backorder', 'catalogx'), stockClass: 'is-warn' },
+	{ name: 'Oak dining table', meta: '$480 × 5', stock: __('In stock', 'woocommerce-catalog-enquiry'), stockClass: 'is-good' },
+	{ name: 'Linen dining chair', meta: '$95 × 20', stock: __('On backorder', 'woocommerce-catalog-enquiry'), stockClass: 'is-warn' },
 ];
 
 const AVATAR_COLORS = ['#5007aa', '#0e7490', '#b45309', '#15803d', '#be123c', '#4338ca'];
@@ -71,24 +71,24 @@ const EnquiryMessages = () => {
 		<>
 			<NavigatorHeaderComponent
 				headerIcon="enquiry"
-				headerTitle={__('Enquiry Messages', 'catalogx')}
+				headerTitle={__('Enquiry Messages', 'woocommerce-catalog-enquiry')}
 				headerDescription={__(
 					'Every enquiry as a conversation: read what the customer asked, reply, attach files and send a quote.',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
 					<ListGate
 						feature={{
-							title: __('Enquiry Messages', 'catalogx'),
+							title: __('Enquiry Messages', 'woocommerce-catalog-enquiry'),
 							description: __(
 								'Answer every enquiry from one inbox, with files, tags and a quote button, instead of from your email.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							icon: 'enquiry',
 						}}
-						module={{ id: 'enquiry', name: __('Enquiry', 'catalogx') }}
+						module={{ id: 'enquiry', name: __('Enquiry', 'woocommerce-catalog-enquiry') }}
 						sample={<SampleInbox />}
 						isEmpty={false}
 						empty={{ heading: '', description: '', actions: null, note: '' }}
@@ -110,7 +110,7 @@ const SampleInbox = () => (
 		<aside className="cx-inbox-list">
 			<header className="cx-inbox-list-head">
 				<div className="cx-inbox-list-title">
-					<h2>{__('Enquiries', 'catalogx')}</h2>
+					<h2>{__('Enquiries', 'woocommerce-catalog-enquiry')}</h2>
 					<span className="cx-inbox-count">{SAMPLE_CONVERSATIONS.length}</span>
 				</div>
 				<div className="cx-inbox-list-tools">
@@ -125,15 +125,15 @@ const SampleInbox = () => (
 			<div className="cx-inbox-filters">
 				<span className="cx-inbox-search">
 					<i className="adminfont-search" aria-hidden="true" />
-					<input type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'catalogx')} />
+					<input type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'woocommerce-catalog-enquiry')} />
 				</span>
 				<div className="cx-inbox-filter-row">
 					<div className="cx-inbox-tabs">
 						<button type="button" tabIndex={-1} className="is-active">
-							{__('All', 'catalogx')}
+							{__('All', 'woocommerce-catalog-enquiry')}
 						</button>
 						<button type="button" tabIndex={-1}>
-							{__('Unread', 'catalogx')}
+							{__('Unread', 'woocommerce-catalog-enquiry')}
 							<span className="cx-inbox-tab-badge">2</span>
 						</button>
 					</div>
@@ -170,7 +170,7 @@ const SampleInbox = () => (
 				<Avatar name="Sophia Williams" />
 				<div className="cx-inbox-thread-who">
 					<strong>Sophia Williams</strong>
-					<span>{__('Enquiry #1042', 'catalogx')} · sophia@example.com</span>
+					<span>{__('Enquiry #1042', 'woocommerce-catalog-enquiry')} · sophia@example.com</span>
 				</div>
 				<div className="cx-inbox-thread-tools">
 					<span className="cx-inbox-icon-btn">
@@ -181,18 +181,18 @@ const SampleInbox = () => (
 			<div className="cx-inbox-pinned">
 				<i className="adminfont-pushpin" aria-hidden="true" />
 				<span className="cx-inbox-pinned-text">
-					{__('Trade discount: 12% off for 4 tables or more.', 'catalogx')}
+					{__('Trade discount: 12% off for 4 tables or more.', 'woocommerce-catalog-enquiry')}
 				</span>
 			</div>
 			<div className="cx-inbox-messages">
 				<div className="cx-inbox-day">
-					<span>{__('Today', 'catalogx')}</span>
+					<span>{__('Today', 'woocommerce-catalog-enquiry')}</span>
 				</div>
 				<article className="cx-inbox-form-card">
 					<header>
 						<i className="adminfont-enquiry" aria-hidden="true" />
 						<span>
-							<strong>{__('Sophia Williams sent an enquiry', 'catalogx')}</strong>
+							<strong>{__('Sophia Williams sent an enquiry', 'woocommerce-catalog-enquiry')}</strong>
 							<time>09:58 AM</time>
 						</span>
 					</header>
@@ -222,7 +222,7 @@ const SampleInbox = () => (
 			</div>
 			<div className="cx-inbox-composer">
 				<div className="cx-inbox-compose-box">
-					<textarea readOnly tabIndex={-1} rows={1} placeholder={__('Reply to Sophia Williams…', 'catalogx')} />
+					<textarea readOnly tabIndex={-1} rows={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
 					<div className="cx-inbox-compose-bar">
 						<div className="cx-inbox-compose-tools">
 							<span className="cx-inbox-icon-btn">
@@ -233,7 +233,7 @@ const SampleInbox = () => (
 							</span>
 						</div>
 						<span className="cx-inbox-send">
-							{__('Send', 'catalogx')}
+							{__('Send', 'woocommerce-catalog-enquiry')}
 							<i className="adminfont-send" aria-hidden="true" />
 						</span>
 					</div>
@@ -250,12 +250,12 @@ const SampleInbox = () => (
 			<div className="cx-inbox-quote">
 				<span className="cx-inbox-btn is-primary is-block">
 					<i className="adminfont-quote" aria-hidden="true" />
-					{__('Create quote', 'catalogx')}
+					{__('Create quote', 'woocommerce-catalog-enquiry')}
 				</span>
 			</div>
 			<div className="cx-inbox-side-section">
 				<h3>
-					{__('Products', 'catalogx')}
+					{__('Products', 'woocommerce-catalog-enquiry')}
 					<span className="cx-inbox-count">{SAMPLE_PRODUCTS.length}</span>
 				</h3>
 				<ul className="cx-inbox-products">

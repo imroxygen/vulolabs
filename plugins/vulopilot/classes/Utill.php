@@ -453,8 +453,8 @@ class Utill {
 		return $settings[ $key ] ?? $default;
 	}
 
-	public function is_khali_dabba(): bool {
-		return (bool) apply_filters( 'kothay_dabba_vulopilot', false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- deliberate, shared cross-plugin filter name (same kothay_dabba/kothay_dabba_{slug} pair vulocart/Utill.php and both *-pro plugins' check_pro_active() registrations use), not an accidental unprefixed hook.
+	public function vulopilot_is_populated(): bool {
+		return (bool) apply_filters( 'vulopilot_is_data_populated', false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- same `{plugin}_is_data_populated` filter name pattern vulocart/Utill.php and both *-pro plugins' check_pro_active() registrations use.
 	}
 
 	/**

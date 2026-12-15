@@ -66,47 +66,47 @@ const PAGES: {
 }[] = [
 	{
 		id: 'dashboard',
-		name: __('Dashboard', 'notifima'),
+		name: __('Dashboard', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Subscriptions, demand for out-of-stock products and what needs a look.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		tab: 'dashboard',
 		icon: 'module',
 	},
 	{
 		id: 'help-support',
-		name: __('Help & Support', 'notifima'),
+		name: __('Help & Support', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Documentation, troubleshooting and contacting our team.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		tab: 'dashboard&view=help-support',
 		icon: 'customer-support',
 	},
 	{
 		id: 'free-vs-pro',
-		name: __('Free vs Pro', 'notifima'),
-		desc: __('What Notifima Pro adds, feature by feature.', 'notifima'),
+		name: __('Free vs Pro', 'woocommerce-product-stock-alert'),
+		desc: __('What Notifima Pro adds, feature by feature.', 'woocommerce-product-stock-alert'),
 		tab: 'dashboard&view=free-vs-pro',
 		icon: 'pros-and-cons',
 	},
 	{
 		id: 'subscribers-list',
-		name: __('Subscribers', 'notifima'),
+		name: __('Subscribers', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Who is waiting for which product, and whether they were notified.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		tab: 'subscribers-list',
 		icon: 'subscriber',
 	},
 	{
 		id: 'inventory-manager',
-		name: __('Manage Stock', 'notifima'),
+		name: __('Manage Stock', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Stock, prices and backorders for every product in one table.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 		tab: 'inventory-manager',
 		icon: 'store-analytics',

@@ -86,12 +86,14 @@ class QuoteAdd extends \WP_REST_Controller {
                 ? ( false !== $variation_id )
                 : true;
 
-            $is_valid = $product_id && $is_valid_variation;
+            $is_valid = $product_id && $is_valid_variation
+                && Util::is_available()
+                && Util::is_available_for_product( $product_id );
 
             if ( ! $is_valid ) {
                 $errors[] = __(
                     'Error occurred while adding product to Request a Quote list.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 );
             } else {
                 $return = CatalogX()->quotecart->add_quote_item( $postdata );
@@ -100,12 +102,12 @@ class QuoteAdd extends \WP_REST_Controller {
             if ( 'true' === $return ) {
                 $message = __(
                     'Product added to quote list.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 );
             } elseif ( 'exists' === $return ) {
                 $message = __(
                     'Product already in your quote list.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 );
             } else {
                 $message = $errors;

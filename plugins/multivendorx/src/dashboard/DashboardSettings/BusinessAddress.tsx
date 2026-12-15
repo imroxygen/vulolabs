@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -37,7 +37,7 @@ interface LocationData {
 }
 
 const BusinessAddress = () => {
-	const id = appLocalizer?.store_id;
+	const id = multivendorxAppLocalizer?.store_id;
 	const [formData, setFormData] = useState<FormData>({});
 	const [errorMsg, setErrorMsg] = useState<string | null>(null);
 	const [mapConfig, setMapConfig] = useState<{
@@ -47,7 +47,7 @@ const BusinessAddress = () => {
 	const [stateOptions, setStateOptions] = useState<
 		{ label: string; value: string }[]
 	>([]);
-	const settings = appLocalizer.admin_settings;
+	const settings = multivendorxAppLocalizer.admin_settings;
 
 	const [addressData, setAddressData] = useState({
 		location_lat: '',
@@ -126,11 +126,11 @@ const BusinessAddress = () => {
 
 		const loadStoreData = async () => {
 			try {
-				const endpoint = getApiLink(appLocalizer, `stores/${id}`);
+				const endpoint = getApiLink(multivendorxAppLocalizer, `stores/${id}`);
 
 				const res = await axios.get(endpoint, {
 					headers: {
-						'X-WP-Nonce': appLocalizer.nonce,
+						'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					},
 				});
 
@@ -239,8 +239,8 @@ const BusinessAddress = () => {
 	const fetchStatesByCountry = (countryCode: string) => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `states/${countryCode}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `states/${countryCode}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => {
 			setStateOptions(res.data || []);
 		});
@@ -259,8 +259,8 @@ const BusinessAddress = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: formattedData,
 		})
 			.then((res) => {
@@ -355,7 +355,7 @@ const BusinessAddress = () => {
 				>
 					<SelectInput
 						value={formData.country}
-						options={appLocalizer.country_list || []}
+						options={multivendorxAppLocalizer.country_list || []}
 						onChange={(value) =>
 							handleAddressChange('country', value)
 						}

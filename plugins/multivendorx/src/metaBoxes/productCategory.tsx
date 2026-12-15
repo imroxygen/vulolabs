@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { applyFilters, addFilter } from '@wordpress/hooks';
 import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
@@ -13,7 +13,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 	const [selectedChild, setSelectedChild] = useState(null);
 
 	const isPyramidEnabled =
-		appLocalizer.admin_settings['product-preferences']
+		multivendorxAppLocalizer.admin_settings['product-preferences']
 			?.category_selection_method === 'yes';
 	const wrapperRef = useRef(null);
 
@@ -172,8 +172,8 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products/categories`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/categories`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					per_page: 100,
 				},
@@ -297,7 +297,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 				'multivendorx'
 			)}
 		>
-			{appLocalizer.admin_settings['product-preferences']
+			{multivendorxAppLocalizer.admin_settings['product-preferences']
 				?.category_selection_method === 'yes' ? (
 				<>
 					<div className="category-breadcrumb-wrapper">

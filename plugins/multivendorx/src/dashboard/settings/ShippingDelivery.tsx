@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { getApiLink } from '@zyra/core';
@@ -60,13 +60,13 @@ const ShippingDelivery = () => {
 	const [formData, setFormData] = useState<FormData>({});
 
 	useEffect(() => {
-		if (!appLocalizer.store_id) {
+		if (!multivendorxAppLocalizer.store_id) {
 			return;
 		}
 
 		axios
-			.get(getApiLink(appLocalizer, `stores/${appLocalizer.store_id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `stores/${multivendorxAppLocalizer.store_id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				const data = res.data || {};
@@ -95,7 +95,7 @@ const ShippingDelivery = () => {
 
 				setFormData((prev) => ({ ...prev, ...data }));
 			});
-	}, [appLocalizer.store_id]);
+	}, [multivendorxAppLocalizer.store_id]);
 
 	const handleChange = (key: string, value: string) => {
 		const updated = { ...formData, [key]: value };
@@ -117,8 +117,8 @@ const ShippingDelivery = () => {
 	const autoSave = (updatedData: Record<string, unknown>) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${appLocalizer.store_id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${multivendorxAppLocalizer.store_id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {
@@ -131,14 +131,14 @@ const ShippingDelivery = () => {
 			}
 		});
 	};
-	const selectedMethodExists = appLocalizer.shipping_methods.some(
+	const selectedMethodExists = multivendorxAppLocalizer.shipping_methods.some(
 		(method) => method.value === formData.shipping_options
 	);
 	return (
 		<>
 			{/* Only show ChoiceToggle if shipping_methods has options */}
-			{appLocalizer.shipping_methods &&
-			appLocalizer.shipping_methods.length > 0 ? (
+			{multivendorxAppLocalizer.shipping_methods &&
+			multivendorxAppLocalizer.shipping_methods.length > 0 ? (
 				<ContainerComponent>
 					<ColumnComponent>
 						<>
@@ -160,7 +160,7 @@ const ShippingDelivery = () => {
 								)}
 							>
 								<ToggleInput
-									options={appLocalizer.shipping_methods}
+									options={multivendorxAppLocalizer.shipping_methods}
 									value={formData.shipping_options || ''}
 									onChange={(value: string) =>
 										handleToggleChange(
@@ -197,7 +197,7 @@ const ShippingDelivery = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Default Shipping Price (${appLocalizer.currency_symbol})`,
+												`Default Shipping Price (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="multivendorx_shipping_type_price"
@@ -226,7 +226,7 @@ const ShippingDelivery = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Per Product Additional Price (${appLocalizer.currency_symbol})`,
+												`Per Product Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="multivendorx_additional_product"
@@ -255,7 +255,7 @@ const ShippingDelivery = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Per Qty Additional Price (${appLocalizer.currency_symbol})`,
+												`Per Qty Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="multivendorx_additional_qty"
@@ -284,7 +284,7 @@ const ShippingDelivery = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Free Shipping Minimum Order Amount (${appLocalizer.currency_symbol})`,
+												`Free Shipping Minimum Order Amount (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="free_shipping_amount"
@@ -316,7 +316,7 @@ const ShippingDelivery = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Local Pickup Cost (${appLocalizer.currency_symbol})`,
+												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol})`,
 												'multivendorx'
 											)}
 											htmlFor="local_pickup_cost"
@@ -379,7 +379,7 @@ const ShippingDelivery = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Default Cost (${appLocalizer.currency_symbol}) *`,
+												`Default Cost (${multivendorxAppLocalizer.currency_symbol}) *`,
 												'multivendorx'
 											)}
 											htmlFor="distance_default_cost"
@@ -484,7 +484,7 @@ const ShippingDelivery = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Local Pickup Cost (${appLocalizer.currency_symbol}) (Optional)`,
+												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol}) (Optional)`,
 												'multivendorx'
 											)}
 											htmlFor="distance_local_pickup_cost"
@@ -553,11 +553,11 @@ const ShippingDelivery = () => {
 															key: 'cost',
 															type: 'number',
 															label: __(
-																`Cost (${appLocalizer.currency_symbol})`,
+																`Cost (${multivendorxAppLocalizer.currency_symbol})`,
 																'multivendorx'
 															),
 															placeholder: __(
-																`Cost ${appLocalizer.currency_symbol}`,
+																`Cost ${multivendorxAppLocalizer.currency_symbol}`,
 																'multivendorx'
 															),
 															step: '0.01',

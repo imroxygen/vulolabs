@@ -223,7 +223,7 @@ class ProductTypes extends \WP_REST_Controller {
      * @return string[]
      */
     public static function locked_types(): array {
-        if ( VuloCart()->util->is_khali_dabba() ) {
+        if ( VuloCart()->util->vulocart_is_populated() ) {
             return array();
         }
 

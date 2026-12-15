@@ -77,12 +77,12 @@ class Settings extends \WP_REST_Controller {
 
             return array(
                 'type'    => 'success',
-                'message' => __( 'Settings Saved', 'notifima' ),
+                'message' => __( 'Settings Saved', 'woocommerce-product-stock-alert' ),
             );
         } catch ( \Exception $e ) {
 			return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'notifima' ),
+                __( 'Unexpected server error', 'woocommerce-product-stock-alert' ),
                 array( 'status' => 500 )
             );
         }

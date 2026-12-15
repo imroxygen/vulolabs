@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 5.1.2
+Stable tag: 5.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -301,6 +301,9 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 15. Store-admin-list.
 
 == Changelog ==
+
+= 5.1.3 - 2026-12-14 =
+* Updated   - Prefixed internal JavaScript global and WordPress filter/hook names to avoid naming collisions with other plugins.
 
 = 5.1.2 - 2026-12-09 =
 * Added     - Compatibility of WordPress 7.2.

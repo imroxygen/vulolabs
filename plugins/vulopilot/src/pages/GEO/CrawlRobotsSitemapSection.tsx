@@ -778,7 +778,7 @@ const CrawlRobotsSitemapSection = () => {
 			</ContainerComponent>
 
 			<PopupComponent open={isProPopupOpen} onClose={closeProPopup} width={31.25} height="auto" position="lightbox">
-				{vulopilotAppLocalizer.khali_dabba ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
 			</PopupComponent>
 			<PopupComponent
 				open={isRobotsTxtProPopupOpen}
@@ -787,7 +787,7 @@ const CrawlRobotsSitemapSection = () => {
 				height="auto"
 
 			>
-				{vulopilotAppLocalizer.khali_dabba ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
 			</PopupComponent>
 			<PopupComponent
 				open={isSitemapProPopupOpen}
@@ -796,7 +796,7 @@ const CrawlRobotsSitemapSection = () => {
 				height="auto"
 
 			>
-				{vulopilotAppLocalizer.khali_dabba ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
 			</PopupComponent>
 
 			{blockedPagesViewPopup}

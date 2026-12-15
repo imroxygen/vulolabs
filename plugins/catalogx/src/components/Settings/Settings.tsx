@@ -8,7 +8,7 @@ interface SettingsProps {
 
 /** Settings screen. The tabs are the `*.ts` files in this folder (collected by services/templateService.ts). */
 const Settings: React.FC<SettingsProps> = () => (
-	<SettingsNavigator type="settings" title={__('Settings', 'catalogx')} />
+	<SettingsNavigator type="settings" title={__('Settings', 'woocommerce-catalog-enquiry')} />
 );
 
 export default Settings;

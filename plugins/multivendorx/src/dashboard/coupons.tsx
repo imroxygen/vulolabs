@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
@@ -79,10 +79,10 @@ const AllCoupon: React.FC = () => {
 
 		axios
 			.delete(
-				`${appLocalizer.apiUrl}/wc/v3/coupons/${selectedCoupon.id}`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons/${selectedCoupon.id}`,
 				{
 					headers: {
-						'X-WP-Nonce': appLocalizer.nonce,
+						'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					},
 					params: {
 						force: true,
@@ -173,8 +173,8 @@ const AllCoupon: React.FC = () => {
 
 	const handleEditCoupon = (couponId: number) => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/coupons/${couponId}`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons/${couponId}`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				const coupon = res.data;
@@ -242,19 +242,19 @@ const AllCoupon: React.FC = () => {
 			meta_data: [
 				{
 					key: 'multivendorx_store_id',
-					value: appLocalizer.store_id,
+					value: multivendorxAppLocalizer.store_id,
 				},
 			],
 		};
 
 		const request = formData.id
 			? axios.post(
-				`${appLocalizer.apiUrl}/wc/v3/coupons/${formData.id}`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons/${formData.id}`,
 				payload,
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
-			: axios.post(`${appLocalizer.apiUrl}/wc/v3/coupons`, payload, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			: axios.post(`${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons`, payload, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			});
 
 		request
@@ -566,13 +566,13 @@ const AllCoupon: React.FC = () => {
 		const requests = Object.keys(COUPON_STATUS_MAP).map((status) => {
 			const params = {
 				meta_key: 'multivendorx_store_id',
-				value: appLocalizer.store_id,
+				value: multivendorxAppLocalizer.store_id,
 				status: status === 'all' ? 'any' : status,
 			};
 
 			return axios
-				.get(`${appLocalizer.apiUrl}/wc/v3/coupons`, {
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons`, {
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params,
 				})
 				.then((res) => {
@@ -616,12 +616,12 @@ const AllCoupon: React.FC = () => {
 		if (action === 'delete') {
 			axios
 				.post(
-					`${appLocalizer.apiUrl}/wc/v3/coupons/batch`,
+					`${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons/batch`,
 					{
 						delete: selectedIds,
 					},
 					{
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					}
 				)
 				.then(() => {
@@ -742,8 +742,8 @@ const AllCoupon: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/coupons`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					per_page: query.per_page || 10,
@@ -761,7 +761,7 @@ const AllCoupon: React.FC = () => {
 						: undefined,
 					discount_type: query.filter?.couponType,
 					meta_key: 'multivendorx_store_id',
-					value: appLocalizer.store_id,
+					value: multivendorxAppLocalizer.store_id,
 				},
 			})
 			.then((response) => {
@@ -967,13 +967,13 @@ const AllCoupon: React.FC = () => {
 				onBulkActionApply={(action: string, selectedIds: []) => {
 					handleBulkAction(action, selectedIds);
 				}}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 		</>

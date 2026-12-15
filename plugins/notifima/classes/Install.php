@@ -321,7 +321,7 @@ class Install {
         $fields[] = array(
             'type'    => 'hidden',
             'key'     => 'product_id',
-            'label'   => __( 'Product', 'notifima' ),
+            'label'   => __( 'Product', 'woocommerce-product-stock-alert' ),
             'default' => '{query:product_id}',
         );
 
@@ -336,7 +336,7 @@ class Install {
             )
         );
 
-        $form_id = (int) VuloForm()->forms->create( __( 'Subscription form', 'notifima' ), $schema, 'published' );
+        $form_id = (int) VuloForm()->forms->create( __( 'Subscription form', 'woocommerce-product-stock-alert' ), $schema, 'published' );
 
         if ( $form_id ) {
             $settings['vuloform_subscription_form_id'] = $form_id;

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { addFilter } from '@wordpress/hooks';
 import { useRef, useState, useEffect } from 'react';
 import { useOutsideClick } from '@zyra/core';
@@ -156,7 +156,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 									name="status"
 									wrapperClass="fit-content"
 									options={[
-										...(appLocalizer.current_user?.allcaps
+										...(multivendorxAppLocalizer.current_user?.allcaps
 											?.publish_products
 											? [
 													{

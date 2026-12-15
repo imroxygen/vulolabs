@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -40,8 +40,8 @@ const PendingStores: React.FC<object> = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${storeId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${storeId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: { status: statusValue, approval_queue: true },
 		})
 			.then(() => {
@@ -59,8 +59,8 @@ const PendingStores: React.FC<object> = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${rejectStoreId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${rejectStoreId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				status: 'rejected',
 				reject_note: rejectReason || '', // allow empty reason
@@ -127,8 +127,8 @@ const PendingStores: React.FC<object> = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -205,7 +205,7 @@ const PendingStores: React.FC<object> = () => {
 							placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor'),
 						}}
 						filters={filters}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						rows={sampleRowsData.map(toInfoRow)}
 						totalRows={sampleRowsData.length}
 					/>
@@ -254,7 +254,7 @@ const PendingStores: React.FC<object> = () => {
 						placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor'),
 					}}
 					filters={filters}
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 				/>
 			</ListGate>
 

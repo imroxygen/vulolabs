@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import { __, sprintf } from '@wordpress/i18n';
 
 export default {
@@ -50,7 +50,7 @@ export default {
 			),
 			size: 25,
 			label: __("'My Course' menu position", 'moowoodle'),
-			options: Object.entries(appLocalizer.account_menu).map(
+			options: Object.entries(moowoodleAppLocalizer.account_menu).map(
 				([, label], index) => {
 					return {
 						key: index,
@@ -140,7 +140,7 @@ export default {
 					'If enabled, default WordPress new user registration emails will be disabled for both admin and user. <br>You can personalize the content of the MooWoodle New User email from <a href="%s" target="_blank" rel="noreferrer">here.</a>',
 					'moowoodle'
 				),
-				appLocalizer.wc_email_url
+				moowoodleAppLocalizer.wc_email_url
 			),
 			label: __('Disable new user registration email', 'moowoodle'),
 			options: [

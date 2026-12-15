@@ -44,36 +44,36 @@ class Subscriber {
         register_post_status(
             'woo_mailsent',
             array(
-				'label'                     => _x( 'Mail Sent', 'woostockalert', 'notifima' ),
+				'label'                     => _x( 'Mail Sent', 'woostockalert', 'woocommerce-product-stock-alert' ),
 				'public'                    => true,
 				'exclude_from_search'       => true,
 				'show_in_admin_all_list'    => true,
 				'show_in_admin_status_list' => true, /* translators: %s: count */
-				'label_count'               => _n_noop( 'Mail Sent <span class="count">( %s )</span>', 'Mail Sent <span class="count">( %s )</span>', 'notifima' ),
+				'label_count'               => _n_noop( 'Mail Sent <span class="count">( %s )</span>', 'Mail Sent <span class="count">( %s )</span>', 'woocommerce-product-stock-alert' ),
 			)
         );
 
         register_post_status(
             'woo_subscribed',
             array(
-				'label'                     => _x( 'Subscribed', 'woostockalert', 'notifima' ),
+				'label'                     => _x( 'Subscribed', 'woostockalert', 'woocommerce-product-stock-alert' ),
 				'public'                    => true,
 				'exclude_from_search'       => true,
 				'show_in_admin_all_list'    => true,
 				'show_in_admin_status_list' => true, /* translators: %s: count */
-				'label_count'               => _n_noop( 'Subscribed <span class="count">( %s )</span>', 'Subscribed <span class="count">( %s )</span>', 'notifima' ),
+				'label_count'               => _n_noop( 'Subscribed <span class="count">( %s )</span>', 'Subscribed <span class="count">( %s )</span>', 'woocommerce-product-stock-alert' ),
 			)
         );
 
         register_post_status(
             'woo_unsubscribed',
             array(
-				'label'                     => _x( 'Unsubscribed', 'woostockalert', 'notifima' ),
+				'label'                     => _x( 'Unsubscribed', 'woostockalert', 'woocommerce-product-stock-alert' ),
 				'public'                    => true,
 				'exclude_from_search'       => true,
 				'show_in_admin_all_list'    => true,
 				'show_in_admin_status_list' => true, /* translators: %s: count */
-				'label_count'               => _n_noop( 'Unsubscribed <span class="count">( %s )</span>', 'Unsubscribed <span class="count">( %s )</span>', 'notifima' ),
+				'label_count'               => _n_noop( 'Unsubscribed <span class="count">( %s )</span>', 'Unsubscribed <span class="count">( %s )</span>', 'woocommerce-product-stock-alert' ),
 			)
         );
     }
@@ -603,7 +603,7 @@ class Subscriber {
 
         $schedules['notifima_retry'] = array(
             'interval' => $intervals[ $retry_interval ] ?? HOUR_IN_SECONDS,
-            'display'  => __( 'Notifima Retry Interval', 'notifima' ),
+            'display'  => __( 'Notifima Retry Interval', 'woocommerce-product-stock-alert' ),
         );
 
         return $schedules;

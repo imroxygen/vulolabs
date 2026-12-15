@@ -1,14 +1,14 @@
 # Copyright (c) 2026 VuloLabs Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: VuloMail 1.0.3\n"
+"Project-Id-Version: VuloMail 1.0.5\n"
 "Report-Msgid-Bugs-To: https://vulolabs.com/contact/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T12:43:46+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:42:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vulomail\n"
@@ -16,6 +16,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: vulomail.php
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "VuloMail"
 msgstr ""
 
@@ -40,33 +41,46 @@ msgid "https://vulolabs.com/"
 msgstr ""
 
 #: classes/Admin.php:51
+#: release/vulomail/classes/Admin.php:51
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Dashboard"
 msgstr ""
 
 #: classes/Admin.php:55
+#: release/vulomail/classes/Admin.php:55
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "SMS Alerts"
 msgstr ""
 
 #: classes/Admin.php:59
+#: release/vulomail/classes/Admin.php:59
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Email Templates"
 msgstr ""
 
 #: classes/Admin.php:63
+#: release/vulomail/classes/Admin.php:63
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Logs"
 msgstr ""
 
 #: classes/Admin.php:67
 #: classes/Admin.php:132
+#: release/vulomail/classes/Admin.php:67
+#: release/vulomail/classes/Admin.php:132
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Settings"
 msgstr ""
 
 #: classes/Connections/ConnectionRepository.php:97
+#: release/vulomail/classes/Connections/ConnectionRepository.php:97
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Provider"
 msgstr ""
 
@@ -76,110 +90,142 @@ msgstr ""
 #: classes/Rest/Connections.php:162
 #: classes/Rest/Tools.php:104
 #: classes/Rest/Tools.php:164
+#: release/vulomail/classes/Connections/ConnectionRepository.php:163
+#: release/vulomail/classes/Connections/GoogleOAuth.php:134
+#: release/vulomail/classes/Connections/GoogleOAuth.php:218
+#: release/vulomail/classes/Rest/Connections.php:162
+#: release/vulomail/classes/Rest/Tools.php:104
+#: release/vulomail/classes/Rest/Tools.php:164
 msgid "That connection no longer exists."
 msgstr ""
 
 #: classes/Connections/ConnectionRepository.php:173
+#: release/vulomail/classes/Connections/ConnectionRepository.php:173
 msgid "Unknown provider."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:140
+#: release/vulomail/classes/Connections/GoogleOAuth.php:140
 msgid "This connection uses an app password. Choose a \"Sign in with Google\" method, save, then sign in."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:146
+#: release/vulomail/classes/Connections/GoogleOAuth.php:146
 msgid "Enter your Google Client ID and Client Secret, save, then sign in."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:203
+#: release/vulomail/classes/Connections/GoogleOAuth.php:203
 msgid "That sign-in link has expired. Open the Gmail connection and click \"Sign in with Google\" again."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:210
+#: release/vulomail/classes/Connections/GoogleOAuth.php:210
 msgid "Google sign-in was cancelled, so the Gmail connection was not changed."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:211
+#: release/vulomail/classes/Connections/GoogleOAuth.php:211
 msgid "Google did not complete the sign-in. Please try again."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:240
+#: release/vulomail/classes/Connections/GoogleOAuth.php:240
 msgid "VuloMail needs permission to send email for you. Sign in again and leave \"Send email on your behalf\" ticked."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:244
+#: release/vulomail/classes/Connections/GoogleOAuth.php:244
 msgid "Google did not grant lasting access. Remove VuloMail under \"Third-party apps\" in your Google account, then sign in again."
 msgstr ""
 
 #. translators: %s: Gmail address.
 #: classes/Connections/GoogleOAuth.php:268
+#: release/vulomail/classes/Connections/GoogleOAuth.php:268
 #, php-format
 msgid "Connected to Google as %s."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:269
+#: release/vulomail/classes/Connections/GoogleOAuth.php:269
 msgid "Connected to Google."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:284
+#: release/vulomail/classes/Connections/GoogleOAuth.php:284
 msgid "This Gmail connection is not signed in. Open it and click \"Sign in with Google\"."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:361
+#: release/vulomail/classes/Connections/GoogleOAuth.php:361
 msgid "Google no longer accepts this connection's sign-in: access was removed, the password changed, or it expired. Open the Gmail connection and click \"Sign in with Google\" again."
 msgstr ""
 
 #: classes/Connections/GoogleOAuth.php:363
+#: release/vulomail/classes/Connections/GoogleOAuth.php:363
 msgid "Google did not accept the Client ID or Client Secret. Check them in the Gmail connection."
 msgstr ""
 
 #. translators: %s: error text from Google.
 #: classes/Connections/GoogleOAuth.php:367
+#: release/vulomail/classes/Connections/GoogleOAuth.php:367
 #, php-format
 msgid "Google refused the sign-in: %s"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:62
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:62
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Diagnostics"
 msgstr ""
 
 #. translators: %s: check id.
 #: classes/Diagnostics/Diagnostics.php:65
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:65
 #, php-format
 msgid "The \"%s\" check could not run on this server."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:66
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:66
 msgid "This does not affect delivery. If it keeps happening, check the PHP error log for the cause."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:146
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:146
 msgid "Add a connection"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:155
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:155
 msgid "Email routing"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:163
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:163
 msgid "Email routing is switched off. WordPress sends email with its default mailer."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:164
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:164
 msgid "To deliver email through your own provider, switch on \"Send email through VuloMail\" under Settings → Email."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:165
 #: classes/Diagnostics/Diagnostics.php:390
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:165
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:390
 msgid "Open email settings"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:174
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:174
 msgid "No working email connection is set as primary. WordPress sends email with its default mailer, which many hosts restrict."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:175
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:175
 msgid "Add a connection for your email provider (or any SMTP account), complete its fields, and choose it as the primary email connection."
 msgstr ""
 
@@ -187,352 +233,433 @@ msgstr ""
 #. translators: %s: connection names in failover order.
 #: classes/Diagnostics/Diagnostics.php:188
 #: classes/Diagnostics/Diagnostics.php:194
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:188
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:194
 #, php-format
 msgid "Email is sent through %s."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:189
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:189
 msgid "Optional: add a second connection and set it as backup, so email keeps going out if the primary one fails."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:203
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:203
 msgid "Sender address"
 msgstr ""
 
 #. translators: %s: email address.
 #: classes/Diagnostics/Diagnostics.php:212
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:212
 #, php-format
 msgid "No sender address is set, so email is sent from %s. Most providers only accept a sender you have verified with them."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:213
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:213
 msgid "Enter a sender email under Settings → Email. Use an address on your own domain that your email provider has verified."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:214
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:214
 msgid "Set the sender"
 msgstr ""
 
 #. translators: %s: email address.
 #: classes/Diagnostics/Diagnostics.php:219
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:219
 #, php-format
 msgid "Email is sent from %s."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:228
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:228
 msgid "Sender domain DNS"
 msgstr ""
 
 #. translators: %s: domain name.
 #: classes/Diagnostics/Diagnostics.php:266
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:266
 #, php-format
 msgid "The DNS records for %s could not be looked up from this server, so SPF and DMARC were not checked."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:267
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:267
 msgid "This is a limit of the server, not a delivery problem. Check the domain with any online SPF/DMARC lookup tool instead."
 msgstr ""
 
 #. translators: %s: domain name.
 #: classes/Diagnostics/Diagnostics.php:273
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:273
 #, php-format
 msgid "%s publishes SPF and DMARC records. DKIM is set up with your email provider and can't be checked from here."
 msgstr ""
 
 #. translators: %s: domain name.
 #: classes/Diagnostics/Diagnostics.php:280
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:280
 #, php-format
 msgid "SPF: add a TXT record on %s that starts with \"v=spf1\" and includes your email provider (the provider's setup guide gives the exact value)."
 msgstr ""
 
 #. translators: %s: DNS host name.
 #: classes/Diagnostics/Diagnostics.php:285
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:285
 #, php-format
 msgid "DMARC: add a TXT record on %s, for example \"v=DMARC1; p=none;\"."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:288
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:288
 msgid "Records are added where the domain's DNS is managed (your registrar or host). Changes can take a few hours to show here."
 msgstr ""
 
 #. translators: 1: domain name, 2: missing record types.
 #: classes/Diagnostics/Diagnostics.php:295
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:295
 #, php-format
 msgid "%1$s has no %2$s record. Mailbox providers such as Gmail and Yahoo may reject or junk email from it."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:338
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:338
 msgid "wp_mail() delivery"
 msgstr ""
 
 #. translators: %s: plugin name or file path.
 #: classes/Diagnostics/Diagnostics.php:352
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:352
 #, php-format
 msgid "%s replaces WordPress's wp_mail() function with its own, so email does not pass through VuloMail at all."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:353
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:353
 msgid "Deactivate that plugin, or switch off its email sending feature, then reload this page."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:354
 #: classes/Diagnostics/Diagnostics.php:745
 #: classes/Diagnostics/Diagnostics.php:867
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:354
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:745
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:867
 msgid "Open Plugins"
 msgstr ""
 
 #. translators: 1: connection name, 2: plugin names.
 #: classes/Diagnostics/Diagnostics.php:369
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:369
 #, php-format
 msgid "wp_mail() is handled by VuloMail and sent through %1$s. %2$s also hooks in ahead of VuloMail (the pre_wp_mail filter) and can send or stop a message first."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:370
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:370
 msgid "Nothing to do if that plugin only watches email. If messages are missing from the VuloMail log, switch off that plugin's own email sending."
 msgstr ""
 
 #. translators: 1: connection name, 2: provider name.
 #: classes/Diagnostics/Diagnostics.php:379
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:379
 #, php-format
 msgid "wp_mail() is handled by VuloMail: email is sent through %1$s (%2$s)."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:385
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:385
 msgid "No working email connection is set as primary, so VuloMail is not delivering email."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:386
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:386
 msgid "Email routing is switched off, so VuloMail is not delivering email."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:388
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:388
 msgid "Add an email connection (SMTP or a provider API) and set it as primary. VuloMail then sends email itself and no longer depends on the server's own mail setup."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:389
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:389
 msgid "Switch on \"Send email through VuloMail\" under Settings → Email, and make sure an email connection is set as primary."
 msgstr ""
 
 #. translators: %s: plugin names.
 #: classes/Diagnostics/Diagnostics.php:398
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:398
 #, php-format
 msgid "%s hooks into wp_mail() (the pre_wp_mail filter) and may be sending email itself."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:399
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:399
 msgid "Send a test email with \"Live routing\" to see whether email goes out. Keep only one plugin in charge of delivery."
 msgstr ""
 
 #. translators: %s: plugin names.
 #: classes/Diagnostics/Diagnostics.php:412
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:412
 #, php-format
 msgid "wp_mail() uses WordPress's built-in mailer, which %s reconfigures (the phpmailer_init hook). VuloMail can't tell where that sends email."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:413
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:413
 msgid "Send a test email with \"Live routing\" to see whether email goes out."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:421
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:421
 msgid "wp_mail() falls back to PHP's mail(), which is disabled on this server — nothing from this site is being sent."
 msgstr ""
 
 #. translators: %s: path of the missing mail program.
 #: classes/Diagnostics/Diagnostics.php:430
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:430
 #, php-format
 msgid "wp_mail() falls back to PHP's mail(), but this server has no mail program to hand messages to (%s was not found) — nothing from this site is being sent."
 msgstr ""
 
 #. translators: %s: how PHP mail() hands messages on, e.g. a sendmail path.
 #: classes/Diagnostics/Diagnostics.php:441
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:441
 #, php-format
 msgid "wp_mail() falls back to PHP's mail() (%s), which is not authenticated — email sent this way is often rejected or marked spam, and many hosts limit or block it."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:602
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:602
 msgid "WordPress's built-in mailer"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:616
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:616
 msgid "Recent email delivery"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:617
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:617
 msgid "Use \"Send a test email\" on this page and check that it reaches the inbox."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:624
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:624
 msgid "The delivery log is switched off, so there is no record of whether recent email went out."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:625
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:625
 msgid "Switch on the delivery log under Settings → Logging & Privacy to have this checked from now on."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:626
 #: classes/Diagnostics/Diagnostics.php:878
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:626
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:878
 msgid "Open logging settings"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:633
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:633
 msgid "No email has been logged yet, so nothing confirms that email is going out."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:640
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:640
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "View logs"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:641
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:641
 msgid "Open Logs to see the full error for each attempt. The usual causes are a wrong password or API key, a sender address the provider has not verified, or a host that blocks the SMTP port. Correct the connection, then send a test email."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:644
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:644
 msgid "No error message was recorded."
 msgstr ""
 
 #. translators: 1: number of emails, 2: time span such as "5 mins", 3: error message.
 #: classes/Diagnostics/Diagnostics.php:652
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:652
 #, php-format
 msgid "The last %1$d emails all failed — nothing is going out. Latest error, %2$s ago: %3$s"
 msgstr ""
 
 #. translators: 1: time span such as "5 mins", 2: error message, 3: failed count, 4: number of emails checked.
 #: classes/Diagnostics/Diagnostics.php:663
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:663
 #, php-format
 msgid "The most recent email failed %1$s ago: %2$s (%3$d of the last %4$d failed)."
 msgstr ""
 
 #. translators: 1: provider name, 2: time span such as "5 mins", 3: failed count, 4: number of emails checked.
 #: classes/Diagnostics/Diagnostics.php:675
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:675
 #, php-format
 msgid "The last email was accepted by %1$s %2$s ago, but %3$d of the last %4$d failed."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:676
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:676
 msgid "Open Logs and filter by \"Failed\" to see which messages did not go out and why."
 msgstr ""
 
 #. translators: 1: provider name, 2: time span such as "5 mins".
 #: classes/Diagnostics/Diagnostics.php:683
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:683
 #, php-format
 msgid "The last email was accepted by %1$s %2$s ago. It is the only one logged so far."
 msgstr ""
 
 #. translators: 1: provider name, 2: time span such as "5 mins", 3: number of emails checked.
 #: classes/Diagnostics/Diagnostics.php:687
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:687
 #, php-format
 msgid "The last email was accepted by %1$s %2$s ago, and none of the last %3$d failed."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:723
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:723
 msgid "Other email plugins"
 msgstr ""
 
 #. translators: %s: plugin names.
 #: classes/Diagnostics/Diagnostics.php:743
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:743
 #, php-format
 msgid "Also active: %s. Two email delivery plugins compete for the same messages, so some may be sent by the other plugin or sent twice."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:744
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:744
 msgid "Keep one plugin in charge of email. Deactivate the other one under Plugins, or switch off \"Send email through VuloMail\" if you prefer to keep it."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:749
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:749
 msgid "No other email delivery plugin detected."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:758
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:758
 msgid "SMS routing"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:766
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:766
 msgid "SMS sending is switched off, so no text messages are sent."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:767
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:767
 msgid "Only needed if you want text messages: switch on \"Send SMS through VuloMail\" under Settings → SMS."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:768
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:768
 msgid "Open SMS settings"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:777
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:777
 msgid "No working SMS connection is set as primary, so no text messages are sent."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:778
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:778
 msgid "Only needed if you want text messages: add a connection for your SMS gateway and choose it as the primary SMS connection."
 msgstr ""
 
 #. translators: %s: connection names in failover order.
 #: classes/Diagnostics/Diagnostics.php:784
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:784
 #, php-format
 msgid "SMS is sent through %s."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:810
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:810
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connections"
 msgstr ""
 
 #. translators: %s: connection names.
 #: classes/Diagnostics/Diagnostics.php:813
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:813
 #, php-format
 msgid "Incomplete: %s. A required field is empty, or its saved credential can no longer be read (this happens when the site's security salts change) — nothing is sent through it until fixed."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:814
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:814
 msgid "Edit each connection listed, fill in the empty fields and re-enter its password or API key, then save and send a test."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:815
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:815
 msgid "Open connections"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:825
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:825
 msgid "Server"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:832
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:832
 msgid "The PHP OpenSSL extension is missing. Encrypted SMTP and provider API requests need it, and saved credentials can't be encrypted without it."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:833
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:833
 msgid "Ask your host to enable the PHP \"openssl\" extension. It is a standard extension that hosts can switch on from their control panel."
 msgstr ""
 
 #. translators: 1: PHP version, 2: WordPress version.
 #: classes/Diagnostics/Diagnostics.php:842
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:842
 #, php-format
 msgid "PHP %1$s, WordPress %2$s, OpenSSL available."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:854
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:854
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivery log"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:865
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:865
 msgid "The log table is missing from the database, so nothing can be logged. Messages are still sent."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:866
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:866
 msgid "Deactivate VuloMail and activate it again under Plugins to create the table. Your connections and settings are kept."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:876
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:876
 msgid "Logging is switched off. Messages are still sent, but failures leave no record."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:877
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:877
 msgid "Switch on \"Keep a log of sent and failed messages\" under Settings → Logging & Privacy to be able to trace a missing message."
 msgstr ""
 
 #. translators: %d: number of days.
 #: classes/Diagnostics/Diagnostics.php:890
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:890
 #, php-format
 msgid "Logging is on. Entries are deleted after %d day."
 msgid_plural "Logging is on. Entries are deleted after %d days."
@@ -540,89 +667,111 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: classes/Diagnostics/Diagnostics.php:891
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:891
 msgid "Logging is on. Entries are kept until you delete them."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:907
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:907
 msgid "Scheduled tasks"
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:909
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:909
 msgid "WP-Cron is disabled in wp-config.php (DISABLE_WP_CRON). Old log entries are only cleaned up if something else runs wp-cron.php."
 msgstr ""
 
 #: classes/Diagnostics/Diagnostics.php:910
+#: release/vulomail/classes/Diagnostics/Diagnostics.php:910
 msgid "Nothing to do if your host already runs wp-cron.php on a schedule, which is the usual reason for this setting. If it does not, ask the host to add a cron job for it."
 msgstr ""
 
 #: classes/Email/AbstractApiMailer.php:81
+#: release/vulomail/classes/Email/AbstractApiMailer.php:81
 msgid "The attachments are too large to send through this provider."
 msgstr ""
 
 #. translators: 1: HTTP status code, 2: provider error message.
 #: classes/Email/AbstractApiMailer.php:115
+#: release/vulomail/classes/Email/AbstractApiMailer.php:115
 #, php-format
 msgid "The provider rejected the message (HTTP %1$d): %2$s"
 msgstr ""
 
 #: classes/Email/Dispatcher.php:113
+#: release/vulomail/classes/Email/Dispatcher.php:113
 msgid "No email connection is configured."
 msgstr ""
 
 #: classes/Email/Dispatcher.php:166
+#: release/vulomail/classes/Email/Dispatcher.php:166
 msgid "This connection uses a provider that is no longer available."
 msgstr ""
 
 #: classes/Email/Dispatcher.php:168
+#: release/vulomail/classes/Email/Dispatcher.php:168
 msgid "The message has no valid recipient."
 msgstr ""
 
 #: classes/Email/Dispatcher.php:174
+#: release/vulomail/classes/Email/Dispatcher.php:174
 msgid "The email provider adapter failed unexpectedly."
 msgstr ""
 
 #: classes/Email/Mailers/AmazonSesSmtp.php:49
+#: release/vulomail/classes/Email/Mailers/AmazonSesSmtp.php:49
 msgid "Amazon SES"
 msgstr ""
 
 #: classes/Email/Mailers/AmazonSesSmtp.php:50
+#: release/vulomail/classes/Email/Mailers/AmazonSesSmtp.php:50
 msgid "Sends through Amazon SES's SMTP interface."
 msgstr ""
 
 #: classes/Email/Mailers/AmazonSesSmtp.php:54
 #: classes/Email/Mailers/AmazonWorkmailSmtp.php:54
+#: release/vulomail/classes/Email/Mailers/AmazonSesSmtp.php:54
+#: release/vulomail/classes/Email/Mailers/AmazonWorkmailSmtp.php:54
 msgid "AWS region"
 msgstr ""
 
 #: classes/Email/Mailers/AmazonSesSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/AmazonSesSmtp.php:58
 msgid "For example us-east-1 or eu-west-1 - must match the region SES is verified in."
 msgstr ""
 
 #: classes/Email/Mailers/AmazonSesSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/AmazonSesSmtp.php:62
 msgid "SMTP username"
 msgstr ""
 
 #: classes/Email/Mailers/AmazonSesSmtp.php:65
+#: release/vulomail/classes/Email/Mailers/AmazonSesSmtp.php:65
 msgid "Not your AWS access key. <a href=\"https://console.aws.amazon.com/ses/home#/smtp\" target=\"_blank\" rel=\"noopener noreferrer\">Create SMTP credentials</a> in the SES console."
 msgstr ""
 
 #: classes/Email/Mailers/AmazonSesSmtp.php:69
+#: release/vulomail/classes/Email/Mailers/AmazonSesSmtp.php:69
 msgid "SMTP password"
 msgstr ""
 
 #: classes/Email/Mailers/AmazonWorkmailSmtp.php:49
+#: release/vulomail/classes/Email/Mailers/AmazonWorkmailSmtp.php:49
 msgid "Amazon WorkMail"
 msgstr ""
 
 #: classes/Email/Mailers/AmazonWorkmailSmtp.php:50
+#: release/vulomail/classes/Email/Mailers/AmazonWorkmailSmtp.php:50
 msgid "Sends through Amazon WorkMail's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/AmazonWorkmailSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/AmazonWorkmailSmtp.php:58
 msgid "Must match the region your WorkMail organization is in. <a href=\"https://console.aws.amazon.com/workmail/home\" target=\"_blank\" rel=\"noopener noreferrer\">Open the WorkMail console</a>."
 msgstr ""
 
 #: classes/Email/Mailers/AmazonWorkmailSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/AmazonWorkmailSmtp.php:62
 msgid "WorkMail address"
 msgstr ""
 
@@ -636,18 +785,31 @@ msgstr ""
 #: classes/Email/Mailers/Smtp.php:106
 #: classes/Email/Mailers/TitanSmtp.php:58
 #: classes/Email/Mailers/ZohoSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/AmazonWorkmailSmtp.php:68
+#: release/vulomail/classes/Email/Mailers/Microsoft365Smtp.php:58
+#: release/vulomail/classes/Email/Mailers/MigaduSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/NamecheapSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/OutlookSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/PurelymailSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/RackspaceSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/Smtp.php:106
+#: release/vulomail/classes/Email/Mailers/TitanSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/ZohoSmtp.php:58
 msgid "Password"
 msgstr ""
 
 #: classes/Email/Mailers/AolSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/AolSmtp.php:47
 msgid "AOL Mail"
 msgstr ""
 
 #: classes/Email/Mailers/AolSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/AolSmtp.php:48
 msgid "Sends through AOL Mail's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/AolSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/AolSmtp.php:52
 msgid "AOL address"
 msgstr ""
 
@@ -658,42 +820,58 @@ msgstr ""
 #: classes/Email/Mailers/GmailSmtp.php:59
 #: classes/Email/Mailers/YahooSmtp.php:58
 #: classes/Email/Mailers/YandexSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/AolSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/FastmailSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/Gmail.php:65
+#: release/vulomail/classes/Email/Mailers/Gmail.php:103
+#: release/vulomail/classes/Email/Mailers/GmailSmtp.php:59
+#: release/vulomail/classes/Email/Mailers/YahooSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/YandexSmtp.php:58
 msgid "App password"
 msgstr ""
 
 #: classes/Email/Mailers/AolSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/AolSmtp.php:62
 msgid "Your normal password will not work here. <a href=\"https://help.aol.co.uk/articles/Create-and-manage-app-password\" target=\"_blank\" rel=\"noopener noreferrer\">Generate an app password</a>, from your AOL Account Security page."
 msgstr ""
 
 #: classes/Email/Mailers/Bird.php:28
+#: release/vulomail/classes/Email/Mailers/Bird.php:28
 msgid "Bird"
 msgstr ""
 
 #: classes/Email/Mailers/Bird.php:29
+#: release/vulomail/classes/Email/Mailers/Bird.php:29
 msgid "Bird (formerly MessageBird) email API."
 msgstr ""
 
 #: classes/Email/Mailers/Bird.php:33
+#: release/vulomail/classes/Email/Mailers/Bird.php:33
 msgid "Access key"
 msgstr ""
 
 #: classes/Email/Mailers/Bird.php:37
+#: release/vulomail/classes/Email/Mailers/Bird.php:37
 msgid "<a href=\"https://bird.com/dashboard/w/api-keys\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in Bird</a>, under Developers → API keys."
 msgstr ""
 
 #: classes/Email/Mailers/Bird.php:41
+#: release/vulomail/classes/Email/Mailers/Bird.php:41
 msgid "Workspace region"
 msgstr ""
 
 #: classes/Email/Mailers/Bird.php:44
+#: release/vulomail/classes/Email/Mailers/Bird.php:44
 msgid "The region prefix shown with your access key, for example us1 or eu1."
 msgstr ""
 
 #: classes/Email/Mailers/Brevo.php:30
+#: release/vulomail/classes/Email/Mailers/Brevo.php:30
 msgid "Brevo"
 msgstr ""
 
 #: classes/Email/Mailers/Brevo.php:31
+#: release/vulomail/classes/Email/Mailers/Brevo.php:31
 msgid "Brevo (formerly Sendinblue) transactional email API."
 msgstr ""
 
@@ -714,1230 +892,1568 @@ msgstr ""
 #: classes/Email/Mailers/Sweego.php:35
 #: classes/Sms/Gateways/Clickatell.php:34
 #: classes/Sms/Gateways/Vonage.php:34
+#: release/vulomail/classes/Email/Mailers/Brevo.php:35
+#: release/vulomail/classes/Email/Mailers/ElasticEmail.php:35
+#: release/vulomail/classes/Email/Mailers/Emailit.php:35
+#: release/vulomail/classes/Email/Mailers/Mailercloud.php:35
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:38
+#: release/vulomail/classes/Email/Mailers/Mailjet.php:35
+#: release/vulomail/classes/Email/Mailers/Mandrill.php:35
+#: release/vulomail/classes/Email/Mailers/Netcore.php:35
+#: release/vulomail/classes/Email/Mailers/Resend.php:35
+#: release/vulomail/classes/Email/Mailers/SendGrid.php:35
+#: release/vulomail/classes/Email/Mailers/SendLayer.php:35
+#: release/vulomail/classes/Email/Mailers/Smtp2Go.php:35
+#: release/vulomail/classes/Email/Mailers/SocketLabs.php:42
+#: release/vulomail/classes/Email/Mailers/SparkPost.php:38
+#: release/vulomail/classes/Email/Mailers/Sweego.php:35
+#: release/vulomail/classes/Sms/Gateways/Clickatell.php:34
+#: release/vulomail/classes/Sms/Gateways/Vonage.php:34
 msgid "API key"
 msgstr ""
 
 #: classes/Email/Mailers/Brevo.php:39
+#: release/vulomail/classes/Email/Mailers/Brevo.php:39
 msgid "A v3 API key from SMTP & API in your Brevo account. <a href=\"https://app.brevo.com/settings/keys/api\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in Brevo</a>."
 msgstr ""
 
 #: classes/Email/Mailers/CloudflareSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/CloudflareSmtp.php:48
 msgid "Cloudflare Email Sending"
 msgstr ""
 
 #: classes/Email/Mailers/CloudflareSmtp.php:49
+#: release/vulomail/classes/Email/Mailers/CloudflareSmtp.php:49
 msgid "Sends through Cloudflare's Email Sending SMTP relay. Your sending domain must already be onboarded for Email Sending on the account that owns the token."
 msgstr ""
 
 #: classes/Email/Mailers/CloudflareSmtp.php:53
 #: classes/Email/Mailers/MailerSend.php:35
 #: classes/Email/Mailers/Mailtrap.php:35
+#: release/vulomail/classes/Email/Mailers/CloudflareSmtp.php:53
+#: release/vulomail/classes/Email/Mailers/MailerSend.php:35
+#: release/vulomail/classes/Email/Mailers/Mailtrap.php:35
 msgid "API token"
 msgstr ""
 
 #: classes/Email/Mailers/CloudflareSmtp.php:57
+#: release/vulomail/classes/Email/Mailers/CloudflareSmtp.php:57
 msgid "<a href=\"https://dash.cloudflare.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Open the Cloudflare dashboard</a>, under Email → Email Routing → Email Sending."
 msgstr ""
 
 #: classes/Email/Mailers/ElasticEmail.php:30
+#: release/vulomail/classes/Email/Mailers/ElasticEmail.php:30
 msgid "Elastic Email"
 msgstr ""
 
 #: classes/Email/Mailers/ElasticEmail.php:31
+#: release/vulomail/classes/Email/Mailers/ElasticEmail.php:31
 msgid "Elastic Email transactional API."
 msgstr ""
 
 #: classes/Email/Mailers/ElasticEmail.php:39
+#: release/vulomail/classes/Email/Mailers/ElasticEmail.php:39
 msgid "<a href=\"https://elasticemail.com/account#/settings/new/manage-api\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in Elastic Email</a>, under Settings → API."
 msgstr ""
 
 #: classes/Email/Mailers/Emailit.php:30
+#: release/vulomail/classes/Email/Mailers/Emailit.php:30
 msgid "Emailit"
 msgstr ""
 
 #: classes/Email/Mailers/Emailit.php:31
+#: release/vulomail/classes/Email/Mailers/Emailit.php:31
 msgid "Emailit transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/Emailit.php:39
+#: release/vulomail/classes/Email/Mailers/Emailit.php:39
 msgid "Create an API-type credential in your workspace. <a href=\"https://app.emailit.com\" target=\"_blank\" rel=\"noopener noreferrer\">Open Emailit</a>."
 msgstr ""
 
 #: classes/Email/Mailers/FastmailSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/FastmailSmtp.php:47
 msgid "Fastmail"
 msgstr ""
 
 #: classes/Email/Mailers/FastmailSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/FastmailSmtp.php:48
 msgid "Sends through Fastmail's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/FastmailSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/FastmailSmtp.php:52
 msgid "Fastmail address"
 msgstr ""
 
 #: classes/Email/Mailers/FastmailSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/FastmailSmtp.php:62
 msgid "<a href=\"https://app.fastmail.com/settings/security/devicekeys\" target=\"_blank\" rel=\"noopener noreferrer\">Generate one in Fastmail</a>, under Settings → Password & Security → App passwords."
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:48
+#: release/vulomail/classes/Email/Mailers/Gmail.php:48
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sign in with Google"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:50
+#: release/vulomail/classes/Email/Mailers/Gmail.php:50
 msgid "Connect your Google account in one click. No password is stored."
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:51
+#: release/vulomail/classes/Email/Mailers/Gmail.php:51
 msgid "Connect your Google account. No password is stored; needs a one-time Google Cloud setup, shown step by step."
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:57
+#: release/vulomail/classes/Email/Mailers/Gmail.php:57
 msgid "Recommended"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:66
+#: release/vulomail/classes/Email/Mailers/Gmail.php:66
 msgid "Your Gmail address and a 16-character app password from your Google account."
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:74
+#: release/vulomail/classes/Email/Mailers/Gmail.php:74
 msgid "My own Google app"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:75
+#: release/vulomail/classes/Email/Mailers/Gmail.php:75
 msgid "Sign in with Google through a Google Cloud app you manage. For advanced setups."
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:81
 #: classes/Email/Mailers/GmailSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/Gmail.php:81
+#: release/vulomail/classes/Email/Mailers/GmailSmtp.php:48
 msgid "Gmail"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:82
+#: release/vulomail/classes/Email/Mailers/Gmail.php:82
 msgid "Send from your Gmail address, by signing in with Google or with an app password."
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:87
+#: release/vulomail/classes/Email/Mailers/Gmail.php:87
 msgid "How do you want to connect?"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:96
 #: classes/Email/Mailers/GmailSmtp.php:53
+#: release/vulomail/classes/Email/Mailers/Gmail.php:96
+#: release/vulomail/classes/Email/Mailers/GmailSmtp.php:53
 msgid "Gmail address"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:108
 #: classes/Email/Mailers/GmailSmtp.php:63
+#: release/vulomail/classes/Email/Mailers/Gmail.php:108
+#: release/vulomail/classes/Email/Mailers/GmailSmtp.php:63
 msgid "Needs 2-Step Verification switched on; your normal password will not work here. <a href=\"https://myaccount.google.com/apppasswords\" target=\"_blank\" rel=\"noopener noreferrer\">Create an app password</a>."
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:112
 #: classes/Email/Mailers/SendPulse.php:36
+#: release/vulomail/classes/Email/Mailers/Gmail.php:112
+#: release/vulomail/classes/Email/Mailers/SendPulse.php:36
 msgid "Client ID"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:117
+#: release/vulomail/classes/Email/Mailers/Gmail.php:117
 msgid "From your Google Cloud OAuth client (type \"Web application\"). <a href=\"https://console.cloud.google.com/apis/credentials\" target=\"_blank\" rel=\"noopener noreferrer\">Open Google Cloud credentials</a>"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:121
+#: release/vulomail/classes/Email/Mailers/Gmail.php:121
 msgid "Client Secret"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:130
+#: release/vulomail/classes/Email/Mailers/Gmail.php:130
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Google account"
 msgstr ""
 
 #: classes/Email/Mailers/Gmail.php:137
+#: release/vulomail/classes/Email/Mailers/Gmail.php:137
 msgid "Google sign-in"
 msgstr ""
 
 #: classes/Email/Mailers/GmailSmtp.php:49
+#: release/vulomail/classes/Email/Mailers/GmailSmtp.php:49
 msgid "Sends through Google's SMTP server using an app password."
 msgstr ""
 
 #: classes/Email/Mailers/GoogleWorkspaceSmtp.php:24
+#: release/vulomail/classes/Email/Mailers/GoogleWorkspaceSmtp.php:24
 msgid "Google Workspace"
 msgstr ""
 
 #: classes/Email/Mailers/IcloudSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/IcloudSmtp.php:47
 msgid "iCloud Mail"
 msgstr ""
 
 #: classes/Email/Mailers/IcloudSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/IcloudSmtp.php:48
 msgid "Sends through Apple's iCloud Mail SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/IcloudSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/IcloudSmtp.php:52
 msgid "iCloud address"
 msgstr ""
 
 #: classes/Email/Mailers/IcloudSmtp.php:58
+#: release/vulomail/classes/Email/Mailers/IcloudSmtp.php:58
 msgid "App-specific password"
 msgstr ""
 
 #: classes/Email/Mailers/IcloudSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/IcloudSmtp.php:62
 msgid "Your normal Apple ID password will not work here. <a href=\"https://appleid.apple.com\" target=\"_blank\" rel=\"noopener noreferrer\">Generate an app-specific password</a>, under Sign-In and Security."
 msgstr ""
 
 #: classes/Email/Mailers/Mailercloud.php:30
+#: release/vulomail/classes/Email/Mailers/Mailercloud.php:30
 msgid "Mailercloud"
 msgstr ""
 
 #: classes/Email/Mailers/Mailercloud.php:31
+#: release/vulomail/classes/Email/Mailers/Mailercloud.php:31
 msgid "Mailercloud transactional Email API."
 msgstr ""
 
 #: classes/Email/Mailers/Mailercloud.php:39
+#: release/vulomail/classes/Email/Mailers/Mailercloud.php:39
 msgid "<a href=\"https://app.mailercloud.com\" target=\"_blank\" rel=\"noopener noreferrer\">Open Mailercloud</a>, under Account → API Integrations."
 msgstr ""
 
 #: classes/Email/Mailers/Maileroo.php:30
+#: release/vulomail/classes/Email/Mailers/Maileroo.php:30
 msgid "Maileroo"
 msgstr ""
 
 #: classes/Email/Mailers/Maileroo.php:31
+#: release/vulomail/classes/Email/Mailers/Maileroo.php:31
 msgid "Maileroo transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/Maileroo.php:35
+#: release/vulomail/classes/Email/Mailers/Maileroo.php:35
 msgid "Sending key"
 msgstr ""
 
 #: classes/Email/Mailers/Maileroo.php:39
+#: release/vulomail/classes/Email/Mailers/Maileroo.php:39
 msgid "<a href=\"https://app.maileroo.com/login\" target=\"_blank\" rel=\"noopener noreferrer\">Open your domain in Maileroo</a>, then its Sending Keys page."
 msgstr ""
 
 #: classes/Email/Mailers/MailerSend.php:30
+#: release/vulomail/classes/Email/Mailers/MailerSend.php:30
 msgid "MailerSend"
 msgstr ""
 
 #: classes/Email/Mailers/MailerSend.php:31
+#: release/vulomail/classes/Email/Mailers/MailerSend.php:31
 msgid "MailerSend transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/MailerSend.php:39
+#: release/vulomail/classes/Email/Mailers/MailerSend.php:39
 msgid "Needs the \"Email: full access\" or \"Email: send\" permission. <a href=\"https://app.mailersend.com\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in MailerSend</a>, under Settings → API Tokens."
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:33
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:33
 msgid "Mailgun"
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:34
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:34
 msgid "Mailgun transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:42
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:42
 msgid "A sending key for your domain is enough. <a href=\"https://app.mailgun.com/settings/api_security/api_keys\" target=\"_blank\" rel=\"noopener noreferrer\">Find it in Mailgun</a>, under Account Settings → API Keys."
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:46
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:46
 msgid "Sending domain"
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:49
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:49
 msgid "For example mg.example.com"
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:53
 #: classes/Email/Mailers/SparkPost.php:46
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:53
+#: release/vulomail/classes/Email/Mailers/SparkPost.php:46
 msgid "Region"
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:59
 #: classes/Email/Mailers/SparkPost.php:52
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:59
+#: release/vulomail/classes/Email/Mailers/SparkPost.php:52
 msgid "US"
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:63
 #: classes/Email/Mailers/SparkPost.php:56
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:63
+#: release/vulomail/classes/Email/Mailers/SparkPost.php:56
 msgid "EU"
 msgstr ""
 
 #: classes/Email/Mailers/Mailgun.php:82
+#: release/vulomail/classes/Email/Mailers/Mailgun.php:82
 msgid "The Mailgun sending domain is not a valid domain name."
 msgstr ""
 
 #: classes/Email/Mailers/Mailjet.php:30
+#: release/vulomail/classes/Email/Mailers/Mailjet.php:30
 msgid "Mailjet"
 msgstr ""
 
 #: classes/Email/Mailers/Mailjet.php:31
+#: release/vulomail/classes/Email/Mailers/Mailjet.php:31
 msgid "Mailjet transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/Mailjet.php:38
+#: release/vulomail/classes/Email/Mailers/Mailjet.php:38
 msgid "<a href=\"https://app.mailjet.com/account/apikeys\" target=\"_blank\" rel=\"noopener noreferrer\">Find both keys in Mailjet</a>, under Account Settings → API Key Management."
 msgstr ""
 
 #: classes/Email/Mailers/Mailjet.php:42
+#: release/vulomail/classes/Email/Mailers/Mailjet.php:42
 msgid "Secret key"
 msgstr ""
 
 #: classes/Email/Mailers/Mailtrap.php:30
+#: release/vulomail/classes/Email/Mailers/Mailtrap.php:30
 msgid "Mailtrap"
 msgstr ""
 
 #: classes/Email/Mailers/Mailtrap.php:31
+#: release/vulomail/classes/Email/Mailers/Mailtrap.php:31
 msgid "Mailtrap transactional Email Sending API."
 msgstr ""
 
 #: classes/Email/Mailers/Mailtrap.php:39
+#: release/vulomail/classes/Email/Mailers/Mailtrap.php:39
 msgid "Needs admin permission on the sending domain. <a href=\"https://mailtrap.io/api-tokens\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in Mailtrap</a>, under Settings → API Tokens."
 msgstr ""
 
 #: classes/Email/Mailers/Mandrill.php:30
+#: release/vulomail/classes/Email/Mailers/Mandrill.php:30
 msgid "Mandrill"
 msgstr ""
 
 #: classes/Email/Mailers/Mandrill.php:31
+#: release/vulomail/classes/Email/Mailers/Mandrill.php:31
 msgid "Mandrill (Mailchimp Transactional) API."
 msgstr ""
 
 #: classes/Email/Mailers/Mandrill.php:39
+#: release/vulomail/classes/Email/Mailers/Mandrill.php:39
 msgid "Requires a paid Mailchimp plan with Transactional Email enabled. <a href=\"https://mandrillapp.com/settings\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in Mandrill</a>, under SMTP & API Info."
 msgstr ""
 
 #: classes/Email/Mailers/Microsoft365Smtp.php:47
+#: release/vulomail/classes/Email/Mailers/Microsoft365Smtp.php:47
 msgid "Microsoft 365"
 msgstr ""
 
 #: classes/Email/Mailers/Microsoft365Smtp.php:48
+#: release/vulomail/classes/Email/Mailers/Microsoft365Smtp.php:48
 msgid "Sends through Microsoft 365's business SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/Microsoft365Smtp.php:52
+#: release/vulomail/classes/Email/Mailers/Microsoft365Smtp.php:52
 msgid "Microsoft 365 address"
 msgstr ""
 
 #: classes/Email/Mailers/Microsoft365Smtp.php:62
+#: release/vulomail/classes/Email/Mailers/Microsoft365Smtp.php:62
 msgid "An app password if multi-factor authentication is on; your admin must also allow it and allow SMTP AUTH. <a href=\"https://mysignins.microsoft.com/security-info\" target=\"_blank\" rel=\"noopener noreferrer\">Manage sign-in security</a>, under Add method → App password."
 msgstr ""
 
 #: classes/Email/Mailers/MigaduSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/MigaduSmtp.php:47
 msgid "Migadu"
 msgstr ""
 
 #: classes/Email/Mailers/MigaduSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/MigaduSmtp.php:48
 msgid "Sends through Migadu's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/MigaduSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/MigaduSmtp.php:52
 msgid "Migadu address"
 msgstr ""
 
 #: classes/Email/Mailers/MigaduSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/MigaduSmtp.php:62
 msgid "Your Migadu account password. <a href=\"https://admin.migadu.com\" target=\"_blank\" rel=\"noopener noreferrer\">Manage your account</a>."
 msgstr ""
 
 #: classes/Email/Mailers/NamecheapSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/NamecheapSmtp.php:47
 msgid "Namecheap Private Email"
 msgstr ""
 
 #: classes/Email/Mailers/NamecheapSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/NamecheapSmtp.php:48
 msgid "Sends through Namecheap Private Email's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/NamecheapSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/NamecheapSmtp.php:52
 msgid "Private Email address"
 msgstr ""
 
 #: classes/Email/Mailers/NamecheapSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/NamecheapSmtp.php:62
 msgid "Your Private Email mailbox password. <a href=\"https://privateemail.com\" target=\"_blank\" rel=\"noopener noreferrer\">Manage your mailbox</a>."
 msgstr ""
 
 #: classes/Email/Mailers/Netcore.php:30
+#: release/vulomail/classes/Email/Mailers/Netcore.php:30
 msgid "Netcore Email API"
 msgstr ""
 
 #: classes/Email/Mailers/Netcore.php:31
+#: release/vulomail/classes/Email/Mailers/Netcore.php:31
 msgid "Netcore (formerly Pepipost) transactional email API v5."
 msgstr ""
 
 #: classes/Email/Mailers/Netcore.php:39
+#: release/vulomail/classes/Email/Mailers/Netcore.php:39
 msgid "<a href=\"https://email.netcorecloud.com\" target=\"_blank\" rel=\"noopener noreferrer\">Log in to Netcore</a>, then Settings → Integrations → API."
 msgstr ""
 
 #: classes/Email/Mailers/OutlookSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/OutlookSmtp.php:47
 msgid "Outlook.com"
 msgstr ""
 
 #: classes/Email/Mailers/OutlookSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/OutlookSmtp.php:48
 msgid "Sends through Microsoft's personal-account SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/OutlookSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/OutlookSmtp.php:52
 msgid "Outlook.com address"
 msgstr ""
 
 #: classes/Email/Mailers/OutlookSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/OutlookSmtp.php:62
 msgid "An app password if 2-step verification is on. <a href=\"https://account.microsoft.com/security\" target=\"_blank\" rel=\"noopener noreferrer\">Manage security settings</a>, under Advanced security options → App passwords."
 msgstr ""
 
 #: classes/Email/Mailers/Postmark.php:30
+#: release/vulomail/classes/Email/Mailers/Postmark.php:30
 msgid "Postmark"
 msgstr ""
 
 #: classes/Email/Mailers/Postmark.php:31
+#: release/vulomail/classes/Email/Mailers/Postmark.php:31
 msgid "Postmark transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/Postmark.php:35
+#: release/vulomail/classes/Email/Mailers/Postmark.php:35
 msgid "Server API token"
 msgstr ""
 
 #: classes/Email/Mailers/Postmark.php:39
+#: release/vulomail/classes/Email/Mailers/Postmark.php:39
 msgid "<a href=\"https://account.postmarkapp.com/servers\" target=\"_blank\" rel=\"noopener noreferrer\">Open your server in Postmark</a>, then its API Tokens tab."
 msgstr ""
 
 #: classes/Email/Mailers/Postmark.php:43
+#: release/vulomail/classes/Email/Mailers/Postmark.php:43
 msgid "Message stream"
 msgstr ""
 
 #: classes/Email/Mailers/Postmark.php:46
+#: release/vulomail/classes/Email/Mailers/Postmark.php:46
 msgid "The stream ID to send through. \"outbound\" is the default transactional stream."
 msgstr ""
 
 #: classes/Email/Mailers/PurelymailSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/PurelymailSmtp.php:47
 msgid "Purelymail"
 msgstr ""
 
 #: classes/Email/Mailers/PurelymailSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/PurelymailSmtp.php:48
 msgid "Sends through Purelymail's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/PurelymailSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/PurelymailSmtp.php:52
 msgid "Purelymail address"
 msgstr ""
 
 #: classes/Email/Mailers/PurelymailSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/PurelymailSmtp.php:62
 msgid "Your Purelymail account password. <a href=\"https://purelymail.com/manage\" target=\"_blank\" rel=\"noopener noreferrer\">Manage your account</a>."
 msgstr ""
 
 #: classes/Email/Mailers/RackspaceSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/RackspaceSmtp.php:47
 msgid "Rackspace Email"
 msgstr ""
 
 #: classes/Email/Mailers/RackspaceSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/RackspaceSmtp.php:48
 msgid "Sends through Rackspace Email's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/RackspaceSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/RackspaceSmtp.php:52
 msgid "Rackspace Email address"
 msgstr ""
 
 #: classes/Email/Mailers/RackspaceSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/RackspaceSmtp.php:62
 msgid "Your Rackspace Email mailbox password. <a href=\"https://login.rackspace.com\" target=\"_blank\" rel=\"noopener noreferrer\">Manage your account</a>."
 msgstr ""
 
 #: classes/Email/Mailers/Resend.php:30
+#: release/vulomail/classes/Email/Mailers/Resend.php:30
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Resend"
 msgstr ""
 
 #: classes/Email/Mailers/Resend.php:31
+#: release/vulomail/classes/Email/Mailers/Resend.php:31
 msgid "Resend transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/Resend.php:39
+#: release/vulomail/classes/Email/Mailers/Resend.php:39
 msgid "A sending-only key is enough. <a href=\"https://resend.com/api-keys\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in Resend</a>."
 msgstr ""
 
 #: classes/Email/Mailers/SendGrid.php:30
+#: release/vulomail/classes/Email/Mailers/SendGrid.php:30
 msgid "SendGrid"
 msgstr ""
 
 #: classes/Email/Mailers/SendGrid.php:31
+#: release/vulomail/classes/Email/Mailers/SendGrid.php:31
 msgid "Twilio SendGrid transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/SendGrid.php:39
+#: release/vulomail/classes/Email/Mailers/SendGrid.php:39
 msgid "Needs the \"Mail Send\" permission. <a href=\"https://app.sendgrid.com/settings/api_keys\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in SendGrid</a>."
 msgstr ""
 
 #: classes/Email/Mailers/SendLayer.php:30
+#: release/vulomail/classes/Email/Mailers/SendLayer.php:30
 msgid "SendLayer"
 msgstr ""
 
 #: classes/Email/Mailers/SendLayer.php:31
+#: release/vulomail/classes/Email/Mailers/SendLayer.php:31
 msgid "SendLayer transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/SendLayer.php:39
+#: release/vulomail/classes/Email/Mailers/SendLayer.php:39
 msgid "<a href=\"https://sendlayer.com/docs/managing-api-keys/\" target=\"_blank\" rel=\"noopener noreferrer\">Find it in SendLayer</a>, under Settings → API Keys."
 msgstr ""
 
 #: classes/Email/Mailers/SendPulse.php:31
+#: release/vulomail/classes/Email/Mailers/SendPulse.php:31
 msgid "SendPulse"
 msgstr ""
 
 #: classes/Email/Mailers/SendPulse.php:32
+#: release/vulomail/classes/Email/Mailers/SendPulse.php:32
 msgid "SendPulse SMTP API."
 msgstr ""
 
 #: classes/Email/Mailers/SendPulse.php:39
+#: release/vulomail/classes/Email/Mailers/SendPulse.php:39
 msgid "From Account → API, under Client credentials. <a href=\"https://login.sendpulse.com/settings/#api\" target=\"_blank\" rel=\"noopener noreferrer\">Open it in SendPulse</a>."
 msgstr ""
 
 #: classes/Email/Mailers/SendPulse.php:43
+#: release/vulomail/classes/Email/Mailers/SendPulse.php:43
 msgid "Client secret"
 msgstr ""
 
 #: classes/Email/Mailers/SendPulse.php:75
+#: release/vulomail/classes/Email/Mailers/SendPulse.php:75
 msgid "Could not authenticate with SendPulse."
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:55
+#: release/vulomail/classes/Email/Mailers/Smtp.php:55
 msgid "SMTP"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:56
+#: release/vulomail/classes/Email/Mailers/Smtp.php:56
 msgid "Any SMTP server: your host, Google Workspace, Microsoft 365, Amazon SES, Zoho and others."
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:60
+#: release/vulomail/classes/Email/Mailers/Smtp.php:60
 msgid "SMTP host"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:63
+#: release/vulomail/classes/Email/Mailers/Smtp.php:63
 msgid "For example smtp.example.com"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:67
+#: release/vulomail/classes/Email/Mailers/Smtp.php:67
 msgid "Port"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:73
+#: release/vulomail/classes/Email/Mailers/Smtp.php:73
 msgid "Encryption"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:79
+#: release/vulomail/classes/Email/Mailers/Smtp.php:79
 msgid "STARTTLS (port 587)"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:83
+#: release/vulomail/classes/Email/Mailers/Smtp.php:83
 msgid "SSL/TLS (port 465)"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:87
+#: release/vulomail/classes/Email/Mailers/Smtp.php:87
 msgid "None (not recommended)"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:93
+#: release/vulomail/classes/Email/Mailers/Smtp.php:93
 msgid "Use authentication"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp.php:99
+#: release/vulomail/classes/Email/Mailers/Smtp.php:99
 msgid "Username"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp2Go.php:30
+#: release/vulomail/classes/Email/Mailers/Smtp2Go.php:30
 msgid "SMTP2GO"
 msgstr ""
 
 #: classes/Email/Mailers/Smtp2Go.php:31
+#: release/vulomail/classes/Email/Mailers/Smtp2Go.php:31
 msgid "SMTP2GO transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/Smtp2Go.php:39
+#: release/vulomail/classes/Email/Mailers/Smtp2Go.php:39
 msgid "Make sure Email Send is enabled for the key. <a href=\"https://app.smtp2go.com\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in SMTP2GO</a>, under Sending → API Keys."
 msgstr ""
 
 #: classes/Email/Mailers/SocketLabs.php:30
+#: release/vulomail/classes/Email/Mailers/SocketLabs.php:30
 msgid "SocketLabs"
 msgstr ""
 
 #: classes/Email/Mailers/SocketLabs.php:31
+#: release/vulomail/classes/Email/Mailers/SocketLabs.php:31
 msgid "SocketLabs Injection API."
 msgstr ""
 
 #: classes/Email/Mailers/SocketLabs.php:35
+#: release/vulomail/classes/Email/Mailers/SocketLabs.php:35
 msgid "Server ID"
 msgstr ""
 
 #: classes/Email/Mailers/SocketLabs.php:38
+#: release/vulomail/classes/Email/Mailers/SocketLabs.php:38
 msgid "The 4 or 5 digit number shown on your server dashboard. <a href=\"https://cp.socketlabs.com/login\" target=\"_blank\" rel=\"noopener noreferrer\">Log in to SocketLabs</a>."
 msgstr ""
 
 #: classes/Email/Mailers/SocketLabs.php:46
+#: release/vulomail/classes/Email/Mailers/SocketLabs.php:46
 msgid "Under Configuration → Key Manager."
 msgstr ""
 
 #: classes/Email/Mailers/SparkPost.php:33
+#: release/vulomail/classes/Email/Mailers/SparkPost.php:33
 msgid "SparkPost"
 msgstr ""
 
 #: classes/Email/Mailers/SparkPost.php:34
+#: release/vulomail/classes/Email/Mailers/SparkPost.php:34
 msgid "SparkPost transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/SparkPost.php:42
+#: release/vulomail/classes/Email/Mailers/SparkPost.php:42
 msgid "Shown only once when created. <a href=\"https://app.sparkpost.com/account/api-keys\" target=\"_blank\" rel=\"noopener noreferrer\">Create one in SparkPost</a>."
 msgstr ""
 
 #: classes/Email/Mailers/Sweego.php:30
+#: release/vulomail/classes/Email/Mailers/Sweego.php:30
 msgid "Sweego"
 msgstr ""
 
 #: classes/Email/Mailers/Sweego.php:31
+#: release/vulomail/classes/Email/Mailers/Sweego.php:31
 msgid "Sweego email and SMS API."
 msgstr ""
 
 #: classes/Email/Mailers/Sweego.php:39
+#: release/vulomail/classes/Email/Mailers/Sweego.php:39
 msgid "From the Email section of your dashboard. Shown only once. <a href=\"https://app.sweego.io\" target=\"_blank\" rel=\"noopener noreferrer\">Open Sweego</a>."
 msgstr ""
 
 #: classes/Email/Mailers/TitanSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/TitanSmtp.php:47
 msgid "Titan Email"
 msgstr ""
 
 #: classes/Email/Mailers/TitanSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/TitanSmtp.php:48
 msgid "Sends through Titan Email's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/TitanSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/TitanSmtp.php:52
 msgid "Titan address"
 msgstr ""
 
 #: classes/Email/Mailers/TitanSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/TitanSmtp.php:62
 msgid "Your Titan Email account password. <a href=\"https://app.titan.email\" target=\"_blank\" rel=\"noopener noreferrer\">Manage your account</a>."
 msgstr ""
 
 #: classes/Email/Mailers/YahooSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/YahooSmtp.php:47
 msgid "Yahoo Mail"
 msgstr ""
 
 #: classes/Email/Mailers/YahooSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/YahooSmtp.php:48
 msgid "Sends through Yahoo Mail's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/YahooSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/YahooSmtp.php:52
 msgid "Yahoo address"
 msgstr ""
 
 #: classes/Email/Mailers/YahooSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/YahooSmtp.php:62
 msgid "Your normal password will not work here. <a href=\"https://help.yahoo.com/kb/account/sln15241.html\" target=\"_blank\" rel=\"noopener noreferrer\">Generate an app password</a>, under Account Security → External connections."
 msgstr ""
 
 #: classes/Email/Mailers/YandexSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/YandexSmtp.php:47
 msgid "Yandex Mail"
 msgstr ""
 
 #: classes/Email/Mailers/YandexSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/YandexSmtp.php:48
 msgid "Sends through Yandex Mail's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/YandexSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/YandexSmtp.php:52
 msgid "Yandex address"
 msgstr ""
 
 #: classes/Email/Mailers/YandexSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/YandexSmtp.php:62
 msgid "Yandex requires an app password for third-party mail clients. <a href=\"https://id.yandex.com/security\" target=\"_blank\" rel=\"noopener noreferrer\">Create one</a>, under App passwords. New passwords take 2-3 hours to become active."
 msgstr ""
 
 #: classes/Email/Mailers/ZeptoMail.php:30
+#: release/vulomail/classes/Email/Mailers/ZeptoMail.php:30
 msgid "ZeptoMail"
 msgstr ""
 
 #: classes/Email/Mailers/ZeptoMail.php:31
+#: release/vulomail/classes/Email/Mailers/ZeptoMail.php:31
 msgid "Zoho ZeptoMail transactional email API."
 msgstr ""
 
 #: classes/Email/Mailers/ZeptoMail.php:35
+#: release/vulomail/classes/Email/Mailers/ZeptoMail.php:35
 msgid "Send mail token"
 msgstr ""
 
 #: classes/Email/Mailers/ZeptoMail.php:39
+#: release/vulomail/classes/Email/Mailers/ZeptoMail.php:39
 msgid "Generated in your Mail Agent once a verified domain is added. <a href=\"https://www.zoho.com/zeptomail/help/dashboard.html\" target=\"_blank\" rel=\"noopener noreferrer\">Find it in ZeptoMail</a>, under the Mail Agent's Setup Info → API tab."
 msgstr ""
 
 #: classes/Email/Mailers/ZohoSmtp.php:47
+#: release/vulomail/classes/Email/Mailers/ZohoSmtp.php:47
 msgid "Zoho Mail"
 msgstr ""
 
 #: classes/Email/Mailers/ZohoSmtp.php:48
+#: release/vulomail/classes/Email/Mailers/ZohoSmtp.php:48
 msgid "Sends through Zoho Mail's SMTP server."
 msgstr ""
 
 #: classes/Email/Mailers/ZohoSmtp.php:52
+#: release/vulomail/classes/Email/Mailers/ZohoSmtp.php:52
 msgid "Zoho Mail address"
 msgstr ""
 
 #: classes/Email/Mailers/ZohoSmtp.php:62
+#: release/vulomail/classes/Email/Mailers/ZohoSmtp.php:62
 msgid "An app-specific password if two-factor authentication is on. <a href=\"https://accounts.zoho.com/home\" target=\"_blank\" rel=\"noopener noreferrer\">Open your Zoho account</a>, under Security → App Passwords."
 msgstr ""
 
 #: classes/Integrations/functions.php:70
+#: release/vulomail/classes/Integrations/functions.php:70
 msgid "An email needs \"to\", \"subject\" and \"message\"."
 msgstr ""
 
 #: classes/Integrations/functions.php:92
+#: release/vulomail/classes/Integrations/functions.php:92
 msgid "The email could not be sent."
 msgstr ""
 
 #: classes/Rest/Controller.php:31
+#: release/vulomail/classes/Rest/Controller.php:31
 msgid "You are not allowed to manage VuloMail."
 msgstr ""
 
 #: classes/Rest/Logs.php:113
 #: classes/Rest/Logs.php:196
+#: release/vulomail/classes/Rest/Logs.php:113
+#: release/vulomail/classes/Rest/Logs.php:196
 msgid "That log entry no longer exists."
 msgstr ""
 
 #: classes/Rest/Logs.php:180
+#: release/vulomail/classes/Rest/Logs.php:180
 msgid "No log entries were selected."
 msgstr ""
 
 #: classes/Rest/Logs.php:200
+#: release/vulomail/classes/Rest/Logs.php:200
 msgid "This message can't be resent because its content or recipients were not stored."
 msgstr ""
 
 #: classes/Rest/Logs.php:237
+#: release/vulomail/classes/Rest/Logs.php:237
 msgid "Message resent."
 msgstr ""
 
 #: classes/Rest/Settings.php:100
+#: release/vulomail/classes/Rest/Settings.php:100
 msgid "Settings saved."
 msgstr ""
 
 #: classes/Rest/Settings.php:113
+#: release/vulomail/classes/Rest/Settings.php:113
 msgid "The sender email is not a valid email address, so it was not saved."
 msgstr ""
 
 #: classes/Rest/Settings.php:125
+#: release/vulomail/classes/Rest/Settings.php:125
 msgid "That connection does not exist."
 msgstr ""
 
 #: classes/Rest/Templates.php:77
 #: classes/Rest/Templates.php:110
+#: release/vulomail/classes/Rest/Templates.php:77
+#: release/vulomail/classes/Rest/Templates.php:110
 msgid "That email template is not registered."
 msgstr ""
 
 #: classes/Rest/Templates.php:114
+#: release/vulomail/classes/Rest/Templates.php:114
 msgid "The email template could not be saved."
 msgstr ""
 
 #: classes/Rest/Tools.php:65
+#: release/vulomail/classes/Rest/Tools.php:65
 msgid "Enter a valid email address to send the test to."
 msgstr ""
 
 #. translators: %s: site name.
 #: classes/Rest/Tools.php:71
+#: release/vulomail/classes/Rest/Tools.php:71
 #, php-format
 msgid "VuloMail test email from %s"
 msgstr ""
 
 #: classes/Rest/Tools.php:74
+#: release/vulomail/classes/Rest/Tools.php:74
 msgid "This is a test email sent by VuloMail."
 msgstr ""
 
 #: classes/Rest/Tools.php:75
+#: release/vulomail/classes/Rest/Tools.php:75
 msgid "If you are reading it, your email connection is working."
 msgstr ""
 
 #. translators: %s: field names.
 #: classes/Rest/Tools.php:111
 #: classes/Rest/Tools.php:171
+#: release/vulomail/classes/Rest/Tools.php:111
+#: release/vulomail/classes/Rest/Tools.php:171
 #, php-format
 msgid "This connection is incomplete. Missing: %s."
 msgstr ""
 
 #: classes/Rest/Tools.php:144
+#: release/vulomail/classes/Rest/Tools.php:144
 msgid "Enter a phone number in international format, for example +14155550123."
 msgstr ""
 
 #. translators: %s: site name.
 #: classes/Rest/Tools.php:149
+#: release/vulomail/classes/Rest/Tools.php:149
 #, php-format
 msgid "VuloMail test message from %s. Your SMS connection is working."
 msgstr ""
 
 #: classes/Rest/Tools.php:208
+#: release/vulomail/classes/Rest/Tools.php:208
 msgid "Test sent. Check the inbox or phone to confirm it arrived."
 msgstr ""
 
 #: classes/Rest/Tools.php:209
+#: release/vulomail/classes/Rest/Tools.php:209
 msgid "The test could not be sent."
 msgstr ""
 
 #: classes/Security/HttpClient.php:33
+#: release/vulomail/classes/Security/HttpClient.php:33
 msgid "Provider endpoints must use HTTPS."
 msgstr ""
 
 #. translators: 1: HTTP status code, 2: gateway error message.
 #: classes/Sms/AbstractGateway.php:84
+#: release/vulomail/classes/Sms/AbstractGateway.php:84
 #, php-format
 msgid "The gateway rejected the message (HTTP %1$d): %2$s"
 msgstr ""
 
 #: classes/Sms/Dispatcher.php:133
+#: release/vulomail/classes/Sms/Dispatcher.php:133
 msgid "SMS sending is switched off."
 msgstr ""
 
 #: classes/Sms/Dispatcher.php:137
+#: release/vulomail/classes/Sms/Dispatcher.php:137
 msgid "The recipient is not a valid phone number. Use international format, or set a default country code."
 msgstr ""
 
 #: classes/Sms/Dispatcher.php:139
+#: release/vulomail/classes/Sms/Dispatcher.php:139
 msgid "The message is empty."
 msgstr ""
 
 #: classes/Sms/Dispatcher.php:141
+#: release/vulomail/classes/Sms/Dispatcher.php:141
 msgid "The message is too long to send as an SMS."
 msgstr ""
 
 #: classes/Sms/Dispatcher.php:143
+#: release/vulomail/classes/Sms/Dispatcher.php:143
 msgid "No SMS connection is configured."
 msgstr ""
 
 #: classes/Sms/Dispatcher.php:218
+#: release/vulomail/classes/Sms/Dispatcher.php:218
 msgid "This connection uses a gateway that is no longer available."
 msgstr ""
 
 #: classes/Sms/Dispatcher.php:223
+#: release/vulomail/classes/Sms/Dispatcher.php:223
 msgid "The SMS gateway adapter failed unexpectedly."
 msgstr ""
 
 #: classes/Sms/Gateways/Clickatell.php:29
+#: release/vulomail/classes/Sms/Gateways/Clickatell.php:29
 msgid "Clickatell"
 msgstr ""
 
 #: classes/Sms/Gateways/Clickatell.php:30
+#: release/vulomail/classes/Sms/Gateways/Clickatell.php:30
 msgid "Clickatell Platform SMS API."
 msgstr ""
 
 #: classes/Sms/Gateways/Clickatell.php:41
+#: release/vulomail/classes/Sms/Gateways/Clickatell.php:41
 msgid "Sender (optional)"
 msgstr ""
 
 #: classes/Sms/Gateways/Clickatell.php:43
+#: release/vulomail/classes/Sms/Gateways/Clickatell.php:43
 msgid "Only needed for two-way integrations; leave blank otherwise."
 msgstr ""
 
 #: classes/Sms/Gateways/Plivo.php:29
+#: release/vulomail/classes/Sms/Gateways/Plivo.php:29
 msgid "Plivo"
 msgstr ""
 
 #: classes/Sms/Gateways/Plivo.php:30
+#: release/vulomail/classes/Sms/Gateways/Plivo.php:30
 msgid "Plivo Message API."
 msgstr ""
 
 #: classes/Sms/Gateways/Plivo.php:34
+#: release/vulomail/classes/Sms/Gateways/Plivo.php:34
 msgid "Auth ID"
 msgstr ""
 
 #: classes/Sms/Gateways/Plivo.php:40
 #: classes/Sms/Gateways/Twilio.php:40
+#: release/vulomail/classes/Sms/Gateways/Plivo.php:40
+#: release/vulomail/classes/Sms/Gateways/Twilio.php:40
 msgid "Auth token"
 msgstr ""
 
 #: classes/Sms/Gateways/Plivo.php:47
 #: classes/Sms/Gateways/Twilio.php:47
 #: classes/Sms/Gateways/Vonage.php:47
+#: release/vulomail/classes/Sms/Gateways/Plivo.php:47
+#: release/vulomail/classes/Sms/Gateways/Twilio.php:47
+#: release/vulomail/classes/Sms/Gateways/Vonage.php:47
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sender"
 msgstr ""
 
 #: classes/Sms/Gateways/Plivo.php:50
+#: release/vulomail/classes/Sms/Gateways/Plivo.php:50
 msgid "A Plivo number or an alphanumeric sender ID."
 msgstr ""
 
 #: classes/Sms/Gateways/Plivo.php:68
+#: release/vulomail/classes/Sms/Gateways/Plivo.php:68
 msgid "The Plivo Auth ID is not valid."
 msgstr ""
 
 #: classes/Sms/Gateways/Twilio.php:29
+#: release/vulomail/classes/Sms/Gateways/Twilio.php:29
 msgid "Twilio"
 msgstr ""
 
 #: classes/Sms/Gateways/Twilio.php:30
+#: release/vulomail/classes/Sms/Gateways/Twilio.php:30
 msgid "Twilio Programmable Messaging."
 msgstr ""
 
 #: classes/Sms/Gateways/Twilio.php:34
+#: release/vulomail/classes/Sms/Gateways/Twilio.php:34
 msgid "Account SID"
 msgstr ""
 
 #: classes/Sms/Gateways/Twilio.php:50
+#: release/vulomail/classes/Sms/Gateways/Twilio.php:50
 msgid "A Twilio phone number (+14155550123), an alphanumeric sender ID, or a Messaging Service SID (MG…)."
 msgstr ""
 
 #: classes/Sms/Gateways/Twilio.php:68
+#: release/vulomail/classes/Sms/Gateways/Twilio.php:68
 msgid "The Twilio Account SID should start with \"AC\" followed by 32 characters."
 msgstr ""
 
 #: classes/Sms/Gateways/Vonage.php:29
+#: release/vulomail/classes/Sms/Gateways/Vonage.php:29
 msgid "Vonage"
 msgstr ""
 
 #: classes/Sms/Gateways/Vonage.php:30
+#: release/vulomail/classes/Sms/Gateways/Vonage.php:30
 msgid "Vonage (formerly Nexmo) SMS API."
 msgstr ""
 
 #: classes/Sms/Gateways/Vonage.php:40
+#: release/vulomail/classes/Sms/Gateways/Vonage.php:40
 msgid "API secret"
 msgstr ""
 
 #: classes/Sms/Gateways/Vonage.php:50
+#: release/vulomail/classes/Sms/Gateways/Vonage.php:50
 msgid "A Vonage number or an alphanumeric sender ID (up to 11 characters)."
 msgstr ""
 
 #: classes/Sms/Gateways/Vonage.php:87
+#: release/vulomail/classes/Sms/Gateways/Vonage.php:87
 msgid "Unexpected response from Vonage."
 msgstr ""
 
 #: classes/Sms/Triggers.php:97
+#: release/vulomail/classes/Sms/Triggers.php:97
 msgid "New user registered"
 msgstr ""
 
 #: classes/Sms/Triggers.php:98
+#: release/vulomail/classes/Sms/Triggers.php:98
 msgid "Text the site admin when someone creates an account."
 msgstr ""
 
 #: classes/Sms/Triggers.php:99
+#: release/vulomail/classes/Sms/Triggers.php:99
 msgid "New user {username} registered on {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:103
+#: release/vulomail/classes/Sms/Triggers.php:103
 msgid "Administrator logged in"
 msgstr ""
 
 #: classes/Sms/Triggers.php:104
+#: release/vulomail/classes/Sms/Triggers.php:104
 msgid "Text the site admin whenever an administrator account logs in, so an unexpected login is noticed straight away."
 msgstr ""
 
 #: classes/Sms/Triggers.php:105
+#: release/vulomail/classes/Sms/Triggers.php:105
 msgid "Administrator {username} logged in to {site_name} from {user_ip}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:109
+#: release/vulomail/classes/Sms/Triggers.php:109
 msgid "New comment"
 msgstr ""
 
 #: classes/Sms/Triggers.php:110
+#: release/vulomail/classes/Sms/Triggers.php:110
 msgid "Text the site admin when a visitor comments on a post. Comments marked as spam are ignored."
 msgstr ""
 
 #: classes/Sms/Triggers.php:111
+#: release/vulomail/classes/Sms/Triggers.php:111
 msgid "New comment by {comment_author} on \"{post_title}\" at {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:115
+#: release/vulomail/classes/Sms/Triggers.php:115
 msgid "An email failed to send"
 msgstr ""
 
 #: classes/Sms/Triggers.php:116
+#: release/vulomail/classes/Sms/Triggers.php:116
 msgid "Text the site admin when an email could not be delivered by any connection. At most one text every 15 minutes, however many emails fail."
 msgstr ""
 
 #: classes/Sms/Triggers.php:117
+#: release/vulomail/classes/Sms/Triggers.php:117
 msgid "An email from {site_name} failed to send: \"{subject}\". {error}"
 msgstr ""
 
 #: classes/Sms/Triggers.php:124
+#: release/vulomail/classes/Sms/Triggers.php:124
 msgid "New order"
 msgstr ""
 
 #: classes/Sms/Triggers.php:125
+#: release/vulomail/classes/Sms/Triggers.php:125
 msgid "Text the site admin when a new order is placed."
 msgstr ""
 
 #: classes/Sms/Triggers.php:126
+#: release/vulomail/classes/Sms/Triggers.php:126
 msgid "New order #{order_number} for {order_total} on {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:130
+#: release/vulomail/classes/Sms/Triggers.php:130
 msgid "Order payment failed"
 msgstr ""
 
 #: classes/Sms/Triggers.php:131
+#: release/vulomail/classes/Sms/Triggers.php:131
 msgid "Text the site admin when an order moves to \"Failed\", usually a declined payment."
 msgstr ""
 
 #: classes/Sms/Triggers.php:132
+#: release/vulomail/classes/Sms/Triggers.php:132
 msgid "Payment failed for order #{order_number} ({order_total}) on {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:136
 #: classes/Sms/Triggers.php:194
+#: release/vulomail/classes/Sms/Triggers.php:136
+#: release/vulomail/classes/Sms/Triggers.php:194
 msgid "Order cancelled"
 msgstr ""
 
 #: classes/Sms/Triggers.php:137
+#: release/vulomail/classes/Sms/Triggers.php:137
 msgid "Text the site admin when an order is cancelled."
 msgstr ""
 
 #: classes/Sms/Triggers.php:138
+#: release/vulomail/classes/Sms/Triggers.php:138
 msgid "Order #{order_number} ({order_total}) on {site_name} was cancelled."
 msgstr ""
 
 #: classes/Sms/Triggers.php:142
 #: classes/Sms/Triggers.php:188
+#: release/vulomail/classes/Sms/Triggers.php:142
+#: release/vulomail/classes/Sms/Triggers.php:188
 msgid "Order refunded"
 msgstr ""
 
 #: classes/Sms/Triggers.php:143
+#: release/vulomail/classes/Sms/Triggers.php:143
 msgid "Text the site admin when a full or partial refund is issued."
 msgstr ""
 
 #: classes/Sms/Triggers.php:144
+#: release/vulomail/classes/Sms/Triggers.php:144
 msgid "A refund was issued on order #{order_number} at {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:148
+#: release/vulomail/classes/Sms/Triggers.php:148
 msgid "Product low in stock"
 msgstr ""
 
 #: classes/Sms/Triggers.php:149
+#: release/vulomail/classes/Sms/Triggers.php:149
 msgid "Text the site admin when a product reaches its low stock threshold."
 msgstr ""
 
 #: classes/Sms/Triggers.php:150
+#: release/vulomail/classes/Sms/Triggers.php:150
 msgid "{product_name} is low in stock on {site_name}: {stock_quantity} left."
 msgstr ""
 
 #: classes/Sms/Triggers.php:154
+#: release/vulomail/classes/Sms/Triggers.php:154
 msgid "Product out of stock"
 msgstr ""
 
 #: classes/Sms/Triggers.php:155
+#: release/vulomail/classes/Sms/Triggers.php:155
 msgid "Text the site admin when a product sells out."
 msgstr ""
 
 #: classes/Sms/Triggers.php:156
+#: release/vulomail/classes/Sms/Triggers.php:156
 msgid "{product_name} is out of stock on {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:160
+#: release/vulomail/classes/Sms/Triggers.php:160
 msgid "Product backordered"
 msgstr ""
 
 #: classes/Sms/Triggers.php:161
+#: release/vulomail/classes/Sms/Triggers.php:161
 msgid "Text the site admin when a customer orders a product that is on backorder."
 msgstr ""
 
 #: classes/Sms/Triggers.php:162
+#: release/vulomail/classes/Sms/Triggers.php:162
 msgid "{product_name} was backordered in order #{order_number} on {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:166
+#: release/vulomail/classes/Sms/Triggers.php:166
 msgid "New product review"
 msgstr ""
 
 #: classes/Sms/Triggers.php:167
+#: release/vulomail/classes/Sms/Triggers.php:167
 msgid "Text the site admin when a customer reviews a product."
 msgstr ""
 
 #: classes/Sms/Triggers.php:168
+#: release/vulomail/classes/Sms/Triggers.php:168
 msgid "{comment_author} left a {rating}-star review on {product_name} at {site_name}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:176
+#: release/vulomail/classes/Sms/Triggers.php:176
 msgid "Order confirmed (processing)"
 msgstr ""
 
 #: classes/Sms/Triggers.php:177
+#: release/vulomail/classes/Sms/Triggers.php:177
 msgid "Text the customer when payment is received and the order is being prepared."
 msgstr ""
 
 #: classes/Sms/Triggers.php:178
+#: release/vulomail/classes/Sms/Triggers.php:178
 msgid "Hi {customer_name}, thanks for your order #{order_number} at {site_name}. We are getting it ready."
 msgstr ""
 
 #: classes/Sms/Triggers.php:182
+#: release/vulomail/classes/Sms/Triggers.php:182
 msgid "Order completed"
 msgstr ""
 
 #: classes/Sms/Triggers.php:183
+#: release/vulomail/classes/Sms/Triggers.php:183
 msgid "Text the customer when their order is marked complete."
 msgstr ""
 
 #: classes/Sms/Triggers.php:184
+#: release/vulomail/classes/Sms/Triggers.php:184
 msgid "Hi {customer_name}, your order #{order_number} from {site_name} is complete. Thank you!"
 msgstr ""
 
 #: classes/Sms/Triggers.php:189
+#: release/vulomail/classes/Sms/Triggers.php:189
 msgid "Text the customer when their order is fully refunded."
 msgstr ""
 
 #: classes/Sms/Triggers.php:190
+#: release/vulomail/classes/Sms/Triggers.php:190
 msgid "Hi {customer_name}, your order #{order_number} at {site_name} has been refunded."
 msgstr ""
 
 #: classes/Sms/Triggers.php:195
+#: release/vulomail/classes/Sms/Triggers.php:195
 msgid "Text the customer when their order is cancelled."
 msgstr ""
 
 #: classes/Sms/Triggers.php:196
+#: release/vulomail/classes/Sms/Triggers.php:196
 msgid "Hi {customer_name}, your order #{order_number} at {site_name} has been cancelled."
 msgstr ""
 
 #: classes/Sms/Triggers.php:200
+#: release/vulomail/classes/Sms/Triggers.php:200
 msgid "Any other order status change"
 msgstr ""
 
 #: classes/Sms/Triggers.php:201
+#: release/vulomail/classes/Sms/Triggers.php:201
 msgid "Text the customer on every status change that has no alert of its own switched on above, including custom statuses."
 msgstr ""
 
 #: classes/Sms/Triggers.php:202
+#: release/vulomail/classes/Sms/Triggers.php:202
 msgid "Hi {customer_name}, your order #{order_number} at {site_name} is now {order_status}."
 msgstr ""
 
 #: classes/Sms/Triggers.php:206
+#: release/vulomail/classes/Sms/Triggers.php:206
 msgid "Note added to an order"
 msgstr ""
 
 #: classes/Sms/Triggers.php:207
+#: release/vulomail/classes/Sms/Triggers.php:207
 msgid "Text the customer when you add a \"note to customer\" on their order, for example a tracking number."
 msgstr ""
 
 #: classes/Sms/Triggers.php:208
+#: release/vulomail/classes/Sms/Triggers.php:208
 msgid "Update on your order #{order_number} at {site_name}: {note}"
 msgstr ""
 
 #: classes/Sms/Triggers.php:338
+#: release/vulomail/classes/Sms/Triggers.php:338
 msgid "an unknown address"
 msgstr ""
 
 #: classes/Templates/Registry.php:42
+#: release/vulomail/classes/Templates/Registry.php:42
 msgid "Basic notification"
 msgstr ""
 
 #: classes/Templates/Registry.php:43
+#: release/vulomail/classes/Templates/Registry.php:43
 msgid "A short message with a heading and a button, to start a new email from."
 msgstr ""
 
 #: classes/Templates/Registry.php:45
 #: classes/Templates/Registry.php:78
+#: release/vulomail/classes/Templates/Registry.php:45
+#: release/vulomail/classes/Templates/Registry.php:78
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "General"
 msgstr ""
 
 #: classes/Templates/Registry.php:47
+#: release/vulomail/classes/Templates/Registry.php:47
 msgid "A message from {siteName}"
 msgstr ""
 
 #: classes/Templates/Registry.php:48
+#: release/vulomail/classes/Templates/Registry.php:48
 msgid "Hello,"
 msgstr ""
 
 #: classes/Templates/Registry.php:48
+#: release/vulomail/classes/Templates/Registry.php:48
 msgid "Write your message here."
 msgstr ""
 
 #: classes/Utill.php:149
+#: release/vulomail/classes/Utill.php:149
 msgid "Today"
 msgstr ""
 
 #: classes/Utill.php:153
+#: release/vulomail/classes/Utill.php:153
 msgid "Yesterday"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The address this email was sent from isn't a real email address, so it was refused. Enter a real sender email, ideally one on your own domain or the one your email service uses."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The sender address isn't a real email address."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Set the sender email"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "VuloMail couldn't reach the email service. Check the server address and port in your email connection. If they are right, ask your hosting company whether outgoing email is blocked."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Couldn't reach the email service."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Check your connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Google didn't accept this connection's sign-in. Open the Gmail connection and click \"Sign in again\"."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The Google sign-in needs renewing."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Your website's server can't send email by itself. This is common and nothing is broken. To fix it, connect an email service, such as Gmail, Outlook, your hosting company's SMTP or a service like SendGrid, and VuloMail will send your email through it."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Your server can't send email on its own."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Set up an email connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The email service didn't accept the login details. Check the username and password, or the API key, saved in your email connection."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The email service rejected the login details."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The email service won't send from this sender address. Use an address your email service has verified as the sender email."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The email service won't send from this address."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Change the sender email"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Good morning"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Good afternoon"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Good evening"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "7 days"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "30 days"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "90 days"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Emails sent per day"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Text messages sent per day"
 msgstr ""
 
 #. translators: %d: number of messages delivered that day.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%d delivered"
 msgid_plural "%d delivered"
@@ -1946,6 +2462,7 @@ msgstr[1] ""
 
 #. translators: %d: number of messages that failed that day.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%d failed"
 msgid_plural "%d failed"
@@ -1953,62 +2470,78 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Working"
 msgstr ""
 
 #. translators: 1: primary connection name, 2: backup connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Through %1$s, with %2$s as backup."
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Through %s. No backup set."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Default mailer"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Not set up"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sent with the WordPress default mailer."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Add an SMS gateway to start sending."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Off"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "WordPress sends email on its own."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "No text messages are sent."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Email"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "SMS"
 msgstr ""
 
 #. translators: %d: number of selected rows.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
@@ -2016,631 +2549,793 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Select all"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Clear selection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Bulk actions"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Export CSV"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Filter"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Clear filters"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Failed"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent via backup"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Not connected"
 msgstr ""
 
 #. translators: %s: Gmail address.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Connected as %s"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connected"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Email is sent from this account. Sign in again to switch accounts."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sign in with the Google account your site's email should come from."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sign in again"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "First set up your Google app under \"Advanced\": follow the steps, then paste its Client ID and Client Secret."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Advanced: use your own Google app"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Set up your Google app (one time, about 5 minutes)"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Create a Google Cloud project"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid " (any name, for example \"My site email\")."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Turn on the Gmail API"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid " for that project."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Set up the consent screen"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid ": choose \"External\", fill in the app name and your email, then under Audience click \"Publish app\". While it stays in \"Testing\", Google signs you out every 7 days."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Create an OAuth client"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid " of type \"Web application\", and add this as an Authorized redirect URI:"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Copy"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Redirect URI copied."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Could not copy. Select the address and copy it yourself."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Paste the Client ID and Client Secret above, save, then click \"Sign in with Google\". Google may warn that the app isn't verified: it is your own app, so choose \"Advanced\" and continue."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Google only accepts redirect addresses that start with https://. Switch your site to HTTPS before signing in."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Leave unchanged to keep the saved value"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connection name"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Only used to tell your connections apart."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connection enabled"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Off: kept, but nothing is sent through it."
 msgstr ""
 
 #. translators: %s: provider name, e.g. SMTP.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%s details"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Credentials are encrypted before they are saved."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Cancel"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Saving…"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Save connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connection saved."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Could not load these settings"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Every message goes through your own provider, with a backup if it fails."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Every message goes through your own provider. There is no backup if it fails."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Using WordPress mailer"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Many hosts block this mailer or send it to spam. Connect your own provider."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "No gateway is set up, so no text messages are sent."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "VuloMail isn't handling email. WordPress sends it on its own."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "No text messages are sent, including SMS alerts."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Send email with VuloMail"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Send SMS with VuloMail"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "backup"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "WordPress mailer"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "last resort"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "WordPress default mailer"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Nothing yet"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Choose primary"
 msgstr ""
 
 #. translators: %s: comma-separated field names.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Missing: %s"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sends every message"
 msgstr ""
 
 #. translators: %s: primary connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Takes over if %s fails"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Switched off, so messages skip it"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Switched off"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Primary"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Backup"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Finish setup"
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%s now sends every message."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Make primary"
 msgstr ""
 
 #. translators: 1: connection name, 2: primary connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%1$s now takes over if %2$s fails."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Use as backup"
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%s is no longer the backup."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Remove backup"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Send a test"
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Send a test through %s"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Edit"
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Edit %s"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Delete %s"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connection switched off."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connection switched on."
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Use %s"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Email delivery"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Text messages (SMS)"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sends through"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "When off, WordPress sends email exactly as it would without VuloMail. Your connections are kept."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "When off, no text messages are sent, including alerts and messages from other plugins."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Gateways"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Each message tries these from the top and stops at the first one that delivers it."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The email services this site sends through. Passwords and API keys are encrypted."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "The SMS gateways this site sends through. API keys are encrypted."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Add connection"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Add gateway"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "No email connection yet"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "No SMS gateway yet"
 msgstr ""
 
 #. translators: %s: comma-separated provider names.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Connect %s, or another provider you already use. It starts sending as soon as it is saved."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Add email connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Add SMS gateway"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sending now"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Make one of your connections primary below to send through it instead."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Sends every email until one of your connections can take over."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Add a backup"
 msgstr ""
 
 #. translators: %s: primary connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "If %s goes down, messages keep going out through the backup."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Add backup connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Add backup gateway"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Last resort"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "If every connection fails, the email goes out this way instead of being lost."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Off: if every connection fails, the email is not sent."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Fall back to the WordPress default mailer"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Not in use"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Who your email appears to come from."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Sender email"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Use an address on your own domain that your email provider has verified."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Enter a full email address, like hello@yourdomain.com."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Use it even when a plugin sets its own sender address"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Sender name"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Shown in the inbox instead of \"WordPress\"."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Your site or business name"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Use it even when a plugin sets its own sender name"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Phone numbers"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "How numbers are read, and where alerts for you are sent."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Default country code"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Added to numbers written without one, for example 1 or 44."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Digits only, up to 4."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Your phone number"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Where site and store alerts meant for you are sent. International format."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Enter the number with its country code, like +14155550123."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "SMS alerts"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Choose which events send a text message, and write what each one says."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Edit connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connect the email service your site's email is sent through."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connect the SMS gateway your text messages are sent through."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connection saved. Make it primary or the backup to use it."
 msgstr ""
 
 #. translators: 1: connection name, 2: primary connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%1$s is connected as the backup for %2$s."
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "%s is connected and sends every message."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Delete this connection?"
 msgstr ""
 
 #. translators: %s: connection name.
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "\"%s\" and its saved credentials will be removed. Messages stop going through it straight away."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Keep connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Delete connection"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Connection deleted."
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Problem"
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:2
 msgid "Needs attention"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Info"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Passed"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 msgid "Checked just now"
 msgstr ""
 
 #: assets/js/index.js:1
+#: release/vulomail/assets/js/index.js:1
 #, js-format
 msgid "Checked %d minute ago"
 msgid_plural "Checked %d minutes ago"
@@ -2648,301 +3343,375 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "How to fix it"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The quickest way to know it works: send one and check it arrives."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Channel"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send to"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Phone number"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Any inbox you can check."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "With its country code. Your gateway may charge for the message."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send through"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "\"Normal delivery order\" tries the primary, then the backup, exactly like a real message."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Normal delivery order"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sending…"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send test email"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send test SMS"
 msgstr ""
 
 #. translators: %s: provider name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Sent - accepted by %s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The test was not sent"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Message"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Leave empty to use the default. Placeholders:"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "On"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Which service sends your email, what takes over when it fails, and who it comes from."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Switch VuloMail's email delivery on or off."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Email delivery order"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Primary and backup email connections."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Hand email to WordPress when every connection fails."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Email connections"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Add, edit, test or delete an email service."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The address your email is sent from."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The name shown in the inbox."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Which gateway sends your text messages, what takes over when it fails, and how numbers are read."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Switch text messages on or off."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "SMS delivery order"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Primary and backup SMS gateways."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "SMS gateways"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Add, edit, test or delete an SMS gateway."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Added to numbers written without one."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Where alerts meant for you are sent."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Requires WooCommerce"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Install and activate WooCommerce to use these alerts."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send a text message when something happens on your site. Every alert is off until you switch it on."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Site alerts"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent to the admin phone number set under Settings → SMS."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Store alerts"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Orders, refunds, stock and reviews. Sent to the admin phone number set under Settings → SMS."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Customer alerts"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent to the billing phone on the order. Only switch these on if your customers have agreed to receive text messages. A customer gets one text per status change."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Privacy & data"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "What the delivery log keeps, what is tracked, and what happens to your data when VuloMail is deleted."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Kept in your own database. It never leaves this site."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Keep a delivery log"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Who each message went to, which service sent it, and any error."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Save message content"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Lets you read or resend a message later. Messages can contain password reset links and personal details."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Hide recipients"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Logs j•••@example.com instead of the full address or number. Hidden entries can't be resent."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "days"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delete entries after"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "0 keeps them until you delete them yourself."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Opens and clicks"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Shown in the Logs. Needs the delivery log. Counts are estimates: some mail apps block images, and security scanners can open links on their own."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Track email opens"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Adds an invisible image to HTML emails. No IP address or device details are kept."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Track email link clicks"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Links pass through this site first. Unsubscribe, password reset and sign-in links are never changed."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Track SMS link clicks"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The same for text messages. Makes each message a little longer."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "If you delete VuloMail"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "What happens to your connections, settings and log."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Your data"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Keep it"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Reinstalling picks up where you left off."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delete everything"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Removes connections, settings and the log."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Tools"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send a test email or SMS and run diagnostics."
 msgstr ""
 
 #. translators: %d: number of failing checks.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d problem is stopping messages from going out. Fix it first."
 msgid_plural "%d problems are stopping messages from going out. Fix them first."
@@ -2951,6 +3720,7 @@ msgstr[1] ""
 
 #. translators: %d: number of checks needing attention.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d check needs attention."
 msgid_plural "%d checks need attention."
@@ -2958,23 +3728,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "No problems found. Send a test to see a message arrive."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Needs fixing"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "All good"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Checking…"
 msgstr ""
 
 #. translators: %d: number of failing checks.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d problem"
 msgid_plural "%d problems"
@@ -2983,6 +3758,7 @@ msgstr[1] ""
 
 #. translators: %d: number of checks needing attention.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d to review"
 msgid_plural "%d to review"
@@ -2991,6 +3767,7 @@ msgstr[1] ""
 
 #. translators: %d: number of passed checks.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d passed"
 msgid_plural "%d passed"
@@ -2998,35 +3775,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivery health"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Checking that email and text messages go out, and why if they don't."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Results"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Check again"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Checks"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "What was looked at on this site, most urgent first. Running them never changes a setting."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not run the checks"
 msgstr ""
 
 #. translators: %d: number of passed checks.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d check passed"
 msgid_plural "%d checks passed"
@@ -3035,36 +3820,43 @@ msgstr[1] ""
 
 #. translators: %s: plugin name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Requires %s"
 msgstr ""
 
 #. translators: %s: plugin name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "This setting only works when %s is installed and active."
 msgstr ""
 
 #. translators: %s: plugin name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Get %s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivery totals and connection status."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "A message could not be sent."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "See why"
 msgstr ""
 
 #. translators: %d: number of recent messages that failed for this reason.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d recent message failed"
 msgid_plural "%d recent messages failed"
@@ -3072,89 +3864,110 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "SMS alerts are on, but nothing can send them"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Add an SMS gateway, or the alerts you switched on are never sent."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "VuloMail isn't sending your email"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "WordPress sends it on its own, with no backup and nothing logged."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Turn on"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The delivery log is off"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Nothing is recorded, so failures go unnoticed and these numbers stay at zero."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Add a backup connection"
 msgstr ""
 
 #. translators: %s: primary connection name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "If %s goes down, email keeps going out through the backup."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Add backup"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Get a text when something happens"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "New orders, failed payments, admin logins - straight to your phone."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Set up"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Make your emails look like you"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Add your logo and colours to the emails your site sends."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Customise"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Run a delivery health check"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Finds setup problems before your customers notice them."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Check"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Here is how email and text messages from this site are doing."
 msgstr ""
 
 #. translators: %d: number of things that need attention.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d thing needs you. Here is how delivery is going."
 msgid_plural "%d things need you. Here is how delivery is going."
@@ -3162,43 +3975,52 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Nothing is waiting on you. Here is how delivery is going."
 msgstr ""
 
 #. translators: 1: time-of-day greeting, 2: current user's display name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%1$s, %2$s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "there"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not load the dashboard"
 msgstr ""
 
 #. translators: %s: length of the period, such as "30 days".
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "vs previous %s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Connect email"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Set your sender"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Get ready to send"
 msgstr ""
 
 #. translators: %d: number of steps left.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d step left before your email is in safe hands."
 msgid_plural "%d steps left before your email is in safe hands."
@@ -3206,165 +4028,205 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "(done)"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Needs you"
 msgstr ""
 
 #: assets/js/index.js:2
-msgid "Most urgent first. Clear these and every message gets through."
+#: release/vulomail/assets/js/index.js:2
+msgid "Most urgent first. Clear these so your provider keeps accepting messages."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "You're all caught up"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Nothing has failed. Finish the steps above and every message is in safe hands."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Everything is connected and nothing has failed."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Get more from VuloMail"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "What would make the biggest difference next."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivery"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Date range"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Key figures"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Emails delivered"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Text messages delivered"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivery rate"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Nothing sent yet"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivered out of every attempt"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Open the log to see why"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Emails sent"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Text messages sent"
 msgstr ""
 
 #. translators: 1: date, 2: number of messages.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Busiest day %1$s, with %2$d delivered."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivered messages per day. Failed ones show as a red line."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Chart channel"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sending through"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Text messages for site, store and customer events."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not load SMS alerts"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Customise every plugin’s email templates from one place."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "All"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not open editor"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not save the email"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Store"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Customer"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Admin"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent to anyone"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent to stores"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent to customers"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent to you"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not switch the email"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not load email templates"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Search emails…"
 msgstr ""
 
 #. translators: %d: number of emails shown.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d email"
 msgid_plural "%d emails"
@@ -3372,247 +4234,303 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Clear all"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "No emails match"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Try another filter or search. Plugins add their emails with the vulomail_email_templates filter."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%1$d of %2$d on"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Turn all on"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Turn all off"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Send %s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Turn each email on or off, and customise what it says."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Every email and SMS sent from this site."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Date"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Status"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "To"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Subject"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent with"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sent by"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Opened"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Clicked"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Error"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Every email and text message this site has tried to send."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delete all"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Export"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not load the log"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Search recipient or subject…"
 msgstr ""
 
 #. translators: %d: number of entries.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "All channels (%d)"
 msgstr ""
 
 #. translators: %d: number of emails.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Email (%d)"
 msgstr ""
 
 #. translators: %d: number of text messages.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "SMS (%d)"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Text message"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "(no subject)"
 msgstr ""
 
 #. translators: %s: recipient addresses or numbers.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "To %s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Actions"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "View"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "No entries match. Try another tab, filter or search."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Nothing has been logged yet."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delete entry"
 msgstr ""
 
 #. translators: %s: provider name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "via %s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "From"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Preview"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Plain text"
 msgstr ""
 
 #. translators: 1: opening link tag to Settings → Privacy & data, 2: closing link tag.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "The recipient is hidden, so this can't be resent. Turn off \"Hide recipients\" under %1$sSettings → Privacy & data%2$s to allow resending new messages."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Subject:"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Email preview"
 msgstr ""
 
 #. translators: 1: opening link tag to Settings → Privacy & data, 2: closing link tag.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Message content was not stored. Turn on \"Save message content\" under %1$sSettings → Privacy & data%2$s to keep it for new messages and allow resending."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Details"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Attachments"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Provider ID"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Provider ID copied."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not copy. Select the ID and copy it yourself."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Copy provider ID"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delivery attempts"
 msgstr ""
 
 #. translators: 1: attempt number, 2: provider name.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%1$d. %2$s"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Accepted the message"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Activity"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Opens"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Clicks"
 msgstr ""
 
 #. translators: %s: date of the latest open or click.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Last %s"
 msgstr ""
 
 #. translators: 1: number of clicks on this link, 2: first and last click dates.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%1$d click · %2$s"
 msgid_plural "%1$d clicks · %2$s"
@@ -3620,15 +4538,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Estimates: some mail apps block images, and security scanners can open links on their own."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Delete all logs?"
 msgstr ""
 
 #. translators: %d: number of log entries.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "Delete %d log entry?"
 msgid_plural "Delete %d log entries?"
@@ -3636,23 +4557,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Every email and SMS log entry will be permanently deleted. This cannot be undone."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The message and its delivery details will be permanently deleted. This cannot be undone."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Deleting…"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "All log entries deleted."
 msgstr ""
 
 #. translators: %d: number of deleted log entries.
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 #, js-format
 msgid "%d log entry deleted."
 msgid_plural "%d log entries deleted."
@@ -3660,73 +4586,91 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Connections, sender, SMS, privacy, tests and diagnostics."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Could not load settings"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Loading…"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Emails and text messages sent and failed over the selected period."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Channels & quick actions"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Whether email and SMS are set up, which connection each is sending through, and shortcuts to common tasks."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "How many text message alerts are switched on, and what they can do."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Recent failures"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "The latest messages that could not be delivered."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send a test email"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Check that email is going out through a connection."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Send a test SMS"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Check that text messages are going out through a connection."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Checks of this site's delivery setup. Nothing here changes any setting."
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Search…"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Everything"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Tabs"
 msgstr ""
 
 #: assets/js/index.js:2
+#: release/vulomail/assets/js/index.js:2
 msgid "Sections"
 msgstr ""

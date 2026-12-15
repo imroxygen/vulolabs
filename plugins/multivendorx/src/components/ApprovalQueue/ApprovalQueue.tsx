@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useState, useEffect } from 'react';
 
 import { getApiLink, useModules } from '@zyra/core';
@@ -55,13 +55,13 @@ const ApprovalQueue = () => {
 		let apiConfigs: any[] = [
 			{
 				id: 'stores',
-				url: getApiLink(appLocalizer, 'stores'),
+				url: getApiLink(multivendorxAppLocalizer, 'stores'),
 				params: { status: 'pending', page: 1, row: 1 },
 				header: 'x-wp-status-pending',
 			},
 			{
 				id: 'products',
-				url: `${appLocalizer.apiUrl}/wc/v3/products`,
+				url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
 				params: {
 					per_page: 1,
 					meta_key: 'multivendorx_store_id',
@@ -71,7 +71,7 @@ const ApprovalQueue = () => {
 			},
 			{
 				id: 'coupons',
-				url: `${appLocalizer.apiUrl}/wc/v3/coupons`,
+				url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons`,
 				params: {
 					per_page: 1,
 					meta_key: 'multivendorx_store_id',
@@ -81,13 +81,13 @@ const ApprovalQueue = () => {
 			},
 			{
 				id: 'withdrawal',
-				url: getApiLink(appLocalizer, 'stores'),
+				url: getApiLink(multivendorxAppLocalizer, 'stores'),
 				params: { page: 1, row: 1, pending_withdraw: true },
 				header: 'x-wp-total',
 			},
 			{
 				id: 'deactivate-requests',
-				url: getApiLink(appLocalizer, 'stores'),
+				url: getApiLink(multivendorxAppLocalizer, 'stores'),
 				params: { page: 1, row: 1, deactivate: true },
 				header: 'x-wp-total',
 			},
@@ -96,14 +96,14 @@ const ApprovalQueue = () => {
 		apiConfigs = applyFilters(
 			'multivendorx_approval_queue_api_configs',
 			apiConfigs,
-			{ appLocalizer }
+			{ multivendorxAppLocalizer }
 		);
 
 		fetchQueueCounts(apiConfigs, (id, count) => store.setCount(id, count));
 	}, []);
 
 	const { modules } = useModules();
-	const settings = appLocalizer.admin_settings || {};
+	const settings = multivendorxAppLocalizer.admin_settings || {};
 	const location = new URLSearchParams(useLocation().hash.substring(1));
 
 	const baseSettingContent = [
@@ -257,7 +257,7 @@ const ApprovalQueue = () => {
 			prepareUrl={(subTab: string) =>
 				`?page=multivendorx#&tab=approval-queue&subtab=${subTab}`
 			}
-			appLocalizer={appLocalizer}
+			multivendorxAppLocalizer={multivendorxAppLocalizer}
 			menuIcon={true}
 			Link={Link}
 			variant={'card'}

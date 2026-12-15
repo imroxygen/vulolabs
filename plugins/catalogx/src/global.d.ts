@@ -31,7 +31,7 @@ declare global {
         settings_databases_value: any; // Use a more specific type if possible
         active_modules: string[];
         user_role: string;
-        khali_dabba: boolean;
+        data_populated: boolean;
         pro_url: string;
         order_edit: string;
         currency: string;
@@ -84,7 +84,7 @@ declare global {
         vuloform: VuloFormAdminData;
         /** Where to send the shopper after a successful enquiry; '' to stay on the page. */
         redirect_url: string;
-        khali_dabba: boolean;
+        data_populated: boolean;
         product_data: Array;
         default_placeholder: { name: string; email: string };
         content_before_form: any;
@@ -99,7 +99,7 @@ declare global {
         name: string;
         email: string;
         quote_my_account_url: string;
-        khali_dabba: boolean;
+        data_populated: boolean;
     }
 
     interface QuoteButton {
@@ -119,7 +119,7 @@ declare global {
     declare module '*.jpeg';
     declare module '*.gif';
 
-    var appLocalizer: AppLocalizer;
+    var catalogxAppLocalizer: AppLocalizer;
     var enquiryFormData: EnquiryFormData;
     var quoteCart: QuoteCart;
     var quoteButton: QuoteButton;

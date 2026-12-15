@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -31,11 +31,11 @@ interface ShippingRatesByCountryProps {
 const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 	storeId,
 }) => {
-	storeId = appLocalizer?.store_id || storeId;
+	storeId = multivendorxAppLocalizer?.store_id || storeId;
 	const [rates, setRates] = useState<ShippingCountryRate[]>([]);
 
-	const countries = appLocalizer?.country_list || {};
-	const statesByCountry = appLocalizer?.state_list || {};
+	const countries = multivendorxAppLocalizer?.country_list || {};
+	const statesByCountry = multivendorxAppLocalizer?.state_list || {};
 	useEffect(() => {
 		if (!storeId) {
 			return;
@@ -44,8 +44,8 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 		const fetchShippingRates = async () => {
 			try {
 				const response = await axios.get(
-					getApiLink(appLocalizer, `stores/${storeId}`),
-					{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+					getApiLink(multivendorxAppLocalizer, `stores/${storeId}`),
+					{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 				);
 
 				let shippingRates = [];
@@ -80,13 +80,13 @@ const ShippingRatesByCountry: React.FC<ShippingRatesByCountryProps> = ({
 		setRates(updatedRates);
 		try {
 			await axios.post(
-				getApiLink(appLocalizer, `stores/${storeId}`),
+				getApiLink(multivendorxAppLocalizer, `stores/${storeId}`),
 				{
 					multivendorx_shipping_rates: JSON.stringify(updatedRates),
 				},
 				{
 					headers: {
-						'X-WP-Nonce': appLocalizer.nonce,
+						'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 						'Content-Type': 'application/json',
 					},
 				}

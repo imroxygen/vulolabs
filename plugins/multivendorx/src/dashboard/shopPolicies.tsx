@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -16,7 +16,7 @@ import {
 import { __ } from '@wordpress/i18n';
 
 const ShopPolicies = () => {
-	const id = appLocalizer.store_id;
+	const id = multivendorxAppLocalizer.store_id;
 	const [formData, setFormData] = useState<{ [key: string]: string }>({});
 
 	useEffect(() => {
@@ -26,8 +26,8 @@ const ShopPolicies = () => {
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => {
 			const data = res.data || {};
 			setFormData((prev) => ({ ...prev, ...data }));
@@ -46,8 +46,8 @@ const ShopPolicies = () => {
 	const autoSave = (updatedData: { [key: string]: string }) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {

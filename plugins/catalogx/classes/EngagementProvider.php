@@ -94,20 +94,20 @@ class EngagementProvider {
                     'event' => 'setup_completed',
                 ),
                 'content'   => array(
-                    'title'       => __( 'Explore more catalog capabilities', 'catalogx' ),
-                    'description' => __( 'CatalogX Pro adds advanced enquiry/quote workflows, wholesale pricing rules and bulk tools.', 'catalogx' ),
+                    'title'       => __( 'Explore more catalog capabilities', 'woocommerce-catalog-enquiry' ),
+                    'description' => __( 'CatalogX Pro adds advanced enquiry/quote workflows, wholesale pricing rules and bulk tools.', 'woocommerce-catalog-enquiry' ),
                     'layout'      => 'card',
                 ),
                 'actions'   => array(
                     array(
                         'id'    => 'explore',
-                        'label' => __( 'Explore CatalogX Pro', 'catalogx' ),
+                        'label' => __( 'Explore CatalogX Pro', 'woocommerce-catalog-enquiry' ),
                         'type'  => 'url',
                         'url'   => CATALOGX_PRO_SHOP_URL,
                     ),
                     array(
                         'id'    => 'dismiss',
-                        'label' => __( 'Dismiss', 'catalogx' ),
+                        'label' => __( 'Dismiss', 'woocommerce-catalog-enquiry' ),
                         'type'  => 'dismiss',
                     ),
                 ),

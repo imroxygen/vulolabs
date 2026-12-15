@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -10,7 +10,7 @@ export default {
 		'multivendorx'
 	),
 	headerIcon: 'social-media-content',
-	submitUrl: `stores/${appLocalizer.store_id}`,
+	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,
 	modal: [
 		// Facebook
 		{

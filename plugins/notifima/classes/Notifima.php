@@ -77,7 +77,6 @@ class Notifima {
         add_action( 'woocommerce_loaded', array( $this, 'init_plugin' ) );
         add_action( 'plugins_loaded', array( $this, 'handle_plugin_migration' ) );
         add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
-        add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
     }
 
     /**
@@ -87,20 +86,20 @@ class Notifima {
      */
     public function set_default_value() {
         $default_values                   = array(
-            'double_opt_in_success'     => __( 'Kindly check your inbox to confirm the subscription.', 'notifima' ),
-            'shown_interest_text'       => __( 'Kindly check your inbox to confirm the subscription.', 'notifima' ),
-            'email_placeholder_text'    => __( 'Enter your email', 'notifima' ),
-            'alert_text'                => __( 'Receive in-stock notifications for this.', 'notifima' ),
-            'unsubscribe_button_text'   => __( 'Unsubscribe', 'notifima' ),
-            'subscribe_button_text'     => __( 'Notify me', 'notifima' ),
-            'alert_success'             => __( 'Thank you for expressing interest in %product_title%. We will notify you via email once it is back in stock.', 'notifima' ),
+            'double_opt_in_success'     => __( 'Kindly check your inbox to confirm the subscription.', 'woocommerce-product-stock-alert' ),
+            'shown_interest_text'       => __( 'Kindly check your inbox to confirm the subscription.', 'woocommerce-product-stock-alert' ),
+            'email_placeholder_text'    => __( 'Enter your email', 'woocommerce-product-stock-alert' ),
+            'alert_text'                => __( 'Receive in-stock notifications for this.', 'woocommerce-product-stock-alert' ),
+            'unsubscribe_button_text'   => __( 'Unsubscribe', 'woocommerce-product-stock-alert' ),
+            'subscribe_button_text'     => __( 'Notify me', 'woocommerce-product-stock-alert' ),
+            'alert_success'             => __( 'Thank you for expressing interest in %product_title%. We will notify you via email once it is back in stock.', 'woocommerce-product-stock-alert' ),
             // Translators: This message display already registered user to display already registered message.
-            'alert_email_exist'         => __( '%customer_email% is already registered for %product_title%. Please attempt a different email address.', 'notifima' ),
-            'valid_email'               => __( 'Please enter a valid email ID and try again.', 'notifima' ),
+            'alert_email_exist'         => __( '%customer_email% is already registered for %product_title%. Please attempt a different email address.', 'woocommerce-product-stock-alert' ),
+            'valid_email'               => __( 'Please enter a valid email ID and try again.', 'woocommerce-product-stock-alert' ),
             // Translators: This message display user sucessfully unregistered.
-            'alert_unsubscribe_message' => __( '%customer_email% is successfully unsubscribed.', 'notifima' ),
-            'ban_email_domain_text'     => __( 'This email domain is baned in our site, kindly use another email domain.', 'notifima' ),
-            'ban_email_address_text'    => __( 'This email address is baned in our site, kindly use another email address.', 'notifima' ),
+            'alert_unsubscribe_message' => __( '%customer_email% is successfully unsubscribed.', 'woocommerce-product-stock-alert' ),
+            'ban_email_domain_text'     => __( 'This email domain is baned in our site, kindly use another email domain.', 'woocommerce-product-stock-alert' ),
+            'ban_email_address_text'    => __( 'This email address is baned in our site, kindly use another email address.', 'woocommerce-product-stock-alert' ),
         );
         $this->container['default_value'] = $default_values;
     }
@@ -116,12 +115,12 @@ class Notifima {
     public function plugin_row_meta( $links, $file ) {
         if ( Notifima()->plugin_base === $file ) {
             $row_meta = array(
-                'docs'    => '<a href="https://notifima.com/docs/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=notifima" aria-label="' . esc_attr__( 'View WooCommerce documentation', 'notifima' ) . '" target="_blank">' . esc_html__( 'Docs', 'notifima' ) . '</a>',
-                'support' => '<a href="https://wordpress.org/support/plugin/woocommerce-product-stock-alert/" aria-label="' . esc_attr__( 'Visit community forums', 'notifima' ) . '" target="_blank">' . esc_html__( 'Support', 'notifima' ) . '</a>',
+                'docs'    => '<a href="https://notifima.com/docs/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=notifima" aria-label="' . esc_attr__( 'View WooCommerce documentation', 'woocommerce-product-stock-alert' ) . '" target="_blank">' . esc_html__( 'Docs', 'woocommerce-product-stock-alert' ) . '</a>',
+                'support' => '<a href="https://wordpress.org/support/plugin/woocommerce-product-stock-alert/" aria-label="' . esc_attr__( 'Visit community forums', 'woocommerce-product-stock-alert' ) . '" target="_blank">' . esc_html__( 'Support', 'woocommerce-product-stock-alert' ) . '</a>',
             );
 
-            if ( ! Utill::is_khali_dabba() ) {
-                $row_meta['go_pro'] = '<a href="' . NOTIFIMA_PRO_SHOP_URL . '" class="notifima-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'notifima' ) . '</a>';
+            if ( ! Utill::notifima_is_populated() ) {
+                $row_meta['go_pro'] = '<a href="' . NOTIFIMA_PRO_SHOP_URL . '" class="notifima-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ) . '</a>';
             }
 
             return array_merge( $links, $row_meta );
@@ -170,7 +169,6 @@ class Notifima {
      * @return void
      */
     public function init_plugin() {
-        $this->load_plugin_textdomain();
         $this->init_classes();
 
         do_action( 'notifima_loaded' );
@@ -225,20 +223,6 @@ class Notifima {
         }
     }
 
-    /**
-     * Load Localisation files.
-     * Note: the first-loaded translation file overrides any following ones if the same translation is present.
-     *
-     * @access public
-     * @return void
-     */
-    public function load_plugin_textdomain() {
-        if ( version_compare( get_bloginfo( 'version' ), '6.7', '<' ) ) {
-            load_plugin_textdomain( 'notifima', false, plugin_basename( dirname( __DIR__ ) ) . '/languages' );
-        } else {
-            load_textdomain( 'notifima', WP_LANG_DIR . '/plugins/notifima-' . determine_locale() . '.mo' );
-        }
-    }
 
     /**
      * Magic getter function to get the reference of class.
@@ -287,8 +271,8 @@ class Notifima {
                     'type'    => 'operational',
                     'source'  => 'notifima',
                     'content' => array(
-                        'title'       => __( 'Notifima is updating the database', 'notifima' ),
-                        'description' => __( 'Notifima is currently updating the database in the background. Please be patient while the process completes.', 'notifima' ),
+                        'title'       => __( 'Notifima is updating the database', 'woocommerce-product-stock-alert' ),
+                        'description' => __( 'Notifima is currently updating the database in the background. Please be patient while the process completes.', 'woocommerce-product-stock-alert' ),
                     ),
                 )
             );
@@ -300,8 +284,8 @@ class Notifima {
                     'type'    => 'system',
                     'source'  => 'notifima',
                     'content' => array(
-                        'title'       => __( 'Notifima is experiencing configuration issues', 'notifima' ),
-                        'description' => __( 'To ensure proper functioning, kindly deactivate and then activate the plugin.', 'notifima' ),
+                        'title'       => __( 'Notifima is experiencing configuration issues', 'woocommerce-product-stock-alert' ),
+                        'description' => __( 'To ensure proper functioning, kindly deactivate and then activate the plugin.', 'woocommerce-product-stock-alert' ),
                     ),
                 )
             );
@@ -316,11 +300,11 @@ class Notifima {
      */
     public static function notifima_settings( $links ) {
         $plugin_links = array(
-            '<a href="' . admin_url( 'admin.php?page=notifima#&tab=settings&subtab=automation' ) . '">' . __( 'Settings', 'notifima' ) . '</a>',
+            '<a href="' . admin_url( 'admin.php?page=notifima#&tab=settings&subtab=automation' ) . '">' . __( 'Settings', 'woocommerce-product-stock-alert' ) . '</a>',
         );
 
-        if ( ! Utill::is_khali_dabba() ) {
-            $links['go_pro'] = '<a href="' . NOTIFIMA_PRO_SHOP_URL . '" class="notifima-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'notifima' ) . '</a>';
+        if ( ! Utill::notifima_is_populated() ) {
+            $links['go_pro'] = '<a href="' . NOTIFIMA_PRO_SHOP_URL . '" class="notifima-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ) . '</a>';
         }
 
         return array_merge( $plugin_links, $links );

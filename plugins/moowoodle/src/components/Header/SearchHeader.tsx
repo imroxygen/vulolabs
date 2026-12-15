@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { HeaderComponent } from '@zyra/components';
@@ -92,8 +92,8 @@ export function SearchHeader() {
 			}}
 			onQueryUpdate={handleQueryUpdate}
 			onResultClick={handleResultClick}
-			free={appLocalizer.free_version}
-			pro={appLocalizer.pro_data?.version || undefined}
+			free={moowoodleAppLocalizer.free_version}
+			pro={moowoodleAppLocalizer.pro_data?.version || undefined}
 			utilityList={utilityList}
 			// Overridden by styles/design-system.scss: the scope picker fits its chosen label instead of a fixed width.
 			searchSize={7}

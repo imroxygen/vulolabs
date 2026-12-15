@@ -97,35 +97,35 @@ export const subscriptions = [
 export const defaultCategoryCounts = [
 	{
 		value: 'all',
-		label: __('All', 'notifima'),
+		label: __('All', 'woocommerce-product-stock-alert'),
 		count: 12,
 	},
 	{
 		value: 'subscribed',
-		label: __('Subscribed', 'notifima'),
+		label: __('Subscribed', 'woocommerce-product-stock-alert'),
 		count: 9,
 	},
 	{
 		value: 'unsubscribed',
-		label: __('Unsubscribed', 'notifima'),
+		label: __('Unsubscribed', 'woocommerce-product-stock-alert'),
 		count: 0,
 	},
 	{
 		value: 'notification_sent',
-		label: __('Notification Sent', 'notifima'),
+		label: __('Notification Sent', 'woocommerce-product-stock-alert'),
 		count: 3,
 	},
 ];
 
 export const csvHeaders = {
-	id: { label: __('Subscriber ID', 'notifima') },
-	product: { label: __('Product', 'notifima') },
-	product_id: { label: __('Product ID', 'notifima') },
-	sku: { label: __('SKU', 'notifima') },
-	email: { label: __('Email', 'notifima') },
-	phone: { label: __('Phone', 'notifima') },
-	status: { label: __('Status', 'notifima') },
-	reg_user: { label: __('Registered User', 'notifima') },
-	date: { label: __('Date', 'notifima') },
-	image: { label: __('Product Image URL', 'notifima') },
+	id: { label: __('Subscriber ID', 'woocommerce-product-stock-alert') },
+	product: { label: __('Product', 'woocommerce-product-stock-alert') },
+	product_id: { label: __('Product ID', 'woocommerce-product-stock-alert') },
+	sku: { label: __('SKU', 'woocommerce-product-stock-alert') },
+	email: { label: __('Email', 'woocommerce-product-stock-alert') },
+	phone: { label: __('Phone', 'woocommerce-product-stock-alert') },
+	status: { label: __('Status', 'woocommerce-product-stock-alert') },
+	reg_user: { label: __('Registered User', 'woocommerce-product-stock-alert') },
+	date: { label: __('Date', 'woocommerce-product-stock-alert') },
+	image: { label: __('Product Image URL', 'woocommerce-product-stock-alert') },
 };

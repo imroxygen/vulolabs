@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
@@ -91,8 +91,8 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'transactions'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'transactions'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				page: 1,
 				row: 3,
@@ -117,8 +117,8 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 
 		axios({
 			method: 'GET',
-			url: `${appLocalizer.apiUrl}/wc/v3/products`,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				page: 1,
 				per_page: 3,
@@ -311,7 +311,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 						)}
 						action={viewAll(() =>
 							window.open(
-								`${appLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${id}`,
+								`${multivendorxAppLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${id}`,
 								'_self'
 							)
 						)}
@@ -322,7 +322,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 									product.images && product.images.length > 0
 										? product.images[0].src
 										: null;
-								const editUrl = `${appLocalizer.site_url.replace(
+								const editUrl = `${multivendorxAppLocalizer.site_url.replace(
 									/\/$/,
 									''
 								)}/wp-admin/post.php?post=${

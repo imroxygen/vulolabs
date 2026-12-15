@@ -125,6 +125,19 @@ class Rest {
                 }
             }
 
+            // catalogx_create_item_permissions_check() only checks the user's capability, not the
+            // per-user/role and per-product/category/store exclusion rules - enforce those here too,
+            // so a direct REST call can't bypass them the way submitting through the UI never could.
+            if ( ! Util::is_available() ) {
+                return new \WP_Error( 'catalogx_enquiry_not_available', __( 'Enquiries are not available for your account.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
+            }
+
+            foreach ( array_keys( $product_info ) as $enquiry_product_id ) {
+                if ( ! Util::is_available_for_product( (int) $enquiry_product_id ) ) {
+                    return new \WP_Error( 'catalogx_enquiry_not_available', __( 'Enquiries are not available for one or more of these products.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
+                }
+            }
+
             // Get extra fields.
             $additional_fields = array();
             foreach ( $enquiry_form_fields as $key => $value ) {
@@ -252,7 +265,7 @@ class Rest {
                 }
 
                 $product_name_text = count( $enquired_product_names ) > 1
-                    ? __( 'MULTIPLE PRODUCTS', 'catalogx' )
+                    ? __( 'MULTIPLE PRODUCTS', 'woocommerce-catalog-enquiry' )
                     : ( $enquired_product_names[0] ?? '' );
 
                 $enquiry_details = '';
@@ -289,7 +302,7 @@ class Rest {
                     ? get_permalink( $redirect_page_id )
                     : '';
 
-                $success_message = __( 'Enquiry sent successfully', 'catalogx' );
+                $success_message = __( 'Enquiry sent successfully', 'woocommerce-catalog-enquiry' );
 
                 do_action( 'catalogx_clear_enquiry' );
 

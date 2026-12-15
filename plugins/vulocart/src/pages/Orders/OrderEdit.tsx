@@ -1208,7 +1208,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 
 					{ null !== activeModules && ! activeModules.includes( 'pdf-invoices' ) && (
 						<CardComponent titleIcon="document" title={ __( 'Documents', 'vulocart' ) } desc={ __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ) }>
-							{ ! vulocartLocalizer.pro_version || ! vulocartLocalizer.khali_dabba ? (
+							{ ! vulocartLocalizer.pro_version || ! vulocartLocalizer.data_populated ? (
 								<div className="vc-order-locked">
 									<p>{ __( 'PDF invoices and packing slips are part of VuloCart Pro.', 'vulocart' ) }</p>
 									<UpgradeToPro className="vc-order-btn" feature={ { title: __( 'Documents', 'vulocart' ), description: __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ), icon: 'document' } } />

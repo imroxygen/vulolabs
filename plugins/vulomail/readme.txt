@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -243,6 +243,9 @@ Data is kept by default. You can choose Delete everything before deleting the pl
 8. Logging and Privacy Settings.
 
 == Changelog ==
+
+= 1.0.5 - 2026-12-14 =
+* Updated  - External services disclosure wording in the readme for clarity.
 
 = 1.0.4 - 2026-12-09 =
 * Added    - Compatibility of WordPress 7.2.

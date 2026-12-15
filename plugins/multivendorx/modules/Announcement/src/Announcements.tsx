@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -72,8 +72,8 @@ export const Announcements: React.FC = () => {
 
 	const fetchStoreOptions = () => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -117,9 +117,9 @@ export const Announcements: React.FC = () => {
 
 		axios({
 			method: 'DELETE',
-			url: getApiLink(appLocalizer, `announcements/${selectedAn.id}`),
+			url: getApiLink(multivendorxAppLocalizer, `announcements/${selectedAn.id}`),
 			headers: {
-				'X-WP-Nonce': appLocalizer.nonce,
+				'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 			},
 		})
 			.then(() => {
@@ -190,8 +190,8 @@ export const Announcements: React.FC = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, 'announcements'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'announcements'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: { bulk: true, action, ids: selectedIds },
 		})
 			.then(() => {
@@ -205,8 +205,8 @@ export const Announcements: React.FC = () => {
 
 	const handleEdit = (id: number) => {
 		axios
-			.get(getApiLink(appLocalizer, `announcements/${id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `announcements/${id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				setFormData({
@@ -241,8 +241,8 @@ export const Announcements: React.FC = () => {
 		setSubmitting(true);
 
 		const endpoint = editId
-			? getApiLink(appLocalizer, `announcements/${editId}`)
-			: getApiLink(appLocalizer, 'announcements');
+			? getApiLink(multivendorxAppLocalizer, `announcements/${editId}`)
+			: getApiLink(multivendorxAppLocalizer, 'announcements');
 
 		const payload = {
 			...formData,
@@ -251,7 +251,7 @@ export const Announcements: React.FC = () => {
 		axios({
 			method: 'POST',
 			url: endpoint,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: payload,
 		})
 			.then((response) => {
@@ -345,9 +345,9 @@ export const Announcements: React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'announcements'), {
+			.get(getApiLink(multivendorxAppLocalizer, 'announcements'), {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					withCredentials: true,
 				},
 				params: {
@@ -543,7 +543,7 @@ export const Announcements: React.FC = () => {
 							}
 							usePlainText={false}
 							tinymceApiKey={
-								appLocalizer.admin_settings['overview'][
+								multivendorxAppLocalizer.admin_settings['overview'][
 									'tinymce_api_section'
 								] ?? ''
 							}
@@ -660,7 +660,7 @@ export const Announcements: React.FC = () => {
 								) => {
 									handleBulkAction(action, selectedIds);
 								}}
-								format={appLocalizer.date_format}
+								format={multivendorxAppLocalizer.date_format}
 								rows={sampleRowsData.map(toInfoRow)}
 								totalRows={sampleRowsData.length}
 								categoryCounts={sampleCategoryCounts(
@@ -725,7 +725,7 @@ export const Announcements: React.FC = () => {
 							) => {
 								handleBulkAction(action, selectedIds);
 							}}
-							format={appLocalizer.date_format}
+							format={multivendorxAppLocalizer.date_format}
 						/>
 					</ListGate>
 				</ColumnComponent>

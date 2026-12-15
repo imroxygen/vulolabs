@@ -56,7 +56,7 @@ const CommercePanel = ({
 
 const Commerce = () => {
 	const RealPanel = useFilterSlot('vulopilot_commerce_panel');
-	const isModuleGate = Boolean(vulopilotAppLocalizer.khali_dabba);
+	const isModuleGate = Boolean(vulopilotAppLocalizer.data_populated);
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
 	const isUnlocked = Boolean(RealPanel);
 

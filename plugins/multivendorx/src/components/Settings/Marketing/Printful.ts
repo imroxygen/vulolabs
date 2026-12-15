@@ -34,7 +34,7 @@ export default {
             key: 'app-url',
             type: 'copy-to-clipboard',
             label: __('App URL','dc-woocommerce-multi-vendor'),
-            text: appLocalizer.site_url,
+            text: multivendorxAppLocalizer.site_url,
             settingDescription: __( 'The base URL of your store that Printful uses to identify and communicate with your application.', 'dc-woocommerce-multi-vendor' ),
             desc: __('This should match the URL registered in your Printful OAuth app settings. In production, use your live store URL (e.g. https://yourstore.com).', 'dc-woocommerce-multi-vendor'),
         },
@@ -42,7 +42,7 @@ export default {
             key: 'redirect-domains',
             type: 'copy-to-clipboard',
             label: __('Redirection Domains','dc-woocommerce-multi-vendor'),
-            text: appLocalizer.site_url,
+            text: multivendorxAppLocalizer.site_url,
             settingDescription: __( 'Domains authorized to receive OAuth callbacks from Printful after vendor authentication.', 'dc-woocommerce-multi-vendor' ),
             desc: __('Only requests originating from these domains will be accepted during the OAuth flow. Add your production domain before going live to prevent authentication failures', 'dc-woocommerce-multi-vendor'),
         }

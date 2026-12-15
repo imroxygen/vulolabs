@@ -20,7 +20,7 @@ interface TourStep {
 	finish?: boolean;
 }
 
-export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
+export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[] => [
 	{
 		selector:
 			'.store-dashboard .analytics-container .analytics-item:first-child',
@@ -31,7 +31,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/dashboard/settings`,
+			link: `${multivendorxAppLocalizer.site_url}/dashboard/settings`,
 			step: 1,
 		},
 	},
@@ -44,7 +44,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/dashboard/settings`,
+			link: `${multivendorxAppLocalizer.site_url}/dashboard/settings`,
 			step: 2,
 		},
 	},
@@ -57,7 +57,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/dashboard/commissions`,
+			link: `${multivendorxAppLocalizer.site_url}/dashboard/commissions`,
 			step: 3,
 		},
 	},
@@ -70,7 +70,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/dashboard/withdrawls`,
+			link: `${multivendorxAppLocalizer.site_url}/dashboard/withdrawls`,
 			step: 4,
 		},
 	},
@@ -83,7 +83,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/dashboard/dashboard`,
+			link: `${multivendorxAppLocalizer.site_url}/dashboard/dashboard`,
 			step: 5,
 		},
 	},
@@ -96,7 +96,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/dashboard/dashboard`,
+			link: `${multivendorxAppLocalizer.site_url}/dashboard/dashboard`,
 			step: 6,
 		},
 	},

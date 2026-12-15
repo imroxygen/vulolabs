@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -26,8 +26,8 @@ const OrderReport: React.FC = () => {
 	 */
 	useEffect(() => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -126,9 +126,9 @@ const OrderReport: React.FC = () => {
 
 	const downloadCSVByQuery = (query: QueryProps) => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: buildOrderQueryParams(query, false),
 			})
@@ -157,9 +157,9 @@ const OrderReport: React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: buildOrderQueryParams(query),
 			})
@@ -221,13 +221,13 @@ const OrderReport: React.FC = () => {
 				filters={filters}
 				buttonActions={buttonActions}
 				rowIds={rowIds}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 		</>

@@ -62,7 +62,7 @@ export function ProductTypesPage() {
 	}, [] );
 
 	const adminUrl = vulocartLocalizer.adminUrl as string;
-	const proActive = !! vulocartLocalizer.khali_dabba;
+	const proActive = !! vulocartLocalizer.data_populated;
 	const enabledCount = types.filter( ( row ) => row.enabled ).length;
 
 	const toggle = ( row: ProductTypeInfo ) => {

@@ -104,7 +104,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 				height="auto"
 				position="lightbox"
 			>
-				{vulopilotAppLocalizer.khali_dabba ? <ShowProPopup moduleName="copilot-chat" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.data_populated ? <ShowProPopup moduleName="copilot-chat" /> : <ShowProPopup />}
 			</PopupComponent>
 		</Card>
 	);

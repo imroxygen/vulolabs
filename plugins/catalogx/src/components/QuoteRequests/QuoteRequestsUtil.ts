@@ -97,32 +97,32 @@ export const dummyQuotes: QuoteRow[] = [
 export const defaultCategoryCounts = [
     {
         value: 'all',
-        label: __('All', 'catalogx'),
+        label: __('All', 'woocommerce-catalog-enquiry'),
         count: 10,
     },
     {
         value: 'wc-quote-new',
-        label: __('New', 'catalogx'),
+        label: __('New', 'woocommerce-catalog-enquiry'),
         count: 2,
     },
     {
         value: 'wc-quote-pending',
-        label: __('Pending', 'catalogx'),
+        label: __('Pending', 'woocommerce-catalog-enquiry'),
         count: 2,
     },
     {
         value: 'wc-quote-accepted',
-        label: __('Accepted', 'catalogx'),
+        label: __('Accepted', 'woocommerce-catalog-enquiry'),
         count: 1,
     },
     {
         value: 'wc-quote-rejected',
-        label: __('Rejected', 'catalogx'),
+        label: __('Rejected', 'woocommerce-catalog-enquiry'),
         count: 2,
     },
     {
         value: 'wc-quote-expired',
-        label: __('Expired', 'catalogx'),
+        label: __('Expired', 'woocommerce-catalog-enquiry'),
         count: 3,
     },
 ];

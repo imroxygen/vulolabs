@@ -70,7 +70,7 @@ jQuery( document ).ready( function ( $ ) {
             $.post(
                 enquiryFrontend.ajaxurl,
                 {
-                    action: 'add_variation_for_enquiry_mail',
+                    action: 'catalogx_add_variation_for_enquiry_mail',
                     nonce: enquiryFrontend.nonce,
                     product_id: variationId,
                     variation_payload: variationData,

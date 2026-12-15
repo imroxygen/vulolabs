@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useLocation, useNavigate } from 'react-router-dom';
 import StoreTable from './StoreTable';
 import EditStore from './Edit/EditStore';
@@ -46,10 +46,10 @@ const Stores = () => {
 	const checkSlugExists = async (slug: string): Promise<boolean> => {
 		try {
 			const response = await axios.get(
-				getApiLink(appLocalizer, 'stores'),
+				getApiLink(multivendorxAppLocalizer, 'stores'),
 				{
 					params: { slug },
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				}
 			);
 			return response.data.exists;
@@ -177,8 +177,8 @@ const Stores = () => {
 		try {
 			const response = await axios({
 				method: 'POST',
-				url: getApiLink(appLocalizer, 'stores'),
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				url: getApiLink(multivendorxAppLocalizer, 'stores'),
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				data: { formData: { ...formData, status: 'active' } },
 			});
 
@@ -352,7 +352,7 @@ const Stores = () => {
 										}
 										usePlainText={false}
 										tinymceApiKey={
-											appLocalizer
+											multivendorxAppLocalizer
 												.admin_settings[
 												'overview'
 											]?.['tinymce_api_section'] ?? ''
@@ -368,7 +368,7 @@ const Stores = () => {
 									<SelectInput
 										name="store_owners"
 										options={
-											appLocalizer?.store_owners || []
+											multivendorxAppLocalizer?.store_owners || []
 										}
 										value={formData.store_owners}
 										type="single-select"

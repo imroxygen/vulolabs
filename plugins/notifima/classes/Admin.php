@@ -90,7 +90,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::is_khali_dabba() ) {
+        if ( Utill::notifima_is_populated() ) {
             return;
         }
 
@@ -117,20 +117,20 @@ class Admin {
             // Array contain notifima submenu.
             $submenu_items = array(
                 'dashboard'         => array(
-                    'name'   => __( 'Dashboard', 'notifima' ),
+                    'name'   => __( 'Dashboard', 'woocommerce-product-stock-alert' ),
                     'subtab' => '',
                 ),
                 'subscribers-list'  => array(
-                    'name'   => __( 'Subscriber List', 'notifima' ),
+                    'name'   => __( 'Subscriber List', 'woocommerce-product-stock-alert' ),
                     'subtab' => '',
                 ),
                 'inventory-manager' => array(
-                    'name'   => __( 'Inventory Manager', 'notifima' ),
+                    'name'   => __( 'Inventory Manager', 'woocommerce-product-stock-alert' ),
                     'subtab' => '',
                 ),
                 // Settings (which also holds License) comes last, after the screens used day to day.
                 'settings'          => array(
-                    'name'   => __( 'Settings', 'notifima' ),
+                    'name'   => __( 'Settings', 'woocommerce-product-stock-alert' ),
                     'subtab' => 'automation',
                 ),
             );
@@ -152,19 +152,19 @@ class Admin {
             // Register the "Email Logs" submenu page (a VuloMail install pitch / redirect).
             add_submenu_page(
                 'notifima',
-                __( 'Email Logs', 'notifima' ),
-                "<span style='position: relative; display: block; width: 100%;' class='admin-menu'>" . esc_html__( 'Email Logs', 'notifima' ) . '</span>',
+                __( 'Email Logs', 'woocommerce-product-stock-alert' ),
+                "<span style='position: relative; display: block; width: 100%;' class='admin-menu'>" . esc_html__( 'Email Logs', 'woocommerce-product-stock-alert' ) . '</span>',
                 'manage_options',
                 self::EMAIL_LOGS_PAGE_SLUG,
                 array( $this, 'render_email_logs_page' )
             );
 
             // Register upgrade to pro submenu page.
-            if ( ! Utill::is_khali_dabba() ) {
+            if ( ! Utill::notifima_is_populated() ) {
                 add_submenu_page(
                     'notifima',
-                    __( 'Upgrade to Pro', 'notifima' ),
-                    '<div style="margin-left: -12px;" class="upgrade-to-pro"><i class="dashicons dashicons-awards"></i>' . esc_html__( 'Upgrade to Pro', 'notifima' ) . '</div> ',
+                    __( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ),
+                    '<div style="margin-left: -12px;" class="upgrade-to-pro"><i class="dashicons dashicons-awards"></i>' . esc_html__( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ) . '</div> ',
                     'manage_options',
                     'notifima-upgrade',
                     array( self::class, 'handle_external_redirects' )
@@ -199,7 +199,7 @@ class Admin {
      * @return mixed
      */
     public function register_subscribers_bulk_actions( $bulk_actions ) {
-        $bulk_actions['remove_subscribers'] = __( 'Remove Subscribers', 'notifima' );
+        $bulk_actions['remove_subscribers'] = __( 'Remove Subscribers', 'woocommerce-product-stock-alert' );
 
         return $bulk_actions;
     }
@@ -245,7 +245,7 @@ class Admin {
 
         $text = sprintf(
             // translators: %s: removed subscribers count.
-            _n( 'Removed subscribers from %s product.', 'Removed subscribers from %s products.', $bulk_remove_count, 'notifima' ),
+            _n( 'Removed subscribers from %s product.', 'Removed subscribers from %s products.', $bulk_remove_count, 'woocommerce-product-stock-alert' ),
             $bulk_remove_count
         );
 
@@ -263,7 +263,7 @@ class Admin {
                 'actions' => array(
                     array(
                         'id'    => 'dismiss',
-                        'label' => __( 'Dismiss', 'notifima' ),
+                        'label' => __( 'Dismiss', 'woocommerce-product-stock-alert' ),
                         'type'  => 'dismiss',
                     ),
                 ),
@@ -294,7 +294,7 @@ class Admin {
         $screen_id = $screen->id;
 
         if ( 'toplevel_page_notifima' === $screen_id || 'notifima_page_' . self::EMAIL_LOGS_PAGE_SLUG === $screen_id ) {
-            // Localizes `appLocalizer`, including the "Email Logs" page's VuloMail install
+            // Localizes `notifimaAppLocalizer`, including the "Email Logs" page's VuloMail install
             // state/CTA data (FrontendScripts::get_vulomail_data()).
             FrontendScripts::enqueue_admin_bundle();
         }
@@ -309,7 +309,7 @@ class Admin {
      * @return array Modified column headers.
      */
     public function display_subscriber_header( $columns ) {
-        return array_merge( $columns, array( 'product_subscriber' => __( 'Interested Person( s )', 'notifima' ) ) );
+        return array_merge( $columns, array( 'product_subscriber' => __( 'Interested Person( s )', 'woocommerce-product-stock-alert' ) ) );
     }
 
     /**
@@ -335,7 +335,7 @@ class Admin {
             $subscriber_count = $product->get_meta( Utill::NOTIFIMA_PRODUCT_META['subscribers'], true );
             ?>
             <p class="form-field">
-                <label class=""><?php esc_attr_e( 'Number of Interested Person( s )', 'notifima' ); ?></label>
+                <label class=""><?php esc_attr_e( 'Number of Interested Person( s )', 'woocommerce-product-stock-alert' ); ?></label>
                 <span class="no-subscriber"><?php echo esc_html( max( 0, (int) $subscriber_count ) ); ?></span>
             </p>
             <?php
@@ -357,7 +357,7 @@ class Admin {
             $subscriber_count = $product->get_meta( Utill::NOTIFIMA_PRODUCT_META['subscribers'], true );
             ?>
             <p class="form-row form-row-full interested-person">
-                <label class="stock-label"><?php esc_attr_e( 'Number of Interested Person( s ) : ', 'notifima' ); ?></label>
+                <label class="stock-label"><?php esc_attr_e( 'Number of Interested Person( s ) : ', 'woocommerce-product-stock-alert' ); ?></label>
                 <div class="variation-no-subscriber"><?php echo esc_html( max( 0, (int) $subscriber_count ) ); ?></div>
             </p>
             <?php
@@ -432,8 +432,8 @@ class Admin {
         woocommerce_wp_checkbox(
             array(
                 'id'          => Utill::NOTIFIMA_PRODUCT_META['product_discontinued'],
-                'label'       => __( 'Mark this product as discontinued', 'notifima' ),
-                'description' => __( 'Mark this product as discontinued from the shop.', 'notifima' ),
+                'label'       => __( 'Mark this product as discontinued', 'woocommerce-product-stock-alert' ),
+                'description' => __( 'Mark this product as discontinued from the shop.', 'woocommerce-product-stock-alert' ),
             )
         );
     }
@@ -449,8 +449,8 @@ class Admin {
             array(
                 'id'            => Utill::NOTIFIMA_PRODUCT_META['product_discontinued'] . '[' . $loop . ']',
                 'wrapper_class' => 'form-row form-row-full',
-                'label'         => __( 'Mark this variation as discontinued', 'notifima' ),
-                'description'   => __( 'Mark this variation as discontinued from the shop.', 'notifima' ),
+                'label'         => __( 'Mark this variation as discontinued', 'woocommerce-product-stock-alert' ),
+                'description'   => __( 'Mark this variation as discontinued from the shop.', 'woocommerce-product-stock-alert' ),
                 'value'         => get_post_meta(
                     $variation->ID,
                     Utill::NOTIFIMA_PRODUCT_META['product_discontinued'],

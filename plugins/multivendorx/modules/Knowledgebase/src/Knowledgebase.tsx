@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -76,8 +76,8 @@ export const KnowledgeBase: React.FC = () => {
 
 		axios({
 			method: 'DELETE',
-			url: getApiLink(appLocalizer, `knowledgebase/${selectedKb.id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `knowledgebase/${selectedKb.id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		})
 			.then(() => {
 				doRefreshTableData({});
@@ -133,8 +133,8 @@ export const KnowledgeBase: React.FC = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, 'knowledgebase'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'knowledgebase'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: { bulk: true, action, ids: selectedIds },
 		})
 			.then(() => {
@@ -149,8 +149,8 @@ export const KnowledgeBase: React.FC = () => {
 
 	const handleEdit = (id: number) => {
 		axios
-			.get(getApiLink(appLocalizer, `knowledgebase/${id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `knowledgebase/${id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				setFormData({
@@ -178,15 +178,15 @@ export const KnowledgeBase: React.FC = () => {
 		setSubmitting(true);
 
 		const endpoint = editId
-			? getApiLink(appLocalizer, `knowledgebase/${editId}`)
-			: getApiLink(appLocalizer, 'knowledgebase');
+			? getApiLink(multivendorxAppLocalizer, `knowledgebase/${editId}`)
+			: getApiLink(multivendorxAppLocalizer, 'knowledgebase');
 
 		const payload = { ...formData, status };
 
 		axios({
 			method: 'POST',
 			url: endpoint,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: payload,
 		})
 			.then((response) => {
@@ -255,8 +255,8 @@ export const KnowledgeBase: React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'knowledgebase'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'knowledgebase'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				withCredentials: true,
 				params: {
 					page: query.paged || 1,
@@ -458,7 +458,7 @@ export const KnowledgeBase: React.FC = () => {
 									}
 									usePlainText={false}
 									tinymceApiKey={
-										appLocalizer.admin_settings['overview'][
+										multivendorxAppLocalizer.admin_settings['overview'][
 											'tinymce_api_section'
 										] ?? ''
 									}
@@ -526,7 +526,7 @@ export const KnowledgeBase: React.FC = () => {
 								) => {
 									handleBulkAction(action, selectedIds);
 								}}
-								format={appLocalizer.date_format}
+								format={multivendorxAppLocalizer.date_format}
 								rows={sampleRowsData.map(toInfoRow)}
 								totalRows={sampleRowsData.length}
 								categoryCounts={sampleCategoryCounts(
@@ -588,7 +588,7 @@ export const KnowledgeBase: React.FC = () => {
 							) => {
 								handleBulkAction(action, selectedIds);
 							}}
-							format={appLocalizer.date_format}
+							format={multivendorxAppLocalizer.date_format}
 						/>
 					</ListGate>
 				</ColumnComponent>

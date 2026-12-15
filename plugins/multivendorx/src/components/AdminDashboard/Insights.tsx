@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -25,7 +25,7 @@ interface DashboardData {
 	period_choices?: number[];
 	/** The store's currency code. */
 	currency?: string;
-	is_pro?: boolean;
+	show_placeholder?: boolean;
 	/** Ids of the modules that are on. */
 	modules: string[];
 	/** All-time counts, for the setup steps. */
@@ -640,8 +640,8 @@ const Insights: React.FC<InsightsProps> = ({
 
 		setIsRefreshing(true);
 		axios
-			.get(getApiLink(appLocalizer, 'admin-dashboard'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'admin-dashboard'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { days },
 			})
 			.then((response) => !cancelled && setData(response.data))
@@ -699,7 +699,7 @@ const Insights: React.FC<InsightsProps> = ({
 	// The figures start with the first sale. Before it every tile and chart would be zero, and the setup card already
 	// says what to do next, so it is the whole dashboard (with anything already waiting in the queue).
 	const hasData = data.totals.orders > 0;
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!multivendorxAppLocalizer.show_placeholder;
 	const currency = data.currency ?? 'USD';
 	const money = (amount: number) => formatMoney(amount, currency);
 	const topMax = Math.max(1, ...data.top_stores.map((store) => store.sales));

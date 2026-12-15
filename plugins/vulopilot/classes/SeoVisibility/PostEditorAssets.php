@@ -56,7 +56,7 @@ class PostEditorAssets {
 			array(
 				'apiUrl'   => esc_url_raw( rest_url( VuloPilot()->rest_namespace ) ),
 				'nonce'    => wp_create_nonce( 'wp_rest' ),
-				'isPro'    => VuloPilot()->util->is_khali_dabba(),
+				'isPro'    => VuloPilot()->util->vulopilot_is_populated(),
 				'shopUrl'  => defined( 'VULOPILOT_PRO_SHOP_URL' ) ? VULOPILOT_PRO_SHOP_URL : '',
 				'metaKeys' => array_merge(
 					PostSeoMetaFields::META_KEYS,

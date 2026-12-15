@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import {
 	Legend,
@@ -78,8 +78,8 @@ const ProductReport: React.FC = () => {
 			setIsDashboardLoading(true);
 			try {
 				axios
-					.get(getApiLink(appLocalizer, 'stores'), {
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 						params: { options: true },
 					})
 					.then((response) => {
@@ -100,8 +100,8 @@ const ProductReport: React.FC = () => {
 				// 3. Chart data
 				axios({
 					method: 'GET',
-					url: `${appLocalizer.apiUrl}/wc/v3/products`,
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: { meta_key: 'multivendorx_store_id', per_page: 20 },
 				})
 					.then((response) => {
@@ -128,8 +128,8 @@ const ProductReport: React.FC = () => {
 				// 4. Top reviewed products
 				axios({
 					method: 'GET',
-					url: `${appLocalizer.apiUrl}/wc/v3/products`,
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: {
 						per_page: 5,
 						meta_key: 'multivendorx_store_id',
@@ -158,8 +158,8 @@ const ProductReport: React.FC = () => {
 				// 5. Top selling products
 				axios({
 					method: 'GET',
-					url: `${appLocalizer.apiUrl}/wc/v3/products`,
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: {
 						per_page: 5,
 						meta_key: 'multivendorx_store_id',
@@ -190,8 +190,8 @@ const ProductReport: React.FC = () => {
 				stockStatuses.forEach((status) => {
 					axios({
 						method: 'GET',
-						url: `${appLocalizer.apiUrl}/wc/v3/products`,
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 						params: {
 							meta_key: 'multivendorx_store_id',
 							per_page: 1,
@@ -302,9 +302,9 @@ const ProductReport: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsTableLoading(true);
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: buildProductQueryParams(query),
 			})
@@ -357,9 +357,9 @@ const ProductReport: React.FC = () => {
 
 	const downloadCSVByQuery = (query: QueryProps) => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: buildProductQueryParams(query, false),
 			})
@@ -601,13 +601,13 @@ const ProductReport: React.FC = () => {
 						filters={filters}
 						buttonActions={buttonActions}
 						rowIds={rowIds}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						currency={{
-							currencySymbol: appLocalizer.currency_symbol,
-							priceDecimals: appLocalizer.price_decimals,
-							decimalSeparator: appLocalizer.decimal_separator,
-							thousandSeparator: appLocalizer.thousand_separator,
-							currencyPosition: appLocalizer.currency_position,
+							currencySymbol: multivendorxAppLocalizer.currency_symbol,
+							priceDecimals: multivendorxAppLocalizer.price_decimals,
+							decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+							thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+							currencyPosition: multivendorxAppLocalizer.currency_position,
 						}}
 					/>
 				</CardComponent>

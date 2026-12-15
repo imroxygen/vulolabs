@@ -71,7 +71,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
             .catch(() => {
                 setResponse({
                     status: false,
-                    message: __('Unable to unsubscribe.', 'notifima'),
+                    message: __('Unable to unsubscribe.', 'woocommerce-product-stock-alert'),
                 });
             })
             .finally(() => {
@@ -144,7 +144,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                     status: false,
                     message: __(
                         'Something went wrong. Please try again.',
-                        'notifima'
+                        'woocommerce-product-stock-alert'
                     ),
                 });
             })
@@ -187,7 +187,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                     status: false,
                     message: __(
                         'Something went wrong. Please try again.',
-                        'notifima'
+                        'woocommerce-product-stock-alert'
                     ),
                 });
             })
@@ -247,7 +247,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder={__(
                                 'Enter your email',
-                                'notifima'
+                                'woocommerce-product-stock-alert'
                             )}
                             className="input-text notifima-default-subscribe-email"
                         />
@@ -258,8 +258,8 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                         className="notifima-subscribe-submit woocommerce-button button wp-element-button wp-block-button__link"
                     >
                         {loading
-                            ? __('Please wait...', 'notifima')
-                            : __('Notify Me', 'notifima')}
+                            ? __('Please wait...', 'woocommerce-product-stock-alert')
+                            : __('Notify Me', 'woocommerce-product-stock-alert')}
                     </button>
                 </form>
             )}
@@ -272,8 +272,8 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                     onClick={unsubscribe}
                 >
                     {loading
-                        ? __('Please wait...', 'notifima')
-                        : response.unsubscribe_button?.text ?? __('Unsubscribe', 'notifima')}
+                        ? __('Please wait...', 'woocommerce-product-stock-alert')
+                        : response.unsubscribe_button?.text ?? __('Unsubscribe', 'woocommerce-product-stock-alert')}
                 </button>
             )}
         </>
@@ -290,7 +290,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                         className="notifima-open-popup woocommerce-button button wp-element-button wp-block-button__link"
                         onClick={() => setShowPopup(true)}
                     >
-                        {__('Notify Me', 'notifima')}
+                        {__('Notify Me', 'woocommerce-product-stock-alert')}
                     </button>
 
                     {showPopup && (

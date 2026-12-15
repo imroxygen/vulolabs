@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { createRoot } from '@wordpress/element';
 import { BrowserRouter } from 'react-router-dom';
 import App from './app';
@@ -7,7 +7,7 @@ import 'leaflet/dist/leaflet.css';
 
 import { configureZyra, initializeModules } from '@zyra/core';
 
-configureZyra(appLocalizer);
+configureZyra(multivendorxAppLocalizer);
 initializeModules('multivendorx', 'free', 'modules');
 
 // 1. Try to mount admin panel if element is found
@@ -23,7 +23,7 @@ if (adminWrapper) {
 const vendorWrapper = document.getElementById('multivendorx-store-dashboard');
 
 if (vendorWrapper) {
-	const colors = appLocalizer?.color?.colors || {};
+	const colors = multivendorxAppLocalizer?.color?.colors || {};
 
 	document.documentElement.style.setProperty(
 		'--color-primary',
@@ -53,11 +53,11 @@ if (vendorWrapper) {
 	 *   URL: /?page_id=XX&segment=products&element=edit&context_id=123
 	 *   We use MemoryRouter (see dashboardRoutes.tsx) — BrowserRouter basename is not used.
 	 */
-	const sitePath = new URL(appLocalizer.site_url).pathname.replace(/\/$/, '');
+	const sitePath = new URL(multivendorxAppLocalizer.site_url).pathname.replace(/\/$/, '');
 
-	if (appLocalizer.permalink_structure) {
+	if (multivendorxAppLocalizer.permalink_structure) {
 		// Pretty permalink mode — use BrowserRouter with basename
-		const basename = `${sitePath}/${appLocalizer.dashboard_slug}`;
+		const basename = `${sitePath}/${multivendorxAppLocalizer.dashboard_slug}`;
 		createRoot(vendorWrapper).render(
 			<BrowserRouter basename={basename}>
 				<DashboardRoutes />

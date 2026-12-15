@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -58,12 +58,12 @@ const StoreReview: React.FC = () => {
 		try {
 			await axios
 				.post(
-					getApiLink(appLocalizer, `reviews/${selectedReview.id}`),
+					getApiLink(multivendorxAppLocalizer, `reviews/${selectedReview.id}`),
 					{
 						reply: replyText,
 						status: selectedReview.status,
 					},
-					{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+					{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 				)
 				.then(() => {
 					doRefreshTableData({});
@@ -80,8 +80,8 @@ const StoreReview: React.FC = () => {
 
 	const fetchReviewById = (id: number) => {
 		axios
-			.get(getApiLink(appLocalizer, `reviews/${id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `reviews/${id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const item = response.data;
@@ -160,8 +160,8 @@ const StoreReview: React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'reviews'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'reviews'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -170,7 +170,7 @@ const StoreReview: React.FC = () => {
 							? ''
 							: query.categoryFilter,
 					search_value: query.searchValue || '',
-					store_id: appLocalizer.store_id,
+					store_id: multivendorxAppLocalizer.store_id,
 					start_date: query.filter?.created_at?.startDate
 						? formatLocalDate(query.filter.created_at.startDate)
 						: '',
@@ -252,7 +252,7 @@ const StoreReview: React.FC = () => {
 				categoryCounts={categoryCounts}
 				search={{}}
 				filters={filters}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 			/>
 			{selectedReview && (
 				<PopupComponent

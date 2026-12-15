@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import PendingReportAbuse from './PendingAbuseReports';
@@ -7,11 +7,11 @@ import { getApiLink } from '@zyra/core';
 addFilter(
 	'multivendorx_compliance_api_configs',
 	'multivendorx/report-abuse-api',
-	(configs, { appLocalizer }) => {
+	(configs, { multivendorxAppLocalizer }) => {
 		configs.push({
 			id: 'report-abuse',
 			module: 'marketplace-compliance',
-			url: getApiLink(appLocalizer, 'compliance/report-abuse'),
+			url: getApiLink(multivendorxAppLocalizer, 'compliance/report-abuse'),
 			params: { page: 1, row: 1 },
 			header: 'x-wp-total',
 		});

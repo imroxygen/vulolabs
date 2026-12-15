@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -63,7 +63,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 	const [formData, setFormData] = useState<StoreData>({});
 
 	const storePayment: StorePaymentConfig =
-		(appLocalizer.store_payment_settings as StorePaymentConfig) || {};
+		(multivendorxAppLocalizer.store_payment_settings as StorePaymentConfig) || {};
 
 	const filteredStorePayment = Object.fromEntries(
 		Object.entries(storePayment).filter(([_, value]) => value !== null)
@@ -104,8 +104,8 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 	const autoSave = (updatedData: { [key: string]: unknown }) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		})
 			.then((res) => {
@@ -217,7 +217,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 											'multivendorx'
 										)}
 										<a
-											href={`${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=store-commissions`}
+											href={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=store-commissions`}
 										>
 											{__(
 												'global commission',
@@ -230,7 +230,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 							>
 								<div className="mvx-commission-input">
 									<TextInput
-										preText={appLocalizer.currency_symbol}
+										preText={multivendorxAppLocalizer.currency_symbol}
 										name="commission_fixed"
 										value={formData.commission_fixed}
 										onChange={(value) =>

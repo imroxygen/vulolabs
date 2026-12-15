@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -130,9 +130,9 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 	const fetchStoreData = () => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `stores/${id}`),
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
 			headers: {
-				'X-WP-Nonce': appLocalizer.nonce,
+				'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				registrations: 'registrations',
 			},
 		}).then((res) => {
@@ -171,8 +171,8 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 	const autoSave = (updatedData: StoreRegistrationFormData) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {
@@ -190,8 +190,8 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 		const updatedData = { ...formData, status };
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {

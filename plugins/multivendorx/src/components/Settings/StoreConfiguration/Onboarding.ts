@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -153,7 +153,7 @@ export default {
 			type: 'textarea',
 			label: __('Getting started message', 'dc-woocommerce-multi-vendor'),
 			value: __(
-				`Welcome aboard, [Store Name]!\nWe’ll guide you through the essential steps to launch your store on [${appLocalizer.marketplace_site}].`,
+				`Welcome aboard, [Store Name]!\nWe’ll guide you through the essential steps to launch your store on [${multivendorxAppLocalizer.marketplace_site}].`,
 				'multivendorx'
 			),
 			desc: __(

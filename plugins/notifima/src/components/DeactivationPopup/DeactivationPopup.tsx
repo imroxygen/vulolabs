@@ -63,7 +63,7 @@ const DeactivationPopup: React.FC = () => {
             onClose={ () => setOpen( false ) }
             width={ 28 }
             height="auto"
-            header={ { title: __( 'Before you deactivate Notifima…', 'notifima' ) } }
+            header={ { title: __( 'Before you deactivate Notifima…', 'woocommerce-product-stock-alert' ) } }
         >
             {/* zyra's `footer` prop renders position:fixed/bottom:0 regardless of position
                 variant, which detaches it onto its own viewport-fixed layer instead of the
@@ -72,25 +72,25 @@ const DeactivationPopup: React.FC = () => {
             <p>
                 { __(
                     'Sending a final diagnostic report helps us understand why plugins get deactivated. Nothing is sent unless you choose to, and no customer or order data is ever included.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 ) }
             </p>
             <ButtonInput
                 position="right"
                 buttons={ [
                     {
-                        text: __( 'Cancel', 'notifima' ),
+                        text: __( 'Cancel', 'woocommerce-product-stock-alert' ),
                         color: 'red',
                         onClick: () => setOpen( false ),
                     },
                     {
-                        text: __( 'Deactivate Without Sending', 'notifima' ),
+                        text: __( 'Deactivate Without Sending', 'woocommerce-product-stock-alert' ),
                         onClick: goToDeactivateUrl,
                     },
                     {
                         text: sending
-                            ? __( 'Sending…', 'notifima' )
-                            : __( 'Send report & Deactivate', 'notifima' ),
+                            ? __( 'Sending…', 'woocommerce-product-stock-alert' )
+                            : __( 'Send report & Deactivate', 'woocommerce-product-stock-alert' ),
                         disabled: sending,
                         onClick: handleSend,
                     },

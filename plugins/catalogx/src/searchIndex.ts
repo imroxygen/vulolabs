@@ -74,51 +74,51 @@ const PAGES: {
 }[] = [
 	{
 		id: 'dashboard',
-		name: __('Dashboard', 'catalogx'),
+		name: __('Dashboard', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Enquiries and quotes at a glance, setup, help and Free vs Pro.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		tab: 'dashboard',
 		icon: 'module',
 	},
 	{
 		id: 'help-support',
-		name: __('Help & Support', 'catalogx'),
+		name: __('Help & Support', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Documentation, the community, troubleshooting and contacting our team.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		tab: 'dashboard&view=help-support',
 		icon: 'customer-support',
 	},
 	{
 		id: 'enquiry-messages',
-		name: __('Enquiry Messages', 'catalogx'),
-		desc: __('Conversations with customers about products.', 'catalogx'),
+		name: __('Enquiry Messages', 'woocommerce-catalog-enquiry'),
+		desc: __('Conversations with customers about products.', 'woocommerce-catalog-enquiry'),
 		tab: 'enquiry-messages',
 		icon: 'enquiry',
 	},
 	{
 		id: 'quote-requests',
-		name: __('Quotation Requests', 'catalogx'),
-		desc: __('Quotes customers asked for, and their status.', 'catalogx'),
+		name: __('Quotation Requests', 'woocommerce-catalog-enquiry'),
+		desc: __('Quotes customers asked for, and their status.', 'woocommerce-catalog-enquiry'),
 		tab: 'quote-requests',
 		icon: 'quote',
 	},
 	{
 		id: 'wholesale-users',
-		name: __('Wholesale Users', 'catalogx'),
-		desc: __('Wholesale applications and approved buyers.', 'catalogx'),
+		name: __('Wholesale Users', 'woocommerce-catalog-enquiry'),
+		desc: __('Wholesale applications and approved buyers.', 'woocommerce-catalog-enquiry'),
 		tab: 'wholesale-users',
 		icon: 'wholesale',
 	},
 	{
 		id: 'rules',
-		name: __('Dynamic Pricing Rules', 'catalogx'),
+		name: __('Dynamic Pricing Rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Prices by role, customer, product, category or quantity.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		tab: 'rules',
 		icon: 'rules',

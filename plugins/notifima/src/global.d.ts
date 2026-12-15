@@ -13,7 +13,7 @@ declare global {
         value: string;
     }
 
-    /** What Notifima Pro passes in `appLocalizer.pro_data.license`. Empty without Pro. */
+    /** What Notifima Pro passes in `notifimaAppLocalizer.pro_data.license`. Empty without Pro. */
     interface LicenseFormData {
         is_active: boolean;
         is_staging: boolean;
@@ -43,7 +43,7 @@ declare global {
         restUrl: string;
         nonce: string;
         admin_url: string;
-        khali_dabba: boolean;
+        data_populated: boolean;
         settings_databases_value: any;
         pro_url: string;
         free_version: any;
@@ -62,7 +62,7 @@ declare global {
         nonce: string;
         display_type: string;
         lead_time?: string;
-        khali_dabba?: boolean;
+        data_populated?: boolean;
         email?: string;
         /** Whether VuloForm is installed and active. */
         vuloform_installed?: boolean;
@@ -85,7 +85,7 @@ declare global {
         form_id: number;
     }
 
-    var appLocalizer: AppLocalizer;
+    var notifimaAppLocalizer: AppLocalizer;
     var subscription: Subscription;
     var ajaxurl: string;
 

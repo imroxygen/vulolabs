@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';
@@ -163,7 +163,7 @@ const ProPitch: React.FC = () => {
 									'moowoodle'
 								)}{' '}
 								<a
-									href={`${appLocalizer.admin_url}plugin-install.php?tab=upload`}
+									href={`${moowoodleAppLocalizer.admin_url}plugin-install.php?tab=upload`}
 								>
 									{__('Upload plugin', 'moowoodle')}
 								</a>

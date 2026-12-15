@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate?utm_source=wporg&utm_medium=plugindescr
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 6.2.2
+Stable tag: 6.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,10 @@ With your opt-in, we share basic diagnostics (site URL, admin name/email, active
 7. Enquiry Dashboard
 
 == Changelog ==
+
+= 6.2.3 - 2026-12-14 =
+* Fixed     - Performance issue where WordPress rewrite rules were flushed on every request instead of once after activation.
+* Updated   - Prefixed internal JavaScript global and WordPress filter/hook names to avoid naming collisions with other plugins.
 
 = 6.2.2 - 2026-12-09 =
 * Added     - Compatibility of WordPress 7.2.

@@ -128,10 +128,10 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 
 		try {
 			const response = await axios.post(
-				getApiLink(appLocalizer, 'intelligence'),
+				getApiLink(multivendorxAppLocalizer, 'intelligence'),
 				null,
 				{
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: {
 						endpoint: 'suggestions',
 						user_prompt: userPrompt,

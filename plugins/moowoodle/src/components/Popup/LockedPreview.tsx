@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import { useState, type ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';
@@ -89,7 +89,7 @@ export function LockedPreview({
 								</button>
 								<a
 									className="mw-locked-link"
-									href={appLocalizer.shop_url}
+									href={moowoodleAppLocalizer.shop_url}
 									target="_blank"
 									rel="noreferrer"
 								>

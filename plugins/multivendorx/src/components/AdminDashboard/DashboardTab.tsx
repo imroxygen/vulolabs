@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import {
 	CardComponent,
@@ -77,7 +77,7 @@ const LEARN: HelpLink[] = [
 			'Walk through the main choices again, one screen at a time.',
 			'multivendorx'
 		),
-		link: `${appLocalizer.admin_url}admin.php?page=multivendorx-setup`,
+		link: `${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx-setup`,
 	},
 	{
 		icon: 'global-community',
@@ -251,12 +251,12 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!multivendorxAppLocalizer.show_placeholder;
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wp/v2/plugins`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wp/v2/plugins`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const pluginList: WPPlugin[] = response.data;
@@ -295,7 +295,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			});
 
 			window.open(
-				`${appLocalizer.admin_url}plugins.php?s=${slug}`,
+				`${multivendorxAppLocalizer.admin_url}plugins.php?s=${slug}`,
 				'_blank'
 			);
 			return;
@@ -305,9 +305,9 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wp/v2/plugins`,
+				`${multivendorxAppLocalizer.apiUrl}/wp/v2/plugins`,
 				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() => {
 				window.location.reload();

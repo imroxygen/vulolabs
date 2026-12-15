@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 // Context
 import { SettingProvider, useSetting } from '../contexts/SettingContext';
@@ -89,8 +89,8 @@ const settings: React.FC<SettingsProps> = () => {
 
 		useEffect(() => {
 			if (setting?.country) {
-				appLocalizer.all_store_meta = {
-					...appLocalizer.all_store_meta,
+				multivendorxAppLocalizer.all_store_meta = {
+					...multivendorxAppLocalizer.all_store_meta,
 					state: '',
 				};
 			}
@@ -99,13 +99,13 @@ const settings: React.FC<SettingsProps> = () => {
 		// Ensure settings context is initialized
 		useEffect(() => {
 			if (currentTab && settingName !== currentTab) {
-				setSetting(currentTab, appLocalizer.all_store_meta || {});
+				setSetting(currentTab, multivendorxAppLocalizer.all_store_meta || {});
 			}
 		}, [currentTab, settingName, setSetting]);
 
 		useEffect(() => {
 			if (settingName === currentTab) {
-				appLocalizer.all_store_meta = setting;
+				multivendorxAppLocalizer.all_store_meta = setting;
 			}
 		}, [setting, settingName, currentTab]);
 
@@ -140,10 +140,10 @@ const settings: React.FC<SettingsProps> = () => {
 				{settingName === currentTab ? (
 					<InputRenderer
 						settings={settingModal}
-						proSetting={appLocalizer.pro_settings_list}
+						proSetting={multivendorxAppLocalizer.pro_settings_list}
 						setting={setting}
 						updateSetting={updateSetting}
-						appLocalizer={appLocalizer}
+						multivendorxAppLocalizer={multivendorxAppLocalizer}
 						modules={modules}
 						Popup={ShowProPopup}
 						groupBySections={settingModal?.groupBySections}
@@ -165,7 +165,7 @@ const settings: React.FC<SettingsProps> = () => {
 						<GetForm currentTab={tab} />
 					)}
 					prepareUrl={prepareUrl}
-					appLocalizer={appLocalizer}
+					multivendorxAppLocalizer={multivendorxAppLocalizer}
 					variant="settings"
 					Link={SimpleLink}
 					menuIcon={true}

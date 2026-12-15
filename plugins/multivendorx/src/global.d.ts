@@ -21,7 +21,7 @@ declare global {
 		apiUrl: string;
 		restUrl: string;
 		nonce: string;
-		khali_dabba: string | boolean;
+		show_placeholder: string | boolean;
 		/** The admin's first name (or display name), for the dashboard greeting; empty when logged out. */
 		user_first_name?: string;
 		/** Ids of the modules that are on. */
@@ -139,7 +139,7 @@ declare global {
 		can_activate: boolean;
 	}
 
-	var appLocalizer: AppLocalizer;
+	var multivendorxAppLocalizer: AppLocalizer;
 	var color: Color;
 	var registrationForm: RegistrationForm;
 }

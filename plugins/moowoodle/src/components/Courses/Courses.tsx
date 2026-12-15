@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -51,8 +51,8 @@ const Course: React.FC = () => {
 	useEffect(() => {
 		axios({
 			method: 'get',
-			url: getApiLink(appLocalizer, 'courses'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(moowoodleAppLocalizer, 'courses'),
+			headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
 			params: { options: true },
 		})
 			.then((response) => {
@@ -189,9 +189,9 @@ const Course: React.FC = () => {
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'courses'),
+			url: getApiLink(moowoodleAppLocalizer, 'courses'),
 			headers: {
-				'X-WP-Nonce': appLocalizer.nonce,
+				'X-WP-Nonce': moowoodleAppLocalizer.nonce,
 				withCredentials: true,
 			},
 			params: {

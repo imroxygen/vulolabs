@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect } from 'react';
 import { applyFilters } from '@wordpress/hooks';
 import { SettingProvider } from '../../contexts/SettingContext';
@@ -84,7 +84,7 @@ const Settings: React.FC<SettingsProps> = () => {
 				prepareUrl={(subTab: string) =>
 					`?page=multivendorx#&tab=settings&subtab=${subTab}`
 				}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				Link={Link}
 				settingName={'Settings'}
 				// `admin-settings` is the class zyra scopes its settings spacing under; `multivendorx-settings` is the one

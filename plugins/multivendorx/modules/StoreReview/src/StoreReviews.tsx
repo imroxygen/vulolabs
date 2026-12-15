@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -72,8 +72,8 @@ const StoreReviews: React.FC = () => {
 
 		axios({
 			method: 'DELETE',
-			url: getApiLink(appLocalizer, `reviews/${selectedRv.id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `reviews/${selectedRv.id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		})
 			.then(() => {
 				// refresh table after deletion
@@ -87,8 +87,8 @@ const StoreReviews: React.FC = () => {
 
 	useEffect(() => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -114,8 +114,8 @@ const StoreReviews: React.FC = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `reviews/${selectedReview.id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `reviews/${selectedReview.id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				reply: replyText,
 				status: selectedReview.status,
@@ -134,8 +134,8 @@ const StoreReviews: React.FC = () => {
 
 	const fetchReviewById = (id: number) => {
 		axios
-			.get(getApiLink(appLocalizer, `reviews/${id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `reviews/${id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const item = response.data;
@@ -261,8 +261,8 @@ const StoreReviews: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'reviews'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'reviews'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -381,7 +381,7 @@ const StoreReviews: React.FC = () => {
 						variant="transparent"
 						search={{}}
 						filters={filters}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						rows={sampleRowsData.map(toInfoRow)}
 						totalRows={sampleRowsData.length}
 						categoryCounts={sampleCategoryCounts(
@@ -428,7 +428,7 @@ const StoreReviews: React.FC = () => {
 					categoryCounts={categoryCounts}
 					search={{}}
 					filters={filters}
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 				/>
 			</ListGate>
 

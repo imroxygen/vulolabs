@@ -1,8 +1,8 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
-const methods = appLocalizer?.payments_settings
-	? Object.values(appLocalizer.payments_settings)
+const methods = multivendorxAppLocalizer?.payments_settings
+	? Object.values(multivendorxAppLocalizer.payments_settings)
 	: [];
 
 export default {

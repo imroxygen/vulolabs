@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { getApiLink } from '@zyra/core';
 
 import {
@@ -20,7 +20,7 @@ const SAMPLE_ROWS = subscriptions.slice(0, 4);
 const SubscribersList = () => {
     const headers = {
         product: {
-            label: __('Product', 'notifima'),
+            label: __('Product', 'woocommerce-product-stock-alert'),
             width: "70%",
             render: (row) => (
                 <InformationItemComponent
@@ -30,15 +30,15 @@ const SubscribersList = () => {
                     }}
                     descriptions={[
                         {
-                            label: __('SKU', 'notifima'),
+                            label: __('SKU', 'woocommerce-product-stock-alert'),
                             value: row.sku,
                         },
                         {
-                            label: __('Email', 'notifima'),
+                            label: __('Email', 'woocommerce-product-stock-alert'),
                             value: row.email,
                         },
                         {
-                            label: __('Phone', 'notifima'),
+                            label: __('Phone', 'woocommerce-product-stock-alert'),
                             value: row.phone,
                         },
                     ]}
@@ -52,12 +52,12 @@ const SubscribersList = () => {
             ),
         },
         date: {
-            label: __('Date', 'notifima'),
+            label: __('Date', 'woocommerce-product-stock-alert'),
             render: (row) => {
                 return (
                     <>
                         <div className='table-details'>
-                            <span className='label'>{__('Date:', 'notifima')}</span>
+                            <span className='label'>{__('Date:', 'woocommerce-product-stock-alert')}</span>
                             {row.date || '-'}
                         </div>
                     </>
@@ -69,8 +69,8 @@ const SubscribersList = () => {
     const downloadCSVByQuery = () => {
         // Call the API
         axios
-            .get(getApiLink(appLocalizer, 'subscribers'), {
-                headers: { 'X-WP-Nonce': appLocalizer.nonce },
+            .get(getApiLink(notifimaAppLocalizer, 'subscribers'), {
+                headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce },
             })
             .then((response) => {
                 const rows = response.data || [];
@@ -100,19 +100,19 @@ const SubscribersList = () => {
         hideHeader: true,
         filters,
         search: {
-            placeholder: __('Search...', 'notifima'),
+            placeholder: __('Search...', 'woocommerce-product-stock-alert'),
             size: 8,
             options: [
                 {
-                    label: __('Select', 'notifima'),
+                    label: __('Select', 'woocommerce-product-stock-alert'),
                     value: '',
                 },
                 {
-                    label: __('Product Name', 'notifima'),
+                    label: __('Product Name', 'woocommerce-product-stock-alert'),
                     value: 'product_name',
                 },
                 {
-                    label: __('Email', 'notifima'),
+                    label: __('Email', 'woocommerce-product-stock-alert'),
                     value: 'email',
                 },
             ],
@@ -127,42 +127,42 @@ const SubscribersList = () => {
             filterHook="notifima_subscriber_list_table_props"
             sampleRows={SAMPLE_ROWS}
             proFeature={{
-                title: __('Subscribers', 'notifima'),
+                title: __('Subscribers', 'woocommerce-product-stock-alert'),
                 description: __(
                     'See every shopper waiting for a product, whether their back-in-stock email went out, and filter or export the list.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 ),
                 icon: 'subscriber',
             }}
             empty={{
                 feature: {
-                    title: __('Subscribers', 'notifima'),
+                    title: __('Subscribers', 'woocommerce-product-stock-alert'),
                     description: __(
                         'Shoppers subscribe from the form on an out-of-stock product page. Each one shows here, with the product and whether they were notified.',
-                        'notifima'
+                        'woocommerce-product-stock-alert'
                     ),
                     icon: 'subscriber',
                 },
-                heading: __('No subscribers yet', 'notifima'),
+                heading: __('No subscribers yet', 'woocommerce-product-stock-alert'),
                 actions: (
                     <>
                         <a
                             className="nf-locked-button"
                             href="#&tab=settings&subtab=subscription-form-designer"
                         >
-                            {__('Design the form', 'notifima')}
+                            {__('Design the form', 'woocommerce-product-stock-alert')}
                         </a>
                         <a
                             className="nf-locked-link"
                             href="#&tab=settings&subtab=automation"
                         >
-                            {__('Review automation', 'notifima')}
+                            {__('Review automation', 'woocommerce-product-stock-alert')}
                         </a>
                     </>
                 ),
                 note: __(
                     'A preview with sample subscribers. Yours show here after the first signup.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 ),
             }}
         />
@@ -174,12 +174,12 @@ const SubscribersList = () => {
                 headerIcon="subscriber"
                 headerDescription={__(
                     'Manage product subscription requests, track subscriber statuses, and monitor email notifications sent to interested customers.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 )}
-                headerTitle={__('Subscribers', 'notifima')}
+                headerTitle={__('Subscribers', 'woocommerce-product-stock-alert')}
                 buttons={[
                     {
-                        label: __('Download CSV', 'notifima'),
+                        label: __('Download CSV', 'woocommerce-product-stock-alert'),
                         icon: 'download',
                         onClick: downloadCSVByQuery,
                     },

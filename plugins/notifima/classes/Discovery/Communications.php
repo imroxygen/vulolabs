@@ -55,22 +55,22 @@ class Communications {
 				'source'  => 'notifima',
 				'priority' => 100,
 				'content' => array(
-					'title'       => __( 'Customize Your Stock Subscription Forms with VuloForm!', 'notifima' ),
-					'description' => __( 'Want more control over the information customers provide when subscribing to product availability alerts? Install and activate VuloForm to access advanced form fields and customize your product stock subscription forms to suit your business needs.', 'notifima' ),
+					'title'       => __( 'Customize Your Stock Subscription Forms with VuloForm!', 'woocommerce-product-stock-alert' ),
+					'description' => __( 'Want more control over the information customers provide when subscribing to product availability alerts? Install and activate VuloForm to access advanced form fields and customize your product stock subscription forms to suit your business needs.', 'woocommerce-product-stock-alert' ),
 					'layout'      => 'card',
 				),
 				'actions' => array_filter(
 					array(
-						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'notifima' ) ),
+						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'woocommerce-product-stock-alert' ) ),
 						array(
 							'id'    => 'learn_more',
-							'label' => __( 'Learn more', 'notifima' ),
+							'label' => __( 'Learn more', 'woocommerce-product-stock-alert' ),
 							'type'  => 'url',
 							'url'   => 'https://wordpress.org/plugins/vuloform/',
 						),
 						array(
 							'id'    => 'dismiss',
-							'label' => __( 'Dismiss', 'notifima' ),
+							'label' => __( 'Dismiss', 'woocommerce-product-stock-alert' ),
 							'type'  => 'dismiss',
 						),
 					)
@@ -98,22 +98,22 @@ class Communications {
 				'source'  => 'notifima',
 				'priority' => 100,
 				'content' => array(
-					'title'       => __( 'Personalize Your Notification Emails with VuloMail!', 'notifima' ),
-					'description' => __( 'Give your product availability notifications a personal touch! Install and activate VuloMail to customize email templates and create branded, professional communication for your customers.', 'notifima' ),
+					'title'       => __( 'Personalize Your Notification Emails with VuloMail!', 'woocommerce-product-stock-alert' ),
+					'description' => __( 'Give your product availability notifications a personal touch! Install and activate VuloMail to customize email templates and create branded, professional communication for your customers.', 'woocommerce-product-stock-alert' ),
 					'layout'      => 'card',
 				),
 				'actions' => array_filter(
 					array(
-						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'notifima' ) ),
+						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'woocommerce-product-stock-alert' ) ),
 						array(
 							'id'    => 'learn_more',
-							'label' => __( 'Learn more', 'notifima' ),
+							'label' => __( 'Learn more', 'woocommerce-product-stock-alert' ),
 							'type'  => 'url',
 							'url'   => 'https://wordpress.org/plugins/vulomail/',
 						),
 						array(
 							'id'    => 'dismiss',
-							'label' => __( 'Dismiss', 'notifima' ),
+							'label' => __( 'Dismiss', 'woocommerce-product-stock-alert' ),
 							'type'  => 'dismiss',
 						),
 					)
@@ -147,7 +147,7 @@ class Communications {
 			return array(
 				'id'    => 'activate_' . $slug,
 				/* translators: %s: Plugin name. */
-				'label' => sprintf( __( 'Activate %s', 'notifima' ), $label ),
+				'label' => sprintf( __( 'Activate %s', 'woocommerce-product-stock-alert' ), $label ),
 				'type'  => 'url',
 				'url'   => wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . $plugin_file ), 'activate-plugin_' . $plugin_file ),
 			);
@@ -156,7 +156,7 @@ class Communications {
 		return array(
 			'id'    => 'install_' . $slug,
 			/* translators: %s: Plugin name. */
-			'label' => sprintf( __( 'Install %s', 'notifima' ), $label ),
+			'label' => sprintf( __( 'Install %s', 'woocommerce-product-stock-alert' ), $label ),
 			'type'  => 'url',
 			'url'   => admin_url( 'plugin-install.php?s=' . $slug . '&tab=search&type=term' ),
 		);
@@ -182,7 +182,7 @@ class Communications {
 				'actions'   => array(
 					array(
 						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'notifima' ),
+						'label' => __( 'Dismiss', 'woocommerce-product-stock-alert' ),
 						'type'  => 'dismiss',
 					),
 				),

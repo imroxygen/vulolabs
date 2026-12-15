@@ -104,7 +104,7 @@ class Rest {
 
 			return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'notifima' ),
+                __( 'Unexpected server error', 'woocommerce-product-stock-alert' ),
                 array( 'status' => 500 )
             );
         }

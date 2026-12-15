@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -22,7 +22,7 @@ export default {
 				'Launch the step-by-step wizard to configure your marketplace quickly and effortlessly.',
 				'multivendorx'
 			),
-			redirect_url: `${appLocalizer.admin_url}index.php?page=multivendorx-setup`,
+			redirect_url: `${multivendorxAppLocalizer.admin_url}index.php?page=multivendorx-setup`,
 		},
 	],
 };

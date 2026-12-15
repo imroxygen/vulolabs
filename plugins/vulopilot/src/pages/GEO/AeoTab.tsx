@@ -93,12 +93,12 @@ const AEO_MODULE_ID = 'answer-engine-optimization';
 
 /** Whether GeoInsights' Rest.php class is registered. */
 const isCitationCheckActive = (modules: string[]): boolean =>
-	Boolean(vulopilotAppLocalizer.khali_dabba) &&
+	Boolean(vulopilotAppLocalizer.data_populated) &&
 	(modules.includes('geo-analysis') || modules.includes(AEO_MODULE_ID));
 
 /** Whether Pro is active+licensed AND the AEO module itself is toggled on. */
 const isAeoModuleActive = (modules: string[]): boolean =>
-	Boolean(vulopilotAppLocalizer.khali_dabba) && modules.includes(AEO_MODULE_ID);
+	Boolean(vulopilotAppLocalizer.data_populated) && modules.includes(AEO_MODULE_ID);
 
 /** AEO = Answer Engine Optimization - whether AI systems can extract, structure. */
 const AeoTab = () => {

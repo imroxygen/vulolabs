@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import LockedPreview from './LockedPreview';
@@ -7,7 +7,7 @@ import type { ProFeature } from './Popup';
 interface ListGateProps {
 	/** The page (title, description, icon); the Pro card names it and the Pro popup lists it first. */
 	feature: ProFeature;
-	/** The module the page belongs to: its id (as in `appLocalizer.active_modules`) and its name. */
+	/** The module the page belongs to: its id (as in `catalogxAppLocalizer.active_modules`) and its name. */
 	module: { id: string; name: string };
 	/** The page drawn with sample rows, shown dimmed behind every card. */
 	sample: ReactNode;
@@ -40,11 +40,11 @@ export function ListGate({
 	empty,
 	children,
 }: ListGateProps) {
-	if (!appLocalizer.khali_dabba) {
+	if (!catalogxAppLocalizer.data_populated) {
 		return <LockedPreview feature={feature}>{sample}</LockedPreview>;
 	}
 
-	if (!(appLocalizer.active_modules ?? []).includes(module.id)) {
+	if (!(catalogxAppLocalizer.active_modules ?? []).includes(module.id)) {
 		return (
 			<LockedPreview
 				feature={{
@@ -53,14 +53,14 @@ export function ListGate({
 						/* translators: %s: module name, e.g. "Wholesale". */
 						__(
 							'This page belongs to the %s module, which is switched off. Turn it on under Settings → Modules.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						module.name
 					),
 				}}
 				heading={sprintf(
 					/* translators: %s: module name, e.g. "Wholesale". */
-					__('Turn on %s', 'catalogx'),
+					__('Turn on %s', 'woocommerce-catalog-enquiry'),
 					module.name
 				)}
 				actions={
@@ -68,12 +68,12 @@ export function ListGate({
 						className="cx-locked-button"
 						href={`#&tab=settings&subtab=modules&module=${module.id}`}
 					>
-						{__('Open Modules', 'catalogx')}
+						{__('Open Modules', 'woocommerce-catalog-enquiry')}
 					</a>
 				}
 				note={__(
 					'A preview with sample data. Your own records show here once the module is on.',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
 			>
 				{sample}

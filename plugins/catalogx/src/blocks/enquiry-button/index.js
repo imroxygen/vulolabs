@@ -9,7 +9,7 @@ import axios from 'axios';
 const EditBlock = ( { attributes, setAttributes } ) => {
     const blockProps = useBlockProps();
     const [ contentHtml, setContentHtml ] = useState(
-        __( 'Loading', 'catalogx' )
+        __( 'Loading', 'woocommerce-catalog-enquiry' )
     );
 
     // Select the product ID from the WooCommerce Single Product Block
@@ -37,13 +37,13 @@ const EditBlock = ( { attributes, setAttributes } ) => {
                 headers: { 'X-WP-Nonce': enquiryButton.nonce },
             } ).then( ( response ) => {
                 setContentHtml(
-                    response.data.html || __( 'Failed to load.', 'catalogx' )
+                    response.data.html || __( 'Failed to load.', 'woocommerce-catalog-enquiry' )
                 );
             } );
         } else {
             setContentHtml(
             `<button class="single_add_to_cart_button alt wp-element-button ">
-                ${__('Send an enquiry', 'catalogx')}
+                ${__('Send an enquiry', 'woocommerce-catalog-enquiry')}
             </button>`
         );
         }

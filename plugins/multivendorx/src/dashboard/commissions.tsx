@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -96,7 +96,7 @@ const StoreCommission: React.FC = () => {
 		tax_amount: {
 			label: __('Tax Amount', 'dc-woocommerce-multi-vendor'),
 			tableDisplay: false,
-			condition: appLocalizer.taxes_enabled === 'yes',
+			condition: multivendorxAppLocalizer.taxes_enabled === 'yes',
 		},
 		shipping_tax_amount: {
 			label: __('Shipping Tax', 'dc-woocommerce-multi-vendor'),
@@ -157,8 +157,8 @@ const StoreCommission: React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'commissions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'commissions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: buildCommissionQueryParams(query),
 			})
 			.then((response) => {
@@ -238,9 +238,9 @@ const StoreCommission: React.FC = () => {
 		}
 
 		axios
-			.get(getApiLink(appLocalizer, 'commissions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
-				params: { ids: selectedIds, store_id: appLocalizer.store_id },
+			.get(getApiLink(multivendorxAppLocalizer, 'commissions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
+				params: { ids: selectedIds, store_id: multivendorxAppLocalizer.store_id },
 			})
 			.then((response) => {
 				const rows = response.data || [];
@@ -258,8 +258,8 @@ const StoreCommission: React.FC = () => {
 	const downloadCommissionsCSVByQuery = (query: QueryProps) => {
 		// Call the API
 		axios
-			.get(getApiLink(appLocalizer, 'commissions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'commissions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: buildCommissionQueryParams(query, false),
 			})
 			.then((response) => {
@@ -290,7 +290,7 @@ const StoreCommission: React.FC = () => {
 			end_date: query.filter?.created_at?.endDate
 				? formatLocalDate(query.filter.created_at.endDate)
 				: '',
-			store_id: appLocalizer.store_id,
+			store_id: multivendorxAppLocalizer.store_id,
 			order_by: query.orderby,
 			order: query.order,
 		};
@@ -379,13 +379,13 @@ const StoreCommission: React.FC = () => {
 				buttonActions={buttonActions}
 				bulkActions={[]}
 				onSelectCsvDownloadApply={downloadCommissionsCSV}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 

@@ -118,7 +118,7 @@ class Settings extends \WP_REST_Controller {
                 return rest_ensure_response(
 					array(
 						'type'    => 'success',
-						'message' => __( 'Settings Saved', 'catalogx' ),
+						'message' => __( 'Settings Saved', 'woocommerce-catalog-enquiry' ),
 					)
 				);
             }
@@ -136,7 +136,7 @@ class Settings extends \WP_REST_Controller {
 			return rest_ensure_response(
 				array(
 					'type'    => 'success',
-					'message' => __( 'Settings Saved', 'catalogx' ),
+					'message' => __( 'Settings Saved', 'woocommerce-catalog-enquiry' ),
 				)
 			);
 		} catch ( \Exception $e ) {

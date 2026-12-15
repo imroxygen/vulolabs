@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 
@@ -62,7 +62,7 @@ const OrderDetails: React.FC = () => {
 	});
 
 	const providers =
-		appLocalizer.admin_settings.shipping.shipping_providers || [];
+		multivendorxAppLocalizer.admin_settings.shipping.shipping_providers || [];
 
 	const formattedProviders = providers.map((provider) => ({
 		value: provider,
@@ -73,7 +73,7 @@ const OrderDetails: React.FC = () => {
 
 	const { modules } = useModules();
 	const customer_information_access =
-		appLocalizer.admin_settings['privacy']
+		multivendorxAppLocalizer.admin_settings['privacy']
 			.customer_information_access ?? [];
 
 	const navigate = useNavigate();
@@ -157,8 +157,8 @@ const OrderDetails: React.FC = () => {
 
 	// 	axios({
 	// 		method: 'POST',
-	// 		url: getApiLink(appLocalizer, 'refund'),
-	// 		headers: { 'X-WP-Nonce': appLocalizer.nonce },
+	// 		url: getApiLink(multivendorxAppLocalizer, 'refund'),
+	// 		headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 	// 		data: { payload },
 	// 	})
 	// 		.then((response) => {
@@ -179,8 +179,8 @@ const OrderDetails: React.FC = () => {
 	// };
 	const fetchOrder = () => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders/${orderId}`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				setOrderData(res.data);
@@ -188,9 +188,9 @@ const OrderDetails: React.FC = () => {
 				const customerId = res.data.customer_id;
 
 				return axios.get(
-					`${appLocalizer.apiUrl}/wc/v3/customers/${customerId}`,
+					`${multivendorxAppLocalizer.apiUrl}/wc/v3/customers/${customerId}`,
 					{
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					}
 				);
 			})
@@ -228,9 +228,9 @@ const OrderDetails: React.FC = () => {
 	const handleStatusChange = (newStatus) => {
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
 				{ status: newStatus },
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() => {
 				setStatusSelect(false);
@@ -260,18 +260,18 @@ const OrderDetails: React.FC = () => {
 		const meta = (key: string) =>
 			orderData.meta_data.find((m) => m.key === key)?.value ?? '';
 		setShipmentData({
-			provider: meta(appLocalizer.order_meta['shipping_provider']),
-			tracking_date: meta(appLocalizer.order_meta['tracking_date']),
-			tracking_url: meta(appLocalizer.order_meta['tracking_url']),
-			tracking_id: meta(appLocalizer.order_meta['tracking_id']),
+			provider: meta(multivendorxAppLocalizer.order_meta['shipping_provider']),
+			tracking_date: meta(multivendorxAppLocalizer.order_meta['tracking_date']),
+			tracking_url: meta(multivendorxAppLocalizer.order_meta['tracking_url']),
+			tracking_id: meta(multivendorxAppLocalizer.order_meta['tracking_id']),
 		});
 	}, [orderData]);
 
 	const saveShipmentToOrder = async () => {
 		// Save tracking information.
 		const trackingResponse = await sendApiResponse(
-			appLocalizer,
-			getApiLink(appLocalizer, 'tracking'),
+			multivendorxAppLocalizer,
+			getApiLink(multivendorxAppLocalizer, 'tracking'),
 			{
 				...shipmentData,
 				order_id: orderId,
@@ -292,8 +292,8 @@ const OrderDetails: React.FC = () => {
 		`;
 
 		await sendApiResponse(
-			appLocalizer,
-			`${appLocalizer.apiUrl}/wc/v3/orders/${orderId}/notes`,
+			multivendorxAppLocalizer,
+			`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}/notes`,
 			{
 				note: noteContent,
 				customer_note: false,
@@ -307,8 +307,8 @@ const OrderDetails: React.FC = () => {
 		// Add order note
 		axios({
 			method: 'POST',
-			url: `${appLocalizer.apiUrl}/wc/v3/orders/${orderId}/notes`,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}/notes`,
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				note: rejectNote,
 				customer_note: false,
@@ -317,8 +317,8 @@ const OrderDetails: React.FC = () => {
 
 		axios({
 			method: 'POST',
-			url: `${appLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				status: 'refund-rejected',
 				meta_data: [
@@ -580,7 +580,7 @@ const OrderDetails: React.FC = () => {
 				/>
 			)}
 
-			{!appLocalizer.edit_order_capability ? (
+			{!multivendorxAppLocalizer.edit_order_capability ? (
 				<ModuleGuardComponent
 					title={__('No access to view the order', 'dc-woocommerce-multi-vendor')}
 				/>
@@ -605,7 +605,7 @@ const OrderDetails: React.FC = () => {
 										<SelectInput
 											name="status"
 											type="single-select"
-											options={appLocalizer?.order_statuses || []}
+											options={multivendorxAppLocalizer?.order_statuses || []}
 											value={orderData?.status}
 											onChange={(value) => {
 												handleStatusChange(value);

@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 /**
  * Settings → License. Formerly MultiVendorX Pro's own "License" submenu. The form comes from MultiVendorX Pro
- * (`appLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
+ * (`multivendorxAppLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
  * exactly as the old page did; without Pro the tab says how to get it. Settings.tsx draws it (LicensePanel).
  */
 export default {

@@ -6,11 +6,11 @@ import { getApiLink } from '@zyra/core';
 addFilter(
 	'multivendorx_customer_api_configs',
 	'multivendorx/store-review-api',
-	(configs, { appLocalizer }) => {
+	(configs, { multivendorxAppLocalizer }) => {
 		configs.push({
 			id: 'store-review',
 			module: 'store-review',
-			url: getApiLink(appLocalizer, 'reviews'),
+			url: getApiLink(multivendorxAppLocalizer, 'reviews'),
 			params: {
 				page: 1,
 				row: 1,

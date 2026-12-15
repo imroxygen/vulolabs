@@ -76,8 +76,8 @@ class Migration {
         $old_fields = self::old_fields();
 
         if ( $old_fields ) {
-            $schema  = self::schema_from_old_fields( $old_fields, __( 'Send enquiry', 'catalogx' ), Templates::infrastructure_fields() );
-            $form_id = (int) VuloForm()->forms->create( __( 'Enquiry form', 'catalogx' ), $schema, 'published' );
+            $schema  = self::schema_from_old_fields( $old_fields, __( 'Send enquiry', 'woocommerce-catalog-enquiry' ), Templates::infrastructure_fields() );
+            $form_id = (int) VuloForm()->forms->create( __( 'Enquiry form', 'woocommerce-catalog-enquiry' ), $schema, 'published' );
         } else {
             $form_id = VuloFormMigration::create_form_from_template( Templates::TEMPLATE_ID );
         }
