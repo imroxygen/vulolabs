@@ -51,8 +51,8 @@ class Install {
     public function run_migration() {
         $previous_version = get_option( 'notifima_version', false );
         if ( ! $previous_version ) {
-            // `old_migration()` creates the table itself - only when there's no
-            // legacy table to rename into it instead (see its own branches).
+            // `old_migration()` creates or renames-and-upgrades the subscribers
+            // table itself before migrating any data into it.
             $this->set_default_settings();
             $this->old_migration();
         } else {
@@ -70,10 +70,10 @@ class Install {
     public static function old_migration() {
         global $wpdb;
 
-        self::migration_from_old_to_new_3_0_0();
-
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-        if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . 'stockalert_subscribers' ) ) ) {
+        $legacy_table_exists = (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . 'stockalert_subscribers' ) );
+
+        if ( $legacy_table_exists ) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $wpdb->query(
                 $wpdb->prepare(
@@ -83,8 +83,12 @@ class Install {
                     $wpdb->prefix . Utill::TABLES['subscribers']
                 )
             );
-        } else {
-            self::create_database_table();
+        }
+
+        self::create_database_table();
+        self::migration_from_old_to_new_3_0_0();
+
+        if ( ! $legacy_table_exists ) {
             // Migrate subscriber data from post table.
             wp_clear_scheduled_hook( 'notifima_start_subscriber_migration' );
             wp_schedule_single_event( time(), 'notifima_start_subscriber_migration' );
@@ -434,7 +438,9 @@ class Install {
     }
 
     /**
-     * Create database table for subscriber.
+     * Create the subscribers table, or bring an existing (e.g. renamed-legacy) one up to the
+     * current schema. dbDelta() diffs the CREATE TABLE statement against what already exists
+     * and only adds what's missing -- it never drops columns or data.
      *
      * @return void
      */
