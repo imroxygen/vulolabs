@@ -114,7 +114,7 @@ const WebhooksPanel: React.FC = () => {
             console.error('Failed to load webhooks:', err);
             setWebhooks([]);
             setTotalRows(0);
-            setError(__('Unable to load webhooks.', 'catalogx'));
+            setError(__('Unable to load webhooks.', 'woocommerce-catalog-enquiry'));
         } finally {
             setIsLoading(false);
         }
@@ -161,11 +161,11 @@ const WebhooksPanel: React.FC = () => {
         const errors: Record<string, string> = {};
 
         if (!formData.name.trim()) {
-            errors.name = __('Name is required.', 'catalogx');
+            errors.name = __('Name is required.', 'woocommerce-catalog-enquiry');
         }
 
         if (!formData.delivery_url.trim()) {
-            errors.delivery_url = __('Delivery URL is required.', 'catalogx');
+            errors.delivery_url = __('Delivery URL is required.', 'woocommerce-catalog-enquiry');
         } else {
             try {
                 const url = new URL(formData.delivery_url);
@@ -176,15 +176,15 @@ const WebhooksPanel: React.FC = () => {
             } catch {
                 errors.delivery_url = __(
                     'Please enter a valid HTTP or HTTPS URL.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 );
             }
         }
 
         if (!topicOptions.length) {
-            errors.topic = __('No webhook events are currently available.', 'catalogx');
+            errors.topic = __('No webhook events are currently available.', 'woocommerce-catalog-enquiry');
         } else if (!formData.topic) {
-            errors.topic = __('Select an event.', 'catalogx');
+            errors.topic = __('Select an event.', 'woocommerce-catalog-enquiry');
         }
 
         setValidationErrors(errors);
@@ -254,7 +254,7 @@ const WebhooksPanel: React.FC = () => {
 
             setError(
                 err.response?.data?.message ||
-                __('Unable to save webhook. Please check your details and try again.', 'catalogx')
+                __('Unable to save webhook. Please check your details and try again.', 'woocommerce-catalog-enquiry')
             );
         } finally {
             setSubmitting(false);
@@ -281,7 +281,7 @@ const WebhooksPanel: React.FC = () => {
             await doRefreshTableData();
         } catch (err) {
             console.error('Failed to update webhook status:', err);
-            setError(__('Unable to update webhook status.', 'catalogx'));
+            setError(__('Unable to update webhook status.', 'woocommerce-catalog-enquiry'));
         }
     };
 
@@ -324,7 +324,7 @@ const WebhooksPanel: React.FC = () => {
             await doRefreshTableData();
         } catch (err) {
             console.error('Failed to delete webhook:', err);
-            setError(__('Unable to delete webhook.', 'catalogx'));
+            setError(__('Unable to delete webhook.', 'woocommerce-catalog-enquiry'));
         } finally {
             setDeleting(false);
         }
@@ -335,7 +335,7 @@ const WebhooksPanel: React.FC = () => {
      */
     const headers = {
         name: {
-            label: __('Webhook', 'catalogx'),
+            label: __('Webhook', 'woocommerce-catalog-enquiry'),
             width: '75%',
             render: (row: Webhook) => (
                 <InformationItemComponent
@@ -345,8 +345,8 @@ const WebhooksPanel: React.FC = () => {
                         {
                             text:
                                 row.status === 'active'
-                                    ? __('Active', 'catalogx')
-                                    : __('Inactive', 'catalogx'),
+                                    ? __('Active', 'woocommerce-catalog-enquiry')
+                                    : __('Inactive', 'woocommerce-catalog-enquiry'),
                             className:
                                 row.status === 'active'
                                     ? 'green'
@@ -356,19 +356,19 @@ const WebhooksPanel: React.FC = () => {
                     descriptions={[
                         {
                             icon: 'external-link',
-                            label: __('Delivery URL', 'catalogx'),
+                            label: __('Delivery URL', 'woocommerce-catalog-enquiry'),
                             value: row.delivery_url || '-',
                         },
                         {
                             icon: 'clock',
-                            label: __('Event', 'catalogx'),
+                            label: __('Event', 'woocommerce-catalog-enquiry'),
                             value: topicOptions.find(
                                 (topic) => topic.value === row.topic
                             )?.label || row.topic || '-',
                         },
                         {
                             icon: 'calendar',
-                            label: __('Created', 'catalogx'),
+                            label: __('Created', 'woocommerce-catalog-enquiry'),
                             value: row.created_at
                                 ? formatDate(
                                     row.created_at,
@@ -382,24 +382,24 @@ const WebhooksPanel: React.FC = () => {
         },
         action: {
             type: 'action',
-            label: __('Action', 'catalogx'),
+            label: __('Action', 'woocommerce-catalog-enquiry'),
             actions: [
                 {
-                    label: __('Edit Webhook', 'catalogx'),
+                    label: __('Edit Webhook', 'woocommerce-catalog-enquiry'),
                     icon: 'edit',
                     onClick: (row: Webhook) => handleEditWebhook(row),
                 },
                 {
                     label: (row: Webhook) =>
                         row.status === 'active'
-                            ? __('Deactivate Webhook', 'catalogx')
-                            : __('Activate Webhook', 'catalogx'),
+                            ? __('Deactivate Webhook', 'woocommerce-catalog-enquiry')
+                            : __('Activate Webhook', 'woocommerce-catalog-enquiry'),
                     icon: (row: Webhook) =>
                         row.status === 'active' ? 'pause' : 'play',
                     onClick: (row: Webhook) => handleToggleWebhookStatus(row),
                 },
                 {
-                    label: __('Delete Webhook', 'catalogx'),
+                    label: __('Delete Webhook', 'woocommerce-catalog-enquiry'),
                     icon: 'trash',
                     onClick: (row: Webhook) => handleDeleteWebhook(row),
                 },
@@ -411,14 +411,14 @@ const WebhooksPanel: React.FC = () => {
         <>
             <NavigatorHeaderComponent
                 headerIcon="webhook"
-                headerTitle={__('Webhooks', 'catalogx')}
+                headerTitle={__('Webhooks', 'woocommerce-catalog-enquiry')}
                 headerDescription={__(
                     'Connect CatalogX to external services by sending event notifications to your webhook URLs.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 )}
                 buttons={[
                     {
-                        label: __('Add Webhook', 'catalogx'),
+                        label: __('Add Webhook', 'woocommerce-catalog-enquiry'),
                         icon: 'plus',
                         onClick: () => {
                             resetForm();
@@ -437,11 +437,11 @@ const WebhooksPanel: React.FC = () => {
                 header={{
                     icon: 'webhook',
                     title: editId
-                        ? __('Edit Webhook', 'catalogx')
-                        : __('Add Webhook', 'catalogx'),
+                        ? __('Edit Webhook', 'woocommerce-catalog-enquiry')
+                        : __('Add Webhook', 'woocommerce-catalog-enquiry'),
                     description: __(
                         'Configure the destination URL and choose which event should trigger webhook deliveries.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                 }}
                 footer={
@@ -449,15 +449,15 @@ const WebhooksPanel: React.FC = () => {
                         buttons={[
                             {
                                 icon: 'close',
-                                text: __('Cancel', 'catalogx'),
+                                text: __('Cancel', 'woocommerce-catalog-enquiry'),
                                 color: 'red',
                                 onClick: handleCloseForm,
                             },
                             {
                                 icon: 'save',
                                 text: submitting
-                                    ? __('Saving...', 'catalogx')
-                                    : __('Save Webhook', 'catalogx'),
+                                    ? __('Saving...', 'woocommerce-catalog-enquiry')
+                                    : __('Save Webhook', 'woocommerce-catalog-enquiry'),
                                 onClick: handleSubmit,
                             },
                         ]}
@@ -466,7 +466,7 @@ const WebhooksPanel: React.FC = () => {
             >
                 <FormGroupWrapperComponent>
                     <FormGroupComponent
-                        label={__('Webhook name', 'catalogx')}
+                        label={__('Webhook name', 'woocommerce-catalog-enquiry')}
                         htmlFor="webhook-name"
                     >
                         <TextInput
@@ -483,10 +483,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Delivery URL', 'catalogx')}
+                        label={__('Delivery URL', 'woocommerce-catalog-enquiry')}
                         desc={__(
                             'The URL that will receive webhook event notifications.',
-                            'catalogx'
+                            'woocommerce-catalog-enquiry'
                         )}
                         htmlFor="webhook-url"
                     >
@@ -504,10 +504,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Event', 'catalogx')}
+                        label={__('Event', 'woocommerce-catalog-enquiry')}
                         desc={__(
                             'Choose the event this endpoint should listen for.',
-                            'catalogx'
+                            'woocommerce-catalog-enquiry'
                         )}
                         htmlFor="webhook-topic"
                     >
@@ -527,10 +527,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Signing Secret', 'catalogx')}
+                        label={__('Signing Secret', 'woocommerce-catalog-enquiry')}
                         desc={__(
                             'Optional. Provide your own signing secret. Leave empty to generate one automatically.',
-                            'catalogx'
+                            'woocommerce-catalog-enquiry'
                         )}
                         htmlFor="webhook-secret"
                     >
@@ -542,10 +542,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Status', 'catalogx')}
+                        label={__('Status', 'woocommerce-catalog-enquiry')}
                         desc={__(
                             'Choose whether this webhook should receive events.',
-                            'catalogx'
+                            'woocommerce-catalog-enquiry'
                         )}
                         htmlFor="webhook-status"
                     >
@@ -554,12 +554,12 @@ const WebhooksPanel: React.FC = () => {
                                 {
                                     key: 'active',
                                     value: 'active',
-                                    label: __('Active', 'catalogx'),
+                                    label: __('Active', 'woocommerce-catalog-enquiry'),
                                 },
                                 {
                                     key: 'inactive',
                                     value: 'inactive',
-                                    label: __('Inactive', 'catalogx'),
+                                    label: __('Inactive', 'woocommerce-catalog-enquiry'),
                                 },
                             ]}
                             value={formData.status}
@@ -587,11 +587,11 @@ const WebhooksPanel: React.FC = () => {
                 height="auto"
             >
                 <div className="catalogx-webhook-delete-confirm">
-                    <h3>{__('Delete webhook?', 'catalogx')}</h3>
+                    <h3>{__('Delete webhook?', 'woocommerce-catalog-enquiry')}</h3>
                     <p>
                         {__(
                             'This webhook will no longer receive event notifications. This action cannot be undone.',
-                            'catalogx'
+                            'woocommerce-catalog-enquiry'
                         )}
                     </p>
 
@@ -599,7 +599,7 @@ const WebhooksPanel: React.FC = () => {
                         buttons={[
                             {
                                 icon: 'close',
-                                text: __('Cancel', 'catalogx'),
+                                text: __('Cancel', 'woocommerce-catalog-enquiry'),
                                 color: 'red',
                                 onClick: () => {
                                     setDeleteOpen(false);
@@ -609,8 +609,8 @@ const WebhooksPanel: React.FC = () => {
                             {
                                 icon: 'delete',
                                 text: deleting
-                                    ? __('Deleting...', 'catalogx')
-                                    : __('Delete', 'catalogx'),
+                                    ? __('Deleting...', 'woocommerce-catalog-enquiry')
+                                    : __('Delete', 'woocommerce-catalog-enquiry'),
                                 onClick: handleDelete,
                             },
                         ]}

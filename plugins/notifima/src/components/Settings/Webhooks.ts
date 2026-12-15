@@ -5,10 +5,10 @@ import WebhooksPanel from '../Webhooks/WebhooksPanel';
 export default {
     id: 'webhooks',
     priority: 6,
-    headerTitle: __('Webhooks', 'notifima'),
+    headerTitle: __('Webhooks', 'woocommerce-product-stock-alert'),
     headerDescription: __(
         'Send Notifima subscription events to external services.',
-        'notifima'
+        'woocommerce-product-stock-alert'
     ),
     headerIcon: 'webhook',
     hideSettingHeader: true,

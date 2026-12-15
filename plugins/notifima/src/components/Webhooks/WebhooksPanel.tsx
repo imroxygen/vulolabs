@@ -115,7 +115,7 @@ const WebhooksPanel: React.FC = () => {
             console.error('Failed to load webhooks:', err);
             setWebhooks([]);
             setTotalRows(0);
-            setError(__('Unable to load webhooks.', 'notifima'));
+            setError(__('Unable to load webhooks.', 'woocommerce-product-stock-alert'));
         } finally {
             setIsLoading(false);
         }
@@ -162,11 +162,11 @@ const WebhooksPanel: React.FC = () => {
         const errors: Record<string, string> = {};
 
         if (!formData.name.trim()) {
-            errors.name = __('Name is required.', 'notifima');
+            errors.name = __('Name is required.', 'woocommerce-product-stock-alert');
         }
 
         if (!formData.delivery_url.trim()) {
-            errors.delivery_url = __('Delivery URL is required.', 'notifima');
+            errors.delivery_url = __('Delivery URL is required.', 'woocommerce-product-stock-alert');
         } else {
             try {
                 const url = new URL(formData.delivery_url);
@@ -177,15 +177,15 @@ const WebhooksPanel: React.FC = () => {
             } catch {
                 errors.delivery_url = __(
                     'Please enter a valid HTTP or HTTPS URL.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 );
             }
         }
 
         if (!topicOptions.length) {
-            errors.topic = __('No webhook events are currently available.', 'notifima');
+            errors.topic = __('No webhook events are currently available.', 'woocommerce-product-stock-alert');
         } else if (!formData.topic) {
-            errors.topic = __('Select an event.', 'notifima');
+            errors.topic = __('Select an event.', 'woocommerce-product-stock-alert');
         }
 
         setValidationErrors(errors);
@@ -255,7 +255,7 @@ const WebhooksPanel: React.FC = () => {
 
             setError(
                 err.response?.data?.message ||
-                __('Unable to save webhook. Please check your details and try again.', 'notifima')
+                __('Unable to save webhook. Please check your details and try again.', 'woocommerce-product-stock-alert')
             );
         } finally {
             setSubmitting(false);
@@ -282,7 +282,7 @@ const WebhooksPanel: React.FC = () => {
             await doRefreshTableData();
         } catch (err) {
             console.error('Failed to update webhook status:', err);
-            setError(__('Unable to update webhook status.', 'notifima'));
+            setError(__('Unable to update webhook status.', 'woocommerce-product-stock-alert'));
         }
     };
 
@@ -325,7 +325,7 @@ const WebhooksPanel: React.FC = () => {
             await doRefreshTableData();
         } catch (err) {
             console.error('Failed to delete webhook:', err);
-            setError(__('Unable to delete webhook.', 'notifima'));
+            setError(__('Unable to delete webhook.', 'woocommerce-product-stock-alert'));
         } finally {
             setDeleting(false);
         }
@@ -336,7 +336,7 @@ const WebhooksPanel: React.FC = () => {
      */
     const headers = {
         name: {
-            label: __('Webhook', 'notifima'),
+            label: __('Webhook', 'woocommerce-product-stock-alert'),
             width: '75%',
             render: (row: Webhook) => (
                 <InformationItemComponent
@@ -346,8 +346,8 @@ const WebhooksPanel: React.FC = () => {
                         {
                             text:
                                 row.status === 'active'
-                                    ? __('Active', 'notifima')
-                                    : __('Inactive', 'notifima'),
+                                    ? __('Active', 'woocommerce-product-stock-alert')
+                                    : __('Inactive', 'woocommerce-product-stock-alert'),
                             className:
                                 row.status === 'active'
                                     ? 'green'
@@ -357,19 +357,19 @@ const WebhooksPanel: React.FC = () => {
                     descriptions={[
                         {
                             icon: 'external-link',
-                            label: __('Delivery URL', 'notifima'),
+                            label: __('Delivery URL', 'woocommerce-product-stock-alert'),
                             value: row.delivery_url || '-',
                         },
                         {
                             icon: 'clock',
-                            label: __('Event', 'notifima'),
+                            label: __('Event', 'woocommerce-product-stock-alert'),
                             value: topicOptions.find(
                                 (topic) => topic.value === row.topic
                             )?.label || row.topic || '-',
                         },
                         {
                             icon: 'calendar',
-                            label: __('Created', 'notifima'),
+                            label: __('Created', 'woocommerce-product-stock-alert'),
                             value: row.created_at
                                 ? formatDate(
                                     row.created_at,
@@ -383,24 +383,24 @@ const WebhooksPanel: React.FC = () => {
         },
         action: {
             type: 'action',
-            label: __('Action', 'notifima'),
+            label: __('Action', 'woocommerce-product-stock-alert'),
             actions: [
                 {
-                    label: __('Edit Webhook', 'notifima'),
+                    label: __('Edit Webhook', 'woocommerce-product-stock-alert'),
                     icon: 'edit',
                     onClick: (row: Webhook) => handleEditWebhook(row),
                 },
                 {
                     label: (row: Webhook) =>
                         row.status === 'active'
-                            ? __('Deactivate Webhook', 'notifima')
-                            : __('Activate Webhook', 'notifima'),
+                            ? __('Deactivate Webhook', 'woocommerce-product-stock-alert')
+                            : __('Activate Webhook', 'woocommerce-product-stock-alert'),
                     icon: (row: Webhook) =>
                         row.status === 'active' ? 'pause' : 'play',
                     onClick: (row: Webhook) => handleToggleWebhookStatus(row),
                 },
                 {
-                    label: __('Delete Webhook', 'notifima'),
+                    label: __('Delete Webhook', 'woocommerce-product-stock-alert'),
                     icon: 'trash',
                     onClick: (row: Webhook) => handleDeleteWebhook(row),
                 },
@@ -412,14 +412,14 @@ const WebhooksPanel: React.FC = () => {
         <>
             <NavigatorHeaderComponent
                 headerIcon="webhook"
-                headerTitle={__('Webhooks', 'notifima')}
+                headerTitle={__('Webhooks', 'woocommerce-product-stock-alert')}
                 headerDescription={__(
                     'Connect Notifima to external services by sending event notifications to your webhook URLs.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 )}
                 buttons={[
                     {
-                        label: __('Add Webhook', 'notifima'),
+                        label: __('Add Webhook', 'woocommerce-product-stock-alert'),
                         icon: 'plus',
                         onClick: () => {
                             resetForm();
@@ -438,11 +438,11 @@ const WebhooksPanel: React.FC = () => {
                 header={{
                     icon: 'webhook',
                     title: editId
-                        ? __('Edit Webhook', 'notifima')
-                        : __('Add Webhook', 'notifima'),
+                        ? __('Edit Webhook', 'woocommerce-product-stock-alert')
+                        : __('Add Webhook', 'woocommerce-product-stock-alert'),
                     description: __(
                         'Configure the destination URL and choose which event should trigger webhook deliveries.',
-                        'notifima'
+                        'woocommerce-product-stock-alert'
                     ),
                 }}
                 footer={
@@ -450,15 +450,15 @@ const WebhooksPanel: React.FC = () => {
                         buttons={[
                             {
                                 icon: 'close',
-                                text: __('Cancel', 'notifima'),
+                                text: __('Cancel', 'woocommerce-product-stock-alert'),
                                 color: 'red',
                                 onClick: handleCloseForm,
                             },
                             {
                                 icon: 'save',
                                 text: submitting
-                                    ? __('Saving...', 'notifima')
-                                    : __('Save Webhook', 'notifima'),
+                                    ? __('Saving...', 'woocommerce-product-stock-alert')
+                                    : __('Save Webhook', 'woocommerce-product-stock-alert'),
                                 onClick: handleSubmit,
                             },
                         ]}
@@ -467,7 +467,7 @@ const WebhooksPanel: React.FC = () => {
             >
                 <FormGroupWrapperComponent>
                     <FormGroupComponent
-                        label={__('Webhook name', 'notifima')}
+                        label={__('Webhook name', 'woocommerce-product-stock-alert')}
                         htmlFor="webhook-name"
                     >
                         <TextInput
@@ -484,10 +484,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Delivery URL', 'notifima')}
+                        label={__('Delivery URL', 'woocommerce-product-stock-alert')}
                         desc={__(
                             'The URL that will receive webhook event notifications.',
-                            'notifima'
+                            'woocommerce-product-stock-alert'
                         )}
                         htmlFor="webhook-url"
                     >
@@ -505,10 +505,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Event', 'notifima')}
+                        label={__('Event', 'woocommerce-product-stock-alert')}
                         desc={__(
                             'Choose the event this endpoint should listen for.',
-                            'notifima'
+                            'woocommerce-product-stock-alert'
                         )}
                         htmlFor="webhook-topic"
                     >
@@ -528,10 +528,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Signing Secret', 'notifima')}
+                        label={__('Signing Secret', 'woocommerce-product-stock-alert')}
                         desc={__(
                             'Optional. Provide your own signing secret. Leave empty to generate one automatically.',
-                            'notifima'
+                            'woocommerce-product-stock-alert'
                         )}
                         htmlFor="webhook-secret"
                     >
@@ -543,10 +543,10 @@ const WebhooksPanel: React.FC = () => {
                     </FormGroupComponent>
 
                     <FormGroupComponent
-                        label={__('Status', 'notifima')}
+                        label={__('Status', 'woocommerce-product-stock-alert')}
                         desc={__(
                             'Choose whether this webhook should receive events.',
-                            'notifima'
+                            'woocommerce-product-stock-alert'
                         )}
                         htmlFor="webhook-status"
                     >
@@ -555,12 +555,12 @@ const WebhooksPanel: React.FC = () => {
                                 {
                                     key: 'active',
                                     value: 'active',
-                                    label: __('Active', 'notifima'),
+                                    label: __('Active', 'woocommerce-product-stock-alert'),
                                 },
                                 {
                                     key: 'inactive',
                                     value: 'inactive',
-                                    label: __('Inactive', 'notifima'),
+                                    label: __('Inactive', 'woocommerce-product-stock-alert'),
                                 },
                             ]}
                             value={formData.status}
@@ -588,11 +588,11 @@ const WebhooksPanel: React.FC = () => {
                 height="auto"
             >
                 <div className="notifima-webhook-delete-confirm">
-                    <h3>{__('Delete webhook?', 'notifima')}</h3>
+                    <h3>{__('Delete webhook?', 'woocommerce-product-stock-alert')}</h3>
                     <p>
                         {__(
                             'This webhook will no longer receive event notifications. This action cannot be undone.',
-                            'notifima'
+                            'woocommerce-product-stock-alert'
                         )}
                     </p>
 
@@ -600,7 +600,7 @@ const WebhooksPanel: React.FC = () => {
                         buttons={[
                             {
                                 icon: 'close',
-                                text: __('Cancel', 'notifima'),
+                                text: __('Cancel', 'woocommerce-product-stock-alert'),
                                 color: 'red',
                                 onClick: () => {
                                     setDeleteOpen(false);
@@ -610,8 +610,8 @@ const WebhooksPanel: React.FC = () => {
                             {
                                 icon: 'delete',
                                 text: deleting
-                                    ? __('Deleting...', 'notifima')
-                                    : __('Delete', 'notifima'),
+                                    ? __('Deleting...', 'woocommerce-product-stock-alert')
+                                    : __('Delete', 'woocommerce-product-stock-alert'),
                                 onClick: handleDelete,
                             },
                         ]}

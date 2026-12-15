@@ -5,10 +5,10 @@ import WebhooksPanel from '../Webhooks/WebhooksPanel';
 export default {
     id: 'webhooks',
     priority: 14,
-    headerTitle: __('Webhooks', 'catalogx'),
+    headerTitle: __('Webhooks', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Send CatalogX enquiry and quote events to external services.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'webhook',
     hideSettingHeader: true,

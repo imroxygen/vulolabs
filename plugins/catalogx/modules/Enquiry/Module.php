@@ -47,7 +47,7 @@ class Module {
      */
     public function catalogx_register_enquiry_webhook_topics( $topics ) {
         $topics['enquiry.submitted'] = array(
-            'label' => __( 'Enquiry Submitted', 'catalogx' ),
+            'label' => __( 'Enquiry Submitted', 'woocommerce-catalog-enquiry' ),
         );
 
         return $topics;

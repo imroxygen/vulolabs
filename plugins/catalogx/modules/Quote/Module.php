@@ -51,7 +51,7 @@ class Module {
      */
     public function catalogx_register_quote_webhook_topics( $topics ) {
         $topics['quote.submitted'] = array(
-            'label' => __( 'Quote Submitted', 'catalogx' ),
+            'label' => __( 'Quote Submitted', 'woocommerce-catalog-enquiry' ),
         );
 
         return $topics;
