@@ -6,7 +6,7 @@
  * Version: 1.0.2
  * Author: VuloLabs
  * Author URI: https://vulolabs.com/
- * Requires at least: 7.2
+ * Requires at least: 6.4
  * Requires PHP: 8.0
  * Text Domain: vulopilot
  * Domain Path: /languages/
