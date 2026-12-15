@@ -143,7 +143,7 @@ class RESTController {
 		if ( ! is_array( $data ) || empty( $data['name'] ) || empty( $data['delivery_url'] ) || empty( $data['topic'] ) ) {
 			return new \WP_Error(
 				'rest_invalid_webhook',
-				__( 'Name, delivery URL, and topic are required.', 'vulolabs-webhooks' ),
+				'Name, delivery URL, and topic are required.',
 				array( 'status' => 400 )
 			);
 		}
@@ -153,7 +153,7 @@ class RESTController {
 		if ( ! wp_http_validate_url( $data['delivery_url'] ) ) {
 			return new \WP_Error(
 				'rest_invalid_delivery_url',
-				__( 'Please provide a valid delivery URL.', 'vulolabs-webhooks' ),
+				'Please provide a valid delivery URL.',
 				array( 'status' => 400 )
 			);
 		}
@@ -163,7 +163,7 @@ class RESTController {
 		if ( ! in_array( $status, array( 'active', 'inactive' ), true ) ) {
 			return new \WP_Error(
 				'rest_invalid_status',
-				__( 'The selected status is invalid.', 'vulolabs-webhooks' ),
+				'The selected status is invalid.',
 				array( 'status' => 400 )
 			);
 		}
@@ -184,7 +184,7 @@ class RESTController {
 		if ( false === $id ) {
 			return new \WP_Error(
 				'rest_webhook_create_failed',
-				__( 'Unable to create webhook subscription.', 'vulolabs-webhooks' ),
+				'Unable to create webhook subscription.',
 				array( 'status' => 500 )
 			);
 		}
@@ -211,7 +211,7 @@ class RESTController {
 		if ( empty( $webhook ) || (int) $webhook['user_id'] !== get_current_user_id() ) {
 			return new \WP_Error(
 				'rest_webhook_not_found',
-				__( 'Webhook not found.', 'vulolabs-webhooks' ),
+				'Webhook not found.',
 				array( 'status' => 404 )
 			);
 		}
@@ -221,7 +221,7 @@ class RESTController {
 		if ( ! is_array( $data ) || empty( $data ) ) {
 			return new \WP_Error(
 				'rest_invalid_webhook',
-				__( 'Invalid webhook data.', 'vulolabs-webhooks' ),
+				'Invalid webhook data.',
 				array( 'status' => 400 )
 			);
 		}
@@ -233,7 +233,7 @@ class RESTController {
 		if ( isset( $data['delivery_url'] ) && ! wp_http_validate_url( $data['delivery_url'] ) ) {
 			return new \WP_Error(
 				'rest_invalid_delivery_url',
-				__( 'Please provide a valid delivery URL.', 'vulolabs-webhooks' ),
+				'Please provide a valid delivery URL.',
 				array( 'status' => 400 )
 			);
 		}
@@ -252,7 +252,7 @@ class RESTController {
 			if ( ! in_array( $data['status'], array( 'active', 'inactive' ), true ) ) {
 				return new \WP_Error(
 					'rest_invalid_status',
-					__( 'The selected status is invalid.', 'vulolabs-webhooks' ),
+					'The selected status is invalid.',
 					array( 'status' => 400 )
 				);
 			}
@@ -269,7 +269,7 @@ class RESTController {
 		if ( false === $updated ) {
 			return new \WP_Error(
 				'rest_webhook_update_failed',
-				__( 'Unable to update webhook.', 'vulolabs-webhooks' ),
+				'Unable to update webhook.',
 				array( 'status' => 500 )
 			);
 		}
@@ -295,7 +295,7 @@ class RESTController {
 		if ( empty( $webhook ) || (int) $webhook['user_id'] !== get_current_user_id() ) {
 			return new \WP_Error(
 				'rest_webhook_not_found',
-				__( 'Webhook not found.', 'vulolabs-webhooks' ),
+				'Webhook not found.',
 				array( 'status' => 404 )
 			);
 		}
@@ -305,7 +305,7 @@ class RESTController {
 		if ( false === $deleted ) {
 			return new \WP_Error(
 				'rest_webhook_delete_failed',
-				__( 'Unable to delete webhook.', 'vulolabs-webhooks' ),
+				'Unable to delete webhook.',
 				array( 'status' => 500 )
 			);
 		}
