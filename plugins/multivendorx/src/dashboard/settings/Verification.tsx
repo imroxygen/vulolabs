@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useState, useEffect } from 'react';
 import { getApiLink } from '@zyra/core';
 import axios from 'axios';
@@ -19,7 +19,7 @@ interface VerificationMethod {
 	[key: string]: unknown;
 }
 const Verification = () => {
-	const allVerificationMethods = appLocalizer.all_verification_methods;
+	const allVerificationMethods = multivendorxAppLocalizer.all_verification_methods;
 	const [connectedProfiles, setConnectedProfiles] =
 		useState<ConnectedProfiles>({});
 	const [loading, setLoading] = useState<string>('');
@@ -61,9 +61,9 @@ const Verification = () => {
 		try {
 			const response = await axios({
 				method: 'GET',
-				url: getApiLink(appLocalizer, 'stores/social-profiles'),
+				url: getApiLink(multivendorxAppLocalizer, 'stores/social-profiles'),
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					'Content-Type': 'application/json',
 				},
 			});
@@ -82,9 +82,9 @@ const Verification = () => {
 		try {
 			const response = await axios({
 				method: 'POST',
-				url: getApiLink(appLocalizer, 'stores/connect-social'),
+				url: getApiLink(multivendorxAppLocalizer, 'stores/connect-social'),
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					'Content-Type': 'application/json',
 				},
 				data: { provider },
@@ -119,9 +119,9 @@ const Verification = () => {
 		try {
 			const response = await axios({
 				method: 'POST',
-				url: getApiLink(appLocalizer, 'stores/disconnect-social'),
+				url: getApiLink(multivendorxAppLocalizer, 'stores/disconnect-social'),
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					'Content-Type': 'application/json',
 				},
 				data: { provider },

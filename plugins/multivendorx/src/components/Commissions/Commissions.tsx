@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -69,8 +69,8 @@ const Commission: React.FC = () => {
 		}
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `commissions/${row.order_id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `commissions/${row.order_id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: { action, order_id: row.order_id },
 		})
 			.then(() => {
@@ -81,8 +81,8 @@ const Commission: React.FC = () => {
 
 	useEffect(() => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -126,7 +126,7 @@ const Commission: React.FC = () => {
 					},
 					{
 						title: 'Tax Amount',
-						display: appLocalizer.taxes_enabled === 'yes',
+						display: multivendorxAppLocalizer.taxes_enabled === 'yes',
 						value: '+' + formatCurrency(row.tax_amount),
 					},
 					{
@@ -218,7 +218,7 @@ const Commission: React.FC = () => {
 		status: { label: __('Status', 'dc-woocommerce-multi-vendor') },
 		tax_amount: {
 			label: __('Tax Amount', 'dc-woocommerce-multi-vendor'),
-			condition: appLocalizer.taxes_enabled === 'yes',
+			condition: multivendorxAppLocalizer.taxes_enabled === 'yes',
 		},
 		shipping_tax_amount: {
 			label: __('Shipping Tax', 'dc-woocommerce-multi-vendor'),
@@ -253,8 +253,8 @@ const Commission: React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'commissions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'commissions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: buildCommissionQueryParams(query),
 			})
 			.then((response) => {
@@ -343,8 +343,8 @@ const Commission: React.FC = () => {
 		}
 
 		axios
-			.get(getApiLink(appLocalizer, 'commissions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'commissions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { ids: selectedIds },
 			})
 			.then((response) => {
@@ -362,8 +362,8 @@ const Commission: React.FC = () => {
 	const downloadCommissionsCSVByQuery = (query: QueryProps) => {
 		// Call the API
 		axios
-			.get(getApiLink(appLocalizer, 'commissions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'commissions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: buildCommissionQueryParams(query, false),
 			})
 			.then((response) => {
@@ -473,13 +473,13 @@ const Commission: React.FC = () => {
 			],
 		},
 		filters,
-		format: appLocalizer.date_format,
+		format: multivendorxAppLocalizer.date_format,
 		currency: {
-			currencySymbol: appLocalizer.currency_symbol,
-			priceDecimals: appLocalizer.price_decimals,
-			decimalSeparator: appLocalizer.decimal_separator,
-			thousandSeparator: appLocalizer.thousand_separator,
-			currencyPosition: appLocalizer.currency_position,
+			currencySymbol: multivendorxAppLocalizer.currency_symbol,
+			priceDecimals: multivendorxAppLocalizer.price_decimals,
+			decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+			thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+			currencyPosition: multivendorxAppLocalizer.currency_position,
 		},
 	};
 

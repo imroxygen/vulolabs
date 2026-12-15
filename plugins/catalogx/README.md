@@ -1,11 +1,11 @@
 # CatalogX Product Catalog, Product Enquiry & Quotes for WooCommerce #
-**Contributors:** [wcmp](https://profiles.wordpress.org/wcmp/)  
+**Contributors:** [wcmp](https://profiles.wordpress.org/wcmp/), [vulolabs](https://profiles.wordpress.org/vulolabs/)  
 **Tags:** product catalog mode, product enquiry for woocommerce, request a quote, b2b, wholesale pricing  
-**Donate link:** https://multivendorx.com/donate?utm_source=wporg&utm_medium=plugindescription&utm_campaign=catalogxwporg  
-**Requires at least:** 6.4.0  
-**Tested up to:** 7.1.5  
+**Donate link:** https://vulolabs.com/donate?utm_source=wporg&utm_medium=plugindescription&utm_campaign=catalogxwporg  
+**Requires at least:** 6.4  
+**Tested up to:** 7.2  
 **Requires PHP:** 8.0  
-**Stable tag:** 6.2.1  
+**Stable tag:** 6.2.3  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -223,6 +223,14 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/user)
 
+## External services ##
+
+### Usage diagnostics (optional) ###
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, catalog/enquiry config) with VuloCloud (VuloLabs) to improve CatalogX. No customer enquiry data is collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 ## Screenshots ##
 
 1. Catalog Mode in action
@@ -234,6 +242,13 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 7. Enquiry Dashboard
 
 ## Changelog ##
+
+### 6.2.3 - 2026-12-14 ###
+* Fixed     - Performance issue where WordPress rewrite rules were flushed on every request instead of once after activation.
+* Updated   - Prefixed internal JavaScript global and WordPress filter/hook names to avoid naming collisions with other plugins.
+
+### 6.2.2 - 2026-12-09 ###
+* Added     - Compatibility of WordPress 7.2.
 
 ### 6.2.1 - 2026-12-02 ###
 * Updated   - Basic form fields stay built into this plugin; advanced form fields and customisation are supported via VuloForm.

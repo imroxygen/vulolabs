@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 abstract class VuloFormIntegration {
 
 	/**
-	 * The install-state/form-id data a settings tab's `FormPreview` needs, localized into
-	 * `appLocalizer` rather than fetched over REST. Identical for every consuming plugin: only
-	 * the form id resolver differs, and it's called only once VuloForm is confirmed active.
+	 * Install-state data for a `FormPreview` settings tab.
 	 *
 	 * @param callable $resolve_form_id Returns the resolved VuloForm form id for this form.
 	 * @return array {installed, plugin_url, can_activate, form_id}

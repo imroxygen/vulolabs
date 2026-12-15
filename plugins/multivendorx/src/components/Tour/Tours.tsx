@@ -20,7 +20,7 @@ interface TourStep {
 	finish?: boolean;
 }
 
-export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
+export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[] => [
 	{
 		selector: '.card-content',
 		placement: 'auto',
@@ -30,7 +30,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=commissions`,
+			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=commissions`,
 			step: 1,
 		},
 	},
@@ -44,7 +44,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=payouts`,
+			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=payouts`,
 			step: 2,
 		},
 	},
@@ -58,7 +58,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=onboarding`,
+			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=onboarding`,
 			step: 3,
 		},
 	},
@@ -71,7 +71,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
+			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
 			step: 4,
 		},
 	},
@@ -84,7 +84,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
+			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
 			step: 5,
 		},
 	},
@@ -97,7 +97,7 @@ export const getTourSteps = (appLocalizer: AppLocalizer): TourStep[] => [
 			'multivendorx'
 		),
 		next: {
-			link: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
+			link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules`,
 			step: 6,
 		},
 	},

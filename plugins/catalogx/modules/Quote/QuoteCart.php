@@ -190,12 +190,12 @@ class QuoteCart extends \WP_REST_Controller {
 
         try {
             $products   = $request->get_param( 'products' );
-            $update_msg = __( 'Quote cart updated!', 'catalogx' );
+            $update_msg = __( 'Quote cart updated!', 'woocommerce-catalog-enquiry' );
 
             if ( ! is_array( $products ) || empty( $products ) ) {
                 return new \WP_Error(
                     'catalogx_invalid_products',
-                    __( 'Invalid products payload. Expected a non-empty array.', 'catalogx' ),
+                    __( 'Invalid products payload. Expected a non-empty array.', 'woocommerce-catalog-enquiry' ),
                     array( 'status' => 400 )
                 );
             }
@@ -204,7 +204,7 @@ class QuoteCart extends \WP_REST_Controller {
                 if ( ! is_array( $product ) || ! isset( $product['key'], $product['quantity'] ) ) {
                     return new \WP_Error(
                         'catalogx_invalid_product_item',
-                        __( 'Each product must contain key and quantity.', 'catalogx' ),
+                        __( 'Each product must contain key and quantity.', 'woocommerce-catalog-enquiry' ),
                         array( 'status' => 400 )
                     );
                 }
@@ -215,7 +215,7 @@ class QuoteCart extends \WP_REST_Controller {
                 if ( $quantity < 1 ) {
                     return new \WP_Error(
                         'catalogx_invalid_quantity',
-                        __( 'Quantity must be a positive integer.', 'catalogx' ),
+                        __( 'Quantity must be a positive integer.', 'woocommerce-catalog-enquiry' ),
                         array( 'status' => 400 )
                     );
                 }
@@ -249,7 +249,7 @@ class QuoteCart extends \WP_REST_Controller {
             if ( ! isset( $key ) || '' === (string) $key ) {
                 return new \WP_Error(
                     'catalogx_missing_key',
-                    __( 'Missing required parameter: key.', 'catalogx' ),
+                    __( 'Missing required parameter: key.', 'woocommerce-catalog-enquiry' ),
                     array( 'status' => 400 )
                 );
             }

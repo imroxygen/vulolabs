@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';

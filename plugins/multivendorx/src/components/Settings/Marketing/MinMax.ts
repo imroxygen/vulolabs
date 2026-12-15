@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -73,14 +73,14 @@ export default {
 				{
 					key: 'product_min_amount',
 					preText: __('Min', 'dc-woocommerce-multi-vendor'),
-					postText: appLocalizer.currency_symbol,
+					postText: multivendorxAppLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',
 				},
 				{
 					key: 'product_max_amount',
 					preText: __('Max', 'dc-woocommerce-multi-vendor'),
-					postText: appLocalizer.currency_symbol,
+					postText: multivendorxAppLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',
 				},
@@ -145,14 +145,14 @@ export default {
 				{
 					key: 'order_min_amount',
 					preText: __('Min', 'dc-woocommerce-multi-vendor'),
-					postText: appLocalizer.currency_symbol,
+					postText: multivendorxAppLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',
 				},
 				{
 					key: 'order_max_amount',
 					preText: __('Max', 'dc-woocommerce-multi-vendor'),
-					postText: appLocalizer.currency_symbol,
+					postText: multivendorxAppLocalizer.currency_symbol,
 					size: 10,
 					type: 'number',
 				},

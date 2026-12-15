@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -22,8 +22,8 @@ const SpmvProducts: React.FC = () => {
 	useEffect(() => {
 		setIsLoading(true);
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products/`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { status: 'publish', per_page: 100 },
 			})
 			.then((res) => {
@@ -32,7 +32,7 @@ const SpmvProducts: React.FC = () => {
 						(m) => m.key === 'multivendorx_store_id'
 					);
 					const storeId = meta ? Number(meta.value) : null;
-					return storeId !== Number(appLocalizer.store_id);
+					return storeId !== Number(multivendorxAppLocalizer.store_id);
 				});
 				setProducts(filtered);
 			})
@@ -80,8 +80,8 @@ const SpmvProducts: React.FC = () => {
 		};
 
 		axios
-			.post(`${appLocalizer.apiUrl}/wc/v3/products/`, payload, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.post(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/`, payload, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				setNewProductId(res.data.id);
@@ -111,15 +111,15 @@ const SpmvProducts: React.FC = () => {
 			original_id: product.id,
 			meta_data: [
 				...(product.meta_data || []),
-				{ key: 'multivendorx_store_id', value: appLocalizer.store_id },
+				{ key: 'multivendorx_store_id', value: multivendorxAppLocalizer.store_id },
 			],
 		};
 
 		// Create new product via REST API
 		const newProduct = await axios.post(
-			`${appLocalizer.apiUrl}/wc/v3/products`,
+			`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
 			newProductPayload,
-			{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+			{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 		);
 
 		dashNavigate(navigate, [

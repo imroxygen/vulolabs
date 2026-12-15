@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useEffect, useState, JSX, type ComponentProps } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useLocation, Link } from 'react-router-dom';
@@ -145,7 +145,7 @@ interface SettingsFormProps {
 }
 
 /**
- * One tab's fields. When the tab changes, an effect copies that tab's stored values (`appLocalizer.settings_databases_value`)
+ * One tab's fields. When the tab changes, an effect copies that tab's stored values (`notifimaAppLocalizer.settings_databases_value`)
  * into the settings context; doing it in the render body would trigger React's "Cannot update a component while
  * rendering a different component" warning and a visible double render.
  */
@@ -172,13 +172,13 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 
 	useEffect(() => {
 		if (settingName !== storageId) {
-			setSetting(storageId, appLocalizer.settings_databases_value[storageId] || {});
+			setSetting(storageId, notifimaAppLocalizer.settings_databases_value[storageId] || {});
 		}
 	}, [storageId, settingName, setSetting]);
 
 	useEffect(() => {
 		if (settingName === storageId) {
-			appLocalizer.settings_databases_value[settingName] = setting;
+			notifimaAppLocalizer.settings_databases_value[settingName] = setting;
 		}
 	}, [setting, settingName, storageId]);
 
@@ -191,7 +191,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 	}
 
 	if (settingName !== storageId) {
-		return <>{__('Loading…', 'notifima')}</>;
+		return <>{__('Loading…', 'woocommerce-product-stock-alert')}</>;
 	}
 
 	// Keyed by screen: moving between sub-tabs of one tab gives each its own fresh form.

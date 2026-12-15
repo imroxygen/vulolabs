@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -73,11 +73,11 @@ const Withdrawals: React.FC = () => {
 		axios({
 			method: 'GET',
 			url: getApiLink(
-				appLocalizer,
-				`transactions/${appLocalizer.store_id}`
+				multivendorxAppLocalizer,
+				`transactions/${multivendorxAppLocalizer.store_id}`
 			),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
-			params: { id: appLocalizer.store_id },
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
+			params: { id: multivendorxAppLocalizer.store_id },
 		}).then((response) => {
 			setData(response.data || {});
 			setAmount(response.data.available_balance);
@@ -85,12 +85,12 @@ const Withdrawals: React.FC = () => {
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'transactions'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'transactions'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				page: 1,
 				row: 5,
-				store_id: appLocalizer.store_id,
+				store_id: multivendorxAppLocalizer.store_id,
 				transaction_type: 'Withdrawal',
 				status: 'completed',
 				orderBy: 'created_at',
@@ -103,10 +103,10 @@ const Withdrawals: React.FC = () => {
 		axios({
 			method: 'GET',
 			url: getApiLink(
-				appLocalizer,
-				`stores/${appLocalizer.store_id}`
+				multivendorxAppLocalizer,
+				`stores/${multivendorxAppLocalizer.store_id}`
 			),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((response) => {
 			setStoreData(response.data || {});
 		});
@@ -161,13 +161,13 @@ const Withdrawals: React.FC = () => {
 		axios({
 			method: 'POST',
 			url: getApiLink(
-				appLocalizer,
-				`transactions/${appLocalizer.store_id}`
+				multivendorxAppLocalizer,
+				`transactions/${multivendorxAppLocalizer.store_id}`
 			),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				amount: amount,
-				store_id: appLocalizer.store_id,
+				store_id: multivendorxAppLocalizer.store_id,
 			},
 		}).then((res) => {
 			if (res.data.success) {
@@ -239,7 +239,7 @@ const Withdrawals: React.FC = () => {
 									'multivendorx'
 								),
 								onClick: () =>
-									(window.location.href = `${appLocalizer.site_url}/dashboard/transactions/`),
+									(window.location.href = `${multivendorxAppLocalizer.site_url}/dashboard/transactions/`),
 							}}
 						/>
 					</CardComponent>

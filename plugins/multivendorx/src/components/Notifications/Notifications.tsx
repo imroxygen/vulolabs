@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { NavigatorComponent } from '@zyra/components';
 import { Link, useLocation } from 'react-router-dom';
 import NotificationTable from './NotificationTable';
@@ -48,7 +48,7 @@ const Notifications = () => {
 			prepareUrl={(tabid: string) =>
 				`?page=multivendorx#&tab=notifications&subtab=${tabid}`
 			}
-			appLocalizer={appLocalizer}
+			multivendorxAppLocalizer={multivendorxAppLocalizer}
 			menuIcon={true}
 			headerIcon="report"
 			headerTitle={__('Notifications', 'dc-woocommerce-multi-vendor')}

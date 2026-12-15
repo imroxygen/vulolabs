@@ -9,7 +9,7 @@ import axios from 'axios';
 const EditBlock = ( { attributes, setAttributes } ) => {
     const blockProps = useBlockProps();
     const [ formHtml, setFormHtml ] = useState(
-        __( 'Loading form…', 'notifima' )
+        __( 'Loading form…', 'woocommerce-product-stock-alert' )
     );
 
     const productId = useSelect( ( select ) => {
@@ -35,11 +35,11 @@ const EditBlock = ( { attributes, setAttributes } ) => {
             } ).then( ( response ) => {
                     setFormHtml(
                         response.data.html ||
-                            __( 'Failed to load form.', 'notifima' )
+                            __( 'Failed to load form.', 'woocommerce-product-stock-alert' )
                     );
                 } );
         } else {
-            setFormHtml( __( 'No product selected.', 'notifima' ) );
+            setFormHtml( __( 'No product selected.', 'woocommerce-product-stock-alert' ) );
         }
     }, [ productId ] );
 
@@ -51,10 +51,10 @@ const EditBlock = ( { attributes, setAttributes } ) => {
 };
 
 registerBlockType( 'notifima/stock-notification-block', {
-    title: __( 'Stock Notification Block', 'notifima' ),
+    title: __( 'Stock Notification Block', 'woocommerce-product-stock-alert' ),
     description: __(
         'This block can be connected to WooCommerce Out-of-Stock and Backorder products to provide a stock notification form for users.',
-        'notifima'
+        'woocommerce-product-stock-alert'
     ),
     category: 'woocommerce',
     icon: 'clipboard',

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -72,16 +72,16 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `stores/${id}`),
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
 			params: { fetch_user: true },
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => {
 			const data = res.data || {};
 			setFormData((prev) => ({ ...prev, ...data }));
 
 			// If there's an existing primary owner, show the InformationItemComponent instead of select
 			if (data.primary_owner) {
-				const owner = (appLocalizer.store_owners || []).find(
+				const owner = (multivendorxAppLocalizer.store_owners || []).find(
 					(opt: StoreOwner) => opt.value === data.primary_owner
 				);
 				if (owner) {
@@ -90,7 +90,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 				}
 			}
 
-			const ownerOptions = appLocalizer.store_owners || [];
+			const ownerOptions = multivendorxAppLocalizer.store_owners || [];
 			setAdditionalOwners(
 				(data.store_owners || [])
 					.filter(
@@ -115,8 +115,8 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 	const autoSave = (updatedData: StoreSquadFormData) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				...updatedData,
 				user: 'true',
@@ -138,7 +138,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 			return;
 		}
 
-		const selectedOwner = (appLocalizer.store_owners || []).find(
+		const selectedOwner = (multivendorxAppLocalizer.store_owners || []).find(
 			(opt: StoreOwner) => opt.value === primary_owner
 		);
 
@@ -169,7 +169,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 
 		if (ownersArray.length > 0) {
 			const newOwner = ownersArray[0];
-			const ownerInfo = (appLocalizer.store_owners || []).find(
+			const ownerInfo = (multivendorxAppLocalizer.store_owners || []).find(
 				(opt: StoreOwner) => opt.value === newOwner
 			);
 
@@ -295,7 +295,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 							{showPrimaryOwnerSelect && (
 								<SelectInput
 									name="primary_owner"
-									options={appLocalizer?.store_owners || []}
+									options={multivendorxAppLocalizer?.store_owners || []}
 									value={formData.primary_owner}
 									onChange={handlePrimaryOwnerSelect}
 								/>
@@ -355,7 +355,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 							{showAdditionalOwnerSelect && (
 								<SelectInput
 									name="store_owners"
-									options={appLocalizer.store_owners || []}
+									options={multivendorxAppLocalizer.store_owners || []}
 									type="multi-select"
 									value={[]}
 									size="20rem"

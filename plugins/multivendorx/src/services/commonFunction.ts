@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 // A regex pass can leave behind a reconstructed tag (e.g. stripping `<script>` out of
@@ -51,7 +51,7 @@ export function formatCurrency(amount: number | string): string {
 		decimal_separator = '.',
 		thousand_separator = ',',
 		currency_position = 'left',
-	} = appLocalizer || {};
+	} = multivendorxAppLocalizer || {};
 
 	const isNegative = num < 0;
 	const absNum = Math.abs(num);
@@ -176,7 +176,7 @@ export const formatStatusLabel = (status?: string): string => {
 	const key = String(status ?? '')
 		.toLowerCase()
 		.replace(/^wc-/, '');
-	const orderStatus = (appLocalizer?.order_statuses || []).find(
+	const orderStatus = (multivendorxAppLocalizer?.order_statuses || []).find(
 		(option: { value: string; label: string }) => option.value === key
 	);
 
@@ -282,7 +282,7 @@ const updatePlainPermalinkUrl = (segments: string[]) => {
 	const [segment = '', element = '', context_id = ''] = segments;
 
 	const params = new URLSearchParams({
-		page_id: appLocalizer.dashboard_page_id,
+		page_id: multivendorxAppLocalizer.dashboard_page_id,
 		segment: sanitize(segment),
 		...(element ? { element: sanitize(element) } : {}),
 		...(context_id ? { context_id: sanitize(context_id) } : {}),
@@ -311,7 +311,7 @@ export const dashNavigate = (
 
 	const path = buildPath(segments);
 
-	if (!appLocalizer.permalink_structure) {
+	if (!multivendorxAppLocalizer.permalink_structure) {
 		updatePlainPermalinkUrl(segments);
 	}
 
@@ -341,7 +341,7 @@ export const getUrl = (
 	if (!id && !slug) {
 		return '#';
 	}
-	const base = appLocalizer.site_url.replace(/\/$/, '');
+	const base = multivendorxAppLocalizer.site_url.replace(/\/$/, '');
 
 	if (mode === 'edit') {
 		switch (type) {
@@ -367,7 +367,7 @@ export const getUrl = (
 				return `${base}/?post_type=product&p=${id}`;
 
 			case 'store':
-				return slug ? `${appLocalizer.store_page_url}${slug}` : '#';
+				return slug ? `${multivendorxAppLocalizer.store_page_url}${slug}` : '#';
 
 			default:
 				return '#';

@@ -432,7 +432,7 @@ class FrontendScripts {
         $localize_scripts =
             array(
                 'multivendorx-admin-script'          => array(
-                    'object_name'  => 'appLocalizer',
+                    'object_name'  => 'multivendorxAppLocalizer',
                     'use_rest'     => true,
                     'use_ajax'     => true,
                     'use_settings' => true,
@@ -440,7 +440,7 @@ class FrontendScripts {
 					'data'         => apply_filters(
                         'multivendorx_admin_localize_scripts',
                         array(
-							'khali_dabba'            => Utill::is_khali_dabba(),
+							'data_populated'       => Utill::multivendorx_is_populated(),
                             'active_plugins'         => get_option( 'active_plugins', array() ),
 							'pages_list'             => $pages_array,
 							'color'                  => MultiVendorX()->setting->get_setting( 'store_color_settings' ),
@@ -493,7 +493,7 @@ class FrontendScripts {
 					),
 				),
                 'multivendorx-dashboard-script'      => array(
-                    'object_name'  => 'appLocalizer',
+                    'object_name'  => 'multivendorxAppLocalizer',
                     'use_rest'     => true,
                     'use_ajax'     => true,
                     'use_settings' => true,

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { LICENSES, ProPopupDialog } from '../Popup/Popup';
@@ -185,7 +185,7 @@ const ProPitch: React.FC = () => {
 									'multivendorx'
 								)}{' '}
 								<a
-									href={`${appLocalizer.admin_url}plugin-install.php?tab=upload`}
+									href={`${multivendorxAppLocalizer.admin_url}plugin-install.php?tab=upload`}
 								>
 									{__('Upload plugin', 'dc-woocommerce-multi-vendor')}
 								</a>

@@ -33,8 +33,8 @@ const useCollapsibleMenu = () => {
 	};
 
 	const label = collapsed
-		? __('Expand menu', 'catalogx')
-		: __('Collapse menu', 'catalogx');
+		? __('Expand menu', 'woocommerce-catalog-enquiry')
+		: __('Collapse menu', 'woocommerce-catalog-enquiry');
 
 	const menuToggle = (
 		<button

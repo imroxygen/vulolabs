@@ -29,66 +29,66 @@ interface PopupProps {
 export const PRO_FEATURES = [
 	{
 		icon: 'double-opt-in',
-		name: __('Double Opt-in', 'notifima'),
+		name: __('Double Opt-in', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Confirm every signup via email for cleaner lists and better deliverability.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 	{
 		icon: 'ban-spam-mail',
-		name: __('Ban Spam Mail', 'notifima'),
+		name: __('Ban Spam Mail', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Keep your subscriber list clean from bots and unwanted registrations.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 	{
 		icon: 'form-recaptcha',
-		name: __('reCAPTCHA Support', 'notifima'),
+		name: __('reCAPTCHA Support', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Protect waitlists from bots with built-in reCAPTCHA support.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 	{
 		icon: 'subscription-dashboard',
-		name: __('Subscription Dashboard', 'notifima'),
+		name: __('Subscription Dashboard', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'View all requests and demand trends from one centralized place.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 	{
 		icon: 'subscription-details',
-		name: __('Subscription Details', 'notifima'),
+		name: __('Subscription Details', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'See who subscribed, which products are in demand, and track activity.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 	{
 		icon: 'export-subscribers',
-		name: __('Export Subscribers', 'notifima'),
+		name: __('Export Subscribers', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Download waitlist data anytime for reporting, marketing, or backup.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 	{
 		icon: 'mailchimp',
-		name: __('Mailchimp Integration', 'notifima'),
+		name: __('Mailchimp Integration', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Auto-sync subscribers for targeted email campaigns and nurture flows.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 	{
 		icon: 'export-import-stock',
-		name: __('Inventory Manager', 'notifima'),
+		name: __('Inventory Manager', 'woocommerce-product-stock-alert'),
 		desc: __(
 			'Edit stock in one table, and import or export it with a CSV.',
-			'notifima'
+			'woocommerce-product-stock-alert'
 		),
 	},
 ];
@@ -97,19 +97,19 @@ export const PRO_FEATURES = [
 export const LICENSES = [
 	{
 		id: 'one',
-		label: __('1 site', 'notifima'),
+		label: __('1 site', 'woocommerce-product-stock-alert'),
 		price: '$49',
 		link: `https://notifima.com/cart/?add-to-cart=699&variation_id=836&${UTM}`,
 	},
 	{
 		id: 'three',
-		label: __('3 sites', 'notifima'),
+		label: __('3 sites', 'woocommerce-product-stock-alert'),
 		price: '$69',
 		link: `https://notifima.com/cart/?add-to-cart=699&variation_id=807&${UTM}`,
 	},
 	{
 		id: 'ten',
-		label: __('10 sites', 'notifima'),
+		label: __('10 sites', 'woocommerce-product-stock-alert'),
 		price: '$99',
 		link: `https://notifima.com/cart/?add-to-cart=699&variation_id=808&${UTM}`,
 	},
@@ -141,7 +141,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					<div className="module-name">
 						{sprintf(
 							/* translators: %s: Plugin name. */
-							__('Plugin required: %s', 'notifima'),
+							__('Plugin required: %s', 'woocommerce-product-stock-alert'),
 							required.name
 						)}
 					</div>
@@ -150,7 +150,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							/* translators: %s: Plugin name. */
 							__(
 								'This feature requires the "%s" plugin to be active.',
-								'notifima'
+								'woocommerce-product-stock-alert'
 							),
 							required.name
 						)}
@@ -161,8 +161,8 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							{
 								icon: 'eye',
 								text: required.link
-									? __('Get the plugin', 'notifima')
-									: __('Manage plugins', 'notifima'),
+									? __('Get the plugin', 'woocommerce-product-stock-alert')
+									: __('Manage plugins', 'woocommerce-product-stock-alert'),
 								onClick: () => {
 									// Every admin page lives under /wp-admin/, so `plugins.php` resolves to its plugins screen.
 									window.open(
@@ -183,13 +183,13 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 			<div className="nf-pro-popup-head">
 				<span className="nf-pro-popup-pill">
 					<i className="adminfont-pro-tag" aria-hidden="true" />
-					{__('Notifima Pro', 'notifima')}
+					{__('Notifima Pro', 'woocommerce-product-stock-alert')}
 				</span>
-				<h2>{__('Never miss another sale', 'notifima')}</h2>
+				<h2>{__('Never miss another sale', 'woocommerce-product-stock-alert')}</h2>
 				<p>
 					{__(
 						'Double opt-in, spam protection, subscriber insights, Mailchimp and a full inventory manager, in the admin you already use.',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					)}
 				</p>
 				{props.feature && (
@@ -204,7 +204,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							<strong>
 								{sprintf(
 									/* translators: %s: feature name, e.g. "Subscribers". */
-									__('%s is included', 'notifima'),
+									__('%s is included', 'woocommerce-product-stock-alert'),
 									props.feature.title
 								)}
 							</strong>
@@ -219,7 +219,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 			</div>
 			<div className="nf-pro-popup-body">
 				<div className="nf-pro-popup-label">
-					{__('Everything in Pro', 'notifima')}
+					{__('Everything in Pro', 'woocommerce-product-stock-alert')}
 				</div>
 				<ul>
 					{PRO_FEATURES.map((feature) => (
@@ -243,7 +243,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					<span className="nf-pro-popup-price">{license.price}</span>
 					<select
 						value={license.id}
-						aria-label={__('License size', 'notifima')}
+						aria-label={__('License size', 'woocommerce-product-stock-alert')}
 						onChange={(event) => {
 							const chosen = LICENSES.find(
 								(item) => item.id === event.target.value
@@ -260,7 +260,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							</option>
 						))}
 					</select>
-					<span>{__('license', 'notifima')}</span>
+					<span>{__('license', 'woocommerce-product-stock-alert')}</span>
 				</label>
 				<a
 					className="nf-pro-popup-buy"
@@ -268,7 +268,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					target="_blank"
 					rel="noreferrer"
 				>
-					{__('Upgrade to Pro', 'notifima')}
+					{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
 				</a>
 			</div>

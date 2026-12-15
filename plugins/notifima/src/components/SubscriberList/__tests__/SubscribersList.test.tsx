@@ -5,10 +5,10 @@ import SubscribersList from '../SubscribersList';
 
 // SubscribersList reads the WP-localized global directly (no React context),
 // same as it does on a real page where wp_localize_script() defines it.
-( global as any ).appLocalizer = {
+( global as any ).notifimaAppLocalizer = {
 	nonce: 'test-nonce',
 	apiUrl: 'https://example.test/wp-json',
-	khali_dabba: false,
+	data_populated: false,
 };
 
 describe( 'formatLocalDate', () => {

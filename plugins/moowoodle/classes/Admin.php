@@ -39,7 +39,7 @@ class Admin {
 	 * @return void
 	 */
 	public function enqueue_upgrade_menu_style() {
-		if ( Util::is_khali_dabba() ) {
+		if ( Util::moowoodle_is_populated() ) {
 			return;
 		}
 
@@ -65,7 +65,7 @@ class Admin {
 			50
 		);
 
-		$pro_sticker = ! Util::is_khali_dabba() ?
+		$pro_sticker = ! Util::moowoodle_is_populated() ?
 
 		'<span class="mw-pro-tag" style="font-size: 0.5rem; background: #e35047; padding: 0.125rem 0.5rem; color: #F9F8FB; font-weight: 700; line-height: 1.1; position: absolute; border-radius: 2rem 0; right: -0.75rem; top: 50%; transform: translateY(-50%)">Pro</span>' : '';
 
@@ -116,7 +116,7 @@ class Admin {
 		}
 
 		// Register upgrade to pro submenu page.
-		if ( ! Util::is_khali_dabba() ) {
+		if ( ! Util::moowoodle_is_populated() ) {
 			add_submenu_page(
 				'moowoodle',
 				__( 'Upgrade to Pro', 'moowoodle' ),

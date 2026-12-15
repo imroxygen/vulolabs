@@ -5,10 +5,10 @@ import EnquiryFormPanel from './EnquiryFormPanel';
 export default {
     id: 'enquiry-form-customization',
     priority: 1,
-    headerTitle: __('Enquiry', 'catalogx'),
+    headerTitle: __('Enquiry', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the enquiry form and edit it in VuloForm.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'contact-form',
     hideSettingHeader: true,

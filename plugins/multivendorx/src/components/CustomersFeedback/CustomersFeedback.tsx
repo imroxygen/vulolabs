@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 
 import { useModules } from '@zyra/core';
 import {
@@ -57,7 +57,7 @@ const CustomersFeedback = () => {
 		apiConfigs = applyFilters(
 			'multivendorx_customer_api_configs',
 			apiConfigs,
-			{ appLocalizer }
+			{ multivendorxAppLocalizer }
 		);
 
 		fetchQueueCounts(apiConfigs, (id, count) => store.setCount(id, count));
@@ -96,7 +96,7 @@ const CustomersFeedback = () => {
 					prepareUrl={(subTab: string) =>
 						`?page=multivendorx#&tab=customers&subtab=${subTab}`
 					}
-					appLocalizer={appLocalizer}
+					multivendorxAppLocalizer={multivendorxAppLocalizer}
 					Link={Link}
 					variant={'card'}
 					menuIcon={true}
@@ -120,7 +120,7 @@ const CustomersFeedback = () => {
 								'multivendorx'
 							)}
 							buttonText={__('Enable Now', 'dc-woocommerce-multi-vendor')}
-							buttonLink={`${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=customer-queries`}
+							buttonLink={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=customer-queries`}
 						/>
 					</ColumnComponent>
 				</ContainerComponent>

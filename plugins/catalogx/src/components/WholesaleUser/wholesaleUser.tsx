@@ -33,7 +33,7 @@ const WholesaleUser = () => {
 
 	const headers = {
 		customer: {
-			label: __('User', 'catalogx'),
+			label: __('User', 'woocommerce-catalog-enquiry'),
 			type: 'info',
 			iconKey: 'info_icon',
 			titleLinkKey: 'customer_url',
@@ -42,18 +42,18 @@ const WholesaleUser = () => {
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'catalogx'),
+			label: __('Action', 'woocommerce-catalog-enquiry'),
 			actions: [
 				{
-					label: () => __('View', 'catalogx'),
+					label: () => __('View', 'woocommerce-catalog-enquiry'),
 					icon: () => 'eye',
 				},
 				{
-					label: () => __('Approve', 'catalogx'),
+					label: () => __('Approve', 'woocommerce-catalog-enquiry'),
 					icon: () => 'check'
 				},
 				{
-					label: () => __('Reject', 'catalogx'),
+					label: () => __('Reject', 'woocommerce-catalog-enquiry'),
 					icon: () => 'close'
 				},
 			],
@@ -61,21 +61,21 @@ const WholesaleUser = () => {
 	};
 	const filters = [{
 		key: 'date',
-		label: __('Date Range', 'catalogx'),
+		label: __('Date Range', 'woocommerce-catalog-enquiry'),
 		type: 'date',
 	}];
 	const bulkActions = [
-		{ label: __('Approve', 'catalogx'), value: 'approve' },
-		{ label: __('Reject', 'catalogx'), value: 'reject' },
-		{ label: __('Pending', 'catalogx'), value: 'pending' },
+		{ label: __('Approve', 'woocommerce-catalog-enquiry'), value: 'approve' },
+		{ label: __('Reject', 'woocommerce-catalog-enquiry'), value: 'reject' },
+		{ label: __('Pending', 'woocommerce-catalog-enquiry'), value: 'pending' },
 	];
 	const defaultTableProps = {
 		headers,
 		variant: 'transparent',
-		format: appLocalizer.date_format,
+		format: catalogxAppLocalizer.date_format,
 		filters,
 		search: {
-			placeholder: __('Search...', 'catalogx'),
+			placeholder: __('Search...', 'woocommerce-catalog-enquiry'),
 			size: 8,
 		},
 		bulkActions,
@@ -91,7 +91,7 @@ const WholesaleUser = () => {
 			info_icon: 'person',
 			info_descriptions: [
 				{
-					label: __('Email', 'catalogx'),
+					label: __('Email', 'woocommerce-catalog-enquiry'),
 					icon: 'mail',
 					value: row.email || '—',
 				},
@@ -132,33 +132,33 @@ const WholesaleUser = () => {
 				headerIcon="wholesale"
 				headerDescription={__(
 					'Wholesale users are displayed with account details and statuses to help manage approvals and customer access.',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
-				headerTitle={__('Wholesale Users', 'catalogx')}
+				headerTitle={__('Wholesale Users', 'woocommerce-catalog-enquiry')}
 			/>
 
 			<ContainerComponent general>
 				<ColumnComponent>
 					<ListGate
 						feature={{
-							title: __('Wholesale Users', 'catalogx'),
+							title: __('Wholesale Users', 'woocommerce-catalog-enquiry'),
 							description: __(
 								'Approve wholesale applications and give each buyer their own prices, minimums and order form.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							icon: 'wholesale',
 						}}
 						module={{
 							id: 'wholesale',
-							name: __('Wholesale', 'catalogx'),
+							name: __('Wholesale', 'woocommerce-catalog-enquiry'),
 						}}
 						sample={sampleTable}
 						isEmpty={hasNoRecords}
 						empty={{
-							heading: __('No wholesale buyers yet', 'catalogx'),
+							heading: __('No wholesale buyers yet', 'woocommerce-catalog-enquiry'),
 							description: __(
 								'Buyers apply through the wholesale registration form. Each application lands here for you to approve or reject.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							actions: (
 								<>
@@ -166,19 +166,19 @@ const WholesaleUser = () => {
 										className="cx-locked-button"
 										href="#&tab=settings&subtab=wholesale"
 									>
-										{__('Wholesale settings', 'catalogx')}
+										{__('Wholesale settings', 'woocommerce-catalog-enquiry')}
 									</a>
 									<a
 										className="cx-locked-link"
 										href="#&tab=settings&subtab=pages-shortcodes"
 									>
-										{__('Registration page', 'catalogx')}
+										{__('Registration page', 'woocommerce-catalog-enquiry')}
 									</a>
 								</>
 							),
 							note: __(
 								'A preview with sample buyers. Yours show here once they apply.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 						}}
 					>

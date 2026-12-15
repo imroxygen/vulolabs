@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -47,16 +47,16 @@ const AnnouncementsTable = (React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'announcements'), {
+			.get(getApiLink(multivendorxAppLocalizer, 'announcements'), {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					withCredentials: true,
 				},
 				params: {
 					page: query.paged,
 					row: query.per_page,
 					status: 'publish',
-					store_id: appLocalizer?.store_id,
+					store_id: multivendorxAppLocalizer?.store_id,
 				},
 			})
 			.then((response) => {
@@ -81,7 +81,7 @@ const AnnouncementsTable = (React.FC = () => {
 				totalRows={totalRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				showMenu={false}
 			/>
 		</>

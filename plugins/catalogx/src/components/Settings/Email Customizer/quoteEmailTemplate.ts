@@ -5,10 +5,10 @@ import QuoteEmailPanel from './QuoteEmailPanel';
 export default {
     id: 'quote-email-template',
     priority: 2,
-    headerTitle: __('Quote', 'catalogx'),
+    headerTitle: __('Quote', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the quote email and edit it in VuloMail.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'quote',
     hideSettingHeader: true,

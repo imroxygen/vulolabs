@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import PendingRefund from './PendingRefund';
@@ -6,11 +6,11 @@ import PendingRefund from './PendingRefund';
 addFilter(
 	'multivendorx_approval_queue_api_configs',
 	'multivendorx/refund-api',
-	(configs, { appLocalizer }) => {
+	(configs, { multivendorxAppLocalizer }) => {
 		configs.push({
 			id: 'refund-requests',
 			module: 'marketplace-refund',
-			url: `${appLocalizer.apiUrl}/wc/v3/orders`,
+			url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`,
 			params: {
 				meta_key: 'multivendorx_store_id',
 				status: 'refund-requested',

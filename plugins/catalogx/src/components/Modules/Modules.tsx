@@ -21,10 +21,10 @@ const PluginModules: React.FC = () => (
 	<>
 		<NavigatorHeaderComponent
 			headerIcon="module"
-			headerTitle={__('Modules', 'catalogx')}
+			headerTitle={__('Modules', 'woocommerce-catalog-enquiry')}
 			headerDescription={__(
 				'Turn on only the features your store uses. A module’s settings and pages appear once it is on; turning it off hides them again.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
 		/>
 		<ContainerComponent general>
@@ -33,35 +33,35 @@ const PluginModules: React.FC = () => (
 				apiLink="modules"
 				pluginName="catalogx"
 				proPopupContent={ShowProPopup}
-				freeBadgeText={__('Included', 'catalogx')}
-				proBadgeText={__('With Pro', 'catalogx')}
+				freeBadgeText={__('Included', 'woocommerce-catalog-enquiry')}
+				proBadgeText={__('With Pro', 'woocommerce-catalog-enquiry')}
 				labels={{
-					all: __('All', 'catalogx'),
-					allStatus: __('All', 'catalogx'),
-					active: __('Active', 'catalogx'),
-					inactive: __('Inactive', 'catalogx'),
-					searchPlaceholder: __('Search modules', 'catalogx'),
+					all: __('All', 'woocommerce-catalog-enquiry'),
+					allStatus: __('All', 'woocommerce-catalog-enquiry'),
+					active: __('Active', 'woocommerce-catalog-enquiry'),
+					inactive: __('Inactive', 'woocommerce-catalog-enquiry'),
+					searchPlaceholder: __('Search modules', 'woocommerce-catalog-enquiry'),
 					moduleCount: (count: number) =>
 						sprintf(
 							/* translators: %d: number of modules shown. */
-							_n('%d module', '%d modules', count, 'catalogx'),
+							_n('%d module', '%d modules', count, 'woocommerce-catalog-enquiry'),
 							count
 						),
-					clearAll: __('Clear all', 'catalogx'),
-					requires: __('Requires:', 'catalogx'),
-					install: __('Install', 'catalogx'),
-					requiredPluginsTitle: __('Required plugins missing', 'catalogx'),
+					clearAll: __('Clear all', 'woocommerce-catalog-enquiry'),
+					requires: __('Requires:', 'woocommerce-catalog-enquiry'),
+					install: __('Install', 'woocommerce-catalog-enquiry'),
+					requiredPluginsTitle: __('Required plugins missing', 'woocommerce-catalog-enquiry'),
 					requiredPluginsDesc: __(
 						'This module needs the following plugins to work.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
-					pluginsRequired: __('Plugins required', 'catalogx'),
-					successTitle: __('Saved', 'catalogx'),
-					errorTitle: __('Could not save', 'catalogx'),
-					activated: __('Module turned on', 'catalogx'),
-					deactivated: __('Module turned off', 'catalogx'),
-					activateFailed: __('The module could not be turned on.', 'catalogx'),
-					deactivateFailed: __('The module could not be turned off.', 'catalogx'),
+					pluginsRequired: __('Plugins required', 'woocommerce-catalog-enquiry'),
+					successTitle: __('Saved', 'woocommerce-catalog-enquiry'),
+					errorTitle: __('Could not save', 'woocommerce-catalog-enquiry'),
+					activated: __('Module turned on', 'woocommerce-catalog-enquiry'),
+					deactivated: __('Module turned off', 'woocommerce-catalog-enquiry'),
+					activateFailed: __('The module could not be turned on.', 'woocommerce-catalog-enquiry'),
+					deactivateFailed: __('The module could not be turned off.', 'woocommerce-catalog-enquiry'),
 				}}
 			/>
 		</ContainerComponent>

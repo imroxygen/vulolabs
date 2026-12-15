@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
@@ -69,9 +69,9 @@ const Overview: React.FC<OverviewProps> = () => {
 	const fetchCommissionDetails = async () => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'commissions'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
-			params: { format: 'reports', store_id: appLocalizer.store_id },
+			url: getApiLink(multivendorxAppLocalizer, 'commissions'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
+			params: { format: 'reports', store_id: multivendorxAppLocalizer.store_id },
 		})
 			.then((response) => {
 				const data = response.data;

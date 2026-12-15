@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
@@ -114,8 +114,8 @@ const bannerCycleCss = `
 const App = () => (
 	<>
 		<SearchHeader />
-		{!appLocalizer.khali_dabba && <style>{bannerCycleCss}</style>}
-		{!appLocalizer.khali_dabba && (
+		{!moowoodleAppLocalizer.data_populated && <style>{bannerCycleCss}</style>}
+		{!moowoodleAppLocalizer.data_populated && (
 			<NoticeComponent
 				uniqueKey="banner"
 				type="banner"
@@ -124,7 +124,7 @@ const App = () => (
 				message={bannerItem}
 				actionLabel={__('Upgrade Now', 'moowoodle')}
 				onAction={() => {
-					window.location.href = appLocalizer.shop_url;
+					window.location.href = moowoodleAppLocalizer.shop_url;
 				}}
 			/>
 		)}

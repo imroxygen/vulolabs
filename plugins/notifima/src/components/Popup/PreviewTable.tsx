@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import type { ComponentProps, ReactNode } from 'react';
 import { applyFilters } from '@wordpress/hooks';
 import { TableCard } from '@zyra/table';
@@ -53,7 +53,7 @@ const PreviewTable = ({
 		/>
 	);
 
-	if (!appLocalizer.khali_dabba) {
+	if (!notifimaAppLocalizer.data_populated) {
 		return <LockedPreview feature={proFeature}>{sampleTable}</LockedPreview>;
 	}
 

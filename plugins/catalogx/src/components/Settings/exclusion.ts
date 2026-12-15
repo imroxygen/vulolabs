@@ -4,11 +4,11 @@ export default {
     id: 'enquiry-quote-exclusion',
     priority: 6,
 
-    headerTitle: __('Access Rules', 'catalogx'),
+    headerTitle: __('Access Rules', 'woocommerce-catalog-enquiry'),
 
     headerDescription: __(
         'Exclude catalog viewing, enquiries, and quotes by role, name, product, category, tag or brand.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
 
     headerIcon: 'exclude',
@@ -21,10 +21,10 @@ export default {
             key: 'exclusions_section',
             type: 'section',
             icon: 'exclude',
-            title: __('Exclusions', 'catalogx'),
+            title: __('Exclusions', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'Leave user roles, users or products out of catalog mode, enquiries or quotes. Anything you pick under a column is excluded from that feature.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
         },
         {
@@ -36,17 +36,17 @@ export default {
             columns: [
                 {
                     key: 'catalog_exclusion',
-                    label: __('Catalog', 'catalogx'),
+                    label: __('Catalog', 'woocommerce-catalog-enquiry'),
                     moduleEnabled: 'catalog'
                 },
                 {
                     key: 'enquiry_exclusion',
-                    label: __('Enquiry', 'catalogx'),
+                    label: __('Enquiry', 'woocommerce-catalog-enquiry'),
                     moduleEnabled: 'enquiry'
                 },
                 {
                     key: 'quote_exclusion',
-                    label: __('Quote', 'catalogx'),
+                    label: __('Quote', 'woocommerce-catalog-enquiry'),
                     moduleEnabled: 'quote'
                 },
             ],
@@ -54,17 +54,17 @@ export default {
             rows: [
                 {
                     key: 'userroles_list',
-                    label: __('User Role', 'catalogx'),
+                    label: __('User Role', 'woocommerce-catalog-enquiry'),
 
                     fields: [
                         {
                             key: 'value',
                             type: 'multi-select',
-                            placeholder: __('Select...', 'catalogx'),
-                            options: appLocalizer.role_array,
+                            placeholder: __('Select...', 'woocommerce-catalog-enquiry'),
+                            options: catalogxAppLocalizer.role_array,
                             maxVisibleItems: 1,
                             enableOverflowPopup: true,
-                            popupTitle: __('Selected user roles', 'catalogx'),
+                            popupTitle: __('Selected user roles', 'woocommerce-catalog-enquiry'),
                             popupWidth: 28,
                             isClearable: true,
                         },
@@ -73,17 +73,17 @@ export default {
 
                 {
                     key: 'user_list',
-                    label: __('User Name', 'catalogx'),
+                    label: __('User Name', 'woocommerce-catalog-enquiry'),
 
                     fields: [
                         {
                             key: 'value',
                             type: 'multi-select',
-                            placeholder: __('Select...', 'catalogx'),
-                            options: appLocalizer.users_data,
+                            placeholder: __('Select...', 'woocommerce-catalog-enquiry'),
+                            options: catalogxAppLocalizer.users_data,
                             maxVisibleItems: 1,
                             enableOverflowPopup: true,
-                            popupTitle: __('Selected users', 'catalogx'),
+                            popupTitle: __('Selected users', 'woocommerce-catalog-enquiry'),
                             popupWidth: 28,
                             isClearable: true,
                         },
@@ -92,17 +92,17 @@ export default {
 
                 {
                     key: 'product_list',
-                    label: __('Product', 'catalogx'),
+                    label: __('Product', 'woocommerce-catalog-enquiry'),
 
                     fields: [
                         {
                             key: 'value',
                             type: 'multi-select',
-                            placeholder: __('Select...', 'catalogx'),
-                            options: appLocalizer.products_data,
+                            placeholder: __('Select...', 'woocommerce-catalog-enquiry'),
+                            options: catalogxAppLocalizer.products_data,
                             maxVisibleItems: 1,
                             enableOverflowPopup: true,
-                            popupTitle: __('Selected products', 'catalogx'),
+                            popupTitle: __('Selected products', 'woocommerce-catalog-enquiry'),
                             popupWidth: 28,
                             isClearable: true,
                         },
@@ -111,17 +111,17 @@ export default {
 
                 {
                     key: 'category_list',
-                    label: __('Category', 'catalogx'),
+                    label: __('Category', 'woocommerce-catalog-enquiry'),
 
                     fields: [
                         {
                             key: 'value',
                             type: 'multi-select',
-                            placeholder: __('Select...', 'catalogx'),
-                            options: appLocalizer.all_product_categories,
+                            placeholder: __('Select...', 'woocommerce-catalog-enquiry'),
+                            options: catalogxAppLocalizer.all_product_categories,
                             maxVisibleItems: 1,
                             enableOverflowPopup: true,
-                            popupTitle: __('Selected categories', 'catalogx'),
+                            popupTitle: __('Selected categories', 'woocommerce-catalog-enquiry'),
                             popupWidth: 28,
                             isClearable: true,
                         },
@@ -130,17 +130,17 @@ export default {
 
                 {
                     key: 'tag_list',
-                    label: __('Tag', 'catalogx'),
+                    label: __('Tag', 'woocommerce-catalog-enquiry'),
 
                     fields: [
                         {
                             key: 'value',
                             type: 'multi-select',
-                            placeholder: __('Select...', 'catalogx'),
-                            options: appLocalizer.all_product_tag,
+                            placeholder: __('Select...', 'woocommerce-catalog-enquiry'),
+                            options: catalogxAppLocalizer.all_product_tag,
                             maxVisibleItems: 1,
                             enableOverflowPopup: true,
-                            popupTitle: __('Selected tags', 'catalogx'),
+                            popupTitle: __('Selected tags', 'woocommerce-catalog-enquiry'),
                             popupWidth: 28,
                             isClearable: true,
                         },
@@ -149,17 +149,17 @@ export default {
 
                 {
                     key: 'brand_list',
-                    label: __('Brand', 'catalogx'),
+                    label: __('Brand', 'woocommerce-catalog-enquiry'),
 
                     fields: [
                         {
                             key: 'value',
                             type: 'multi-select',
-                            placeholder: __('Select...', 'catalogx'),
-                            options: appLocalizer.product_brands,
+                            placeholder: __('Select...', 'woocommerce-catalog-enquiry'),
+                            options: catalogxAppLocalizer.product_brands,
                             maxVisibleItems: 1,
                             enableOverflowPopup: true,
-                            popupTitle: __('Selected brands', 'catalogx'),
+                            popupTitle: __('Selected brands', 'woocommerce-catalog-enquiry'),
                             popupWidth: 28,
                             isClearable: true,
                         },

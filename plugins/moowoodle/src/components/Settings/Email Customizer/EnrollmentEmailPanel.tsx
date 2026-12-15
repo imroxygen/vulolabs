@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
@@ -26,10 +26,10 @@ const substituteDemoTags = (text: string): string =>
 const EnrollmentEmailPanel: React.FC = () => {
 	const loadErrorMessage = __('The email could not be loaded.', 'moowoodle');
 	const { data, error } = useVuloMailTemplatePreview(
-		appLocalizer.apiUrl,
-		appLocalizer.nonce,
-		appLocalizer.vulomail.template_name,
-		appLocalizer.vulomail.installed && appLocalizer.vulomail.available,
+		moowoodleAppLocalizer.apiUrl,
+		moowoodleAppLocalizer.nonce,
+		moowoodleAppLocalizer.vulomail.template_name,
+		moowoodleAppLocalizer.vulomail.installed && moowoodleAppLocalizer.vulomail.available,
 		demoTags,
 		loadErrorMessage
 	);
@@ -45,8 +45,8 @@ const EnrollmentEmailPanel: React.FC = () => {
 		}
 	};
 
-	if (!appLocalizer.vulomail.installed) {
-		const previewHtml = substituteDemoTags(appLocalizer.vulomail.content);
+	if (!moowoodleAppLocalizer.vulomail.installed) {
+		const previewHtml = substituteDemoTags(moowoodleAppLocalizer.vulomail.content);
 		const previewDocument = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;font-family:${
 			window.getComputedStyle(window.document.body).fontFamily ||
 			'sans-serif'
@@ -97,7 +97,7 @@ const EnrollmentEmailPanel: React.FC = () => {
 						<div className="mw-locked-actions">
 							<a
 								className="mw-locked-button"
-								href={appLocalizer.vulomail.plugin_url}
+								href={moowoodleAppLocalizer.vulomail.plugin_url}
 							>
 								{__('Install VuloMail for free', 'moowoodle')}
 							</a>
@@ -118,10 +118,10 @@ const EnrollmentEmailPanel: React.FC = () => {
 
 	return (
 		<EmailPreview
-			installed={appLocalizer.vulomail.installed}
-			pluginUrl={appLocalizer.vulomail.plugin_url}
-			available={appLocalizer.vulomail.available}
-			editUrl={appLocalizer.vulomail.edit_url}
+			installed={moowoodleAppLocalizer.vulomail.installed}
+			pluginUrl={moowoodleAppLocalizer.vulomail.plugin_url}
+			available={moowoodleAppLocalizer.vulomail.available}
+			editUrl={moowoodleAppLocalizer.vulomail.edit_url}
 			subject={data?.subject}
 			content={data?.content}
 			error={error}

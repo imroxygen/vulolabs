@@ -1,9 +1,9 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 import { CountryCodes } from '@zyra/core';
 
 const settings =
-	appLocalizer.admin_settings['store-permissions']
+	multivendorxAppLocalizer.admin_settings['store-permissions']
 		?.edit_store_info_activation || [];
 
 export default {
@@ -15,7 +15,7 @@ export default {
 		'multivendorx'
 	),
 	headerIcon: 'form-phone',
-	submitUrl: `stores/${appLocalizer.store_id}`,
+	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,
 	modal: [
 		{
 			key: 'phone',

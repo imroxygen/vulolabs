@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export const MoonlitSky = {
 	id: 'sunset-orange',
-	name: __('Sunset Orange', 'catalogx'),
+	name: __('Sunset Orange', 'woocommerce-catalog-enquiry'),
 	blocks: [
 		// Header
 		{
@@ -25,7 +25,7 @@ export const MoonlitSky = {
 						id: 2,
 						type: 'heading',
 						name: 'email-heading',
-						text: __('New Enquiry Alert', 'catalogx'),
+						text: __('New Enquiry Alert', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 2,
@@ -45,7 +45,7 @@ export const MoonlitSky = {
 			id: 3,
 			type: 'richtext',
 			name: 'greeting',
-			html: __('Dear Admin,', 'catalogx'),
+			html: __('Dear Admin,', 'woocommerce-catalog-enquiry'),
 			style: {
 				fontSize: 1.1,
 				lineHeight: 1.5,
@@ -65,7 +65,7 @@ export const MoonlitSky = {
 			name: 'message',
 			html: __(
 				'A new product enquiry has been submitted. Please find the customer details below.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 0.95,
@@ -99,7 +99,7 @@ export const MoonlitSky = {
 						id: 6,
 						type: 'heading',
 						name: 'section-title',
-						text: __('Customer & Product Details', 'catalogx'),
+						text: __('Customer & Product Details', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 1.25,
@@ -130,7 +130,7 @@ export const MoonlitSky = {
 						id: 8,
 						type: 'richtext',
 						name: 'customer-name-label',
-						html: __('Full Name', 'catalogx'),
+						html: __('Full Name', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 0.75,
 							lineHeight: 1.3,
@@ -145,7 +145,7 @@ export const MoonlitSky = {
 						id: 9,
 						type: 'richtext',
 						name: 'customer-name',
-						html: __('[{name_enter_your_name}]', 'catalogx'),
+						html: __('[{name_enter_your_name}]', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 1.1,
 							lineHeight: 1.4,
@@ -160,7 +160,7 @@ export const MoonlitSky = {
 						id: 10,
 						type: 'richtext',
 						name: 'customer-email-label',
-						html: __('Email', 'catalogx'),
+						html: __('Email', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 0.75,
 							lineHeight: 1.3,
@@ -175,7 +175,7 @@ export const MoonlitSky = {
 						id: 11,
 						type: 'richtext',
 						name: 'customer-email',
-						html: __('[{email_enter_your_email}]', 'catalogx'),
+						html: __('[{email_enter_your_email}]', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 1.1,
 							lineHeight: 1.4,
@@ -221,7 +221,7 @@ export const MoonlitSky = {
 						id: 22,
 						type: 'richtext',
 						name: 'footer-text',
-						html: __('Please respond to this enquiry promptly.', 'catalogx'),
+						html: __('Please respond to this enquiry promptly.', 'woocommerce-catalog-enquiry'),
 						style: {
 							textAlign: 'center',
 							fontSize: 0.85,

@@ -1,17 +1,17 @@
 # Copyright (c) 2026 CatalogX Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.1\n"
+"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.3\n"
 "Report-Msgid-Bugs-To: https://catalogx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T11:29:01+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:54:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: catalogx\n"
+"X-Domain: woocommerce-catalog-enquiry\n"
 
 #. Plugin Name of the plugin
 #: Woocommerce_Catalog_Enquiry.php
@@ -81,20 +81,20 @@ msgstr ""
 msgid "Upgrade to pro"
 msgstr ""
 
-#: classes/CatalogX.php:120
+#: classes/CatalogX.php:125
 #: modules/Quote/Frontend.php:104
 #: assets/js/block/quote-button/index.js:1
 msgid "Add to Quote"
 msgstr ""
 
-#: classes/CatalogX.php:121
+#: classes/CatalogX.php:126
 #: modules/Quote/Frontend.php:105
 msgid "View Quote"
 msgstr ""
 
-#: classes/CatalogX.php:122
+#: classes/CatalogX.php:127
 #: modules/Enquiry/Frontend.php:121
-#: modules/Enquiry/Frontend.php:341
+#: modules/Enquiry/Frontend.php:335
 #: assets/js/block/enquiry-button/index.js:1
 msgid "Send an enquiry"
 msgstr ""
@@ -116,11 +116,11 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: classes/Core/QuoteCart.php:233
+#: classes/Core/QuoteCart.php:244
 msgid "Product added to quote cart."
 msgstr ""
 
-#: classes/Core/QuoteCart.php:238
+#: classes/Core/QuoteCart.php:249
 msgid "Product already added to quote cart."
 msgstr ""
 
@@ -184,15 +184,15 @@ msgstr ""
 msgid "Explore CatalogX Pro"
 msgstr ""
 
-#: classes/FrontendScripts.php:521
+#: classes/FrontendScripts.php:520
 msgid "This field is required"
 msgstr ""
 
-#: classes/FrontendScripts.php:522
+#: classes/FrontendScripts.php:521
 msgid "Invalid email format"
 msgstr ""
 
-#: classes/FrontendScripts.php:533
+#: classes/FrontendScripts.php:532
 msgid "No more product in Quote list!"
 msgstr ""
 
@@ -529,21 +529,9 @@ msgid "Could not load the dashboard."
 msgstr ""
 
 #. translators: 1: product name, 2: number of other products.
-#: classes/RestAPI/Controllers/Dashboard.php:583
+#: classes/RestAPI/Controllers/Dashboard.php:571
 #, php-format
 msgid "%1$s + %2$d more"
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:141
-msgid "Logs cleared successfully."
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:164
-msgid "Log file not found."
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:178
-msgid "Invalid log file."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Settings.php:121
@@ -551,11 +539,15 @@ msgstr ""
 msgid "Settings Saved"
 msgstr ""
 
-#: classes/Utill.php:397
+#: classes/SetupWizard.php:37
+msgid "CatalogX Setup"
+msgstr ""
+
+#: classes/Utill.php:248
 msgid "Invalid nonce."
 msgstr ""
 
-#: classes/Utill.php:490
+#: classes/Utill.php:341
 msgid "Unexpected server error."
 msgstr ""
 
@@ -591,11 +583,19 @@ msgstr ""
 msgid "Quarterly"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:255
+#: modules/Enquiry/Rest.php:132
+msgid "Enquiries are not available for your account."
+msgstr ""
+
+#: modules/Enquiry/Rest.php:137
+msgid "Enquiries are not available for one or more of these products."
+msgstr ""
+
+#: modules/Enquiry/Rest.php:268
 msgid "MULTIPLE PRODUCTS"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:292
+#: modules/Enquiry/Rest.php:305
 msgid "Enquiry sent successfully"
 msgstr ""
 
@@ -673,15 +673,15 @@ msgstr[1] ""
 msgid "My Quote"
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:92
+#: modules/Quote/QuoteAdd.php:94
 msgid "Error occurred while adding product to Request a Quote list."
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:101
+#: modules/Quote/QuoteAdd.php:103
 msgid "Product added to quote list."
 msgstr ""
 
-#: modules/Quote/QuoteAdd.php:106
+#: modules/Quote/QuoteAdd.php:108
 msgid "Product already in your quote list."
 msgstr ""
 
@@ -709,11 +709,11 @@ msgstr ""
 msgid "Missing form data."
 msgstr ""
 
-#: modules/Quote/Quotes.php:104
+#: modules/Quote/Quotes.php:103
 msgid "Failed to create order."
 msgstr ""
 
-#: modules/Quote/Quotes.php:157
+#: modules/Quote/Quotes.php:156
 msgid "Unknown product"
 msgstr ""
 
@@ -1788,15 +1788,23 @@ msgid "Logs, diagnostics - for troubleshooting, not day-to-day configuration."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Additional CSS"
+msgid "What to record"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Add custom CSS to customize the appearance of the enquiry form."
+msgid "Basic records usual messages and errors. Advanced also records every catalog sync and import step in detail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Enter your custom CSS here to customize the enquiry form."
+msgid "Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3490,29 +3498,9 @@ msgstr ""
 msgid "Unable to add quote item."
 msgstr ""
 
-#: assets/js/block/enquiry-button/block.json
-msgctxt "block title"
-msgid "Enquiry Button"
-msgstr ""
-
-#: assets/js/block/enquiry-button/block.json
-msgctxt "block description"
-msgid "A block that displays enquiry button."
-msgstr ""
-
 #: assets/js/block/enquiry-form/block.json
 msgctxt "block title"
 msgid "Enquiry Form"
-msgstr ""
-
-#: assets/js/block/excluded-products/block.json
-msgctxt "block title"
-msgid "Excluded Products"
-msgstr ""
-
-#: assets/js/block/excluded-products/block.json
-msgctxt "block description"
-msgid "A block that displays products excluded from the catalog using React."
 msgstr ""
 
 #: assets/js/block/quote-button/block.json
@@ -3523,16 +3511,6 @@ msgstr ""
 #: assets/js/block/quote-button/block.json
 msgctxt "block description"
 msgid "A custom quote button for single product pages."
-msgstr ""
-
-#: assets/js/block/quote-cart/block.json
-msgctxt "block title"
-msgid "Quote Cart"
-msgstr ""
-
-#: assets/js/block/quote-cart/block.json
-msgctxt "block description"
-msgid "A block that displays quote cart using React."
 msgstr ""
 
 #: assets/js/block/setup-wizard/block.json

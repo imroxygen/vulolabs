@@ -99,7 +99,7 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 				</ul>
 			)}
 
-			{!vulopilotAppLocalizer.khali_dabba && (
+			{!vulopilotAppLocalizer.data_populated && (
 				<a className="vp-rail-upsell" href={vulopilotAppLocalizer.shop_url} target="_blank" rel="noopener noreferrer">
 					<i className="adminfont-pro-tag" aria-hidden="true" />
 					<span>

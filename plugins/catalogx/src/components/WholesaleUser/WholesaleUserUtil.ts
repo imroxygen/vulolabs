@@ -86,22 +86,22 @@ export const dummyWholesalecustomer = [
 export const defaultCategoryCounts = [
     {
         value: 'all',
-        label: __('All', 'catalogx'),
+        label: __('All', 'woocommerce-catalog-enquiry'),
         count: 10,
     },
     {
         value: 'pending',
-        label: __('Pending', 'catalogx'),
+        label: __('Pending', 'woocommerce-catalog-enquiry'),
         count: 2,
     },
     {
         value: 'approve',
-        label: __('Approved', 'catalogx'),
+        label: __('Approved', 'woocommerce-catalog-enquiry'),
         count: 5,
     },
     {
         value: 'reject',
-        label: __('Rejected', 'catalogx'),
+        label: __('Rejected', 'woocommerce-catalog-enquiry'),
         count: 3,
     },
 ];

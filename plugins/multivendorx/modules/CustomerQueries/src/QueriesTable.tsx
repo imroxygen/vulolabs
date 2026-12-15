@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -73,9 +73,9 @@ const Queries: React.FC = () => {
 
 		axios({
 			method: 'DELETE',
-			url: getApiLink(appLocalizer, `customer-queries/${selectedQn.id}`),
+			url: getApiLink(multivendorxAppLocalizer, `customer-queries/${selectedQn.id}`),
 			headers: {
-				'X-WP-Nonce': appLocalizer.nonce,
+				'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 			},
 		})
 			.then(() => {
@@ -89,8 +89,8 @@ const Queries: React.FC = () => {
 
 	const fetchQueriesById = (id: number) => {
 		return axios
-			.get(getApiLink(appLocalizer, `customer-queries/${id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `customer-queries/${id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const item = response.data;
@@ -111,8 +111,8 @@ const Queries: React.FC = () => {
 
 	useEffect(() => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -138,7 +138,7 @@ const Queries: React.FC = () => {
 		axios
 			.post(
 				getApiLink(
-					appLocalizer,
+					multivendorxAppLocalizer,
 					`customer-queries/${selectedQueries.id}`
 				),
 				{
@@ -147,7 +147,7 @@ const Queries: React.FC = () => {
 					question_visibility:
 						selectedQueries.question_visibility || 'public',
 				},
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() => {
 				doRefreshTableData({});
@@ -271,8 +271,8 @@ const Queries: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'customer-queries'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'customer-queries'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -382,7 +382,7 @@ const Queries: React.FC = () => {
 						headers={headers}
 						variant="transparent"
 						filters={filters}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						rows={sampleRowsData.map(toInfoRow)}
 						totalRows={sampleRowsData.length}
 						categoryCounts={sampleCategoryCounts(
@@ -406,7 +406,7 @@ const Queries: React.FC = () => {
 						<>
 							<a
 								className="mvx-locked-button"
-								href={`${appLocalizer.admin_url}edit.php?post_type=product`}
+								href={`${multivendorxAppLocalizer.admin_url}edit.php?post_type=product`}
 							>
 								{__('View products', 'dc-woocommerce-multi-vendor')}
 							</a>
@@ -428,7 +428,7 @@ const Queries: React.FC = () => {
 					ids={rowIds}
 					categoryCounts={categoryCounts}
 					filters={filters}
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 				/>
 			</ListGate>
 			{selectedQueries && (

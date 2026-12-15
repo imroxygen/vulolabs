@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 // AdminDashboard.scss also styles the store banner templates, so it stays imported here.
 import './AdminDashboard.scss';
 import '../dashboard.scss';
@@ -43,9 +43,9 @@ const greeting = (): string => {
  * the Overview shows without a tab bar.
  */
 const AdminDashboard = () => {
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!multivendorxAppLocalizer.show_placeholder;
 	const [proPopupOpen, setProPopupOpen] = useState(false);
-	const firstName = appLocalizer.user_first_name ?? '';
+	const firstName = multivendorxAppLocalizer.user_first_name ?? '';
 	const location = useLocation();
 	const navigate = useNavigate();
 	// Known once the Overview's figures load; the block then words itself for a marketplace setting up or running. The
@@ -123,7 +123,7 @@ const AdminDashboard = () => {
 	) : (
 		<a
 			className="admin-btn btn-purple-bg"
-			href={`${appLocalizer.admin_url}admin.php?page=multivendorx-setup`}
+			href={`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx-setup`}
 		>
 			<i className="adminfont-import" aria-hidden="true" />
 			{__('Launch setup wizard', 'dc-woocommerce-multi-vendor')}

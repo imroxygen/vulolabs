@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -58,7 +58,7 @@ const CustomerQuestions: React.FC = () => {
 		axios
 			.post(
 				getApiLink(
-					appLocalizer,
+					multivendorxAppLocalizer,
 					`customer-queries/${selectedQueries.id}`
 				),
 				{
@@ -66,7 +66,7 @@ const CustomerQuestions: React.FC = () => {
 					answer_text: answer,
 					question_visibility: 'public',
 				},
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() => {
 				doRefreshTableData({});
@@ -82,8 +82,8 @@ const CustomerQuestions: React.FC = () => {
 
 	const fetchQueriesById = (id: number) => {
 		return axios
-			.get(getApiLink(appLocalizer, `customer-queries/${id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `customer-queries/${id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const item = response.data;
@@ -200,14 +200,14 @@ const CustomerQuestions: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'customer-queries'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'customer-queries'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
 					status: query.categoryFilter || '',
 					search_value: query.searchValue || '',
-					store_id: appLocalizer.store_id,
+					store_id: multivendorxAppLocalizer.store_id,
 					start_date: query.filter?.created_at?.startDate
 						? formatLocalDate(query.filter.created_at.startDate)
 						: '',
@@ -282,7 +282,7 @@ const CustomerQuestions: React.FC = () => {
 				ids={rowIds}
 				categoryCounts={categoryCounts}
 				filters={filters}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				showMenu={false}
 			/>
 			{selectedQueries && (

@@ -45,66 +45,66 @@ interface PopupProps {
 export const PRO_FEATURES = [
 	{
 		icon: 'quote',
-		name: __('Professional quotations', 'catalogx'),
+		name: __('Professional quotations', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Create, send and approve quotes with expiry dates and PDF downloads.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
 		icon: 'wholesale',
-		name: __('Wholesale selling', 'catalogx'),
+		name: __('Wholesale selling', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Wholesale roles, pricing and order forms for your B2B buyers.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
 		icon: 'rules',
-		name: __('Dynamic pricing rules', 'catalogx'),
+		name: __('Dynamic pricing rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Prices by role, customer, product, category or quantity.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
 		icon: 'multi-product',
-		name: __('Multi-product enquiries', 'catalogx'),
+		name: __('Multi-product enquiries', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'One enquiry cart for several products, so one request covers them all.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
 		icon: 'enquiry',
-		name: __('Enquiry conversations', 'catalogx'),
+		name: __('Enquiry conversations', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Reply to every enquiry from one inbox, with files, tags and quotes.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
 		icon: 'form-email',
-		name: __('Form builder', 'catalogx'),
+		name: __('Form builder', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Enquiry, quote and wholesale forms that ask exactly what you need.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
 		icon: 'catalog',
-		name: __('Catalog Showcase', 'catalogx'),
+		name: __('Catalog Showcase', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Hide prices and Add to cart, or show buying and enquiring side by side.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
 		icon: 'mail',
-		name: __('Email templates', 'catalogx'),
+		name: __('Email templates', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Design the enquiry, quote and wholesale emails your customers get.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 ];
@@ -113,19 +113,19 @@ export const PRO_FEATURES = [
 export const LICENSES = [
 	{
 		id: 'one',
-		label: __('1 site', 'catalogx'),
+		label: __('1 site', 'woocommerce-catalog-enquiry'),
 		price: '$129',
 		link: `https://catalogx.com/cart/?add-to-cart=329&variation_id=3380&${UTM}`,
 	},
 	{
 		id: 'three',
-		label: __('3 sites', 'catalogx'),
+		label: __('3 sites', 'woocommerce-catalog-enquiry'),
 		price: '$199',
 		link: `https://catalogx.com/cart/?add-to-cart=329&variation_id=3381&${UTM}`,
 	},
 	{
 		id: 'ten',
-		label: __('10 sites', 'catalogx'),
+		label: __('10 sites', 'woocommerce-catalog-enquiry'),
 		price: '$299',
 		link: `https://catalogx.com/cart/?add-to-cart=329&variation_id=3382&${UTM}`,
 	},
@@ -155,7 +155,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 			<div className="popup-confirm">
 				<i className="popup-icon adminfont-suspended admin-badge red"></i>
 				<div className="title">
-					{props.title || __('Confirmation', 'catalogx')}
+					{props.title || __('Confirmation', 'woocommerce-catalog-enquiry')}
 				</div>
 				<div className="desc">{props.confirmMessage}</div>
 				<ButtonInput
@@ -163,14 +163,14 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					buttons={[
 						{
 							icon: 'close',
-							text: props.confirmNoText || __('Cancel', 'catalogx'),
+							text: props.confirmNoText || __('Cancel', 'woocommerce-catalog-enquiry'),
 							color: 'red',
 							onClick: props.onCancel,
 						},
 						{
 							icon: 'delete',
 							text:
-								props.confirmYesText || __('Confirm', 'catalogx'),
+								props.confirmYesText || __('Confirm', 'woocommerce-catalog-enquiry'),
 							onClick: props.onConfirm,
 						},
 					]}
@@ -191,7 +191,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					<div className="module-name">
 						{sprintf(
 							/* translators: %s: module name, e.g. "Wholesale". */
-							__('Turn on %s', 'catalogx'),
+							__('Turn on %s', 'woocommerce-catalog-enquiry'),
 							moduleLabel
 						)}
 					</div>
@@ -200,7 +200,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							/* translators: %s: module name, e.g. "Wholesale". */
 							__(
 								'This needs the %s module. Switch it on under Settings → Modules, then come back.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							moduleLabel
 						)}
@@ -210,7 +210,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 						buttons={[
 							{
 								icon: 'eye',
-								text: __('Open Modules', 'catalogx'),
+								text: __('Open Modules', 'woocommerce-catalog-enquiry'),
 								onClick: () => {
 									window.location.hash = `&tab=settings&subtab=modules&module=${props.moduleName}`;
 								},
@@ -244,7 +244,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					<div className="module-name">
 						{sprintf(
 							/* translators: %s: Plugin name. */
-							__('Plugin required: %s', 'catalogx'),
+							__('Plugin required: %s', 'woocommerce-catalog-enquiry'),
 							required.name
 						)}
 					</div>
@@ -253,7 +253,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							/* translators: %s: Plugin name. */
 							__(
 								'This feature requires the "%s" plugin to be active.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							required.name
 						)}
@@ -264,8 +264,8 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							{
 								icon: 'download',
 								text: required.link
-									? __('Get the plugin', 'catalogx')
-									: __('Manage plugins', 'catalogx'),
+									? __('Get the plugin', 'woocommerce-catalog-enquiry')
+									: __('Manage plugins', 'woocommerce-catalog-enquiry'),
 								onClick: () => {
 									// Every admin page lives under /wp-admin/, so `plugins.php` resolves to its plugins screen.
 									window.open(
@@ -287,13 +287,13 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 			<div className="cx-pro-popup-head">
 				<span className="cx-pro-popup-pill">
 					<i className="adminfont-pro-tag" aria-hidden="true" />
-					{__('CatalogX Pro', 'catalogx')}
+					{__('CatalogX Pro', 'woocommerce-catalog-enquiry')}
 				</span>
-				<h2>{__('Turn product interest into sales', 'catalogx')}</h2>
+				<h2>{__('Turn product interest into sales', 'woocommerce-catalog-enquiry')}</h2>
 				<p>
 					{__(
 						'Quotations, wholesale selling, dynamic pricing and a real enquiry inbox, in the admin you already use.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 				{props.feature && (
@@ -308,7 +308,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							<strong>
 								{sprintf(
 									/* translators: %s: feature name, e.g. "Wholesale Users". */
-									__('%s is included', 'catalogx'),
+									__('%s is included', 'woocommerce-catalog-enquiry'),
 									props.feature.title
 								)}
 							</strong>
@@ -323,7 +323,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 			</div>
 			<div className="cx-pro-popup-body">
 				<div className="cx-pro-popup-label">
-					{__('Everything in Pro', 'catalogx')}
+					{__('Everything in Pro', 'woocommerce-catalog-enquiry')}
 				</div>
 				<ul>
 					{PRO_FEATURES.map((feature) => (
@@ -347,7 +347,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					<span className="cx-pro-popup-price">{license.price}</span>
 					<select
 						value={license.id}
-						aria-label={__('License size', 'catalogx')}
+						aria-label={__('License size', 'woocommerce-catalog-enquiry')}
 						onChange={(event) => {
 							const chosen = LICENSES.find(
 								(item) => item.id === event.target.value
@@ -364,7 +364,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							</option>
 						))}
 					</select>
-					<span>{__('license', 'catalogx')}</span>
+					<span>{__('license', 'woocommerce-catalog-enquiry')}</span>
 				</label>
 				<a
 					className="cx-pro-popup-buy"
@@ -372,10 +372,10 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					target="_blank"
 					rel="noreferrer"
 				>
-					{__('Upgrade to Pro', 'catalogx')}
+					{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
 					<span className="screen-reader-text">
-						{__('(opens in a new tab)', 'catalogx')}
+						{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
 					</span>
 				</a>
 			</div>
@@ -399,7 +399,7 @@ export const ProPopupDialog: React.FC<{
 		width={46}
 		height="auto"
 	>
-		{moduleName && appLocalizer.khali_dabba ? (
+		{moduleName && catalogxAppLocalizer.data_populated ? (
 			<ShowProPopup moduleName={moduleName} />
 		) : (
 			<ShowProPopup feature={feature} />

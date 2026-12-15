@@ -49,8 +49,8 @@ class Communications {
 		if ( version_compare( get_option( 'catalogx_plugin_version' ), '6.0.0', '<' ) ) {
 			?>
 			<p>
-				<strong><?php esc_html_e( 'Heads up!', 'catalogx' ); ?></strong>
-				<?php esc_html_e( '6.0.0 is a major update. Make a full site backup before upgrading your marketplace to avoid any undesirable situations.', 'catalogx' ); ?>
+				<strong><?php esc_html_e( 'Heads up!', 'woocommerce-catalog-enquiry' ); ?></strong>
+				<?php esc_html_e( '6.0.0 is a major update. Make a full site backup before upgrading your marketplace to avoid any undesirable situations.', 'woocommerce-catalog-enquiry' ); ?>
 			</p>
 			<?php
 		}
@@ -67,18 +67,18 @@ class Communications {
 			'<a href="' .
 			admin_url( 'admin.php?page=catalogx#&tab=settings&subtab=pages-shortcodes' ) .
 			'">' .
-			__( 'Settings', 'catalogx' ) .
+			__( 'Settings', 'woocommerce-catalog-enquiry' ) .
 			'</a>',
 		);
 
 		$links = array_merge( $plugin_links, $links );
 
-		if ( ! Utill::is_khali_dabba() ) {
+		if ( ! Utill::catalogx_is_populated() ) {
 			$links[] =
 				'<a href="' .
 				esc_url( CATALOGX_PRO_SHOP_URL ) .
 				'" class="catalogx-pro-plugin" target="_blank" style="font-weight:700;background:linear-gradient(110deg,rgb(63,20,115) 0%,25%,rgb(175 59 116) 50%,75%,rgb(219 75 84) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">' .
-				__( 'Upgrade to Pro', 'catalogx' ) .
+				__( 'Upgrade to Pro', 'woocommerce-catalog-enquiry' ) .
 				'</a>';
 		}
 
@@ -101,21 +101,21 @@ class Communications {
 			'docs'    => sprintf(
 				'<a href="%s" target="_blank">%s</a>',
 				'https://catalogx.com/docs/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx',
-				esc_html__( 'Docs', 'catalogx' )
+				esc_html__( 'Docs', 'woocommerce-catalog-enquiry' )
 			),
 			'support' => sprintf(
 				'<a href="%s" target="_blank">%s</a>',
 				'https://catalogx.com/support/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx',
-				esc_html__( 'Support', 'catalogx' )
+				esc_html__( 'Support', 'woocommerce-catalog-enquiry' )
 			),
 		);
 
-		if ( ! Utill::is_khali_dabba() ) {
+		if ( ! Utill::catalogx_is_populated() ) {
 			$row_meta['pro'] = sprintf(
 				'<a href="%s" class="catalogx-pro-plugin" target="_blank" style="font-weight:700;background:linear-gradient(110deg,rgb(63,20,115) 0%%,25%%,rgb(175 59 116) 50%%,75%%,rgb(219 75 84) 100%%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;" title="%s">%s</a>',
 				esc_url( CATALOGX_PRO_SHOP_URL ),
-				esc_attr__( 'Upgrade to Pro', 'catalogx' ),
-				__( 'Upgrade to Pro', 'catalogx' )
+				esc_attr__( 'Upgrade to Pro', 'woocommerce-catalog-enquiry' ),
+				__( 'Upgrade to Pro', 'woocommerce-catalog-enquiry' )
 			);
 		}
 

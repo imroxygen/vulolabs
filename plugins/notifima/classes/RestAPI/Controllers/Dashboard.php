@@ -68,7 +68,7 @@ class Dashboard extends \WP_REST_Controller {
 					'permission_callback' => array( $this, 'get_items_permissions_check' ),
 					'args'                => array(
 						'days' => array(
-							'description' => __( 'Length of the reporting period, in days.', 'notifima' ),
+							'description' => __( 'Length of the reporting period, in days.', 'woocommerce-product-stock-alert' ),
 							'type'        => 'integer',
 							'enum'        => self::PERIOD_CHOICES,
 							'default'     => self::PERIOD_DAYS,
@@ -135,7 +135,7 @@ class Dashboard extends \WP_REST_Controller {
 
 			return new \WP_Error(
 				'notifima_dashboard_failed',
-				esc_html__( 'Could not load the dashboard.', 'notifima' ),
+				esc_html__( 'Could not load the dashboard.', 'woocommerce-product-stock-alert' ),
 				array( 'status' => 500 )
 			);
 		}

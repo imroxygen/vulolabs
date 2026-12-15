@@ -13,8 +13,8 @@ import axios from 'axios';
 const autoSave = (updatedData: Record<string, unknown>) => {
 	axios({
 		method: 'POST',
-		url: getApiLink(appLocalizer, 'settings'),
-		headers: { 'X-WP-Nonce': appLocalizer.nonce },
+		url: getApiLink(multivendorxAppLocalizer, 'settings'),
+		headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		data: {
 			setting: updatedData,
 			settingName: 'product_compliance',
@@ -45,7 +45,7 @@ const ProductCompliance: React.FC = () => {
 	const [formData, setFormData] = useState(() => {
 		return {
 			...defaultData,
-			...(appLocalizer?.admin_settings?.[
+			...(multivendorxAppLocalizer?.admin_settings?.[
 				'product-compliance'
 			] || {}),
 		};

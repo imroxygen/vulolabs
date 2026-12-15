@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -138,7 +138,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 	];
 
 	const { modules } = useModules();
-	const settings = appLocalizer.admin_settings;
+	const settings = multivendorxAppLocalizer.admin_settings;
 
 	const [addressData, setAddressData] = useState<AddressData>({
 		location_lat: '',
@@ -191,7 +191,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 
 	// Load store data
 	useEffect(() => {
-		if (!id || !appLocalizer || !data) {
+		if (!id || !multivendorxAppLocalizer || !data) {
 			return;
 		}
 
@@ -321,8 +321,8 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 	const fetchStatesByCountry = (countryCode: string) => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `states/${countryCode}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `states/${countryCode}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => {
 			setStateOptions(res.data || []);
 		});
@@ -331,13 +331,13 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 	const checkSlugExists = async (slug: string): Promise<boolean> => {
 		try {
 			const response = await axios.get<{ exists: boolean }>(
-				getApiLink(appLocalizer, 'stores'),
+				getApiLink(multivendorxAppLocalizer, 'stores'),
 				{
 					params: {
 						slug,
 						id: id,
 					},
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				}
 			);
 			return response.data.exists;
@@ -422,8 +422,8 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		})
 			.then(() => {
@@ -547,9 +547,9 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 								className="link-item"
 								target="_blank"
 								rel="noopener noreferrer"
-								href={`${appLocalizer.store_page_url}${formData.slug || ''}`}
+								href={`${multivendorxAppLocalizer.store_page_url}${formData.slug || ''}`}
 							>
-								{`${appLocalizer.store_page_url}${formData.slug || ''}`}{' '}
+								{`${multivendorxAppLocalizer.store_page_url}${formData.slug || ''}`}{' '}
 								<i className="adminfont-external"></i>
 							</a>
 						</div>
@@ -689,7 +689,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 						<SelectInput
 							name="country"
 							value={formData.country || ''}
-							options={appLocalizer.country_list || []}
+							options={multivendorxAppLocalizer.country_list || []}
 							onChange={handleCountryChange}
 						/>
 					</FormGroupComponent>

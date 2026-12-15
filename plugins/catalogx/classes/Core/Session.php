@@ -55,17 +55,11 @@ class Session extends \WC_Session {
      * Constructor for the session class.
      */
     public function __construct() {
-        if ( ! defined( 'COOKIEHASH' ) ) {
-            $siteurl = get_site_option( 'siteurl' );
-            define(
-                'COOKIEHASH',
-                md5(
-                    $siteurl ? $siteurl : wp_guess_url()
-                )
-            );
-        }
-
-        $this->cookie_name = 'catalogx_session_' . COOKIEHASH;
+        // A hash of our own, scoped to this plugin's cookie only - not WordPress' own COOKIEHASH,
+        // which also names its authentication cookies and shouldn't be echoed into ours.
+        $siteurl      = get_site_option( 'siteurl' );
+        $cookie_hash  = md5( 'catalogx_' . ( $siteurl ? $siteurl : wp_guess_url() ) );
+        $this->cookie_name = 'catalogx_session_' . $cookie_hash;
         $session_cookie    = $this->get_session_cookie();
 
         if ( $session_cookie ) {

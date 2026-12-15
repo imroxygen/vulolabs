@@ -40,17 +40,17 @@ class Cron {
 
         $schedules['biweekly'] = array(
             'interval' => 14 * DAY_IN_SECONDS,
-            'display'  => __( 'Every 2 weeks', 'catalogx' ),
+            'display'  => __( 'Every 2 weeks', 'woocommerce-catalog-enquiry' ),
         );
 
         $schedules['monthly'] = array(
             'interval' => 30 * DAY_IN_SECONDS,
-            'display'  => __( 'Monthly', 'catalogx' ),
+            'display'  => __( 'Monthly', 'woocommerce-catalog-enquiry' ),
         );
 
         $schedules['quarterly'] = array(
             'interval' => 90 * DAY_IN_SECONDS,
-            'display'  => __( 'Quarterly', 'catalogx' ),
+            'display'  => __( 'Quarterly', 'woocommerce-catalog-enquiry' ),
         );
 
         return $schedules;

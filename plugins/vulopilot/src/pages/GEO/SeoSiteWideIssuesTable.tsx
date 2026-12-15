@@ -261,7 +261,7 @@ const SeoSiteWideIssuesTable = ({
 				height="auto"
 				position="lightbox"
 			>
-				{vulopilotAppLocalizer.khali_dabba ? (
+				{vulopilotAppLocalizer.data_populated ? (
 					<ShowProPopup moduleName="one-click-fix" />
 				) : (
 					<ShowProPopup />

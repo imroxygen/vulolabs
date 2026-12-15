@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -23,8 +23,8 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${storeId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${storeId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: { deactivate: true, action, id: storeId },
 		})
 			.then(() => {
@@ -72,8 +72,8 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged,
 					per_page: query.per_page,
@@ -139,7 +139,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 					rows={sampleRowsData.map(toInfoRow)}
 					totalRows={sampleRowsData.length}
 				/>
@@ -172,7 +172,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				isLoading={isLoading}
 				onQueryUpdate={gatedProps.onQueryUpdate}
 				ids={rowIds}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 			/>
 		</ListGate>
 	);

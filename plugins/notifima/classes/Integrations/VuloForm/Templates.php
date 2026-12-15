@@ -42,29 +42,29 @@ class Templates {
      */
     private function back_in_stock_template() {
         $settings                    = \VuloForm\Forms\Schema::default_settings();
-        $settings['submit_label']    = __( 'Notify me', 'notifima' );
+        $settings['submit_label']    = __( 'Notify me', 'woocommerce-product-stock-alert' );
         $settings['notifications'][] = \VuloForm\Forms\Templates::admin_notification( 'email' );
 
         return array(
-            'title'    => __( 'Back in stock notification (Notifima)', 'notifima' ),
-            'desc'     => __( 'Collects an email address to notify a visitor when this product is back in stock.', 'notifima' ),
+            'title'    => __( 'Back in stock notification (Notifima)', 'woocommerce-product-stock-alert' ),
+            'desc'     => __( 'Collects an email address to notify a visitor when this product is back in stock.', 'woocommerce-product-stock-alert' ),
             'icon'     => 'bell',
-            'category' => __( 'Notifima', 'notifima' ),
+            'category' => __( 'Notifima', 'woocommerce-product-stock-alert' ),
             'schema'   => \VuloForm\Forms\Schema::sanitize(
                 array(
                     'fields'   => array(
                         array(
                             'type'        => 'email',
                             'key'         => 'email',
-                            'label'       => __( 'Email', 'notifima' ),
-                            'placeholder' => __( 'Enter your email', 'notifima' ),
+                            'label'       => __( 'Email', 'woocommerce-product-stock-alert' ),
+                            'placeholder' => __( 'Enter your email', 'woocommerce-product-stock-alert' ),
                             'required'    => true,
                             'default'     => '{user:email}',
                         ),
                         array(
                             'type'    => 'hidden',
                             'key'     => 'product_id',
-                            'label'   => __( 'Product', 'notifima' ),
+                            'label'   => __( 'Product', 'woocommerce-product-stock-alert' ),
                             // From the `?product_id=` param VuloFormEmbed.tsx passes to the embed call.
                             'default' => '{query:product_id}',
                         ),

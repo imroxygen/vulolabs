@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { createRoot } from '@wordpress/element';
 import { BrowserRouter } from 'react-router-dom';
 import App from './app';
@@ -6,12 +6,12 @@ import DeactivationPopup from './components/DeactivationPopup/DeactivationPopup'
 import EmailLogs from './components/EmailLogs/EmailLogs';
 import { configureZyra } from '@zyra/core';
 
-// appLocalizer is only localized onto this bundle on Notifima's own settings page
+// notifimaAppLocalizer is only localized onto this bundle on Notifima's own settings page
 // (Admin::enqueue_admin_assets) - on the Plugins screen (DeactivationPopup's mount point),
 // referencing the bare, undeclared global would throw a ReferenceError and abort this whole
 // script before the popup's own mount code below ever ran.
-if ( typeof appLocalizer !== 'undefined' ) {
-    configureZyra( appLocalizer );
+if ( typeof notifimaAppLocalizer !== 'undefined' ) {
+    configureZyra( notifimaAppLocalizer );
 }
 
 /**

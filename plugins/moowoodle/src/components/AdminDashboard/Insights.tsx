@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -673,8 +673,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 		setIsRefreshing(true);
 		axios
-			.get(getApiLink(appLocalizer, 'dashboard'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(moowoodleAppLocalizer, 'dashboard'), {
+				headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
 				params: { days },
 			})
 			.then((response) => !cancelled && setData(response.data))
@@ -1464,7 +1464,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							desc={__('Most recent first', 'moowoodle')}
 							action={
 								data.recent.length > 0 &&
-								appLocalizer.khali_dabba ? (
+								moowoodleAppLocalizer.data_populated ? (
 									<a
 										className="mw-insights-more"
 										href={TAB.enrollments}

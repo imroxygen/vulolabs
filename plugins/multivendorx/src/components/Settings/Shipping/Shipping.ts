@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
 export default {
@@ -66,7 +66,7 @@ export default {
 							label: 'Shipping Zones',
 							type: 'itemlist',
 							className: 'badge-list',
-							items: appLocalizer.zones_list,
+							items: multivendorxAppLocalizer.zones_list,
 						},
 						{
 							key: 'add_new_zone',
@@ -81,7 +81,7 @@ export default {
 							icon: 'plus',
 							onClick: () => {
 								window.open(
-									`${appLocalizer.admin_url}admin.php?page=wc-settings&tab=shipping`,
+									`${multivendorxAppLocalizer.admin_url}admin.php?page=wc-settings&tab=shipping`,
 									'_blank'
 								);
 							},

@@ -77,7 +77,7 @@ class FrontendScripts {
 			return;
 		}
         wp_register_script( $handle, $path, $deps, $version, true );
-        wp_set_script_translations( $handle, 'catalogx' );
+        wp_set_script_translations( $handle, 'woocommerce-catalog-enquiry' );
     }
 
     /**
@@ -434,7 +434,7 @@ class FrontendScripts {
                     'name'                 => $current_user->display_name,
                     'email'                => $current_user->user_email,
                     'quote_my_account_url' => site_url( '/my-account/all-quotes/' ),
-                    'khali_dabba'          => Utill::is_khali_dabba(),
+                    'data_populated'     => Utill::catalogx_is_populated(),
                 )
             ),
         );
@@ -443,7 +443,7 @@ class FrontendScripts {
             'catalogx_localize_scripts',
             array(
                 'catalogx-admin-script'                  => array(
-                    'object_name' => 'appLocalizer',
+                    'object_name' => 'catalogxAppLocalizer',
                     'data'        => array_merge(
                         $base_rest,
                         $currency_data,
@@ -458,7 +458,7 @@ class FrontendScripts {
                             'settings_databases_value' => $settings_databases_value,
                             'active_modules'           => CatalogX()->modules->get_active_modules(),
                             'user_role'                => $current_user_role,
-                            'khali_dabba'              => Utill::is_khali_dabba(),
+                            'data_populated'         => Utill::catalogx_is_populated(),
                             'active_plugins'           => get_option( 'active_plugins', array() ),
                             'pro_url'                  => esc_url( CATALOGX_PRO_SHOP_URL ),
                             'order_edit'               => admin_url( 'admin.php?page=wc-orders&action=edit' ),
@@ -508,7 +508,7 @@ class FrontendScripts {
                             'redirect_url'        => ( 'dedicated_page' === CatalogX()->setting->get_setting( 'is_page_redirect' ) && CatalogX()->setting->get_setting( 'redirect_page_id' ) )
                                 ? get_permalink( CatalogX()->setting->get_setting( 'redirect_page_id' ) )
                                 : '',
-                            'khali_dabba'         => Utill::is_khali_dabba(),
+                            'data_populated'    => Utill::catalogx_is_populated(),
                             'product_data'        => apply_filters( 'catalogx_product_data', array() ),
                             'default_placeholder' => array(
                                 'name'  => $current_user->display_name,
@@ -517,8 +517,8 @@ class FrontendScripts {
                             'content_before_form' => apply_filters( 'catalogx_add_content_before_form', '' ),
                             'content_after_form'  => apply_filters( 'catalogx_add_content_after_form', '' ),
                             'error_strings'       => array(
-                                'required' => __( 'This field is required', 'catalogx' ),
-                                'invalid'  => __( 'Invalid email format', 'catalogx' ),
+                                'required' => __( 'This field is required', 'woocommerce-catalog-enquiry' ),
+                                'invalid'  => __( 'Invalid email format', 'woocommerce-catalog-enquiry' ),
                             ),
                         )
                     ),
@@ -529,7 +529,7 @@ class FrontendScripts {
                         $base_rest,
                         array(
                             'loader'          => admin_url( 'images/wpspin_light.gif' ),
-                            'no_more_product' => __( 'No more product in Quote list!', 'catalogx' ),
+                            'no_more_product' => __( 'No more product in Quote list!', 'woocommerce-catalog-enquiry' ),
                         )
                     ),
                 ),

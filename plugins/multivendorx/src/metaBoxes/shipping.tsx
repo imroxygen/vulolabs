@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { addFilter, applyFilters } from '@wordpress/hooks';
@@ -38,11 +38,11 @@ const ShippingCard = ({
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products/shipping_classes`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/shipping_classes`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					meta_key: 'multivendorx_store_id',
-					meta_value: appLocalizer.store_id,
+					meta_value: multivendorxAppLocalizer.store_id,
 					per_page: 100,
 				},
 			})
@@ -209,7 +209,7 @@ const ShippingCard = ({
 							</FormGroupComponent>
 							<FormGroupComponent
 								cols={4}
-								label={`${__('Length', 'dc-woocommerce-multi-vendor')} (${appLocalizer.dimension_unit})`}
+								label={`${__('Length', 'dc-woocommerce-multi-vendor')} (${multivendorxAppLocalizer.dimension_unit})`}
 							>
 								<TextInput
 									name="product_length"
@@ -229,7 +229,7 @@ const ShippingCard = ({
 
 							<FormGroupComponent
 								cols={4}
-								label={`${__('Width', 'dc-woocommerce-multi-vendor')} (${appLocalizer.dimension_unit})`}
+								label={`${__('Width', 'dc-woocommerce-multi-vendor')} (${multivendorxAppLocalizer.dimension_unit})`}
 							>
 								<TextInput
 									name="product_width"
@@ -249,7 +249,7 @@ const ShippingCard = ({
 
 							<FormGroupComponent
 								cols={4}
-								label={`${__('Height', 'dc-woocommerce-multi-vendor')} (${appLocalizer.dimension_unit})`}
+								label={`${__('Height', 'dc-woocommerce-multi-vendor')} (${multivendorxAppLocalizer.dimension_unit})`}
 							>
 								<TextInput
 									name="product_height"

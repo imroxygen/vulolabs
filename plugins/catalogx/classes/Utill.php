@@ -87,8 +87,8 @@ class Utill {
      *
      * @return bool
      */
-    public static function is_khali_dabba() {
-        return apply_filters( 'kothay_dabba_catalogx', false );
+    public static function catalogx_is_populated() {
+        return apply_filters( 'catalogx_is_data_populated', false );
     }
 
     /**
@@ -246,7 +246,7 @@ class Utill {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                esc_html__( 'Invalid nonce.', 'catalogx' ),
+                esc_html__( 'Invalid nonce.', 'woocommerce-catalog-enquiry' ),
                 array( 'status' => 403 )
             );
 
@@ -339,7 +339,7 @@ class Utill {
 
         return new \WP_Error(
             'server_error',
-            esc_html__( 'Unexpected server error.', 'catalogx' ),
+            esc_html__( 'Unexpected server error.', 'woocommerce-catalog-enquiry' ),
             array(
                 'status' => 500,
             )

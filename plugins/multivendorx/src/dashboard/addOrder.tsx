@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useRef, useState } from 'react';
 import { getApiLink, useOutsideClick } from '@zyra/core';
 
@@ -81,10 +81,10 @@ const AddOrder = () => {
 		};
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wc/v3/customers/${selectedCustomer?.id}`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/customers/${selectedCustomer?.id}`,
 				payload,
 				{
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				}
 			)
 			.then((res) => {
@@ -111,10 +111,10 @@ const AddOrder = () => {
 		};
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wc/v3/customers/${selectedCustomer?.id}`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/customers/${selectedCustomer?.id}`,
 				payload,
 				{
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				}
 			)
 			.then((res) => {
@@ -126,9 +126,9 @@ const AddOrder = () => {
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/customers`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/customers`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: {
 					per_page: 100,
@@ -155,8 +155,8 @@ const AddOrder = () => {
 		}
 
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					per_page: 100,
 				},
@@ -164,7 +164,7 @@ const AddOrder = () => {
 			.then((res) => {
 				const products = res.data;
 				const onboardingSettings =
-					appLocalizer.admin_settings?.['onboarding'];
+					multivendorxAppLocalizer.admin_settings?.['onboarding'];
 				// Pro Franchise module: when 'Products available for
 				// franchise orders' is set to allow admin products too (see
 				// Onboarding.ts), a store can also add products from the
@@ -181,7 +181,7 @@ const AddOrder = () => {
 						(m) => m.key === 'multivendorx_store_id'
 					)?.value;
 
-					if (storeId === appLocalizer.store_id) {
+					if (storeId === multivendorxAppLocalizer.store_id) {
 						return true;
 					}
 
@@ -202,8 +202,8 @@ const AddOrder = () => {
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/payment_gateways`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/payment_gateways`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				const excludedGateways = [
@@ -229,8 +229,8 @@ const AddOrder = () => {
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/shipping_methods`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/shipping_methods`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				const formatted = res.data.map((method) => ({
@@ -256,8 +256,8 @@ const AddOrder = () => {
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/taxes`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/taxes`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { per_page: 100 },
 			})
 			.then((res) => {
@@ -336,14 +336,14 @@ const AddOrder = () => {
 			meta_data: [
 				// {
 				// 	key: 'multivendorx_store_id',
-				// 	value: appLocalizer.store_id,
+				// 	value: multivendorxAppLocalizer.store_id,
 				// },
 			],
 		};
 
 		axios
-			.post(`${appLocalizer.apiUrl}/wc/v3/orders`, orderData, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.post(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, orderData, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then(() => {
 				dashNavigate(navigate, ['orders']);
@@ -389,8 +389,8 @@ const AddOrder = () => {
 		};
 
 		axios
-			.post(`${appLocalizer.apiUrl}/wc/v3/customers`, payload, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.post(`${multivendorxAppLocalizer.apiUrl}/wc/v3/customers`, payload, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then((res) => {
 				const customer = res.data;
@@ -418,8 +418,8 @@ const AddOrder = () => {
 	const fetchStatesByCountry = (countryCode: string) => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `states/${countryCode}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `states/${countryCode}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => {
 			setStateOptions(res.data || []);
 		});
@@ -766,7 +766,7 @@ const AddOrder = () => {
 									name={`${type}_country`}
 									type="single-select"
 									value={address.country}
-									options={appLocalizer.country_list || []}
+									options={multivendorxAppLocalizer.country_list || []}
 									onChange={(selected: string) => {
 										if (type === 'billing') {
 											setBillingAddress(

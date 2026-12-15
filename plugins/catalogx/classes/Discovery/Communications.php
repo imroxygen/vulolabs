@@ -51,22 +51,22 @@ class Communications {
 				'source'  => 'catalogx',
 				'priority' => 100,
 				'content' => array(
-					'title'       => __( 'Customize Your Enquiry Forms with VuloForm!', 'catalogx' ),
-					'description' => __( 'Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements.', 'catalogx' ),
+					'title'       => __( 'Customize Your Enquiry Forms with VuloForm!', 'woocommerce-catalog-enquiry' ),
+					'description' => __( 'Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements.', 'woocommerce-catalog-enquiry' ),
 					'layout'      => 'card',
 				),
 				'actions' => array_filter(
 					array(
-						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'catalogx' ) ),
+						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'woocommerce-catalog-enquiry' ) ),
 						array(
 							'id'    => 'learn_more',
-							'label' => __( 'Learn more', 'catalogx' ),
+							'label' => __( 'Learn more', 'woocommerce-catalog-enquiry' ),
 							'type'  => 'url',
 							'url'   => 'https://wordpress.org/plugins/vuloform/',
 						),
 						array(
 							'id'    => 'dismiss',
-							'label' => __( 'Dismiss', 'catalogx' ),
+							'label' => __( 'Dismiss', 'woocommerce-catalog-enquiry' ),
 							'type'  => 'dismiss',
 						),
 					)
@@ -89,22 +89,22 @@ class Communications {
 				'source'  => 'catalogx',
 				'priority' => 100,
 				'content' => array(
-					'title'       => __( 'Personalize Your Enquiry Emails with VuloMail!', 'catalogx' ),
-					'description' => __( 'Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers.', 'catalogx' ),
+					'title'       => __( 'Personalize Your Enquiry Emails with VuloMail!', 'woocommerce-catalog-enquiry' ),
+					'description' => __( 'Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers.', 'woocommerce-catalog-enquiry' ),
 					'layout'      => 'card',
 				),
 				'actions' => array_filter(
 					array(
-						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'catalogx' ) ),
+						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'woocommerce-catalog-enquiry' ) ),
 						array(
 							'id'    => 'learn_more',
-							'label' => __( 'Learn more', 'catalogx' ),
+							'label' => __( 'Learn more', 'woocommerce-catalog-enquiry' ),
 							'type'  => 'url',
 							'url'   => 'https://wordpress.org/plugins/vulomail/',
 						),
 						array(
 							'id'    => 'dismiss',
-							'label' => __( 'Dismiss', 'catalogx' ),
+							'label' => __( 'Dismiss', 'woocommerce-catalog-enquiry' ),
 							'type'  => 'dismiss',
 						),
 					)
@@ -138,7 +138,7 @@ class Communications {
 			return array(
 				'id'    => 'activate_' . $slug,
 				/* translators: %s: Plugin name. */
-				'label' => sprintf( __( 'Activate %s', 'catalogx' ), $label ),
+				'label' => sprintf( __( 'Activate %s', 'woocommerce-catalog-enquiry' ), $label ),
 				'type'  => 'url',
 				'url'   => wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . $plugin_file ), 'activate-plugin_' . $plugin_file ),
 			);
@@ -147,7 +147,7 @@ class Communications {
 		return array(
 			'id'    => 'install_' . $slug,
 			/* translators: %s: Plugin name. */
-			'label' => sprintf( __( 'Install %s', 'catalogx' ), $label ),
+			'label' => sprintf( __( 'Install %s', 'woocommerce-catalog-enquiry' ), $label ),
 			'type'  => 'url',
 			'url'   => admin_url( 'plugin-install.php?s=' . $slug . '&tab=search&type=term' ),
 		);

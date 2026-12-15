@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -20,8 +20,8 @@ const NotificationTable = (React.FC = () => {
 		setIsLoading(true);
 
 		axios
-			.get(getApiLink(appLocalizer, 'notifications'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'notifications'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: query.paged || 1,
 					row: query.per_page || 10,
@@ -90,7 +90,7 @@ const NotificationTable = (React.FC = () => {
 					totalRows={totalRows}
 					isLoading={isLoading}
 					onQueryUpdate={doRefreshTableData}
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 					showMenu={false}
 				/>
 			</ColumnComponent>

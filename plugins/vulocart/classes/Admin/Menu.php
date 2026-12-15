@@ -547,7 +547,7 @@ class Menu {
 
     /**
      * Enqueues the React admin bundle on VuloCart's own screens only, and localizes `vulocartLocalizer`, a plugin-own
-     * global (not `appLocalizer`). Its shape is what zyra's `configureZyra()` expects: `apiUrl` is the bare REST root
+     * global (not a generic shared name). Its shape is what zyra's `configureZyra()` expects: `apiUrl` is the bare REST root
      * and `restUrl` is the namespace, because zyra builds links as `${apiUrl}/${restUrl}/${endpoint}`.
      *
      * Every top-level screen (main, Orders, Products, Customers and so on) loads the same bundle; src/index.tsx
@@ -626,7 +626,7 @@ class Menu {
                 'nonce'          => wp_create_nonce( 'wp_rest' ),
                 'adminUrl'       => esc_url_raw( admin_url() ),
                 'active_modules' => VuloCart()->modules->get_active_modules(),
-                'khali_dabba'    => VuloCart()->util->is_khali_dabba(),
+                'data_populated' => VuloCart()->util->vulocart_is_populated(),
                 'tab_name'       => 'VuloCart',
                 'disabled_product_types' => array_values( array_unique( array_merge( \VuloCart\RestAPI\Controllers\ProductTypes::disabled_types(), \VuloCart\RestAPI\Controllers\ProductTypes::locked_types() ) ) ),
                 'ask_product_type' => ! empty( wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['ask_product_type'] ),

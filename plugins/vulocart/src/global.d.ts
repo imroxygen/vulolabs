@@ -1,7 +1,7 @@
 export {};
 
 /**
- * VuloCart's own admin-page localizer - deliberately not `appLocalizer`
+ * VuloCart's own admin-page localizer - deliberately not a generic shared name
  * (a different plugin's shape, react-frontend.md documents it for
  * shared-platform plugins). See classes/Admin/Menu.php's wp_localize_script()
  * call for where this comes from.
@@ -10,7 +10,7 @@ export {};
  * namespace - not one combined base URL - because this object is also
  * passed straight into zyra's `configureZyra()`, whose own `getApiLink()`
  * composes `${apiUrl}/${restUrl}/${endpoint}` under those exact property
- * names (see src/index.tsx). `khali_dabba`/`active_plugins`/`shop_url`/
+ * names (see src/index.tsx). `data_populated`/`active_plugins`/`shop_url`/
  * `site_url` are the other zyra-config fields it reads (e.g.
  * `ModuleGridComponent`'s pro-module gating, required-plugin checks).
  */
@@ -20,7 +20,7 @@ interface VuloCartLocalizer {
 	nonce: string;
 	adminUrl: string;
 	active_modules: string[];
-	khali_dabba: boolean;
+	data_populated: boolean;
 	/** Product types the merchant switched off (Product Types screen). */
 	disabled_product_types?: string[];
 	ask_product_type?: boolean;

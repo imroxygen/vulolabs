@@ -128,7 +128,7 @@ class FrontendScripts {
 				'active_plugins'      => class_exists( 'WooCommerce' ) ? array( 'woocommerce' ) : array(),
 				'plugins_url'         => admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' ),
 				// zyra's HeaderComponent reads these two keys on every VuloLabs admin screen.
-				'khali_dabba'         => false,
+				'data_populated'    => false,
 				'active_modules'      => array(),
 			)
 		);

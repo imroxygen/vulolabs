@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { getApiLink } from '@zyra/core';
 import { ModuleGuardComponent, ListComponent } from '@zyra/components';
@@ -23,8 +23,8 @@ const NotificationTabContent: React.FC<{
 		setLoading(true);
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'notifications'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'notifications'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: { header: true, type },
 		})
 			.then((res) => {
@@ -40,12 +40,12 @@ const NotificationTabContent: React.FC<{
 	const dismissItem = (id: number) => {
 		axios
 			.post(
-				getApiLink(appLocalizer, `notifications/${id}`),
+				getApiLink(multivendorxAppLocalizer, `notifications/${id}`),
 				{
 					id,
 					is_dismissed: true,
 				},
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() =>
 				setItems((prev) => prev?.filter((i) => i.id !== id) || [])
@@ -55,12 +55,12 @@ const NotificationTabContent: React.FC<{
 	const markRead = (id: number) => {
 		axios
 			.post(
-				getApiLink(appLocalizer, `notifications/${id}`),
+				getApiLink(multivendorxAppLocalizer, `notifications/${id}`),
 				{
 					id,
 					is_read: true,
 				},
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() =>
 				setItems((prev) => prev?.filter((i) => i.id !== id) || [])

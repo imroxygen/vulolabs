@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { getApiLink } from '@zyra/core';
@@ -37,8 +37,8 @@ const Documentation: React.FC = () => {
 		setData([]);
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'knowledgebase'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'knowledgebase'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				status: 'publish',
 			},

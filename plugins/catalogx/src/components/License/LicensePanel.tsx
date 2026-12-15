@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import ProPitch from './ProPitch';
@@ -11,7 +11,7 @@ interface LicenseField {
 	value: string;
 }
 
-/** What CatalogX Pro passes in `appLocalizer.pro_data.license` (LicenseManager::get_settings_form_data()). */
+/** What CatalogX Pro passes in `catalogxAppLocalizer.pro_data.license` (LicenseManager::get_settings_form_data()). */
 interface LicenseFormData {
 	is_active: boolean;
 	is_staging: boolean;
@@ -76,7 +76,7 @@ const Row: React.FC<{
  * redirects back to this tab, where Pro's activation notice reports the result at the top of the page.
  */
 const LicensePanel: React.FC = () => {
-	const form = appLocalizer.pro_data?.license as LicenseFormData | undefined;
+	const form = catalogxAppLocalizer.pro_data?.license as LicenseFormData | undefined;
 
 	// options.php adds `settings-updated=true` when it redirects back; drop it so a reload doesn't keep it around.
 	useEffect(() => {
@@ -108,11 +108,11 @@ const LicensePanel: React.FC = () => {
 					form.is_active
 						? __(
 								'Pro features are active on this site. Deactivate to free this activation for another site.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							)
 						: __(
 								'Enter the API key from your account to unlock the Pro features on this site.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							)
 				}
 			>

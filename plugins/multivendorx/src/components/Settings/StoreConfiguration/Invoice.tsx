@@ -195,8 +195,8 @@ const DEFAULT_TEMPLATES = {
 const autoSave = (updatedData: Record<string, unknown>) => {
 	axios({
 		method: 'POST',
-		url: getApiLink(appLocalizer, 'settings'),
-		headers: { 'X-WP-Nonce': appLocalizer.nonce },
+		url: getApiLink(multivendorxAppLocalizer, 'settings'),
+		headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		data: {
 			setting: updatedData,
 			settingName: 'invoices',
@@ -256,7 +256,7 @@ const Invoice: React.FC = () => {
 	};
 
 	const [formData, setFormData] = useState(() => {
-		const savedData = appLocalizer?.admin_settings?.invoices || {};
+		const savedData = multivendorxAppLocalizer?.admin_settings?.invoices || {};
 
 		// Helper function to ensure template has all required fields
 		const ensureTemplateDefaults = (savedTemplate: any, defaultTemplate: any) => {
@@ -278,7 +278,7 @@ const Invoice: React.FC = () => {
 		return {
 			...defaultData,
 			...savedData,
-			...(appLocalizer?.admin_settings?.invoices || {}),
+			...(multivendorxAppLocalizer?.admin_settings?.invoices || {}),
 			// Ensure each template has proper defaults
 			invoice_template: ensureTemplateDefaults(savedData.invoice_template, defaultData.invoice_template),
 			admin_template: ensureTemplateDefaults(savedData.admin_template, defaultData.admin_template),
@@ -287,7 +287,7 @@ const Invoice: React.FC = () => {
 		};
 	});
 
-	const isPro = Boolean(appLocalizer?.khali_dabba);
+	const isPro = Boolean(multivendorxAppLocalizer?.show_placeholder);
 	const handleChange = (key: string, value: any) => {
 		if (!isPro) {
 			setShowProPopup(true);
@@ -325,7 +325,7 @@ const Invoice: React.FC = () => {
 		autoSave(updated);
 	};
 
-	const displayCustomOrder = appLocalizer?.admin_settings?.overview?.display_customer_order;
+	const displayCustomOrder = multivendorxAppLocalizer?.admin_settings?.overview?.display_customer_order;
 
 	return (
 		<ContainerComponent className="settings-card">

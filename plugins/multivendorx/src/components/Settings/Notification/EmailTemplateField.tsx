@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 /**
  * The `builderform-email` settings field (Settings → Notification → Email Template Customizer).
  *
@@ -198,7 +198,7 @@ const EmailTemplateField = ({
 		});
 	};
 
-	const installed = appLocalizer.vulomail?.installed;
+	const installed = multivendorxAppLocalizer.vulomail?.installed;
 
 	// The real template, rendered to static HTML -- the same preview either way; only the wrapper
 	// (dimmed + locked, or plain) and what sits below/over it differ.
@@ -261,9 +261,9 @@ const EmailTemplateField = ({
 						<div className="mvx-locked-actions">
 							<a
 								className="mvx-locked-button"
-								href={appLocalizer.vulomail?.plugin_url}
+								href={multivendorxAppLocalizer.vulomail?.plugin_url}
 							>
-								{appLocalizer.vulomail?.can_activate
+								{multivendorxAppLocalizer.vulomail?.can_activate
 									? __('Activate VuloMail', 'dc-woocommerce-multi-vendor')
 									: __('Install VuloMail for free', 'dc-woocommerce-multi-vendor')}
 							</a>

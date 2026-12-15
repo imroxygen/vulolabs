@@ -206,7 +206,7 @@ final class MooWoodle {
                 'support' => '<a href="https://wordpress.org/support/plugin/moowoodle/" aria-label="' . esc_attr__( 'Visit community forums', 'moowoodle' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support', 'moowoodle' ) . '</a>',
             );
 
-            if ( ! Util::is_khali_dabba() ) {
+            if ( ! Util::moowoodle_is_populated() ) {
                 $row_meta['go_pro'] = '<a href="' . MOOWOODLE_PRO_SHOP_URL . '" class="moowoodle-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'moowoodle' ) . '</a>';
             }
 
@@ -232,7 +232,7 @@ final class MooWoodle {
         // Append the link.
         $links = array_merge( $plugin_links, $links );
 
-        if ( ! Util::is_khali_dabba() ) {
+        if ( ! Util::moowoodle_is_populated() ) {
             $links[] = '<a href="' . MOOWOODLE_PRO_SHOP_URL . '" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'moowoodle' ) . '</a>';
         }
 

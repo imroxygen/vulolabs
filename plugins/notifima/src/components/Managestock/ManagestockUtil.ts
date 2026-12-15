@@ -282,22 +282,22 @@ export const dummyProducts = [
 export const defaultCategoryCounts = [
 	{
 		value: 'all',
-		label: __('All', 'notifima'),
+		label: __('All', 'woocommerce-product-stock-alert'),
 		count: 13,
 	},
 	{
 		value: 'instock',
-		label: __('In Stock', 'notifima'),
+		label: __('In Stock', 'woocommerce-product-stock-alert'),
 		count: 7,
 	},
 	{
 		value: 'onbackorder',
-		label: __('On Backorder', 'notifima'),
+		label: __('On Backorder', 'woocommerce-product-stock-alert'),
 		count: 4,
 	},
 	{
 		value: 'outofstock',
-		label: __('Out of Stock', 'notifima'),
+		label: __('Out of Stock', 'woocommerce-product-stock-alert'),
 		count: 2,
 	},
 ];

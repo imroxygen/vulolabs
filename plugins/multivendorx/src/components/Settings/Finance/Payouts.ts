@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 export default {
 	id: 'payouts',
@@ -101,7 +101,7 @@ export default {
 				'multivendorx'
 			),
 			type: 'number',
-			preText: appLocalizer.currency_symbol,
+			preText: multivendorxAppLocalizer.currency_symbol,
 			beforeElement: {
 				type: 'preposttext',
 				textType: 'pre',
@@ -129,7 +129,7 @@ export default {
 				'multivendorx'
 			),
 			type: 'number',
-			preText: appLocalizer.currency_symbol,
+			preText: multivendorxAppLocalizer.currency_symbol,
 			beforeElement: {
 				type: 'preposttext',
 				textType: 'pre',
@@ -547,7 +547,7 @@ export default {
 					key: 'withdrawal_fixed', // updated key
 					type: 'number',
 					size: 8,
-					preText: appLocalizer.currency_symbol,
+					preText: multivendorxAppLocalizer.currency_symbol,
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',

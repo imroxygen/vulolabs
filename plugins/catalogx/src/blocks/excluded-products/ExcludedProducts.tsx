@@ -55,7 +55,7 @@ const ExcludedProducts: FC<Props> = ({ attributes }) => {
     }, [page, attributes.includeTypes]);
 
     if (loading) {
-        return <p>{__('Loading products...', 'catalogx')}</p>;
+        return <p>{__('Loading products...', 'woocommerce-catalog-enquiry')}</p>;
     }
 
     return (
@@ -106,7 +106,7 @@ const ExcludedProducts: FC<Props> = ({ attributes }) => {
                 <p>
                     {__(
                         'No excluded products found.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     )}
                 </p>
             )}
@@ -120,7 +120,7 @@ const ExcludedProducts: FC<Props> = ({ attributes }) => {
                                 disabled={page === 1}
                                 onClick={() => setPage(page - 1)}
                             >
-                                {__('Previous', 'catalogx')}
+                                {__('Previous', 'woocommerce-catalog-enquiry')}
                             </button>
                         </li>
 
@@ -136,7 +136,7 @@ const ExcludedProducts: FC<Props> = ({ attributes }) => {
                                 disabled={page === totalPages}
                                 onClick={() => setPage(page + 1)}
                             >
-                                {__('Next', 'catalogx')}
+                                {__('Next', 'woocommerce-catalog-enquiry')}
                             </button>
                         </li>
                     </ul>

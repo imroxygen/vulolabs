@@ -26,7 +26,7 @@ declare global {
 		sms_available: boolean;
 		vulomail_url: string;
 		recaptcha_ready: boolean;
-		khali_dabba: boolean;
+		data_populated: boolean;
 		active_modules: string[];
 	}
 

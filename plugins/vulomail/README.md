@@ -1,10 +1,11 @@
 # VuloMail – SMTP, Email Logs & SMS Notifications #
 **Contributors:** [vulolabs](https://profiles.wordpress.org/vulolabs/)  
 **Tags:** smtp, email logs, sms, woocommerce, email  
-**Requires at least:** 6.7  
-**Tested up to:** 7.1.5  
-**Requires PHP:** 8.1  
-**Stable tag:** 1.0.3  
+**Donate link:** https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vulomailwporg  
+**Requires at least:** 6.4  
+**Tested up to:** 7.2  
+**Requires PHP:** 8.0  
+**Stable tag:** 1.0.5  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -105,11 +106,17 @@ Control what VuloMail stores on your website.
 - Store provider **passwords and API keys encrypted** in the database.
 - Choose whether plugin data is **kept or removed when uninstalling**.
 
-VuloMail makes no tracking calls and does not contact VuloLabs servers. Sending messages requires sharing the necessary message data with the providers you connect.
+Sending messages requires sharing the necessary message data with the providers you connect. See "External services" below for the optional usage-diagnostics connection to VuloLabs.
 
 ## External services ##
 
-VuloMail only contacts a service after you add a connection for it and a message is sent through that connection. It then sends that message (recipients, sender, subject, body, attachments, or the phone number and text) and your credentials for that service.
+### Usage diagnostics (optional) ###
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, email-delivery config) with VuloCloud (VuloLabs) to improve VuloMail. No email content or recipient personal info is collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
+VuloMail only contacts a provider after you add a connection for it and a message is sent through that connection. It then sends that message (recipients, sender, subject, body, attachments, or the phone number and text) and your credentials for that service.
 
 Native API connections:
 
@@ -131,19 +138,22 @@ Native API connections:
 * ZeptoMail, api.zeptomail.com - [Terms](https://www.zoho.com/terms.html), [Privacy](https://www.zoho.com/privacy.html)
 * SocketLabs, inject.socketlabs.com - [Terms](https://www.socketlabs.com/terms-of-use/), [Privacy](https://www.socketlabs.com/privacy-policy/)
 * SendPulse, api.sendpulse.com - [Terms](https://sendpulse.com/en/legal/terms), [Privacy](https://sendpulse.com/en/legal/pp)
-* Bird, api.bird.com - [Legal hub](https://bird.com/en/legal/)
+* Bird, api.bird.com - [Terms](https://bird.com/legal/product-specific-terms), [Privacy](https://bird.com/privacy)
 * Mailercloud, email-api.mailercloud.com - [Terms](https://www.mailercloud.com/terms-and-conditions), [Privacy](https://www.mailercloud.com/privacy-policy)
 * Sweego, api.sweego.io - [Terms of sale](https://www.sweego.io/general-terms-and-conditions-of-sale) (link unreachable for automated verification, and no privacy policy page found at time of writing - verify both directly with Sweego)
 * Emailit, api.emailit.com - [Terms](https://emailit.com/terms-of-service/) (privacy policy not found at time of writing - verify directly with Emailit)
+* Gmail, gmail.googleapis.com - used by the Gmail connection's "Sign in with Google" sign-in method (see below). [Terms](https://developers.google.com/terms), [Privacy](https://policies.google.com/privacy)
 
-SMTP connections (including the Gmail, Microsoft, Zoho, Amazon and other presets): your own SMTP server, or the preset's documented host, at the address you enter or that the preset fills in. Amazon SES and Amazon WorkMail specifically: [AWS service terms](https://aws.amazon.com/service-terms/), [AWS privacy notice](https://aws.amazon.com/privacy/).
+SMTP connections (including the Microsoft, Zoho, Amazon and other presets, and the Gmail connection's app-password sign-in method): your own SMTP server, or the preset's documented host, at the address you enter or that the preset fills in. Amazon SES and Amazon WorkMail specifically: [AWS service terms](https://aws.amazon.com/service-terms/), [AWS privacy notice](https://aws.amazon.com/privacy/).
+
+"Sign in with Google" (Gmail connection): choosing this sign-in method sends your Google account's email address and a request for permission to send mail as that account (the `gmail.send` and `openid email` scopes) to Google's OAuth consent screen, and afterward every message you send through the connection goes to the Gmail API. If VuloLabs' own one-click Google connect service is configured, the initial sign-in is brokered through that service instead of your own Google Cloud OAuth app, but your Google client credentials never reach the VuloLabs service or this site - only the resulting refresh/access tokens are stored (encrypted) on your site. [Google Terms](https://developers.google.com/terms), [Google Privacy Policy](https://policies.google.com/privacy)
 
 SMS connections: the SMS message (recipient number and text) and your credentials go to whichever gateway the connection uses.
 
 * Twilio, api.twilio.com - [Terms](https://www.twilio.com/en-us/legal/tos), [Privacy](https://www.twilio.com/en-us/legal/privacy)
-* Vonage, rest.nexmo.com - [Legal hub](https://www.vonage.com/legal/) (site blocks automated verification of the terms/privacy sub-pages - check directly)
+* Vonage, rest.nexmo.com - [Terms](https://www.vonage.com/legal/communications-apis/supplemental-terms/), [Privacy](https://www.vonage.com/legal/privacy-policy/)
 * Plivo, api.plivo.com - [Terms](https://www.plivo.com/legal/tos/), [Privacy](https://www.plivo.com/legal/privacy/)
-* Clickatell, platform.clickatell.com - [Legal hub](https://www.clickatell.com/legal/)
+* Clickatell, platform.clickatell.com - [Terms](https://clickatell.com/legal/master-terms/), [Privacy](https://clickatell.com/legal/general-terms-notices/privacy-notice/)
 
 The Diagnostics screen looks up the public DNS TXT records (SPF and DMARC) of your sender domain through your server's DNS resolver. No data about your site is sent.
 
@@ -179,7 +189,7 @@ Yes. Connect an email provider, set it as primary and send a test email. The dia
 
 ### Which email providers are supported? ###
 
-VuloMail has native API connections for SendGrid, Mailgun, Brevo, Postmark, Elastic Email, Mailjet, MailerSend, Maileroo, Mailtrap, Mandrill, Netcore, Resend, SendLayer, SparkPost, SMTP2GO, ZeptoMail, SocketLabs, SendPulse, Bird, Mailercloud, Sweego and Emailit, plus one-click SMTP presets for Gmail, Google Workspace, Outlook.com, Microsoft 365, Zoho Mail, Yahoo Mail, iCloud Mail, AOL Mail, Yandex Mail, Fastmail, Titan Email, Purelymail, Migadu, Namecheap Private Email, Rackspace Email, Amazon SES, Amazon WorkMail and Cloudflare Email Sending. Any other service can be connected through generic SMTP where its authentication requirements allow it.
+VuloMail has native API connections for SendGrid, Mailgun, Brevo, Postmark, Elastic Email, Mailjet, MailerSend, Maileroo, Mailtrap, Mandrill, Netcore, Resend, SendLayer, SparkPost, SMTP2GO, ZeptoMail, SocketLabs, SendPulse, Bird, Mailercloud, Sweego and Emailit. Gmail connects either through the Gmail API via "Sign in with Google", or over SMTP with an app password; Google Workspace, Outlook.com, Microsoft 365, Zoho Mail, Yahoo Mail, iCloud Mail, AOL Mail, Yandex Mail, Fastmail, Titan Email, Purelymail, Migadu, Namecheap Private Email, Rackspace Email, Amazon SES, Amazon WorkMail and Cloudflare Email Sending are one-click SMTP presets. Any other service can be connected through generic SMTP where its authentication requirements allow it.
 
 ### Does VuloMail work with WooCommerce and contact forms? ###
 
@@ -234,10 +244,16 @@ Data is kept by default. You can choose Delete everything before deleting the pl
 
 ## Changelog ##
 
+### 1.0.5 - 2026-12-14 ###
+* Updated  - External services disclosure wording in the readme for clarity.
+
+### 1.0.4 - 2026-12-09 ###
+* Added    - Compatibility of WordPress 7.2.
+
 ### 1.0.3 - 2026-11-30 ###
-* Added  - `vulomail_substitute_tags()` integration helper so other VuloLabs plugins fill `{tag}` placeholders the same way VuloMail's own template editor does (case-insensitive, with optional newline stripping for subject lines).
-* Added  - `vulomail_get_template_edit_url()` integration helper to link directly to a registered template in the Email Customizer.
-* Changed - Integration API version bumped to 1.1.
+* Added  - vulomail_substitute_tags() helper function to allow other VuloLabs plugins to replace {tag} placeholders in email templates, with case-insensitive matching and optional newline removal for subject lines.
+* Added  - vulomail_get_template_edit_url() helper function to generate direct links to registered email templates in the VuloMail Email Customizer.
+* Changed - Integration API version to 1.1 to support the new integration helpers.
 
 ### 1.0.2 - 2026-11-23 ###
 * Added  - Compatibility of WordPress 7.1.5.

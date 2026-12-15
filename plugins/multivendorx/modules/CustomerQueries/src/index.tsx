@@ -6,11 +6,11 @@ import { getApiLink } from '@zyra/core';
 addFilter(
 	'multivendorx_customer_api_configs',
 	'multivendorx/customer-api',
-	(configs, { appLocalizer }) => {
+	(configs, { multivendorxAppLocalizer }) => {
 		configs.push({
 			id: 'customer-queries',
 			module: 'customer-queries',
-			url: getApiLink(appLocalizer, 'customer-queries'),
+			url: getApiLink(multivendorxAppLocalizer, 'customer-queries'),
 			params: {
 				page: 1,
 				row: 1,

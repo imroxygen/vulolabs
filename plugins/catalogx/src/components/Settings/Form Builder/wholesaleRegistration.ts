@@ -5,10 +5,10 @@ import WholesaleFormPanel from './WholesaleFormPanel';
 export default {
     id: 'wholesale-registration',
     priority: 2,
-    headerTitle: __('Wholesale', 'catalogx'),
+    headerTitle: __('Wholesale', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the wholesale registration form and edit it in VuloForm.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'contact-form',
     hideSettingHeader: true,

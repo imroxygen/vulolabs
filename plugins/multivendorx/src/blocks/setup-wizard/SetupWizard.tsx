@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import { SetupWizardInput } from '@zyra/inputs';
 import { __, sprintf } from '@wordpress/i18n';
@@ -332,7 +332,7 @@ const SetupWizard: React.FC = () => {
 						{
 							key: 'commission_fixed',
 							type: 'number',
-							preText: appLocalizer.currency_symbol,
+							preText: multivendorxAppLocalizer.currency_symbol,
 							size: '8rem',
 
 							beforeElement: {
@@ -408,7 +408,7 @@ const SetupWizard: React.FC = () => {
 				},
 			],
 		},
-		...(appLocalizer.multivendor_plugin
+		...(multivendorxAppLocalizer.multivendor_plugin
 			? [
 					{
 						id: 'migration',
@@ -423,14 +423,14 @@ const SetupWizard: React.FC = () => {
 								key: 'notice',
 								type: 'notice',
 								label: '',
-								// message: appLocalizer.multivendor_plugin || 'No multivendor plugin active currently',
+								// message: multivendorxAppLocalizer.multivendor_plugin || 'No multivendor plugin active currently',
 								message: sprintf(
 									/* translators: %s: Active multivendor plugin name. */
 									__(
 										'We found an active multivendor plugin on your site <span class="admin-badge purple">%s</span>',
 										'multivendorx'
 									),
-									appLocalizer.multivendor_plugin
+									multivendorxAppLocalizer.multivendor_plugin
 								),
 								noticeType: 'info',
 								display: 'notice',
@@ -444,8 +444,8 @@ const SetupWizard: React.FC = () => {
 										"We'll copy all your data from <b>%1$s</b> into MultivendorX. Once the import is done, <b>%2$s</b> will be turned off automatically to prevent any conflicts. Make sure you're ready before you begin.",
 										'multivendorx'
 									),
-									appLocalizer.multivendor_plugin,
-									appLocalizer.multivendor_plugin
+									multivendorxAppLocalizer.multivendor_plugin,
+									multivendorxAppLocalizer.multivendor_plugin
 								),
 								noticeType: 'info',
 								display: 'notice',
@@ -481,7 +481,7 @@ const SetupWizard: React.FC = () => {
 												'<b>Keep %s active for now —</b> it must still be installed and enabled so we can read your existing data.',
 												'multivendorx'
 											),
-											appLocalizer.multivendor_plugin
+											multivendorxAppLocalizer.multivendor_plugin
 										),
 										icon: 'success',
 									},
@@ -637,7 +637,7 @@ const SetupWizard: React.FC = () => {
 					),
 					onClick: () => {
 						window.open(
-							`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`,
+							`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`,
 							'_blank'
 						);
 					},
@@ -656,7 +656,7 @@ const SetupWizard: React.FC = () => {
 							label: __('Finish', 'dc-woocommerce-multi-vendor'),
 							action: 'next',
 							color: 'green',
-							redirect: `${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=modules`,
+							redirect: `${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=modules`,
 						},
 					],
 				},

@@ -9,16 +9,16 @@ const RelatedList = ({ product, setProduct, handleChange }) => {
 	useEffect(() => {
 		const fetchProducts = async () => {
 			const response = await getApiResponse(
-				`${appLocalizer.apiUrl}/wc/v3/products`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`,
 				{
 					headers: {
-						'X-WP-Nonce': appLocalizer.nonce,
+						'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 					},
 					params: {
 						per_page: 100,
 						page: 1,
 						meta_key: 'multivendorx_store_id',
-						value: appLocalizer.store_id,
+						value: multivendorxAppLocalizer.store_id,
 					},
 				}
 			);

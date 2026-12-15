@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { useModules } from '@zyra/core';
@@ -48,7 +48,7 @@ export function ListGate({
 }: ListGateProps) {
 	const { modules } = useModules();
 
-	if (pro && !appLocalizer.khali_dabba) {
+	if (pro && !multivendorxAppLocalizer.show_placeholder) {
 		return <LockedPreview feature={feature}>{sample}</LockedPreview>;
 	}
 
@@ -74,7 +74,7 @@ export function ListGate({
 				actions={
 					<a
 						className="mvx-locked-button"
-						href={`${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=${module.id}`}
+						href={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=${module.id}`}
 					>
 						{__('Open Modules', 'dc-woocommerce-multi-vendor')}
 					</a>

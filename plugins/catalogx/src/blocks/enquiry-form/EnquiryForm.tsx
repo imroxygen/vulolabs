@@ -44,7 +44,7 @@ const DefaultEnquiryFields = ({
                     enquiryFormData.error_strings.required ??
                         __(
                             'Your enquiry could not be sent. Please try again.',
-                            'catalogx'
+                            'woocommerce-catalog-enquiry'
                         )
                 )
             )
@@ -63,7 +63,7 @@ const DefaultEnquiryFields = ({
                     htmlFor="catalogx-enquiry-name"
                     label={
                         <>
-                            {__('Name', 'catalogx')}
+                            {__('Name', 'woocommerce-catalog-enquiry')}
                             <span className="required">*</span>
                         </>
                     }
@@ -83,7 +83,7 @@ const DefaultEnquiryFields = ({
                     htmlFor="catalogx-enquiry-email"
                     label={
                         <>
-                            {__('Email', 'catalogx')}
+                            {__('Email', 'woocommerce-catalog-enquiry')}
                             <span className="required">*</span>
                         </>
                     }
@@ -112,8 +112,8 @@ const DefaultEnquiryFields = ({
                     disabled={submitting}
                 >
                     {submitting
-                        ? __('Please wait…', 'catalogx')
-                        : __('Send enquiry', 'catalogx')}
+                        ? __('Please wait…', 'woocommerce-catalog-enquiry')
+                        : __('Send enquiry', 'woocommerce-catalog-enquiry')}
                 </button>
             </p>
         </form>
@@ -157,7 +157,7 @@ const EnquiryForm = () => {
                 <button
                     type="button"
                     className="close-icon"
-                    aria-label={__('Close', 'catalogx')}
+                    aria-label={__('Close', 'woocommerce-catalog-enquiry')}
                     onClick={closePopup}
                 >
                     ×

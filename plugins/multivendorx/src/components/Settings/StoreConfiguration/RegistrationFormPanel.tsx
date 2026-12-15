@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import {
@@ -101,9 +101,9 @@ const DefaultRegistrationFields: React.FC = () => (
 						<div className="mvx-locked-actions">
 							<a
 								className="mvx-locked-button"
-								href={appLocalizer.vuloform.plugin_url}
+								href={multivendorxAppLocalizer.vuloform.plugin_url}
 							>
-								{appLocalizer.vuloform.can_activate
+								{multivendorxAppLocalizer.vuloform.can_activate
 									? __(
 											'Activate VuloForm',
 											'multivendorx'
@@ -133,23 +133,23 @@ const RegistrationFormPanel: React.FC = () => {
 		'multivendorx'
 	);
 	const { data: embed, error } = useVuloFormPreview(
-		appLocalizer.apiUrl,
-		appLocalizer.vuloform.form_id,
-		appLocalizer.vuloform.installed,
+		multivendorxAppLocalizer.apiUrl,
+		multivendorxAppLocalizer.vuloform.form_id,
+		multivendorxAppLocalizer.vuloform.installed,
 		loadErrorMessage
 	);
 
-	if ( ! appLocalizer.vuloform.installed ) {
+	if ( ! multivendorxAppLocalizer.vuloform.installed ) {
 		return <DefaultRegistrationFields />;
 	}
 
 	return (
 		<FormPreview
-			adminUrl={appLocalizer.admin_url}
-			installed={appLocalizer.vuloform.installed}
-			pluginUrl={appLocalizer.vuloform.plugin_url}
-			canActivate={appLocalizer.vuloform.can_activate}
-			formId={appLocalizer.vuloform.form_id}
+			adminUrl={multivendorxAppLocalizer.admin_url}
+			installed={multivendorxAppLocalizer.vuloform.installed}
+			pluginUrl={multivendorxAppLocalizer.vuloform.plugin_url}
+			canActivate={multivendorxAppLocalizer.vuloform.can_activate}
+			formId={multivendorxAppLocalizer.vuloform.form_id}
 			embed={embed}
 			error={error}
 			companionTitle={__('Enable VuloForm', 'dc-woocommerce-multi-vendor')}

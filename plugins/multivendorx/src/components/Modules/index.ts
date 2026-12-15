@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 export default {
 	category: true,
@@ -34,7 +34,7 @@ export default {
 			icon: 'appointments',
 			name: __('Appointments', 'dc-woocommerce-multi-vendor'),
 			desc: __('Dedicated appointment booking functionality.', 'dc-woocommerce-multi-vendor'),
-			//settingsLink: appLocalizer.site_url,
+			//settingsLink: multivendorxAppLocalizer.site_url,
 			proModule: true,
 			reqPluging: [
 				{
@@ -57,7 +57,7 @@ export default {
 				'Allow sellers to sell subscription-based products, powered by MultiVendorX. You can switch to WooCommerce Subscriptions anytime.',
 				'multivendorx'
 			),
-			//settingsLink: appLocalizer.site_url,
+			//settingsLink: multivendorxAppLocalizer.site_url,
 			proModule: true,
 			reqPluging: [
 				{
@@ -80,7 +80,7 @@ export default {
 			icon: 'accommodation',
 			name: __('Accommodation', 'dc-woocommerce-multi-vendor'),
 			desc: __('Enable customers to book overnight stays in just a few clicks.', 'dc-woocommerce-multi-vendor'),
-			//settingsLink: appLocalizer.site_url,
+			//settingsLink: multivendorxAppLocalizer.site_url,
 			proModule: true,
 			reqPluging: [
 				{
@@ -245,7 +245,7 @@ export default {
 			icon: 'shared-listing',
 			name: __('Shared Listing', 'dc-woocommerce-multi-vendor'),
 			desc: __('Allows more than one store to sell the same product with their own price and stock.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=onboarding`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=onboarding`,
 			proModule: false,
 			freeFeatures: [
 				__('Multiple stores list the same product independently', 'dc-woocommerce-multi-vendor'),
@@ -286,7 +286,7 @@ export default {
 			icon: 'store-policy',
 			name: __('Store Policy', 'dc-woocommerce-multi-vendor'),
 			desc: __('Each store publishes its own return, refund, and shipping policies.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=policies`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=policies`,
 			proModule: false,
 			freeFeatures: [
 				__('Set marketplace-wide policy defaults', 'dc-woocommerce-multi-vendor'),
@@ -313,7 +313,7 @@ export default {
 			icon: 'store-review',
 			name: __('Store Review', 'dc-woocommerce-multi-vendor'),
 			desc: __('Customers leave ratings and written reviews on store pages.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=store-reviews`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=store-reviews`,
 			proModule: false,
 			freeFeatures: [
 				__('Ratings and written reviews on store pages', 'dc-woocommerce-multi-vendor'),
@@ -354,7 +354,7 @@ export default {
 			icon: 'staff-manager',
 			name: __('Staff Manager', 'dc-woocommerce-multi-vendor'),
 			desc: __('Store owners add staff accounts with role-based access to manage orders, products, or support.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=user-permissions`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=user-permissions`,
 			proModule: true,
 			proFeatures: [
 				__('Add unlimited staff accounts per store', 'dc-woocommerce-multi-vendor'),
@@ -369,7 +369,7 @@ export default {
 			icon: 'privacy',
 			name: __('Privacy', 'dc-woocommerce-multi-vendor'),
 			desc: __('Hide sensitive store information from customers, including contact details, location, or other specified data.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=privacy`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=privacy`,
 			proModule: false,
 			freeFeatures: [
 				__('Hide contact details, location, or other store info', 'dc-woocommerce-multi-vendor'),
@@ -435,7 +435,7 @@ export default {
 			icon: 'store-shipping',
 			name: __('Store Shipping', 'dc-woocommerce-multi-vendor'),
 			desc: __('Shipping charges calculated based on distance between store address and delivery location.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=shipping`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=shipping`,
 			proModule: false,
 			freeFeatures: [
 				__('Each store sets its own shipping methods and zones', 'dc-woocommerce-multi-vendor'),
@@ -452,7 +452,7 @@ export default {
 				'multivendorx'
 			),
 			desc: __('Shipping cost determined by weight, order value, or product quantity.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=shipping`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=shipping`,
 			proModule: true,
 			reqPluging: [
 				{
@@ -473,7 +473,7 @@ export default {
 			icon: 'per-product-shipping',
 			name: __('Per Product Shipping', 'dc-woocommerce-multi-vendor'),
 			desc: __('Custom shipping charge applied to individual products.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=shipping`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=shipping`,
 			proModule: true,
 			reqPluging: [
 				{
@@ -494,7 +494,7 @@ export default {
 			icon: 'printful',
 			name: __('Printful', 'dc-woocommerce-multi-vendor'),
 			desc: __('Automated product syncing, order fulfillment, and shipping are enabled for all stores via Printful.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=printful`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=printful`,
 			proModule: true,
 			proFeatures: [
 				__('Print-on-demand fulfillment synced automatically', 'dc-woocommerce-multi-vendor'),
@@ -513,7 +513,7 @@ export default {
 			icon: 'invoice',
 			name: __('Invoice & Packing slip', 'dc-woocommerce-multi-vendor'),
 			desc: __('Generates invoices and packing slips that can be printed or emailed to customers.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=invoices`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=invoices`,
 			proModule: true,
 			proFeatures: [
 				__('Auto-generate invoices and packing slips per order', 'dc-woocommerce-multi-vendor'),
@@ -528,7 +528,7 @@ export default {
 			icon: 'live-chat',
 			name: __('Live Chat', 'dc-woocommerce-multi-vendor'),
 			desc: __('Customers send real-time messages to stores about products or orders.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=live-chat`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=live-chat`,
 			proModule: true,
 			proFeatures: [
 				__('Real-time messaging between customers and stores', 'dc-woocommerce-multi-vendor'),
@@ -583,7 +583,7 @@ export default {
 			icon: 'marketplace-refund',
 			name: __('Marketplace Refund', 'dc-woocommerce-multi-vendor'),
 			desc: __('Customers submit refund requests, and stores review and process them directly.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=refunds`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=refunds`,
 			proModule: false,
 			freeFeatures: [
 				__('Customers submit refund requests with photo evidence', 'dc-woocommerce-multi-vendor'),
@@ -611,7 +611,7 @@ export default {
 			icon: 'search-discovery',
 			name: __('Search & Discovery', 'dc-woocommerce-multi-vendor'),
 			desc: __('SEO settings for store pages and products using Rank Math or Yoast SEO.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=search-discovery`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=search-discovery`,
 			proModule: true,
 			proFeatures: [
 				__('Per-product SEO titles, meta text, and keywords', 'dc-woocommerce-multi-vendor'),
@@ -630,7 +630,7 @@ export default {
 			icon: 'intelligence',
 			name: __('Intelligence', 'dc-woocommerce-multi-vendor'),
 			desc: __('Let stores create high-converting product descriptions and images instantly using AI.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=intelligence`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=intelligence`,
 			proModule: false,
 			freeFeatures: [
 				__('Generate product titles and descriptions with AI', 'dc-woocommerce-multi-vendor'),
@@ -644,7 +644,7 @@ export default {
 			icon: 'marketplace-compliance',
 			name: __('Marketplace Compliance', 'dc-woocommerce-multi-vendor'),
 			desc: __('Ensure stores meet marketplace requirements with automated policy checks.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=compliance`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=compliance`,
 			proModule: false,
 			proFeatures: [
 				__('Verified and featured store badges build trust', 'dc-woocommerce-multi-vendor'),
@@ -673,7 +673,7 @@ export default {
 			icon: 'facilitator',
 			name: __('Facilitator', 'dc-woocommerce-multi-vendor'),
 			desc: __('Share commission on a sale between the store and another designated user. Each participant receives their assigned portion automatically.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=facilitator`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=facilitator`,
 			proModule: true,
 			proFeatures: [
 				__('Assign facilitators to share commission on a sale', 'dc-woocommerce-multi-vendor'),
@@ -688,7 +688,7 @@ export default {
 			icon: 'marketplace-fee',
 			name: __('Marketplace Fee', 'dc-woocommerce-multi-vendor'),
 			desc: __('Set and manage platform fees for each order or store to cover operational costs', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=commissions`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=commissions`,
 			proModule: true,
 			proFeatures: [
 				__('Fixed, percentage, or combined platform fee models', 'dc-woocommerce-multi-vendor'),
@@ -702,7 +702,7 @@ export default {
 			icon: 'franchises',
 			name: __('Franchises', 'dc-woocommerce-multi-vendor'),
 			desc: __('Enables franchise-style ordering with store-created orders, admin-product ordering, and automatic store assignment based on customer location.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=onboarding`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=onboarding`,
 			proModule: true,
 			proFeatures: [
 				__('Franchise-style ordering across multiple locations', 'dc-woocommerce-multi-vendor'),
@@ -718,7 +718,7 @@ export default {
 			icon: 'payment-gateway-charge',
 			name: __('Payment Gateway Charge', 'dc-woocommerce-multi-vendor'),
 			desc: __('Payment gateway fees are deducted from vendor commissions by the admin, ensuring platform costs are covered automatically.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=commissions`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=commissions`,
 			proModule: false,
 			freeFeatures: [
 				__('Decide who absorbs payment processing fees', 'dc-woocommerce-multi-vendor'),
@@ -732,7 +732,7 @@ export default {
 			icon: 'product-advertising',
 			name: __('Product Advertising', 'dc-woocommerce-multi-vendor'),
 			desc: __('Paid promotion for products within the marketplace, boosting visibility.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=product-advertising`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=product-advertising`,
 			proModule: true,
 			proFeatures: [
 				__('Paid promotional slots to boost product visibility', 'dc-woocommerce-multi-vendor'),
@@ -747,7 +747,7 @@ export default {
 			icon: 'wholesale',
 			name: __('Wholesale', 'dc-woocommerce-multi-vendor'),
 			desc: __('Stores set wholesale prices and bulk purchase rules for selected customer groups.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=wholesale`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=wholesale`,
 			proModule: true,
 			proFeatures: [
 				__('Separate wholesale pricing for approved buyers', 'dc-woocommerce-multi-vendor'),
@@ -762,7 +762,7 @@ export default {
 			icon: 'store-inventory',
 			name: __('Store Inventory', 'dc-woocommerce-multi-vendor'),
 			desc: __('Manages stock levels, sends low-stock alerts, and maintains a waitlist for out-of-stock products.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=store-inventory`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=store-inventory`,
 			proModule: true,
 			proFeatures: [
 				__('Low-stock and out-of-stock alerts per product', 'dc-woocommerce-multi-vendor'),
@@ -777,7 +777,7 @@ export default {
 			icon: 'min-max',
 			name: __('Min Max', 'dc-woocommerce-multi-vendor'),
 			desc: __('Defines the minimum or maximum number of items a customer can purchase in a single order.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=min-max`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=min-max`,
 			proModule: false,
 			freeFeatures: [
 				__('Set minimum and maximum order quantities', 'dc-woocommerce-multi-vendor'),
@@ -912,7 +912,7 @@ export default {
 			icon: 'wp-affiliate',
 			name: __('WP Affiliate', 'dc-woocommerce-multi-vendor'),
 			desc: __('Affiliate program that tracks referrals and commissions for marketplace products.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=affiliate`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=affiliate`,
 			proModule: true,
 			reqPluging: [
 				{
@@ -966,7 +966,7 @@ export default {
 			icon: 'geo-location',
 			name: __('Geo Location', 'dc-woocommerce-multi-vendor'),
 			desc: __('Lets stores pinpoint their location on an interactive map, making it easy for customers to discover nearby stores and shop locally.', 'dc-woocommerce-multi-vendor'),
-			settingsLink: `${appLocalizer.admin_dashboard_url}#&tab=settings&subtab=geolocation`,
+			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=geolocation`,
 			proModule: false,
 			freeFeatures: [
 				__('Store locations shown on an interactive map', 'dc-woocommerce-multi-vendor'),

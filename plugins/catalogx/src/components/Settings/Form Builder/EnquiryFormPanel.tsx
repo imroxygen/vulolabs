@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
@@ -9,18 +9,18 @@ import '../../Popup/locked-preview.scss';
 
 const DefaultEnquiryFields: React.FC = () => (
 	<CardComponent
-		title={__('Enquiry form', 'catalogx')}
+		title={__('Enquiry form', 'woocommerce-catalog-enquiry')}
 		titleIcon="form"
 		desc={__(
 			'Name and email are collected by default on every "Send an enquiry" form.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		)}
 	>
 		<FormGroupWrapperComponent>
-			<FormGroupComponent row label={__('Name', 'catalogx')}>
+			<FormGroupComponent row label={__('Name', 'woocommerce-catalog-enquiry')}>
 				<TextInput value="" disabled onChange={() => {}} />
 			</FormGroupComponent>
-			<FormGroupComponent row label={__('Email', 'catalogx')}>
+			<FormGroupComponent row label={__('Email', 'woocommerce-catalog-enquiry')}>
 				<TextInput value="" disabled onChange={() => {}} />
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
@@ -33,15 +33,15 @@ const DefaultEnquiryFields: React.FC = () => (
 				{...({ inert: '' } as Record<string, unknown>)}
 			>
 				<FormGroupWrapperComponent>
-					<FormGroupComponent row label={__('Quantity', 'catalogx')}>
+					<FormGroupComponent row label={__('Quantity', 'woocommerce-catalog-enquiry')}>
 						<TextInput value="" disabled onChange={() => {}} />
 					</FormGroupComponent>
-					<FormGroupComponent row label={__('Budget', 'catalogx')}>
+					<FormGroupComponent row label={__('Budget', 'woocommerce-catalog-enquiry')}>
 						<TextInput value="" disabled onChange={() => {}} />
 					</FormGroupComponent>
 					<FormGroupComponent
 						row
-						label={__('Spec sheet upload', 'catalogx')}
+						label={__('Spec sheet upload', 'woocommerce-catalog-enquiry')}
 					>
 						<TextInput value="" disabled onChange={() => {}} />
 					</FormGroupComponent>
@@ -54,22 +54,22 @@ const DefaultEnquiryFields: React.FC = () => (
 						<i className="adminfont-form" />
 					</span>
 					<h2>
-						{__('Turn browsers into buyers', 'catalogx')}
+						{__('Turn browsers into buyers', 'woocommerce-catalog-enquiry')}
 					</h2>
 					<p>
 						{__(
 							'A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 					<div className="cx-locked-actions">
 						<a
 							className="cx-locked-button"
-							href={appLocalizer.vuloform_enquiry.plugin_url}
+							href={catalogxAppLocalizer.vuloform_enquiry.plugin_url}
 						>
-							{appLocalizer.vuloform_enquiry.can_activate
-								? __('Activate VuloForm', 'catalogx')
-								: __('Install VuloForm for free', 'catalogx')}
+							{catalogxAppLocalizer.vuloform_enquiry.can_activate
+								? __('Activate VuloForm', 'woocommerce-catalog-enquiry')
+								: __('Install VuloForm for free', 'woocommerce-catalog-enquiry')}
 						</a>
 						<a
 							className="cx-locked-link"
@@ -77,7 +77,7 @@ const DefaultEnquiryFields: React.FC = () => (
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{__('See what it adds', 'catalogx')}
+							{__('See what it adds', 'woocommerce-catalog-enquiry')}
 						</a>
 					</div>
 				</div>
@@ -87,25 +87,25 @@ const DefaultEnquiryFields: React.FC = () => (
 );
 
 const EnquiryFormPanel: React.FC = () => {
-	const loadErrorMessage = __('The form could not be loaded.', 'catalogx');
+	const loadErrorMessage = __('The form could not be loaded.', 'woocommerce-catalog-enquiry');
 	const { data: embed, error } = useVuloFormPreview(
-		appLocalizer.apiUrl,
-		appLocalizer.vuloform_enquiry.form_id,
-		appLocalizer.vuloform_enquiry.installed,
+		catalogxAppLocalizer.apiUrl,
+		catalogxAppLocalizer.vuloform_enquiry.form_id,
+		catalogxAppLocalizer.vuloform_enquiry.installed,
 		loadErrorMessage
 	);
 
-	if (!appLocalizer.vuloform_enquiry.installed) {
+	if (!catalogxAppLocalizer.vuloform_enquiry.installed) {
 		return <DefaultEnquiryFields />;
 	}
 
 	return (
 		<FormPreview
-			adminUrl={appLocalizer.url}
-			installed={appLocalizer.vuloform_enquiry.installed}
-			pluginUrl={appLocalizer.vuloform_enquiry.plugin_url}
-			canActivate={appLocalizer.vuloform_enquiry.can_activate}
-			formId={appLocalizer.vuloform_enquiry.form_id}
+			adminUrl={catalogxAppLocalizer.url}
+			installed={catalogxAppLocalizer.vuloform_enquiry.installed}
+			pluginUrl={catalogxAppLocalizer.vuloform_enquiry.plugin_url}
+			canActivate={catalogxAppLocalizer.vuloform_enquiry.can_activate}
+			formId={catalogxAppLocalizer.vuloform_enquiry.form_id}
 			embed={embed}
 			error={error}
 			{...vuloFormPreviewLabels()}

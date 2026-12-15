@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import StripeEmbeddedOnboarding from './StripeEmbeddedOnboarding';
@@ -29,7 +29,7 @@ interface StorePaymentConfig {
 }
 
 const storePayment: StorePaymentConfig =
-	(appLocalizer.store_payment_settings as StorePaymentConfig) || {};
+	(multivendorxAppLocalizer.store_payment_settings as StorePaymentConfig) || {};
 
 const filteredStorePayment = Object.fromEntries(
 	Object.entries(storePayment).filter(
@@ -100,7 +100,7 @@ export default {
 		'multivendorx'
 	),
 	headerIcon: 'wallet-open',
-	submitUrl: `stores/${appLocalizer.store_id}`,
+	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,
 	modal: [
 		{
 			key: 'payment_methods',

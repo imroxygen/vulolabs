@@ -3,61 +3,61 @@ import { __ } from '@wordpress/i18n';
 export default {
     id: 'customer-messages',
     priority: 2,
-    headerTitle: __('Customer Messages', 'notifima'),
-    headerDescription: __('Control how the subscription form and customer messages appear throughout your store.', 'notifima'),
+    headerTitle: __('Customer Messages', 'woocommerce-product-stock-alert'),
+    headerDescription: __('Control how the subscription form and customer messages appear throughout your store.', 'woocommerce-product-stock-alert'),
     headerIcon: 'person',
     submitUrl: 'settings',
     modal: [
         {
             key: 'alert_success',
             type: 'textarea',
-            label: __('Successful form submission', 'notifima'),
+            label: __('Successful form submission', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the message displayed after a customer successfully subscribes to stock notifications.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             desc: __(
                 'Use <code>%product_title%</code> to display the product name and <code>%customer_email%</code> to display the subscriber\'s email address.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'alert_email_exist',
             type: 'textarea',
-            label: __('Repeated subscription alert', 'notifima'),
+            label: __('Repeated subscription alert', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the message displayed when a customer attempts to subscribe to a product they have already subscribed to.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             desc: __(
                 'Use <code>%product_title%</code> to display the product name and <code>%customer_email%</code> to display the subscriber\'s email address.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'valid_email',
             type: 'textarea',
-            label: __('Email validation error', 'notifima'),
+            label: __('Email validation error', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the message displayed when a customer enters an invalid email address.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             desc: __(
                 'This message is shown when the entered email address is missing or does not have a valid format.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'alert_unsubscribe_message',
             type: 'textarea',
-            label: __('Unsubscribe confirmation', 'notifima'),
+            label: __('Unsubscribe confirmation', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the confirmation message displayed after a customer successfully unsubscribes.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             desc: __(
                 'This message is shown once the unsubscribe request has been completed successfully.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {

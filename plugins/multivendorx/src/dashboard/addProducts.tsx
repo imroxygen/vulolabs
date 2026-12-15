@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -47,8 +47,8 @@ const AddProduct = () => {
 		}
 
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products/${productId}`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${productId}`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			})
 			.then(function (res) {
 				const images = res.data.images || [];
@@ -71,8 +71,8 @@ const AddProduct = () => {
 		if (modules.includes('wpml')) {
 			axios({
 				method: 'GET',
-				url: getApiLink(appLocalizer, 'wpml'),
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				url: getApiLink(multivendorxAppLocalizer, 'wpml'),
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { product_id: productId },
 			})
 				.then((response) => {
@@ -111,13 +111,13 @@ const AddProduct = () => {
 
 		const payload = {
 			...product,
-			status: product.status ? product.status : appLocalizer.current_user?.allcaps?.publish_products ? 'publish' : 'draft',
+			status: product.status ? product.status : multivendorxAppLocalizer.current_user?.allcaps?.publish_products ? 'publish' : 'draft',
 			images: imagePayload,
 			meta_data: [
 				...(product.meta_data || []),
 				{
 					key: 'multivendorx_store_id',
-					value: appLocalizer.store_id,
+					value: multivendorxAppLocalizer.store_id,
 				},
 				{
 					key: 'multivendorx_shipping_policy',
@@ -152,9 +152,9 @@ const AddProduct = () => {
 
 			axios
 				.post(
-					`${appLocalizer.apiUrl}/wc/v3/products/${productId}`,
+					`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${productId}`,
 					productData,
-					{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+					{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 				)
 				.then(() => {
 					window.location.reload();
@@ -212,8 +212,8 @@ const AddProduct = () => {
 		// CASE 2: Translation does not exist → create or fetch translation
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, 'wpml'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'wpml'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				product_id: productId,
 				lang: lang.code,
@@ -234,10 +234,10 @@ const AddProduct = () => {
 	const totalCount = checklistValues.length;
 
 	const productFields =
-		appLocalizer.admin_settings?.['product-preferences']
+		multivendorxAppLocalizer.admin_settings?.['product-preferences']
 			?.products_fields || [];
 	const typeFields =
-		appLocalizer.admin_settings?.['product-preferences']
+		multivendorxAppLocalizer.admin_settings?.['product-preferences']
 			?.type_options || [];
 
 	const rejectNote =
@@ -551,8 +551,8 @@ const AddProduct = () => {
 										<div className="settings-input-content">
 											<TextAreaInput
 												name="short_description"
-												value={appLocalizer.tinymceApiKey ? product.short_description : htmlToText(product.short_description)}
-												tinymceApiKey={appLocalizer.tinymceApiKey}
+												value={multivendorxAppLocalizer.tinymceApiKey ? product.short_description : htmlToText(product.short_description)}
+												tinymceApiKey={multivendorxAppLocalizer.tinymceApiKey}
 												onChange={(value) =>
 													handleChange(
 														'short_description',
@@ -589,8 +589,8 @@ const AddProduct = () => {
 										<div className="settings-input-content">
 											<TextAreaInput
 												name="description"
-												value={appLocalizer.tinymceApiKey ? product.description : htmlToText(product.description)}
-												tinymceApiKey={appLocalizer.tinymceApiKey}
+												value={multivendorxAppLocalizer.tinymceApiKey ? product.description : htmlToText(product.description)}
+												tinymceApiKey={multivendorxAppLocalizer.tinymceApiKey}
 												onChange={(value) =>
 													handleChange(
 														'description',
@@ -733,7 +733,7 @@ const AddProduct = () => {
 										<FormGroupComponent
 											row
 											label={__(
-												`Cost of goods ${appLocalizer.currency_symbol}`,
+												`Cost of goods ${multivendorxAppLocalizer.currency_symbol}`,
 												'multivendorx'
 											)}
 										>

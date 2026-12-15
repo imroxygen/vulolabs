@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -183,9 +183,9 @@ const Transactions: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, endpoint), {
+			.get(getApiLink(multivendorxAppLocalizer, endpoint), {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: buildQueryParams(query),
 			})
@@ -251,8 +251,8 @@ const Transactions: React.FC = () => {
 		}
 
 		axios
-			.get(getApiLink(appLocalizer, endpoint), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, endpoint), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { ids: selectedIds },
 			})
 			.then((response) => {
@@ -271,8 +271,8 @@ const Transactions: React.FC = () => {
 	const downloadTransactionCSVByQuery = (query: QueryProps) => {
 		// Call the API
 		axios
-			.get(getApiLink(appLocalizer, endpoint), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, endpoint), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: buildQueryParams(query, false),
 			})
 			.then((response) => {
@@ -293,7 +293,7 @@ const Transactions: React.FC = () => {
 		includePagination: boolean = true
 	) => {
 		const params = {
-			store_id: appLocalizer.store_id,
+			store_id: multivendorxAppLocalizer.store_id,
 			status: query.categoryFilter === 'all' ? '' : query.categoryFilter,
 			search_value: query.searchValue,
 			order_by: query.orderby,
@@ -347,13 +347,13 @@ const Transactions: React.FC = () => {
 				categoryCounts={categoryCounts}
 				bulkActions={[]}
 				onSelectCsvDownloadApply={downloadTransactionCSV}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 

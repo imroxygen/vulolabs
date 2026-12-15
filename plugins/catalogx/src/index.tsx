@@ -1,11 +1,11 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import { createRoot } from '@wordpress/element';
 import { BrowserRouter } from 'react-router-dom';
 import App from './app';
 import DeactivationPopup from './components/DeactivationPopup/DeactivationPopup';
 import { configureZyra, initializeModules } from '@zyra/core';
 
-configureZyra(appLocalizer);
+configureZyra(catalogxAppLocalizer);
 initializeModules('catalogx', 'free', 'modules');
 
 /**

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, JSX } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { SettingProvider, useSetting } from '../../../contexts/SettingContext';
@@ -112,23 +112,23 @@ const StoreStatus: React.FC = () => {
 		if (settingName !== currentTab) {
 			setSetting(
 				currentTab,
-				appLocalizer.admin_settings[currentTab] || {}
+				multivendorxAppLocalizer.admin_settings[currentTab] || {}
 			);
 		}
 
 		useEffect(() => {
 			if (settingName === currentTab) {
-				appLocalizer.admin_settings[settingName] = setting;
+				multivendorxAppLocalizer.admin_settings[settingName] = setting;
 			}
 		}, [setting, settingName, currentTab]);
 
 		return settingName === currentTab ? (
 			<InputRenderer
 				settings={settingModal}
-				proSetting={appLocalizer.pro_settings_list}
+				proSetting={multivendorxAppLocalizer.pro_settings_list}
 				setting={setting}
 				updateSetting={updateSetting}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				modules={modules}
 			/>
 		) : (
@@ -145,7 +145,7 @@ const StoreStatus: React.FC = () => {
 				prepareUrl={(tabid: string) =>
 					`?page=multivendorx#&tab=settings&subtab=store-status&tabId=${tabid}`
 				}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				settingName="Settings"
 				Link={Link}
 				menuIcon={true}

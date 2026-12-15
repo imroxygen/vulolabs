@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useRef } from 'react';
 import { ExpandablePanelInput } from '@zyra/inputs';
 import { __ } from '@wordpress/i18n';
@@ -183,7 +183,7 @@ const SetupWizard: React.FC = () => {
 					desc: __('Click to configure', 'dc-woocommerce-multi-vendor'),
 					onClick: () => {
 						window.open(
-							`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
+							`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
 						);
 					},
 				},
@@ -195,7 +195,7 @@ const SetupWizard: React.FC = () => {
 					desc: __('Click to configure', 'dc-woocommerce-multi-vendor'),
 					onClick: () => {
 						window.open(
-							`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
+							`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
 						);
 					},
 				},
@@ -207,7 +207,7 @@ const SetupWizard: React.FC = () => {
 					desc: __('Click to configure', 'dc-woocommerce-multi-vendor'),
 					onClick: () => {
 						window.open(
-							`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
+							`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
 						);
 					},
 				},
@@ -219,7 +219,7 @@ const SetupWizard: React.FC = () => {
 					desc: __('Click to configure', 'dc-woocommerce-multi-vendor'),
 					onClick: () => {
 						window.open(
-							`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
+							`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`
 						);
 					},
 				},
@@ -376,7 +376,7 @@ const SetupWizard: React.FC = () => {
 						{
 							label: __('Finish', 'dc-woocommerce-multi-vendor'),
 							action: 'next',
-							redirect: `${appLocalizer.dashboard_slug}/dashboard/`,
+							redirect: `${multivendorxAppLocalizer.dashboard_slug}/dashboard/`,
 						},
 					],
 				},
@@ -405,7 +405,7 @@ const SetupWizard: React.FC = () => {
 				key={inputField.key}
 				name={inputField.key}
 				apilink={String(inputField.apiLink)}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				methods={methods}
 				value={value}
 				onChange={(data) => {

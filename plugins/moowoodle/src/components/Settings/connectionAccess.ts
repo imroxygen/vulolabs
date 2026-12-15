@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import { __, sprintf } from '@wordpress/i18n';
 
 export default {
@@ -60,7 +60,7 @@ export default {
 					'Enter Moodle access token. You can generate the access token from <a href="%s" target="_blank" rel="noreferrer">here</a>. <br>Navigation: Dashboard → Site administration → Server → Manage tokens.',
 					'moowoodle'
 				),
-				appLocalizer.moodle_site_url + 'admin/webservice/tokens.php'
+				moowoodleAppLocalizer.moodle_site_url + 'admin/webservice/tokens.php'
 			),
 		},
 		{
@@ -180,7 +180,7 @@ export default {
 					'Generate a unique SSO secret key (must be at least 8 characters) and copy it. Then, go to your Moodle site and paste the copied SSO key <a href="%s" target="_blank" rel="noreferrer">there</a>.',
 					'moowoodle'
 				),
-				appLocalizer.moodle_site_url +
+				moowoodleAppLocalizer.moodle_site_url +
 					'admin/settings.php?section=authsettingmoowoodle'
 			),
 			size: '50%',

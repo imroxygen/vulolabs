@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 
@@ -22,8 +22,8 @@ interface AppPassword {
 	last_used: string | null;
 }
 
-const coreApiUrl = (path: string) => `${appLocalizer.apiUrl}/wp/v2${path}`;
-const coreHeaders = () => ({ headers: { 'X-WP-Nonce': appLocalizer.nonce } });
+const coreApiUrl = (path: string) => `${multivendorxAppLocalizer.apiUrl}/wp/v2${path}`;
+const coreHeaders = () => ({ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } });
 const noop = () => {};
 
 const notify = (
@@ -32,10 +32,10 @@ const notify = (
 	message: string
 ) => NoticeManager.add({ title, message, type, position: 'float' });
 
-// appLocalizer.current_user is a serialized WP_User - the login name lives
+// multivendorxAppLocalizer.current_user is a serialized WP_User - the login name lives
 // under `.data`, not at the top level the TS type declares.
 const getCurrentUsername = () => {
-	const currentUser = appLocalizer.current_user as unknown as {
+	const currentUser = multivendorxAppLocalizer.current_user as unknown as {
 		data?: { user_login?: string };
 		user_login?: string;
 		display_name?: string;

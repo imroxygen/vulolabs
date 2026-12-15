@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -80,8 +80,8 @@ const EditStore = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${editId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${editId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {
@@ -102,15 +102,15 @@ const EditStore = () => {
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `stores/${editId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${editId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => {
 			const data = res.data || {};
 			setData(data);
 		});
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					per_page: 1,
 					meta_key: 'multivendorx_store_id',
@@ -124,8 +124,8 @@ const EditStore = () => {
 				console.error(err);
 			});
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					per_page: 1,
 					meta_key: 'multivendorx_store_id',
@@ -187,8 +187,8 @@ const EditStore = () => {
 
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${editId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${editId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: payload,
 		}).then((res) => {
 			if (res.data.success) {
@@ -554,7 +554,7 @@ const EditStore = () => {
 			value: productCount.toLocaleString(),
 			label: _n('Product', 'Products', productCount, 'dc-woocommerce-multi-vendor'),
 			href: data?.id
-				? `${appLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${data.id}`
+				? `${multivendorxAppLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${data.id}`
 				: undefined,
 		},
 		{
@@ -622,7 +622,7 @@ const EditStore = () => {
 		data.status != 'pending' && {
 			title: __('Products', 'dc-woocommerce-multi-vendor'),
 			icon: 'single-product',
-			link: `${appLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${data.id}`,
+			link: `${multivendorxAppLocalizer.admin_url}edit.php?post_type=product&multivendorx_store_id=${data.id}`,
 		},
 		data.status != 'pending' && {
 			title: __('Orders', 'dc-woocommerce-multi-vendor'),
@@ -647,7 +647,7 @@ const EditStore = () => {
 				currentSetting={currentTab}
 				getForm={getForm}
 				prepareUrl={prepareUrl}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				className="without-border mvx-store-page"
 				settingTitleSection={
 					<>
@@ -759,11 +759,11 @@ const EditStore = () => {
 													aria-hidden="true"
 												/>
 												<a
-													href={`${appLocalizer.store_page_url}${data.slug}`}
+													href={`${multivendorxAppLocalizer.store_page_url}${data.slug}`}
 													target="_blank"
 													rel="noopener noreferrer"
 												>
-													{`${appLocalizer.store_page_url}${data.slug}`.replace(
+													{`${multivendorxAppLocalizer.store_page_url}${data.slug}`.replace(
 														/^https?:\/\//,
 														''
 													)}
@@ -857,7 +857,7 @@ const EditStore = () => {
 											data?.slug && (
 												<a
 													className="admin-btn btn-purple"
-													href={`${appLocalizer.store_page_url}${data.slug}`}
+													href={`${multivendorxAppLocalizer.store_page_url}${data.slug}`}
 													target="_blank"
 													rel="noopener noreferrer"
 												>
@@ -1031,7 +1031,7 @@ const EditStore = () => {
 								<SelectInput
 									name="new_owner"
 									value={selectedOwner?.value}
-									options={appLocalizer.store_owners}
+									options={multivendorxAppLocalizer.store_owners}
 									onChange={(val) => {
 										if (val) {
 											setSelectedOwner(val);

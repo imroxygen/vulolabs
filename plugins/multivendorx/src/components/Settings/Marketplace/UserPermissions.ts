@@ -1,8 +1,8 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
-const columns = appLocalizer?.custom_roles
-	? Object.entries(appLocalizer.custom_roles).map(([key, value]) => ({
+const columns = multivendorxAppLocalizer?.custom_roles
+	? Object.entries(multivendorxAppLocalizer.custom_roles).map(([key, value]) => ({
 			key,
 			label: value,
 			type: 'checkbox',
@@ -26,7 +26,7 @@ export default {
 			type: 'multi-checkbox-table',
 			classes: 'full-width',
 			columns: columns,
-			rows: appLocalizer?.capabilities || {},
+			rows: multivendorxAppLocalizer?.capabilities || {},
 		},
 	],
 };

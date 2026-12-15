@@ -15,340 +15,340 @@ interface Section {
 }
 const sections: Section[] = [
 	{
-		title: __('Core features', 'catalogx'),
+		title: __('Core features', 'woocommerce-catalog-enquiry'),
 		features: [
 			{
-				name: __('Enquiry management', 'catalogx'),
+				name: __('Enquiry management', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Catalog mode', 'catalogx'),
+				name: __('Catalog mode', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Quotation management', 'catalogx'),
+				name: __('Quotation management', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Wholesale pricing', 'catalogx'),
+				name: __('Wholesale pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Dynamic pricing', 'catalogx'),
+				name: __('Dynamic pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Live page builder', 'catalogx'),
+				name: __('Live page builder', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Form builder', 'catalogx'),
+				name: __('Form builder', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 		],
 	},
 	{
-		title: __('Blocks & shortcodes', 'catalogx'),
+		title: __('Blocks & shortcodes', 'woocommerce-catalog-enquiry'),
 		features: [
 			{
-				name: __('Enquiry button', 'catalogx'),
+				name: __('Enquiry button', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Quote button', 'catalogx'),
+				name: __('Quote button', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Enquiry cart', 'catalogx'),
+				name: __('Enquiry cart', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Quote cart', 'catalogx'),
+				name: __('Quote cart', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Multi enquiry button', 'catalogx'),
+				name: __('Multi enquiry button', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Wholesale pricing block', 'catalogx'),
+				name: __('Wholesale pricing block', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Dynamic pricing block', 'catalogx'),
+				name: __('Dynamic pricing block', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Live page builder', 'catalogx'),
+				name: __('Live page builder', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Form builder', 'catalogx'),
+				name: __('Form builder', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 		],
 	},
 	{
-		title: __('Enquiry features', 'catalogx'),
+		title: __('Enquiry features', 'woocommerce-catalog-enquiry'),
 		features: [
 			{
-				name: __('Flexible enquiry form display', 'catalogx'),
+				name: __('Flexible enquiry form display', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Product links in enquiry emails', 'catalogx'),
+				name: __('Product links in enquiry emails', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('WPML compatibility', 'catalogx'),
+				name: __('WPML compatibility', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Custom enquiry form position', 'catalogx'),
+				name: __('Custom enquiry form position', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Multi enquiry support', 'catalogx'),
+				name: __('Multi enquiry support', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Enquiry cart', 'catalogx'),
+				name: __('Enquiry cart', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Enquiry email templates', 'catalogx'),
+				name: __('Enquiry email templates', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Form builder', 'catalogx'),
+				name: __('Form builder', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Enquiry management dashboard', 'catalogx'),
+				name: __('Enquiry management dashboard', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Combined selling and enquiry mode', 'catalogx'),
+				name: __('Combined selling and enquiry mode', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 		],
 	},
 	{
-		title: __('Quotation features', 'catalogx'),
+		title: __('Quotation features', 'woocommerce-catalog-enquiry'),
 		features: [
 			{
-				name: __('Add to quote button', 'catalogx'),
+				name: __('Add to quote button', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Variable product support', 'catalogx'),
+				name: __('Variable product support', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Universal quote access', 'catalogx'),
+				name: __('Universal quote access', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Cart to quote conversion', 'catalogx'),
+				name: __('Cart to quote conversion', 'woocommerce-catalog-enquiry'),
 				free: true,
 				pro: true,
 			},
 			{
-				name: __('Customizable quote button', 'catalogx'),
+				name: __('Customizable quote button', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('PDF quote viewing', 'catalogx'),
+				name: __('PDF quote viewing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Custom thank you page', 'catalogx'),
+				name: __('Custom thank you page', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Custom quote creation', 'catalogx'),
+				name: __('Custom quote creation', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Quote acceptance and rejection', 'catalogx'),
+				name: __('Quote acceptance and rejection', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Admin quote notifications', 'catalogx'),
+				name: __('Admin quote notifications', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('User quote management', 'catalogx'),
+				name: __('User quote management', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Quote expiration', 'catalogx'),
+				name: __('Quote expiration', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 		],
 	},
 	{
-		title: __('Wholesale pricing', 'catalogx'),
+		title: __('Wholesale pricing', 'woocommerce-catalog-enquiry'),
 		features: [
 			{
-				name: __('Wholesale customer role', 'catalogx'),
+				name: __('Wholesale customer role', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Show or hide retail prices', 'catalogx'),
+				name: __('Show or hide retail prices', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Wholesale pricing fields', 'catalogx'),
+				name: __('Wholesale pricing fields', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Coupon restrictions for wholesalers', 'catalogx'),
+				name: __('Coupon restrictions for wholesalers', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Hide products without wholesale pricing', 'catalogx'),
+				name: __('Hide products without wholesale pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Global wholesale pricing', 'catalogx'),
+				name: __('Global wholesale pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Minimum cart quantity', 'catalogx'),
+				name: __('Minimum cart quantity', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Per-product minimum quantity', 'catalogx'),
+				name: __('Per-product minimum quantity', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Wholesale order form', 'catalogx'),
+				name: __('Wholesale order form', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Percentage discounts', 'catalogx'),
+				name: __('Percentage discounts', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Fixed amount discounts', 'catalogx'),
+				name: __('Fixed amount discounts', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Per-user wholesale pricing', 'catalogx'),
+				name: __('Per-user wholesale pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 		],
 	},
 	{
-		title: __('Dynamic pricing', 'catalogx'),
+		title: __('Dynamic pricing', 'woocommerce-catalog-enquiry'),
 		features: [
 			{
-				name: __('Role-based pricing rules', 'catalogx'),
+				name: __('Role-based pricing rules', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Customer-specific pricing', 'catalogx'),
+				name: __('Customer-specific pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Fixed pricing adjustments', 'catalogx'),
+				name: __('Fixed pricing adjustments', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Discounts and markups', 'catalogx'),
+				name: __('Discounts and markups', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Bulk pricing adjustments', 'catalogx'),
+				name: __('Bulk pricing adjustments', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Quantity-based pricing', 'catalogx'),
+				name: __('Quantity-based pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Replace product prices with markups', 'catalogx'),
+				name: __('Replace product prices with markups', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Custom user roles', 'catalogx'),
+				name: __('Custom user roles', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Drag-and-drop rule priority', 'catalogx'),
+				name: __('Drag-and-drop rule priority', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Product-level pricing rules', 'catalogx'),
+				name: __('Product-level pricing rules', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Multi-tier pricing', 'catalogx'),
+				name: __('Multi-tier pricing', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
 			{
-				name: __('Category-based pricing rules', 'catalogx'),
+				name: __('Category-based pricing rules', 'woocommerce-catalog-enquiry'),
 				free: false,
 				pro: true,
 			},
@@ -381,14 +381,14 @@ const Cell: React.FC<{ value: boolean | string; pro?: boolean }> = ({
 		<span className={`cx-fvp-yes${pro ? ' is-pro' : ''}`}>
 			<i className="adminfont-check" aria-hidden="true" />
 			<span className="screen-reader-text">
-				{__('Included', 'catalogx')}
+				{__('Included', 'woocommerce-catalog-enquiry')}
 			</span>
 		</span>
 	) : (
 		<span className="cx-fvp-no">
 			<span aria-hidden="true">—</span>
 			<span className="screen-reader-text">
-				{__('Not included', 'catalogx')}
+				{__('Not included', 'woocommerce-catalog-enquiry')}
 			</span>
 		</span>
 	);
@@ -409,7 +409,7 @@ const FreeVsProTab: React.FC = () => {
 			onClick={() => setOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true" />
-			{__('Upgrade to Pro', 'catalogx')}
+			{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
 		</button>
 	);
 
@@ -419,18 +419,18 @@ const FreeVsProTab: React.FC = () => {
 				<div className="cx-fvp-hero-text">
 					<span className="cx-fvp-pill">
 						<i className="adminfont-pro-tag" aria-hidden="true" />
-						{__('CatalogX Pro', 'catalogx')}
+						{__('CatalogX Pro', 'woocommerce-catalog-enquiry')}
 					</span>
 					<h2>
 						{__(
 							'Everything in Free, plus quotations, wholesale selling and pricing rules',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</h2>
 					<p>
 						{__(
 							'Keep every product, enquiry and setting you have today. Pro adds an enquiry inbox, professional quotes and B2B selling on top.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 					<div className="cx-fvp-hero-actions">
@@ -439,7 +439,7 @@ const FreeVsProTab: React.FC = () => {
 							<span className="cx-fvp-price">
 								{sprintf(
 									/* translators: %s: lowest Pro license price, e.g. $129. */
-									__('Plans from %s', 'catalogx'),
+									__('Plans from %s', 'woocommerce-catalog-enquiry'),
 									lowestPrice
 								)}
 							</span>
@@ -447,16 +447,16 @@ const FreeVsProTab: React.FC = () => {
 					</div>
 					<p className="cx-fvp-guarantee">
 						<i className="adminfont-security" aria-hidden="true" />
-						{__('15-day money-back guarantee', 'catalogx')}
+						{__('15-day money-back guarantee', 'woocommerce-catalog-enquiry')}
 					</p>
 				</div>
 				<dl className="cx-fvp-stats">
 					<div>
-						<dt>{__('Included in Free', 'catalogx')}</dt>
+						<dt>{__('Included in Free', 'woocommerce-catalog-enquiry')}</dt>
 						<dd>{freeCount}</dd>
 					</div>
 					<div className="is-pro">
-						<dt>{__('More with Pro', 'catalogx')}</dt>
+						<dt>{__('More with Pro', 'woocommerce-catalog-enquiry')}</dt>
 						<dd>+{proOnlyCount}</dd>
 					</div>
 				</dl>
@@ -468,12 +468,12 @@ const FreeVsProTab: React.FC = () => {
 			>
 				<header className="cx-fvp-compare-head">
 					<h3 id="cx-fvp-compare-title">
-						{__('Compare feature by feature', 'catalogx')}
+						{__('Compare feature by feature', 'woocommerce-catalog-enquiry')}
 					</h3>
 					<p>
 						{__(
 							'Pro includes every Free feature. Rows marked Pro only are what you unlock.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 				</header>
@@ -482,12 +482,12 @@ const FreeVsProTab: React.FC = () => {
 						<tr>
 							<th scope="col">
 								<span className="screen-reader-text">
-									{__('Feature', 'catalogx')}
+									{__('Feature', 'woocommerce-catalog-enquiry')}
 								</span>
 							</th>
-							<th scope="col">{__('Free', 'catalogx')}</th>
+							<th scope="col">{__('Free', 'woocommerce-catalog-enquiry')}</th>
 							<th scope="col" className="is-pro">
-								{__('Pro', 'catalogx')}
+								{__('Pro', 'woocommerce-catalog-enquiry')}
 							</th>
 						</tr>
 					</thead>
@@ -507,7 +507,7 @@ const FreeVsProTab: React.FC = () => {
 													/* translators: %d: number of features only in Pro. */
 													__(
 														'+%d with Pro',
-														'catalogx'
+														'woocommerce-catalog-enquiry'
 													),
 													added
 												)}
@@ -529,7 +529,7 @@ const FreeVsProTab: React.FC = () => {
 												<span className="cx-fvp-tag">
 													{__(
 														'Pro only',
-														'catalogx'
+														'woocommerce-catalog-enquiry'
 													)}
 												</span>
 											)}
@@ -553,14 +553,14 @@ const FreeVsProTab: React.FC = () => {
 					<h3>
 						{sprintf(
 							/* translators: %d: number of features only in Pro. */
-							__('Unlock all %d Pro features today', 'catalogx'),
+							__('Unlock all %d Pro features today', 'woocommerce-catalog-enquiry'),
 							proOnlyCount
 						)}
 					</h3>
 					<p>
 						{__(
 							'Every plan includes every Pro feature. Plans differ only in how many sites you activate.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 				</div>

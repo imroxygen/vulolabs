@@ -1,12 +1,12 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import { __ } from '@wordpress/i18n';
 
-const gatewayList = appLocalizer.gateway_list || [];
+const gatewayList = multivendorxAppLocalizer.gateway_list || [];
 const gatewayFields = gatewayList.flatMap((gateway) => [
 	{
 		key: `${gateway.value}_fixed`,
 		type: 'number',
-		preText: appLocalizer.currency_symbol,
+		preText: multivendorxAppLocalizer.currency_symbol,
 		size: 8,
 		beforeElement: {
 			type: 'preposttext',
@@ -36,7 +36,7 @@ const nestedFields = [
 	{
 		key: 'default_fixed',
 		type: 'number',
-		preText: appLocalizer.currency_symbol,
+		preText: multivendorxAppLocalizer.currency_symbol,
 		size: 8,
 		beforeElement: {
 			type: 'preposttext',
@@ -183,7 +183,7 @@ export default {
 				{
 					key: 'product_price',
 					type: 'number',
-					preText: appLocalizer.currency_symbol,
+					preText: multivendorxAppLocalizer.currency_symbol,
 					size: 8,
 					skipFirstRow: true,
 					afterElement: {
@@ -217,7 +217,7 @@ export default {
 					key: 'order_value',
 					type: 'number',
 					size: 8,
-					preText: appLocalizer.currency_symbol,
+					preText: multivendorxAppLocalizer.currency_symbol,
 					afterElement: {
 						type: 'preposttext',
 						textType: 'post',
@@ -232,7 +232,7 @@ export default {
 				{
 					key: 'commission_fixed',
 					type: 'number',
-					preText: appLocalizer.currency_symbol,
+					preText: multivendorxAppLocalizer.currency_symbol,
 					size: 8,
 					beforeElement: {
 						type: 'preposttext',
@@ -279,7 +279,7 @@ export default {
 				{
 					key: 'commission_fixed',
 					type: 'number',
-					preText: appLocalizer.currency_symbol,
+					preText: multivendorxAppLocalizer.currency_symbol,
 					size: 8,
 					beforeElement: {
 						type: 'preposttext',
@@ -356,7 +356,7 @@ export default {
 			type: 'notice',
 			message: __(
 				'Allow each store to manage its own shipping methods, zones, and rates, and to pass shipping amounts to stores, please enable the <a href="' +
-					appLocalizer.site_url +
+					multivendorxAppLocalizer.site_url +
 					'/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=modules"> "Shipping module".</a></b>',
 				'multivendorx'
 			),
@@ -423,7 +423,7 @@ export default {
 				{
 					key: 'commission_fixed',
 					type: 'number',
-					preText: appLocalizer.currency_symbol,
+					preText: multivendorxAppLocalizer.currency_symbol,
 					size: 8,
 					beforeElement: {
 						type: 'preposttext',
@@ -475,7 +475,7 @@ export default {
 			),
 			desc: __(
 				'<strong>Global facilitator:</strong> Assign a single facilitator for the entire marketplace from <a href="' +
-					appLocalizer.site_url +
+					multivendorxAppLocalizer.site_url +
 					'/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=facilitator">here</a>.<br><strong>Individual facilitators:</strong> Set facilitators for specific stores from the <em>Facilitator Settings</em> section or the <em>Store Edit</em> page.<br>	Marketplace commission = 20%<br>Facilitator fee = $50 + 5%<br><em>(Facilitator fee is calculated on the total product/listing price)</em><ul><li><strong>Marketplace commission :</strong> = 20% of $1,000 = $200</li><li><strong>Facilitator fee :</strong> $50 + 5% of $1,000 = $100</li><li><strong>Final store payout:</strong> = $1,000 − ($200 + $100) = $700</li></ul>',
 				'multivendorx'
 			),
@@ -483,7 +483,7 @@ export default {
 				{
 					key: 'facilitator_fixed',
 					type: 'number',
-					preText: appLocalizer.currency_symbol,
+					preText: multivendorxAppLocalizer.currency_symbol,
 					size: 8,
 					beforeElement: {
 						type: 'preposttext',

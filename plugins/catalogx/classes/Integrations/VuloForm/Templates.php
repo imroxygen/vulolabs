@@ -33,14 +33,14 @@ class Templates {
         }
 
         $settings                    = \VuloForm\Forms\Schema::default_settings();
-        $settings['submit_label']    = __( 'Send enquiry', 'catalogx' );
+        $settings['submit_label']    = __( 'Send enquiry', 'woocommerce-catalog-enquiry' );
         $settings['notifications'][] = \VuloForm\Forms\Templates::admin_notification( 'email' );
 
         $templates[ self::TEMPLATE_ID ] = array(
-            'title'    => __( 'Enquiry form (CatalogX)', 'catalogx' ),
-            'desc'     => __( 'Name, email and a message for a product enquiry.', 'catalogx' ),
+            'title'    => __( 'Enquiry form (CatalogX)', 'woocommerce-catalog-enquiry' ),
+            'desc'     => __( 'Name, email and a message for a product enquiry.', 'woocommerce-catalog-enquiry' ),
             'icon'     => 'contact-form',
-            'category' => __( 'CatalogX', 'catalogx' ),
+            'category' => __( 'CatalogX', 'woocommerce-catalog-enquiry' ),
             'schema'   => \VuloForm\Forms\Schema::sanitize(
                 array(
                     'fields'   => array_merge(
@@ -48,28 +48,28 @@ class Templates {
                             array(
                                 'type'     => 'text',
                                 'key'      => 'name',
-                                'label'    => __( 'Name', 'catalogx' ),
+                                'label'    => __( 'Name', 'woocommerce-catalog-enquiry' ),
                                 'required' => true,
                                 'default'  => '{user:name}',
                             ),
                             array(
                                 'type'     => 'email',
                                 'key'      => 'email',
-                                'label'    => __( 'Email', 'catalogx' ),
+                                'label'    => __( 'Email', 'woocommerce-catalog-enquiry' ),
                                 'required' => true,
                                 'default'  => '{user:email}',
                             ),
                             array(
                                 'type'              => 'phone',
                                 'key'               => 'phone',
-                                'label'             => __( 'Phone (optional)', 'catalogx' ),
+                                'label'             => __( 'Phone (optional)', 'woocommerce-catalog-enquiry' ),
                                 // Without this, VuloForm mishandles the field's nested value as a plain string.
                                 'show_country_code' => true,
                             ),
                             array(
                                 'type'     => 'textarea',
                                 'key'      => 'message',
-                                'label'    => __( 'Message', 'catalogx' ),
+                                'label'    => __( 'Message', 'woocommerce-catalog-enquiry' ),
                                 'required' => true,
                             ),
                         ),
@@ -96,20 +96,20 @@ class Templates {
             array(
                 'type'    => 'hidden',
                 'key'     => 'product_id',
-                'label'   => __( 'Product', 'catalogx' ),
+                'label'   => __( 'Product', 'woocommerce-catalog-enquiry' ),
                 // From the `?product_id=` param the embed call is made with.
                 'default' => '{query:product_id}',
             ),
             array(
                 'type'    => 'hidden',
                 'key'     => 'quantity',
-                'label'   => __( 'Quantity', 'catalogx' ),
+                'label'   => __( 'Quantity', 'woocommerce-catalog-enquiry' ),
                 'default' => '{query:quantity}',
             ),
             array(
                 'type'    => 'hidden',
                 'key'     => 'user_id',
-                'label'   => __( 'User', 'catalogx' ),
+                'label'   => __( 'User', 'woocommerce-catalog-enquiry' ),
                 // VuloForm's own submission never carries cookies, so the logged-in
                 // user's real id is staged into the page URL at embed time instead.
                 'default' => '{query:user_id}',

@@ -46,7 +46,7 @@ class Integration extends VuloFormIntegration {
 
     /**
      * The install-state/form-id data the Subscription Form Designer settings tab's `FormPreview`
-     * needs, localized into `appLocalizer` rather than fetched over REST.
+     * needs, localized into `notifimaAppLocalizer` rather than fetched over REST.
      *
      * @return array {installed, plugin_url, can_activate, form_id}
      */

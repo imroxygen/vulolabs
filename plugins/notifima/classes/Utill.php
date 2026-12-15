@@ -99,8 +99,8 @@ class Utill {
      *
      * @return bool
      */
-    public static function is_khali_dabba() {
-        return apply_filters( 'kothay_dabba_notifima', false );
+    public static function notifima_is_populated() {
+        return apply_filters( 'notifima_is_data_populated', false );
     }
 
     /**
@@ -148,7 +148,7 @@ class Utill {
 
         return new \WP_Error(
             'notifima_rest_forbidden',
-            __( 'You are not allowed to perform this action.', 'notifima' ),
+            __( 'You are not allowed to perform this action.', 'woocommerce-product-stock-alert' ),
             array( 'status' => is_user_logged_in() ? 403 : 401 )
         );
     }
@@ -165,7 +165,7 @@ class Utill {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                esc_html__( 'Invalid nonce.', 'notifima' ),
+                esc_html__( 'Invalid nonce.', 'woocommerce-product-stock-alert' ),
                 array( 'status' => 403 )
             );
 
@@ -345,10 +345,10 @@ class Utill {
         $subscriber_items = array();
 
         $statuses = array(
-            'notification_sent'   => __( 'Notification Sent', 'notifima' ),
-            'notification_failed' => __( 'Notification Failed', 'notifima' ),
-            'subscribed'          => __( 'Subscribed', 'notifima' ),
-            'unsubscribed'        => __( 'Unsubscribed', 'notifima' ),
+            'notification_sent'   => __( 'Notification Sent', 'woocommerce-product-stock-alert' ),
+            'notification_failed' => __( 'Notification Failed', 'woocommerce-product-stock-alert' ),
+            'subscribed'          => __( 'Subscribed', 'woocommerce-product-stock-alert' ),
+            'unsubscribed'        => __( 'Unsubscribed', 'woocommerce-product-stock-alert' ),
         );
 
         foreach ( $subscriber_records as $subscriber ) {
@@ -376,7 +376,7 @@ class Utill {
                     'phone'      => $subscriber->phone,
                     'status'     => $subscriber_status,
                     'status_key' => $status_key,
-                    'reg_user'   => $user ? __( 'Yes', 'notifima' ) : __( 'No', 'notifima' ),
+                    'reg_user'   => $user ? __( 'Yes', 'woocommerce-product-stock-alert' ) : __( 'No', 'woocommerce-product-stock-alert' ),
                     'user_link'  => $user ? get_edit_user_link( $user->ID ) : '',
                     'product'    => $product ? $product->get_name() : '',
                     'product_id' => $product ? $product->get_id() : '',

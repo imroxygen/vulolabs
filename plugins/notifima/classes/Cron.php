@@ -37,17 +37,17 @@ class Cron {
 
         $schedules['biweekly'] = array(
             'interval' => 14 * DAY_IN_SECONDS,
-            'display'  => __( 'Every 2 weeks', 'notifima' ),
+            'display'  => __( 'Every 2 weeks', 'woocommerce-product-stock-alert' ),
         );
 
         $schedules['monthly'] = array(
             'interval' => 30 * DAY_IN_SECONDS,
-            'display'  => __( 'Monthly', 'notifima' ),
+            'display'  => __( 'Monthly', 'woocommerce-product-stock-alert' ),
         );
 
         $schedules['quarterly'] = array(
             'interval' => 90 * DAY_IN_SECONDS,
-            'display'  => __( 'Quarterly', 'notifima' ),
+            'display'  => __( 'Quarterly', 'woocommerce-product-stock-alert' ),
         );
 
         return $schedules;

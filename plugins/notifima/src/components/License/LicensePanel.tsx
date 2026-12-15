@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import ProPitch from './ProPitch';
@@ -52,7 +52,7 @@ const Row: React.FC<{
  */
 const LicensePanel: React.FC = () => {
 	// PHP sends an empty array (not an object) for users who can't manage the license, or without Notifima Pro.
-	const license = appLocalizer.pro_data?.license;
+	const license = notifimaAppLocalizer.pro_data?.license;
 	const form =
 		license && !Array.isArray(license) ? license : undefined;
 
@@ -86,11 +86,11 @@ const LicensePanel: React.FC = () => {
 					form.is_active
 						? __(
 								'Pro features are active on this site. Deactivate to free this activation for another site.',
-								'notifima'
+								'woocommerce-product-stock-alert'
 							)
 						: __(
 								'Enter the API key from your account to unlock the Pro features on this site.',
-								'notifima'
+								'woocommerce-product-stock-alert'
 							)
 				}
 			>

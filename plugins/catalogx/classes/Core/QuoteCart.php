@@ -7,6 +7,8 @@
 
 namespace CatalogX\Core;
 
+use CatalogX\Quote\Util;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
@@ -189,7 +191,16 @@ class QuoteCart {
             return;
         }
 
-        $product_id   = absint( $add_to_quote );
+        $nonce = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_SPECIAL_CHARS );
+        if ( ! $nonce || ! wp_verify_nonce( $nonce, 'catalogx_add_to_quote' ) ) {
+            return;
+        }
+
+        $product_id = absint( $add_to_quote );
+
+        if ( ! Util::is_available() || ! Util::is_available_for_product( $product_id ) ) {
+            return;
+        }
         $variation_id = filter_input( INPUT_GET, 'variation_id', FILTER_SANITIZE_NUMBER_INT );
         $variation_id = $variation_id ? $variation_id : '';
         $quantity     = filter_input( INPUT_GET, 'quantity', FILTER_SANITIZE_NUMBER_INT );
@@ -230,12 +241,12 @@ class QuoteCart {
         // Handle response messages.
         if ( 'true' === $quote_add_status ) {
             wc_add_notice(
-                __( 'Product added to quote cart.', 'catalogx' ),
+                __( 'Product added to quote cart.', 'woocommerce-catalog-enquiry' ),
                 'success'
 			);
         } elseif ( 'exists' === $quote_add_status ) {
             wc_add_notice(
-                __( 'Product already added to quote cart.', 'catalogx' ),
+                __( 'Product already added to quote cart.', 'woocommerce-catalog-enquiry' ),
                 'success'
 			);
         }

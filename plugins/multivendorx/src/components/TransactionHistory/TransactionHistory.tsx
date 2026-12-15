@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { __, sprintf } from '@wordpress/i18n';
@@ -31,8 +31,8 @@ export const TransactionHistory: React.FC = () => {
 	useEffect(() => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'stores'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'stores'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: { options: true },
 		})
 			.then((response) => {
@@ -172,7 +172,7 @@ export const TransactionHistory: React.FC = () => {
 				return null;
 
 			case 'direct-transaction':
-				if (appLocalizer.khali_dabba) {
+				if (multivendorxAppLocalizer.show_placeholder) {
 					return applyFilters(
 						'multivendorx_direct_transaction',
 						null,
@@ -195,7 +195,7 @@ export const TransactionHistory: React.FC = () => {
 				prepareUrl={(subTab: string) =>
 					`?page=multivendorx#&tab=transaction-history&subtab=${subTab}`
 				}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				Link={Link}
 				variant={'compact'}
 				menuIcon={true}

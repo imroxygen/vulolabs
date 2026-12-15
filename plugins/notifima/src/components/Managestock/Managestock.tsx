@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { MultiCheckboxInput } from '@zyra/inputs';
 import {
     ColumnComponent,
@@ -20,7 +20,7 @@ const SAMPLE_ROWS = dummyProducts.slice(0, 4);
 const Managestock = () => {
     const headers = {
         product: {
-            label: __('Product', 'notifima'),
+            label: __('Product', 'woocommerce-product-stock-alert'),
             width: '35%',
             render: (row) => (
                 <InformationItemComponent
@@ -30,7 +30,7 @@ const Managestock = () => {
                     }}
                     descriptions={[
                         {
-                            label: __('SKU', 'notifima'),
+                            label: __('SKU', 'woocommerce-product-stock-alert'),
                             value: row.sku || '—',
                         },
                     ]}
@@ -51,7 +51,7 @@ const Managestock = () => {
 
         // Same four columns as Notifima Pro's table (Headers.tsx), so the preview matches what Pro unlocks.
         price: {
-            label: __('Price', 'notifima'),
+            label: __('Price', 'woocommerce-product-stock-alert'),
             render: (row) =>
                 row.sale_price ? (
                     <>
@@ -62,12 +62,12 @@ const Managestock = () => {
                 ),
         },
         stock: {
-            label: __('Stock', 'notifima'),
+            label: __('Stock', 'woocommerce-product-stock-alert'),
             render: (row) => (
                 <div className="nf-cell-stack">
                     <div className="nf-cell-line">
                         <span className="nf-cell-label">
-                            {__('Track', 'notifima')}
+                            {__('Track', 'woocommerce-product-stock-alert')}
                         </span>
                         <MultiCheckboxInput
                             look="toggle"
@@ -86,13 +86,13 @@ const Managestock = () => {
                         <>
                             <div className="nf-cell-line">
                                 <span className="nf-cell-label">
-                                    {__('Qty', 'notifima')}
+                                    {__('Qty', 'woocommerce-product-stock-alert')}
                                 </span>
                                 <span>{row.stock_quantity ?? 0}</span>
                             </div>
                             <div className="nf-cell-line">
                                 <span className="nf-cell-label">
-                                    {__('Backorders', 'notifima')}
+                                    {__('Backorders', 'woocommerce-product-stock-alert')}
                                 </span>
                                 <span>{row.backorders}</span>
                             </div>
@@ -102,7 +102,7 @@ const Managestock = () => {
             ),
         },
         status: {
-            label: __('Availability', 'notifima'),
+            label: __('Availability', 'woocommerce-product-stock-alert'),
             type: 'status',
             statusClass: (row) => `${row.status_class}`
         },
@@ -110,7 +110,7 @@ const Managestock = () => {
 
     const buttonActions = [
         {
-            label: __('Download CSV', 'notifima'),
+            label: __('Download CSV', 'woocommerce-product-stock-alert'),
             icon: 'download',
             onClickWithQuery: noop,
         },
@@ -119,15 +119,15 @@ const Managestock = () => {
     const filters = [
         {
             key: 'product_type',
-            label: __('Select Product Type', 'notifima'),
+            label: __('Select Product Type', 'woocommerce-product-stock-alert'),
             type: 'select',
             options: [
                 {
-                    label: __('Simple', 'notifima'),
+                    label: __('Simple', 'woocommerce-product-stock-alert'),
                     value: 'simple',
                 },
                 {
-                    label: __('Variable', 'notifima'),
+                    label: __('Variable', 'woocommerce-product-stock-alert'),
                     value: 'variable',
                 },
             ],
@@ -140,22 +140,22 @@ const Managestock = () => {
         categoryCounts: defaultCategoryCounts,
         filters,
         expandable: true,
-        expandText: __('View variations', 'notifima'),
-        expandedText: __('Viewing', 'notifima'),
+        expandText: __('View variations', 'woocommerce-product-stock-alert'),
+        expandedText: __('Viewing', 'woocommerce-product-stock-alert'),
         search: {
-            placeholder: __('Search...', 'notifima'),
+            placeholder: __('Search...', 'woocommerce-product-stock-alert'),
             size: 8,
             options: [
                 {
-                    label: __('Select', 'notifima'),
+                    label: __('Select', 'woocommerce-product-stock-alert'),
                     value: '',
                 },
                 {
-                    label: __('Product Name', 'notifima'),
+                    label: __('Product Name', 'woocommerce-product-stock-alert'),
                     value: 'name',
                 },
                 {
-                    label: __('SKU', 'notifima'),
+                    label: __('SKU', 'woocommerce-product-stock-alert'),
                     value: 'sku',
                 },
             ],
@@ -170,34 +170,34 @@ const Managestock = () => {
             filterHook="notifima_manage_stock_table_props"
             sampleRows={SAMPLE_ROWS}
             proFeature={{
-                title: __('Manage Stock', 'notifima'),
+                title: __('Manage Stock', 'woocommerce-product-stock-alert'),
                 description: __(
                     'Edit stock, prices and backorders for every product and variation in one table, and import or export it as a CSV.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 ),
                 icon: 'store-analytics',
             }}
             empty={{
                 feature: {
-                    title: __('Manage Stock', 'notifima'),
+                    title: __('Manage Stock', 'woocommerce-product-stock-alert'),
                     description: __(
                         'Every WooCommerce product and variation shows here, with its stock, prices and how many shoppers are waiting for it.',
-                        'notifima'
+                        'woocommerce-product-stock-alert'
                     ),
                     icon: 'store-analytics',
                 },
-                heading: __('No products yet', 'notifima'),
+                heading: __('No products yet', 'woocommerce-product-stock-alert'),
                 actions: (
                     <a
                         className="nf-locked-button"
-                        href={`${appLocalizer.admin_url}post-new.php?post_type=product`}
+                        href={`${notifimaAppLocalizer.admin_url}post-new.php?post_type=product`}
                     >
-                        {__('Add a product', 'notifima')}
+                        {__('Add a product', 'woocommerce-product-stock-alert')}
                     </a>
                 ),
                 note: __(
                     'A preview with sample products. Yours show here once you add them.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 ),
             }}
         />
@@ -209,9 +209,9 @@ const Managestock = () => {
                 headerIcon="store-analytics"
                 headerDescription={__(
                     'Manage product inventory, monitor stock availability, and update stock settings for simple and variable products.',
-                    'notifima'
+                    'woocommerce-product-stock-alert'
                 )}
-                headerTitle={__('Manage Stock', 'notifima')}
+                headerTitle={__('Manage Stock', 'woocommerce-product-stock-alert')}
             />
             <ContainerComponent general>
                 <ColumnComponent>

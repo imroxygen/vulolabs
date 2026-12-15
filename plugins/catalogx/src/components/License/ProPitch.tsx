@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { LICENSES, PRO_FEATURES, ProPopupDialog } from '../Popup/Popup';
@@ -19,18 +19,18 @@ const ProPitch: React.FC = () => {
 			<section className="cx-pitch-hero">
 				<span className="cx-pitch-pill">
 					<i className="adminfont-pro-tag" aria-hidden="true" />
-					{__('CatalogX Pro', 'catalogx')}
+					{__('CatalogX Pro', 'woocommerce-catalog-enquiry')}
 				</span>
 				<h2>
 					{__(
 						'Turn every enquiry into a quote, and every quote into an order',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</h2>
 				<p>
 					{__(
 						'CatalogX lets customers ask about a product. Pro answers with professional quotes, sells to wholesale buyers at their own prices, and runs every conversation from one inbox.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 				<div className="cx-pitch-actions">
@@ -39,13 +39,13 @@ const ProPitch: React.FC = () => {
 						className="cx-pitch-button"
 						onClick={() => setOpen(true)}
 					>
-						{__('Upgrade to Pro', 'catalogx')}
+						{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
 					</button>
 					<a
 						className="cx-pitch-link"
 						href="#&tab=dashboard&view=free-vs-pro"
 					>
-						{__('Compare Free vs Pro', 'catalogx')}
+						{__('Compare Free vs Pro', 'woocommerce-catalog-enquiry')}
 						<i
 							className="adminfont-arrow-right"
 							aria-hidden="true"
@@ -56,13 +56,13 @@ const ProPitch: React.FC = () => {
 					<i className="adminfont-security" aria-hidden="true" />
 					{__(
 						'15-day money-back guarantee. Your products, enquiries and settings stay as they are.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 			</section>
 
 			<section className="cx-pitch-section">
-				<h3>{__('What Pro adds', 'catalogx')}</h3>
+				<h3>{__('What Pro adds', 'woocommerce-catalog-enquiry')}</h3>
 				<ul className="cx-pitch-features">
 					{PRO_FEATURES.map((feature) => (
 						<li key={feature.name}>
@@ -79,11 +79,11 @@ const ProPitch: React.FC = () => {
 			</section>
 
 			<section className="cx-pitch-section">
-				<h3>{__('Pick a plan', 'catalogx')}</h3>
+				<h3>{__('Pick a plan', 'woocommerce-catalog-enquiry')}</h3>
 				<p className="cx-pitch-section-desc">
 					{__(
 						'Every plan includes every Pro feature. Plans differ only in how many sites you can activate.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 				<ul className="cx-pitch-plans">
@@ -101,10 +101,10 @@ const ProPitch: React.FC = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{__('Buy now', 'catalogx')}
+								{__('Buy now', 'woocommerce-catalog-enquiry')}
 								<span className="screen-reader-text">
 									{` ${plan.label} `}
-									{__('(opens in a new tab)', 'catalogx')}
+									{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
 								</span>
 							</a>
 						</li>
@@ -113,7 +113,7 @@ const ProPitch: React.FC = () => {
 			</section>
 
 			<section className="cx-pitch-section">
-				<h3>{__('Already bought CatalogX Pro?', 'catalogx')}</h3>
+				<h3>{__('Already bought CatalogX Pro?', 'woocommerce-catalog-enquiry')}</h3>
 				<ol className="cx-pitch-steps">
 					<li>
 						<span
@@ -123,22 +123,22 @@ const ProPitch: React.FC = () => {
 							1
 						</span>
 						<span>
-							<strong>{__('Download it', 'catalogx')}</strong>
+							<strong>{__('Download it', 'woocommerce-catalog-enquiry')}</strong>
 							<span>
 								{__(
 									'Get the plugin file and your license key from your account.',
-									'catalogx'
+									'woocommerce-catalog-enquiry'
 								)}{' '}
 								<a
 									href={ACCOUNT_URL}
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									{__('My account', 'catalogx')}
+									{__('My account', 'woocommerce-catalog-enquiry')}
 									<span className="screen-reader-text">
 										{__(
 											'(opens in a new tab)',
-											'catalogx'
+											'woocommerce-catalog-enquiry'
 										)}
 									</span>
 								</a>
@@ -154,17 +154,17 @@ const ProPitch: React.FC = () => {
 						</span>
 						<span>
 							<strong>
-								{__('Install and activate it', 'catalogx')}
+								{__('Install and activate it', 'woocommerce-catalog-enquiry')}
 							</strong>
 							<span>
 								{__(
 									'Upload the file under Plugins → Add New Plugin, then activate it.',
-									'catalogx'
+									'woocommerce-catalog-enquiry'
 								)}{' '}
 								<a
-									href={`${appLocalizer.url}plugin-install.php?tab=upload`}
+									href={`${catalogxAppLocalizer.url}plugin-install.php?tab=upload`}
 								>
-									{__('Upload plugin', 'catalogx')}
+									{__('Upload plugin', 'woocommerce-catalog-enquiry')}
 								</a>
 							</span>
 						</span>
@@ -178,12 +178,12 @@ const ProPitch: React.FC = () => {
 						</span>
 						<span>
 							<strong>
-								{__('Enter your license key', 'catalogx')}
+								{__('Enter your license key', 'woocommerce-catalog-enquiry')}
 							</strong>
 							<span>
 								{__(
 									'Come back to this tab: the license form appears here once CatalogX Pro is active.',
-									'catalogx'
+									'woocommerce-catalog-enquiry'
 								)}
 							</span>
 						</span>

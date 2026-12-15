@@ -304,7 +304,7 @@ const QuoteList = () => {
             ) : rows.length === 0 ? (
                 <div className="woocommerce-notices-wrapper">
                     <ul className="woocommerce-error" role="alert">
-                        <li>{__('No products found', 'catalogx')}</li>
+                        <li>{__('No products found', 'woocommerce-catalog-enquiry')}</li>
                     </ul>
                 </div>
             ) : (
@@ -315,20 +315,20 @@ const QuoteList = () => {
                         onClick={handleUpdateCart}
                         disabled={isLoading}
                     >
-                        {__('Update Cart', 'catalogx')}
+                        {__('Update Cart', 'woocommerce-catalog-enquiry')}
                     </button>
 
                     <table className="catalogx-table shop_table shop_table_responsive my_account_orders">
                         <thead>
                             <tr>
                                 <th className="woocommerce-orders-table__header">
-                                    {__('Product', 'catalogx')}
+                                    {__('Product', 'woocommerce-catalog-enquiry')}
                                 </th>
                                 <th className="woocommerce-orders-table__header">
-                                    {__('Quantity', 'catalogx')}
+                                    {__('Quantity', 'woocommerce-catalog-enquiry')}
                                 </th>
                                 <th className="woocommerce-orders-table__header">
-                                    {__('Subtotal', 'catalogx')}
+                                    {__('Subtotal', 'woocommerce-catalog-enquiry')}
                                 </th>
                             </tr>
                         </thead>
@@ -338,7 +338,7 @@ const QuoteList = () => {
                                     <tr key={index} className="woocommerce-orders-table__row">
                                         <th
                                             className="product-cell woocommerce-orders-table__cell"
-                                            data-label={__('Username', 'catalogx')}
+                                            data-label={__('Username', 'woocommerce-catalog-enquiry')}
                                         >
                                             <div
                                                 dangerouslySetInnerHTML={{
@@ -352,7 +352,7 @@ const QuoteList = () => {
                                         </th>
                                         <td
                                             className="woocommerce-orders-table__cell"
-                                            data-label={__('Username', 'catalogx')}
+                                            data-label={__('Username', 'woocommerce-catalog-enquiry')}
                                         >
                                             <input
                                                 type="number"
@@ -370,7 +370,7 @@ const QuoteList = () => {
                                         </td>
                                         <td
                                             className="woocommerce-orders-table__cell"
-                                            data-label={__('Username', 'catalogx')}
+                                            data-label={__('Username', 'woocommerce-catalog-enquiry')}
                                         >
                                             <div
                                                 dangerouslySetInnerHTML={{
@@ -397,21 +397,21 @@ const QuoteList = () => {
                                             {responseStatus === 'error'
                                                 ? __(
                                                     'Something went wrong! Please try again.',
-                                                    'catalogx'
+                                                    'woocommerce-catalog-enquiry'
                                                 )
                                                 : __(
                                                     'Quote request sent successfully!',
-                                                    'catalogx'
+                                                    'woocommerce-catalog-enquiry'
                                                 )}
                                         </li>
                                     </ul>
                                 </div>
                             )}
-                            <h2> {__('Request a Quote', 'catalogx')} </h2>
+                            <h2> {__('Request a Quote', 'woocommerce-catalog-enquiry')} </h2>
                             <form className="woocommerce-form woocommerce-form-login login">
                                 <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
                                     <label>
-                                        {__('Name:', 'catalogx')}
+                                        {__('Name:', 'woocommerce-catalog-enquiry')}
                                         <span className="required">*</span>
                                     </label>
 
@@ -427,7 +427,7 @@ const QuoteList = () => {
 
                                 <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
                                     <label>
-                                        {__('Email:', 'catalogx')}
+                                        {__('Email:', 'woocommerce-catalog-enquiry')}
                                         <span className="required">*</span>
                                     </label>
 
@@ -443,7 +443,7 @@ const QuoteList = () => {
 
                                 <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
                                     <label>
-                                        {__('Phone:', 'catalogx')}
+                                        {__('Phone:', 'woocommerce-catalog-enquiry')}
                                     </label>
 
                                     <input
@@ -457,7 +457,7 @@ const QuoteList = () => {
 
                                 <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
                                     <label>
-                                        {__('Message:', 'catalogx')}
+                                        {__('Message:', 'woocommerce-catalog-enquiry')}
                                     </label>
 
                                     <textarea
@@ -478,7 +478,7 @@ const QuoteList = () => {
                                             !formData.name || !formData.email
                                         }
                                     >
-                                        {__('Send Quote', 'catalogx')}
+                                        {__('Send Quote', 'woocommerce-catalog-enquiry')}
                                     </button>
                                 </p>
                             </form>

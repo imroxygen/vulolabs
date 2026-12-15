@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 
@@ -276,7 +276,7 @@ const Compliance = (React.FC = () => {
 					),
 					onClick: () => {
 						window.open(
-							`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`,
+							`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=commissions`,
 							'_blank'
 						);
 					},
@@ -922,7 +922,7 @@ const Compliance = (React.FC = () => {
 									// 	proSettingChanged(inputField.proSetting ?? false)
 									// }
 									apilink={String(inputField.apiLink)}
-									appLocalizer={appLocalizer}
+									multivendorxAppLocalizer={multivendorxAppLocalizer}
 									methods={methods}
 									buttonEnable={inputField.buttonEnable}
 									moduleEnabled={inputField.moduleEnabled}
@@ -952,7 +952,7 @@ const Compliance = (React.FC = () => {
 				getForm={getForm}
 				prepareUrl={prepareUrl}
 				menuIcon={true}
-				appLocalizer={appLocalizer}
+				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				settingName="Compliance"
 				variant={'compact'}
 				Link={SimpleLink}

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useMemo, useState } from 'react';
 import './EventRules.scss';
 import { getApiLink } from '@zyra/core';
@@ -86,8 +86,8 @@ const apiRequest = (
 ) =>
 	axios({
 		method,
-		url: getApiLink(appLocalizer, path),
-		headers: { 'X-WP-Nonce': appLocalizer.nonce },
+		url: getApiLink(multivendorxAppLocalizer, path),
+		headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		data,
 		params,
 	});
@@ -517,7 +517,7 @@ const EventRules: React.FC = () => {
 						showMenu={false}
 						isLoading={isLoading}
 						onQueryUpdate={fetchNotifications}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						onRowClick={(row: Notification) => {
 							setEditingNotification(row.id);
 							setNotificationId(row.id);

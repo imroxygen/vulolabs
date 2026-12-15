@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
@@ -7,8 +7,8 @@ import '../../Popup/locked-preview.scss';
 
 /** Sample values so the admin preview reads like a real wholesale email instead of raw `{tag}` placeholders. */
 const demoTags = {
-	'{user_name}': __('Jane Doe', 'catalogx'),
-	'{site_title}': __('Your Store', 'catalogx'),
+	'{user_name}': __('Jane Doe', 'woocommerce-catalog-enquiry'),
+	'{site_title}': __('Your Store', 'woocommerce-catalog-enquiry'),
 };
 
 const substituteDemoTags = (text: string): string =>
@@ -19,14 +19,14 @@ const substituteDemoTags = (text: string): string =>
 
 /** Settings → Email Customizer → Wholesale: a preview of the VuloMail-managed wholesale registration email. */
 const WholesaleEmailPanel: React.FC = () => {
-	const loadErrorMessage = __('The email could not be loaded.', 'catalogx');
-	const wholesale = appLocalizer.vulomail_wholesale_registration;
+	const loadErrorMessage = __('The email could not be loaded.', 'woocommerce-catalog-enquiry');
+	const wholesale = catalogxAppLocalizer.vulomail_wholesale_registration;
 
 	// Hooks must run unconditionally -- call it with install flags false (a no-op fetch) when
 	// there's nothing to preview yet (no license, or the field isn't localized for a free site).
 	const { data, error } = useVuloMailTemplatePreview(
-		appLocalizer.apiUrl,
-		appLocalizer.nonce,
+		catalogxAppLocalizer.apiUrl,
+		catalogxAppLocalizer.nonce,
 		wholesale?.template_name ?? '',
 		Boolean(wholesale?.installed && wholesale?.available),
 		demoTags,
@@ -44,14 +44,14 @@ const WholesaleEmailPanel: React.FC = () => {
 		}
 	};
 
-	if (!appLocalizer.khali_dabba || !wholesale) {
+	if (!catalogxAppLocalizer.data_populated || !wholesale) {
 		return (
 			<ShowProPopup
 				feature={{
-					title: __('Wholesale email customizer', 'catalogx'),
+					title: __('Wholesale email customizer', 'woocommerce-catalog-enquiry'),
 					description: __(
 						'Build and customize the wholesale registration email with VuloMail.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 					icon: 'wholesale',
 				}}
@@ -76,7 +76,7 @@ const WholesaleEmailPanel: React.FC = () => {
 				>
 					<iframe
 						ref={previewFrame}
-						title={__('Email preview', 'catalogx')}
+						title={__('Email preview', 'woocommerce-catalog-enquiry')}
 						sandbox="allow-same-origin"
 						srcDoc={previewDocument}
 						onLoad={fitPreviewHeight}
@@ -96,16 +96,16 @@ const WholesaleEmailPanel: React.FC = () => {
 						<span className="cx-locked-icon" aria-hidden="true">
 							<i className="adminfont-form" />
 						</span>
-						<h2>{__('Enable VuloMail', 'catalogx')}</h2>
+						<h2>{__('Enable VuloMail', 'woocommerce-catalog-enquiry')}</h2>
 						<p>
 							{__(
 								'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							)}
 						</p>
 						<div className="cx-locked-actions">
 							<a className="cx-locked-button" href={wholesale.plugin_url}>
-								{__('Install VuloMail for free', 'catalogx')}
+								{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
 							</a>
 							<a
 								className="cx-locked-link"
@@ -113,7 +113,7 @@ const WholesaleEmailPanel: React.FC = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{__('Learn more', 'catalogx')}
+								{__('Learn more', 'woocommerce-catalog-enquiry')}
 							</a>
 						</div>
 					</div>
@@ -131,19 +131,19 @@ const WholesaleEmailPanel: React.FC = () => {
 			subject={data?.subject}
 			content={data?.content}
 			error={error}
-			companionTitle={__('Enable VuloMail', 'catalogx')}
+			companionTitle={__('Enable VuloMail', 'woocommerce-catalog-enquiry')}
 			companionDesc={__(
 				'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
-			activateLabel={__('Activate VuloMail', 'catalogx')}
-			installLabel={__('Install VuloMail for free', 'catalogx')}
-			editLabel={__('Edit in VuloMail', 'catalogx')}
+			activateLabel={__('Activate VuloMail', 'woocommerce-catalog-enquiry')}
+			installLabel={__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
+			editLabel={__('Edit in VuloMail', 'woocommerce-catalog-enquiry')}
 			noticeText={__(
 				'This email is editable in VuloMail. Use Edit in VuloMail to change its subject, text and layout. Changes show here after you save it there and reload this page.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
-			subjectLabel={__('Subject:', 'catalogx')}
+			subjectLabel={__('Subject:', 'woocommerce-catalog-enquiry')}
 		/>
 	);
 };

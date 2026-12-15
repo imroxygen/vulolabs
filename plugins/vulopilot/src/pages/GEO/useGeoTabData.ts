@@ -78,7 +78,7 @@ export const useGeoVisibilitySnapshot = (): {
 	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
-		if (!vulopilotAppLocalizer.khali_dabba) {
+		if (!vulopilotAppLocalizer.data_populated) {
 			setIsLoading(false);
 			return;
 		}

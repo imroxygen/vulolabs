@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
@@ -24,8 +24,8 @@ const ProfileUpdate: React.FC = () => {
 	const handleProfileSave = () => {
 		axios({
 			method: 'POST',
-			url: `${appLocalizer.apiUrl}/wp/v2/users/me`,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: `${multivendorxAppLocalizer.apiUrl}/wp/v2/users/me`,
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				first_name: formData.first_name || '',
 				last_name: formData.last_name || '',
@@ -36,7 +36,7 @@ const ProfileUpdate: React.FC = () => {
 		})
 			.then((res) => {
 				if (res.data?.id) {
-					window.location.assign(`${appLocalizer.site_url}/dashboard/`);
+					window.location.assign(`${multivendorxAppLocalizer.site_url}/dashboard/`);
 				}
 			})
 			.catch((err) => console.error(err));
@@ -51,15 +51,15 @@ const ProfileUpdate: React.FC = () => {
 
 		axios({
 			method: 'POST',
-			url: `${appLocalizer.apiUrl}/wp/v2/users/me`,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: `${multivendorxAppLocalizer.apiUrl}/wp/v2/users/me`,
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				password: formData.password,
 			},
 		})
 			.then((res) => {
 				if (res.data?.id) {
-					window.location.assign(appLocalizer.user_logout_url);
+					window.location.assign(multivendorxAppLocalizer.user_logout_url);
 				}
 			})
 			.catch((err) => console.error(err));

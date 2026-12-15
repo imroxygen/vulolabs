@@ -5,6 +5,8 @@
  * @package CatalogX
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use CatalogX\Quote\Module;
 
 // Extract the productId from attributes.

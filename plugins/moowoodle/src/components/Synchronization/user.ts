@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import { __ } from '@wordpress/i18n';
 import wordpressLogo from '@/assets/images/wordPress-to-moodle.png';
 import moodleLogo from '@/assets/images/moodle-to-wordpress.png';
@@ -110,7 +110,7 @@ export default {
 				'moowoodle'
 			),
 			label: __('WordPress user role to synchronize', 'moowoodle'),
-			options: Object.entries(appLocalizer.wp_user_roles).map(
+			options: Object.entries(moowoodleAppLocalizer.wp_user_roles).map(
 				([key, label]) => {
 					return {
 						key,
@@ -134,7 +134,7 @@ export default {
 				'moowoodle'
 			),
 			label: __('Moodle user role to synchronize', 'moowoodle'),
-			options: Object.entries(appLocalizer.md_user_roles).map(
+			options: Object.entries(moowoodleAppLocalizer.md_user_roles).map(
 				([key, label]) => {
 					return {
 						key,

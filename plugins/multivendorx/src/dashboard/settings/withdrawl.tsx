@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -41,7 +41,7 @@ const Withdrawl: React.FC = () => {
 	const containerRef = useRef<HTMLDivElement>(null);
 
 	const storePayment: StorePaymentConfig =
-		(appLocalizer.store_payment_settings as StorePaymentConfig) || {};
+		(multivendorxAppLocalizer.store_payment_settings as StorePaymentConfig) || {};
 
 	const filteredStorePayment = Object.fromEntries(
 		 
@@ -57,19 +57,19 @@ const Withdrawl: React.FC = () => {
 	const selectedProvider = storePayment[formData.payment_method];
 
 	useEffect(() => {
-		if (!appLocalizer.store_id) {
+		if (!multivendorxAppLocalizer.store_id) {
 			return;
 		}
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `stores/${appLocalizer.store_id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${multivendorxAppLocalizer.store_id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		}).then((res) => {
 			const data = res.data || {};
 			setFormData((prev) => ({ ...prev, ...data }));
 		});
-	}, [appLocalizer.store_id]);
+	}, [multivendorxAppLocalizer.store_id]);
 
 	const [stripeConnectInstance, setStripeConnectInstance] =
 		useState<StripeConnectInstance | null>(null);
@@ -117,8 +117,8 @@ const Withdrawl: React.FC = () => {
 	const autoSave = (updatedData: { [key: string]: string }) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `stores/${appLocalizer?.store_id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `stores/${multivendorxAppLocalizer?.store_id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: updatedData,
 		}).then((res) => {
 			if (res.data.success) {
@@ -135,10 +135,10 @@ const Withdrawl: React.FC = () => {
 	const handleButtonClick = (field, formData) => {
 		axios
 			.post(
-				appLocalizer.ajaxurl,
+				multivendorxAppLocalizer.ajaxurl,
 				new URLSearchParams({
 					action: field.action || 'create_stripe_account',
-					_ajax_nonce: appLocalizer.nonce,
+					_ajax_nonce: multivendorxAppLocalizer.nonce,
 					...formData,
 				})
 			)
@@ -205,14 +205,14 @@ const Withdrawl: React.FC = () => {
 													if (step === 'complete') {
 														axios
 															.post(
-																appLocalizer.ajaxurl,
+																multivendorxAppLocalizer.ajaxurl,
 																new URLSearchParams(
 																	{
 																		action: 'mark_stripe_onboarding_complete',
 																		_ajax_nonce:
-																			appLocalizer.nonce,
+																			multivendorxAppLocalizer.nonce,
 																		vendor_id:
-																			appLocalizer.store_id,
+																			multivendorxAppLocalizer.store_id,
 																	}
 																)
 															)

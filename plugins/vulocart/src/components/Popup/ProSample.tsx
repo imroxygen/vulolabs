@@ -69,7 +69,7 @@ export function ProSample( { children, feature, text, cta }: ProSampleProps ) {
 
 /** True while VuloCart Pro can't provide its features here: not installed, or installed without an active license. */
 export function proLocked(): boolean {
-	return ! vulocartLocalizer.pro_version || ! vulocartLocalizer.khali_dabba;
+	return ! vulocartLocalizer.pro_version || ! vulocartLocalizer.data_populated;
 }
 
 export default ProSample;

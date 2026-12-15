@@ -79,7 +79,7 @@ class Quotes extends \WP_REST_Controller {
             $form_data = $request->get_param( 'formData' ) ?? $request->get_param( 'enquiry' ) ?? array();
 
             if ( empty( $form_data ) ) {
-                return new \WP_Error( 'invalid_data', __( 'Missing form data.', 'catalogx' ), array( 'status' => 400 ) );
+                return new \WP_Error( 'invalid_data', __( 'Missing form data.', 'woocommerce-catalog-enquiry' ), array( 'status' => 400 ) );
             }
 
             // Sanitize input fields.
@@ -88,9 +88,8 @@ class Quotes extends \WP_REST_Controller {
             $customer_phone   = isset( $form_data['phone'] ) ? sanitize_text_field( $form_data['phone'] ) : '';
             $customer_message = isset( $form_data['message'] ) ? sanitize_textarea_field( $form_data['message'] ) : '';
 
-            // Retrieve customer or create guest data.
-            $customer    = ! empty( $customer_email ) ? get_user_by( 'email', $customer_email ) : get_user_by( 'email', $form_data['email'] );
-            $customer_id = $customer ? $customer->ID : Util::get_customer_id_by_email( $customer_email );
+            $customer    = is_user_logged_in() ? wp_get_current_user() : null;
+            $customer_id = $customer ? $customer->ID : 0;
 
             // Order arguments.
             $args = array(
@@ -101,13 +100,13 @@ class Quotes extends \WP_REST_Controller {
             // Create order.
             $order = wc_create_order( $args );
             if ( ! $order ) {
-                return new WP_Error( 'order_error', __( 'Failed to create order.', 'catalogx' ), array( 'status' => 500 ) );
+                return new WP_Error( 'order_error', __( 'Failed to create order.', 'woocommerce-catalog-enquiry' ), array( 'status' => 500 ) );
             }
 
             // Add customer details.
             $order->set_customer_id( $customer_id );
             $order->set_billing_first_name( $customer_name ? $customer_name : ( $customer ? $customer->display_name : '' ) );
-            $order->set_billing_email( empty( $customer_email ) ? $customer->user_email : $customer_email );
+            $order->set_billing_email( empty( $customer_email ) && $customer ? $customer->user_email : $customer_email );
             $order->set_billing_phone( $customer_phone );
 
             // Get product data.
@@ -154,7 +153,7 @@ class Quotes extends \WP_REST_Controller {
 
                 $quote_rows .= sprintf(
                     '<tr><td>%s</td><td>%s</td></tr>',
-                    esc_html( $quote_product ? $quote_product->get_name() : __( 'Unknown product', 'catalogx' ) ),
+                    esc_html( $quote_product ? $quote_product->get_name() : __( 'Unknown product', 'woocommerce-catalog-enquiry' ) ),
                     esc_html( $item['quantity'] )
                 );
             }

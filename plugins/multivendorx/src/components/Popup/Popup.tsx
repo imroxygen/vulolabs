@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import { ButtonInput } from '@zyra/inputs';
 import { PopupComponent } from '@zyra/components';
@@ -180,14 +180,14 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 				? {
 						slug: props.plugin,
 						pluginName: props.plugin.split('/')[0],
-						pluginLink: `${appLocalizer.admin_url}plugins.php`,
+						pluginLink: `${multivendorxAppLocalizer.admin_url}plugins.php`,
 					}
 				: {
 						slug: props.plugin.requiredPlugin,
 						pluginName: props.plugin.pluginName || props.plugin.key,
 						pluginLink:
 							props.plugin.pluginLink ||
-							`${appLocalizer.admin_url}plugins.php`,
+							`${multivendorxAppLocalizer.admin_url}plugins.php`,
 					};
 
 		return (
@@ -288,7 +288,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 									text: __('Enable Now', 'dc-woocommerce-multi-vendor'),
 									onClick: () => {
 										window.open(
-											`${appLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=modules&module=${props.moduleName}`
+											`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx#&tab=settings&subtab=modules&module=${props.moduleName}`
 										);
 									},
 								},

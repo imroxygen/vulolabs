@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { getApiLink } from '@zyra/core';
 import { SkeletonComponent } from '@zyra/components';
@@ -15,11 +15,11 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 	useEffect(() => {
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'notifications'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'notifications'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				header: true,
-				store_id: appLocalizer.store_id,
+				store_id: multivendorxAppLocalizer.store_id,
 				type: type,
 			},
 		}).then((response) => {
@@ -30,12 +30,12 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 	const handleNotificationClick = (id: number) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `notifications/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `notifications/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				id,
 				is_read: true,
-				store_id: appLocalizer.store_id,
+				store_id: multivendorxAppLocalizer.store_id,
 			},
 		}).then(() => {
 			setNotifications((prev) => prev.filter((n) => n.id !== id));
@@ -45,12 +45,12 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 	const dismissNotification = (id: number) => {
 		axios({
 			method: 'POST',
-			url: getApiLink(appLocalizer, `notifications/${id}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `notifications/${id}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			data: {
 				id,
 				is_dismissed: true,
-				store_id: appLocalizer.store_id,
+				store_id: multivendorxAppLocalizer.store_id,
 			},
 		}).then(() => {
 			setNotifications((prev) => prev.filter((n) => n.id !== id));
@@ -122,11 +122,11 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 
 	const subtab = type === 'notification' ? 'notifications' : 'activity';
 
-	const baseUrl = appLocalizer.site_url.replace(/\/$/, '');
+	const baseUrl = multivendorxAppLocalizer.site_url.replace(/\/$/, '');
 
-	const url = appLocalizer.permalink_structure
-		? `${baseUrl}/${appLocalizer.dashboard_slug}/view-notifications/#subtab=${subtab}`
-		: `${baseUrl}/?page_id=${appLocalizer.dashboard_page_id}&segment=view-notifications#subtab=${subtab}`;
+	const url = multivendorxAppLocalizer.permalink_structure
+		? `${baseUrl}/${multivendorxAppLocalizer.dashboard_slug}/view-notifications/#subtab=${subtab}`
+		: `${baseUrl}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=view-notifications#subtab=${subtab}`;
 
 	return (
 		<>

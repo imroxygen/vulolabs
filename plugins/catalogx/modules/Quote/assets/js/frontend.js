@@ -74,7 +74,7 @@ jQuery(function ($) {
 			$(responseSelector)
 				.show()
 				.removeClass('hide')
-				.html(data.message || __('Unable to add quote item.', 'catalogx'));
+				.html(data.message || __('Unable to add quote item.', 'woocommerce-catalog-enquiry'));
 		} catch (error) {
 			currentElement.next().remove();
 

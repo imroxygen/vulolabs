@@ -66,7 +66,7 @@ class SetupWizard {
             wp_set_script_translations( 'setup-wizard-script', 'dc-woocommerce-multi-vendor' );
             FrontendScripts::localize_script(
                 'setup-wizard-script',
-                'appLocalizer',
+                'multivendorxAppLocalizer',
                 array(
 					'apiUrl'       => untrailingslashit( get_rest_url() ),
 					'nonce'        => wp_create_nonce( 'wp_rest' ),

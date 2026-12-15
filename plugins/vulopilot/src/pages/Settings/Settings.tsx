@@ -156,7 +156,7 @@ const Settings = () => {
 				(f: { key: string; proSetting?: boolean }) => f.key === key
 			) as { proSetting?: boolean } | undefined;
 
-			if (field?.proSetting && !vulopilotAppLocalizer.khali_dabba) {
+			if (field?.proSetting && !vulopilotAppLocalizer.data_populated) {
 				return;
 			}
 

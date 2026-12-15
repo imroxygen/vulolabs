@@ -118,7 +118,7 @@ class Communications {
 	 * it only surfaces once the VuloMail promotion and telemetry consent have been resolved.
 	 */
 	public function request_pro_update_notice() {
-		if ( ! is_admin() || ! Util::is_khali_dabba() ) {
+		if ( ! is_admin() || ! Util::moowoodle_is_populated() ) {
 			return;
 		}
 
@@ -152,7 +152,7 @@ class Communications {
 	 * still ranks below the VuloMail promotion so that one is offered first.
 	 */
 	public function request_unsupported_extension_notice() {
-		if ( ! is_admin() || Util::is_khali_dabba() ) {
+		if ( ! is_admin() || Util::moowoodle_is_populated() ) {
 			return;
 		}
 

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -94,9 +94,9 @@ const TAB = {
 };
 
 const SEVERITY_LABEL: Record<Severity, string> = {
-	critical: __('Critical', 'notifima'),
-	warning: __('Warning', 'notifima'),
-	info: __('Info', 'notifima'),
+	critical: __('Critical', 'woocommerce-product-stock-alert'),
+	warning: __('Warning', 'woocommerce-product-stock-alert'),
+	info: __('Info', 'woocommerce-product-stock-alert'),
 };
 
 const SEVERITY_ICON: Record<Severity, string> = {
@@ -112,16 +112,16 @@ const SEVERITY_ORDER: Record<Severity, number> = {
 };
 
 const STATUS_LABEL: Record<SubscriptionStatus, string> = {
-	subscribed: __('Waiting', 'notifima'),
-	unsubscribed: __('Unsubscribed', 'notifima'),
-	notification_sent: __('Notified', 'notifima'),
-	notification_failed: __('Failed', 'notifima'),
+	subscribed: __('Waiting', 'woocommerce-product-stock-alert'),
+	unsubscribed: __('Unsubscribed', 'woocommerce-product-stock-alert'),
+	notification_sent: __('Notified', 'woocommerce-product-stock-alert'),
+	notification_failed: __('Failed', 'woocommerce-product-stock-alert'),
 };
 
 const STOCK_LABEL: Record<string, string> = {
-	instock: __('In stock', 'notifima'),
-	outofstock: __('Out of stock', 'notifima'),
-	onbackorder: __('On backorder', 'notifima'),
+	instock: __('In stock', 'woocommerce-product-stock-alert'),
+	outofstock: __('Out of stock', 'woocommerce-product-stock-alert'),
+	onbackorder: __('On backorder', 'woocommerce-product-stock-alert'),
 };
 
 const numberFormat = new Intl.NumberFormat();
@@ -179,7 +179,7 @@ const formatAgo = (isoDateTime: string): string => {
 		}
 	}
 
-	return __('just now', 'notifima');
+	return __('just now', 'woocommerce-product-stock-alert');
 };
 
 /**
@@ -202,7 +202,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 					'%s product is back in stock, but its shoppers weren’t told',
 					'%s products are back in stock, but their shoppers weren’t told',
 					products.restocked,
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				numberFormat.format(products.restocked)
 			),
@@ -212,14 +212,14 @@ const buildInsights = (data: DashboardData): Insight[] => {
 					'%s shopper is still waiting. Notifima emails subscribers when a product’s stock status changes to In stock; stock changed by an import or directly in the database doesn’t trigger it. Update the stock from the product to send the email.',
 					'%s shoppers are still waiting. Notifima emails subscribers when a product’s stock status changes to In stock; stock changed by an import or directly in the database doesn’t trigger it. Update the stock from the product to send the email.',
 					products.restocked_waiting,
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				numberFormat.format(products.restocked_waiting)
 			),
-			cta: __('Review products', 'notifima'),
-			link: appLocalizer.khali_dabba
+			cta: __('Review products', 'woocommerce-product-stock-alert'),
+			link: notifimaAppLocalizer.data_populated
 				? TAB.inventory
-				: `${appLocalizer.admin_url}edit.php?post_type=product&stock_status=instock`,
+				: `${notifimaAppLocalizer.admin_url}edit.php?post_type=product&stock_status=instock`,
 		});
 	}
 
@@ -227,18 +227,18 @@ const buildInsights = (data: DashboardData): Insight[] => {
 		insights.push({
 			id: 'email-off',
 			severity: 'critical',
-			title: __('The back-in-stock email is turned off', 'notifima'),
+			title: __('The back-in-stock email is turned off', 'woocommerce-product-stock-alert'),
 			detail: sprintf(
 				/* translators: %s: number of shoppers. */
 				_n(
 					'%s shopper is waiting, and won’t be told when the product returns.',
 					'%s shoppers are waiting, and none of them will be told when their product returns.',
 					waiting,
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				numberFormat.format(waiting)
 			),
-			cta: __('Turn it on', 'notifima'),
+			cta: __('Turn it on', 'woocommerce-product-stock-alert'),
 			link: setup.email_url,
 		});
 	}
@@ -253,15 +253,15 @@ const buildInsights = (data: DashboardData): Insight[] => {
 					'%s back-in-stock email couldn’t be sent',
 					'%s back-in-stock emails couldn’t be sent',
 					failed,
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				numberFormat.format(failed)
 			),
 			detail: __(
 				'Notifima tries again once on its own. If emails keep failing, check that your site can send email; an SMTP plugin usually fixes it.',
-				'notifima'
+				'woocommerce-product-stock-alert'
 			),
-			cta: __('Check email settings', 'notifima'),
+			cta: __('Check email settings', 'woocommerce-product-stock-alert'),
 			link: setup.email_url,
 		});
 	}
@@ -280,7 +280,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				/* translators: 1: percentage drop, 2: number of days. */
 				__(
 					'New subscriptions are down %1$s%% on the previous %2$s days',
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				Math.abs(subscriptionChange),
 				periodDays
@@ -289,12 +289,12 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				/* translators: 1: subscriptions this period, 2: subscriptions in the previous period. */
 				__(
 					'%1$s this period against %2$s before it. Check that the form still shows on your out-of-stock products.',
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				numberFormat.format(subscriptions.new.current),
 				numberFormat.format(subscriptions.new.previous)
 			),
-			cta: __('Review the form', 'notifima'),
+			cta: __('Review the form', 'woocommerce-product-stock-alert'),
 			link: TAB.automation,
 		});
 	}
@@ -316,10 +316,10 @@ const buildInsights = (data: DashboardData): Insight[] => {
 						'%1$s shopper is waiting for %2$s',
 						'%1$s shoppers are waiting for %2$s',
 						product.waiting,
-						'notifima'
+						'woocommerce-product-stock-alert'
 					),
 					numberFormat.format(product.waiting),
-					product.name || __('a deleted product', 'notifima')
+					product.name || __('a deleted product', 'woocommerce-product-stock-alert')
 				),
 				detail:
 					product.price > 0
@@ -327,7 +327,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 								/* translators: %s: an amount. */
 								__(
 									'Worth %s at today’s price. Restock it and they are emailed right away.',
-									'notifima'
+									'woocommerce-product-stock-alert'
 								),
 								formatMoney(
 									product.price * product.waiting,
@@ -336,9 +336,9 @@ const buildInsights = (data: DashboardData): Insight[] => {
 							)
 						: __(
 								'Restock it and they are emailed right away.',
-								'notifima'
+								'woocommerce-product-stock-alert'
 							),
-				cta: __('Restock it', 'notifima'),
+				cta: __('Restock it', 'woocommerce-product-stock-alert'),
 				link: product.edit_url || data.setup.products_url,
 			});
 		});
@@ -359,58 +359,58 @@ const buildSetupSteps = (data: DashboardData) => {
 		{
 			id: 'email',
 			done: setup.email_enabled,
-			title: __('Turn on the back-in-stock email', 'notifima'),
-			doneTitle: __('Back-in-stock email is on', 'notifima'),
+			title: __('Turn on the back-in-stock email', 'woocommerce-product-stock-alert'),
+			doneTitle: __('Back-in-stock email is on', 'woocommerce-product-stock-alert'),
 			detail: __(
 				'WooCommerce sends it when a product someone is waiting for is back. While it is off, no one is told.',
-				'notifima'
+				'woocommerce-product-stock-alert'
 			),
-			cta: __('Open email settings', 'notifima'),
+			cta: __('Open email settings', 'woocommerce-product-stock-alert'),
 			link: setup.email_url,
 		},
 		{
 			id: 'form',
 			done: setup.form_customized,
-			title: __('Make the form yours', 'notifima'),
-			doneTitle: __('Subscription form customized', 'notifima'),
+			title: __('Make the form yours', 'woocommerce-product-stock-alert'),
+			doneTitle: __('Subscription form customized', 'woocommerce-product-stock-alert'),
 			detail: __(
 				'Set the text, button and fields shoppers see on out-of-stock products.',
-				'notifima'
+				'woocommerce-product-stock-alert'
 			),
-			cta: __('Design the form', 'notifima'),
+			cta: __('Design the form', 'woocommerce-product-stock-alert'),
 			link: TAB.formDesigner,
 		},
 		{
 			id: 'subscriber',
 			done: subscriptions.total > 0,
-			title: __('Get your first subscriber', 'notifima'),
+			title: __('Get your first subscriber', 'woocommerce-product-stock-alert'),
 			doneTitle: sprintf(
 				/* translators: %s: number of subscriptions. */
 				_n(
 					'%s subscription so far',
 					'%s subscriptions so far',
 					subscriptions.total,
-					'notifima'
+					'woocommerce-product-stock-alert'
 				),
 				numberFormat.format(subscriptions.total)
 			),
 			detail: __(
 				'The form shows on every out-of-stock product. Open one to see it as shoppers do.',
-				'notifima'
+				'woocommerce-product-stock-alert'
 			),
-			cta: __('See out-of-stock products', 'notifima'),
+			cta: __('See out-of-stock products', 'woocommerce-product-stock-alert'),
 			link: setup.products_url,
 		},
 		{
 			id: 'notify',
 			done: (subscriptions.by_status.notification_sent ?? 0) > 0,
-			title: __('Send your first back-in-stock email', 'notifima'),
-			doneTitle: __('First back-in-stock email sent', 'notifima'),
+			title: __('Send your first back-in-stock email', 'woocommerce-product-stock-alert'),
+			doneTitle: __('First back-in-stock email sent', 'woocommerce-product-stock-alert'),
 			detail: __(
 				'Restock a product someone is waiting for, and Notifima emails them on its own.',
-				'notifima'
+				'woocommerce-product-stock-alert'
 			),
-			cta: __('Restock a product', 'notifima'),
+			cta: __('Restock a product', 'woocommerce-product-stock-alert'),
 			link: firstWanted?.edit_url || setup.products_url,
 		},
 	];
@@ -427,7 +427,7 @@ const changeBadge = (
 
 	if (null === change) {
 		return period.current > 0
-			? { text: __('New', 'notifima'), color: 'gray' }
+			? { text: __('New', 'woocommerce-product-stock-alert'), color: 'gray' }
 			: undefined;
 	}
 
@@ -460,7 +460,7 @@ const DailyTrend = ({ daily }: { daily: DashboardData['daily'] }) => {
 	const describe = (count: number) =>
 		sprintf(
 			/* translators: %s: number of subscriptions. */
-			_n('%s subscription', '%s subscriptions', count, 'notifima'),
+			_n('%s subscription', '%s subscriptions', count, 'woocommerce-product-stock-alert'),
 			numberFormat.format(count)
 		);
 
@@ -471,7 +471,7 @@ const DailyTrend = ({ daily }: { daily: DashboardData['daily'] }) => {
 				<p>
 					{__(
 						'No new subscriptions in this period yet. Each signup from an out-of-stock product shows up here.',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					)}
 				</p>
 			</div>
@@ -536,16 +536,16 @@ const DailyTrend = ({ daily }: { daily: DashboardData['daily'] }) => {
 						day: 'numeric',
 					})}
 				</span>
-				<span>{__('Today', 'notifima')}</span>
+				<span>{__('Today', 'woocommerce-product-stock-alert')}</span>
 			</div>
 			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
 			<div className="screen-reader-text">
 				<table>
-					<caption>{__('New subscriptions per day', 'notifima')}</caption>
+					<caption>{__('New subscriptions per day', 'woocommerce-product-stock-alert')}</caption>
 					<thead>
 						<tr>
-							<th scope="col">{__('Date', 'notifima')}</th>
-							<th scope="col">{__('Subscriptions', 'notifima')}</th>
+							<th scope="col">{__('Date', 'woocommerce-product-stock-alert')}</th>
+							<th scope="col">{__('Subscriptions', 'woocommerce-product-stock-alert')}</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -628,8 +628,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 		setIsRefreshing(true);
 		axios
-			.get(getApiLink(appLocalizer, 'dashboard'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(notifimaAppLocalizer, 'dashboard'), {
+				headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce },
 				params: { days },
 			})
 			.then((response) => !cancelled && setData(response.data))
@@ -648,7 +648,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					<i className="adminfont-error" aria-hidden="true" />
 					{__(
 						'The dashboard figures could not be loaded. Reload the page, or contact support if it keeps happening.',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					)}
 				</div>
 				{team}
@@ -662,7 +662,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			<div
 				className="nf-insights"
 				aria-busy="true"
-				aria-label={__('Loading dashboard', 'notifima')}
+				aria-label={__('Loading dashboard', 'woocommerce-product-stock-alert')}
 			>
 				<ContainerComponent className="nf-insights-grid">
 					<ColumnComponent grid={6} className="nf-col-60">
@@ -704,10 +704,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	const setupCard = setupComplete ? null : (
 		<CardComponent
-			title={__('Get Notifima ready', 'notifima')}
+			title={__('Get Notifima ready', 'woocommerce-product-stock-alert')}
 			desc={sprintf(
 				/* translators: 1: steps done, 2: total steps. */
-				__('%1$s of %2$s steps done.', 'notifima'),
+				__('%1$s of %2$s steps done.', 'woocommerce-product-stock-alert'),
 				doneSteps,
 				steps.length
 			)}
@@ -719,7 +719,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					aria-valuemin={0}
 					aria-valuemax={steps.length}
 					aria-valuenow={doneSteps}
-					aria-label={__('Setup progress', 'notifima')}
+					aria-label={__('Setup progress', 'woocommerce-product-stock-alert')}
 				>
 					<span
 						style={{
@@ -760,7 +760,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									{step.done ? step.doneTitle : step.title}
 									{step.done && (
 										<span className="screen-reader-text">
-											{` ${__('(done)', 'notifima')}`}
+											{` ${__('(done)', 'woocommerce-product-stock-alert')}`}
 										</span>
 									)}
 								</strong>
@@ -811,7 +811,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							/* translators: %1$s: number of days (used twice). */
 							__(
 								'Last %1$s days, compared with the %1$s days before',
-								'notifima'
+								'woocommerce-product-stock-alert'
 							),
 							periodDays
 						)}
@@ -820,7 +820,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				<div
 					className="nf-insights-range"
 					role="group"
-					aria-label={__('Reporting period', 'notifima')}
+					aria-label={__('Reporting period', 'woocommerce-product-stock-alert')}
 				>
 					{periodChoices.map((choice) => (
 						<button
@@ -833,7 +833,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						>
 							{sprintf(
 								/* translators: %s: number of days; "30d" means 30 days. */
-								__('%sd', 'notifima'),
+								__('%sd', 'woocommerce-product-stock-alert'),
 								choice
 							)}
 						</button>
@@ -847,13 +847,13 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					items={[
 						{
 							icon: 'subscriber',
-							label: __('New subscriptions', 'notifima'),
+							label: __('New subscriptions', 'woocommerce-product-stock-alert'),
 							value: numberFormat.format(
 								subscriptions.new.current
 							),
 							caption: sprintf(
 								/* translators: 1: a number, 2: number of days. */
-								__('%1$s the %2$s days before', 'notifima'),
+								__('%1$s the %2$s days before', 'woocommerce-product-stock-alert'),
 								numberFormat.format(subscriptions.new.previous),
 								periodDays
 							),
@@ -863,7 +863,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'person',
-							label: __('Shoppers waiting', 'notifima'),
+							label: __('Shoppers waiting', 'woocommerce-product-stock-alert'),
 							value: numberFormat.format(waiting),
 							caption: sprintf(
 								/* translators: %s: number of products. */
@@ -871,14 +871,14 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									'for %s product',
 									'for %s products',
 									products.waiting,
-									'notifima'
+									'woocommerce-product-stock-alert'
 								),
 								`${numberFormat.format(products.waiting)}${products.limited ? '+' : ''}`
 							),
 						},
 						{
 							icon: 'revenue',
-							label: __('Demand waiting', 'notifima'),
+							label: __('Demand waiting', 'woocommerce-product-stock-alert'),
 							value: formatMoney(
 								products.demand_value,
 								data.currency
@@ -889,24 +889,24 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									'on %s out-of-stock product',
 									'on %s out-of-stock products',
 									products.out_of_stock,
-									'notifima'
+									'woocommerce-product-stock-alert'
 								),
 								numberFormat.format(products.out_of_stock)
 							),
 						},
 						{
 							icon: 'mail',
-							label: __('Back-in-stock emails sent', 'notifima'),
+							label: __('Back-in-stock emails sent', 'woocommerce-product-stock-alert'),
 							value: numberFormat.format(
 								byStatus.notification_sent ?? 0
 							),
-							caption: __('Since Notifima was installed', 'notifima'),
+							caption: __('Since Notifima was installed', 'woocommerce-product-stock-alert'),
 							badge:
 								failedEmails > 0
 									? {
 											text: sprintf(
 												/* translators: %s: number of failed emails. */
-												__('%s failed', 'notifima'),
+												__('%s failed', 'woocommerce-product-stock-alert'),
 												numberFormat.format(
 													failedEmails
 												)
@@ -924,7 +924,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					<div className="nf-insights-stack">
 						{(insights.length > 0 || setupComplete) && (
 							<CardComponent
-								title={__('Needs your attention', 'notifima')}
+								title={__('Needs your attention', 'woocommerce-product-stock-alert')}
 								desc={
 									insights.length > 0
 										? sprintf(
@@ -933,7 +933,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 													'%s thing to look at',
 													'%s things to look at',
 													insights.length,
-													'notifima'
+													'woocommerce-product-stock-alert'
 												),
 												numberFormat.format(
 													insights.length
@@ -941,7 +941,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 											)
 										: __(
 												'Nothing waiting on you',
-												'notifima'
+												'woocommerce-product-stock-alert'
 											)
 								}
 							>
@@ -1009,13 +1009,13 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 												{showAllInsights
 													? __(
 															'Show fewer',
-															'notifima'
+															'woocommerce-product-stock-alert'
 														)
 													: sprintf(
 															/* translators: %s: number of items. */
 															__(
 																'Show all %s',
-																'notifima'
+																'woocommerce-product-stock-alert'
 															),
 															insights.length
 														)}
@@ -1030,7 +1030,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 										/>
 										{__(
 											'Shoppers are subscribing and being told when their products are back.',
-											'notifima'
+											'woocommerce-product-stock-alert'
 										)}
 									</p>
 								)}
@@ -1038,14 +1038,14 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 
 						<CardComponent
-							title={__('New subscriptions per day', 'notifima')}
+							title={__('New subscriptions per day', 'woocommerce-product-stock-alert')}
 							desc={sprintf(
 								/* translators: 1: number of subscriptions, 2: number of days. */
 								_n(
 									'%1$s in the last %2$s days',
 									'%1$s in the last %2$s days',
 									subscriptions.new.current,
-									'notifima'
+									'woocommerce-product-stock-alert'
 								),
 								numberFormat.format(subscriptions.new.current),
 								periodDays
@@ -1061,15 +1061,15 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						</CardComponent>
 
 						<CardComponent
-							title={__('Most-wanted products', 'notifima')}
-							desc={__('By shoppers waiting now', 'notifima')}
+							title={__('Most-wanted products', 'woocommerce-product-stock-alert')}
+							desc={__('By shoppers waiting now', 'woocommerce-product-stock-alert')}
 							action={
-								appLocalizer.khali_dabba ? (
+								notifimaAppLocalizer.data_populated ? (
 									<a
 										className="nf-insights-more"
 										href={TAB.inventory}
 									>
-										{__('All products', 'notifima')}
+										{__('All products', 'woocommerce-product-stock-alert')}
 										<i
 											className="adminfont-arrow-right"
 											aria-hidden="true"
@@ -1083,10 +1083,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									<thead>
 										<tr>
 											<th scope="col">
-												{__('Product', 'notifima')}
+												{__('Product', 'woocommerce-product-stock-alert')}
 											</th>
 											<th scope="col">
-												{__('Waiting', 'notifima')}
+												{__('Waiting', 'woocommerce-product-stock-alert')}
 											</th>
 											<th
 												scope="col"
@@ -1094,18 +1094,18 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 											>
 												{sprintf(
 													/* translators: %s: number of days. */
-													__('New, %sd', 'notifima'),
+													__('New, %sd', 'woocommerce-product-stock-alert'),
 													periodDays
 												)}
 											</th>
 											<th scope="col">
-												{__('Stock', 'notifima')}
+												{__('Stock', 'woocommerce-product-stock-alert')}
 											</th>
 											<th scope="col">
 												<span className="screen-reader-text">
 													{__(
 														'Edit product',
-														'notifima'
+														'woocommerce-product-stock-alert'
 													)}
 												</span>
 											</th>
@@ -1118,7 +1118,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 													{product.name ||
 														__(
 															'Deleted product',
-															'notifima'
+															'woocommerce-product-stock-alert'
 														)}
 												</td>
 												<td>
@@ -1161,7 +1161,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 														>
 															{__(
 																'Edit product',
-																'notifima'
+																'woocommerce-product-stock-alert'
 															)}
 														</a>
 													)}
@@ -1174,7 +1174,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								<p className="nf-insights-empty">
 									{__(
 										'No one is waiting for a product right now. Products with shoppers waiting are ranked here.',
-										'notifima'
+										'woocommerce-product-stock-alert'
 									)}
 								</p>
 							)}
@@ -1187,22 +1187,22 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						{team}
 						{setupCard}
 						<CardComponent
-							title={__('Notification health', 'notifima')}
+							title={__('Notification health', 'woocommerce-product-stock-alert')}
 							desc={
 								setup.email_enabled
 									? __(
 											'Back-in-stock emails are going out',
-											'notifima'
+											'woocommerce-product-stock-alert'
 										)
 									: __(
 											'The back-in-stock email is off',
-											'notifima'
+											'woocommerce-product-stock-alert'
 										)
 							}
 						>
 							<dl className="nf-insights-pulse">
 								<div>
-									<dt>{__('Back-in-stock email', 'notifima')}</dt>
+									<dt>{__('Back-in-stock email', 'woocommerce-product-stock-alert')}</dt>
 									<dd>
 										<span
 											className={`nf-insights-dot ${setup.email_enabled ? 'is-good' : 'is-off'}`}
@@ -1210,13 +1210,13 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 										/>
 										<a href={setup.email_url}>
 											{setup.email_enabled
-												? __('On', 'notifima')
-												: __('Off', 'notifima')}
+												? __('On', 'woocommerce-product-stock-alert')
+												: __('Off', 'woocommerce-product-stock-alert')}
 										</a>
 									</dd>
 								</div>
 								<div>
-									<dt>{__('Emails sent', 'notifima')}</dt>
+									<dt>{__('Emails sent', 'woocommerce-product-stock-alert')}</dt>
 									<dd>
 										{numberFormat.format(
 											byStatus.notification_sent ?? 0
@@ -1224,11 +1224,11 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									</dd>
 								</div>
 								<div>
-									<dt>{__('Failed', 'notifima')}</dt>
+									<dt>{__('Failed', 'woocommerce-product-stock-alert')}</dt>
 									<dd>{numberFormat.format(failedEmails)}</dd>
 								</div>
 								<div>
-									<dt>{__('Unsubscribed', 'notifima')}</dt>
+									<dt>{__('Unsubscribed', 'woocommerce-product-stock-alert')}</dt>
 									<dd>
 										{numberFormat.format(
 											byStatus.unsubscribed ?? 0
@@ -1239,16 +1239,16 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						</CardComponent>
 
 						<CardComponent
-							title={__('Latest subscribers', 'notifima')}
-							desc={__('Most recent first', 'notifima')}
+							title={__('Latest subscribers', 'woocommerce-product-stock-alert')}
+							desc={__('Most recent first', 'woocommerce-product-stock-alert')}
 							action={
 								data.recent.length > 0 &&
-								appLocalizer.khali_dabba ? (
+								notifimaAppLocalizer.data_populated ? (
 									<a
 										className="nf-insights-more"
 										href={TAB.subscribers}
 									>
-										{__('View all', 'notifima')}
+										{__('View all', 'woocommerce-product-stock-alert')}
 										<i
 											className="adminfont-arrow-right"
 											aria-hidden="true"
@@ -1275,7 +1275,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 													{subscriber.product ||
 														__(
 															'Deleted product',
-															'notifima'
+															'woocommerce-product-stock-alert'
 														)}
 												</span>
 											</span>
@@ -1296,7 +1296,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								</ul>
 							) : (
 								<p className="nf-insights-empty">
-									{__('No subscribers yet.', 'notifima')}
+									{__('No subscribers yet.', 'woocommerce-product-stock-alert')}
 								</p>
 							)}
 						</CardComponent>

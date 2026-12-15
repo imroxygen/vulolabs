@@ -15,7 +15,7 @@ export default {
 			key: 'store_rating_page',
 			type: 'notice',
 			message: __(
-				`Store reviews are managed separately from product/listing reviews. You can configure product/listing reviews directly from your <a class="link-item" href="${appLocalizer.site_url}/wp-admin/admin.php?page=wc-settings&tab=products" target="_blank">WooCommerce settings</a>.`,
+				`Store reviews are managed separately from product/listing reviews. You can configure product/listing reviews directly from your <a class="link-item" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=wc-settings&tab=products" target="_blank">WooCommerce settings</a>.`,
 				'multivendorx'
 			),
 			noticeType: 'info',

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
@@ -136,8 +136,8 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 		setIsLoading(true);
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'commissions'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'commissions'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: { format: 'reports' },
 		})
 			.then((response) => {
@@ -314,8 +314,8 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, 'commissions'),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, 'commissions'),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: { format: 'reports', top_stores: 3 },
 		})
 			.then((response) => {
@@ -333,8 +333,8 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 		setIsLoading(true);
 		axios({
 			method: 'GET',
-			url: `${appLocalizer.apiUrl}/wc/v3/coupons`,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/coupons`,
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				per_page: 100, // fetch enough to rank properly
 			},
@@ -356,8 +356,8 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 
 		axios({
 			method: 'GET',
-			url: `${appLocalizer.apiUrl}/wc-analytics/customers`,
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: `${multivendorxAppLocalizer.apiUrl}/wc-analytics/customers`,
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 			params: {
 				per_page: 3, // only top 5
 				orderby: 'total_spend', // server-side sort
@@ -480,7 +480,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 									key={`store-${index}`}
 									title={coupon.code}
 									isLoading={isLoading}
-									titleLink={`${appLocalizer.site_url}/wp-admin/post.php?post=${coupon.id}&action=edit`}
+									titleLink={`${multivendorxAppLocalizer.site_url}/wp-admin/post.php?post=${coupon.id}&action=edit`}
 									avatar={{
 										iconClass: 'coupon',
 									}}
@@ -520,7 +520,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 										key={`customer-${index}`}
 										title={customer.username}
 										isLoading={isLoading}
-										titleLink={`${appLocalizer.site_url}/wp-admin/user-edit.php?user_id=${customer.user_id}`}
+										titleLink={`${multivendorxAppLocalizer.site_url}/wp-admin/user-edit.php?user_id=${customer.user_id}`}
 										avatar={{
 											text: (
 												customer.username
@@ -528,7 +528,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 													.charAt(0) || ''
 											).toUpperCase(),
 											iconClass: 'person',
-											link: `${appLocalizer.site_url}/wp-admin/user-edit.php?user_id=${customer.user_id}`,
+											link: `${multivendorxAppLocalizer.site_url}/wp-admin/user-edit.php?user_id=${customer.user_id}`,
 										}}
 										descriptions={[
 											{
@@ -570,7 +570,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 										key={`store-${index}`}
 										title={store.store_name || ''}
 										isLoading={isLoading}
-										titleLink={`${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=stores&edit/${store.store_id}/&subtab=store-overview`}
+										titleLink={`${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=stores&edit/${store.store_id}/&subtab=store-overview`}
 										avatar={{
 											text: (
 												store.store_name
@@ -578,7 +578,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 													.charAt(0) || ''
 											).toUpperCase(),
 											iconClass: 'storefront',
-											link: `${appLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=stores&edit/${store.store_id}/&subtab=store-overview`,
+											link: `${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=stores&edit/${store.store_id}/&subtab=store-overview`,
 										}}
 										descriptions={[
 											{

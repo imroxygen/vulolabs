@@ -172,7 +172,7 @@ class Admin {
             }
 
             // Register upgrade to pro submenu page.
-            if ( ! Utill::is_khali_dabba() ) {
+            if ( ! Utill::multivendorx_is_populated() ) {
                 add_submenu_page(
                     'multivendorx',
                     __( 'Upgrade to Pro', 'dc-woocommerce-multi-vendor' ),
@@ -207,7 +207,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::is_khali_dabba() ) {
+        if ( Utill::multivendorx_is_populated() ) {
             return;
         }
 

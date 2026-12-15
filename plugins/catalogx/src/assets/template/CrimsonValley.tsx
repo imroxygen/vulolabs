@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export const CrimsonValley = {
 	id: 'crimson-valley',
-	name: __('Crimson Valley', 'catalogx'),
+	name: __('Crimson Valley', 'woocommerce-catalog-enquiry'),
 	blocks: [
 		// Full width header with accent bar
 		{
@@ -62,7 +62,7 @@ export const CrimsonValley = {
 						id: 5,
 						type: 'heading',
 						name: 'email-heading',
-						text: __('Product Enquiry', 'catalogx'),
+						text: __('Product Enquiry', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 1.5,
@@ -76,7 +76,7 @@ export const CrimsonValley = {
 						id: 6,
 						type: 'richtext',
 						name: 'timestamp',
-						html: __('Received: {date_time}', 'catalogx'),
+						html: __('Received: {date_time}', 'woocommerce-catalog-enquiry'),
 						style: {
 							fontSize: 0.85,
 							lineHeight: 1.5,
@@ -118,7 +118,7 @@ export const CrimsonValley = {
 						id: 13,
 						type: 'richtext',
 						name: 'footer-note',
-						html: __('<small style="color: #9ca3af; font-size: 0.75rem;">This is an automated notification. Please do not reply directly to this email.</small>', 'catalogx'),
+						html: __('<small style="color: #9ca3af; font-size: 0.75rem;">This is an automated notification. Please do not reply directly to this email.</small>', 'woocommerce-catalog-enquiry'),
 						style: {
 							textAlign: 'center',
 							paddingTop: '1rem',

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
@@ -84,8 +84,8 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 		axios({
 			method: 'GET',
-			url: getApiLink(appLocalizer, `commissions/${commissionId}`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			url: getApiLink(multivendorxAppLocalizer, `commissions/${commissionId}`),
+			headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 		})
 			.then((res) => {
 				const commission = res.data || {};
@@ -95,10 +95,10 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 					axios({
 						method: 'GET',
 						url: getApiLink(
-							appLocalizer,
+							multivendorxAppLocalizer,
 							`stores/${commission.store_id}`
 						),
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					})
 						.then((storeRes) => {
 							setStoreData(storeRes.data || {});
@@ -109,8 +109,8 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 				if (commission.order_id) {
 					axios({
 						method: 'GET',
-						url: `${appLocalizer.apiUrl}/wc/v3/orders/${commission.order_id}/refunds`,
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${commission.order_id}/refunds`,
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					})
 						.then((refundRes) => {
 							const refunds = refundRes.data || [];
@@ -134,8 +134,8 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 					axios({
 						method: 'GET',
-						url: `${appLocalizer.apiUrl}/wc/v3/orders/${commission.order_id}`,
-						headers: { 'X-WP-Nonce': appLocalizer.nonce },
+						url: `${multivendorxAppLocalizer.apiUrl}/wc/v3/orders/${commission.order_id}`,
+						headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					})
 						.then((orderRes) => {
 							const order = orderRes.data || {};
@@ -375,11 +375,11 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 				rows={orderItemRows}
 				showMenu={false}
 				currency={{
-					currencySymbol: appLocalizer.currency_symbol,
-					priceDecimals: appLocalizer.price_decimals,
-					decimalSeparator: appLocalizer.decimal_separator,
-					thousandSeparator: appLocalizer.thousand_separator,
-					currencyPosition: appLocalizer.currency_position,
+					currencySymbol: multivendorxAppLocalizer.currency_symbol,
+					priceDecimals: multivendorxAppLocalizer.price_decimals,
+					decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
 			/>
 
@@ -392,14 +392,14 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 						title={__('Shipping', 'dc-woocommerce-multi-vendor')}
 						currency={{
 							currencySymbol:
-								appLocalizer.currency_symbol,
-							priceDecimals: appLocalizer.price_decimals,
+								multivendorxAppLocalizer.currency_symbol,
+							priceDecimals: multivendorxAppLocalizer.price_decimals,
 							decimalSeparator:
-								appLocalizer.decimal_separator,
+								multivendorxAppLocalizer.decimal_separator,
 							thousandSeparator:
-								appLocalizer.thousand_separator,
+								multivendorxAppLocalizer.thousand_separator,
 							currencyPosition:
-								appLocalizer.currency_position,
+								multivendorxAppLocalizer.currency_position,
 						}}
 					/>
 				)}	

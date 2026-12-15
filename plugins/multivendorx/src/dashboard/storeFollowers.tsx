@@ -1,4 +1,4 @@
-/*global  appLocalizer*/
+/*global  multivendorxAppLocalizer*/
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -40,10 +40,10 @@ const StoreFollower: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(getApiLink(appLocalizer, 'follow-stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'follow-stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
-					store_id: appLocalizer.store_id,
+					store_id: multivendorxAppLocalizer.store_id,
 					page: query.paged || 1,
 					row: query.per_page || 10,
 				},
@@ -81,7 +81,7 @@ const StoreFollower: React.FC = () => {
 				isLoading={isLoading}
 				showMenu={false}
 				onQueryUpdate={doRefreshTableData}
-				format={appLocalizer.date_format}
+				format={multivendorxAppLocalizer.date_format}
 			/>
 		</>
 	);

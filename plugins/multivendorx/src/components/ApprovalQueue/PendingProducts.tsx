@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -33,8 +33,8 @@ const PendingProducts: React.FC<object> = () => {
 
 	useEffect(() => {
 		axios
-			.get(getApiLink(appLocalizer, 'stores'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'stores'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: { options: true },
 			})
 			.then((response) => {
@@ -65,9 +65,9 @@ const PendingProducts: React.FC<object> = () => {
 
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wc/v3/products/${productId}`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${productId}`,
 				{ status: action },
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() => {
 				doRefreshTableData({});
@@ -84,14 +84,14 @@ const PendingProducts: React.FC<object> = () => {
 
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wc/v3/products/${rejectProductId}`,
+				`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${rejectProductId}`,
 				{
 					status: 'draft',
 					meta_data: [
 						{ key: '_reject_note', value: rejectReason || '' }, // allow empty string
 					],
 				},
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 			)
 			.then(() => {
 				setRejectPopupOpen(false);
@@ -156,9 +156,9 @@ const PendingProducts: React.FC<object> = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products`, {
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`, {
 				headers: {
-					'X-WP-Nonce': appLocalizer.nonce,
+					'X-WP-Nonce': multivendorxAppLocalizer.nonce,
 				},
 				params: {
 					page: query.paged,
@@ -260,13 +260,13 @@ const PendingProducts: React.FC<object> = () => {
 							placeholder: __('Search products…', 'dc-woocommerce-multi-vendor'),
 						}}
 						filters={filters}
-						format={appLocalizer.date_format}
+						format={multivendorxAppLocalizer.date_format}
 						currency={{
-							currencySymbol: appLocalizer.currency_symbol,
-							priceDecimals: appLocalizer.price_decimals,
-							decimalSeparator: appLocalizer.decimal_separator,
-							thousandSeparator: appLocalizer.thousand_separator,
-							currencyPosition: appLocalizer.currency_position,
+							currencySymbol: multivendorxAppLocalizer.currency_symbol,
+							priceDecimals: multivendorxAppLocalizer.price_decimals,
+							decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+							thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+							currencyPosition: multivendorxAppLocalizer.currency_position,
 						}}
 						rows={sampleRowsData.map(toInfoRow)}
 						totalRows={sampleRowsData.length}
@@ -292,7 +292,7 @@ const PendingProducts: React.FC<object> = () => {
 							</a>
 							<a
 								className="mvx-locked-link"
-								href={`${appLocalizer.admin_url}edit.php?post_type=product`}
+								href={`${multivendorxAppLocalizer.admin_url}edit.php?post_type=product`}
 							>
 								{__('View products', 'dc-woocommerce-multi-vendor')}
 							</a>
@@ -316,13 +316,13 @@ const PendingProducts: React.FC<object> = () => {
 						placeholder: __('Search products…', 'dc-woocommerce-multi-vendor'),
 					}}
 					filters={filters}
-					format={appLocalizer.date_format}
+					format={multivendorxAppLocalizer.date_format}
 					currency={{
-						currencySymbol: appLocalizer.currency_symbol,
-						priceDecimals: appLocalizer.price_decimals,
-						decimalSeparator: appLocalizer.decimal_separator,
-						thousandSeparator: appLocalizer.thousand_separator,
-						currencyPosition: appLocalizer.currency_position,
+						currencySymbol: multivendorxAppLocalizer.currency_symbol,
+						priceDecimals: multivendorxAppLocalizer.price_decimals,
+						decimalSeparator: multivendorxAppLocalizer.decimal_separator,
+						thousandSeparator: multivendorxAppLocalizer.thousand_separator,
+						currencyPosition: multivendorxAppLocalizer.currency_position,
 					}}
 				/>
 			</ListGate>

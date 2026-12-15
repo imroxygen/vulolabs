@@ -125,7 +125,7 @@ class FrontendScripts {
 				// zyra's settings form locks a field whose `dependentPlugin` isn't in this list.
 				'active_plugins' => array(),
 				// zyra's HeaderComponent reads these two keys on every VuloLabs admin screen.
-				'khali_dabba'    => false,
+				'data_populated' => false,
 				'active_modules' => array(),
 			)
 		);

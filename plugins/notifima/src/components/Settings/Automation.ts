@@ -2,8 +2,8 @@ import { __ } from '@wordpress/i18n';
 export default {
     id: 'automation',
     priority: 1,
-    headerTitle: __('Automation', 'notifima'),
-    headerDescription: __('Set the automation rules that control customer subscriptions, restock notifications, and lead time behavior.', 'notifima'),
+    headerTitle: __('Automation', 'woocommerce-product-stock-alert'),
+    headerDescription: __('Set the automation rules that control customer subscriptions, restock notifications, and lead time behavior.', 'woocommerce-product-stock-alert'),
     headerIcon: 'automation',
     groupBySections: true,
     hideSettingHeader: true,
@@ -13,26 +13,26 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'automation',
-            title: __('Automation', 'notifima'),
-            desc: __('Control who can subscribe to restock alerts and when the subscription form is displayed.', 'notifima'),
+            title: __('Automation', 'woocommerce-product-stock-alert'),
+            desc: __('Control who can subscribe to restock alerts and when the subscription form is displayed.', 'woocommerce-product-stock-alert'),
         },
         {
             key: 'is_guest_subscriptions_enable',
             type: 'choice-toggle',
-            label: __('Subscription access', 'notifima'),
+            label: __('Subscription access', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose who is allowed to sign up for restock alerts.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'everyone',
-                    label: __('Everyone', 'notifima'),
+                    label: __('Everyone', 'woocommerce-product-stock-alert'),
                     value: 'everyone',
                 },
                 {
                     key: 'logged_in',
-                    label: __('Logged-in customers only', 'notifima'),
+                    label: __('Logged-in customers only', 'woocommerce-product-stock-alert'),
                     value: 'logged_in',
                 },
             ],
@@ -40,21 +40,21 @@ export default {
         {
             key: 'is_enable_backorders',
             type: 'checkbox',
-            label: __('Show subscription form for', 'notifima'),
+            label: __('Show subscription form for', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose when the "notify me" form appears on a product page.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'outofstock',
                     value: 'outofstock',
-                    label: __('Out of stock', 'notifima'),
+                    label: __('Out of stock', 'woocommerce-product-stock-alert'),
                 },
                 {
                     key: 'onbackorder',
                     value: 'onbackorder',
-                    label: __('On backorder', 'notifima'),
+                    label: __('On backorder', 'woocommerce-product-stock-alert'),
                 }
             ],
             selectDeselect: true,
@@ -63,30 +63,30 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'clock',
-            title: __('Expected Restock Time', 'notifima'),
+            title: __('Expected Restock Time', 'woocommerce-product-stock-alert'),
             desc: __(
                 'Control when and how the expected restock time is shown to shoppers.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'display_lead_times',
             type: 'checkbox',
-            label: __('Product Stock Status', 'notifima'),
+            label: __('Product Stock Status', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose which products display an expected restock time.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'outofstock',
                     value: 'outofstock',
-                    label: __('Out of stock', 'notifima'),
+                    label: __('Out of stock', 'woocommerce-product-stock-alert'),
                 },
                 {
                     key: 'onbackorder',
                     value: 'onbackorder',
-                    label: __('On backorder', 'notifima'),
+                    label: __('On backorder', 'woocommerce-product-stock-alert'),
                 }
             ],
             selectDeselect: true,
@@ -94,10 +94,10 @@ export default {
         {
             key: 'lead_time_format',
             type: 'choice-toggle',
-            label: __('Restock Time Format', 'notifima'),
+            label: __('Restock Time Format', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose how the restock time message appears on product pages.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'display_lead_times',
@@ -107,12 +107,12 @@ export default {
             options: [
                 {
                     key: 'static',
-                    label: __('Static', 'notifima'),
+                    label: __('Static', 'woocommerce-product-stock-alert'),
                     value: 'static',
                 },
                 {
                     key: 'dynamic',
-                    label: __('Dynamic', 'notifima'),
+                    label: __('Dynamic', 'woocommerce-product-stock-alert'),
                     value: 'dynamic',
                     proSetting: true,
                 },
@@ -121,10 +121,10 @@ export default {
         {
             key: 'lead_time_static_text',
             type: 'text',
-            label: __('Default Restock Message', 'notifima'),
+            label: __('Default Restock Message', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Set the message shown when a product doesn\'t have its own restock time.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             size: 20,
             dependent: [
@@ -142,30 +142,30 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'subscriber',
-            title: __('Subscription Experience', 'notifima'),
+            title: __('Subscription Experience', 'woocommerce-product-stock-alert'),
             desc: __(
                 'Customize how customers sign up for and manage restock alerts.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'display_subscription_form_as',
             type: 'choice-toggle',
-            label: __('Display subscription form as', 'notifima'),
+            label: __('Display subscription form as', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose how the sign-up form is shown to customers.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'popup',
                     value: 'popup',
-                    label: __('Popup', 'notifima'),
+                    label: __('Popup', 'woocommerce-product-stock-alert'),
                 },
                 {
                     key: 'inline',
                     value: 'inline',
-                    label: __('Inline In-page', 'notifima'),
+                    label: __('Inline In-page', 'woocommerce-product-stock-alert'),
                 },
             ],
         },
@@ -174,22 +174,22 @@ export default {
             type: 'choice-toggle',
             label: __(
                 'Subscriber visibility',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             settingDescription: __(
                 'Choose whether customers can see how many people have subscribed to a product.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
 
             options: [
                 {
                     key: 'hide_count',
-                    label: __('Hide subscriber count', 'notifima'),
+                    label: __('Hide subscriber count', 'woocommerce-product-stock-alert'),
                     value: 'hide_count',
                 },
                 {
                     key: 'show_count',
-                    label: __('Show subscriber count', 'notifima'),
+                    label: __('Show subscriber count', 'woocommerce-product-stock-alert'),
                     value: 'show_count',
                 },
             ],
@@ -197,10 +197,10 @@ export default {
         {
             key: 'shown_interest_text',
             type: 'textarea',
-            label: __('Subscriber count notification message', 'notifima'),
+            label: __('Subscriber count notification message', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the message shown with the subscriber count on product pages. Use <code>%no_of_subscribed%</code> to display the current subscriber count.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'is_enable_no_interest',
@@ -212,20 +212,20 @@ export default {
             key: 'is_double_optin',
             type: 'choice-toggle',
 
-            label: __('Subscription confirmation', 'notifima'),
+            label: __('Subscription confirmation', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose how customer sign-ups are confirmed.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'subscribe_immediately',
-                    label: __('Subscribe immediately', 'notifima'),
+                    label: __('Subscribe immediately', 'woocommerce-product-stock-alert'),
                     value: 'subscribe_immediately',
                 },
                 {
                     key: 'confirm_via_email',
-                    label: __('Confirm via email', 'notifima'),
+                    label: __('Confirm via email', 'woocommerce-product-stock-alert'),
                     value: 'confirm_via_email',
                 },
             ],
@@ -235,10 +235,10 @@ export default {
         {
             key: 'double_opt_in_success',
             type: 'textarea',
-            label: __('Subscription confirmation message', 'notifima'),
+            label: __('Subscription confirmation message', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the message shown after a customer submits a subscription request.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'is_double_optin',
@@ -250,13 +250,13 @@ export default {
         {
             key: 'unsubscribe_button_text',
             type: 'text',
-            label: __("'Unsubscribe' Button Caption", 'notifima'),
+            label: __("'Unsubscribe' Button Caption", 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'The text on the button subscribed customers click to stop alerts. If left blank, "Unsubscribe" is used.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             size: 20,
-            placeholder: __('Unsubscribe', 'notifima'),
+            placeholder: __('Unsubscribe', 'woocommerce-product-stock-alert'),
         },
 
 
@@ -265,31 +265,31 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'global-community',
-            title: __('Audience Synchronization', 'notifima'),
-            desc: __(`Choose where subscriber details are saved and whether they're sent to your marketing tools.`, 'notifima'),
+            title: __('Audience Synchronization', 'woocommerce-product-stock-alert'),
+            desc: __(`Choose where subscriber details are saved and whether they're sent to your marketing tools.`, 'woocommerce-product-stock-alert'),
         },
         {
             key: 'marketing_provider',
             type: 'choice-toggle',
-            label: __('Marketing integration', 'notifima'),
+            label: __('Marketing integration', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose whether to store subscribers locally or automatically sync them with your Mailchimp audience.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'store_only',
-                    label: __('Store only', 'notifima'),
+                    label: __('Store only', 'woocommerce-product-stock-alert'),
                     value: 'store_only',
                 },
                 {
                     key: 'mailchimp',
-                    label: __('Mailchimp', 'notifima'),
+                    label: __('Mailchimp', 'woocommerce-product-stock-alert'),
                     value: 'mailchimp',
                 },
                 {
                     key: 'klaviyo',
-                    label: __('Klaviyo', 'notifima'),
+                    label: __('Klaviyo', 'woocommerce-product-stock-alert'),
                     value: 'klaviyo',
                 }
             ],
@@ -299,10 +299,10 @@ export default {
             key: 'mailchimp_api',
             type: 'text',
             size: 25,
-            label: __('Mailchimp API key', 'notifima'),
+            label: __('Mailchimp API key', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Generate an API key from your Mailchimp account and paste it here to enable audience synchronization. <a href="https://admin.mailchimp.com/account/api/" target="_blank" rel="noopener noreferrer">Get your API key</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'marketing_provider',
@@ -315,10 +315,10 @@ export default {
             key: 'klaviyo_api',
             type: 'text',
             size: 25,
-            label: __('Klaviyo Private API Key', 'notifima'),
+            label: __('Klaviyo Private API Key', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Generate a Private API Key from your Klaviyo account and paste it here to enable audience synchronization. <a href="https://www.klaviyo.com/settings/account/api-keys" target="_blank" rel="noopener noreferrer">Get your API key</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'marketing_provider',
@@ -334,10 +334,10 @@ export default {
             apilink: 'subscriber-sync',
             buttonText: 'Start',
             buttonIcon: 'centralized-connections',
-            label: __('Marketing integration setup', 'notifima'),
+            label: __('Marketing integration setup', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Connect your selected marketing platform and choose the audience for new subscribers.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'marketing_provider',
@@ -350,34 +350,34 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'live-chat',
-            title: __('SMS & WhatsApp Notifications', 'notifima'),
+            title: __('SMS & WhatsApp Notifications', 'woocommerce-product-stock-alert'),
             desc: __(
                 'Set up text and WhatsApp messages to notify customers when a product is back in stock.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'notifima_notification_channel',
             type: 'choice-toggle',
-            label: __('Notification Channel', 'notifima'),
+            label: __('Notification Channel', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose how product restock notifications should be sent to subscribers.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'sms',
-                    label: __('SMS', 'notifima'),
+                    label: __('SMS', 'woocommerce-product-stock-alert'),
                     value: 'sms',
                 },
                 {
                     key: 'whatsapp',
-                    label: __('WhatsApp', 'notifima'),
+                    label: __('WhatsApp', 'woocommerce-product-stock-alert'),
                     value: 'whatsapp',
                 },
                 {
                     key: 'both',
-                    label: __('SMS & WhatsApp', 'notifima'),
+                    label: __('SMS & WhatsApp', 'woocommerce-product-stock-alert'),
                     value: 'both',
                 },
             ],
@@ -386,20 +386,20 @@ export default {
         {
             key: 'notifima_service_provider',
             type: 'choice-toggle',
-            label: __('Service Provider', 'notifima'),
+            label: __('Service Provider', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose the service provider you want to use for sending restock notifications.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'twilio',
-                    label: __('Twilio', 'notifima'),
+                    label: __('Twilio', 'woocommerce-product-stock-alert'),
                     value: 'twilio',
                 },
                 {
                     key: 'vonage',
-                    label: __('Vonage', 'notifima'),
+                    label: __('Vonage', 'woocommerce-product-stock-alert'),
                     value: 'vonage',
                 },
             ],
@@ -415,10 +415,10 @@ export default {
             key: 'twilio_account_sid',
             type: 'text',
             size: 40,
-            label: __('Account SID', 'notifima'),
+            label: __('Account SID', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Your Twilio Account SID. Find it in your Twilio Console → Account Info. <a href="https://console.twilio.com/" target="_blank" rel="noopener noreferrer">Get it here</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'notifima_service_provider',
@@ -430,10 +430,10 @@ export default {
             key: 'twilio_auth_token',
             type: 'text',
             size: 40,
-            label: __('Auth Token', 'notifima'),
+            label: __('Auth Token', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Private token used to authenticate API requests to your Twilio account. Find it in your Twilio Console → Account Info. <a href="https://console.twilio.com/" target="_blank" rel="noopener noreferrer">Get it here</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'notifima_service_provider',
@@ -445,10 +445,10 @@ export default {
             key: 'twilio_sms_sender_number',
             type: 'text',
             size: 25,
-            label: __('SMS Sender Number', 'notifima'),
+            label: __('SMS Sender Number', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Twilio phone number used to send SMS restock notifications.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -466,10 +466,10 @@ export default {
             key: 'twilio_whatsapp_sender_number',
             type: 'text',
             size: 25,
-            label: __('WhatsApp Sender Number', 'notifima'),
+            label: __('WhatsApp Sender Number', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'WhatsApp-enabled Twilio number used to send restock notifications.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -489,10 +489,10 @@ export default {
             key: 'vonage_sms_api_key',
             type: 'text',
             size: 40,
-            label: __('API Key', 'notifima'),
+            label: __('API Key', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Vonage API key used to authenticate SMS API requests. <a href="https://dashboard.nexmo.com/" target="_blank" rel="noopener noreferrer">Get it here</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -510,10 +510,10 @@ export default {
             key: 'vonage_sms_api_secret',
             type: 'text',
             size: 40,
-            label: __('API Secret', 'notifima'),
+            label: __('API Secret', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Vonage API secret used to authenticate SMS API requests. <a href="https://dashboard.nexmo.com/" target="_blank" rel="noopener noreferrer">Get it here</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -531,10 +531,10 @@ export default {
             key: 'vonage_sms_sender',
             type: 'text',
             size: 25,
-            label: __('SMS Sender', 'notifima'),
+            label: __('SMS Sender', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Sender name or number used to send SMS restock notifications.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -554,10 +554,10 @@ export default {
             key: 'vonage_whatsapp_application_id',
             type: 'text',
             size: 40,
-            label: __('Application ID', 'notifima'),
+            label: __('Application ID', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Vonage Application ID used to authenticate WhatsApp Messages API requests. <a href="https://dashboard.nexmo.com/" target="_blank" rel="noopener noreferrer">Get it here</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -575,10 +575,10 @@ export default {
             key: 'vonage_whatsapp_private_key',
             type: 'textarea',
             size: 40,
-            label: __('Private Key', 'notifima'),
+            label: __('Private Key', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Private key for your Vonage Application, used to authenticate WhatsApp Messages API requests. <a href="https://dashboard.nexmo.com/" target="_blank" rel="noopener noreferrer">Get it here</a>.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -596,10 +596,10 @@ export default {
             key: 'vonage_whatsapp_sender_number',
             type: 'text',
             size: 25,
-            label: __('WhatsApp Sender Number', 'notifima'),
+            label: __('WhatsApp Sender Number', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'WhatsApp-enabled Vonage number used to send restock notifications.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: [
                 {
@@ -618,10 +618,10 @@ export default {
         {
             key: 'notifima_sms_message',
             type: 'textarea',
-            label: __('SMS Message', 'notifima'),
+            label: __('SMS Message', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the back-in-stock message sent to subscribers. Available placeholders: {product_name}, {product_url}.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'notifima_notification_channel',
@@ -632,10 +632,10 @@ export default {
         {
             key: 'notifima_whatsapp_message',
             type: 'textarea',
-            label: __('WhatsApp Message', 'notifima'),
+            label: __('WhatsApp Message', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Customize the WhatsApp back-in-stock message sent to subscribers. Available placeholders: {product_name}, {product_url}.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             dependent: {
                 key: 'notifima_notification_channel',
@@ -648,25 +648,25 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'mail',
-            title: __('Notification Delivery', 'notifima'),
-            desc: __('Control how back-in-stock notifications are delivered to subscribers.', 'notifima'),
+            title: __('Notification Delivery', 'woocommerce-product-stock-alert'),
+            desc: __('Control how back-in-stock notifications are delivered to subscribers.', 'woocommerce-product-stock-alert'),
         },
         {
             key: 'notification_delivery_method',
             type: 'choice-toggle',
-            label: __('Notification delivery', 'notifima'),
-            settingDescription: __('Choose how back-in-stock notifications are sent to subscribers.', 'notifima'),
+            label: __('Notification delivery', 'woocommerce-product-stock-alert'),
+            settingDescription: __('Choose how back-in-stock notifications are sent to subscribers.', 'woocommerce-product-stock-alert'),
             options: [
-                { key: 'all', label: __('Send all at once', 'notifima'), value: 'all' },
-                { key: 'batch', label: __('Send in batches', 'notifima'), value: 'batch' },
+                { key: 'all', label: __('Send all at once', 'woocommerce-product-stock-alert'), value: 'all' },
+                { key: 'batch', label: __('Send in batches', 'woocommerce-product-stock-alert'), value: 'batch' },
             ],
         },
         {
             key: 'notification_batch_size',
             type: 'number',
             size: '17rem',
-            label: __('Batch size per minute', 'notifima'),
-            settingDescription: __('Choose how many subscriber notifications are sent each minute when batch delivery is enabled.', 'notifima'),
+            label: __('Batch size per minute', 'woocommerce-product-stock-alert'),
+            settingDescription: __('Choose how many subscriber notifications are sent each minute when batch delivery is enabled.', 'woocommerce-product-stock-alert'),
             dependent: {
                 key: 'notification_delivery_method',
                 set: true,
@@ -676,35 +676,35 @@ export default {
         {
             key: 'notification_retry_enable',
             type: 'choice-toggle',
-            label: __('Retry Failed Notifications', 'notifima'),
-            settingDescription: __('Choose whether failed notification emails should be retried automatically.', 'notifima'),
+            label: __('Retry Failed Notifications', 'woocommerce-product-stock-alert'),
+            settingDescription: __('Choose whether failed notification emails should be retried automatically.', 'woocommerce-product-stock-alert'),
             options: [
-                { key: 'yes', label: __('Yes', 'notifima'), value: 'yes' },
-                { key: 'no', label: __('No', 'notifima'), value: 'no' },
+                { key: 'yes', label: __('Yes', 'woocommerce-product-stock-alert'), value: 'yes' },
+                { key: 'no', label: __('No', 'woocommerce-product-stock-alert'), value: 'no' },
             ],
         },
         {
             key: 'notification_retry_interval',
             type: 'choice-toggle',
-            label: __('Retry Interval', 'notifima'),
-            settingDescription: __('Choose how often failed notification emails are retried.', 'notifima'),
+            label: __('Retry Interval', 'woocommerce-product-stock-alert'),
+            settingDescription: __('Choose how often failed notification emails are retried.', 'woocommerce-product-stock-alert'),
             dependent: {
                 key: 'notification_retry_enable',
                 set: true,
                 value: 'yes',
             },
             options: [
-                { key: 'hourly', label: __('Every Hour', 'notifima'), value: 'hourly' },
-                { key: 'six_hours', label: __('Every 6 Hours', 'notifima'), value: 'six_hours' },
-                { key: 'daily', label: __('Once a Day', 'notifima'), value: 'daily' },
+                { key: 'hourly', label: __('Every Hour', 'woocommerce-product-stock-alert'), value: 'hourly' },
+                { key: 'six_hours', label: __('Every 6 Hours', 'woocommerce-product-stock-alert'), value: 'six_hours' },
+                { key: 'daily', label: __('Once a Day', 'woocommerce-product-stock-alert'), value: 'daily' },
             ],
         },
         {
             key: 'notification_retry_max_attempts',
             type: 'number',
-            label: __('Maximum Retry Attempts', 'notifima'),
+            label: __('Maximum Retry Attempts', 'woocommerce-product-stock-alert'),
             size: '17rem',
-            settingDescription: __('Choose how many times a failed notification email should be retried.', 'notifima'),
+            settingDescription: __('Choose how many times a failed notification email should be retried.', 'woocommerce-product-stock-alert'),
             dependent: {
                 key: 'notification_retry_enable',
                 set: true,
@@ -715,29 +715,29 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'automation',
-            title: __('Subscriber Auto-Delete', 'notifima'),
+            title: __('Subscriber Auto-Delete', 'woocommerce-product-stock-alert'),
             desc: __(
                 'Configure automatic deletion of subscribers based on notification status and retention period.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'is_auto_delete_enable',
             type: 'choice-toggle',
-            label: __('Auto-delete Subscriptions', 'notifima'),
+            label: __('Auto-delete Subscriptions', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Enable automatic deletion of subscriber records based on the selected statuses and retention period.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'yes',
-                    label: __('Yes', 'notifima'),
+                    label: __('Yes', 'woocommerce-product-stock-alert'),
                     value: 'yes',
                 },
                 {
                     key: 'no',
-                    label: __('No', 'notifima'),
+                    label: __('No', 'woocommerce-product-stock-alert'),
                     value: 'no',
                 },
             ],
@@ -746,31 +746,31 @@ export default {
         {
             key: 'auto_delete_subscriber_statuses',
             type: 'checkbox',
-            label: __('Subscriber Statuses', 'notifima'),
+            label: __('Subscriber Statuses', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Select one or more subscriber statuses to include in the automatic cleanup process.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'subscribed',
                     value: 'subscribed',
-                    label: __('Subscribed', 'notifima'),
+                    label: __('Subscribed', 'woocommerce-product-stock-alert'),
                 },
                 {
                     key: 'unsubscribed',
                     value: 'unsubscribed',
-                    label: __('Unsubscribed', 'notifima'),
+                    label: __('Unsubscribed', 'woocommerce-product-stock-alert'),
                 },
                 {
                     key: 'notification_sent',
                     value: 'notification_sent',
-                    label: __('Notification Sent', 'notifima'),
+                    label: __('Notification Sent', 'woocommerce-product-stock-alert'),
                 },
                 {
                     key: 'notification_failed',
                     value: 'notification_failed',
-                    label: __('Notification Failed', 'notifima'),
+                    label: __('Notification Failed', 'woocommerce-product-stock-alert'),
                 },
             ],
             proSetting: true,
@@ -785,10 +785,10 @@ export default {
             key: 'auto_delete_after_days',
             type: 'number',
             size: '17rem',
-            label: __('Delete Records After (Days)', 'notifima'),
+            label: __('Delete Records After (Days)', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Specify how long to keep subscriber records before automatically deleting records that match the selected statuses.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             proSetting: true,
             dependent: {
@@ -800,20 +800,20 @@ export default {
         {
             key: 'auto_delete_frequency',
             type: 'choice-toggle',
-            label: __('Cleanup Frequency', 'notifima'),
+            label: __('Cleanup Frequency', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Choose how often Notifima checks for subscriber records eligible for automatic deletion.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'daily',
-                    label: __('Daily', 'notifima'),
+                    label: __('Daily', 'woocommerce-product-stock-alert'),
                     value: 'daily',
                 },
                 {
                     key: 'weekly',
-                    label: __('Weekly', 'notifima'),
+                    label: __('Weekly', 'woocommerce-product-stock-alert'),
                     value: 'weekly',
                 }
             ],
@@ -828,29 +828,29 @@ export default {
             key: 'section',
             type: 'section',
             icon: 'automation',
-            title: __('Usage tracking', 'notifima'),
+            title: __('Usage tracking', 'woocommerce-product-stock-alert'),
             desc: __(
                 'Optionally share anonymous diagnostic data with the Notifima team to help improve the plugin. Nothing is sent unless this is enabled, and Notifima works exactly the same either way.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
         },
         {
             key: 'is_usage_tracking_enable',
             type: 'choice-toggle',
-            label: __('Enable usage tracking & updates', 'notifima'),
+            label: __('Enable usage tracking & updates', 'woocommerce-product-stock-alert'),
             settingDescription: __(
                 'Shares your site URL, WordPress, PHP and WooCommerce versions, active theme and plugin list, and the administrator email address. Turning this off stops all tracking immediately.',
-                'notifima'
+                'woocommerce-product-stock-alert'
             ),
             options: [
                 {
                     key: 'yes',
-                    label: __('Enabled', 'notifima'),
+                    label: __('Enabled', 'woocommerce-product-stock-alert'),
                     value: 'yes',
                 },
                 {
                     key: 'no',
-                    label: __('Disabled', 'notifima'),
+                    label: __('Disabled', 'woocommerce-product-stock-alert'),
                     value: 'no',
                 },
             ],

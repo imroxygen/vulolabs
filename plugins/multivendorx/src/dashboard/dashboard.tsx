@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global multivendorxAppLocalizer */
 import {
 	BarChart,
 	Bar,
@@ -89,10 +89,10 @@ const Dashboard: React.FC = () => {
 	const [topProductIds, setTopProductIds] = useState<number[]>([]);
 	const navigate = useNavigate();
 	const access =
-		appLocalizer.admin_settings?.['privacy']?.[
+		multivendorxAppLocalizer.admin_settings?.['privacy']?.[
 			'customer_information_access'
 		];
-	const siteUrl = appLocalizer.site_url.replace(/\/$/, '');
+	const siteUrl = multivendorxAppLocalizer.site_url.replace(/\/$/, '');
 
 	// Table headers
 	const recentOrderHeaders = {
@@ -211,11 +211,11 @@ const Dashboard: React.FC = () => {
 	useEffect(() => {
 		// Current range
 		axios
-			.get(getApiLink(appLocalizer, `stores/${appLocalizer.store_id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `stores/${multivendorxAppLocalizer.store_id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					dashboard: true,
-					id: appLocalizer.store_id,
+					id: multivendorxAppLocalizer.store_id,
 					start_date: dateRange?.startDate,
 					end_date: dateRange?.endDate,
 				},
@@ -226,11 +226,11 @@ const Dashboard: React.FC = () => {
 
 		// Previous year range
 		axios
-			.get(getApiLink(appLocalizer, `stores/${appLocalizer.store_id}`), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, `stores/${multivendorxAppLocalizer.store_id}`), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					dashboard: true,
-					id: appLocalizer.store_id,
+					id: multivendorxAppLocalizer.store_id,
 					start_date: new Date(
 						new Date(dateRange?.startDate).setFullYear(
 							new Date(dateRange?.startDate).getFullYear() - 1
@@ -254,12 +254,12 @@ const Dashboard: React.FC = () => {
 		// Reviews
 		if (modules.includes('store-review')) {
 			axios
-				.get(getApiLink(appLocalizer, 'reviews'), {
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				.get(getApiLink(multivendorxAppLocalizer, 'reviews'), {
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: {
 						page: 1,
 						row: 4,
-						store_id: appLocalizer.store_id,
+						store_id: multivendorxAppLocalizer.store_id,
 						orderBy: 'date_created',
 						order: 'desc',
 						startDate: dateRange.startDate,
@@ -279,11 +279,11 @@ const Dashboard: React.FC = () => {
 		// Pending Refunds
 		if (modules.includes('marketplace-refund')) {
 			axios
-				.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: {
 						meta_key: 'multivendorx_store_id',
-						value: appLocalizer.store_id,
+						value: multivendorxAppLocalizer.store_id,
 						status: 'refund-requested',
 						page: 1,
 						per_page: 4,
@@ -319,12 +319,12 @@ const Dashboard: React.FC = () => {
 		// Announcements
 		if (modules.includes('announcement')) {
 			axios
-				.get(getApiLink(appLocalizer, 'announcements'), {
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
+				.get(getApiLink(multivendorxAppLocalizer, 'announcements'), {
+					headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 					params: {
 						page: 1,
 						row: 5,
-						store_id: appLocalizer.store_id,
+						store_id: multivendorxAppLocalizer.store_id,
 						status: 'publish',
 					},
 				})
@@ -337,14 +337,14 @@ const Dashboard: React.FC = () => {
 		}
 
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/products`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					per_page: 5,
 					meta_key: 'multivendorx_store_id',
 					orderby: 'popularity',
 					order: 'desc',
-					value: appLocalizer.store_id,
+					value: multivendorxAppLocalizer.store_id,
 					after: dateRange.startDate.toISOString().replace('Z', ''),
 					before: dateRange.endDate.toISOString().replace('Z', ''),
 				},
@@ -366,14 +366,14 @@ const Dashboard: React.FC = () => {
 
 		// Recent Orders
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					per_page: 5,
 					order: 'desc',
 					orderby: 'date',
 					meta_key: 'multivendorx_store_id',
-					value: appLocalizer.store_id,
+					value: multivendorxAppLocalizer.store_id,
 					status: ['pending', 'processing', 'completed', 'on-hold'],
 					after: dateRange.startDate.toISOString().replace('Z', ''),
 					before: dateRange.endDate.toISOString().replace('Z', ''),
@@ -388,12 +388,12 @@ const Dashboard: React.FC = () => {
 
 		// Last Withdrawals - keep using InformationItemComponent (no TableCard needed)
 		axios
-			.get(getApiLink(appLocalizer, 'transactions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'transactions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: 1,
 					row: 5,
-					store_id: appLocalizer.store_id,
+					store_id: multivendorxAppLocalizer.store_id,
 					transaction_type: 'Withdrawal',
 					status: 'completed',
 					orderBy: 'created_at',
@@ -408,13 +408,13 @@ const Dashboard: React.FC = () => {
 			.catch(() => setLastWithdraws([]));
 
 		axios
-			.get(`${appLocalizer.apiUrl}/wc/v3/orders`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/orders`, {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					per_page: 50, // Reduced from 100; 50 is usually plenty to find 5 unique users
 					status: 'completed,processing', // WC REST API often prefers comma-separated strings for status
 					meta_key: 'multivendorx_store_id',
-					meta_value: appLocalizer.store_id,
+					meta_value: multivendorxAppLocalizer.store_id,
 					after: dateRange.startDate.toISOString().split('.')[0], // Cleaner ISO format
 					before: dateRange.endDate.toISOString().split('.')[0],
 					_fields: 'id,customer_id,billing',
@@ -453,12 +453,12 @@ const Dashboard: React.FC = () => {
 
 		// Activities
 		axios
-			.get(getApiLink(appLocalizer, 'notifications'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'notifications'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					page: 1,
 					row: 5,
-					store_id: appLocalizer?.store_id,
+					store_id: multivendorxAppLocalizer?.store_id,
 					start_date: dateRange.startDate,
 					end_date: dateRange.endDate,
 				},
@@ -475,11 +475,11 @@ const Dashboard: React.FC = () => {
 
 		// Revenue Data
 		axios
-			.get(getApiLink(appLocalizer, 'commissions'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(multivendorxAppLocalizer, 'commissions'), {
+				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
 				params: {
 					format: 'reports',
-					store_id: appLocalizer.store_id,
+					store_id: multivendorxAppLocalizer.store_id,
 					dashboard: true,
 					start_date: dateRange.startDate,
 					end_date: dateRange.endDate,
@@ -721,7 +721,7 @@ const Dashboard: React.FC = () => {
 									),
 									onClick: () => {
 										window.open(
-											`${appLocalizer.site_url}/dashboard/transactions`
+											`${multivendorxAppLocalizer.site_url}/dashboard/transactions`
 										);
 									},
 								}}
@@ -747,9 +747,9 @@ const Dashboard: React.FC = () => {
 						desc="Monitor your latest orders and their current status."
 						iconName="external icon"
 						onIconClick={() => {
-							const url = appLocalizer.permalink_structure
-								? `${siteUrl}/${appLocalizer.dashboard_slug}/orders`
-								: `${siteUrl}/?page_id=${appLocalizer.dashboard_page_id}&segment=orders`;
+							const url = multivendorxAppLocalizer.permalink_structure
+								? `${siteUrl}/${multivendorxAppLocalizer.dashboard_slug}/orders`
+								: `${siteUrl}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=orders`;
 							window.open(url);
 						}}
 					>
@@ -762,17 +762,17 @@ const Dashboard: React.FC = () => {
 								ids={recentOrderIds}
 								showMenu={false}
 								showColumnToggleIcon={false}
-								format={appLocalizer.date_format}
+								format={multivendorxAppLocalizer.date_format}
 								currency={{
 									currencySymbol:
-										appLocalizer.currency_symbol,
-									priceDecimals: appLocalizer.price_decimals,
+										multivendorxAppLocalizer.currency_symbol,
+									priceDecimals: multivendorxAppLocalizer.price_decimals,
 									decimalSeparator:
-										appLocalizer.decimal_separator,
+										multivendorxAppLocalizer.decimal_separator,
 									thousandSeparator:
-										appLocalizer.thousand_separator,
+										multivendorxAppLocalizer.thousand_separator,
 									currencyPosition:
-										appLocalizer.currency_position,
+										multivendorxAppLocalizer.currency_position,
 								}}
 							/>
 						) : (
@@ -794,9 +794,9 @@ const Dashboard: React.FC = () => {
 						desc="Track your top products by sales volume."
 						iconName="external icon"
 						onIconClick={() => {
-							const url = appLocalizer.permalink_structure
-								? `${siteUrl}/${appLocalizer.dashboard_slug}/products`
-								: `${siteUrl}/?page_id=${appLocalizer.dashboard_page_id}&segment=products`;
+							const url = multivendorxAppLocalizer.permalink_structure
+								? `${siteUrl}/${multivendorxAppLocalizer.dashboard_slug}/products`
+								: `${siteUrl}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=products`;
 							window.open(url);
 						}}
 					>
@@ -829,9 +829,9 @@ const Dashboard: React.FC = () => {
 						desc="Compare earned commissions, refunds, and total revenue.."
 						iconName="external icon"
 						onIconClick={() => {
-							const url = appLocalizer.permalink_structure
-								? `${siteUrl}/${appLocalizer.dashboard_slug}/overview`
-								: `${siteUrl}/?page_id=${appLocalizer.dashboard_page_id}&segment=overview`;
+							const url = multivendorxAppLocalizer.permalink_structure
+								? `${siteUrl}/${multivendorxAppLocalizer.dashboard_slug}/overview`
+								: `${siteUrl}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=overview`;
 							window.open(url);
 						}}
 					>
@@ -887,9 +887,9 @@ const Dashboard: React.FC = () => {
 							desc="Stay updated with the latest marketplace announcements."
 							iconName="external icon"
 							onIconClick={() => {
-								const url = appLocalizer.permalink_structure
-									? `${siteUrl}/${appLocalizer.dashboard_slug}/view-notifications#subtab=announcements`
-									: `${siteUrl}/?page_id=${appLocalizer.dashboard_page_id}&segment=view-notifications#subtab=announcements`;
+								const url = multivendorxAppLocalizer.permalink_structure
+									? `${siteUrl}/${multivendorxAppLocalizer.dashboard_slug}/view-notifications#subtab=announcements`
+									: `${siteUrl}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=view-notifications#subtab=announcements`;
 								window.open(url, '_blank');
 							}}
 						>
@@ -928,9 +928,9 @@ const Dashboard: React.FC = () => {
 							desc="Review refund requests that need your attention."
 							iconName="external icon"
 							onIconClick={() => {
-								const url = appLocalizer.permalink_structure
-									? `${siteUrl}/${appLocalizer.dashboard_slug}/refund`
-									: `${siteUrl}/?page_id=${appLocalizer.dashboard_page_id}&segment=refund`;
+								const url = multivendorxAppLocalizer.permalink_structure
+									? `${siteUrl}/${multivendorxAppLocalizer.dashboard_slug}/refund`
+									: `${siteUrl}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=refund`;
 								window.open(url);
 							}}
 						>
@@ -1047,9 +1047,9 @@ const Dashboard: React.FC = () => {
 							desc="Read recent customer feedback on your products."
 							iconName="external icon"
 							onIconClick={() => {
-								const url = appLocalizer.permalink_structure
-									? `${siteUrl}/${appLocalizer.dashboard_slug}/store-review`
-									: `${siteUrl}/?page_id=${appLocalizer.dashboard_page_id}&segment=store-review`;
+								const url = multivendorxAppLocalizer.permalink_structure
+									? `${siteUrl}/${multivendorxAppLocalizer.dashboard_slug}/store-review`
+									: `${siteUrl}/?page_id=${multivendorxAppLocalizer.dashboard_page_id}&segment=store-review`;
 								window.open(url);
 							}}
 						>

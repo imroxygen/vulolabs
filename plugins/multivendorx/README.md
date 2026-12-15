@@ -1,11 +1,11 @@
 # MultiVendorX - WooCommerce Multivendor Marketplace AI Powered Solutions #
-**Contributors:** [wcmp](https://profiles.wordpress.org/wcmp/), [purnendu](https://profiles.wordpress.org/purnendu/)  
+**Contributors:** [wcmp](https://profiles.wordpress.org/wcmp/), [purnendu](https://profiles.wordpress.org/purnendu/), [vulolabs](https://profiles.wordpress.org/vulolabs/)  
 **Tags:** marketplace, WooCommerce marketplace, multi vendor, multivendor, multivendor marketplace  
-**Donate link:** http://multivendorx.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=multivendorxwporg  
-**Requires at least:** 6.4.0  
-**Tested up to:** 7.1.5  
+**Donate link:** https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=multivendorxwporg  
+**Requires at least:** 6.4  
+**Tested up to:** 7.2  
 **Requires PHP:** 8.0  
-**Stable tag:** 5.1.1  
+**Stable tag:** 5.1.3  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -227,6 +227,56 @@ Ans. You can find the documentation of our REST API on the [MultiVendorX REST AP
 ### MultiVendorX is awesome! Can I contribute? ###
 Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/multivendorx/MultiVendorX) :)
 
+## External services ##
+
+### Store visitor geolocation (always on) ###
+
+Sends visitor IPs to ip-api.com for country/city lookup, shown to store owners. Always on; cached 2 months per IP.
+
+* Service: ip-api.com - [Terms](https://ip-api.com/docs/legal) | [Privacy Policy](https://ip-api.com/docs/legal)
+
+Each service below is used only if you choose to enable and configure it.
+
+### Usage diagnostics (optional) ###
+
+Opt-in only. Shares site/server info (URL, admin email, plugins, theme, PHP/WP/DB version, hosting, marketplace config) with VuloCloud (VuloLabs) to improve the plugin. No customer or store data collected.
+
+* Service: VuloCloud (VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
+### Google Maps (optional) ###
+
+If set as your map provider, loads Google Maps JS API per visitor; Google receives their device/browsing info.
+
+* Service: Google Maps Platform - [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
+
+### Mapbox (optional) ###
+
+If set as your map provider, loads Mapbox GL JS and sends tile/geocoding requests per visitor.
+
+* Service: Mapbox - [Terms](https://www.mapbox.com/legal/tos) | [Privacy Policy](https://www.mapbox.com/legal/privacy)
+
+Disclose whichever you enable in your privacy policy. No key/token = no map, nothing sent.
+
+### AI Intelligence (optional) ###
+
+Off until you add your own API key (Settings → AI Intelligence). Sends only your prompt text to your chosen provider.
+
+* Service: Google Gemini API - [Terms](https://ai.google.dev/gemini-api/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* Service: OpenAI - [Terms](https://openai.com/policies/terms-of-use) | [Privacy Policy](https://openai.com/policies/privacy-policy)
+* Service: OpenRouter - [Terms](https://openrouter.ai/terms) | [Privacy Policy](https://openrouter.ai/privacy)
+
+### Stripe Connect (optional) ###
+
+If connected under Payment Settings, shares store/account details to link Stripe, then order amount, currency and account id per payout. Disconnecting deauthorizes it.
+
+* Service: Stripe Connect - [Terms](https://stripe.com/legal/ssa) | [Connected Account Agreement](https://stripe.com/legal/connect-account) | [Privacy Policy](https://stripe.com/privacy)
+
+### PayPal Payouts (optional) ###
+
+If enabled with your credentials, sends seller's PayPal email, amount and currency per payout.
+
+* Service: PayPal - [User Agreement](https://www.paypal.com/us/legalhub/useragreement-full) | [Privacy Statement](https://www.paypal.com/us/webapps/mpp/ua/privacy-full) (PayPal blocks automated link verification - please confirm these resolve for you)
+
 ## Source Code ##
 
 The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` and the build command (`pnpm build`, see `package.json`) - is public:
@@ -251,6 +301,12 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 15. Store-admin-list.
 
 ## Changelog ##
+
+### 5.1.3 - 2026-12-14 ###
+* Updated   - Prefixed internal JavaScript global and WordPress filter/hook names to avoid naming collisions with other plugins.
+
+### 5.1.2 - 2026-12-09 ###
+* Added     - Compatibility of WordPress 7.2.
 
 ### 5.1.1 - 2026-12-02 ###
 * Updated   - Basic form fields stay built into this plugin; advanced form fields and customisation are supported via VuloForm.

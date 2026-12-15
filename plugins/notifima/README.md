@@ -1,11 +1,11 @@
 # Notifima – WooCommerce Stock Manager, Inventory Management, Waitlist #
-**Contributors:** [wcmp](https://profiles.wordpress.org/wcmp/)  
+**Contributors:** [wcmp](https://profiles.wordpress.org/wcmp/), [vulolabs](https://profiles.wordpress.org/vulolabs/)  
 **Tags:** stock manager, back in stock notifier, waitlist, inventory management, out of stock notification  
-**Donate link:** https://multivendorx.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=notifimawporg  
-**Requires at least:** 6.4.0  
-**Tested up to:** 7.1.5  
+**Donate link:** https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=notifimawporg  
+**Requires at least:** 6.4  
+**Tested up to:** 7.2  
 **Requires PHP:** 8.0  
-**Stable tag:** 3.2.1  
+**Stable tag:** 3.2.2  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -164,6 +164,14 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bun
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/user)
 
+## External services ##
+
+### Usage diagnostics (optional) ###
+
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, notification settings) with VuloCloud (VuloLabs) to improve Notifima. No subscriber personal info or email addresses are collected. Nothing is sent without consent.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 ## Screenshots ##
 1. Stock alert plugin settings panel
 2. Prompt Messages
@@ -173,6 +181,12 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bun
 6. Inventory manager
 
 ## Changelog ##
+
+### 3.2.2 - 2026-12-09 ###
+* Added     - Compatibility of WordPress 7.2.
+* Fixed     - Guest unsubscribe requests now require a signed ownership token instead of trusting the email address alone.
+* Fixed     - Possible unclosed output buffer when the stock notification form REST endpoint hit an error.
+* Fixed     - Admin assets were not reliably skipped on screens outside the plugin's own pages.
 
 ### 3.2.1 - 2026-12-02 ###
 * Updated   - Basic subscription fields stay built into this plugin; advanced form fields and customisation are supported via VuloForm.

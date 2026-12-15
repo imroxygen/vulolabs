@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React from 'react';
 
 import {
@@ -174,7 +174,7 @@ const Enrollment: React.FC = () => {
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
-					{appLocalizer.khali_dabba ? (
+					{moowoodleAppLocalizer.data_populated ? (
 						hasNoRecords ? (
 							<LockedPreview
 								feature={{

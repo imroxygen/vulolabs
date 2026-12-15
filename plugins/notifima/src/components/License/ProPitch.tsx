@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';
@@ -20,18 +20,18 @@ const ProPitch: React.FC = () => {
 			<section className="nf-pitch-hero">
 				<span className="nf-pitch-pill">
 					<i className="adminfont-pro-tag" aria-hidden="true" />
-					{__('Notifima Pro', 'notifima')}
+					{__('Notifima Pro', 'woocommerce-product-stock-alert')}
 				</span>
 				<h2>
 					{__(
 						'Turn every out-of-stock visit into a sale',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					)}
 				</h2>
 				<p>
 					{__(
 						'Notifima lets shoppers ask to be told when a product is back. Pro keeps that list clean and genuine, shows you which products people are waiting for, syncs them to Mailchimp and lets you manage stock for the whole store from one table.',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					)}
 				</p>
 				<div className="nf-pitch-actions">
@@ -40,13 +40,13 @@ const ProPitch: React.FC = () => {
 						className="nf-pitch-button"
 						onClick={() => setOpen(true)}
 					>
-						{__('Upgrade to Pro', 'notifima')}
+						{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
 					</button>
 					<a
 						className="nf-pitch-link"
 						href="#&tab=dashboard&view=free-vs-pro"
 					>
-						{__('Compare Free vs Pro', 'notifima')}
+						{__('Compare Free vs Pro', 'woocommerce-product-stock-alert')}
 						<i
 							className="adminfont-arrow-right"
 							aria-hidden="true"
@@ -57,13 +57,13 @@ const ProPitch: React.FC = () => {
 					<i className="adminfont-security" aria-hidden="true" />
 					{__(
 						'15-day money-back guarantee. Your subscribers and settings stay as they are.',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					)}
 				</p>
 			</section>
 
 			<section className="nf-pitch-section">
-				<h3>{__('What Pro adds', 'notifima')}</h3>
+				<h3>{__('What Pro adds', 'woocommerce-product-stock-alert')}</h3>
 				<ul className="nf-pitch-features">
 					{PRO_FEATURES.map((feature) => (
 						<li key={feature.name}>
@@ -80,11 +80,11 @@ const ProPitch: React.FC = () => {
 			</section>
 
 			<section className="nf-pitch-section">
-				<h3>{__('Pick a plan', 'notifima')}</h3>
+				<h3>{__('Pick a plan', 'woocommerce-product-stock-alert')}</h3>
 				<p className="nf-pitch-section-desc">
 					{__(
 						'Every plan includes every Pro feature. Plans differ only in how many sites you can activate.',
-						'notifima'
+						'woocommerce-product-stock-alert'
 					)}
 				</p>
 				<ul className="nf-pitch-plans">
@@ -102,10 +102,10 @@ const ProPitch: React.FC = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{__('Buy now', 'notifima')}
+								{__('Buy now', 'woocommerce-product-stock-alert')}
 								<span className="screen-reader-text">
 									{` ${plan.label} `}
-									{__('(opens in a new tab)', 'notifima')}
+									{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
 								</span>
 							</a>
 						</li>
@@ -114,7 +114,7 @@ const ProPitch: React.FC = () => {
 			</section>
 
 			<section className="nf-pitch-section">
-				<h3>{__('Already bought Notifima Pro?', 'notifima')}</h3>
+				<h3>{__('Already bought Notifima Pro?', 'woocommerce-product-stock-alert')}</h3>
 				<ol className="nf-pitch-steps">
 					<li>
 						<span
@@ -124,20 +124,20 @@ const ProPitch: React.FC = () => {
 							1
 						</span>
 						<span>
-							<strong>{__('Download it', 'notifima')}</strong>
+							<strong>{__('Download it', 'woocommerce-product-stock-alert')}</strong>
 							<span>
 								{__(
 									'Get the plugin file and your license key from your account.',
-									'notifima'
+									'woocommerce-product-stock-alert'
 								)}{' '}
 								<a
 									href={ACCOUNT_URL}
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									{__('My account', 'notifima')}
+									{__('My account', 'woocommerce-product-stock-alert')}
 									<span className="screen-reader-text">
-										{__('(opens in a new tab)', 'notifima')}
+										{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
 									</span>
 								</a>
 							</span>
@@ -152,17 +152,17 @@ const ProPitch: React.FC = () => {
 						</span>
 						<span>
 							<strong>
-								{__('Install and activate it', 'notifima')}
+								{__('Install and activate it', 'woocommerce-product-stock-alert')}
 							</strong>
 							<span>
 								{__(
 									'Upload the file under Plugins → Add New Plugin, then activate it.',
-									'notifima'
+									'woocommerce-product-stock-alert'
 								)}{' '}
 								<a
-									href={`${appLocalizer.admin_url}plugin-install.php?tab=upload`}
+									href={`${notifimaAppLocalizer.admin_url}plugin-install.php?tab=upload`}
 								>
-									{__('Upload plugin', 'notifima')}
+									{__('Upload plugin', 'woocommerce-product-stock-alert')}
 								</a>
 							</span>
 						</span>
@@ -176,12 +176,12 @@ const ProPitch: React.FC = () => {
 						</span>
 						<span>
 							<strong>
-								{__('Enter your license key', 'notifima')}
+								{__('Enter your license key', 'woocommerce-product-stock-alert')}
 							</strong>
 							<span>
 								{__(
 									'Come back to this tab: the license form appears here once Notifima Pro is active.',
-									'notifima'
+									'woocommerce-product-stock-alert'
 								)}
 							</span>
 						</span>

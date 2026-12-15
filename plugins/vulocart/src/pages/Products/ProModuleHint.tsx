@@ -23,7 +23,7 @@ export function ProModuleHint( { module, title, description }: ProModuleHintProp
 
 	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( entry ) => entry.id === moduleCardId( module ) )?.name;
 	const hasPro = !! vulocartLocalizer.pro_version;
-	const licensed = !! vulocartLocalizer.khali_dabba;
+	const licensed = !! vulocartLocalizer.data_populated;
 
 	const activate = () => {
 		setBusy( true );
