@@ -25,6 +25,16 @@ class Utill {
 	);
 
 	/**
+	 * Whether VuloForm Pro is installed, active and licensed. Asks Pro through the `vuloform_is_data_populated`
+	 * filter (false when Pro is not present) instead of checking for the plugin directly.
+	 *
+	 * @return bool
+	 */
+	public static function vuloform_is_populated() {
+		return (bool) apply_filters( 'vuloform_is_data_populated', false );
+	}
+
+	/**
 	 * Option holding the site-wide settings.
 	 */
 	const SETTINGS_KEY = 'vuloform_settings';

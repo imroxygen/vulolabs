@@ -287,7 +287,7 @@ const Invoice: React.FC = () => {
 		};
 	});
 
-	const isPro = Boolean(multivendorxAppLocalizer?.show_placeholder);
+	const isPro = Boolean(multivendorxAppLocalizer?.data_populated);
 	const handleChange = (key: string, value: any) => {
 		if (!isPro) {
 			setShowProPopup(true);

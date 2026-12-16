@@ -96,7 +96,7 @@
         }
     },
     "dependencies": {
-        "@multivendorx/zyra": "^1.0.74",
+        "@multivendorx/zyra": "^1.0.75",
         "@wordpress/element": "wp-6.6",
         "@wordpress/hooks": "^4.46.0",
         "@wordpress/i18n": "wp-6.6",
