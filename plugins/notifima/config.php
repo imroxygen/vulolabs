@@ -11,6 +11,8 @@ define( 'NOTIFIMA_PRO_SHOP_URL', 'https://notifima.com/pricing/?utm_source=wpadm
 
 define( 'NOTIFIMA_PLUGIN_VERSION', '3.2.3' );
 
+define( 'NOTIFIMA_REQUIRED_PRO_VERSION', '1.2.1' );
+
 define( 'NOTIFIMA_PLUGIN_SLUG', 'woocommerce-product-stock-alert' );
 
 if ( ! defined( 'NOTIFIMA_VULOCLOUD_URL' ) ) {
