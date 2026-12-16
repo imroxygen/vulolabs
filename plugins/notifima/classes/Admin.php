@@ -90,7 +90,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::notifima_is_populated() ) {
+        if ( Utill::notifima_is_data_populated() ) {
             return;
         }
 
@@ -160,7 +160,7 @@ class Admin {
             );
 
             // Register upgrade to pro submenu page.
-            if ( ! Utill::notifima_is_populated() ) {
+            if ( ! Utill::notifima_is_data_populated() ) {
                 add_submenu_page(
                     'notifima',
                     __( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ),

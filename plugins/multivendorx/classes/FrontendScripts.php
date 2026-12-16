@@ -440,7 +440,7 @@ class FrontendScripts {
 					'data'         => apply_filters(
                         'multivendorx_admin_localize_scripts',
                         array(
-							'data_populated'       => Utill::multivendorx_is_populated(),
+							'is_data_populated'       => Utill::multivendorx_is_data_populated(),
                             'active_plugins'         => get_option( 'active_plugins', array() ),
 							'pages_list'             => $pages_array,
 							'color'                  => MultiVendorX()->setting->get_setting( 'store_color_settings' ),

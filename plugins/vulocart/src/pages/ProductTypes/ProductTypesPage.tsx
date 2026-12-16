@@ -62,7 +62,7 @@ export function ProductTypesPage() {
 	}, [] );
 
 	const adminUrl = vulocartLocalizer.adminUrl as string;
-	const proActive = !! vulocartLocalizer.data_populated;
+	const proActive = !! vulocartLocalizer.is_data_populated;
 	const enabledCount = types.filter( ( row ) => row.enabled ).length;
 
 	const toggle = ( row: ProductTypeInfo ) => {

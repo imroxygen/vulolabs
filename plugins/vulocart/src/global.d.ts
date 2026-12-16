@@ -10,7 +10,7 @@ export {};
  * namespace - not one combined base URL - because this object is also
  * passed straight into zyra's `configureZyra()`, whose own `getApiLink()`
  * composes `${apiUrl}/${restUrl}/${endpoint}` under those exact property
- * names (see src/index.tsx). `data_populated`/`active_plugins`/`shop_url`/
+ * names (see src/index.tsx). `is_data_populated`/`active_plugins`/`shop_url`/
  * `site_url` are the other zyra-config fields it reads (e.g.
  * `ModuleGridComponent`'s pro-module gating, required-plugin checks).
  */
@@ -20,7 +20,7 @@ interface VuloCartLocalizer {
 	nonce: string;
 	adminUrl: string;
 	active_modules: string[];
-	data_populated: boolean;
+	is_data_populated: boolean;
 	/** Product types the merchant switched off (Product Types screen). */
 	disabled_product_types?: string[];
 	ask_product_type?: boolean;

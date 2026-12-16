@@ -114,8 +114,8 @@ const bannerCycleCss = `
 const App = () => (
 	<>
 		<SearchHeader />
-		{!moowoodleAppLocalizer.data_populated && <style>{bannerCycleCss}</style>}
-		{!moowoodleAppLocalizer.data_populated && (
+		{!moowoodleAppLocalizer.is_data_populated && <style>{bannerCycleCss}</style>}
+		{!moowoodleAppLocalizer.is_data_populated && (
 			<NoticeComponent
 				uniqueKey="banner"
 				type="banner"

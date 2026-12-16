@@ -18,7 +18,7 @@ const BENEFITS = [
 
 const KeywordsTab = () => {
 	const RealPanel = useFilterSlot('vulopilot_keywords_panel');
-	const isModuleGate = Boolean(vulopilotAppLocalizer.data_populated);
+	const isModuleGate = Boolean(vulopilotAppLocalizer.is_data_populated);
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
 
 	if (RealPanel) {

@@ -98,7 +98,7 @@ class AdminDashboard extends \WP_REST_Controller {
 				'period_days'    => $period_days,
 				'period_choices' => self::PERIOD_CHOICES,
 				'currency'       => get_woocommerce_currency(),
-				'data_populated' => (bool) Utill::multivendorx_is_populated(),
+				'is_data_populated' => (bool) Utill::multivendorx_is_data_populated(),
 				'modules'        => array_values( (array) MultiVendorX()->modules->get_active_modules() ),
 				'totals'         => $this->get_totals(),
 				'sales'          => $this->get_sales_figures( $period ),

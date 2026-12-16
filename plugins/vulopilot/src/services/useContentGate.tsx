@@ -37,7 +37,7 @@ export const useContentGate = (
 
 	// `creditsStatus` starts null while the first `ai-credits/status` fetch is in flight.
 	const isVuloCloudLocked = !creditsStatus?.connected;
-	const isProLocked = !isVuloCloudLocked && !vulopilotAppLocalizer.data_populated;
+	const isProLocked = !isVuloCloudLocked && !vulopilotAppLocalizer.is_data_populated;
 	const isModuleLocked =
 		!isVuloCloudLocked &&
 		!isProLocked &&

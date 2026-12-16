@@ -434,7 +434,7 @@ class FrontendScripts {
                     'name'                 => $current_user->display_name,
                     'email'                => $current_user->user_email,
                     'quote_my_account_url' => site_url( '/my-account/all-quotes/' ),
-                    'data_populated'     => Utill::catalogx_is_populated(),
+                    'is_data_populated'     => Utill::catalogx_is_data_populated(),
                 )
             ),
         );
@@ -458,7 +458,7 @@ class FrontendScripts {
                             'settings_databases_value' => $settings_databases_value,
                             'active_modules'           => CatalogX()->modules->get_active_modules(),
                             'user_role'                => $current_user_role,
-                            'data_populated'         => Utill::catalogx_is_populated(),
+                            'is_data_populated'         => Utill::catalogx_is_data_populated(),
                             'active_plugins'           => get_option( 'active_plugins', array() ),
                             'pro_url'                  => esc_url( CATALOGX_PRO_SHOP_URL ),
                             'order_edit'               => admin_url( 'admin.php?page=wc-orders&action=edit' ),
@@ -508,7 +508,7 @@ class FrontendScripts {
                             'redirect_url'        => ( 'dedicated_page' === CatalogX()->setting->get_setting( 'is_page_redirect' ) && CatalogX()->setting->get_setting( 'redirect_page_id' ) )
                                 ? get_permalink( CatalogX()->setting->get_setting( 'redirect_page_id' ) )
                                 : '',
-                            'data_populated'    => Utill::catalogx_is_populated(),
+                            'is_data_populated'    => Utill::catalogx_is_data_populated(),
                             'product_data'        => apply_filters( 'catalogx_product_data', array() ),
                             'default_placeholder' => array(
                                 'name'  => $current_user->display_name,

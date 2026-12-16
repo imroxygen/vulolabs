@@ -172,7 +172,7 @@ const formatAgo = (isoDateTime: string): string => {
 
 /** Where a quote request is handled: CatalogX Pro's Quotation Requests screen, or WooCommerce's orders screen. */
 const quotesLink = (data: DashboardData): string =>
-	catalogxAppLocalizer.data_populated ? TAB.quoteRequests : data.links.quotes;
+	catalogxAppLocalizer.is_data_populated ? TAB.quoteRequests : data.links.quotes;
 
 /**
  * Turns the dashboard numbers into what needs doing, most urgent first. Switching a module on and the first request
@@ -662,7 +662,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	// The figures start with the first request. Before it, every tile and chart would be zero, and the setup card
 	// already says what to do next, so it is the whole dashboard.
 	const hasData = enquiries.total + quotes.total > 0;
-	const isPro = !!catalogxAppLocalizer.data_populated;
+	const isPro = !!catalogxAppLocalizer.is_data_populated;
 	const topMax = Math.max(
 		1,
 		...data.top_products.map((product) => product.enquiries + product.quotes)

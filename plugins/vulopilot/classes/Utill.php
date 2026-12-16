@@ -451,8 +451,8 @@ class Utill {
 		return $settings[ $key ] ?? $default;
 	}
 
-	public function vulopilot_is_populated(): bool {
-		return (bool) apply_filters( 'vulopilot_is_data_populated', false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- same `{plugin}_is_data_populated` filter name pattern vulocart/Utill.php and both *-pro plugins' check_pro_active() registrations use.
+	public function vulopilot_is_data_populated(): bool {
+		return (bool) apply_filters( 'vulopilot_has_populated_data', false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- same `{plugin}_is_data_populated` filter name pattern vulocart/Utill.php and both *-pro plugins' check_pro_active() registrations use.
 	}
 
 	/**

@@ -67,7 +67,7 @@ const VisibilityBySourceCard = () => {
 				height="auto"
 				position="lightbox"
 			>
-				{vulopilotAppLocalizer.data_populated ? (
+				{vulopilotAppLocalizer.is_data_populated ? (
 					<ShowProPopup moduleName="geo-analysis" />
 				) : (
 					<ShowProPopup />

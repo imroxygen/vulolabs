@@ -154,7 +154,7 @@ class Utill {
      *
      * @return bool
      */
-    public function vulocart_is_populated(): bool {
-        return (bool) apply_filters( 'vulocart_is_data_populated', false );
+    public function vulocart_is_data_populated(): bool {
+        return (bool) apply_filters( 'vulocart_has_populated_data', false );
     }
 }

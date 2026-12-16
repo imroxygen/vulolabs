@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
  * available modules is frontend-only config; only which ids are active comes from the REST layer
  * (classes/RestAPI/Controllers/Modules.php).
  *
- * - `proModule: true` entries ship in vulocart-pro and are locked unless Pro is active and licensed (`ZyraVariable.data_populated`).
+ * - `proModule: true` entries ship in vulocart-pro and are locked unless Pro is active and licensed (`ZyraVariable.is_data_populated`).
  * - `freeFeatures` lists what the module gives you in this plugin; `proFeatures` what vulocart-pro adds on top (or, for a Pro-only module, everything it does). A feature belongs here only if the code ships it.
  * - `{ type: 'separator' }` rows are the category pills, not modules; a module's `category` must match its separator's `id`.
  * - A module id must equal the kebab-cased `modules/{Name}` folder name, otherwise the loader drops it.

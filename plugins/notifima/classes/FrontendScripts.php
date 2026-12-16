@@ -287,7 +287,7 @@ class FrontendScripts {
                     'use_settings' => true,
 					'data'         => array(
                         'admin_url'     => admin_url(),
-						'data_populated' => Utill::notifima_is_populated(),
+						'is_data_populated' => Utill::notifima_is_data_populated(),
 						'pro_url'       => esc_url( NOTIFIMA_PRO_SHOP_URL ),
 						'free_version'  => Notifima()->version,
 						// The dashboard greets the admin by name ("Good morning, Ana"); empty when no one is logged in.
@@ -309,7 +309,7 @@ class FrontendScripts {
                     'data'        => apply_filters(
                         'notifima_subscribe_form_localize_data',
                         array(
-                            'data_populated' => Utill::notifima_is_populated(),
+                            'is_data_populated' => Utill::notifima_is_data_populated(),
                             'lead_time'    => Notifima()->frontend->get_product_lead_time(),
                             'display_type' => Notifima()->setting->get_setting( 'display_subscription_form_as', 'inline' ),
                         )

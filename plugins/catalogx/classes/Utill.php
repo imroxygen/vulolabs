@@ -86,8 +86,8 @@ class Utill {
      *
      * @return bool
      */
-    public static function catalogx_is_populated() {
-        return apply_filters( 'catalogx_is_data_populated', false );
+    public static function catalogx_is_data_populated() {
+        return apply_filters( 'catalogx_has_populated_data', false );
     }
 
     /**

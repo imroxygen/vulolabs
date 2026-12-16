@@ -217,7 +217,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				numberFormat.format(products.restocked_waiting)
 			),
 			cta: __('Review products', 'woocommerce-product-stock-alert'),
-			link: notifimaAppLocalizer.data_populated
+			link: notifimaAppLocalizer.is_data_populated
 				? TAB.inventory
 				: `${notifimaAppLocalizer.admin_url}edit.php?post_type=product&stock_status=instock`,
 		});
@@ -1064,7 +1064,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							title={__('Most-wanted products', 'woocommerce-product-stock-alert')}
 							desc={__('By shoppers waiting now', 'woocommerce-product-stock-alert')}
 							action={
-								notifimaAppLocalizer.data_populated ? (
+								notifimaAppLocalizer.is_data_populated ? (
 									<a
 										className="nf-insights-more"
 										href={TAB.inventory}
@@ -1243,7 +1243,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							desc={__('Most recent first', 'woocommerce-product-stock-alert')}
 							action={
 								data.recent.length > 0 &&
-								notifimaAppLocalizer.data_populated ? (
+								notifimaAppLocalizer.is_data_populated ? (
 									<a
 										className="nf-insights-more"
 										href={TAB.subscribers}

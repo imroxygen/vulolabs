@@ -32,7 +32,7 @@ declare global {
 		time_format_js: string;
 		/** Settings → General → Timezone, as this site's current UTC offset in minutes (`wp_timezone()`, DST-aware for a real `timezone_string`). */
 		gmt_offset_minutes: number;
-		data_populated: boolean;
+		is_data_populated: boolean;
 		active_modules: string[];
 		vulocloud_connected: boolean;
 		vulocloud_account_email: string;

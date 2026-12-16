@@ -29,7 +29,7 @@ import { CollapsibleCard } from './pages/Products/CollapsibleCard';
  * list, add and edit is a full page load to a different `admin.php?page=...` URL (plain links), so reading the URL on
  * every load is correct.
  *
- * `configureZyra()` gives zyra the localized settings (apiUrl, restUrl, nonce, data_populated and so on; see
+ * `configureZyra()` gives zyra the localized settings (apiUrl, restUrl, nonce, is_data_populated and so on; see
  * global.d.ts). `initializeModules()` seeds zyra's `useModules()` store with the active module list.
  *
  * The app uses `BrowserRouter`, not `HashRouter`, because App.tsx reads the raw `location.hash` (`#&tab=...`) itself.
