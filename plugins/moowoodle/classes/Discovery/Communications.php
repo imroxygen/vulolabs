@@ -29,7 +29,6 @@ class Communications {
 		}
 
 		add_action( 'init', array( $this, 'request_email_customization_notice' ) );
-		add_action( 'init', array( $this, 'request_pro_update_notice' ) );
 		add_action( 'init', array( $this, 'request_unsupported_extension_notice' ) );
 		add_action( 'init', array( $this, 'request_free_pro_version_mismatch_notice' ) );
 	}
@@ -161,40 +160,6 @@ class Communications {
 			'label' => sprintf( __( 'Install %s', 'moowoodle' ), $label ),
 			'type'  => 'url',
 			'url'   => admin_url( 'plugin-install.php?s=' . $slug . '&tab=search&type=term' ),
-		);
-	}
-
-	/**
-	 * Reminds administrators to keep MooWoodle Pro updated - an outdated version may cause
-	 * unexpected student unenrollment. `operational` type -- no impression cap, shown every
-	 * eligible load until the admin dismisses it. Lowest priority of MooWoodle's own notices, so
-	 * it only surfaces once the VuloMail promotion and telemetry consent have been resolved.
-	 */
-	public function request_pro_update_notice() {
-		if ( ! is_admin() || ! Util::moowoodle_is_data_populated() ) {
-			return;
-		}
-
-		Engagement::instance()->notices->request(
-			array(
-				'kind'    => 'notice',
-				'id'      => 'moowoodle_pro_update_reminder',
-				'type'    => 'operational',
-				'source'  => 'moowoodle',
-				'priority' => 60,
-				'content' => array(
-					'title'       => __( 'Important: Ensure MooWoodle Pro Is Up to Date!', 'moowoodle' ),
-					'description' => __( 'Please ensure that you are using the latest version of MooWoodle Pro. Using an outdated version may cause unexpected student unenrollment. Keeping MooWoodle Pro updated helps prevent such issues.', 'moowoodle' ),
-					'layout'      => 'card',
-				),
-				'actions' => array(
-					array(
-						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'moowoodle' ),
-						'type'  => 'dismiss',
-					),
-				),
-			)
 		);
 	}
 
