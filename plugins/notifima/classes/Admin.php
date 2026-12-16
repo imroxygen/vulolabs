@@ -104,7 +104,7 @@ class Admin {
      * Add options page.
      */
     public function register_admin_menus() {
-            add_menu_page(
+            $hook_suffix = add_menu_page(
                 'Notifima',
                 'Notifima',
                 'manage_options',
@@ -172,6 +172,19 @@ class Admin {
             }
 
             remove_submenu_page( 'notifima', 'notifima' );
+
+            // Removing the submenu above means get_admin_page_title() can no longer match this
+            // page's slug against any submenu entry, so core's $title global is left null - set
+            // it ourselves before admin-header.php runs its strip_tags( $title ).
+            add_action(
+                "load-{$hook_suffix}",
+                function () {
+                    global $title;
+                    if ( empty( $title ) ) {
+                        $title = __( 'Notifima', 'woocommerce-product-stock-alert' );
+                    }
+                }
+            );
     }
 
     /**

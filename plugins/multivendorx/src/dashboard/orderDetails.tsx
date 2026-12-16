@@ -18,7 +18,6 @@ import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	InformationItemComponent,
-	NoticeComponent,
 	ListComponent,
 	PopupComponent,
 	ModuleGuardComponent,

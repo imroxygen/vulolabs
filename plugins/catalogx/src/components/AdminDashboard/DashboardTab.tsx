@@ -239,7 +239,6 @@ const LinkRow = ({ item }: { item: HelpLink }) => (
  * Insights.tsx, which places them around the setup card or the figures.
  */
 const DashboardTab: React.FC<object> = () => {
-	const [installing, setInstalling] = useState<string>('');
 	const [pluginStatus, setPluginStatus] = useState<Record<string, boolean>>(
 		{}
 	);
@@ -274,7 +273,7 @@ const DashboardTab: React.FC<object> = () => {
 	}, []);
 
 	const installOrActivatePlugin = (slug: string) => {
-		if (!slug || installing) {
+		if (!slug) {
 			return;
 		}
 
@@ -293,30 +292,13 @@ const DashboardTab: React.FC<object> = () => {
 			return;
 		}
 
-		setInstalling(slug);
-
-		axios
-			.post(
-				`${catalogxAppLocalizer.apiUrl}/wp/v2/plugins`,
-				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': catalogxAppLocalizer.nonce } }
-			)
-			.then(() => {
-				window.location.reload();
-			})
-			.catch(() => {
-				NoticeManager.add({
-					title: __('Error!', 'woocommerce-catalog-enquiry'),
-					message: sprintf(
-						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'woocommerce-catalog-enquiry'),
-						slug
-					),
-					type: 'error',
-					position: 'float',
-				});
-			})
-			.finally(() => setInstalling(''));
+		// Hands off to WordPress's own Add Plugins screen rather than installing/activating
+		// it ourselves via the REST API -- only the user's own click there, on WordPress's
+		// native install/activate UI, may install or activate a plugin.
+		window.open(
+			`${catalogxAppLocalizer.url}plugin-install.php?s=${slug}&tab=search&type=term`,
+			'_blank'
+		);
 	};
 
 	const proCard = isPro ? null : (
@@ -414,7 +396,6 @@ const DashboardTab: React.FC<object> = () => {
 			<ul className="cx-dash-list">
 				{COMPANION_PLUGINS.map((companion) => {
 					const isActive = !!pluginStatus[companion.slug];
-					const isBusy = installing === companion.slug;
 
 					return (
 						<li key={companion.slug} className="cx-dash-row">
@@ -456,14 +437,11 @@ const DashboardTab: React.FC<object> = () => {
 								<button
 									type="button"
 									className="cx-dash-action"
-									disabled={!!installing}
 									onClick={() =>
 										installOrActivatePlugin(companion.slug)
 									}
 								>
-									{isBusy
-										? __('Installing…', 'woocommerce-catalog-enquiry')
-										: __('Install', 'woocommerce-catalog-enquiry')}
+									{__('Install', 'woocommerce-catalog-enquiry')}
 								</button>
 							)}
 						</li>

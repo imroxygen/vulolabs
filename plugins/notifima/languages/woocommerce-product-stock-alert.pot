@@ -1,14 +1,14 @@
 # Copyright (c) 2026 Notifima Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: Notifima 3.2.1\n"
+"Project-Id-Version: Notifima 3.2.2\n"
 "Report-Msgid-Bugs-To: https://notifima.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=notifima\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T11:25:02+00:00\n"
+"POT-Creation-Date: 2026-12-15T11:28:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-product-stock-alert\n"
@@ -41,77 +41,100 @@ msgstr ""
 msgid "https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=notifima"
 msgstr ""
 
-#: classes/Admin.php:118
+#: classes/Admin.php:120
 #: assets/js/index.js:1
 msgid "Dashboard"
 msgstr ""
 
-#: classes/Admin.php:122
+#: classes/Admin.php:124
 msgid "Subscriber List"
 msgstr ""
 
-#: classes/Admin.php:126
+#: classes/Admin.php:128
 #: assets/js/index.js:1
 msgid "Inventory Manager"
 msgstr ""
 
-#: classes/Admin.php:131
-#: classes/Notifima.php:285
+#: classes/Admin.php:133
+#: classes/Notifima.php:303
 #: assets/js/index.js:1
 msgid "Settings"
 msgstr ""
 
-#: classes/Admin.php:153
-#: classes/Admin.php:154
+#: classes/Admin.php:155
+#: classes/Admin.php:156
 msgid "Email Logs"
 msgstr ""
 
-#: classes/Admin.php:164
-#: classes/Admin.php:165
-#: classes/Notifima.php:121
-#: classes/Notifima.php:289
+#: classes/Admin.php:166
+#: classes/Admin.php:167
+#: classes/Notifima.php:123
+#: classes/Notifima.php:307
 #: assets/js/index.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: classes/Admin.php:200
+#: classes/Admin.php:202
 msgid "Remove Subscribers"
 msgstr ""
 
-#. Translators: This message is to display removed subscribers count for the product.
-#: classes/Admin.php:242
+#. translators: %s: removed subscribers count.
+#: classes/Admin.php:248
 #, php-format
 msgid "Removed subscribers from %s product."
 msgid_plural "Removed subscribers from %s products."
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/Admin.php:270
+#: classes/Admin.php:266
+#: classes/Discovery/Communications.php:73
+#: classes/Discovery/Communications.php:116
+#: classes/Discovery/Communications.php:185
+#: classes/EngagementProvider.php:126
+msgid "Dismiss"
+msgstr ""
+
+#: classes/Admin.php:312
 msgid "Interested Person( s )"
 msgstr ""
 
-#: classes/Admin.php:296
+#: classes/Admin.php:338
 msgid "Number of Interested Person( s )"
 msgstr ""
 
-#: classes/Admin.php:318
+#: classes/Admin.php:360
 msgid "Number of Interested Person( s ) : "
 msgstr ""
 
-#: classes/Admin.php:393
+#: classes/Admin.php:435
 msgid "Mark this product as discontinued"
 msgstr ""
 
-#: classes/Admin.php:394
+#: classes/Admin.php:436
 msgid "Mark this product as discontinued from the shop."
 msgstr ""
 
-#: classes/Admin.php:410
+#: classes/Admin.php:452
 msgid "Mark this variation as discontinued"
 msgstr ""
 
-#: classes/Admin.php:411
+#: classes/Admin.php:453
 msgid "Mark this variation as discontinued from the shop."
+msgstr ""
+
+#: classes/Cron.php:40
+#: assets/js/index.js:1
+msgid "Every 2 weeks"
+msgstr ""
+
+#: classes/Cron.php:45
+#: assets/js/index.js:1
+msgid "Monthly"
+msgstr ""
+
+#: classes/Cron.php:50
+#: assets/js/index.js:1
+msgid "Quarterly"
 msgstr ""
 
 #: classes/Discovery/Communications.php:58
@@ -129,13 +152,6 @@ msgstr ""
 #: classes/Discovery/Communications.php:67
 #: classes/Discovery/Communications.php:110
 msgid "Learn more"
-msgstr ""
-
-#: classes/Discovery/Communications.php:73
-#: classes/Discovery/Communications.php:116
-#: classes/Discovery/Communications.php:185
-#: classes/EngagementProvider.php:126
-msgid "Dismiss"
 msgstr ""
 
 #: classes/Discovery/Communications.php:101
@@ -175,20 +191,20 @@ msgstr ""
 msgid "Explore Notifima Pro"
 msgstr ""
 
-#: classes/Install.php:323
+#: classes/Install.php:324
 #: classes/Integrations/VuloForm/Templates.php:67
 #: classes/Integrations/VuloMail/Templates.php:92
 #: assets/js/index.js:1
 msgid "Product"
 msgstr ""
 
-#: classes/Install.php:338
+#: classes/Install.php:339
 #: assets/js/index.js:1
 msgid "Subscription form"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:45
-#: classes/Notifima.php:92
+#: classes/Notifima.php:94
 msgid "Notify me"
 msgstr ""
 
@@ -207,7 +223,7 @@ msgid "Email"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:60
-#: classes/Notifima.php:89
+#: classes/Notifima.php:91
 #: assets/js/block/subscribe-form/index.js:1
 msgid "Enter your email"
 msgstr ""
@@ -304,72 +320,80 @@ msgstr ""
 msgid "Total: {total_subscribers}"
 msgstr ""
 
-#: classes/Notifima.php:87
-#: classes/Notifima.php:88
+#: classes/Notifima.php:89
+#: classes/Notifima.php:90
 msgid "Kindly check your inbox to confirm the subscription."
 msgstr ""
 
-#: classes/Notifima.php:90
+#: classes/Notifima.php:92
 msgid "Receive in-stock notifications for this."
 msgstr ""
 
-#: classes/Notifima.php:91
+#: classes/Notifima.php:93
 #: assets/js/block/subscribe-form/index.js:1
 #: assets/js/index.js:1
 msgid "Unsubscribe"
 msgstr ""
 
-#: classes/Notifima.php:93
+#: classes/Notifima.php:95
 msgid "Thank you for expressing interest in %product_title%. We will notify you via email once it is back in stock."
 msgstr ""
 
 #. Translators: This message display already registered user to display already registered message.
-#: classes/Notifima.php:95
+#: classes/Notifima.php:97
 #, php-format
 msgid "%customer_email% is already registered for %product_title%. Please attempt a different email address."
 msgstr ""
 
-#: classes/Notifima.php:96
+#: classes/Notifima.php:98
 msgid "Please enter a valid email ID and try again."
 msgstr ""
 
 #. Translators: This message display user sucessfully unregistered.
-#: classes/Notifima.php:98
+#: classes/Notifima.php:100
 #, php-format
 msgid "%customer_email% is successfully unsubscribed."
 msgstr ""
 
-#: classes/Notifima.php:99
+#: classes/Notifima.php:101
 msgid "This email domain is baned in our site, kindly use another email domain."
 msgstr ""
 
-#: classes/Notifima.php:100
+#: classes/Notifima.php:102
 msgid "This email address is baned in our site, kindly use another email address."
 msgstr ""
 
-#: classes/Notifima.php:116
+#: classes/Notifima.php:118
 msgid "View WooCommerce documentation"
 msgstr ""
 
-#: classes/Notifima.php:116
+#: classes/Notifima.php:118
 msgid "Docs"
 msgstr ""
 
-#: classes/Notifima.php:117
+#: classes/Notifima.php:119
 msgid "Visit community forums"
 msgstr ""
 
-#: classes/Notifima.php:117
+#: classes/Notifima.php:119
 #: assets/js/index.js:1
 msgid "Support"
 msgstr ""
 
-#: classes/Notifima.php:265
+#: classes/Notifima.php:274
+msgid "Notifima is updating the database"
+msgstr ""
+
+#: classes/Notifima.php:275
 msgid "Notifima is currently updating the database in the background. Please be patient while the process completes."
 msgstr ""
 
-#: classes/Notifima.php:271
-msgid "The Notifima is experiencing configuration issues. To ensure proper functioning, kindly deactivate and then activate the plugin."
+#: classes/Notifima.php:287
+msgid "Notifima is experiencing configuration issues"
+msgstr ""
+
+#: classes/Notifima.php:288
+msgid "To ensure proper functioning, kindly deactivate and then activate the plugin."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Dashboard.php:71
@@ -385,30 +409,31 @@ msgid "Settings Saved"
 msgstr ""
 
 #: classes/RestAPI/Controllers/Settings.php:85
-#: classes/RestAPI/Controllers/Subscribers.php:184
-#: classes/RestAPI/Controllers/Subscribers.php:215
-#: classes/RestAPI/Rest.php:103
+#: classes/RestAPI/Controllers/Subscribers.php:208
+#: classes/RestAPI/Controllers/Subscribers.php:239
+#: classes/RestAPI/Rest.php:107
 msgid "Unexpected server error"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:94
+#: classes/RestAPI/Controllers/Subscribers.php:91
 msgid "You must be logged in to manage stock alert subscriptions."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:129
+#: classes/RestAPI/Controllers/Subscribers.php:118
+#: classes/RestAPI/Controllers/Subscribers.php:153
 msgid "You are not allowed to modify this subscription."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:250
-#: classes/RestAPI/Controllers/Subscribers.php:346
+#: classes/RestAPI/Controllers/Subscribers.php:274
+#: classes/RestAPI/Controllers/Subscribers.php:371
 msgid "Invalid product."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:337
+#: classes/RestAPI/Controllers/Subscribers.php:362
 msgid "Customer email is required."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:363
+#: classes/RestAPI/Controllers/Subscribers.php:388
 #: assets/js/block/subscribe-form/index.js:1
 msgid "Something went wrong. Please try again."
 msgstr ""
@@ -452,44 +477,44 @@ msgid_plural "Unsubscribed <span class=\"count\">( %s )</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/Subscriber.php:596
+#: classes/Subscriber.php:606
 msgid "Notifima Retry Interval"
 msgstr ""
 
-#: classes/Utill.php:171
+#: classes/Utill.php:150
 msgid "You are not allowed to perform this action."
 msgstr ""
 
-#: classes/Utill.php:188
+#: classes/Utill.php:167
 msgid "Invalid nonce."
 msgstr ""
 
-#: classes/Utill.php:356
+#: classes/Utill.php:347
 #: assets/js/index.js:1
 msgid "Notification Sent"
 msgstr ""
 
-#: classes/Utill.php:357
+#: classes/Utill.php:348
 #: assets/js/index.js:1
 msgid "Notification Failed"
 msgstr ""
 
-#: classes/Utill.php:358
+#: classes/Utill.php:349
 #: assets/js/index.js:1
 msgid "Subscribed"
 msgstr ""
 
-#: classes/Utill.php:359
+#: classes/Utill.php:350
 #: assets/js/index.js:1
 msgid "Unsubscribed"
 msgstr ""
 
-#: classes/Utill.php:387
+#: classes/Utill.php:378
 #: assets/js/index.js:1
 msgid "Yes"
 msgstr ""
 
-#: classes/Utill.php:387
+#: classes/Utill.php:378
 #: assets/js/index.js:1
 msgid "No"
 msgstr ""
@@ -1345,6 +1370,38 @@ msgid "Activate Notifima Pro on this site with your license key."
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Logs"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Recent errors recorded by Notifima."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Messages and errors Notifima has recorded. Filter them by severity or date, then copy or download them to share with support."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "What to record"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic records usual messages and errors. Advanced also records every notification send attempt (recipient, product, result)."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Notifications"
 msgstr ""
 
@@ -1413,15 +1470,7 @@ msgid "Choose how often to receive subscriber reports."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Every 2 weeks"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Monthly"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Quarterly"
+msgid "Never"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1459,6 +1508,10 @@ msgid "Product ID"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "SKU"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Phone"
 msgstr ""
 
@@ -1476,10 +1529,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Product Image URL"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "SKU"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -2499,7 +2548,7 @@ msgid "Pages"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "<b>Double Opt-In:</b> Experience the power of Double Opt-In for our Stock Alert Form - Guaranteed precision in every notification!"
+msgid "<b>Double Opt-In:</b> Experience the power of Double Opt-In for our Stock Alert Form - confirmed subscribers for more accurate notifications!"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -2624,18 +2673,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Installing VuloMail takes a minute and needs no configuration - Notifima’s emails start appearing in its log right away."
-msgstr ""
-
-#: assets/js/block/stock-notification-block/block.json
-#: src/blocks/stock-notification-block/block.json
-msgctxt "block title"
-msgid "Stock Notification Block"
-msgstr ""
-
-#: assets/js/block/subscribe-form/block.json
-#: src/blocks/subscribe-form/block.json
-msgctxt "block title"
-msgid "Subscribe Form"
 msgstr ""
 
 #: src/block.json

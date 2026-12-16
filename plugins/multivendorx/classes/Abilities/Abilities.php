@@ -143,7 +143,7 @@ class Abilities {
         if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
             return new \WP_Error(
                 'multivendorx_store_not_found',
-                __( 'Unable to resolve the store.', 'multivendorx' )
+                __( 'Unable to resolve the store.', 'dc-woocommerce-multi-vendor' )
             );
         }
 

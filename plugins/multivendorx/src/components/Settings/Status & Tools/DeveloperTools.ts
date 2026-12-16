@@ -77,7 +77,7 @@ export default {
 		{
 			key: 'multivendorx_adv_log',
 			type: 'checkbox',
-			label: __('Developer log', 'moowoodle'),
+			label: __('Developer log', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'View system logs related to MultiVendorX to help identify errors, warnings, and debugging information.',
 				'dc-woocommerce-multi-vendor'

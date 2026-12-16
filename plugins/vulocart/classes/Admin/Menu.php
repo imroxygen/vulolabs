@@ -51,7 +51,7 @@ class Menu {
      * @return void
      */
     public function add_menu() {
-        add_menu_page(
+        $hook_suffix = add_menu_page(
             'VuloCart',
             'VuloCart',
             'manage_options',
@@ -84,6 +84,19 @@ class Menu {
         // add_menu_page() always adds a first submenu item that repeats the parent title ("VuloCart") and duplicates
         // the explicit "Dashboard" tab, so it is removed.
         remove_submenu_page( 'vulocart', 'vulocart' );
+
+        // Removing the submenu above means get_admin_page_title() can no longer match this
+        // page's slug against any submenu entry, so core's $title global is left null - set it
+        // ourselves before admin-header.php runs its strip_tags( $title ).
+        add_action(
+            "load-{$hook_suffix}",
+            function () {
+                global $title;
+                if ( empty( $title ) ) {
+                    $title = __( 'VuloCart', 'vulocart' );
+                }
+            }
+        );
     }
 
     /**

@@ -168,7 +168,6 @@ const LinkRow = ({ item }: { item: HelpLink }) => (
  * Insights.tsx, which places them around the setup card or the figures.
  */
 const DashboardTab: React.FC<object> = () => {
-	const [installing, setInstalling] = useState<string>('');
 	const [pluginStatus, setPluginStatus] = useState<Record<string, boolean>>(
 		{}
 	);
@@ -203,7 +202,7 @@ const DashboardTab: React.FC<object> = () => {
 	}, []);
 
 	const installOrActivatePlugin = (slug: string) => {
-		if (!slug || installing) {
+		if (!slug) {
 			return;
 		}
 
@@ -226,31 +225,13 @@ const DashboardTab: React.FC<object> = () => {
 			return;
 		}
 
-		setInstalling(slug);
-
-		axios
-			.post(
-				`${notifimaAppLocalizer.apiUrl}/wp/v2/plugins`,
-				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce } }
-			)
-			.then(() => {
-				window.location.reload();
-			})
-			.catch(() => {
-				NoticeManager.add({
-					uniqueKey: `notifima-plugin-install-${slug}`,
-					title: __('Error!', 'woocommerce-product-stock-alert'),
-					message: sprintf(
-						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'woocommerce-product-stock-alert'),
-						slug
-					),
-					type: 'error',
-					position: 'float',
-				});
-			})
-			.finally(() => setInstalling(''));
+		// Hands off to WordPress's own Add Plugins screen rather than installing/activating
+		// it ourselves via the REST API -- only the user's own click there, on WordPress's
+		// native install/activate UI, may install or activate a plugin.
+		window.open(
+			`${notifimaAppLocalizer.admin_url}plugin-install.php?s=${slug}&tab=search&type=term`,
+			'_blank'
+		);
 	};
 
 	const proCard = isPro ? null : (
@@ -357,7 +338,6 @@ const DashboardTab: React.FC<object> = () => {
 			<ul className="nf-dash-list">
 				{COMPANION_PLUGINS.map((companion) => {
 					const isActive = !!pluginStatus[companion.slug];
-					const isBusy = installing === companion.slug;
 
 					return (
 						<li key={companion.slug} className="nf-dash-row">
@@ -399,14 +379,11 @@ const DashboardTab: React.FC<object> = () => {
 								<button
 									type="button"
 									className="nf-dash-action"
-									disabled={!!installing}
 									onClick={() =>
 										installOrActivatePlugin(companion.slug)
 									}
 								>
-									{isBusy
-										? __('Installing…', 'woocommerce-product-stock-alert')
-										: __('Install', 'woocommerce-product-stock-alert')}
+									{__('Install', 'woocommerce-product-stock-alert')}
 								</button>
 							)}
 						</li>

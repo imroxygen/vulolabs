@@ -29,7 +29,7 @@ class Admin {
 	 * @return void
 	 */
 	public function add_menus() {
-		add_menu_page( 'VuloForm', 'VuloForm', Utill::CAPABILITY, 'vuloform', array( $this, 'create_admin_page' ), 'dashicons-feedback', 58 );
+		$hook_suffix = add_menu_page( 'VuloForm', 'VuloForm', Utill::CAPABILITY, 'vuloform', array( $this, 'create_admin_page' ), 'dashicons-feedback', 58 );
 
 		// Each entry is a hash tab of the one React screen (src/routes.ts).
 		$submenus = apply_filters(
@@ -48,6 +48,19 @@ class Admin {
 
 		// add_menu_page() auto-registers a duplicate first submenu for the top-level item.
 		remove_submenu_page( 'vuloform', 'vuloform' );
+
+		// Removing the submenu above means get_admin_page_title() can no longer match this
+		// page's slug against any submenu entry, so core's $title global is left null - set it
+		// ourselves before admin-header.php runs its strip_tags( $title ).
+		add_action(
+			"load-{$hook_suffix}",
+			function () {
+				global $title;
+				if ( empty( $title ) ) {
+					$title = __( 'VuloForm', 'vuloform' );
+				}
+			}
+		);
 	}
 
 	/**
