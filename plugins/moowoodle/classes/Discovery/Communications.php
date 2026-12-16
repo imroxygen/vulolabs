@@ -31,6 +31,7 @@ class Communications {
 		add_action( 'init', array( $this, 'request_email_customization_notice' ) );
 		add_action( 'init', array( $this, 'request_pro_update_notice' ) );
 		add_action( 'init', array( $this, 'request_unsupported_extension_notice' ) );
+		add_action( 'init', array( $this, 'request_free_pro_version_mismatch_notice' ) );
 	}
 
 	/** Announces VuloMail as the dedicated email customization path, until it's installed and active. */
@@ -66,6 +67,58 @@ class Communications {
 							'type'  => 'dismiss',
 						),
 					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * Requests a notice when the installed Pro plugin version is below the required minimum.
+	 * Re-evaluated every request - once dismissed, the framework's own per-id dismiss record
+	 * keeps it hidden until either Pro is updated (the condition itself goes false) or a
+	 * different required version makes it eligible again with a new id (below).
+	 */
+	public function request_free_pro_version_mismatch_notice() {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		$pro_plugin_version = defined( 'MOOWOODLE_PRO_PLUGIN_VERSION' ) ? MOOWOODLE_PRO_PLUGIN_VERSION : '';
+
+		if (
+			empty( $pro_plugin_version ) ||
+			version_compare( $pro_plugin_version, MOOWOODLE_REQUIRED_PRO_VERSION, '>=' )
+		) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'    => 'notice',
+				'id'      => 'moowoodle_free_pro_version_mismatch_' . MOOWOODLE_REQUIRED_PRO_VERSION,
+				'type'    => 'operational',
+				'source'  => 'moowoodle',
+				'content' => array(
+					'title'       => __( 'MooWoodle Pro needs an update', 'moowoodle' ),
+					'description' => sprintf(
+						/* translators: %s: Minimum required MooWoodle Pro version. */
+						__( 'This version of MooWoodle needs MooWoodle Pro %s or later. Update Pro to keep every feature working.', 'moowoodle' ),
+						MOOWOODLE_REQUIRED_PRO_VERSION
+					),
+					'layout'      => 'inline',
+				),
+				'actions' => array(
+					array(
+						'id'    => 'update',
+						'label' => __( 'Update now', 'moowoodle' ),
+						'type'  => 'url',
+						'url'   => admin_url( 'plugins.php' ),
+					),
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'moowoodle' ),
+						'type'  => 'dismiss',
+					),
 				),
 			)
 		);

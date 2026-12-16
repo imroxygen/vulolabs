@@ -29,6 +29,7 @@ class Communications {
 
 		add_action( 'init', array( $this, 'request_vuloform_upgrade_notice' ) );
 		add_action( 'init', array( $this, 'request_vulomail_upgrade_notice' ) );
+		add_action( 'init', array( $this, 'request_free_pro_version_mismatch_notice' ) );
 
 		// TEMPORARY -- sample `immediate` notice to compare against the existing queued
 		// (onboarding campaign) notice, remove before release.
@@ -117,6 +118,58 @@ class Communications {
 							'type'  => 'dismiss',
 						),
 					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * Requests a notice when the installed Pro plugin version is below the required minimum.
+	 * Re-evaluated every request - once dismissed, the framework's own per-id dismiss record
+	 * keeps it hidden until either Pro is updated (the condition itself goes false) or a
+	 * different required version makes it eligible again with a new id (below).
+	 */
+	public function request_free_pro_version_mismatch_notice() {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		$pro_plugin_version = defined( 'NOTIFIMA_PRO_PLUGIN_VERSION' ) ? NOTIFIMA_PRO_PLUGIN_VERSION : '';
+
+		if (
+			empty( $pro_plugin_version ) ||
+			version_compare( $pro_plugin_version, NOTIFIMA_REQUIRED_PRO_VERSION, '>=' )
+		) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'    => 'notice',
+				'id'      => 'notifima_free_pro_version_mismatch_' . NOTIFIMA_REQUIRED_PRO_VERSION,
+				'type'    => 'operational',
+				'source'  => 'notifima',
+				'content' => array(
+					'title'       => __( 'Notifima Pro needs an update', 'woocommerce-product-stock-alert' ),
+					'description' => sprintf(
+						/* translators: %s: Minimum required Notifima Pro version. */
+						__( 'This version of Notifima needs Notifima Pro %s or later. Update Pro to keep every feature working.', 'woocommerce-product-stock-alert' ),
+						NOTIFIMA_REQUIRED_PRO_VERSION
+					),
+					'layout'      => 'inline',
+				),
+				'actions' => array(
+					array(
+						'id'    => 'update',
+						'label' => __( 'Update now', 'woocommerce-product-stock-alert' ),
+						'type'  => 'url',
+						'url'   => admin_url( 'plugins.php' ),
+					),
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'woocommerce-product-stock-alert' ),
+						'type'  => 'dismiss',
+					),
 				),
 			)
 		);

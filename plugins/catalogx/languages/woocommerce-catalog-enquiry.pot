@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T07:51:25+00:00\n"
+"POT-Creation-Date: 2026-12-16T08:47:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-catalog-enquiry\n"
@@ -39,46 +39,33 @@ msgid "https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_ca
 msgstr ""
 
 #: classes/Admin.php:71
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:71
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Dashboard"
 msgstr ""
 
 #: classes/Admin.php:76
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:76
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry Messages"
 msgstr ""
 
 #: classes/Admin.php:81
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:81
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotation Requests"
 msgstr ""
 
 #: classes/Admin.php:86
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:86
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale Users"
 msgstr ""
 
 #: classes/Admin.php:91
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:91
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Dynamic Pricing Rules"
 msgstr ""
 
 #: classes/Admin.php:96
 #: classes/Communications.php:70
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:96
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:70
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Settings"
 msgstr ""
 
@@ -86,222 +73,162 @@ msgstr ""
 #: classes/Communications.php:81
 #: classes/Communications.php:117
 #: classes/Communications.php:118
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:128
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:81
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:117
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:118
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: classes/Admin.php:129
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:129
 msgid "Upgrade to pro"
 msgstr ""
 
 #: classes/Admin.php:146
 #: classes/Integrations/VuloForm/Templates.php:43
 #: classes/Integrations/VuloMail/Templates.php:58
-#: release/woocommerce-catalog-enquiry/classes/Admin.php:146
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:43
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:58
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "CatalogX"
 msgstr ""
 
 #: classes/CatalogX.php:123
 #: modules/Quote/Frontend.php:104
-#: release/woocommerce-catalog-enquiry/classes/CatalogX.php:123
-#: release/woocommerce-catalog-enquiry/modules/Quote/Frontend.php:104
 #: assets/js/block/quote-button/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-button/index.js:1
 msgid "Add to Quote"
 msgstr ""
 
 #: classes/CatalogX.php:124
 #: modules/Quote/Frontend.php:105
-#: release/woocommerce-catalog-enquiry/classes/CatalogX.php:124
-#: release/woocommerce-catalog-enquiry/modules/Quote/Frontend.php:105
 msgid "View Quote"
 msgstr ""
 
 #: classes/CatalogX.php:125
 #: modules/Enquiry/Frontend.php:121
 #: modules/Enquiry/Frontend.php:335
-#: release/woocommerce-catalog-enquiry/classes/CatalogX.php:125
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Frontend.php:121
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Frontend.php:335
 #: assets/js/block/enquiry-button/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-button/index.js:1
 msgid "Send an enquiry"
 msgstr ""
 
 #: classes/Communications.php:52
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:52
 msgid "Heads up!"
 msgstr ""
 
 #: classes/Communications.php:53
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:53
 msgid "6.0.0 is a major update. Make a full site backup before upgrading your marketplace to avoid any undesirable situations."
 msgstr ""
 
 #: classes/Communications.php:104
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:104
 msgid "Docs"
 msgstr ""
 
 #: classes/Communications.php:109
-#: release/woocommerce-catalog-enquiry/classes/Communications.php:109
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Support"
 msgstr ""
 
 #: classes/Core/QuoteCart.php:244
-#: release/woocommerce-catalog-enquiry/classes/Core/QuoteCart.php:244
 msgid "Product added to quote cart."
 msgstr ""
 
 #: classes/Core/QuoteCart.php:249
-#: release/woocommerce-catalog-enquiry/classes/Core/QuoteCart.php:249
 msgid "Product already added to quote cart."
 msgstr ""
 
 #: classes/Discovery/Communications.php:54
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:54
 msgid "Customize Your Enquiry Forms with VuloForm!"
 msgstr ""
 
 #: classes/Discovery/Communications.php:55
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:55
 msgid "Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements."
 msgstr ""
 
 #: classes/Discovery/Communications.php:60
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:60
 msgid "VuloForm"
 msgstr ""
 
 #: classes/Discovery/Communications.php:63
 #: classes/Discovery/Communications.php:101
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:63
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:101
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Learn more"
 msgstr ""
 
 #: classes/Discovery/Communications.php:69
 #: classes/Discovery/Communications.php:107
 #: classes/EngagementProvider.php:110
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:69
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:107
-#: release/woocommerce-catalog-enquiry/classes/EngagementProvider.php:110
 msgid "Dismiss"
 msgstr ""
 
 #: classes/Discovery/Communications.php:92
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:92
 msgid "Personalize Your Enquiry Emails with VuloMail!"
 msgstr ""
 
 #: classes/Discovery/Communications.php:93
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:93
 msgid "Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers."
 msgstr ""
 
 #: classes/Discovery/Communications.php:98
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:98
 msgid "VuloMail"
 msgstr ""
 
 #. translators: %s: Plugin name.
 #: classes/Discovery/Communications.php:141
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:141
 #, php-format
 msgid "Activate %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
 #: classes/Discovery/Communications.php:150
-#: release/woocommerce-catalog-enquiry/classes/Discovery/Communications.php:150
 #, php-format
 msgid "Install %s"
 msgstr ""
 
 #: classes/EngagementProvider.php:97
-#: release/woocommerce-catalog-enquiry/classes/EngagementProvider.php:97
 msgid "Explore more catalog capabilities"
 msgstr ""
 
 #: classes/EngagementProvider.php:98
-#: release/woocommerce-catalog-enquiry/classes/EngagementProvider.php:98
 msgid "CatalogX Pro adds advanced enquiry/quote workflows, wholesale pricing rules and bulk tools."
 msgstr ""
 
 #: classes/EngagementProvider.php:104
-#: release/woocommerce-catalog-enquiry/classes/EngagementProvider.php:104
 msgid "Explore CatalogX Pro"
 msgstr ""
 
 #: classes/FrontendScripts.php:520
-#: release/woocommerce-catalog-enquiry/classes/FrontendScripts.php:520
 msgid "This field is required"
 msgstr ""
 
 #: classes/FrontendScripts.php:521
-#: release/woocommerce-catalog-enquiry/classes/FrontendScripts.php:521
 msgid "Invalid email format"
 msgstr ""
 
 #: classes/FrontendScripts.php:532
-#: release/woocommerce-catalog-enquiry/classes/FrontendScripts.php:532
 msgid "No more product in Quote list!"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Migration.php:79
 #: classes/Integrations/VuloForm/Templates.php:36
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Migration.php:79
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:36
 #: assets/js/block/enquiry-form/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-form/index.js:1
 msgid "Send enquiry"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Migration.php:80
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Migration.php:80
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry form"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:40
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:40
 msgid "Enquiry form (CatalogX)"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:41
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:41
 msgid "Name, email and a message for a product enquiry."
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:51
 #: classes/Integrations/VuloMail/Templates.php:159
 #: classes/Integrations/VuloMail/Templates.php:203
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:51
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:159
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:203
 #: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-form/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Name"
 msgstr ""
 
@@ -312,22 +239,12 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:181
 #: classes/Integrations/VuloMail/Templates.php:205
 #: classes/Integrations/VuloMail/Templates.php:253
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:58
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:92
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:115
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:161
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:181
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:205
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:253
 #: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-form/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Email"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:65
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:65
 msgid "Phone (optional)"
 msgstr ""
 
@@ -338,15 +255,7 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:163
 #: classes/Integrations/VuloMail/Templates.php:183
 #: classes/Integrations/VuloMail/Templates.php:207
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:72
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:94
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:117
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:139
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:163
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:183
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:207
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Message"
 msgstr ""
 
@@ -357,54 +266,34 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:201
 #: classes/Integrations/VuloMail/Templates.php:225
 #: classes/Integrations/VuloMail/Templates.php:247
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:99
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:88
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:111
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:157
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:201
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:225
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:247
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Product"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:106
 #: classes/Integrations/VuloMail/Templates.php:249
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:106
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:249
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quantity"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:112
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloForm/Templates.php:112
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "User"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:71
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:71
 msgid "New enquiry for {product_name} from {user_name}"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:77
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:77
 msgid "Enquiry notification"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:78
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:78
 msgid "Sent to the site owner (and vendor, if MultiVendorX is active) when a customer sends a product enquiry."
 msgstr ""
 
@@ -415,27 +304,16 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:171
 #: classes/Integrations/VuloMail/Templates.php:193
 #: classes/Integrations/VuloMail/Templates.php:217
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:80
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:104
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:127
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:149
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:171
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:193
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:217
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:84
 #: classes/Integrations/VuloMail/Templates.php:197
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:84
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:197
 msgid "New enquiry"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:85
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:85
 msgid "You have a new product enquiry"
 msgstr ""
 
@@ -445,17 +323,10 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:154
 #: classes/Integrations/VuloMail/Templates.php:177
 #: classes/Integrations/VuloMail/Templates.php:199
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:86
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:109
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:132
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:154
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:177
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:199
 msgid "Hi {user_name},"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:87
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:87
 msgid "Someone is interested in {product_name}. Here is everything you need to follow up."
 msgstr ""
 
@@ -463,359 +334,280 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:113
 #: classes/Integrations/VuloMail/Templates.php:179
 #: classes/Integrations/VuloMail/Templates.php:252
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:90
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:113
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:179
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:252
 msgid "Customer"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:97
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:97
 msgid "You are receiving this email because product enquiries are enabled on your store."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:101
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:101
 msgid "Enquiry notification (card style)"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:102
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:102
 msgid "Same enquiry notification, with a soft hero panel and stacked detail cards."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:108
 #: classes/Integrations/VuloMail/Templates.php:153
 #: classes/Integrations/VuloMail/Templates.php:198
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:108
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:153
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:198
 msgid "New product enquiry"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:110
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:110
 msgid "A customer has asked about {product_name}. Their details are below."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:120
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:120
 msgid "Reply to the customer directly to follow up on this enquiry."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:124
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:124
 msgid "Enquiry notification (purple banner)"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:125
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:125
 msgid "Same enquiry notification, with a bold indigo hero banner."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:131
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:131
 msgid "New enquiry received"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:133
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:133
 msgid "A customer has submitted a new enquiry for {product_name}. Please review the details below."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:134
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:134
 msgid "Enquiry details"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:135
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:135
 msgid "Customer name"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:137
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:137
 msgid "Email address"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:142
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:142
 msgid "This is an automated notification."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:146
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:146
 msgid "Enquiry notification (minimal)"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:147
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:147
 msgid "Same enquiry notification, typography only with no colored backgrounds."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:155
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:155
 msgid "A customer has submitted an enquiry for {product_name}."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:168
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:168
 msgid "Enquiry notification (alert badge)"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:169
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:169
 msgid "Same enquiry notification, with an orange \"new\" alert strip and timestamp."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:175
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:175
 msgid "● New enquiry  ·  Received {date_time}"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:176
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:176
 msgid "Product enquiry for {product_name}"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:178
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:178
 msgid "A customer is waiting to hear back from you. Here is what they sent."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:186
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:186
 msgid "This is an automated notification. Please do not reply to this email — reply to the customer at {user_email} instead."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:190
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:190
 msgid "Enquiry notification (accent sidebar)"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:191
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:191
 msgid "Same enquiry notification, as a key/value sheet with a tinted label column."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:200
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:200
 msgid "A customer has submitted an enquiry for {product_name}. Here are the full details."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:210
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:210
 msgid "Sent automatically when a customer submits a product enquiry."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:214
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:214
 msgid "Enquiry report"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:215
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:215
 msgid "Periodic report of product enquiries, sent to the site admin."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:219
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:219
 msgid "Your enquiry report: {start_date} – {end_date}"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:221
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:221
 msgid "Your enquiry summary"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:222
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:222
 msgid "Reporting period: {start_date} – {end_date}"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:223
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:223
 msgid "Here is how many enquiries each of your products received during this period."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:227
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:227
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiries"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:231
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:231
 msgid "This report is generated automatically by CatalogX."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:235
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:235
 msgid "New quote request"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:236
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:236
 msgid "Sent to the site admin when a customer submits a quote request."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:238
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:238
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:240
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:240
 msgid "New quote request from {customer_name}"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:242
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:242
 msgid "● New quote request"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:243
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:243
 msgid "{customer_name} is requesting a quote"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:244
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:244
 msgid "Review the requested products below and send your best price to the customer."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:245
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:245
 msgid "Requested products"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:255
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:255
 msgid "Phone"
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:259
-#: release/woocommerce-catalog-enquiry/classes/Integrations/VuloMail/Templates.php:259
 msgid "You are receiving this email because quote requests are enabled on your store."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Dashboard.php:67
-#: release/woocommerce-catalog-enquiry/classes/RestAPI/Controllers/Dashboard.php:67
 msgid "Length of the reporting period, in days."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Dashboard.php:139
-#: release/woocommerce-catalog-enquiry/classes/RestAPI/Controllers/Dashboard.php:139
 msgid "Could not load the dashboard."
 msgstr ""
 
 #. translators: 1: product name, 2: number of other products.
 #: classes/RestAPI/Controllers/Dashboard.php:571
-#: release/woocommerce-catalog-enquiry/classes/RestAPI/Controllers/Dashboard.php:571
 #, php-format
 msgid "%1$s + %2$d more"
 msgstr ""
 
 #: classes/RestAPI/Controllers/Settings.php:121
 #: classes/RestAPI/Controllers/Settings.php:139
-#: release/woocommerce-catalog-enquiry/classes/RestAPI/Controllers/Settings.php:121
-#: release/woocommerce-catalog-enquiry/classes/RestAPI/Controllers/Settings.php:139
 msgid "Settings Saved"
 msgstr ""
 
 #: classes/SetupWizard.php:37
-#: release/woocommerce-catalog-enquiry/classes/SetupWizard.php:37
 msgid "CatalogX Setup"
 msgstr ""
 
 #: classes/Utill.php:248
-#: release/woocommerce-catalog-enquiry/classes/Utill.php:248
 msgid "Invalid nonce."
 msgstr ""
 
 #: classes/Utill.php:341
-#: release/woocommerce-catalog-enquiry/classes/Utill.php:341
 msgid "Unexpected server error."
 msgstr ""
 
 #: modules/Catalog/Admin.php:44
-#: release/woocommerce-catalog-enquiry/modules/Catalog/Admin.php:44
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Catalog"
 msgstr ""
 
 #: modules/Catalog/Admin.php:71
-#: release/woocommerce-catalog-enquiry/modules/Catalog/Admin.php:71
 msgid "Additional Product Details"
 msgstr ""
 
 #: modules/Catalog/Admin.php:72
-#: release/woocommerce-catalog-enquiry/modules/Catalog/Admin.php:72
 msgid "Enter extra information about the product to display on the single product page. Useful for highlighting unique features, usage tips, or care instructions."
 msgstr ""
 
 #: modules/Enquiry/Ajax.php:33
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Ajax.php:33
 msgid "Security check failed."
 msgstr ""
 
 #: modules/Enquiry/Cron.php:43
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Cron.php:43
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Every 2 weeks"
 msgstr ""
 
 #: modules/Enquiry/Cron.php:48
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Cron.php:48
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Monthly"
 msgstr ""
 
 #: modules/Enquiry/Cron.php:53
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Cron.php:53
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quarterly"
 msgstr ""
 
 #: modules/Enquiry/Rest.php:132
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Rest.php:132
 msgid "Enquiries are not available for your account."
 msgstr ""
 
 #: modules/Enquiry/Rest.php:137
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Rest.php:137
 msgid "Enquiries are not available for one or more of these products."
 msgstr ""
 
 #: modules/Enquiry/Rest.php:268
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Rest.php:268
 msgid "MULTIPLE PRODUCTS"
 msgstr ""
 
 #: modules/Enquiry/Rest.php:305
-#: release/woocommerce-catalog-enquiry/modules/Enquiry/Rest.php:305
 msgid "Enquiry sent successfully"
 msgstr ""
 
 #: modules/Quote/Admin.php:34
 #: modules/Quote/Admin.php:104
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:34
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:104
 msgctxt "Order status"
 msgid "New Quote Request"
 msgstr ""
 
 #. translators: %s: Number of order status as new quote.
 #: modules/Quote/Admin.php:40
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:40
 #, php-format
 msgid "New Quote Request <span class=\"count\">(%s)</span>"
 msgid_plural "New Quote Requests <span class=\"count\">(%s)</span>"
@@ -824,15 +616,12 @@ msgstr[1] ""
 
 #: modules/Quote/Admin.php:47
 #: modules/Quote/Admin.php:105
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:47
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:105
 msgctxt "Order status"
 msgid "Pending Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as pending quote.
 #: modules/Quote/Admin.php:53
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:53
 #, php-format
 msgid "Pending Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Pending Quote <span class=\"count\">(%s)</span>"
@@ -841,15 +630,12 @@ msgstr[1] ""
 
 #: modules/Quote/Admin.php:60
 #: modules/Quote/Admin.php:106
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:60
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:106
 msgctxt "Order status"
 msgid "Expired Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as expired quote.
 #: modules/Quote/Admin.php:66
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:66
 #, php-format
 msgid "Expired Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Expired Quotes <span class=\"count\">(%s)</span>"
@@ -858,15 +644,12 @@ msgstr[1] ""
 
 #: modules/Quote/Admin.php:73
 #: modules/Quote/Admin.php:107
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:73
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:107
 msgctxt "Order status"
 msgid "Accepted Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as accepted quote.
 #: modules/Quote/Admin.php:79
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:79
 #, php-format
 msgid "Accepted Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Accepted Quote <span class=\"count\">(%s)</span>"
@@ -875,15 +658,12 @@ msgstr[1] ""
 
 #: modules/Quote/Admin.php:86
 #: modules/Quote/Admin.php:108
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:86
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:108
 msgctxt "Order status"
 msgid "Rejected Quote"
 msgstr ""
 
 #. translators: %s: Number of order status as rejected quote.
 #: modules/Quote/Admin.php:92
-#: release/woocommerce-catalog-enquiry/modules/Quote/Admin.php:92
 #, php-format
 msgid "Rejected Quote <span class=\"count\">(%s)</span>"
 msgid_plural "Rejected Quote <span class=\"count\">(%s)</span>"
@@ -891,104 +671,83 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: modules/Quote/Module.php:92
-#: release/woocommerce-catalog-enquiry/modules/Quote/Module.php:92
 msgid "My Quote"
 msgstr ""
 
 #: modules/Quote/QuoteAdd.php:94
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteAdd.php:94
 msgid "Error occurred while adding product to Request a Quote list."
 msgstr ""
 
 #: modules/Quote/QuoteAdd.php:103
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteAdd.php:103
 msgid "Product added to quote list."
 msgstr ""
 
 #: modules/Quote/QuoteAdd.php:108
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteAdd.php:108
 msgid "Product already in your quote list."
 msgstr ""
 
 #: modules/Quote/QuoteCart.php:193
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteCart.php:193
 msgid "Quote cart updated!"
 msgstr ""
 
 #: modules/Quote/QuoteCart.php:198
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteCart.php:198
 msgid "Invalid products payload. Expected a non-empty array."
 msgstr ""
 
 #: modules/Quote/QuoteCart.php:207
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteCart.php:207
 msgid "Each product must contain key and quantity."
 msgstr ""
 
 #: modules/Quote/QuoteCart.php:218
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteCart.php:218
 msgid "Quantity must be a positive integer."
 msgstr ""
 
 #: modules/Quote/QuoteCart.php:252
-#: release/woocommerce-catalog-enquiry/modules/Quote/QuoteCart.php:252
 msgid "Missing required parameter: key."
 msgstr ""
 
 #: modules/Quote/Quotes.php:82
-#: release/woocommerce-catalog-enquiry/modules/Quote/Quotes.php:82
 msgid "Missing form data."
 msgstr ""
 
 #: modules/Quote/Quotes.php:103
-#: release/woocommerce-catalog-enquiry/modules/Quote/Quotes.php:103
 msgid "Failed to create order."
 msgstr ""
 
 #: modules/Quote/Quotes.php:156
-#: release/woocommerce-catalog-enquiry/modules/Quote/Quotes.php:156
 msgid "Unknown product"
 msgstr ""
 
 #: assets/js/block/enquiry-button/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-button/index.js:1
 msgid "Loading"
 msgstr ""
 
 #: assets/js/block/enquiry-button/index.js:1
 #: assets/js/block/quote-button/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-button/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-button/index.js:1
 msgid "Failed to load."
 msgstr ""
 
 #: assets/js/block/enquiry-form/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-form/index.js:1
 msgid "Your enquiry could not be sent. Please try again."
 msgstr ""
 
 #: assets/js/block/enquiry-form/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-form/index.js:1
 msgid "Please wait…"
 msgstr ""
 
 #: assets/js/block/enquiry-form/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-form/index.js:1
 msgid "Close"
 msgstr ""
 
 #: assets/js/block/excluded-products/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/excluded-products/view.js:1
 msgid "Loading products..."
 msgstr ""
 
 #: assets/js/block/excluded-products/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/excluded-products/view.js:1
 msgid "No excluded products found."
 msgstr ""
 
 #: assets/js/block/excluded-products/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/excluded-products/view.js:1
 msgid "Previous"
 msgstr ""
 
@@ -996,1702 +755,1337 @@ msgstr ""
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/excluded-products/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Next"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Thank you for your quote request"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Our team is reviewing your details and will get back to you shortly with a personalized quote. We appreciate your patience and look forward to serving you!"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "View Quote "
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "No products found"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Update Cart"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Subtotal"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Username"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Something went wrong! Please try again."
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Quote request sent successfully!"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Request a Quote"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Name:"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Email:"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Phone:"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Message:"
 msgstr ""
 
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-cart/view.js:1
 msgid "Send Quote"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Set up product enquiries"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Choose how customers can submit enquiries for your products."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Restrict product enquiries for logged-in users only"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Only authenticated customers can send enquiries."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Logged in only"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Everyone"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Enquiry for out-of-stock products only"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Limit enquiries to products currently unavailable for purchase."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "All products"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Out-of-stock products only"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Set up quotation requests"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Allow customers to request quotations and define how long quotes remain valid."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Who can request quotations"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Control whether quotation requests are available to all visitors or only logged-in users."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Back"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Build your enquiry form"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Customize the information customers provide when submitting enquiries and quote requests."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Setup"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Finish"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "Welcome to the CatalogX family!"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/setup-wizard/view.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/view.js:1
 msgid "This quick setup wizard will help you configure enquiries and quotations for your products. It shouldn't take longer than two minutes."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Professional quotations"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Create, send and approve quotes with expiry dates and PDF downloads."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale selling"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale roles, pricing and order forms for your B2B buyers."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Dynamic pricing rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Prices by role, customer, product, category or quantity."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Multi-product enquiries"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "One enquiry cart for several products, so one request covers them all."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry conversations"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Reply to every enquiry from one inbox, with files, tags and quotes."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Form builder"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry, quote and wholesale forms that ask exactly what you need."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Catalog Showcase"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Hide prices and Add to cart, or show buying and enquiring side by side."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Email templates"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Design the enquiry, quote and wholesale emails your customers get."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "1 site"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "3 sites"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "10 sites"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Confirmation"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Cancel"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Confirm"
 msgstr ""
 
 #. translators: %s: module name, e.g. "Wholesale".
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "Turn on %s"
 msgstr ""
 
 #. translators: %s: module name, e.g. "Wholesale".
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "This needs the %s module. Switch it on under Settings → Modules, then come back."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Open Modules"
 msgstr ""
 
 #. translators: %s: Plugin name.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "Plugin required: %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "This feature requires the \"%s\" plugin to be active."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Get the plugin"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Manage plugins"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "CatalogX Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Turn product interest into sales"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotations, wholesale selling, dynamic pricing and a real enquiry inbox, in the admin you already use."
 msgstr ""
 
 #. translators: %s: feature name, e.g. "Wholesale Users".
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s is included"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Everything in Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "License size"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "license"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "(opens in a new tab)"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Sample Product"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Jane Doe"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Is this product available in other colors?"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The email could not be loaded."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Email preview"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enable VuloMail"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "This email is built with VuloMail. Activate the plugin to show it and edit it here."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Install VuloMail for free"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Activate VuloMail"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Edit in VuloMail"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "This email is editable in VuloMail. Use Edit in VuloMail to change its subject, text and layout. Changes show here after you save it there and reload this page."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Subject:"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Preview the enquiry email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote email customizer"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Build and customize the quote email with VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Preview the quote email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Your Store"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale email customizer"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Build and customize the wholesale registration email with VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Preview the wholesale registration email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Name and email are collected by default on every \"Send an enquiry\" form."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Budget"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Spec sheet upload"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Turn browsers into buyers"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Activate VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Install VuloForm for free"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "See what it adds"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The form could not be loaded."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Preview the enquiry form and edit it in VuloForm."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale registration form"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Name and email are collected by default."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No account or login is required to apply -- a visitor submits their name and email, and an account is created for them if they don’t already have one."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Business/tax details"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Expected order volume"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Qualify wholesale buyers upfront"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Name and email are enough to apply. Install VuloForm for free to ask for business/tax details or expected order volume, and to edit this form yourself -- no code needed."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale form builder"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Build and customize the wholesale registration form with VuloForm."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Preview the wholesale registration form and edit it in VuloForm."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Modules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Turn on only the features your store uses. A module’s settings and pages appear once it is on; turning it off hides them again."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry & Quote"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Purchase experience"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Define how customers move from product browsing to purchasing across your store."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Who can enquire"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Decide who sees the enquiry option and on which products."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Store experience"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Choose whether customers can browse products as a catalog or purchase them through your store."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Browse products only"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Browse & purchase products"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Cart and checkout redirect page"
 msgstr ""
 
 #. translators: %s will be replaced with a link to CatalogX Pro
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "By default, customers are redirected to the homepage when they access the cart or checkout pages. Select a different page to customize this behavior. An upgrade to %s is required."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Product price visibility"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Choose whether prices are displayed for products covered by the Catalog module."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Show product prices"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Hide product prices"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Who can submit enquiries"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Control whether enquiries are available to all visitors or only logged-in customers."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Show enquiry button for"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "In-stock notify me button"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Allow customers to receive notifications when out-of-stock products become available."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Form behaviour"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "How the enquiry form is presented and what happens after it's sent."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Display enquiry form as"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A popup window, or inline on the product page."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "What happens after enquiry submission?"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Keep the shopper on this page, or send them somewhere else."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Stay on current page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Redirect to another page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Post enquiry submission redirect page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Select page where user will be redirected after successful enquiry."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Where enquiries are sent"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Email and WhatsApp routing for incoming enquiries."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Separate several addresses with commas. Your admin address is included by default."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Recipient email for product enquiries"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry report frequency"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Choose how often to receive product enquiry reports."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Daily"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Weekly"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enable WhatsApp enquiries"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Allow customers to contact you directly through WhatsApp for product enquiries."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "WhatsApp contact number"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "9000012345"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The WhatsApp number that will receive product enquiries. Use country code followed by phone number."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "WhatsApp enquiry message template"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Define the message that will be pre-filled when customers send a product enquiry through WhatsApp."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Use {site_name} to display the site name, {product_name} to display the product name, and {product_url} to display the product URL in the pre-filled message. You can edit the message text, but keep the placeholders if you want these details filled in automatically."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Who can ask for a quote, and how long it stays valid."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Requests"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Anyone, or logged-in customers only."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Logged-in users"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotation validity period"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotes stand forever, or expire after a set number of days."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Lifetime"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Fixed duration"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Duration"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Specify the number of days a quotation remains valid."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "days"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Whether customers can download enquiry and quote PDFs, get them by email, or both."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "PDF documents"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "PDF delivery mode"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Select the preferred delivery method for generated PDF documents."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Available as download"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Attached to customer email"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Access Rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Exclude catalog viewing, enquiries, and quotes by role, name, product, category, tag or brand."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Exclusions"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Leave user roles, users or products out of catalog mode, enquiries or quotes. Anything you pick under a column is excluded from that feature."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "User Role"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Select..."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Selected user roles"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "User Name"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Selected users"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Selected products"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Category"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Selected categories"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Tag"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Selected tags"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Brand"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Selected brands"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Turn every enquiry into a quote, and every quote into an order"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "CatalogX lets customers ask about a product. Pro answers with professional quotes, sells to wholesale buyers at their own prices, and runs every conversation from one inbox."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Compare Free vs Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "15-day money-back guarantee. Your products, enquiries and settings stay as they are."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "What Pro adds"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pick a plan"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Every plan includes every Pro feature. Plans differ only in how many sites you can activate."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Buy now"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Already bought CatalogX Pro?"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Download it"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Get the plugin file and your license key from your account."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "My account"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Install and activate it"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Upload the file under Plugins → Add New Plugin, then activate it."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Upload plugin"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enter your license key"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Come back to this tab: the license form appears here once CatalogX Pro is active."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pro features are active on this site. Deactivate to free this activation for another site."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enter the API key from your account to unlock the Pro features on this site."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "License"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Activate CatalogX Pro on this site with your license key."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pages & Shortcodes"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Manage the endpoints for all pages on the site, ensuring proper routing and access."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pages"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set enquiry cart page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Select the page on which you have inserted <code>[catalogx_enquiry_cart]</code> shortcode."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set request quote page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Select the page on which you have inserted <code>[catalogx_request_quote]</code> shortcode."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set wholesale products page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Select the page on which you have inserted <code>[catalogx_wholesale_products]</code> shortcode."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Shortcode library"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "View the available CatalogX shortcodes for adding enquiry, quote, wholesale, and product functionality to your store."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Argument"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Description"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Accepted values"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Example"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Let users review all enquiry cart items and send a single enquiry for multiple products."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Let users review their selected products and submit a quotation request."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Provide approved wholesale users with a dedicated page to browse and purchase wholesale products."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Allow users to add products to an enquiry cart and send a combined enquiry."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Displays the \"Send an Enquiry\" button for specific products"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Specify the product ID for which the enquiry button should be displayed."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Displays the \"Add to Quote\" button for specific products."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Specify the product ID for which the quote button should be displayed."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Displays the excluded products page with optional include types."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Specify a comma-separated list of entity types to include. Available values: products, categories, tags, brands."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "System"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Review all system logs and errors"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Logs, diagnostics - for troubleshooting, not day-to-day configuration."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "What to record"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Basic records usual messages and errors. Advanced also records every catalog sync and import step in detail."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Advanced"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Basic"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale sign up and registration management."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Sign-up & offers"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "How new wholesale buyers get approved, and how their offers are handled."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Approval of wholesale users"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Review each signup yourself, or approve them the moment they register."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Manual"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Automatic"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "How should coupons work with wholesale"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Let wholesale discounts stack with coupons, or keep them separate."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale discount only"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale discount + Coupons"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale offer visibility"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Keep wholesale pricing private, or show it to regular shoppers to encourage sign-ups."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Keep wholesale offers private"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Promote wholesale savings"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Catalog & pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "How wholesale products are browsed and priced."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Product browsing experience"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Show wholesale products inside the regular catalog, or on a dedicated page."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Shared Product Catalog"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Dedicated Wholesale Catalog"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "How wholesale pricing is managed"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set pricing per product, or apply one discount across everything."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set prices for each product"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Apply one discount to all products"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Discount rule"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customer engagement"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry & Communication"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "An enquiry button on product pages, so customers can ask about a product and you reply from one inbox."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry button and form on product pages"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Product links in enquiry emails"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "WPML compatibility"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry inbox with replies and files"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry cart for several products"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry email templates"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Custom form position"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotation"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customers request a quote for one or more products, and you answer with your own price. Ideal for B2B and bulk orders."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Add to quote button"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Variable product support"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Cart to quote conversion"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Create quotes for customers"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Accept, reject and expire quotes"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "PDF quotes"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote list in My Account"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Custom thank-you page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Show products without selling them: hide prices, the Add to cart button, and the cart and checkout pages."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Hide prices and Add to cart"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Restrict cart and checkout"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Selling and enquiry side by side"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale Pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Separate prices and minimum quantities for approved wholesale buyers."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale customer role and approval"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale prices per product or store-wide"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Minimum quantities per product or cart"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale order form"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Show or hide retail prices"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Discounts or markups that apply automatically by quantity, product, category or customer."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Rules by role, customer, product or category"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quantity-based and multi-tier pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Percentage or fixed discounts and markups"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Drag-and-drop rule priority"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Included"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "With Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "All"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Active"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Inactive"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Search modules"
 msgstr ""
 
 #. translators: %d: number of modules shown.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%d module"
 msgid_plural "%d modules"
@@ -2699,953 +2093,765 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Clear all"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Requires:"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Install"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Required plugins missing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "This module needs the following plugins to work."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Plugins required"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Saved"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Could not save"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Module turned on"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Module turned off"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The module could not be turned on."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The module could not be turned off."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Loading…"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Expand menu"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Collapse menu"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pro"
 msgstr ""
 
 #. translators: %s: page title, e.g. "Wholesale Users".
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s comes with CatalogX Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "See pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A preview with sample data. Your own records show here once it is on."
 msgstr ""
 
 #. translators: %s: module name, e.g. "Wholesale".
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "This page belongs to the %s module, which is switched off. Turn it on under Settings → Modules."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A preview with sample data. Your own records show here once the module is on."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Today"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Yesterday"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "You"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "In stock"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "On backorder"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Search name, email, product…"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Unread"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry #1042"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Trade discount: 12% off for 4 tables or more."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Sophia Williams sent an enquiry"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Reply to Sophia Williams…"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Send"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Create quote"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Products"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Every enquiry as a conversation: read what the customer asked, reply, attach files and send a quote."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Answer every enquiry from one inbox, with files, tags and a quote button, instead of from your email."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pending"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Approved"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Rejected"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Action"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "View"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Approve"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Reject"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Date Range"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Search..."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale users are displayed with account details and statuses to help manage approvals and customer access."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Approve wholesale applications and give each buyer their own prices, minimums and order form."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No wholesale buyers yet"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Buyers apply through the wholesale registration form. Each application lands here for you to approve or reject."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale settings"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Registration page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A preview with sample buyers. Yours show here once they apply."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set prices by role, customer, product, category or quantity, and order the rules by priority."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Suspended"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Applicable For"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Product:"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Category:"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Brand:"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "For Whom"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "User:"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Role:"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Rule"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Suspend"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Activate"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Edit"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Delete"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Role"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Create and manage rules to control product visibility, pricing behavior, and catalog conditions."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Add New Rule"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No pricing rules yet"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A rule changes the price for a role, a customer, a product, a category or a quantity. Add the first one to start."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Add the first rule"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A preview with sample rules. Yours show here once you add them."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "New"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Accepted"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Expired"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Price every quote request, send it with an expiry date and PDF, and let the customer accept it online."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Order"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "By"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Date"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Total"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Status"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Send Mail"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Download CSV"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Select"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Order ID"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customer Name"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customer Email"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote requests are displayed with customer details, totals, and statuses to support sales and order management workflows."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote Requests"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Add Quote"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No quote requests yet"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "When a customer adds products to a quote and sends it, the request lands here for you to price and reply to."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Review the quote button"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Create a quote yourself"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A preview with sample quotes. Yours show here once customers send them."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Core features"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry management"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Catalog mode"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotation management"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Dynamic pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Live page builder"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Blocks & shortcodes"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry button"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote button"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry cart"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote cart"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Multi enquiry button"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale pricing block"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Dynamic pricing block"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry features"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Flexible enquiry form display"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Custom enquiry form position"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Multi enquiry support"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry management dashboard"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Combined selling and enquiry mode"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotation features"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Universal quote access"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customizable quote button"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "PDF quote viewing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Custom thank you page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Custom quote creation"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote acceptance and rejection"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Admin quote notifications"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "User quote management"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote expiration"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale customer role"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale pricing fields"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Coupon restrictions for wholesalers"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Hide products without wholesale pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Global wholesale pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Minimum cart quantity"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Per-product minimum quantity"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Percentage discounts"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Fixed amount discounts"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Per-user wholesale pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Role-based pricing rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customer-specific pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Fixed pricing adjustments"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Discounts and markups"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Bulk pricing adjustments"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quantity-based pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Replace product prices with markups"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Custom user roles"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Product-level pricing rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Multi-tier pricing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Category-based pricing rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Not included"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Everything in Free, plus quotations, wholesale selling and pricing rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Keep every product, enquiry and setting you have today. Pro adds an enquiry inbox, professional quotes and B2B selling on top."
 msgstr ""
 
 #. translators: %s: lowest Pro license price, e.g. $129.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "Plans from %s"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "15-day money-back guarantee"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Included in Free"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "More with Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Compare feature by feature"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pro includes every Free feature. Rows marked Pro only are what you unlock."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Feature"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Free"
 msgstr ""
 
 #. translators: %d: number of features only in Pro.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "+%d with Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pro only"
 msgstr ""
 
 #. translators: %d: number of features only in Pro.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "Unlock all %d Pro features today"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Every plan includes every Pro feature. Plans differ only in how many sites you activate."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Critical"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Warning"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Info"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "New quote"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote sent"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "just now"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The dashboard figures could not be loaded. Reload the page, or check Settings → System."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Loading dashboard"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Switch on enquiries or quotes"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiries or quotes switched on"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Turn on the Enquiry module, the Quotation module, or both. Their buttons show on your product pages once they are on."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Open modules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set the request-a-quote page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Request-a-quote page ready"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customers review and send their quote on this page. Pick an existing page or let CatalogX create one."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Choose the page"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Get your first request"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "First request received"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Decide who sees the buttons and where. When a customer sends an enquiry or asks for a quote, it shows here."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Review button settings"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The request-a-quote page is missing"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customers who add products to a quote have nowhere to send it. Choose or create the page under Pages & Shortcodes."
 msgstr ""
 
 #. translators: %s: number of quote requests.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s quote request is waiting for your price"
 msgid_plural "%s quote requests are waiting for your price"
@@ -3653,18 +2859,15 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The customer asked for a price and hasn’t heard back. Send a quote while they are still deciding."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Review quotes"
 msgstr ""
 
 #. translators: %s: number of enquiries.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s enquiry has no reply yet"
 msgid_plural "%s enquiries have no reply yet"
@@ -3672,18 +2875,15 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No one has answered them in the enquiry inbox. A quick reply is often what turns a question into an order."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Open the inbox"
 msgstr ""
 
 #. translators: %s: number of applications.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s wholesale application is waiting for approval"
 msgid_plural "%s wholesale applications are waiting for approval"
@@ -3691,32 +2891,27 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Until you approve them, these buyers see retail prices."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Review applications"
 msgstr ""
 
 #. translators: 1: percentage drop, 2: number of days.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "New enquiries are down %1$s%% on the previous %2$s days"
 msgstr ""
 
 #. translators: 1: enquiries this period, 2: enquiries in the previous period.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%1$s this period against %2$s before it. Check that the enquiry button still shows where customers expect it."
 msgstr ""
 
 #. translators: %s: number of quotes.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s quote is waiting on the customer"
 msgid_plural "%s quotes are waiting on the customer"
@@ -3724,123 +2919,101 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "You sent a price and they haven’t accepted or declined it. A short follow-up can close the sale."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "See quotes"
 msgstr ""
 
 #. translators: 1: a number or amount, 2: number of days.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%1$s the %2$s days before"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotation module is off"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Get CatalogX ready"
 msgstr ""
 
 #. translators: 1: steps done, 2: total steps.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%1$s of %2$s steps done. Each one unlocks the next."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Setup progress"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "(done)"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Read the guide"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotations"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Pricing rules"
 msgstr ""
 
 #. translators: %1$s: number of days (used twice).
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "Last %1$s days, compared with the %1$s days before"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Reporting period"
 msgstr ""
 
 #. translators: %s: number of days; "30d" means 30 days.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%sd"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "New enquiries"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote requests"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote value"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Accepted quotes"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No quote requests in this period"
 msgstr ""
 
 #. translators: %s: percentage.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s%% of this period’s requests"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Needs your attention"
 msgstr ""
 
 #. translators: %s: number of items.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s thing to look at"
 msgid_plural "%s things to look at"
@@ -3848,57 +3021,47 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Nothing waiting on you"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Show fewer"
 msgstr ""
 
 #. translators: %s: number of items.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "Show all %s"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Every request has an answer. Nothing is waiting on you."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quote requests per day"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "New enquiries per day"
 msgstr ""
 
 #. translators: 1: number of requests, 2: number of days.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%1$s in the last %2$s days"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Chart"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotes"
 msgstr ""
 
 #. translators: %s: number of quote requests.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s quote request"
 msgid_plural "%s quote requests"
@@ -3906,13 +3069,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No quote requests in this period yet. Each quote a customer sends shows up here."
 msgstr ""
 
 #. translators: %s: number of enquiries.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%s enquiry"
 msgid_plural "%s enquiries"
@@ -3920,536 +3081,431 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No enquiries in this period yet. Each enquiry a customer sends shows up here."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Most requested products"
 msgstr ""
 
 #. translators: %s: number of days.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "By enquiries and quote requests, last %s days"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Deleted product"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Edit product"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Products customers ask about in this period are ranked here."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "What is switched on"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "CatalogX Pro is active"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "CatalogX Free"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "On"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Off"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Latest requests"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Most recent first"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Guest"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "No requests yet."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Price a request, send it as a quote with an expiry date, and let the customer accept it online."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Approve wholesale buyers and give them their own prices and order form."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Set prices by role, customer, product, category or quantity."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Customers add several products to one enquiry instead of sending one each."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry inbox"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Reply to every enquiry from one place, with files, tags and a quote button."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiry, quote and wholesale forms that ask exactly what you need to know."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Documentation"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Guides for catalog mode, enquiries, quotes and wholesale."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Setup wizard"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Walk through the main choices again, one screen at a time."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Community"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Ask other store owners and our team how they set things up."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Check which modules are on"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Catalog, Enquiry and Quotation each have to be switched on before their buttons show."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Review the access rules"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "A button missing on a product is often an exclusion for its category, role or user."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Check the logs"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Errors CatalogX recorded. Attach them when you contact support."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Contact support"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Send our team a ticket and get a reply by email."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Expert help"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Book our team to set up your catalog or build a custom feature."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Manage plan"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Download CatalogX Pro, manage license keys and renew."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Turn your store into a marketplace where other sellers list their products."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Back-in-stock alerts and wishlists for WooCommerce."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Do more with CatalogX Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotations, wholesale selling, pricing rules and an enquiry inbox, in the admin you already use."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Learn CatalogX"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Guides, the setup wizard and the community"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Help & Support"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Most problems are a module that is off or a rule that hides the button. Still stuck? We are a message away."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Troubleshoot first"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Talk to our team"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "More from the CatalogX team"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Free plugins for your WooCommerce store"
 msgstr ""
 
 #. translators: %s: plugin name.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "Get %s Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Redirecting..."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Plugin already installed. Redirecting to activate..."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Good morning"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Good afternoon"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Good evening"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Overview"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Free vs Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "View quote requests"
 msgstr ""
 
 #. translators: 1: "Good morning" or similar, 2: the admin's first name.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "%1$s, %2$s"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "How enquiries and quotes are coming in, what needs a look, and the next step to take."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enquiries and quotes at a glance, setup, help and Free vs Pro."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Documentation, the community, troubleshooting and contacting our team."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Conversations with customers about products."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Quotes customers asked for, and their status."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Wholesale applications and approved buyers."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Manage Plan"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Contact Support"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Search…"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Everything"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Your CatalogX dashboard"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "New enquiries, open quote requests and quote value at a glance, plus anything waiting on your reply. Next, pick the features your store uses."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Adds an enquiry button to product pages, so shoppers can ask about a product before they buy. Switch it on or off here; the gear opens its settings."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Lets shoppers ask for a price on one or more products. Each request lands in Quotation Requests, where you reply with a quote."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Let every visitor send an enquiry, or only logged-in customers. Logged in only cuts spam and ties each enquiry to a customer account."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "The same choice for quote requests: everyone, or logged-in users only. Changes save automatically, so you’re set up. Finish the tour to start taking enquiries and quotes."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "End tour"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Finish tour"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Advanced enquiry management:</b> Organize, track, and respond to every enquiry from one powerful dashboard."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Multi-product enquiries:</b> Let customers enquire about multiple products in a single request to generate more qualified leads."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Professional quotations:</b> Create, send, approve, and manage quotations with expiry dates and PDF downloads."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Wholesale selling:</b> Unlock B2B sales with wholesale pricing, customer roles, and bulk ordering tools."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Dynamic pricing rules:</b> Create advanced pricing strategies based on customer roles, quantities, products, and categories."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Visual page builder:</b> Build enquiry, quotation, and wholesale pages without writing a single line of code."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Custom form builder:</b> Design enquiry and quotation forms that collect exactly the information your business needs."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "<b>Higher conversions:</b> Show both purchasing and enquiry options together so customers can buy or contact you their way."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Upgrade Now"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Before you deactivate CatalogX…"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Sending a final diagnostic report helps us understand why plugins get deactivated. Nothing is sent unless you choose to, and no customer or order data is ever included."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Deactivate Without Sending"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Sending…"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Send report & Deactivate"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Enable VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "This form is built with VuloForm. Activate the plugin to show it and edit it here."
 msgstr ""
 
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 msgid "Edit form"
 msgstr ""
 
 #. translators: %s: VuloForm link.
 #: assets/js/index.js:1
-#: release/woocommerce-catalog-enquiry/assets/js/index.js:1
 #, js-format
 msgid "This form is editable in %s. Use Edit form to change its fields and settings. Changes show here after you save the form and reload this page."
 msgstr ""
 
 #: assets/js/modules/Quote/catalogx-frontend.min.js:1
 #: modules/Quote/assets/js/frontend.js:77
-#: release/woocommerce-catalog-enquiry/assets/js/modules/Quote/catalogx-frontend.min.js:1
-#: release/woocommerce-catalog-enquiry/modules/Quote/assets/js/frontend.js:77
 msgid "Unable to add quote item."
 msgstr ""
 
 #: assets/js/block/enquiry-form/block.json
-#: release/woocommerce-catalog-enquiry/assets/js/block/enquiry-form/block.json
 msgctxt "block title"
 msgid "Enquiry Form"
 msgstr ""
 
 #: assets/js/block/quote-button/block.json
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-button/block.json
 msgctxt "block title"
 msgid "Quote Button"
 msgstr ""
 
 #: assets/js/block/quote-button/block.json
-#: release/woocommerce-catalog-enquiry/assets/js/block/quote-button/block.json
 msgctxt "block description"
 msgid "A custom quote button for single product pages."
 msgstr ""
 
 #: assets/js/block/setup-wizard/block.json
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/block.json
 msgctxt "block title"
 msgid "Setup Wizard"
 msgstr ""
 
 #: assets/js/block/setup-wizard/block.json
-#: release/woocommerce-catalog-enquiry/assets/js/block/setup-wizard/block.json
 msgctxt "block description"
 msgid "A block that renders the Setup Wizard using React."
 msgstr ""
