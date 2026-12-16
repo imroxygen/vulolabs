@@ -45,7 +45,6 @@ const includeFiles = [
 	'config.php',
 	'composer.json',
 	'composer.lock',
-	'blueprint.json',
 	mainPluginFile
 ];
 
@@ -80,6 +79,11 @@ for (const file of includeFiles) {
 		source,
 		path.join(buildDir, file)
 	);
+}
+
+const blueprint = path.join(pluginRoot, 'blueprint.json');
+if (fs.existsSync(blueprint)) {
+	fs.copySync(blueprint, path.join(buildDir, 'assets/blueprints/blueprint.json'));
 }
 
 // A `path` repository's url is relative to the plugin root, but composer runs below in
