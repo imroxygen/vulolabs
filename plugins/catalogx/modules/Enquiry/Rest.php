@@ -111,18 +111,23 @@ class Rest {
             // Gather product information. `productId` is either a single product id (the
             // single-product enquiry button) or a JSON `{product_id: quantity}` map (the
             // enquiry cart's bulk "Send enquiry", baked in via the same `?productId=` query
-            // param at embed time -- see catalogx-pro's EnquiryCartTable.tsx).
-            $product_info = apply_filters( 'catalogx_set_enquiry_product_info', array() );
+            // param at embed time -- see catalogx-pro's EnquiryCartTable.tsx). Either one, when
+            // present, always wins over the `catalogx_set_enquiry_product_info` filter -- that
+            // filter exists only for the one case where the form submits no product id at all
+            // (the enquiry cart's own form), so it must never override an explicitly submitted
+            // product. Checking it first and falling back to the submission would let a stale
+            // Pro enquiry-cart session hijack an unrelated single-product submission.
+            $product_info  = array();
             $cart_products = json_decode( (string) $product_id_param, true );
 
-            if ( empty( $product_info ) ) {
-                if ( is_array( $cart_products ) ) {
-                    foreach ( $cart_products as $cart_product_id => $cart_quantity ) {
-                        $product_info[ absint( $cart_product_id ) ] = absint( $cart_quantity );
-                    }
-                } else {
-                    $product_info[ $product_id ] = $quantity;
+            if ( $product_id ) {
+                $product_info[ $product_id ] = $quantity;
+            } elseif ( is_array( $cart_products ) ) {
+                foreach ( $cart_products as $cart_product_id => $cart_quantity ) {
+                    $product_info[ absint( $cart_product_id ) ] = absint( $cart_quantity );
                 }
+            } else {
+                $product_info = apply_filters( 'catalogx_set_enquiry_product_info', array() );
             }
 
             // catalogx_create_item_permissions_check() only checks the user's capability, not the

@@ -221,7 +221,7 @@ export const MoreToolsCard = () => {
 				)}
 			</div>
 		);
-	} else if (vulopilotAppLocalizer.data_populated) {
+	} else if (vulopilotAppLocalizer.is_data_populated) {
 		// Licensed, but the module that holds these tools is off.
 		body = (
 			<div className="vp-wtools-off">

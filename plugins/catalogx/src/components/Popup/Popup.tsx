@@ -399,7 +399,7 @@ export const ProPopupDialog: React.FC<{
 		width={46}
 		height="auto"
 	>
-		{moduleName && catalogxAppLocalizer.data_populated ? (
+		{moduleName && catalogxAppLocalizer.is_data_populated ? (
 			<ShowProPopup moduleName={moduleName} />
 		) : (
 			<ShowProPopup feature={feature} />

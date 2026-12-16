@@ -32,7 +32,7 @@ const greeting = (): string => {
  * the Overview shows without a tab bar.
  */
 const AdminDashboard = () => {
-	const isPro = !!notifimaAppLocalizer.data_populated;
+	const isPro = !!notifimaAppLocalizer.is_data_populated;
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 	const firstName = notifimaAppLocalizer.user_first_name ?? '';
 	const location = useLocation();

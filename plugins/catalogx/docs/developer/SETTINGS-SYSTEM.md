@@ -20,7 +20,7 @@ Real tabs as of this writing:
 | Email Customizer (3 files, `Email Customizer/`) | `enquiryEmailTemplate.ts`, `quoteEmailTemplate.ts`, `wholesaleEmailTemplate.ts` | Per-feature email template customization — Pro |
 | Form Builder (2 files, `Form Builder/`) | `formCustomization.ts`, `wholesaleRegistration.ts` | Enquiry form field builder and wholesale registration form builder — the free tier only gets a fixed preview; the actual drag-and-drop builder is Pro |
 
-A field marked `proSetting: true` renders but is disabled/overlaid with an upgrade prompt when the license isn't active (`Utill::is_khali_dabba()` on the PHP side, `appLocalizer.khali_dabba` on the JS side) — it is **not** hidden entirely, which matters if you're grepping for what's actually configurable in the free plugin versus what merely appears in the UI.
+A field marked `proSetting: true` renders but is disabled/overlaid with an upgrade prompt when the license isn't active (`Utill::catalogx_is_populated()` on the PHP side, `catalogxAppLocalizer.data_populated` on the JS side) — it is **not** hidden entirely, which matters if you're grepping for what's actually configurable in the free plugin versus what merely appears in the UI.
 
 ## Adding a new settings tab
 

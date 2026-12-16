@@ -3,7 +3,7 @@
     "displayName": "MooWoodle",
     "pluginSlug": "moowoodle",
     "description": "MooWoodle – WordPress Moodle LMS Integration, Sell Moodle Courses via WooCommerce",
-    "version": "3.5.1",
+    "version": "3.5.2",
     "license": "GPL-2.0-or-later",
     "author": "MultiVendorX",
     "homepage": "https://github.com/multivendorx/multivendorx#readme",
@@ -96,7 +96,7 @@
         }
     },
     "dependencies": {
-        "@multivendorx/zyra": "^1.0.74",
+        "@multivendorx/zyra": "^1.0.76",
         "@wordpress/element": "wp-6.6",
         "@wordpress/hooks": "^4.46.0",
         "@wordpress/i18n": "wp-6.6",

@@ -92,7 +92,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: CONTACT_URL,
 	},
-	...(notifimaAppLocalizer.data_populated
+	...(notifimaAppLocalizer.is_data_populated
 		? [
 				{
 					icon: 'person',
@@ -174,7 +174,7 @@ const DashboardTab: React.FC<object> = () => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!notifimaAppLocalizer.data_populated;
+	const isPro = !!notifimaAppLocalizer.is_data_populated;
 
 	useEffect(() => {
 		axios

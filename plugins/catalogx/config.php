@@ -9,6 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'CATALOGX_PLUGIN_VERSION', '6.2.3' );
 
+define( 'CATALOGX_REQUIRED_PRO_VERSION', '1.2.1' );
+
 define( 'CATALOGX_PRO_SHOP_URL', 'https://catalogx.com/pricing/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx' );
 
 define( 'CATALOGX_PLUGIN_SLUG', 'catalogx' );

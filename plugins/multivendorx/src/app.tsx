@@ -321,7 +321,7 @@ const App = () => {
 		},
 	];
 
-	const isBannerDismissed = !!multivendorxAppLocalizer.show_placeholder || localStorage.getItem('banner_dismissed') === 'true';
+	const isBannerDismissed = !!multivendorxAppLocalizer.is_data_populated || localStorage.getItem('banner_dismissed') === 'true';
 
 	useEffect(() => {
 		const handler = (e: any) => {

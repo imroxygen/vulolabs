@@ -29,8 +29,8 @@ class Communications {
 		}
 
 		add_action( 'init', array( $this, 'request_email_customization_notice' ) );
-		add_action( 'init', array( $this, 'request_pro_update_notice' ) );
 		add_action( 'init', array( $this, 'request_unsupported_extension_notice' ) );
+		add_action( 'init', array( $this, 'request_free_pro_version_mismatch_notice' ) );
 	}
 
 	/** Announces VuloMail as the dedicated email customization path, until it's installed and active. */
@@ -66,6 +66,58 @@ class Communications {
 							'type'  => 'dismiss',
 						),
 					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * Requests a notice when the installed Pro plugin version is below the required minimum.
+	 * Re-evaluated every request - once dismissed, the framework's own per-id dismiss record
+	 * keeps it hidden until either Pro is updated (the condition itself goes false) or a
+	 * different required version makes it eligible again with a new id (below).
+	 */
+	public function request_free_pro_version_mismatch_notice() {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		$pro_plugin_version = defined( 'MOOWOODLE_PRO_PLUGIN_VERSION' ) ? MOOWOODLE_PRO_PLUGIN_VERSION : '';
+
+		if (
+			empty( $pro_plugin_version ) ||
+			version_compare( $pro_plugin_version, MOOWOODLE_REQUIRED_PRO_VERSION, '>=' )
+		) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'    => 'notice',
+				'id'      => 'moowoodle_free_pro_version_mismatch_' . MOOWOODLE_REQUIRED_PRO_VERSION,
+				'type'    => 'operational',
+				'source'  => 'moowoodle',
+				'content' => array(
+					'title'       => __( 'MooWoodle Pro needs an update', 'moowoodle' ),
+					'description' => sprintf(
+						/* translators: %s: Minimum required MooWoodle Pro version. */
+						__( 'This version of MooWoodle needs MooWoodle Pro %s or later. Update Pro to keep every feature working.', 'moowoodle' ),
+						MOOWOODLE_REQUIRED_PRO_VERSION
+					),
+					'layout'      => 'inline',
+				),
+				'actions' => array(
+					array(
+						'id'    => 'update',
+						'label' => __( 'Update now', 'moowoodle' ),
+						'type'  => 'url',
+						'url'   => admin_url( 'plugins.php' ),
+					),
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'moowoodle' ),
+						'type'  => 'dismiss',
+					),
 				),
 			)
 		);
@@ -112,47 +164,13 @@ class Communications {
 	}
 
 	/**
-	 * Reminds administrators to keep MooWoodle Pro updated - an outdated version may cause
-	 * unexpected student unenrollment. `operational` type -- no impression cap, shown every
-	 * eligible load until the admin dismisses it. Lowest priority of MooWoodle's own notices, so
-	 * it only surfaces once the VuloMail promotion and telemetry consent have been resolved.
-	 */
-	public function request_pro_update_notice() {
-		if ( ! is_admin() || ! Util::moowoodle_is_populated() ) {
-			return;
-		}
-
-		Engagement::instance()->notices->request(
-			array(
-				'kind'    => 'notice',
-				'id'      => 'moowoodle_pro_update_reminder',
-				'type'    => 'operational',
-				'source'  => 'moowoodle',
-				'priority' => 60,
-				'content' => array(
-					'title'       => __( 'Important: Ensure MooWoodle Pro Is Up to Date!', 'moowoodle' ),
-					'description' => __( 'Please ensure that you are using the latest version of MooWoodle Pro. Using an outdated version may cause unexpected student unenrollment. Keeping MooWoodle Pro updated helps prevent such issues.', 'moowoodle' ),
-					'layout'      => 'card',
-				),
-				'actions' => array(
-					array(
-						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'moowoodle' ),
-						'type'  => 'dismiss',
-					),
-				),
-			)
-		);
-	}
-
-	/**
 	 * Warns free-version admins that an active WooCommerce extension (Subscriptions, Product
 	 * Bundles) is only supported in MooWoodle Pro. `immediate: true` since this is a correctness
 	 * warning about the current cart/catalog setup, not a promotion that should wait its turn --
 	 * still ranks below the VuloMail promotion so that one is offered first.
 	 */
 	public function request_unsupported_extension_notice() {
-		if ( ! is_admin() || Util::moowoodle_is_populated() ) {
+		if ( ! is_admin() || Util::moowoodle_is_data_populated() ) {
 			return;
 		}
 

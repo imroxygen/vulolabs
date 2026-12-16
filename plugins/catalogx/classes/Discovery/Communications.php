@@ -29,6 +29,7 @@ class Communications {
 
 		add_action( 'init', array( $this, 'request_vuloform_upgrade_notice' ) );
 		add_action( 'init', array( $this, 'request_vulomail_upgrade_notice' ) );
+		add_action( 'init', array( $this, 'request_free_pro_version_mismatch_notice' ) );
 	}
 
 	/**
@@ -108,6 +109,58 @@ class Communications {
 							'type'  => 'dismiss',
 						),
 					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * Requests a notice when the installed Pro plugin version is below the required minimum.
+	 * Re-evaluated every request - once dismissed, the framework's own per-id dismiss record
+	 * keeps it hidden until either Pro is updated (the condition itself goes false) or a
+	 * different required version makes it eligible again with a new id (below).
+	 */
+	public function request_free_pro_version_mismatch_notice() {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		$pro_plugin_version = defined( 'CATALOGX_PRO_PLUGIN_VERSION' ) ? CATALOGX_PRO_PLUGIN_VERSION : '';
+
+		if (
+			empty( $pro_plugin_version ) ||
+			version_compare( $pro_plugin_version, CATALOGX_REQUIRED_PRO_VERSION, '>=' )
+		) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'    => 'notice',
+				'id'      => 'catalogx_free_pro_version_mismatch_' . CATALOGX_REQUIRED_PRO_VERSION,
+				'type'    => 'operational',
+				'source'  => 'catalogx',
+				'content' => array(
+					'title'       => __( 'CatalogX Pro needs an update', 'woocommerce-catalog-enquiry' ),
+					'description' => sprintf(
+						/* translators: %s: Minimum required CatalogX Pro version. */
+						__( 'This version of CatalogX needs CatalogX Pro %s or later. Update Pro to keep every feature working.', 'woocommerce-catalog-enquiry' ),
+						CATALOGX_REQUIRED_PRO_VERSION
+					),
+					'layout'      => 'inline',
+				),
+				'actions' => array(
+					array(
+						'id'    => 'update',
+						'label' => __( 'Update now', 'woocommerce-catalog-enquiry' ),
+						'type'  => 'url',
+						'url'   => admin_url( 'plugins.php' ),
+					),
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'woocommerce-catalog-enquiry' ),
+						'type'  => 'dismiss',
+					),
 				),
 			)
 		);

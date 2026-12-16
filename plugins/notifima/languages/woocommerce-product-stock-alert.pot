@@ -1,20 +1,21 @@
 # Copyright (c) 2026 Notifima Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: Notifima 3.2.2\n"
+"Project-Id-Version: Notifima 3.2.3\n"
 "Report-Msgid-Bugs-To: https://notifima.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=notifima\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T11:28:25+00:00\n"
+"POT-Creation-Date: 2026-12-16T08:49:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-product-stock-alert\n"
 
 #. Plugin Name of the plugin
 #: product_stock_alert.php
+#: classes/Admin.php:184
 #: classes/Integrations/VuloForm/Templates.php:52
 #: classes/Integrations/VuloMail/Templates.php:45
 #: assets/js/index.js:1
@@ -74,19 +75,19 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: classes/Admin.php:202
+#: classes/Admin.php:215
 msgid "Remove Subscribers"
 msgstr ""
 
 #. translators: %s: removed subscribers count.
-#: classes/Admin.php:248
+#: classes/Admin.php:261
 #, php-format
 msgid "Removed subscribers from %s product."
 msgid_plural "Removed subscribers from %s products."
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/Admin.php:266
+#: classes/Admin.php:279
 #: classes/Discovery/Communications.php:73
 #: classes/Discovery/Communications.php:116
 #: classes/Discovery/Communications.php:185
@@ -94,31 +95,31 @@ msgstr[1] ""
 msgid "Dismiss"
 msgstr ""
 
-#: classes/Admin.php:312
+#: classes/Admin.php:325
 msgid "Interested Person( s )"
 msgstr ""
 
-#: classes/Admin.php:338
+#: classes/Admin.php:351
 msgid "Number of Interested Person( s )"
 msgstr ""
 
-#: classes/Admin.php:360
+#: classes/Admin.php:373
 msgid "Number of Interested Person( s ) : "
 msgstr ""
 
-#: classes/Admin.php:435
+#: classes/Admin.php:448
 msgid "Mark this product as discontinued"
 msgstr ""
 
-#: classes/Admin.php:436
+#: classes/Admin.php:449
 msgid "Mark this product as discontinued from the shop."
 msgstr ""
 
-#: classes/Admin.php:452
+#: classes/Admin.php:465
 msgid "Mark this variation as discontinued"
 msgstr ""
 
-#: classes/Admin.php:453
+#: classes/Admin.php:466
 msgid "Mark this variation as discontinued from the shop."
 msgstr ""
 
@@ -191,14 +192,14 @@ msgstr ""
 msgid "Explore Notifima Pro"
 msgstr ""
 
-#: classes/Install.php:324
+#: classes/Install.php:328
 #: classes/Integrations/VuloForm/Templates.php:67
 #: classes/Integrations/VuloMail/Templates.php:92
 #: assets/js/index.js:1
 msgid "Product"
 msgstr ""
 
-#: classes/Install.php:339
+#: classes/Install.php:343
 #: assets/js/index.js:1
 msgid "Subscription form"
 msgstr ""
@@ -409,8 +410,8 @@ msgid "Settings Saved"
 msgstr ""
 
 #: classes/RestAPI/Controllers/Settings.php:85
-#: classes/RestAPI/Controllers/Subscribers.php:208
-#: classes/RestAPI/Controllers/Subscribers.php:239
+#: classes/RestAPI/Controllers/Subscribers.php:195
+#: classes/RestAPI/Controllers/Subscribers.php:226
 #: classes/RestAPI/Rest.php:107
 msgid "Unexpected server error"
 msgstr ""
@@ -419,21 +420,24 @@ msgstr ""
 msgid "You must be logged in to manage stock alert subscriptions."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:118
-#: classes/RestAPI/Controllers/Subscribers.php:153
+#: classes/RestAPI/Controllers/Subscribers.php:105
+msgid "You must be logged in to unsubscribe from stock alerts."
+msgstr ""
+
+#: classes/RestAPI/Controllers/Subscribers.php:140
 msgid "You are not allowed to modify this subscription."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:274
-#: classes/RestAPI/Controllers/Subscribers.php:371
+#: classes/RestAPI/Controllers/Subscribers.php:261
+#: classes/RestAPI/Controllers/Subscribers.php:364
 msgid "Invalid product."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:362
+#: classes/RestAPI/Controllers/Subscribers.php:355
 msgid "Customer email is required."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:388
+#: classes/RestAPI/Controllers/Subscribers.php:381
 #: assets/js/block/subscribe-form/index.js:1
 msgid "Something went wrong. Please try again."
 msgstr ""
@@ -554,6 +558,10 @@ msgstr ""
 
 #: assets/js/block/subscribe-form/index.js:1
 msgid "Unable to unsubscribe."
+msgstr ""
+
+#: assets/js/block/subscribe-form/index.js:1
+msgid "You need to log in to unsubscribe."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -2449,20 +2457,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Plugin already installed. Redirecting to activate..."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Error!"
-msgstr ""
-
-#. translators: %s: Plugin slug or plugin name.
-#: assets/js/index.js:1
-#, js-format
-msgid "Could not install \"%s\"."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Installing…"
 msgstr ""
 
 #: assets/js/index.js:1

@@ -1,14 +1,14 @@
 # Copyright (c) 2026 DualCube. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: MooWoodle 3.5.1\n"
+"Project-Id-Version: MooWoodle 3.5.2\n"
 "Report-Msgid-Bugs-To: https://dualcube.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=moowoodle\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T12:10:01+00:00\n"
+"POT-Creation-Date: 2026-12-16T08:45:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: moowoodle\n"
@@ -16,7 +16,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: moowoodle.php
 #: classes/Abilities/Abilities.php:67
-#: classes/FrontendScripts.php:322
+#: classes/Admin.php:140
 #: classes/Integrations/VuloMail/Templates.php:44
 #: assets/js/index.js:1
 msgid "MooWoodle"
@@ -128,15 +128,15 @@ msgid "Synchronization"
 msgstr ""
 
 #: classes/Admin.php:96
-#: classes/MooWoodle.php:208
+#: classes/MooWoodle.php:221
 #: assets/js/index.js:1
 msgid "Settings"
 msgstr ""
 
 #: classes/Admin.php:122
 #: classes/Admin.php:123
-#: classes/MooWoodle.php:189
-#: classes/MooWoodle.php:215
+#: classes/MooWoodle.php:202
+#: classes/MooWoodle.php:228
 #: assets/js/index.js:1
 msgid "Upgrade to Pro"
 msgstr ""
@@ -256,39 +256,39 @@ msgstr ""
 msgid "Moodle credentials are missing."
 msgstr ""
 
-#: classes/ExternalService.php:104
+#: classes/ExternalService.php:102
 msgid "Response is not available"
 msgstr ""
 
-#: classes/ExternalService.php:127
+#: classes/ExternalService.php:125
 msgid "Response is not JSON-decodable"
 msgstr ""
 
-#: classes/ExternalService.php:139
+#: classes/ExternalService.php:137
 msgid "Link"
 msgstr ""
 
-#: classes/FrontendScripts.php:335
+#: classes/FrontendScripts.php:334
 msgid "Manager"
 msgstr ""
 
-#: classes/FrontendScripts.php:336
+#: classes/FrontendScripts.php:335
 msgid "Course creator"
 msgstr ""
 
-#: classes/FrontendScripts.php:337
+#: classes/FrontendScripts.php:336
 msgid "Teacher"
 msgstr ""
 
-#: classes/FrontendScripts.php:338
+#: classes/FrontendScripts.php:337
 msgid "Non-editing teacher"
 msgstr ""
 
-#: classes/FrontendScripts.php:339
+#: classes/FrontendScripts.php:338
 msgid "Student"
 msgstr ""
 
-#: classes/FrontendScripts.php:340
+#: classes/FrontendScripts.php:339
 msgid "Authenticated user"
 msgstr ""
 
@@ -366,19 +366,19 @@ msgstr ""
 msgid "Wishing you a great learning experience!"
 msgstr ""
 
-#: classes/MooWoodle.php:184
+#: classes/MooWoodle.php:197
 msgid "View documentation"
 msgstr ""
 
-#: classes/MooWoodle.php:184
+#: classes/MooWoodle.php:197
 msgid "Docs"
 msgstr ""
 
-#: classes/MooWoodle.php:185
+#: classes/MooWoodle.php:198
 msgid "Visit community forums"
 msgstr ""
 
-#: classes/MooWoodle.php:185
+#: classes/MooWoodle.php:198
 #: assets/js/index.js:1
 msgid "Support"
 msgstr ""
@@ -400,18 +400,6 @@ msgstr ""
 
 #: classes/RestAPI/Controllers/Dashboard.php:136
 msgid "Could not load the dashboard."
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:141
-msgid "Logs cleared successfully."
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:164
-msgid "Log file not found."
-msgstr ""
-
-#: classes/RestAPI/Controllers/Logs.php:178
-msgid "Invalid log file."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Settings.php:82
@@ -440,11 +428,11 @@ msgstr ""
 msgid "%s test connection function is not defined."
 msgstr ""
 
-#: classes/Util.php:362
+#: classes/Util.php:214
 msgid "Invalid nonce."
 msgstr ""
 
-#: classes/Util.php:385
+#: classes/Util.php:237
 msgid "Unexpected server error."
 msgstr ""
 
@@ -1116,14 +1104,6 @@ msgid "Activate MooWoodle Pro on this site with your license key."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Basic"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Advanced"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "System & Logs"
 msgstr ""
 
@@ -1180,7 +1160,27 @@ msgid "Automatic synchronization frequency"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Basic records MooWoodle’s usual messages and errors. Advanced also records every request sent to Moodle™ and its response, so the log grows quickly: turn it on only while troubleshooting."
+msgid "Messages and errors MooWoodle has recorded. Filter them by severity or date, then copy or download them to share with support."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "What to record"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic records usual messages and errors. Advanced also records every request sent to Moodle™ and its response."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -2479,20 +2479,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Plugin already installed. Redirecting to activate..."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Error!"
-msgstr ""
-
-#. translators: %s: Plugin slug or plugin name.
-#: assets/js/index.js:1
-#, js-format
-msgid "Could not install \"%s\"."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Installing…"
 msgstr ""
 
 #: assets/js/index.js:1

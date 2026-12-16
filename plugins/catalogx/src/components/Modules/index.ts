@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
  *
  * - `{ type: 'separator' }` rows are the category pills, not modules; a module's `category` must match its separator's
  *   `id`.
- * - `proModule: true` modules ship in CatalogX Pro and stay locked until Pro is active (`catalogxAppLocalizer.data_populated`).
+ * - `proModule: true` modules ship in CatalogX Pro and stay locked until Pro is active (`catalogxAppLocalizer.is_data_populated`).
  * - `freeFeatures` is what the module does in CatalogX; `proFeatures` what CatalogX Pro adds (for a Pro module,
  *   everything it does). Both follow the Free vs Pro table on the dashboard (AdminDashboard/FreeVsProTab.tsx).
  * - A module id is the one the server stores; never rename it. A category id uses `_`: zyra prints it as the card's

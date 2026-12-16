@@ -21,7 +21,7 @@ declare global {
 		apiUrl: string;
 		restUrl: string;
 		nonce: string;
-		show_placeholder: string | boolean;
+		is_data_populated: string | boolean;
 		/** The admin's first name (or display name), for the dashboard greeting; empty when logged out. */
 		user_first_name?: string;
 		/** Ids of the modules that are on. */

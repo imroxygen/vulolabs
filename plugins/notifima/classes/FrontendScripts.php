@@ -287,7 +287,7 @@ class FrontendScripts {
                     'use_settings' => true,
 					'data'         => array(
                         'admin_url'     => admin_url(),
-						'data_populated' => Utill::notifima_is_populated(),
+						'is_data_populated' => Utill::notifima_is_data_populated(),
 						'pro_url'       => esc_url( NOTIFIMA_PRO_SHOP_URL ),
 						'free_version'  => Notifima()->version,
 						'date_format'   => Utill::wp_to_react_date_format( get_option( 'date_format' ) ),
@@ -310,7 +310,7 @@ class FrontendScripts {
                     'data'        => apply_filters(
                         'notifima_subscribe_form_localize_data',
                         array(
-                            'data_populated' => Utill::notifima_is_populated(),
+                            'is_data_populated' => Utill::notifima_is_data_populated(),
                             'lead_time'    => Notifima()->frontend->get_product_lead_time(),
                             'display_type' => Notifima()->setting->get_setting( 'display_subscription_form_as', 'inline' ),
                         )

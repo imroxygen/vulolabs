@@ -41,7 +41,7 @@ const reasonOff = ( row: StoreType | undefined ): string | null => {
 		return null;
 	}
 
-	if ( row.pro_only && ! vulocartLocalizer.data_populated ) {
+	if ( row.pro_only && ! vulocartLocalizer.is_data_populated ) {
 		return __( 'Needs VuloCart Pro', 'vulocart' );
 	}
 
@@ -49,7 +49,7 @@ const reasonOff = ( row: StoreType | undefined ): string | null => {
 		return __( 'Turned off for this store', 'vulocart' );
 	}
 
-	if ( row.pro && ! vulocartLocalizer.data_populated ) {
+	if ( row.pro && ! vulocartLocalizer.is_data_populated ) {
 		return __( 'Needs VuloCart Pro', 'vulocart' );
 	}
 
@@ -106,7 +106,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 		const row = rows?.find( ( item ) => item.type === profile.value );
 		// A licensed store whose type only waits on a Pro module gets a one-click switch instead of a reason.
 		const moduleOff =
-			!! row?.pro && row.enabled && !! vulocartLocalizer.data_populated && ! vulocartLocalizer.active_modules.includes( row.pro.module );
+			!! row?.pro && row.enabled && !! vulocartLocalizer.is_data_populated && ! vulocartLocalizer.active_modules.includes( row.pro.module );
 		const off = moduleOff ? null : reasonOff( row );
 
 		all.push( { key: profile.value, profile, off, needs: moduleOff && row?.pro ? { module: row.pro.module, name: row.pro.label } : null } );
@@ -129,9 +129,9 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 						hint: __( 'One product in several options, like size or colour, each with its own price and stock.', 'vulocart' ),
 						subtypes: [],
 					},
-					off: off ?? ( needs && ! vulocartLocalizer.data_populated ? __( 'Needs VuloCart Pro', 'vulocart' ) : null ),
+					off: off ?? ( needs && ! vulocartLocalizer.is_data_populated ? __( 'Needs VuloCart Pro', 'vulocart' ) : null ),
 					// Offered as a one-click switch only when Pro is there to provide the module.
-					needs: off || ! vulocartLocalizer.data_populated ? null : needs,
+					needs: off || ! vulocartLocalizer.is_data_populated ? null : needs,
 				} );
 			}
 		}

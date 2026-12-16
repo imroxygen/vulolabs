@@ -44,7 +44,7 @@ const WholesaleEmailPanel: React.FC = () => {
 		}
 	};
 
-	if (!catalogxAppLocalizer.data_populated || !wholesale) {
+	if (!catalogxAppLocalizer.is_data_populated || !wholesale) {
 		return (
 			<ShowProPopup
 				feature={{

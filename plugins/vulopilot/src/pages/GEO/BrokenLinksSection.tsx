@@ -1224,7 +1224,7 @@ const BrokenLinksSection = () => {
 				height="auto"
 				position="lightbox"
 			>
-				{vulopilotAppLocalizer.data_populated ? (
+				{vulopilotAppLocalizer.is_data_populated ? (
 					<ShowProPopup moduleName="one-click-fix" />
 				) : (
 					<ShowProPopup />

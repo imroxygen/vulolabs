@@ -14,7 +14,7 @@ Every hook, filter and JavaScript slot that vulocart-pro and third parties use t
 | `vulocart_after_installed` | action | none | Fired once the core tables are created |
 | `vulocart_settings_updated` | action | the full stored settings | Fired after a settings save |
 | `vulocart_update_pro_data` | filter | `array` | Pro reports its version and account link here |
-| `kothay_dabba_vulocart` | filter | `false` | Pro answers `true` while installed, active and licensed. Read it through `Utill::is_khali_dabba()` |
+| `vulocart_is_data_populated` | filter | `false` | Pro answers `true` while installed, active and licensed. Read it through `Utill::vulocart_is_populated()` |
 | `vulocart_rest_controllers` | filter | `array<string, WP_REST_Controller>` | Add a controller to the central dispatcher. Anything that is not a `WP_REST_Controller` is ignored |
 
 ## Events

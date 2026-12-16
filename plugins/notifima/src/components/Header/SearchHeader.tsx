@@ -81,7 +81,7 @@ export function SearchHeader() {
 					link: CONTACT_URL,
 					targetBlank: true,
 				},
-				...(notifimaAppLocalizer.data_populated
+				...(notifimaAppLocalizer.is_data_populated
 					? [
 							{
 								title: __('Manage Plan', 'woocommerce-product-stock-alert'),

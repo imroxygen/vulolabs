@@ -253,7 +253,7 @@ final class MultiVendorX {
                 'support' => '<a href="https://wordpress.org/support/plugin/dc-woocommerce-product-vendor/" aria-label="' . esc_attr__( 'Visit community forums', 'dc-woocommerce-multi-vendor' ) . '" target="_blank">' . esc_html__( 'Support', 'dc-woocommerce-multi-vendor' ) . '</a>',
             );
 
-            if ( ! Utill::multivendorx_is_populated() ) {
+            if ( ! Utill::multivendorx_is_data_populated() ) {
                 $row_meta['go_pro'] = '<a href="' . MULTIVENDORX_PRO_SHOP_URL . '" class="multivendorx-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'dc-woocommerce-multi-vendor' ) . '</a>';
             }
 

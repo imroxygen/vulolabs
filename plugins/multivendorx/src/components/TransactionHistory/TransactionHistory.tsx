@@ -172,7 +172,7 @@ export const TransactionHistory: React.FC = () => {
 				return null;
 
 			case 'direct-transaction':
-				if (multivendorxAppLocalizer.show_placeholder) {
+				if (multivendorxAppLocalizer.is_data_populated) {
 					return applyFilters(
 						'multivendorx_direct_transaction',
 						null,

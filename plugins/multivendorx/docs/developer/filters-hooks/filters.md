@@ -152,7 +152,7 @@ Filters inside vendored/third-party files, and calls that just re-fire a WC/WP/t
 |---|---|---|---|
 | `multivendorx_modify_permissions` | `classes/Utill.php:602` | The default store-owner permissions array | Pro extension point |
 | `multivendorx_store_capabilities` | `classes/Store/StoreUtil.php:306` | The store-owner capability list | Docblock: "Allows developers to add, modify, or remove store capabilities." |
-| `kothay_dabba_multivendorx` | `classes/Utill.php:365` | Used by `is_khali_dabba()`, a license-check helper | **Naming note**: Bengali-slang-derived internal name, not `multivendorx_`-prefixed at all |
+| `multivendorx_is_data_populated` | `classes/Utill.php:365` | Used by `multivendorx_is_populated()`, a license-check helper | |
 
 ## Analytics & Reports
 
@@ -189,7 +189,7 @@ Don't replicate any of these in new code — this repo's convention is `multiven
 - **Missing `multivendorx_` prefix**: `dashboard_other_endpoints`, `store_commission_amount`.
 - **Reversed prefix order**: `admin_multivendorx_register_scripts` / `admin_multivendorx_register_styles` (should read `multivendorx_admin_...` per convention).
 - **Double-underscore typo**: `multivendorx__category_wise_commission`.
-- **Non-`multivendorx_` internal name**: `kothay_dabba_multivendorx` (license-check helper).
+
 - **Dynamic filter tag from a variable**: `classes/RestAPI/Controllers/Stores.php:259` fires `apply_filters( $method, ... )` where `$method` is itself a runtime string — distinct from the `{$interpolated_var}` pattern seen in dynamic action names elsewhere (e.g. `multivendorx_process_{$payment_method}_payment`), since here the *entire* tag is a variable, not a literal with one interpolated segment.
 
 ## Third-party passthroughs (not new filters)

@@ -43,7 +43,7 @@ declare global {
         restUrl: string;
         nonce: string;
         admin_url: string;
-        data_populated: boolean;
+        is_data_populated: boolean;
         settings_databases_value: any;
         pro_url: string;
         free_version: any;
@@ -62,7 +62,7 @@ declare global {
         nonce: string;
         display_type: string;
         lead_time?: string;
-        data_populated?: boolean;
+        is_data_populated?: boolean;
         email?: string;
         /** Whether VuloForm is installed and active. */
         vuloform_installed?: boolean;

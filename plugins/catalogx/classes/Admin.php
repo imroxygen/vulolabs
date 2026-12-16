@@ -69,7 +69,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::catalogx_is_populated() ) {
+        if ( Utill::catalogx_is_data_populated() ) {
             return;
         }
 
@@ -152,7 +152,7 @@ class Admin {
             );
         }
 
-        if ( ! Utill::catalogx_is_populated() ) {
+        if ( ! Utill::catalogx_is_data_populated() ) {
             add_submenu_page(
                 'catalogx',
                 __( 'Upgrade to Pro', 'woocommerce-catalog-enquiry' ),

@@ -99,8 +99,8 @@ class Utill {
      *
      * @return bool
      */
-    public static function notifima_is_populated() {
-        return apply_filters( 'notifima_is_data_populated', false );
+    public static function notifima_is_data_populated() {
+        return apply_filters( 'notifima_has_populated_data', false );
     }
 
     /**

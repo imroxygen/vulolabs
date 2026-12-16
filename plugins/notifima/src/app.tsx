@@ -99,7 +99,7 @@ const isBannerDismissed = (): boolean => {
 const App = () => (
 	<>
 		<SearchHeader />
-		{!notifimaAppLocalizer.data_populated && !isBannerDismissed() && (
+		{!notifimaAppLocalizer.is_data_populated && !isBannerDismissed() && (
 			<NoticeComponent
 				uniqueKey="banner"
 				dismissStorageKey={BANNER_DISMISS_STORAGE_KEY}

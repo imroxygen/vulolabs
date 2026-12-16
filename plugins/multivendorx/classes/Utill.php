@@ -266,8 +266,8 @@ class Utill {
      *
      * @return bool
      */
-    public static function multivendorx_is_populated() {
-        return apply_filters( 'multivendorx_is_data_populated', false );
+    public static function multivendorx_is_data_populated() {
+        return apply_filters( 'multivendorx_has_populated_data', false );
     }
     /**
      * Check if a WordPress plugin is active

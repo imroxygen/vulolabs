@@ -109,8 +109,8 @@ class Util {
 	 *
 	 * @return bool
 	 */
-	public static function moowoodle_is_populated() {
-		return apply_filters( 'moowoodle_is_data_populated', false );
+	public static function moowoodle_is_data_populated() {
+		return apply_filters( 'moowoodle_has_populated_data', false );
 	}
 
 	/**

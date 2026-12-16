@@ -115,7 +115,7 @@ const SectionedIssuesTable = ({
 				nonceHeaders
 			),
 			// Skip this route when the feature isn't unlocked, instead of a guaranteed 404.
-			vulopilotAppLocalizer.data_populated
+			vulopilotAppLocalizer.is_data_populated
 				? getApiResponse<{ data: FindingGroup[] }>(
 						getApiLink(vulopilotAppLocalizer, 'findings/fixed-groups'),
 						nonceHeaders

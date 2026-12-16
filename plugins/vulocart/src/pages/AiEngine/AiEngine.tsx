@@ -132,7 +132,7 @@ export function AiEngine( { view }: AiEngineProps ) {
 		}
 	}, [ view ] );
 
-	const licensed = !! vulocartLocalizer.data_populated;
+	const licensed = !! vulocartLocalizer.is_data_populated;
 	const tools = [ CHAT, ...TOOLS ];
 	const cards = tools.map( ( tool ) => ( { tool, card: moduleCard( tool ) } ) );
 	const anyAvailable = cards.some( ( { card } ) => !! card );

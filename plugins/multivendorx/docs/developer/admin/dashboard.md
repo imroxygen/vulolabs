@@ -76,7 +76,7 @@ Four tab keys get a live count badge injected into their sidebar label — `comm
 
 ### "Upgrade to Pro" submenu
 
-When `Utill::is_khali_dabba()` is false (Pro not active/licensed), an extra `Upgrade to Pro` submenu entry is registered with inline gradient-styled CSS and routes through `handle_external_redirects()` (`classes/Admin.php:186-203`), which relies on the `allow_multivendorx_redirect_host` filter (`allowed_redirect_hosts`) to permit `wp_safe_redirect()` to an external multivendorx.com URL.
+When `Utill::multivendorx_is_populated()` is false (Pro not active/licensed), an extra `Upgrade to Pro` submenu entry is registered with inline gradient-styled CSS and routes through `handle_external_redirects()` (`classes/Admin.php:186-203`), which relies on the `allow_multivendorx_redirect_host` filter (`allowed_redirect_hosts`) to permit `wp_safe_redirect()` to an external multivendorx.com URL.
 
 ### Screen-gated script enqueue
 
