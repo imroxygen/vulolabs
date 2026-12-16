@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "landingPage": "/wp-admin/admin.php?page=moowoodle#&tab=dashboard",
@@ -6,35 +5,15 @@
     "php": "8.2",
     "wp": "latest"
   },
+  "login": true,
+  "plugins": [
+    "woocommerce",
+    "moowoodle"
+  ],
   "steps": [
     {
-      "step": "login",
-      "username": "admin",
-      "password": "password"
-    },
-    {
-      "step": "installPlugin",
-      "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "woocommerce"
-      },
-      "options": {
-        "activate": true
-      }
-    },
-    {
-      "step": "installPlugin",
-      "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "moowoodle"
-      },
-      "options": {
-        "activate": true
-      }
-    },
-    {
       "step": "runPHP",
-      "code": "<?php require_once '/wordpress/wp-load.php'; delete_transient('_wc_activation_redirect'); ?>"
+      "code": "<?php require_once '/wordpress/wp-load.php'; delete_transient('_wc_activation_redirect');"
     }
   ]
 }

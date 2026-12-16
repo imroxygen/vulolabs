@@ -5,21 +5,8 @@
     "php": "8.2",
     "wp": "latest"
   },
-  "steps": [
-    {
-      "step": "login",
-      "username": "admin",
-      "password": "password"
-    },
-    {
-      "step": "installPlugin",
-      "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "vulomail"
-      },
-      "options": {
-        "activate": true
-      }
-    }
+  "login": true,
+  "plugins": [
+    "vulomail"
   ]
 }
