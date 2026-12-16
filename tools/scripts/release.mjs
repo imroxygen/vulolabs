@@ -81,11 +81,6 @@ for (const file of includeFiles) {
 	);
 }
 
-const blueprint = path.join(pluginRoot, 'blueprint.json');
-if (fs.existsSync(blueprint)) {
-	fs.copySync(blueprint, path.join(buildDir, 'assets/blueprints/blueprint.json'));
-}
-
 // A `path` repository's url is relative to the plugin root, but composer runs below in
 // `release/<slug>/` -- rewrite those to absolute paths so they still resolve. The same relative
 // url is also pinned into composer.lock (each path package's `dist.url`, read back under
