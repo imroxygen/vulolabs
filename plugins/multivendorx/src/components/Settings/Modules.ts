@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Modules', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Turn on only the features your marketplace uses. A module’s settings and pages appear once it is on; turning it off hides them from the admin and from stores.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	// Modules.tsx draws its own header (as VuloCart's Modules tab does), so the settings tab header is skipped.
 	hideSettingHeader: true,

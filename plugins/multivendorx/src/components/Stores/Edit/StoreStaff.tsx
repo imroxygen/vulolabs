@@ -242,7 +242,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 							label={__('Primary owner', 'dc-woocommerce-multi-vendor')}
 							desc={__(
 								'Primary owner cannot be removed.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						>
 							<>
@@ -267,7 +267,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 										{
 											text: __(
 												'Primary Owner',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											className: 'green',
 										},
@@ -278,7 +278,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 												{
 													text: __(
 														'Transfer',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													),
 													onClick: () =>
 														setShowPrimaryOwnerSelect((prev) => !prev),
@@ -316,7 +316,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 											{
 												label: __(
 													'Email: ',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: owner.email,
 											},
@@ -325,7 +325,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 											{
 												text: __(
 													'Co-owner',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												className: 'blue',
 											},
@@ -336,7 +336,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 													{
 														text: __(
 															'Remove',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 														color: 'red',
 														icon: 'delete',
@@ -368,7 +368,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 									{
 										text: __(
 											'Add additional owner',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										color: 'purple',
 										icon: 'plus',

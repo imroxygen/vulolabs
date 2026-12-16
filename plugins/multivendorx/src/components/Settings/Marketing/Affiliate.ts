@@ -6,11 +6,11 @@ export default {
 	headerTitle: __('Affiliate', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Decide whose share will be reduced when paying affiliate commissions. The payout can either be deducted from the admin’s commission or from the store’s earnings.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	blocktext: __(
 		'<b>Note: </b>This setting manages how affiliate payments are handled for each store. To adjust commission rules, payout methods, or other affiliate details, please visit the <b><a href="#&tab=settings&subtab=affiliate">Affiliate Plugin Settings</a></b> section.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'wp-affiliate',
 	submitUrl: 'settings',
@@ -36,7 +36,7 @@ export default {
 					'Marketplace commission = 20% of $1,000 = $200<br>' +
 					'Affiliate commission = $50 + 5% of $1,000 = $100<br>' +
 					'Store receives = $1,000 − ($200 + $100) = $700</li>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			proSetting: true,
 			moduleEnabled: 'wp-affiliate',

@@ -104,7 +104,7 @@ const CustomersFeedback = () => {
 					headerTitle={__('Customer Support', 'dc-woocommerce-multi-vendor')}
 					headerDescription={__(
 						'Manage store reviews, support requests, financial transactions, and reported issues.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				/>
 			) : (
@@ -113,11 +113,11 @@ const CustomersFeedback = () => {
 						<ModuleGuardComponent
 							title={__(
 								'Looks like customer support isn’t set up yet!',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							desc={__(
 								'Turn on a support module to start assisting your customers.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							buttonText={__('Enable Now', 'dc-woocommerce-multi-vendor')}
 							buttonLink={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=customer-queries`}

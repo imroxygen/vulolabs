@@ -144,7 +144,7 @@ const MarketplaceProductList: React.FC<MarketplaceProductListProps> = ({
 									<div>
 										{__(
 											'Ready to receive your first order!',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</div>
 								)}

@@ -1,4 +1,3 @@
-/* global multivendorxAppLocalizer */
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import PendingReportAbuse from './PendingAbuseReports';
@@ -32,15 +31,15 @@ addFilter(
 				headerTitle: __('Flagged', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __(
 					'Product reported for assessment',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				settingTitle: __(
 					'Flagged products awaiting action',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				settingSubTitle: __(
 					'Review reports and maintain quality.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				headerIcon: 'storefront indigo',
 			},

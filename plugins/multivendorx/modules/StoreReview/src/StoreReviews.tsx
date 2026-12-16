@@ -356,7 +356,7 @@ const StoreReviews: React.FC = () => {
 						selectedRv
 							? __(
 									'Are you sure you want to delete review?',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)
 							: ''
 					}
@@ -399,7 +399,7 @@ const StoreReviews: React.FC = () => {
 					heading: __('No store reviews yet', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Customers rate a store after they buy from it. Reviews show here, and you can approve or reject each one.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					actions: (
 						<>
@@ -413,7 +413,7 @@ const StoreReviews: React.FC = () => {
 					),
 					note: __(
 						'A preview with sample reviews. Real ones show here.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -443,7 +443,7 @@ const StoreReviews: React.FC = () => {
 						title: `${__('Reply to Review', 'dc-woocommerce-multi-vendor')} – ${selectedReview?.store_name}`,
 						description: __(
 							'Review customer feedback submitted for this store and approve, reject, or keep it under moderation.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 					footer={
@@ -534,7 +534,7 @@ const StoreReviews: React.FC = () => {
 							<FormGroupComponent
 								label={__(
 									'Respond to customer',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								htmlFor="reply"
 							>
@@ -551,7 +551,7 @@ const StoreReviews: React.FC = () => {
 							<FormGroupComponent
 								label={__(
 									'Control if this review appears publicly, stays under moderation, or is excluded from the store page.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								htmlFor="control"
 							>
@@ -562,7 +562,7 @@ const StoreReviews: React.FC = () => {
 											value: 'Pending',
 											label: __(
 												'Pending',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
@@ -570,7 +570,7 @@ const StoreReviews: React.FC = () => {
 											value: 'Approved',
 											label: __(
 												'Approved',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
@@ -578,7 +578,7 @@ const StoreReviews: React.FC = () => {
 											value: 'Rejected',
 											label: __(
 												'Rejected',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 									]}

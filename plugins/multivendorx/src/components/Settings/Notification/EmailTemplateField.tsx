@@ -249,13 +249,13 @@ const EmailTemplateField = ({
 						<h2>
 							{__(
 								'Make this email sound like your marketplace',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						</h2>
 						<p>
 							{__(
 								'This is the stock wording every new vendor and buyer sees. Install VuloMail to drag in your logo, brand colors and own copy, block by block, instead of a generic notification.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
 						<div className="mvx-locked-actions">

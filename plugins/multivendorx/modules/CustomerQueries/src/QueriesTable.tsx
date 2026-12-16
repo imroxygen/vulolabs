@@ -183,7 +183,7 @@ const Queries: React.FC = () => {
 									'%d vote',
 									'%d votes',
 									Number(row.total_votes) || 0,
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								Number(row.total_votes) || 0
 							)}
@@ -358,7 +358,7 @@ const Queries: React.FC = () => {
 						selectedQn
 							? __(
 									'Are you sure you want to delete Question?',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)
 							: ''
 					}
@@ -400,7 +400,7 @@ const Queries: React.FC = () => {
 					heading: __('No customer questions yet', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Shoppers ask about a product from its page. Each question shows here, with the store’s answer once it replies.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					actions: (
 						<>
@@ -414,7 +414,7 @@ const Queries: React.FC = () => {
 					),
 					note: __(
 						'A preview with sample questions. Real ones show here.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -442,7 +442,7 @@ const Queries: React.FC = () => {
 						title: __('Answer Question', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Ensure unanswered customer questions are addressed and helpful information is available to buyers.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 					footer={
@@ -487,7 +487,7 @@ const Queries: React.FC = () => {
 						<FormGroupComponent
 							label={__(
 								'Decide whether this Q&A is visible to everyone or only to the store team',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							htmlFor="visibility"
 						>

@@ -42,7 +42,6 @@ jQuery( document ).ready( function ( $ ) {
         'found_variation',
         function ( event, variation ) {
             let variationData = {};
-            let chosen = 0;
             let variationId = '';
 
             // Select the variation form

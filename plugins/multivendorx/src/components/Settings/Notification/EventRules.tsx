@@ -606,7 +606,7 @@ const EventRules: React.FC = () => {
 										cols={6}
 										label={__(
 											'Email Subject',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="email-subject"
 									>
@@ -760,7 +760,7 @@ const EventRules: React.FC = () => {
 								}
 								placeholder={__(
 									'Type email addresses and press Enter to add...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								enablePrimary={false}
 								onChange={(emails) => {

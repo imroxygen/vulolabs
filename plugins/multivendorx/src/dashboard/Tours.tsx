@@ -28,7 +28,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Dashboard', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'Your daily snapshot - orders, revenue, commissions, all at a glance. Welcome home!',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/dashboard/settings`,
@@ -41,7 +41,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Settings', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			"Set up your store name, payouts, shipping & more - get this right once, and you're sorted!",
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/dashboard/settings`,
@@ -54,7 +54,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Set your store details', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'The store name, description, and link are shown to help customers recognize your store.',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/dashboard/commissions`,
@@ -67,7 +67,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Commissions', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			"Every order you earn from lives here - track what's paid, what's pending, all in one place.",
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/dashboard/withdrawls`,
@@ -80,7 +80,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Withdrawals', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			"Check your available balance and request a payout - your money, whenever you're ready.",
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/dashboard/dashboard`,
@@ -93,7 +93,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Notifications', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			'All your important updates land here - tap the bell and stay in the loop!',
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		next: {
 			link: `${multivendorxAppLocalizer.site_url}/dashboard/dashboard`,
@@ -106,7 +106,7 @@ export const getTourSteps = (multivendorxAppLocalizer: AppLocalizer): TourStep[]
 		title: __('Add Your First Product', 'dc-woocommerce-multi-vendor'),
 		description: __(
 			"You're all set - let's list your first product and make that first sale happen!",
-			'multivendorx'
+			'dc-woocommerce-multi-vendor'
 		),
 		finish: true,
 	},

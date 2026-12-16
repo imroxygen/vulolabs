@@ -85,7 +85,7 @@ const MCPConnection = () => {
 					__('Success', 'dc-woocommerce-multi-vendor'),
 					__(
 						'MCP connection generated successfully.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)
 				);
 			})
@@ -95,7 +95,7 @@ const MCPConnection = () => {
 					__('Error', 'dc-woocommerce-multi-vendor'),
 					__(
 						'Could not create a connection credential.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)
 				);
 			})
@@ -115,7 +115,7 @@ const MCPConnection = () => {
 					__('Revoked', 'dc-woocommerce-multi-vendor'),
 					__(
 						'The MCP connection has been revoked.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)
 				);
 			})
@@ -186,14 +186,14 @@ const MCPConnection = () => {
 					<FormGroupComponent
 						label={__(
 							'Application Password (copy now — it will not be shown again)',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						<ClipboardComponent
 							text={generatedPassword}
 							copyButtonLabel={__(
 								'Copy Password',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							copiedLabel={__('Copied!', 'dc-woocommerce-multi-vendor')}
 						/>
@@ -209,11 +209,11 @@ const MCPConnection = () => {
 									appPasswords.length > 0
 										? __(
 											'Generate New MCP Connection',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)
 										: __(
 											'Generate MCP Connection',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 								onClick: createConnection,
 								disabled: loading,
@@ -228,7 +228,7 @@ const MCPConnection = () => {
 							displayPosition="inline-notice"
 							message={__(
 								'You already have an active connection below. Generating a new one does not revoke the old one — revoke credentials you no longer use.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						/>
 					)}

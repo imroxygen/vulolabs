@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('Shipping', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Choose whether stores follow a step-by-step guided process through the category hierarchy or freely select multiple categories & subcategories without restrictions.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'shipping',
 	submitUrl: 'settings',
@@ -18,11 +18,11 @@ export default {
 			label: __('Shipping classes available to stores', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose which shipping classes store can assign to their products.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>Marketplace Shipping Classes Only - Stores can assign shipping classes created by the marketplace administrator.</li><li>Marketplace & Store Shipping Classes - Stores can assign both marketplace shipping classes and shipping classes created for their own store.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			options: [
@@ -46,11 +46,11 @@ export default {
 			label: __('Shipping methods available to stores ', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'See which shipping options your stores can offer to customers. Each method determines how shipping costs are calculated.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			settingDescription: __(
 				'Control which shipping options stores can use to calculate and manage delivery costs for their products. Enable or disable specific shipping methods to decide how stores define shipping charges across different locations.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			modal: [
 				{
@@ -76,7 +76,7 @@ export default {
 							position: 'left',
 							desc: __(
 								'Create shipping zones in WooCommerce → Shipping using the ‘Add Zone’ button. Assign the shipping method ‘Store shipping’ to let each store set its own shipping costs for that zone.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							icon: 'plus',
 							onClick: () => {
@@ -91,7 +91,7 @@ export default {
 							type: 'notice',
 							message: __(
 								'Create shipping zones in<b> WooCommerce → Shipping using the ‘Add Zone’ button </b>. Assign the shipping method ‘Store shipping’ to let each store set its own shipping costs for that zone.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							noticeType: 'info',
 							displayPosition: 'notice',
@@ -139,7 +139,7 @@ export default {
 			moduleEnabled: 'store-shipping',
 			settingDescription: __(
 				' Choose which shipping providers stores can use. Only the carriers you enable will be available for sellers to ship their products and add tracking details. This helps keep all shipments through trusted, approved providers.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			addNewBtnText: 'Add Custom Provider',

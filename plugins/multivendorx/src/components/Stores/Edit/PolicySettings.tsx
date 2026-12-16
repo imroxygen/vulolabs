@@ -122,7 +122,7 @@ const PolicySettings: React.FC<PolicySettingsProps> = ({ id, data }) => {
 				<CardComponent
 					title={__(
 						'Cancellation / return / exchange policy',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					titleIcon="store-policy"
 					desc="Specify the rules for order cancellations, product returns, and exchanges."

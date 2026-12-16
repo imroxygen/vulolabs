@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('System Status', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Website technical details are displayed to ensure optimal performance and compatibility.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'cogs-on-wheels',
 	submitUrl: 'settings',

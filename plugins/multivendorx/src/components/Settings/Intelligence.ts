@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('Intelligence','dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'AI services can be enabled to assist with creating product details and enhancing images automatically. These settings can be configured to control which AI services are used.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'intelligence',
 	groupBySections: true,
@@ -21,7 +21,7 @@ export default {
 			title: __('AI provider API keys', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Connect the AI services that write and improve content for you and your stores.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		// --- Gemini API Key Section ---
@@ -31,11 +31,11 @@ export default {
 			label: __('Gemini', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Google’s AI can be enabled to assist with product content and image improvements.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank">Click here to generate your Gemini API key.</a>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'intelligence',
 		},
@@ -46,11 +46,11 @@ export default {
 			label: __('OpenAI (for ChatGPT)', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'ChatGPT-powered AI can be enabled for intelligent product content creation.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<a href="https://platform.openai.com/api-keys" target="_blank">Click here to generate your OpenAI API key.</a>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'intelligence',
 		},
@@ -60,11 +60,11 @@ export default {
 			label: __('OpenRouter (Text AI)', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'API key used for text-based AI features such as product name and description generation.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<a href="https://openrouter.ai/settings/keys" target="_blank">Generate an OpenRouter API key</a>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'intelligence',
 		},
@@ -76,7 +76,7 @@ export default {
 			title: __('Product AI', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'AI can be used to suggest product titles, descriptions, and other details automatically. The AI provider and model can be selected here.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'intelligence',
 		},
@@ -87,11 +87,11 @@ export default {
 			label: __('Default AI Provider', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose the primary AI service for product detail suggestions.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>Gemini API - Powerful model from Google for general and creative tasks.<li>OpenAI API - Widely used models like GPT-4, requires an OpenAI API key.<li>OpenRouter API - Option to use another third-party generative AI service.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -124,7 +124,7 @@ export default {
 			label: __('Open Router Model', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose your preferred AI model from OpenRouter.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -158,7 +158,7 @@ export default {
 			title: __('Image AI', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Product images can be enhanced automatically to look professional, improving visual appeal and customer engagement.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'intelligence',
 		},
@@ -168,11 +168,11 @@ export default {
 			label: __('Image Enhancement Provider', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose which AI provider to use for image enhancement.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			settingDescription: __(
 				'Select the AI service that will enhance and improve images across your marketplace.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			options: [
@@ -216,7 +216,7 @@ export default {
 			label: __('Gemini Model', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose your preferred AI model for image enhancement from OpenRouter.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{

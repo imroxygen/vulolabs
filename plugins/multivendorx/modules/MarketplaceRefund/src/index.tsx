@@ -1,4 +1,3 @@
-/* global multivendorxAppLocalizer */
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import PendingRefund from './PendingRefund';
@@ -37,7 +36,7 @@ addFilter(
 				settingTitle: __('Refund tracker', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Monitor refund trends and stay informed on returns.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				headerIcon: 'marketplace-refund blue',
 			},

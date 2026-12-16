@@ -66,7 +66,7 @@ class FrontendScripts {
 	 */
     public static function register_script( $handle, $path, $deps = array(), $version = '' ) {
         wp_register_script( $handle, $path, $deps, $version, true );
-        wp_set_script_translations( $handle, 'notifima' );
+        wp_set_script_translations( $handle, 'woocommerce-product-stock-alert' );
     }
 
     /**

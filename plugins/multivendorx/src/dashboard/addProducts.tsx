@@ -144,9 +144,9 @@ const AddProduct = () => {
 
 		if (shouldContinue) {
 			const {
-				booking_location_type,
-				booking_duration_unit,
-				exclude_global_add_ons,
+				booking_location_type: _booking_location_type,
+				booking_duration_unit: _booking_duration_unit,
+				exclude_global_add_ons: _exclude_global_add_ons,
 				...productData
 			} = payload;
 
@@ -276,7 +276,7 @@ const AddProduct = () => {
 				headerTitle={__('Add Product', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Enter your product details - name, price, stock, and image & publish.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				buttons={applyFilters('multivendorx_product_button', [
 					{
@@ -298,12 +298,12 @@ const AddProduct = () => {
 					<CardComponent
 						title={__(
 							'What kind of product is this?',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						titleIcon="product"
 						desc={__(
 							'Choose the type that best describes what you are selling.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						<FormGroupWrapperComponent>
@@ -457,7 +457,7 @@ const AddProduct = () => {
 						<CardComponent
 							title={__(
 								'Product Rejected by Admin',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							titleIcon="rejecte"
 							desc="Review the admin’s feedback, update your product, and resubmit for approval."
@@ -484,12 +484,12 @@ const AddProduct = () => {
 					<CardComponent
 						title={__(
 							'General information - Tell customers what you are selling',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						titleIcon="text"
 						desc={__(
 							'A good name and description help people find your product and feel confident buying it.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					>
 						<FormGroupWrapperComponent>
@@ -523,7 +523,7 @@ const AddProduct = () => {
 									<div className="settings-metabox-description">
 										{__(
 											'Use names your customers would actually search for.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</div>
 								</div>
@@ -535,7 +535,7 @@ const AddProduct = () => {
 										<label className="settings-form-label">
 											{__(
 												'Short description - One-line summary',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											{applyFilters(
 												'multivendorx_product_field_suggestions',
@@ -563,7 +563,7 @@ const AddProduct = () => {
 											<div className="settings-metabox-description">
 												{__(
 													'This short texts appears with the product - keep it punchy.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											</div>
 										</div>
@@ -573,7 +573,7 @@ const AddProduct = () => {
 										<label className="settings-form-label">
 											{__(
 												'Full description',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											{applyFilters(
 												'multivendorx_product_field_suggestions',
@@ -601,7 +601,7 @@ const AddProduct = () => {
 											<div className="settings-metabox-description">
 												{__(
 													'More detail helps customers feel confident buying.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											</div>
 										</div>
@@ -621,11 +621,11 @@ const AddProduct = () => {
 							icon: 'announcement',
 							title: __(
 								'Appeal Rejection Decision',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							description: __(
 								'Explain why you believe this product meets marketplace guidelines. Our team will review your appeal within 48 hours.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}}
 						footer={
@@ -641,7 +641,7 @@ const AddProduct = () => {
 										icon: 'save',
 										text: __(
 											'Submit Appeal',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										// onClick: () => handleSubmit(),
 									},
@@ -653,7 +653,7 @@ const AddProduct = () => {
 							<FormGroupComponent
 								label={__(
 									'Your appeal message',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								htmlFor="title"
 							>
@@ -665,12 +665,12 @@ const AddProduct = () => {
 						<CardComponent
 							title={__(
 								'Pricing - How much does it cost?',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							titleIcon="dollar"
 							desc={__(
 								'Set your normal price. If you are running a promotion, you can add sale price',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						>
 							<FormGroupWrapperComponent>
@@ -710,7 +710,7 @@ const AddProduct = () => {
 									<p className="description">
 										{__(
 											'Each variation has its own price — set it in the Variations section below.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</p>
 								)}
@@ -720,7 +720,7 @@ const AddProduct = () => {
 										<p className="description">
 											{__(
 												'Pricing for this product type is set further down the page.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										</p>
 									)}
@@ -734,7 +734,7 @@ const AddProduct = () => {
 											row
 											label={__(
 												`Cost of goods ${multivendorxAppLocalizer.currency_symbol}`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -836,7 +836,7 @@ const AddProduct = () => {
 									multiple={false}
 									openUploader={__(
 										'Select Featured Image',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 									onChange={(val) => {
 										const [file] = Array.isArray(val)

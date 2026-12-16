@@ -688,8 +688,7 @@
 	} );
 
 	registerBlockType( 'vulocart/product-share', {
-		edit: function ( props ) {
-			var a = props.attributes;
+		edit: function () {
 			var blockProps = useBlockProps( { className: 'vulocart-share' } );
 
 			return el( Fragment, null, null, el( 'div', blockProps, el( 'span', { className: 'vulocart-share__label' }, __( 'Share', 'vulocart' ) ), ' X · Facebook · WhatsApp · Email · ' + __( 'Copy link', 'vulocart' ) ) );
@@ -698,8 +697,7 @@
 	} );
 
 	registerBlockType( 'vulocart/product-compare', {
-		edit: function ( props ) {
-			var a = props.attributes;
+		edit: function () {
 			var blockProps = useBlockProps( { className: 'vulocart-compare' } );
 
 			return el( Fragment, null, null, el( 'div', blockProps, el( 'p', { className: 'vulocart-muted' }, __( 'The products shoppers tick with Compare appear here in a table. Add this block to one page.', 'vulocart' ) ) ) );

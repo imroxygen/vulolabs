@@ -147,7 +147,7 @@ const ShippingDelivery = () => {
 								title={__('Shipping', 'dc-woocommerce-multi-vendor')}
 								desc={__(
 									'Manage your store’s shipping method, pricing rules, and location-based rates.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							>
 							<FormGroupComponent
@@ -156,7 +156,7 @@ const ShippingDelivery = () => {
 								htmlFor="shipping_options"
 								desc={__(
 									'Choose your preferred shipping method.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							>
 								<ToggleInput
@@ -187,23 +187,23 @@ const ShippingDelivery = () => {
 											icon="dollar"
 											title={__(
 												'Default Shipping Rules',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											desc={__(
 												'Set base rates that apply to all orders',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 										<FormGroupComponent
 											row
 											label={__(
 												`Default Shipping Price (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="multivendorx_shipping_type_price"
 											desc={__(
 												'This is the shipping cost applied to every order.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -227,12 +227,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												`Per Product Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="multivendorx_additional_product"
 											desc={__(
 												'This amount will be added to the Default Shipping Price for each additional product type in the cart.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -256,12 +256,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												`Per Qty Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="multivendorx_additional_qty"
 											desc={__(
 												'This amount will be added to the Default Shipping Price for each additional quantity of the same product.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -285,12 +285,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												`Free Shipping Minimum Order Amount (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="free_shipping_amount"
 											desc={__(
 												"If the customer's order total exceeds this amount, shipping becomes free. Leave empty if you do not want to offer free shipping.",
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -298,7 +298,7 @@ const ShippingDelivery = () => {
 												name="free_shipping_amount"
 												placeholder={__(
 													'NO Free Shipping',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.free_shipping_amount ||
@@ -317,12 +317,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="local_pickup_cost"
 											desc={__(
 												'This is the fee customers need to pay if they choose Local Pickup as the delivery option.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -347,11 +347,11 @@ const ShippingDelivery = () => {
 											icon="global-community"
 											title={__(
 												'Country-Specific Rates',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											desc={__(
 												'Country-specific rates will be added to the Default Shipping Price. If state/region rates are defined, the final shipping cost will be State Rate + Default Shipping Price.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<ShippingRatesByCountry />
@@ -368,11 +368,11 @@ const ShippingDelivery = () => {
 											icon="dollar"
 											title={__(
 												'Distance-wise Shipping Configuration',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											desc={__(
 												"Manage your store's shipping rate per delivery distance.",
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 										{/* Default Cost */}
@@ -380,12 +380,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												`Default Cost (${multivendorxAppLocalizer.currency_symbol}) *`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="distance_default_cost"
 											desc={__(
 												'Apply default shipping charge to orders that do not match any configured distance-based shipping range.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -411,12 +411,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												'Distance Type',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="distance_type"
 											desc={__(
 												'Choose kilometers or miles based on your region so shipping charges are calculated correctly.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<ToggleInput
@@ -425,7 +425,7 @@ const ShippingDelivery = () => {
 														key: 'K',
 														label: __(
 															'Kilometers (km)',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 														value: 'K',
 													},
@@ -433,7 +433,7 @@ const ShippingDelivery = () => {
 														key: 'M',
 														label: __(
 															'Miles (mi)',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 														value: 'M',
 													},
@@ -455,12 +455,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												'Max Distance',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="distance_max"
 											desc={__(
 												'Set how far you are willing to deliver orders (leave blank to deliver everywhere).',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -485,12 +485,12 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol}) (Optional)`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="distance_local_pickup_cost"
 											desc={__(
 												'Set the fee for customers who pick up their order themselves (use 0 for free pickup, or leave blank to turn it off).',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -516,18 +516,18 @@ const ShippingDelivery = () => {
 											row
 											label={__(
 												'Distance–Cost Rules',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											desc={__(
 												'Create custom shipping rates based on distance ranges. <br> For example, charge $5 for 0–10 km, $10 for 11–25 km, and $15 for 26–50 km. These rates replace the default fee so customers pay according to their delivery distance',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<DynamicRowInput
 												keyName="distance_rules"
 												addLabel={__(
 													'Add Rule',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.distance_rules ||
@@ -540,11 +540,11 @@ const ShippingDelivery = () => {
 															type: 'number',
 															label: __(
 																'Up to',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															placeholder: __(
 																'Up to',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															step: '0.1',
 															min: '0',
@@ -554,11 +554,11 @@ const ShippingDelivery = () => {
 															type: 'number',
 															label: __(
 																`Cost (${multivendorxAppLocalizer.currency_symbol})`,
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															placeholder: __(
 																`Cost ${multivendorxAppLocalizer.currency_symbol}`,
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															step: '0.01',
 															min: '0',
@@ -588,7 +588,7 @@ const ShippingDelivery = () => {
 				<div className="desc">
 					{__(
 						'No shipping methods are available at the moment.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				</div>
 			)}

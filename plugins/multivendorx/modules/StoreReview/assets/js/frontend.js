@@ -31,12 +31,12 @@ jQuery(document).ready(function ($) {
 
 					html += `<div class="star-rating" role="img" aria-label="${__(
 								'Rated',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)} ${ratingValue} ${__('out of 5', 'dc-woocommerce-multi-vendor')}">
 							<span style="width: ${ratingPercentage}%;">
 								<strong class="rating">${ratingValue}</strong> ${__(
 												'out of 5',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 							</span>
 						</div>`;

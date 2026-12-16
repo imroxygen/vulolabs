@@ -3,8 +3,8 @@
  * Plugin Name: VuloBackup
  * Plugin URI: https://vulobackup.com/
  * Description: Back up your WordPress site. Restore it when it matters. Database and file backups, schedules, retention, remote storage, integrity checks, restore and migration.
- * Author: VuloLabs
  * Version: 1.0.0
+ * Author: VuloLabs
  * Author URI: https://vulolabs.com/
  * Requires at least: 6.4
  * Requires PHP: 8.0

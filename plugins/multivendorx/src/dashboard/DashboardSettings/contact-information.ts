@@ -12,7 +12,7 @@ export default {
 	headerTitle: __('Contact Information', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Add your store’s contact details so customers can reach you easily through phone, email.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'form-phone',
 	submitUrl: `stores/${multivendorxAppLocalizer.store_id}`,

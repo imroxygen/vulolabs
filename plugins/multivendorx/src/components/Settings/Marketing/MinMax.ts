@@ -8,7 +8,7 @@ export default {
 	settingTitle: 'Per-product/listing purchase limits',
 	headerDescription: __(
 		'Set purchase limits for individual products to prevent bulk buying or ensure minimum order quantities.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'min-max',
 	groupBySections: true,
@@ -22,7 +22,7 @@ export default {
 			title: __('Product Purchase Limits', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The smallest and largest quantity or amount a customer can buy of a product/listing.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -32,11 +32,11 @@ export default {
 			single: true,
 			settingDescription: __(
 				'Set purchase limits for individual products/listing to prevent bulk buying or ensure minimum order quantities.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Example:</strong> You set <em>Min = 1</em> and <em>Max = 5</em> for a T-shirt.<br> If a customer tries to buy 6 units, it will be blocked.<br> However, buying 3 units is allowed.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'min-max',
@@ -62,11 +62,11 @@ export default {
 			single: true,
 			settingDescription: __(
 				'Control how much a customer can spend on an individual product/listing by defining minimum and maximum purchase values.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Example:</strong> You set <em>Min = $20</em> and <em>Max = $100</em> for a Backpack.<br> If a customer tries to buy 1 backpack priced at $10, the purchase is blocked.<br> However, buying 2 backpacks at $30 each (total $60) is allowed.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'min-max',
 			nestedFields: [
@@ -93,7 +93,7 @@ export default {
 			title: __('Order Purchase Limits', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Set limits on the total quantity or total value of an order to control bulk purchases or enforce minimum order requirements.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -103,11 +103,11 @@ export default {
 			single: true,
 			settingDescription: __(
 				'Set the minimum and maximum number of items a customer can include in their cart.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Example:</strong> You set <em>Min = 2</em> and <em>Max = 5</em> items for the cart.<br> If a customer tries to place an order with <em>1 item</em>, the purchase is blocked.<br> Adding <em>2 to 5 items</em> to the cart is allowed.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'min-max',
@@ -133,11 +133,11 @@ export default {
 			single: true,
 			settingDescription: __(
 				'Set the minimum and maximum total spend allowed for an order.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Example:</strong> You set the <em>minimum order value to $50</em> and the <em>maximum order value to $500</em>.<br> If a customer tries to checkout with an order total of $30, the checkout will be blocked.<br> However, checkout with an order total of $120 is allowed.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'min-max',

@@ -74,7 +74,7 @@ const Downloadable = ({ product, setProduct, handleChange }) => {
 					value={product.downloads}
 					emptyText={__(
 						'No downloadable files added',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					addLabel={__('Add new', 'dc-woocommerce-multi-vendor')}
 					onChange={(rows) => {

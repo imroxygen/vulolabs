@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Tax Compliance', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Stores must provide valid bank account details and tax documents (PAN, GST, VAT, TIN) to receive payouts. Payment processor verification may be required. Non-compliant stores may be restricted from payouts.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'tax-compliance',
 	submitUrl: 'settings',
@@ -17,7 +17,7 @@ export default {
 			label: __('Bank account details', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Documents required to verify vendor bank account details.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			proSetting: true,
 			options: [
@@ -25,7 +25,7 @@ export default {
 					key: 'bank_statement',
 					label: __(
 						'Bank account statement (last 3–6 months)',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'bank_statement',
 					edit: true,
@@ -34,7 +34,7 @@ export default {
 					key: 'cancelled_cheque',
 					label: __(
 						'Cancelled cheque (with account holder name)',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'cancelled_cheque',
 					edit: true,
@@ -49,7 +49,7 @@ export default {
 					key: 'bank_verification_letter',
 					label: __(
 						'Account verification letter from bank',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'bank_verification_letter',
 					edit: true,
@@ -58,7 +58,7 @@ export default {
 					key: 'void_cheque',
 					label: __(
 						'Void cheque / direct deposit form',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					edit: true,
 					value: 'void_cheque',
@@ -72,7 +72,7 @@ export default {
 			label: __('Tax identification documents', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Documents required for tax verification of the business.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			proSetting: true,
 
@@ -116,7 +116,7 @@ export default {
 			label: __('Business registration', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Documents required to verify business registration.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			proSetting: true,
 
@@ -131,7 +131,7 @@ export default {
 					key: 'business_registration',
 					label: __(
 						'Business registration certificate',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					edit: true,
 					value: 'business_registration',
@@ -146,7 +146,7 @@ export default {
 					key: 'moa',
 					label: __(
 						'Memorandum of Association (MOA)',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					edit: true,
 					value: 'moa',
@@ -155,7 +155,7 @@ export default {
 					key: 'partnership_deed',
 					label: __(
 						'Partnership deed / LLP agreement',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					edit: true,
 					value: 'partnership_deed',

@@ -11,7 +11,7 @@ export default {
 	headerTitle: __('License', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Activate MultiVendorX Pro on this site with your license key.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'lock',
 	hideSettingHeader: true,

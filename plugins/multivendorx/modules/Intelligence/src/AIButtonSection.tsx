@@ -429,7 +429,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 					<div className="title">
 						{__(
 							'What product would you like to create?',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 					</div>
 				</div>
@@ -445,7 +445,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 							onKeyPress={handleKeyPress}
 							placeholder={__(
 								'Enter product idea...',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							rows={5}
 						/>

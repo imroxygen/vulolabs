@@ -268,7 +268,7 @@ const CustomerQuestions: React.FC = () => {
 				headerTitle={__('Customer Questions', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Track and respond to customer product questions.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 
@@ -297,7 +297,7 @@ const CustomerQuestions: React.FC = () => {
 						title: __('Answer Question', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Ensure unanswered customer questions are addressed and helpful information is available to buyers.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 					footer={

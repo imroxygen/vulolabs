@@ -100,7 +100,7 @@ const Edit = () => {
 										<span className="screen-reader-text">
 											{__(
 												'Product on sale',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										</span>
 									</div>
@@ -118,7 +118,7 @@ const Edit = () => {
 										<span className="screen-reader-text">
 											{__(
 												'Previous price:',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										</span>
 										<del className="wc-block-components-product-price__regular">
@@ -127,7 +127,7 @@ const Edit = () => {
 										<span className="screen-reader-text">
 											{__(
 												'Discounted price:',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										</span>
 										<ins className="wc-block-components-product-price__value is-discounted">

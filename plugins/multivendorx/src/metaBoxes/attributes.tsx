@@ -1,7 +1,6 @@
 import { addFilter, applyFilters } from '@wordpress/hooks';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
 import {
-	MultiCheckboxInput,
 	SelectInput,
 	TextInput,
 	ButtonInput,
@@ -15,7 +14,6 @@ const Attributes = ({ product, setProduct, productFields }) => {
     const [existingAttributes, setExistingAttributes] = useState([]);
     const [selectedAttribute, setSelectedAttribute] = useState(null);
     const [attribute, setAttribute] = useState([]);
-    const [productAttributes, setProductAttributes] = useState([]);
     const [tempOptions, setTempOptions] = useState<Record<number, string>>({});
 
     useEffect(() => {
@@ -60,10 +58,8 @@ const Attributes = ({ product, setProduct, productFields }) => {
                 isEditing: false,
             }));
             setAttribute(formatted);
-            setProductAttributes(product.attributes);
         } else {
             setAttribute([]);
-            setProductAttributes([]);
         }
     }, [product]);
     const addAttribute = () => {
@@ -165,7 +161,6 @@ const Attributes = ({ product, setProduct, productFields }) => {
             visible: true,
         }));
 
-        setProductAttributes(formattedAttributes);
         setProduct({ ...product, attributes: formattedAttributes });
 
         axios
@@ -190,7 +185,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
             titleIcon="multi-select"
             desc={__(
                 'Define product attributes such as size, color, or material. These attributes can be used to create product variations and help customers choose the right option.',
-                'multivendorx'
+                'dc-woocommerce-multi-vendor'
             )}
         >
             {productFields.includes('attribute') && (

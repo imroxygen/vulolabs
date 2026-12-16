@@ -214,11 +214,11 @@ const PendingStores: React.FC<object> = () => {
 				empty={{
 					heading: __(
 						'No stores waiting for approval',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					description: __(
 						'When registration needs your approval, each new store waits here until you approve or reject it.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					actions: (
 						<>
@@ -238,7 +238,7 @@ const PendingStores: React.FC<object> = () => {
 					),
 					note: __(
 						'A preview with sample stores. New applications show here.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -304,7 +304,7 @@ const PendingStores: React.FC<object> = () => {
 								}
 								placeholder={__(
 									'Enter reason for rejecting this store...',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								rows={4}
 							/>

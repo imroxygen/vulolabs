@@ -11,7 +11,7 @@ export default {
 	headerTitle: __('Withdrawal Methods', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Choose which payment integrations to enable for store payouts.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'rules',
 	submitUrl: 'settings',

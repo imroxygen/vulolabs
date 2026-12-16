@@ -17,6 +17,10 @@ export interface GoogleServicesStatus {
 	ga4_measurement_id: string;
 	adsense_account_id: string;
 	adsense_account_name: string;
+	gtm_account_id: string;
+	gtm_container_id: string;
+	gtm_container_name: string;
+	gtm_public_id: string;
 	connected_at: string;
 }
 

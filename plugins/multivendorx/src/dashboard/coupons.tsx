@@ -118,7 +118,7 @@ const AllCoupon: React.FC = () => {
 		if (!formData.discount_type.trim()) {
 			errors.discount_type = __(
 				'Discount type is required',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			);
 		}
 
@@ -539,7 +539,7 @@ const AllCoupon: React.FC = () => {
 							}
 							placeholder={__(
 								'Enter email...',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							onChange={(emails) =>
 								setFormData({
@@ -816,7 +816,7 @@ const AllCoupon: React.FC = () => {
 				headerTitle={__('Coupons', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Create, view, and manage all your store coupons from one place.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				buttons={[
 					{
@@ -842,7 +842,7 @@ const AllCoupon: React.FC = () => {
 						title: __('Add Coupon', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Set code, discount, and usage limits, then activate.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 					footer={
@@ -898,7 +898,7 @@ const AllCoupon: React.FC = () => {
 							<FormGroupComponent
 								label={__(
 									'Description (optional)',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								htmlFor="title"
 							>

@@ -20,7 +20,7 @@ export default {
 					value: 'hide_store_products',
 					desc: __(
 						'Removes the store and all its products from the marketplace. Customers cannot view the store, access products, or place orders.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -29,7 +29,7 @@ export default {
 					value: 'disable_checkout',
 					desc: __(
 						'Prevents customers from placing new orders from this store while keeping the store and its products visible.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -38,7 +38,7 @@ export default {
 					value: 'DisablePayouts',
 					desc: __(
 						'Suspends payout processing. Earnings will be released once the store successfully clears the review.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 			],

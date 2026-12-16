@@ -39,7 +39,6 @@ interface LocationData {
 const BusinessAddress = () => {
 	const id = multivendorxAppLocalizer?.store_id;
 	const [formData, setFormData] = useState<FormData>({});
-	const [errorMsg, setErrorMsg] = useState<string | null>(null);
 	const [mapConfig, setMapConfig] = useState<{
 		provider: string | null;
 		apiKey: string;
@@ -120,7 +119,12 @@ const BusinessAddress = () => {
 	useEffect(() => {
 		if (!id) {
 			console.error('No store ID found');
-			setErrorMsg('No store ID available');
+			NoticeManager.add({
+				title: 'Error',
+				message: 'No store ID available',
+				type: 'error',
+				position: 'float',
+			});
 			return;
 		}
 
@@ -157,7 +161,12 @@ const BusinessAddress = () => {
 				}
 			} catch (error) {
 				console.error('Error loading store data:', error);
-				setErrorMsg('Failed to load store data');
+				NoticeManager.add({
+					title: 'Error',
+					message: 'Failed to load store data',
+					type: 'error',
+					position: 'float',
+				});
 				// Initialize with empty structure
 				setAddressData({
 					location_lat: '',
@@ -296,7 +305,7 @@ const BusinessAddress = () => {
 				onLocationUpdate={handleLocationUpdate}
 				placeholderSearch={__(
 					'Search for a location...',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				stores={null}
 				mapProvider={mapConfig.provider}

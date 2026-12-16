@@ -101,7 +101,7 @@ const Documentation: React.FC = () => {
 				headerTitle={__('Documentation', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Admin-shared guides and documentation for managing your store can be accessed.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 

@@ -1,7 +1,6 @@
 /* global multivendorxAppLocalizer */
 import { addFilter } from '@wordpress/hooks';
 import { useRef, useState, useEffect } from 'react';
-import { useOutsideClick } from '@zyra/core';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
 import { SelectInput } from '@zyra/inputs';
 import { __ } from '@wordpress/i18n';
@@ -93,7 +92,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 											value: 'visible',
 											label: __(
 												'Shop and search results',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
@@ -101,7 +100,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 											value: 'catalog',
 											label: __(
 												'Shop only',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
@@ -109,7 +108,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 											value: 'search',
 											label: __(
 												'Search results only',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
@@ -164,7 +163,7 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 														value: 'publish',
 														label: __(
 															'Published',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 													},
 												]

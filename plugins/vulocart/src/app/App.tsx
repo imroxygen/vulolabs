@@ -1,4 +1,3 @@
-/* global vulocartLocalizer */
 import { useEffect, useState } from '@wordpress/element';
 import { useLocation } from 'react-router-dom';
 import SearchHeader from '../components/Header/SearchHeader';

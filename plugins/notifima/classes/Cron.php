@@ -22,8 +22,8 @@ class Cron {
      * Constructor.
      */
     public function __construct() {
-        add_filter( 'cron_schedules', array( $this, 'register_custom_schedules' ) );
-        add_action( 'admin_init', array( $this, 'schedule_subscriber_report' ) );
+        add_filter( 'cron_schedules', array( $this, 'notifima_register_custom_cron_schedules' ) );
+        add_action( 'admin_init', array( $this, 'notifima_schedule_subscriber_report_cron' ) );
 		add_action( 'notifima_send_subscriber_report', array( $this, 'notifima_send_subscriber_report' ) );
     }
 
@@ -33,7 +33,7 @@ class Cron {
      * @param array $schedules Available cron schedules.
      * @return array
      */
-    public function register_custom_schedules( $schedules ) {
+    public function notifima_register_custom_cron_schedules( $schedules ) {
 
         $schedules['biweekly'] = array(
             'interval' => 14 * DAY_IN_SECONDS,
@@ -58,7 +58,7 @@ class Cron {
      *
      * @return void
      */
-    public function schedule_subscriber_report() {
+    public function notifima_schedule_subscriber_report_cron() {
 
         $hook      = 'notifima_send_subscriber_report';
         $frequency = Notifima()->setting->get_setting( 'subscriber_report_frequency', 'monthly' );

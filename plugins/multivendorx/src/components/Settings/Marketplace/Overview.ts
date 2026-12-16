@@ -8,7 +8,7 @@ export default {
 	settingTitle: 'Marketplace pages configuration',
 	headerDescription: __(
 		'Configure the essential system pages required for your marketplace - including store registration, store dashboard.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'view-files',
 	groupBySections: true,
@@ -22,7 +22,7 @@ export default {
 			title: __('Marketplace pages', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The pages stores use to sign up and run their store, and the web address of every storefront.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -31,7 +31,7 @@ export default {
 			label: __('Store registration page', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose the page with [marketplace_registration] shortcode, this is where stores sign up.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			size: 30,
 			options: multivendorxAppLocalizer.pages_list,
@@ -42,7 +42,7 @@ export default {
 			label: __('Store dashboard page', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'The page with [marketplace_dashboard] shortcode will act as the store’s control center.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			size: 30,
 			options: multivendorxAppLocalizer.pages_list,
@@ -53,7 +53,7 @@ export default {
 			label: __('Storefront base ', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Set a custom base for your store URL. For example, in the URL: https://yourdomain.com/store/sample-store/, the default word [store] can be replaced with any name you define here.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			size: 8,
 			beforeElement: {
@@ -73,11 +73,11 @@ export default {
 			icon: 'invoice',
 			title: __(
 				'Orders shown to customers',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'Choose whether customers see one combined order, one order per store, or both.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -87,7 +87,7 @@ export default {
 			custom: true,
 			desc: __(
 				'In a multivendor setup, a <b>Main Order</b> is the parent order placed by the customer, while <b>Sub-orders</b> are created for each store.<br/><b>Enabling the Main Order is recommended</b>, as it allows you to send a single email that includes the Main Order and all related Sub-orders. Alternatively, you can send separate emails for the Main Order and each Sub-order.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -95,7 +95,7 @@ export default {
 					label: __('Main Order (Combined)', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Customers receive one combined order and one invoice for their entire purchase.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'cart',
 					value: 'mainorder',
@@ -108,7 +108,7 @@ export default {
 					label: __('Sub-Orders (Per Store)', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Customers receive separate orders and invoices for each store they buy from.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'order',
 					value: 'suborders',
@@ -120,11 +120,11 @@ export default {
 					key: 'main_sub',
 					label: __(
 						'Main + Sub Orders (Combined + Store)',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					desc: __(
 						'Customers receive both a single marketplace order and individual store orders with invoices.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'order-completed',
 					value: 'main_sub',
@@ -141,7 +141,7 @@ export default {
 			title: __('Enable store content styling with TinyMCE','dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Give admins and stores a visual editor for descriptions, announcements and other long text.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -150,7 +150,7 @@ export default {
 			label: __('TinyMCE API key', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Get your <a href= "https://www.tiny.cloud/blog/how-to-get-tinymce-cloud-up-in-less-than-5-minutes/" target= "_blank">TinyMCE API key <i class="adminfont-external"></i></a> and paste it here, to unlock visual editing tools across the marketplace. Admin and stores can easily format text, add links, lists, and other styling to their store descriptions, announcements, knowledge base posts, and product/listing details-no coding needed.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -160,7 +160,7 @@ export default {
 			title: __('Shortcode library', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Every shortcode and block MultiVendorX adds, with what it shows and the arguments it takes.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -181,7 +181,7 @@ export default {
 					name: 'Marketplace registration',
 					desc: __(
 						'Displays the store registration form. Use this to allow new users to sign up as stores.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -190,7 +190,7 @@ export default {
 					name: 'Marketplace dashboard',
 					desc: __(
 						'Displays the store dashboard where stores manage products/listings, orders, earnings, and store settings.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -199,7 +199,7 @@ export default {
 					name: 'Show store lists',
 					desc: __(
 						'Displays a list of all registered stores with ratings. Use this to help customers discover stores.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					arguments: [
 						{
@@ -234,7 +234,7 @@ export default {
 					name: 'Show store listings',
 					desc: __(
 						'Displays all listings added by a store. Use this to create store-specific listing pages.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					arguments: [
 						{
@@ -303,7 +303,7 @@ export default {
 					name: 'Show store coupons',
 					desc: __(
 						'Displays coupons created by a store along with their usage details.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					arguments: [
 						{

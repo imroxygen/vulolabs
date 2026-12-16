@@ -4,6 +4,7 @@ namespace VuloPilot\Settings\Rest;
 use VuloPilot\Settings\GoogleAdSenseClient;
 use VuloPilot\Settings\GoogleAnalyticsClient;
 use VuloPilot\Settings\GoogleServicesConnection;
+use VuloPilot\Settings\GoogleTagManagerClient;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -159,6 +160,43 @@ class GoogleServices extends \WP_REST_Controller {
 				),
 			)
 		);
+
+		// Tag Manager.
+		register_rest_route(
+			VuloPilot()->rest_namespace,
+			'/' . $this->rest_base . '/gtm-accounts',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_gtm_accounts' ),
+					'permission_callback' => array( $this, 'permissions_check' ),
+				),
+			)
+		);
+
+		register_rest_route(
+			VuloPilot()->rest_namespace,
+			'/' . $this->rest_base . '/gtm-containers',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_gtm_containers' ),
+					'permission_callback' => array( $this, 'permissions_check' ),
+				),
+			)
+		);
+
+		register_rest_route(
+			VuloPilot()->rest_namespace,
+			'/' . $this->rest_base . '/select-gtm-container',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'select_gtm_container' ),
+					'permission_callback' => array( $this, 'permissions_check' ),
+				),
+			)
+		);
 	}
 
 	/**
@@ -252,12 +290,14 @@ class GoogleServices extends \WP_REST_Controller {
 		$search_console = $connection->list_search_console_sites();
 		$analytics      = ( new GoogleAnalyticsClient( $connection ) )->list_account_summaries();
 		$adsense        = ( new GoogleAdSenseClient( $connection ) )->list_accounts();
+		$tag_manager    = ( new GoogleTagManagerClient( $connection ) )->list_accounts();
 
 		return rest_ensure_response(
 			array(
 				'search_console' => ! is_wp_error( $search_console ),
 				'analytics'      => ! is_wp_error( $analytics ),
 				'adsense'        => ! is_wp_error( $adsense ),
+				'tag_manager'    => ! is_wp_error( $tag_manager ),
 			)
 		);
 	}
@@ -435,6 +475,104 @@ class GoogleServices extends \WP_REST_Controller {
 
 		$connection = new GoogleServicesConnection();
 		$connection->select_adsense_account( $account['account_id'], $account['display_name'] );
+
+		return rest_ensure_response( $connection->get_status() );
+	}
+
+	/**
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function get_gtm_accounts() {
+		$accounts = ( new GoogleTagManagerClient() )->list_accounts();
+
+		if ( is_wp_error( $accounts ) ) {
+			return $accounts;
+		}
+
+		return rest_ensure_response( $accounts );
+	}
+
+	/**
+	 * @param \WP_REST_Request $request Full request object.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function get_gtm_containers( $request ) {
+		$account_id = sanitize_text_field( (string) $request->get_param( 'account_id' ) );
+
+		if ( '' === $account_id ) {
+			return new \WP_Error( 'vulopilot_gtm_missing_account', __( 'No account given.', 'vulopilot' ), array( 'status' => 400 ) );
+		}
+
+		$gtm_client = new GoogleTagManagerClient();
+		$accounts   = $gtm_client->list_accounts();
+
+		if ( is_wp_error( $accounts ) ) {
+			return $accounts;
+		}
+
+		$account = current( array_filter( $accounts, static fn( $a ) => $a['account_id'] === $account_id ) );
+
+		if ( ! $account ) {
+			return new \WP_Error( 'vulopilot_gtm_unknown_account', __( 'That Tag Manager account isn’t available.', 'vulopilot' ), array( 'status' => 400 ) );
+		}
+
+		$containers = $gtm_client->list_containers( $account['account_path'] );
+
+		if ( is_wp_error( $containers ) ) {
+			return $containers;
+		}
+
+		return rest_ensure_response( $containers );
+	}
+
+	/**
+	 * Validated against a fresh real `list_accounts()`/`list_containers()` pair rather than trusting the posted account/container names as-is.
+	 *
+	 * @param \WP_REST_Request $request Full request object.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function select_gtm_container( $request ) {
+		$account_id   = sanitize_text_field( (string) $request->get_param( 'account_id' ) );
+		$container_id = sanitize_text_field( (string) $request->get_param( 'container_id' ) );
+
+		if ( '' === $account_id || '' === $container_id ) {
+			return new \WP_Error( 'vulopilot_gtm_missing_selection', __( 'Account and container are both required.', 'vulopilot' ), array( 'status' => 400 ) );
+		}
+
+		$gtm_client = new GoogleTagManagerClient();
+		$accounts   = $gtm_client->list_accounts();
+
+		if ( is_wp_error( $accounts ) ) {
+			return $accounts;
+		}
+
+		$account = current( array_filter( $accounts, static fn( $a ) => $a['account_id'] === $account_id ) );
+
+		if ( ! $account ) {
+			return new \WP_Error( 'vulopilot_gtm_unknown_account', __( 'That Tag Manager account isn’t available.', 'vulopilot' ), array( 'status' => 400 ) );
+		}
+
+		$containers = $gtm_client->list_containers( $account['account_path'] );
+
+		if ( is_wp_error( $containers ) ) {
+			return $containers;
+		}
+
+		$container = current( array_filter( $containers, static fn( $c ) => $c['container_id'] === $container_id ) );
+
+		if ( ! $container ) {
+			return new \WP_Error( 'vulopilot_gtm_unknown_container', __( 'That container isn’t available.', 'vulopilot' ), array( 'status' => 400 ) );
+		}
+
+		$connection = new GoogleServicesConnection();
+		$connection->select_gtm_container(
+			array(
+				'account_id'     => $account['account_id'],
+				'container_id'   => $container['container_id'],
+				'container_name' => $container['container_name'],
+				'public_id'      => $container['public_id'],
+			)
+		);
 
 		return rest_ensure_response( $connection->get_status() );
 	}

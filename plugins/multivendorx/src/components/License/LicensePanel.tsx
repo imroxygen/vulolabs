@@ -108,11 +108,11 @@ const LicensePanel: React.FC = () => {
 					form.is_active
 						? __(
 								'Pro features are active on this site. Deactivate to free this activation for another site.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)
 						: __(
 								'Enter the API key from your account to unlock the Pro features on this site.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)
 				}
 			>

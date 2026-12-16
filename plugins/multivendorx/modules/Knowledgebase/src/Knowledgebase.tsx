@@ -356,7 +356,7 @@ export const KnowledgeBase: React.FC = () => {
 						selectedKb
 							? __(
 									'Are you sure you want to delete this knowledge base?',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)
 							: ''
 					}
@@ -375,7 +375,7 @@ export const KnowledgeBase: React.FC = () => {
 				headerTitle={__('Knowledge Base', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Build your knowledge base: add new guides or manage existing ones in one place.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				buttons={[
 					{
@@ -404,7 +404,7 @@ export const KnowledgeBase: React.FC = () => {
 							: __('Add Knowledgebase', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Write and publish a new knowledge base article to help stores navigate their dashboard.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 					footer={
@@ -479,7 +479,7 @@ export const KnowledgeBase: React.FC = () => {
 											value: 'publish',
 											label: __(
 												'Published',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
@@ -487,7 +487,7 @@ export const KnowledgeBase: React.FC = () => {
 											value: 'pending',
 											label: __(
 												'Pending',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
@@ -534,7 +534,7 @@ export const KnowledgeBase: React.FC = () => {
 									{
 										publish: __(
 											'Published',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										pending: __('Pending', 'dc-woocommerce-multi-vendor'),
 										draft: __('Draft', 'dc-woocommerce-multi-vendor'),
@@ -548,7 +548,7 @@ export const KnowledgeBase: React.FC = () => {
 							heading: __('No articles yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Write guides and how-tos for your stores. They read them from their store dashboard.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							actions: (
 								<>
@@ -566,7 +566,7 @@ export const KnowledgeBase: React.FC = () => {
 							),
 							note: __(
 								'A preview with sample articles. Yours show here.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}}
 					>

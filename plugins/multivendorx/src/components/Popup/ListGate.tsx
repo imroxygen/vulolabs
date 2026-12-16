@@ -61,7 +61,7 @@ export function ListGate({
 						/* translators: %s: module name, e.g. "Marketplace Refund". */
 						__(
 							'This list belongs to the %s module, which is switched off. Turn it on under Modules.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 						module.name
 					),
@@ -81,7 +81,7 @@ export function ListGate({
 				}
 				note={__(
 					'A preview with sample data. Your own records show here once the module is on.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				{sample}

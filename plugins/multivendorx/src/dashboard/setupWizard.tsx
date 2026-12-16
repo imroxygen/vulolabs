@@ -61,7 +61,7 @@ const SetupWizard: React.FC = () => {
 					label: __('Store name', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'The name shown on your store page and product listings.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -70,7 +70,7 @@ const SetupWizard: React.FC = () => {
 					label: __('Store description', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Describe your store to help customers understand your business.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -287,7 +287,7 @@ const SetupWizard: React.FC = () => {
 			icon: 'storefront',
 			desc: __(
 				"You're all set with the basics! Use the quick links below to fine-tune your marketplace now — or come back later anytime.",
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			countBtn: true,
 			isWizardMode: true,
@@ -397,7 +397,7 @@ const SetupWizard: React.FC = () => {
 				<div className="des">
 					{__(
 						'Thank you for choosing MultiVendorX! This quick setup wizard will help you configure the basic settings and have your marketplace ready in no time. It’s completely optional and shouldn’t take longer than five minutes.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				</div>
 			</div>

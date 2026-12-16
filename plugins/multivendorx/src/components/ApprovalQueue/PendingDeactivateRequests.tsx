@@ -149,7 +149,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				heading: __('No deactivation requests', 'dc-woocommerce-multi-vendor'),
 				description: __(
 					'When a store asks to close, the request and its reason wait here so you can approve it or follow up.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				actions: (
 					<>
@@ -160,7 +160,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				),
 				note: __(
 					'A preview with sample requests. Real ones show here.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 			}}
 		>

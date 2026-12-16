@@ -8,14 +8,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T14:03:37+00:00\n"
+"POT-Creation-Date: 2026-12-15T11:04:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dc-woocommerce-multi-vendor\n"
 
 #. Plugin Name of the plugin
 #: dc_product_vendor.php
-#: classes/Abilities/Abilities.php:67
+#: classes/Abilities/Abilities.php:69
 #: classes/Integrations/VuloForm/Templates.php:51
 #: classes/Integrations/VuloMail/Templates.php:41
 #: classes/Pattern.php:46
@@ -46,7 +46,7 @@ msgstr ""
 msgid "https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx"
 msgstr ""
 
-#: classes/Abilities/Abilities.php:68
+#: classes/Abilities/Abilities.php:70
 msgid "MultiVendorX marketplace abilities."
 msgstr ""
 
@@ -171,7 +171,6 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#. translators: %s: page title, e.g. "Direct transactions".
 #: classes/Admin.php:178
 #: classes/Admin.php:179
 #: classes/MultiVendorX.php:248
@@ -180,7 +179,6 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#. translators: %s: store name.
 #: classes/Admin.php:317
 #: classes/Admin.php:551
 #: classes/Admin.php:649
@@ -1002,6 +1000,7 @@ msgid "Suborders"
 msgstr ""
 
 #: classes/Order/Admin.php:75
+#: assets/js/index.js:5
 msgid "Deleted store"
 msgstr ""
 
@@ -1113,6 +1112,10 @@ msgstr ""
 msgid "Choose the environment your PayPal payout integration will use."
 msgstr ""
 
+#: classes/Payments/PaypalPayout.php:50
+msgid "Use <strong>Sandbox</strong> to test payouts using PayPal developer test accounts. Switch to <strong>Live</strong> when you are ready to send real payouts to stores from your PayPal business account.<br/><a href=\"https://developer.paypal.com/tools/sandbox/\" class=\"link-item\" target=\"blank\">Create and manage PayPal sandbox accounts <i class=\"adminfont-external\"/></i></a>"
+msgstr ""
+
 #: classes/Payments/PaypalPayout.php:57
 msgid "Sandbox"
 msgstr ""
@@ -1209,6 +1212,12 @@ msgstr ""
 
 #: classes/Payments/StripeConnect.php:134
 msgid "URL Stripe uses to return sellers after OAuth approval. Must match the Stripe app settings."
+msgstr ""
+
+#. translators: %1$s: Stripe OAuth callback URL.
+#: classes/Payments/StripeConnect.php:137
+#, php-format
+msgid "Copy this URL exactly into your Stripe Connect app settings:<br/>%1$s<br/><a href=\"https://docs.stripe.com/connect/oauth-reference\" class=\"link-item\" target=\"_blank\">Stripe OAuth redirect setup <i class=\"adminfont-external\"></i></a>"
 msgstr ""
 
 #. translators: %s is the Stripe connection status
@@ -1380,6 +1389,8 @@ msgstr ""
 #: modules/Elementor/Widgets/StoreTab.php:117
 #: assets/js/block/marketplace-products/index.js:1
 #: assets/js/block/marketplace-products/view.js:1
+#: assets/js/block/marketplace-stores/index.js:1
+#: assets/js/block/marketplace-stores/view.js:1
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/block/store-quick-info/index.js:1
 #: assets/js/block/store-quick-info/view.js:1
@@ -1390,12 +1401,13 @@ msgid "Products"
 msgstr ""
 
 #: classes/RestAPI/Controllers/Dashboard.php:126
+#: assets/js/block/marketplace-coupons/index.js:1
+#: assets/js/block/marketplace-coupons/view.js:1
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Coupons"
 msgstr ""
 
-#. translators: %s: number of orders.
 #: classes/RestAPI/Controllers/Dashboard.php:132
 #: assets/js/block/store-quick-info/index.js:1
 #: assets/js/index.js:1
@@ -1458,7 +1470,6 @@ msgstr ""
 msgid "Resources"
 msgstr ""
 
-#. translators: %s: number of modules.
 #: classes/RestAPI/Controllers/Dashboard.php:222
 #: assets/js/index.js:1
 #: assets/js/index.js:5
@@ -2490,16 +2501,21 @@ msgstr ""
 #: modules/StoreReview/Ajax.php:125
 #: modules/StoreReview/Widgets/StoreRating.php:302
 #: templates/store/store-banner-info.php:144
-#, php-format
+#: assets/js/block/marketplace-stores/index.js:1
+#: assets/js/block/marketplace-stores/view.js:1
+#, php-format,js-format
 msgid "Rated %s out of 5"
 msgstr ""
 
 #: modules/StoreReview/Ajax.php:131
 #: modules/StoreReview/Widgets/StoreRating.php:308
 #: templates/store/store-banner-info.php:149
+#: assets/js/block/marketplace-stores/index.js:1
+#: assets/js/block/marketplace-stores/view.js:1
 #: assets/js/block/store-quick-info/view.js:1
 #: assets/js/block/store-review/index.js:1
 #: modules/StoreReview/assets/js/frontend.js:35
+#: modules/StoreReview/assets/js/frontend.js:37
 msgid "out of 5"
 msgstr ""
 
@@ -2510,6 +2526,7 @@ msgid "%s ago"
 msgstr ""
 
 #: modules/StoreReview/Ajax.php:162
+#: assets/js/block/store-review/view.js:1
 msgid "Review Image"
 msgstr ""
 
@@ -2625,6 +2642,7 @@ msgstr ""
 
 #: modules/StoreReview/Widgets/StoreRating.php:255
 #: assets/js/block/store-banner/index.js:1
+#: assets/js/index.js:5
 msgid "Left"
 msgstr ""
 
@@ -2832,6 +2850,7 @@ msgstr ""
 
 #: templates/store/store-policy.php:28
 #: templates/store/store-single-product-policy-tab.php:39
+#: assets/js/index.js:5
 msgid "Cancellation / Return / Exchange Policy"
 msgstr ""
 
@@ -2920,6 +2939,10 @@ msgid "Contact store"
 msgstr ""
 
 #: assets/js/block/contact-info/index.js:1
+msgid "Do you need more information? Write to us!"
+msgstr ""
+
+#: assets/js/block/contact-info/index.js:1
 msgid "Send Message"
 msgstr ""
 
@@ -2939,6 +2962,16 @@ msgstr ""
 
 #: assets/js/block/follow-store/view.js:1
 msgid "followers"
+msgstr ""
+
+#: assets/js/block/marketplace-coupons/index.js:1
+#: assets/js/block/marketplace-coupons/view.js:1
+msgid "off on all orders"
+msgstr ""
+
+#: assets/js/block/marketplace-coupons/index.js:1
+#: assets/js/block/marketplace-coupons/view.js:1
+msgid "Expires"
 msgstr ""
 
 #: assets/js/block/marketplace-coupons/index.js:1
@@ -3015,6 +3048,12 @@ msgid "Loading products..."
 msgstr ""
 
 #: assets/js/block/marketplace-products/index.js:1
+#: assets/js/block/marketplace-products/view.js:1
+#: assets/js/index.js:1
+msgid "Ready to receive your first order!"
+msgstr ""
+
+#: assets/js/block/marketplace-products/index.js:1
 msgid "Popularity"
 msgstr ""
 
@@ -3036,6 +3075,13 @@ msgstr ""
 
 #: assets/js/block/marketplace-stores/index.js:1
 #: assets/js/block/marketplace-stores/view.js:1
+#: assets/js/block/store-review/index.js:1
+#: modules/StoreReview/assets/js/frontend.js:32
+msgid "Rated"
+msgstr ""
+
+#: assets/js/block/marketplace-stores/index.js:1
+#: assets/js/block/marketplace-stores/view.js:1
 msgid "List"
 msgstr ""
 
@@ -3047,6 +3093,11 @@ msgstr ""
 #: assets/js/block/marketplace-stores/index.js:1
 #: assets/js/block/marketplace-stores/view.js:1
 msgid "Map"
+msgstr ""
+
+#: assets/js/block/marketplace-stores/index.js:1
+#: assets/js/block/marketplace-stores/view.js:1
+msgid "Enter Address"
 msgstr ""
 
 #: assets/js/block/marketplace-stores/index.js:1
@@ -3122,6 +3173,14 @@ msgid "Next"
 msgstr ""
 
 #: assets/js/block/marketplace-stores/index.js:1
+#: assets/js/block/marketplace-stores/view.js:1
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+#: assets/modules/StoreShipping/block/view.js:1
+msgid "Search for a location..."
+msgstr ""
+
+#: assets/js/block/marketplace-stores/index.js:1
 msgid "Stores List"
 msgstr ""
 
@@ -3135,6 +3194,7 @@ msgstr ""
 
 #: assets/js/block/marketplace-stores/index.js:1
 #: assets/js/index.js:1
+#: assets/js/index.js:5
 msgid "Category"
 msgstr ""
 
@@ -3174,6 +3234,10 @@ msgstr ""
 msgid "Exclude Store IDs"
 msgstr ""
 
+#: assets/js/block/marketplace-stores/index.js:1
+msgid "Enter store IDs separated by commas. Example: 1,2,5,10"
+msgstr ""
+
 #: assets/js/block/product-category/index.js:1
 msgid "Electronics"
 msgstr ""
@@ -3197,6 +3261,11 @@ msgstr ""
 #: assets/js/block/product-category/index.js:1
 #: assets/js/block/product-category/view.js:1
 msgid "Product Categories"
+msgstr ""
+
+#: assets/js/block/registration-form/index.js:1
+#: assets/js/block/registration-form/view.js:1
+msgid "Your store could not be registered. Please try again."
 msgstr ""
 
 #: assets/js/block/registration-form/index.js:1
@@ -3228,6 +3297,21 @@ msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
+msgid "Choose what kind of marketplace you are building"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
+msgid "This helps us tailor features for your business."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
+msgid "What kind of marketplace you are building"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
 msgid "General marketplace"
 msgstr ""
 
@@ -3248,12 +3332,21 @@ msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
+msgid "Subscription marketplace"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
 msgid "Service marketplace"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
 msgid "Mixed marketplace"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "What kind of listings stores can create"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
@@ -3288,6 +3381,26 @@ msgstr ""
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
 msgid "Accommodation"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Ready to unlock the full potential of your marketplace? Activate WooCommerce Rental with MultiVendorX Pro and start selling like a pro today!"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Ready to unlock the full potential of your marketplace? Activate WooCommerce Simple Auction with MultiVendorX Pro and start selling like a pro today!"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Ready to unlock the full potential of your marketplace? Activate WooCommerce Subscription with MultiVendorX Pro and start selling like a pro today!"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "How stores sell on your marketplace"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Choose how listings are created and sold by stores."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
@@ -3339,7 +3452,22 @@ msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
+msgid "How marketplace commission is calculated"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
+msgid "Decide how your marketplace earns money."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
 msgid "How commission is calculated"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
+msgid "Choose how marketplace commission is applied."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
@@ -3368,6 +3496,10 @@ msgid "Commission value"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
+msgid "Set global commission rates that apply to each individual item quantity. Commission will be calculated by multiplying the rate with the total number of items across all products in the order."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
 msgid "Fixed"
 msgstr ""
@@ -3379,6 +3511,10 @@ msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
 msgid "When stores earn money"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Choose when store earnings are added to their wallet."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
@@ -3413,8 +3549,39 @@ msgid "Migration."
 msgstr ""
 
 #. translators: %s: Active multivendor plugin name.
+#: assets/js/block/setup-wizard/index.js:1
+#, js-format
+msgid "We found an active multivendor plugin on your site <span class=\"admin-badge purple\">%s</span>"
+msgstr ""
+
 #. translators: 1: Existing multivendor plugin name, 2: Existing multivendor plugin name.
+#: assets/js/block/setup-wizard/index.js:1
+#, js-format
+msgid "We'll copy all your data from <b>%1$s</b> into MultivendorX. Once the import is done, <b>%2$s</b> will be turned off automatically to prevent any conflicts. Make sure you're ready before you begin."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Before you begin - quick checklist"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "<b>Back up your database first — </b> export a full backup before starting. If anything goes wrong, you can restore it."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "<b>Turn off caching plugins —</b> plugins like WP Rocket or W3 Total Cache can interfere with the import. Disable them temporarily."
+msgstr ""
+
 #. translators: %s: Existing multivendor plugin name.
+#: assets/js/block/setup-wizard/index.js:1
+#, js-format
+msgid "<b>Keep %s active for now —</b> it must still be installed and enabled so we can read your existing data."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "<b>Use a stable internet connection —</b> dropping out mid-migration can leave your data in an incomplete state."
+msgstr ""
+
 #: assets/js/block/setup-wizard/index.js:1
 msgid "What gets migrated"
 msgstr ""
@@ -3424,7 +3591,57 @@ msgid "Vendors"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
+msgid "All vendor accounts and profiles"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "All products listed by vendors"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Vendor-specific order history"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:5
+msgid "Store details"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Store name, logo, and settings"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Product commissions"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Per-product commission rates"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Vendor commissions"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "Per-vendor commission rules"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "<b> Orders migrate separately.</b> Marketplace orders are not included in this import — they transfer automatically in the background every 5 minutes. Vendor shipping settings will need to be reconfigured manually, as MultivendorX handles shipping differently."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+msgid "<b>Deleted records can't be recovered. </b>Orders or products that were previously deleted cannot be migrated. Also, <b>do not close or refresh this tab </b> while the migration is running."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
 msgid "Start migration"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
+msgid "Multivendor migration"
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
@@ -3435,7 +3652,18 @@ msgstr ""
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
 #: assets/js/index.js:5
+msgid "You're all set with the basics! Use the quick links below to fine-tune your marketplace now — or come back later anytime."
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
+#: assets/js/index.js:5
 msgid "Setup"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:1
+msgid "Adjust commission rules and payout behavior."
 msgstr ""
 
 #: assets/js/block/setup-wizard/index.js:1
@@ -3446,6 +3674,11 @@ msgstr ""
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:5
 msgid "Welcome to the MultivendorX family!"
+msgstr ""
+
+#: assets/js/block/setup-wizard/index.js:1
+#: assets/js/index.js:5
+msgid "Thank you for choosing MultiVendorX! This quick setup wizard will help you configure the basic settings and have your marketplace ready in no time. It’s completely optional and shouldn’t take longer than five minutes."
 msgstr ""
 
 #: assets/js/block/store-address/index.js:1
@@ -3590,6 +3823,10 @@ msgstr ""
 msgid "Overlay Opacity (%)"
 msgstr ""
 
+#: assets/js/block/store-description/index.js:1
+msgid "Welcome to our store! Explore our collection of products, discover what we offer, and find the right items to meet your needs. We are committed to providing quality products and a smooth shopping experience."
+msgstr ""
+
 #: assets/js/block/store-email/index.js:1
 msgid "store@gmail.com"
 msgstr ""
@@ -3668,7 +3905,7 @@ msgid "Oldest First"
 msgstr ""
 
 #: assets/js/block/store-review/index.js:1
-msgid "Rated"
+msgid "new product Rated 4 out of 5"
 msgstr ""
 
 #: assets/js/block/store-review/index.js:1
@@ -3688,6 +3925,10 @@ msgid "dd"
 msgstr ""
 
 #: assets/js/block/store-review/index.js:1
+msgid "Hat Rated 4 out of 5"
+msgstr ""
+
+#: assets/js/block/store-review/index.js:1
 msgid "Hat"
 msgstr ""
 
@@ -3697,6 +3938,10 @@ msgstr ""
 
 #: assets/js/block/store-review/index.js:1
 msgid "dgdggdd"
+msgstr ""
+
+#: assets/js/block/store-review/index.js:1
+msgid "T-shirt Rated 5 out of 5"
 msgstr ""
 
 #: assets/js/block/store-review/index.js:1
@@ -3711,6 +3956,10 @@ msgstr ""
 msgid "March 10, 2026"
 msgstr ""
 
+#: assets/js/block/store-review/index.js:1
+msgid "Great quality t-shirt, fits perfectly and the material is super comfortable! Highly recommended."
+msgstr ""
+
 #: assets/js/block/store-review/view.js:1
 msgid "Loading reviews…"
 msgstr ""
@@ -3719,6 +3968,23 @@ msgstr ""
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Store Review"
+msgstr ""
+
+#: assets/js/block/store-review/view.js:1
+msgid "Rated "
+msgstr ""
+
+#: assets/js/block/store-review/view.js:1
+msgid " out of 5"
+msgstr ""
+
+#: assets/js/block/store-review/view.js:1
+msgid "Read less"
+msgstr ""
+
+#: assets/js/block/store-review/view.js:1
+#: assets/js/index.js:1
+msgid "Read more"
 msgstr ""
 
 #: assets/js/block/store-social-icons/index.js:1
@@ -3735,6 +4001,10 @@ msgstr ""
 
 #: assets/js/block/store-social-icons/index.js:1
 msgid "Use Theme Colors"
+msgstr ""
+
+#: assets/js/block/store-social-icons/index.js:1
+msgid "Using platform-specific colors"
 msgstr ""
 
 #: assets/js/block/store-social-icons/index.js:1
@@ -3786,6 +4056,18 @@ msgid "Sale"
 msgstr ""
 
 #: assets/js/block/store-tabs/index.js:1
+msgid "Product on sale"
+msgstr ""
+
+#: assets/js/block/store-tabs/index.js:1
+msgid "Previous price:"
+msgstr ""
+
+#: assets/js/block/store-tabs/index.js:1
+msgid "Discounted price:"
+msgstr ""
+
+#: assets/js/block/store-tabs/index.js:1
 msgid "Select options"
 msgstr ""
 
@@ -3796,6 +4078,11 @@ msgstr ""
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "All Stores"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Error"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3833,6 +4120,10 @@ msgid "Edit"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Failed to load announcement for editing"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Recipients"
 msgstr ""
 
@@ -3866,8 +4157,16 @@ msgid "Are you sure"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Are you sure you want to delete this announcement?"
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Cancel"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Central hub for managing marketplace announcements. Review past updates and create new ones to keep stores informed."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3884,6 +4183,10 @@ msgid "Add Announcement"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Publish important news, updates, or alerts that appear directly in store dashboards, ensuring sellers never miss critical information."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Save"
 msgstr ""
@@ -3894,6 +4197,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Content is required"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Please select at least one store"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3910,7 +4217,23 @@ msgid "Status"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Select the status of the announcement."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "No announcements yet"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Send news and updates to every store, or just a few. They read them on their store dashboard."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Add an announcement"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample announcements. Yours show here."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3929,6 +4252,13 @@ msgid "Q:"
 msgstr ""
 
 #. translators: %d: number of votes.
+#: assets/js/index.js:1
+#, js-format
+msgid "%d vote"
+msgid_plural "%d votes"
+msgstr[0] ""
+msgstr[1] ""
+
 #: assets/js/index.js:1
 msgid "A:"
 msgstr ""
@@ -3972,6 +4302,10 @@ msgid "Delete Question"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Are you sure you want to delete Question?"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Customer questions"
 msgstr ""
 
@@ -3980,8 +4314,16 @@ msgid "No customer questions yet"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Shoppers ask about a product from its page. Each question shows here, with the store’s answer once it replies."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "View products"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample questions. Real ones show here."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3989,7 +4331,15 @@ msgid "Answer Question"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Ensure unanswered customer questions are addressed and helpful information is available to buyers."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Save Answer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide whether this Q&A is visible to everyone or only to the store team"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3998,6 +4348,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Product questions in queue"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Waiting for your response"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4023,6 +4377,14 @@ msgid "Description"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "What product would you like to create?"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter product idea..."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Failed to perform bulk action"
 msgstr ""
 
@@ -4039,7 +4401,15 @@ msgid "Delete Knowledge Base"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Are you sure you want to delete this knowledge base?"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Knowledge Base"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Build your knowledge base: add new guides or manage existing ones in one place."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4051,6 +4421,10 @@ msgid "Add Knowledgebase"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Write and publish a new knowledge base article to help stores navigate their dashboard."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Failed to save entry"
 msgstr ""
 
@@ -4059,7 +4433,15 @@ msgid "No articles yet"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Write guides and how-tos for your stores. They read them from their store dashboard."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Add an article"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample articles. Yours show here."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4085,7 +4467,15 @@ msgid "No reported products"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Shoppers can report a listing from its product page. Each report waits here with who sent it and why."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Compliance settings"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample reports. Real ones show here."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4093,7 +4483,23 @@ msgid "Are you sure?"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Are you sure you want to delete this abuse report?"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Flagged"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product reported for assessment"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Flagged products awaiting action"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Review reports and maintain quality."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4129,7 +4535,16 @@ msgid "No refund requests"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Customers ask for a refund from their order page. Each request waits here, with their reason, for you to review."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Refund settings"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "A preview with sample requests. Real ones show here."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4137,7 +4552,23 @@ msgid "Refund Request Details"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Review refund details before taking action."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "View order to release funds"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Additional Information"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Refund attachment"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Attachment"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4154,6 +4585,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Refund tracker"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Monitor refund trends and stay informed on returns."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4206,6 +4641,10 @@ msgid "Delete Review"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Are you sure you want to delete review?"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store reviews"
 msgstr ""
 
@@ -4219,7 +4658,15 @@ msgid "No store reviews yet"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Customers rate a store after they buy from it. Reviews show here, and you can approve or reject each one."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Review settings"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample reviews. Real ones show here."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4228,8 +4675,26 @@ msgid "Reply to Review"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Review customer feedback submitted for this store and approve, reject, or keep it under moderation."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Failed to save reply"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Respond to customer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control if this review appears publicly, stays under moderation, or is excluded from the store page."
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Rejected"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4241,11 +4706,23 @@ msgid "Store reviews at a glance"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Track and manage reviews for all stores."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Sales Report"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Your weekly sales summary from {siteName}"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Hi {storeName},"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Here's how your store performed on {siteName} this week."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4274,6 +4751,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Net earnings"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your payout will be processed within 2–3 business days. Reply to this email if you have any questions."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4323,6 +4804,10 @@ msgid "Required plugins missing"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "This module needs the following plugins to work."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Plugins required"
 msgstr ""
 
@@ -4350,10 +4835,13 @@ msgstr ""
 msgid "The module could not be turned off."
 msgstr ""
 
-#. translators: 1: "MultiVendorX Pro" or "MultiVendorX Free", 2: number of modules.
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Modules"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Turn on only the features your marketplace uses. A module’s settings and pages appear once it is on; turning it off hides them from the admin and from stores."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4400,6 +4888,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Built-in rescheduling and cancellation controls"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Allow sellers to sell subscription-based products, powered by MultiVendorX. You can switch to WooCommerce Subscriptions anytime."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -4839,6 +5331,10 @@ msgid "No shared shipping rules required"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Weight Wise Shipping (using Table Rate Shipping)"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Shipping cost determined by weight, order value, or product quantity."
 msgstr ""
 
@@ -5018,7 +5514,6 @@ msgstr ""
 msgid "SEO-friendly rich results in search listings"
 msgstr ""
 
-#. translators: %s: VuloForm link.
 #: assets/js/index.js:1
 msgid "Search & Discovery"
 msgstr ""
@@ -5472,6 +5967,12 @@ msgstr ""
 #. translators: %s: module name, e.g. "Marketplace Refund".
 #: assets/js/index.js:1
 #, js-format
+msgid "This list belongs to the %s module, which is switched off. Turn it on under Modules."
+msgstr ""
+
+#. translators: %s: module name, e.g. "Marketplace Refund".
+#: assets/js/index.js:1
+#, js-format
 msgid "Turn on %s"
 msgstr ""
 
@@ -5479,10 +5980,19 @@ msgstr ""
 msgid "Open Modules"
 msgstr ""
 
-#. translators: %d: number of features only in Pro.
+#: assets/js/index.js:1
+msgid "A preview with sample data. Your own records show here once the module is on."
+msgstr ""
+
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Pro"
+msgstr ""
+
+#. translators: %s: page title, e.g. "Direct transactions".
+#: assets/js/index.js:1
+#, js-format
+msgid "%s comes with MultiVendorX Pro"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5490,7 +6000,15 @@ msgid "See pricing"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "A preview with sample data. Your own records show here once it is on."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Membership Rewards & Commission"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Charge your sellers a monthly or yearly membership fee to sell on your marketplace - predictable revenue every month."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5498,7 +6016,15 @@ msgid "Verified Stores Only"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Screen stores with document verification and approval - build a trusted marketplace from day one."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Diversified Marketplace"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid " Enable bookings, subscriptions, and auctions to boost sales and engagement."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5506,7 +6032,15 @@ msgid "Vacation Mode for Stores"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Stores can pause their stores temporarily with automatic buyer notifications - no missed messages."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Never Run Out of Stock"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid " Real-time inventory tracking with automatic low-stock alerts keeps sellers prepared and buyers happy."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5514,7 +6048,43 @@ msgid "Autopilot Notifications"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Automatic emails and alerts for every order, refund, and payout - everyone stays in the loop."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Empower stores to manage their team with role-based access and permissions."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Let stores set their operating hours for better customer expectations."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enable bulk pricing and wholesale options to attract B2B buyers."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Split payments automatically to stores via PayPal - seamless payouts."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Instant vendor payouts with Stripe Connect - fast and secure."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Manage complex commission structures with advanced calculation rules."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Create multi-location marketplace networks with centralized control."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Invoice & Packing Slip"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Professional invoices and packing slips for every order - build trust and credibility."
 msgstr ""
 
 #. translators: %s: Plugin name.
@@ -5525,10 +6095,20 @@ msgstr ""
 
 #. translators: %s: Plugin name.
 #: assets/js/index.js:1
+#, js-format
+msgid "This feature requires the \"%s\" plugin to be active."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Activate Plugin"
 msgstr ""
 
 #. translators: %s: Module name.
+#: assets/js/index.js:1
+#, js-format
+msgid "This feature is currently unavailable. To activate it, please enable the %s"
+msgstr ""
+
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Enable Now"
@@ -5538,7 +6118,20 @@ msgstr ""
 msgid "MultiVendorX Pro"
 msgstr ""
 
+#: assets/js/index.js:1
+msgid "Upgrade every marketplace needs"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Recurring revenue for you, more ways for stores to sell, and operations that run themselves."
+msgstr ""
+
 #. translators: %s: feature name, e.g. "Direct transactions".
+#: assets/js/index.js:1
+#, js-format
+msgid "%s is included"
+msgstr ""
+
 #: assets/js/index.js:1
 msgid "Everything in Pro"
 msgstr ""
@@ -5549,6 +6142,13 @@ msgstr ""
 
 #. translators: %s: number of sites.
 #: assets/js/index.js:1
+#, js-format
+msgid "%s site"
+msgid_plural "%s sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
 msgid "license"
 msgstr ""
 
@@ -5557,7 +6157,35 @@ msgid "Default"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Commission share from the seller’s product/listing"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide how your marketplace takes commission from sales."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Marketplace commission"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "How much the marketplace keeps from each sale, and how it is worked out."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "You are currently using the older vendor-specific commission system from previous versions of MultiVendorX. Because of that, the <b>Marketplace commission</b> and <b>Commission value</b> fields shown below will continue to work as vendor-specific until you update or modify this settings page.<br><br>Once you make any change, your marketplace will automatically switch to the new <b>Marketplace commission</b> model. From that point onward, all commissions will be calculated using the updated system, and this notice will no longer appear."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide how the system should calculate the marketplace commission."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Store order based - Calculated on the full order amount of each store. Example: A customer buys from 3 stores → commission applies separately to each store’s order.</li><li>Per item based - Applied to each product/listing in the order. Example: An order with 5 items → commission applies 5 times, once per item.</li></ul>"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set your default commission rate that will apply to all orders. You can choose between a fixed amount ($) or a percentage (%) of the order value. Additionally, you can create advanced commission rules below to automatically adjust rates based on specific conditions like product/listing price, quantity, or total order value."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5571,6 +6199,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Product/listing price"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product/listing quantity"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5594,7 +6226,27 @@ msgid "+"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set global commission rates that apply to each individual item quantity. Commission will be calculated by multiplying the rate with the total number of items across all products/listing in the order."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Shipping & tax distribution in store earnings"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose which order components are factored into commission calculations."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Tax distribution options"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Configure how taxes are treated in commission calculations."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example setup:</strong><br> Product price = $1,000<br> Tax rate = 10% → $100<br> Marketplace commission rate = 10%<ul> <li><strong>Marketplace share</strong><br> Customer pays = $1,100 ($1,000 + $100 tax)<br> Marketplace commission = 10% of $1,000 = $100<br> Marketplace receives tax = $100<br> Marketplace total earning = $200 (commission + tax)<br> Store payout = $900 (tax not included)</li> <li><strong>Store share</strong><br> Customer pays = $1,100 ($1,000 + $100 tax)<br> Marketplace commission = 10% of $1,000 = $100<br> Store earnings before tax = $900<br> Tax added to store earnings = $100<br> Final store payout = $1,000<br> Marketplace earning = $100 (commission only)</li> <li><strong>Commission based tax</strong><br> Customer pays = $1,100 ($1,000 + $100 tax)<br> Marketplace commission = 10% of $1,000 = $100<br> Tax on marketplace commission = $10<br> Tax on store earnings = $90<br> Marketplace total earning = $110 (commission + tax share)<br> Store payout = $990 (earnings + tax share)</li> </ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5614,11 +6266,27 @@ msgid "Charge tax on shipping cost"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Shipping charges will be treated as taxable items during checkout. Otherwise shipping costs will be tax-free."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Fees deducted from store earnings"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Determine which fees to deduct from the store earning."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Marketplace fees"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set a marketplace fee as a fixed, percentage, or combined rate calculated on the product/listing price. Choose whether the fee is paid by the customer at checkout or deducted from the store’s commission."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example setup:</strong><br>Total product/listing price = $100<br>Marketplace commission = $2 + 10%<br>Platform fee = 5%<br><em>(Platform fee is calculated on the total product/listing price)</em><br><ul><li><strong>Option 1 – Added to the customer’s order total:</strong><br>Platform fee = 5% of $100 = $5<br>Customer pays = $100 + $5 = $105<br>Store receives = $100 − $12 = $88</li><li><strong>Option 2 – Deducted from the store’s commission:</strong><br>Customer pays = $100<br>Marketplace commission = $2 + 10% of $100 = $12<br>Platform fee = 5% of $100 = $5<br>Store receives = $100 − (12 + 5) = $83</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5634,6 +6302,10 @@ msgid "Facilitator fees"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set facilitator fees as a fixed amount, a percentage, or both. These fees are calculated only on the product/listing price and then deducted from the store’s earnings."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "fixed"
 msgstr ""
 
@@ -5642,11 +6314,27 @@ msgid "Gateway fees"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set up gateway fees to recover the transaction costs charged by your payment provider. These fees are deducted from the store’s commission so your earnings remain unaffected."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Use this setting</strong> to manage transaction fees for different payment methods. You can set a default fee or define specific fees for each payment mode, such as bank transfer or cash on delivery.<br><strong>Example setup:</strong><br> Total order price = $100<br> Marketplace commission rate = 20%<br> Gateway fees = $10 + 5% <ul> <li>Customer pays = $100</li> <li>Marketplace commission = 20% of $100 = $20</li> <li>Gateway fees = $10 + 5% of $100 = $15</li> <li>Total marketplace earning = $20 + $15 = $35</li> <li>Store receives = $100 - $35 = $65</li> </ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Coupons & Discounts"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Manage how discounts and coupons affect commission calculations."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Who will bear the coupon cost"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example setup:</strong><br>product/listing price = $100<br>Coupon applied = 20% / $20 (Fixed)<br>Marketplace commission rate = 20%<ul><li>Stores - Marketplace passes coupon cost to the store.<br>Customer pays = $100<br>Marketplace commission = 20% of $100 = $20<br>Store payout before coupon = $80<br>Coupon amount deducted from store = $20<br>Final store payout = $60<br>Marketplace final earning = $20 (commission only, store bears coupon)</li><li>Admin - Marketplace absorbs full coupon cost.<br>Customer pays = $80 (after coupon)<br>Marketplace commission = 20% of $100 = $20<br>Store payout = $60 (Customer payment − commission)<br>Coupon absorbed by marketplace = $20<br>Marketplace final earning = $0 (commission − absorbed coupon)</li><li>His His Whose Whose - Coupon cost split between marketplace and store according to commission rate.<br>Customer pays = $80 (after coupon)<br>Marketplace commission = 20% of $100 = $20<br>Store payout before coupon = $80<br>Store share of coupon = 80% of $20 = $16<br>Final store payout = $64<br>Marketplace absorbs remaining coupon = $4<br>Marketplace final earning = $16 (commission − absorbed coupon)</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5658,7 +6346,15 @@ msgid "Exclude admin created coupons"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "<ul><li>Enabled - admin-created coupons will not reduce store commission.</li><li>Disabled - store commission adjusts according to the ‘Who will bear the coupon cost’ setting.</li></ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Invoices"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose at which order stages invoices should be generated automatically."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5666,11 +6362,35 @@ msgid "Payouts"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Tailor your marketplace commission plan to fit your revenue sharing preferences."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Payout Schedule"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "When store earnings become payable, and how often they are paid out."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "From MultiVendorX 5.0.0, Wallet Support has been introduced. <b> Workflow: Customer makes a purchase ➝ Commission is credited to the store wallet ➝ Payout is released from the wallet based on the configured payout frequency.</b>"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Eligible order statuses for store earning payout"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select the order statuses after which earning will be added to the store wallet."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Clearance period"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set a clearance period to ensure transaction stability before releasing earnings. During this time, completed order payments remain in a pending balance to cover potential refunds, cancellations, or disputes. Once the clearance period ends, the pending funds automatically move to the store’s available wallet balance."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5682,11 +6402,27 @@ msgid "Minimum payout threshold"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set the minimum balance a store must reach in their wallet before receiving payouts."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Minimum wallet reserve"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Always keep a fixed balance in the store’s wallet as a reserve. This amount cannot be withdrawn."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Automatic payout frequency"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define how and when store earnings are automatically released from their wallet."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>If Manual is selected, stores must request payouts from their dashboard. The admin can also manually release payouts to stores when needed.</li><li>Otherwise, commissions are automatically disbursed to stores based on the chosen schedule.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5727,6 +6463,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Of"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Commissions are automatically sent to stores every 14 days based on your selected schedule. For example, if you choose \"1st week Friday\", payouts will occur on the first Friday of each two-week cycle."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5779,7 +6519,15 @@ msgid "Monthly disbursement"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Date of the month: (defaults to last day if shorter month)<br>Once per month: Set the day of the month and time for store commissions payout."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "day"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select the time of day your monthly payout should occur."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5795,11 +6543,35 @@ msgid "Weekly disbursement"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Once per week: Select the day and time of the week for store commissions payout."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select the day of the week for payouts:"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select the time of day for weekly payouts."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Withdrawal Rules & Limits"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "How stores ask for their money, and what each withdrawal costs."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Withdrawal request approval"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control how withdrawl requests are handled when stores initiate withdrawals manually."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Depending on your chosen approval mode:</strong><br><br><strong>Automatic</strong><br> If the payment method is <em>Stripe Connect</em> or <em>PayPal Payout</em>, the withdrawal is automatically approved and transferred to the store's account as soon as it's requested. For all other payment methods, withdrawals must be processed manually.<br><strong>Example:</strong>A store's $150 commission becomes available after a 7-day clearance period. Once they request a withdrawal, Stripe instantly transfers the amount to their connected account.<br><br><strong>Manual</strong><br>The store submits a withdrawal request, and the admin must manually review and disburse the funds.<br><strong>Example:</strong> The same $150 request appears in the admin dashboard. The admin verifies the transaction and manually releases the payment.<br><br><strong>Block withdrawal</strong><br>Stores cannot request withdrawals themselves. The admin has full control over fund disbursement and must manually initiate payouts when needed."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5811,7 +6583,23 @@ msgid "Free withdrawals and fees"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Define how many withdrawal requests a store can make without incurring additional fees. After the free limit is reached, a small service fee can be applied to each subsequent withdrawal to discourage frequent small payouts."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example:</strong> You set <em>2 free withdrawals</em>.<br> If a store withdraws once or twice, no fee is applied.<br> On the <em>third withdrawal</em>, a processing fee (for example, $2 or 1% of the amount) is deducted before payout."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Stores get"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "free withdrawals. After that, each withdrawal costs fixed"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control refund rules, eligibility stages, and valid claim periods."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5819,7 +6607,15 @@ msgid "Eligible order status for refund"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Customers can only request a refund when their order is in the selected status."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Refund claim period"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set the number of days within which a customer can request a refund."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5831,7 +6627,19 @@ msgid "Enter refund reasons here…"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Add one or more reasons that stores can select when handling refund requests."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Withdrawal Methods"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose which payment integrations to enable for store payouts."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "AI services can be enabled to assist with creating product details and enhancing images automatically. These settings can be configured to control which AI services are used."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5839,7 +6647,19 @@ msgid "AI provider API keys"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Connect the AI services that write and improve content for you and your stores."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Gemini"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Google’s AI can be enabled to assist with product content and image improvements."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<a href=\"https://ai.google.dev/gemini-api/docs/api-key\" target=\"_blank\">Click here to generate your Gemini API key.</a>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5847,7 +6667,23 @@ msgid "OpenAI (for ChatGPT)"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "ChatGPT-powered AI can be enabled for intelligent product content creation."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<a href=\"https://platform.openai.com/api-keys\" target=\"_blank\">Click here to generate your OpenAI API key.</a>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "OpenRouter (Text AI)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "API key used for text-based AI features such as product name and description generation."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<a href=\"https://openrouter.ai/settings/keys\" target=\"_blank\">Generate an OpenRouter API key</a>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5855,7 +6691,19 @@ msgid "Product AI"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "AI can be used to suggest product titles, descriptions, and other details automatically. The AI provider and model can be selected here."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Default AI Provider"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose the primary AI service for product detail suggestions."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Gemini API - Powerful model from Google for general and creative tasks.<li>OpenAI API - Widely used models like GPT-4, requires an OpenAI API key.<li>OpenRouter API - Option to use another third-party generative AI service.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5887,7 +6735,15 @@ msgid "Open Router Model"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose your preferred AI model from OpenRouter."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Image AI"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product images can be enhanced automatically to look professional, improving visual appeal and customer engagement."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5895,7 +6751,19 @@ msgid "Image Enhancement Provider"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose which AI provider to use for image enhancement."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select the AI service that will enhance and improve images across your marketplace."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Gemini Model"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose your preferred AI model for image enhancement from OpenRouter."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5903,7 +6771,19 @@ msgid "License"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Activate MultiVendorX Pro on this site with your license key."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Affiliate"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide whose share will be reduced when paying affiliate commissions. The payout can either be deducted from the admin’s commission or from the store’s earnings."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<b>Note: </b>This setting manages how affiliate payments are handled for each store. To adjust commission rules, payout methods, or other affiliate details, please visit the <b><a href=\"#&tab=settings&subtab=affiliate\">Affiliate Plugin Settings</a></b> section."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5911,7 +6791,19 @@ msgid "Who pays affiliate commissions"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Select who is responsible for paying affiliate referral commissions:<strong> <br> Example setup:</strong><br>Total product/listing price = $1,000<br>Marketplace commission = 20%<br>Affiliate commission = $50 + 5%<br><em>(Affiliate commission is calculated on the total product price)</em><ul><li><strong>Option 1 – Admin pays affiliate:</strong><br>Marketplace commission = (20% of $1,000) - 100 = $100<br>Affiliate commission = $50 + 5% of $1,000 = $100<br>Store receives = $1,000 − $200 = $800<br><em>(Affiliate cost is covered by the marketplace)</em></li><li><strong>Option 2 – Store pays affiliate:</strong><br>Marketplace commission = 20% of $1,000 = $200<br>Affiliate commission = $50 + 5% of $1,000 = $100<br>Store receives = $1,000 − ($200 + $100) = $700</li>"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Facilitators are users who assist stores and earn a commission or fee for their role. You can define a global facilitator, assign store-specific facilitators, and configure payment rules for each."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Facilitators"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Assign a user as a facilitator who will receive the facilitator fee."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5919,7 +6811,15 @@ msgid "Facilitator permissions"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Define what financial and commission-related capabilities are available to facilitators."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "View wallet"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Allow facilitators to access and view wallet earnings."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5927,7 +6827,15 @@ msgid "View transactions"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Allow facilitators to view all wallet transaction records."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Request withdrawals"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Allow facilitators to submit withdrawal requests from wallet balance."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5935,7 +6843,15 @@ msgid "Payout Settings"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set up and manage live chat options for customer interaction."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Chat button position"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose where the chat button will appear on product/listing pages."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5952,6 +6868,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Chat platform integration"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select the chat provider you want to connect with your store. For step-by-step setup instructions, please check our documentation."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5975,7 +6895,15 @@ msgid "TalkJS App ID"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Enter your TalkJS App ID. Go to the <a href=\"https://talkjs.com/dashboard\" target=\"_blank\">TalkJS dashboard</a> → select your project → copy the App ID."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "TalkJS App Secret"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter the App Secret for the selected TalkJS project. Copy it from the project settings in your <a href=\"https://talkjs.com/dashboard\" target=\"_blank\">TalkJS dashboard.</a>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5984,11 +6912,27 @@ msgid "Min/Max"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set purchase limits for individual products to prevent bulk buying or ensure minimum order quantities."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product Purchase Limits"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "The smallest and largest quantity or amount a customer can buy of a product/listing."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Purchase quantity limits"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set purchase limits for individual products/listing to prevent bulk buying or ensure minimum order quantities."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example:</strong> You set <em>Min = 1</em> and <em>Max = 5</em> for a T-shirt.<br> If a customer tries to buy 6 units, it will be blocked.<br> However, buying 3 units is allowed."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6006,7 +6950,19 @@ msgid "Product/listing purchase amount"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Control how much a customer can spend on an individual product/listing by defining minimum and maximum purchase values."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example:</strong> You set <em>Min = $20</em> and <em>Max = $100</em> for a Backpack.<br> If a customer tries to buy 1 backpack priced at $10, the purchase is blocked.<br> However, buying 2 backpacks at $30 each (total $60) is allowed."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Order Purchase Limits"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set limits on the total quantity or total value of an order to control bulk purchases or enforce minimum order requirements."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6014,7 +6970,27 @@ msgid "Total Items"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set the minimum and maximum number of items a customer can include in their cart."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example:</strong> You set <em>Min = 2</em> and <em>Max = 5</em> items for the cart.<br> If a customer tries to place an order with <em>1 item</em>, the purchase is blocked.<br> Adding <em>2 to 5 items</em> to the cart is allowed."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Order Value"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set the minimum and maximum total spend allowed for an order."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Example:</strong> You set the <em>minimum order value to $50</em> and the <em>maximum order value to $500</em>.<br> If a customer tries to checkout with an order total of $30, the checkout will be blocked.<br> However, checkout with an order total of $120 is allowed."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connect your store with Printful to automate product sync, order fulfillment, and inventory updates."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6066,7 +7042,27 @@ msgid "Only requests originating from these domains will be accepted during the 
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Let stores promote their top products or unique offerings in site-wide placements."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store promotion limit"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define how many products a store can promote for free and the cost for additional paid promotions."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Each store can promote up to"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "products for free, and can promote up to"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "additional products by paying"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6078,7 +7074,39 @@ msgid "Promotion duration"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set the maximum number of days a product can be promoted."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Promoted products can stay visible for up to"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Advanced advertising settings"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Manage how promoted products appear. Control featured status, catalog placement, subscription inclusion, and out-of-stock visibility for advertised items."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Mark advertised products as featured"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Automatically mark advertised products as featured. They will be removed from the featured list once advertising expires."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Hide promoted products when out of stock"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Hide advertised products that are out of stock. Note: if WooCommerce’s out-of-stock visibility setting is enabled, products will be hidden regardless of this setting."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Configure rules for wholesale buyers and pricing."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6086,7 +7114,23 @@ msgid "Wholesale buyer verification"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Decide how wholesale buyers are approved before they can access bulk pricing."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Automatic - Any user registering as a wholesale buyer is instantly approved without admin review.</li><li>Manual - Admin must review and approve each wholesale buyer request before access is granted.</li></ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Who can see wholesale prices"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose which users can see wholesale pricing in store catalogs."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>All registered users - Every logged-in customer can see wholesale prices, regardless of approval status.</li><li>Approved wholesale buyers only - Only users approved as wholesale buyers can see wholesale prices.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6099,6 +7143,14 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "How wholesale prices are shown"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control whether wholesale prices are shown alongside retail prices or separately."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Along with retail prices - Display both retail and wholesale prices side by side, so buyers can compare.</li><li>Wholesale price only - Replace retail pricing with wholesale pricing for eligible buyers.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6115,7 +7167,15 @@ msgid "Overview"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Configure the essential system pages required for your marketplace - including store registration, store dashboard."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Marketplace pages"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The pages stores use to sign up and run their store, and the web address of every storefront."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6123,7 +7183,15 @@ msgid "Store registration page"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose the page with [marketplace_registration] shortcode, this is where stores sign up."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store dashboard page"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The page with [marketplace_dashboard] shortcode will act as the store’s control center."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6131,7 +7199,23 @@ msgid "Storefront base "
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set a custom base for your store URL. For example, in the URL: https://yourdomain.com/store/sample-store/, the default word [store] can be replaced with any name you define here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Orders shown to customers"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose whether customers see one combined order, one order per store, or both."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Customer orders"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "In a multivendor setup, a <b>Main Order</b> is the parent order placed by the customer, while <b>Sub-orders</b> are created for each store.<br/><b>Enabling the Main Order is recommended</b>, as it allows you to send a single email that includes the Main Order and all related Sub-orders. Alternatively, you can send separate emails for the Main Order and each Sub-order."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6139,7 +7223,23 @@ msgid "Main Order (Combined)"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Customers receive one combined order and one invoice for their entire purchase."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Sub-Orders (Per Store)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Customers receive separate orders and invoices for each store they buy from."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Main + Sub Orders (Combined + Store)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Customers receive both a single marketplace order and individual store orders with invoices."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6147,11 +7247,23 @@ msgid "Enable store content styling with TinyMCE"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Give admins and stores a visual editor for descriptions, announcements and other long text."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "TinyMCE API key"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Get your <a href= \"https://www.tiny.cloud/blog/how-to-get-tinymce-cloud-up-in-less-than-5-minutes/\" target= \"_blank\">TinyMCE API key <i class=\"adminfont-external\"></i></a> and paste it here, to unlock visual editing tools across the marketplace. Admin and stores can easily format text, add links, lists, and other styling to their store descriptions, announcements, knowledge base posts, and product/listing details-no coding needed."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Shortcode library"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Every shortcode and block MultiVendorX adds, with what it shows and the arguments it takes."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6167,11 +7279,39 @@ msgid "Example usage"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Displays the store registration form. Use this to allow new users to sign up as stores."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Displays the store dashboard where stores manage products/listings, orders, earnings, and store settings."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Displays a list of all registered stores with ratings. Use this to help customers discover stores."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Displays all listings added by a store. Use this to create store-specific listing pages."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Displays coupons created by a store along with their usage details."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "What stores can change after approval"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Store details that stay editable once a store is live, and which changes need your approval."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Post-activation edit controls"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control which store information fields can be modified after a store has been activated."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6195,7 +7335,19 @@ msgid "Store Permissions"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Control which features and actions are available to each store role."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Manage how customers rate and review stores on your marketplace."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Verified buyer reviews only"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Accept reviews only from verified buyers who purchased a product/listing."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6203,11 +7355,27 @@ msgid "Rating parameters"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Define the key factors customers will use to evaluate each store."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Give customers a fair way to share feedback! Define what they rate, like product/listing quality, delivery, or service. You’ll start with five default parameters that can be edited or removed, but make sure at least three stay active for balanced, detailed reviews."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "User Capabilities"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Define what each store role can access and manage within the marketplace."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Email Template Customizer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Edit and manage individual email templates used across the marketplace."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6216,6 +7384,14 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Customize email template"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Make this email sound like your marketplace"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This is the stock wording every new vendor and buyer sees. Install VuloMail to drag in your logo, brand colors and own copy, block by block, instead of a generic notification."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6228,6 +7404,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Event Rules"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Help customers discover stores and products near them by enabling location-based search and maps."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6255,6 +7435,10 @@ msgid "SMS Content"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Email Subject"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Email Body"
 msgstr ""
 
@@ -6267,11 +7451,23 @@ msgid "Additional Recipients"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Type email addresses and press Enter to add..."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Events Delivery"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Get notified about important updates by email. Sender identity, SMS gateways, and the admin SMS number are now configured in VuloMail."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Notification recipients"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Where admin notifications are sent."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6283,6 +7479,14 @@ msgid "noreply@yourstore.com"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "The primary email address that will receive system and marketplace notifications. VuloMail has no equivalent setting, so this stays here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "You can add multiple email addresses separated by commas to notify additional recipients."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Compliance Management"
 msgstr ""
 
@@ -6291,7 +7495,23 @@ msgid "Store Compliance"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Control store access based on verification status. Ensure only compliant stores can operate fully on your marketplace."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "What happens when a store is missing documents or breaks the marketplace rules."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "PRO"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Identity verification"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store is verified through official business documents like trade license or permit."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6299,11 +7519,147 @@ msgid "Set Up"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Social verification"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store authenticity is validated using connected social media accounts."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Non-Compliance action"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Restrict Store Access"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Prevents the store from accessing its dashboard until verification is completed."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Hide store and products"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Hides the store from customers until verification is completed."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disable product upload"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Temporarily disables product sales and order fulfillment while the review is in progress."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Terms & Conditions"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Require stores to accept platform terms and conditions before proceeding."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Privacy policy consent"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Ensure stores acknowledge and agree to your platform’s data handling policies."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Seller agreement upload"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Collect signed seller agreements as part of the onboarding process."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Return policy compliance"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Ensure stores follow the marketplace’s standard refund and return guidelines."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Limits specific store features while still allowing basic access."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Notify admin only"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Alerts the admin about the compliance issue without restricting the stores activity."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Tax information"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Require stores to provide valid TIN, VAT, GST, EIN, or other tax identification."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Bank account details"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Collect verified bank details to ensure secure and accurate payouts."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Removes the store and all its products from the marketplace. Customers cannot view the store, access products, or place orders."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disable payouts"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Suspends payout processing. Earnings will be released once the store successfully clears the review."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sends a notification to the admin about the compliance issue without restricting the store’s activity."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product compliance settings."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product Compliance"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Prohibited items check"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Block restricted or banned products to maintain marketplace compliance."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product images & descriptions"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Approve product reviews before publishing to ensure quality and consistency."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product authenticity certificates"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enforce product image and description standards for authenticity and trust."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6319,7 +7675,15 @@ msgid "Legal Compliance"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Stores must submit signed agreements, accept platform terms & conditions, consent to the privacy policy, and set up their refund & return policy. Anti-counterfeit or copyright declarations must be submitted for regulated products."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Seller agreement"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define the agreement outlining seller obligations and responsibilities on your marketplace."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6327,7 +7691,27 @@ msgid "Terms & conditions"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Specify general terms and conditions that govern participation and transactions."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Anti-Counterfeit / copyright declaration"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Declare your store’s compliance with intellectual property and anti-counterfeit laws."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Legal document handling"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control how stores interact with legal document templates. Choose whether stores can only access the pre-defined templates or are allowed to upload their customized versions."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li><strong>Download only</strong> - Stores can view and download compliance documents (like Seller Agreement, Terms & Conditions, Anti-Counterfeit Declaration) as PDF for offline reading. No upload or acknowledgment required.</li><li><strong>Download and re-upload</strong> - Stores can download, sign, and re-upload signed copies as proof of acceptance. This ensures verified consent for all legal and policy agreements.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6343,11 +7727,23 @@ msgid "Privacy Management"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Manage how store details are shared with customers, from branding and contact info to policies and profile visibility."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store Profile Visibility"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Which store details customers can see on store pages and in orders."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store branding"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide which details appear with products and on store pages."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6364,7 +7760,15 @@ msgid "Store contact informations"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose the contact details visible to customers."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Business address"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Make the store’s physical location available."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6372,7 +7776,19 @@ msgid "Phone number"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Provide a direct contact number."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Offer an email for customer queries."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store-wise order display"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control whether customers see orders grouped by vendor in cart, checkout, and confirmation emails."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6380,7 +7796,15 @@ msgid "Group items by store in cart"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Organize cart contents by individual stores for clarity."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store policy override"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Give stores the option to create their own policies instead of using marketplace defaults."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6393,11 +7817,19 @@ msgid "Cancellation / return"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Protect your shoppers by deciding how much of their information stores can access."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Customer Data Privacy"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Customer information access"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose what stores can see about customers."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6409,11 +7841,19 @@ msgid "Order notes"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "All product listings must follow platform content guidelines and avoid prohibited categories. Branded or regulated products must include authenticity certificates. Optional safety certifications may be uploaded for regulated items."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Prohibited product categories"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Add prohibited product category"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define one or more product categories that are not allowed to be listed on your marketplace."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6429,6 +7869,14 @@ msgid "Add a reason for reporting a product"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Define one or more preset reasons that stores can choose from when submitting an abuse report."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<b>Note</b>: Users can report products for various issues. When enabling logged-in user restriction, anonymous reports will be blocked. Abuse reports are reviewed by administrators who can take appropriate action including product removal or store penalties."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Great!"
 msgstr ""
@@ -6439,6 +7887,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Hold listing until reviewed"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Require review for food & health products"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6539,19 +7991,23 @@ msgid "Anyone"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Define one or more preset reasons that stores can choose from when submitting an abuse report."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "<b>Note</b>: Users can report products for various issues. When enabling logged-in user restriction, anonymous reports will be blocked. Abuse reports are reviewed by administrators who can take appropriate action including product removal or store penalties."
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Store Identity"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Seller verification confirms a store identity with address, contact, and social profiles-building trust and boosting buyer confidence."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Verified badge"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Show customers which stores have confirmed who they are."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select a badge from the list above. Once a store is verified, the chosen badge will appear beside its name."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6632,11 +8088,27 @@ msgid "Used for secure API requests without user context.<br/><a href=\"https://
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "<a href=\"https://docs.mapbox.com/help/getting-started/access-tokens/\" target=\"_blank\">Click here to generate access token.</a>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Tax Compliance"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Bank account details"
+msgid "Stores must provide valid bank account details and tax documents (PAN, GST, VAT, TIN) to receive payouts. Payment processor verification may be required. Non-compliant stores may be restricted from payouts."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Documents required to verify vendor bank account details."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Bank account statement (last 3–6 months)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Cancelled cheque (with account holder name)"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6644,7 +8116,19 @@ msgid "Bank passbook copy"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Account verification letter from bank"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Void cheque / direct deposit form"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Tax identification documents"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Documents required for tax verification of the business."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6672,7 +8156,15 @@ msgid "Business registration"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Documents required to verify business registration."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Certificate of incorporation"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Business registration certificate"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6680,7 +8172,19 @@ msgid "Trade license / shop license"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Memorandum of Association (MOA)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Partnership deed / LLP agreement"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product/listing preferences"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide which product/listing types, fields, and features stores can access when creating or managing products/listings in their store."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6688,7 +8192,15 @@ msgid "Product/listing options"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose which product types and editing sections stores can use when creating or updating products."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Allowed product/listing options"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Virtual - Choose this option for products/listing that don’t have a physical form (e.g., services, memberships). <li>Downloadable - Use this option for products/listing that customers can download (e.g., software, eBooks).</li><ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6696,6 +8208,7 @@ msgid "Virtual"
 msgstr ""
 
 #: assets/js/index.js:1
+#: assets/js/index.js:5
 msgid "Downloadable"
 msgstr ""
 
@@ -6708,12 +8221,28 @@ msgid "General information"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Store can add description, and price of the product/listing."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Stock & inventory"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Stores can configure stock management options like SKU, stock levels, and availability."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Related product"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Let stores link related products, upsells, and cross-sells."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Allow stores to add return, refund, or warranty policies to products/listings."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6722,11 +8251,31 @@ msgid "Product tag"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Enable tagging so stores can categorize products/listing for easier search and filtering."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Attribute"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Give stores the option to add product/listing features such as size, color, or material."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control how stores select categories while adding products/listing."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "How stores choose product/listing categories"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product/listing category selection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li><strong>Hierarchical selection</strong> – Stores select categories through a structured parent-to-child hierarchy.</li><li><strong>Free selection</strong> – Stores can select multiple categories freely without following a hierarchy.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6738,6 +8287,10 @@ msgid "Free selection"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Control how SKUs are handled for products/listing."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "SKU generation"
 msgstr ""
 
@@ -6746,7 +8299,15 @@ msgid "SKU management for products/listing"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "<ul><li><strong>Never (let me set them)</strong> – SKUs will not be generated automatically. Stores must manually enter a SKU.</li><li><strong>Using the product/listing slug (name)</strong> – Automatically generate the SKU from the product or listing slug if none is provided.</li><li><strong>Using the product/listing ID</strong> – Automatically generate the SKU using the product or listing ID if none is provided.</li></ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Never (let me set them)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Using the product/listing slug (name)"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6755,6 +8316,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "SKU space handling"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<strong>Space handling options:</strong><ul><li><strong>Keep spaces ( )</strong><br>Spaces in attribute names will remain unchanged in the generated SKU.</li>\t<li><strong>Replace with underscore ( _ )</strong><br>Spaces in attribute names will be replaced with underscores when generating the SKU.</li>\t<li><strong>Replace with dash ( - )</strong><br>Spaces in attribute names will be replaced with dashes when generating the SKU.</li></ul><strong>Example:</strong><br>Attribute: Blue Large<br>\tKeep spaces → Blue Large<br>Underscore → Blue_Large<br>\tDash → Blue-Large"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6770,11 +8335,19 @@ msgid "Replace with dash ( - )"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Products/listings similar in type, category, or stores are displayed as related items to guide customers toward additional purchases."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Related products/listings source"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Recommendation source"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Same store - Show related products/listing only from the current store.</li><li>All stores - Show related products/listings from across the marketplace.</li><li>Do not display - Hide related products/listings completely.</li><ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6790,7 +8363,19 @@ msgid "Do not display"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Run a marketplace stores pay to join and buyers trust"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "MultiVendorX lets stores sell on your site. Pro adds store memberships, verification, bookings, subscriptions and the tools to run them at scale."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Compare Free vs Pro"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your stores, products and settings stay as they are."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6801,9 +8386,17 @@ msgstr ""
 msgid "Pick a plan"
 msgstr ""
 
-#. translators: %s: number of sites.
+#: assets/js/index.js:1
+msgid "Every plan includes every Pro feature. Plans differ only in how many sites you can activate."
+msgstr ""
+
 #: assets/js/index.js:1
 msgid "Buy now"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "(opens in a new tab)"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6815,7 +8408,19 @@ msgid "Download it"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Get the plugin file and your license key from your account."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sign in at multivendorx.com"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Install and activate it"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Upload the file under Plugins → Add New Plugin, then activate it."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6824,6 +8429,18 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Enter your license key"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Come back to this tab: the license form appears here once MultiVendorX Pro is active."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pro features are active on this site. Deactivate to free this activation for another site."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter the API key from your account to unlock the Pro features on this site."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6839,11 +8456,27 @@ msgid "Delivery"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Define the steps orders follow from purchase to completion. Set what customers see in tracking and choose whether orders complete automatically or after customer confirmation."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Delivery progress stages"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Steps customers see as their order moves toward delivery. These stages show up in order tracking so customers know where their package is."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "When orders are marked complete"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Specifies how orders are finalized and transitioned from Delivered to Completed after the package has reached the customer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Auto complete on delivery - completes orders automatically when delivery happens (system-controlled).</li><li>Customer confirm delivery - completes orders only if the customer confirms (buyer-controlled).</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6855,7 +8488,19 @@ msgid "Customer confirm delivery"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose whether stores follow a step-by-step guided process through the category hierarchy or freely select multiple categories & subcategories without restrictions."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Shipping classes available to stores"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose which shipping classes store can assign to their products."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Marketplace Shipping Classes Only - Stores can assign shipping classes created by the marketplace administrator.</li><li>Marketplace & Store Shipping Classes - Stores can assign both marketplace shipping classes and shipping classes created for their own store.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6871,11 +8516,31 @@ msgid "Shipping methods available to stores "
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "See which shipping options your stores can offer to customers. Each method determines how shipping costs are calculated."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control which shipping options stores can use to calculate and manage delivery costs for their products. Enable or disable specific shipping methods to decide how stores define shipping charges across different locations."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Add New Zone"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Create shipping zones in WooCommerce → Shipping using the ‘Add Zone’ button. Assign the shipping method ‘Store shipping’ to let each store set its own shipping costs for that zone."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Create shipping zones in<b> WooCommerce → Shipping using the ‘Add Zone’ button </b>. Assign the shipping method ‘Store shipping’ to let each store set its own shipping costs for that zone."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid " Shipping carriers"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid " Choose which shipping providers stores can use. Only the carriers you enable will be available for sellers to ship their products and add tracking details. This helps keep all shipments through trusted, approved providers."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6915,7 +8580,15 @@ msgid "Developer Tools"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Site errors and events are logged for easy troubleshooting."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Cache & Database Tools"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Clear cached data and reset stored statistics."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6928,6 +8601,10 @@ msgid "Dashbaord transients"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Clear all store dashboards transient cache."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Reset Database"
 msgstr ""
 
@@ -6936,7 +8613,15 @@ msgid "Reset visitors stats table"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Clear all the table data of MultivendorX visitors stats."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Maintenance Tools"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Recreate the MultiVendorX pages and turn on detailed logging."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6948,11 +8633,27 @@ msgid "MultiVendorX page"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "This tool will install all the missing MultiVendorX pages. Pages already defined and set up will not be replaced."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "View system logs related to MultiVendorX to help identify errors, warnings, and debugging information."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Version Control"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Go back to an earlier MultiVendorX version if an update causes trouble."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Rollback version"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose the previous MultiVendorX version you want to switch to.<br>Use this option if you are facing issues after an update and need to restore an earlier version."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6964,11 +8665,23 @@ msgid "Notification Events Handling"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "How long notifications are kept, and which of their fields stores can change."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Notification storage period"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "<ul>MultiVendorX stores system notifications for both admins and stores.<br>By default, notifications are saved for 180 days. Only notifications within this period are retained; older notifications are automatically deleted.<br>You can set a custom retention period, which will override the default."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Notification events rules"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "MultiVendorX includes predefined notification events by default. Additional notification events added via custom code are not listed automatically. Select a synchronization rules below to define how notifications are synced, then click Sync.<ul>                        <li><strong>Restore default</strong> - Clears all existing events and inserts the full default event list.<br></li>                        <li><strong>Overwrite and update</strong> - Allows selective overriding of predefined events:<br> When a field is selected, its value will be replaced with the default value during sync.<br> Fields not selected will remain unchanged.<br> Any newly added events will automatically appear in the event list.<br></li>                    </ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6984,7 +8697,15 @@ msgid "Fields available for override"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Sync the assigned recipients for the notification. Options: Store, Admin."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Additional Emails"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "any additional email addresses added to the notification."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6996,7 +8717,15 @@ msgid "Subject and body of the email."
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Text message content sent via SMS."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "System Content"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Notification message displayed in the system."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7012,6 +8741,14 @@ msgid "What to record"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Basic records usual messages and errors. Advanced also records every marketplace sync and vendor action in detail."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Advanced"
 msgstr ""
 
@@ -7020,15 +8757,23 @@ msgid "Basic"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Follow the step-by-step wizard to import products, stores, and settings effortlessly from other multivendor solutions."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Run Migration Wizard"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Multivendor migration"
+msgid "Seamlessly transfer your store data from your previous multivendor plugin (i.e. Dokan, WCFM and WC Vendor) using this migration tool."
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Setup Widget"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Data from your previous marketplace can be seamlessly transferred using this migration tool."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7040,7 +8785,15 @@ msgid "Run setup wizard"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Launch the step-by-step wizard to configure your marketplace quickly and effortlessly."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "System Status"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Website technical details are displayed to ensure optimal performance and compatibility."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7048,7 +8801,15 @@ msgid "Appearance"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Set a marketplace logo to strengthen brand identity across all connected stores."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Marketplace Branding"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The logo shown across the store dashboard and marketplace emails."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7056,7 +8817,19 @@ msgid "Branding logo"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Upload the logo that will be displayed in all store dashboards to highlight your marketplace’s branding. If not provided, the site name will be used."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store Customizer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control how your store looks and feels. Set the banner style, logo placement, and customize the dashboard color scheme to match your brand identity."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose how the store page displays its banner, logo, and description. </br> <b>Note: </b>Applicable only for non-block themes. For block themes, customize the layout through the Block Editor template settings.</br> <b>Read more: </b> <a class=\"link-item\" href=\"https://multivendorx.com/docs/knowledgebase/configure-store-template-layout-for-block-based-themes/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx\" >Block theme layout guide</a>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7080,7 +8853,23 @@ msgid "Dashboard Menu"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose which menus to show or hide in the store dashboard and arrange their display order."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Help customers discover stores and products/listings near them by enabling location-based search and maps."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Show map on"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide where the store map should appear."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Store listing - Display a map on the page that lists all stores, showing their locations for easier discovery.</li><li>Shop page - Display a map on the store’s shop page showing the store’s location.</li><li>Both - Show the map on both pages for maximum visibility.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7093,6 +8882,14 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Map provider"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose the service that powers your maps and location search."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Google Map - reliable and widely used, requires a Google API key.<li>Mapbox - customizable map provider, may also require an API key.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7116,11 +8913,23 @@ msgid "Google map API key"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "<a href=\"https://developers.google.com/maps/documentation/javascript/get-api-key#get-an-api-key\" target=\"_blank\">Click here to generate key.</a>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Google map ID"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Mapbox access token"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define how customers can control their search radius when looking for nearby stores."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<ul><li>Minimum distance - set the smallest possible radius a customer can select. For example, if set to 1 km, customers cannot search for anything closer than 1 km.<li>Maximum distance - set the largest radius available for search. For example, setting it to 500 km allows customers to expand their search across a wider region.</li><li>Units - decide whether distances are measured in kilometers or miles, depending on your store’s target region.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7160,6 +8969,10 @@ msgid "Invoice preview"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Preview how the invoice layout will appear to customers and stores"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Order Invoice"
 msgstr ""
 
@@ -7172,7 +8985,31 @@ msgid "Customer invoice"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Define when invoices should be automatically created and how they are delivered to customers."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Invoices will be created based on"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Main order"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store sub-order"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Generate invoice when order status becomes"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Order is delivered and customer has received all items."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Payment received and order is being prepared for shipment."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7181,7 +9018,23 @@ msgid "Paid"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Payment has been confirmed."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "On Hold"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Order placed on hold pending verification."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pending Payment"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Order created but awaiting payment (useful for bank transfers, checks)"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7189,11 +9042,43 @@ msgid "Packing slip generator"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "What appears on packing slips"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Include prices on packing slips"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Show item prices on packing slips"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Use store address"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Use store address instead of marketplace address"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store commission invoices"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose how often store receive commission invoices from the marketplace:<ul><li>Per order - Generate a commission invoice for each order.</li><li>Monthly - Generate a single consolidated commission invoice at the end of each month.</li></ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Per order"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Invoices will include these additional notes"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Customize additional text that appears on the invoice document when customers download it."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7205,7 +9090,19 @@ msgid "Terms and conditions"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Invoices will display these tax details"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose which tax details invoices can include. <br> <b> For each field you enable: </b> <br> <ul> <li>Stores can enter their own value for their invoices. </li> <li>You can enter the marketplace value for marketplace invoices. </li> </ul> <b> How the values appear: </b><br>  <ul><li> Main order invoices show the marketplace value entered here. </li> <li> Store order invoices show the value provided by the store.</li> </ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Invoices PDF format"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Configure the layout and numbering format used for all generated invoices."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7218,6 +9115,26 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Legal (8.5 × 14 in)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Portrait (Vertical)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Landscape (Horizontal)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<b>Example results:</b> INV-2026-0001, INV-ORD-0001"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter invoice prefix"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Invoice branding: logo & signature"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7237,7 +9154,15 @@ msgid "Approval process for new stores"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Choose how new stores enter your marketplace, review them manually or allow instant access."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store registration"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "How new store applications are approved."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7245,11 +9170,23 @@ msgid "Approval method"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Decide how you want to approve new stores for your marketplace:<ul><li>Manual approval - Admin reviews each store request and decides whether to approve or reject it before granting access to the marketplace.</li><li>Automatic approval - Stores are instantly approved, gaining dashboard access right away to upload and sell products/listings.</li></ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Setup wizard for stores"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "The guided steps a new store follows to get ready to sell."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Guided setup wizard"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Help stores set up their store quickly with a guided, step-by-step process after registration. If disabled, the setup wizard will not appear."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7270,7 +9207,15 @@ msgid "Store profile"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Store owners must provide: store name, business description, logo upload, basic branding information."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Payment information"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Requires stores to set up, payout methods (Bank account/ PayPal / Stripe etc)."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7278,11 +9223,19 @@ msgid "Shipping setup"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Forces stores to complete: Geographic shipping zones, delivery rates and pricing. "
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "First product/listings"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Identity verification"
+msgid "Mandates that store to upload at least one product/listing, complete product/listing details before going live, ensures the store is not empty when launched."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Requires stores to submit government-issued documents, business address verification, Know Your Customer (KYC) compliance."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7290,7 +9243,15 @@ msgid "Store policies"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Merchants can override refund rules, shipping terms, and general conditions."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Getting started message"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This message appears at the beginning of the setup process to set expectations and encourage completion."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7298,11 +9259,23 @@ msgid "How stores sell products/listings"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Whether stores list their own products/listings, share them, or sell as franchises."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product listing model"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Decide how stores are allowed to sell products/listings in your marketplace:<ul><li><strong>Own listing</strong> - Stores can sell only their own products, following standard marketplace rules.</li><li><strong>Shared listing</strong> - Stores can copy existing products and sell them alongside new products they create.</li><li><strong>Franchise</strong> - Franchise stores can sell only their own products and products created by the admin.</li>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Shared listings display priority"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose which version of co-listed products will be shown as the main listing on the shop page (e.g., top-rated store, min / max priced product)."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7326,6 +9299,10 @@ msgid "More offers display position"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Decide where additional offers by other stores should be displayed on the single product/listings page to make them visible to customers."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid " single page product/listings tabs."
 msgstr ""
 
@@ -7339,6 +9316,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Franchise store assignment method"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define how orders are matched to a franchise store:<ul><li><strong>Nearest store</strong> - Orders are automatically assigned to the closest eligible franchise store based on the customer’s delivery address and the store’s configured \"location restrictions\". Best suited for physical or region-based fulfillment.</li><li><strong>Manual assignment</strong> - The customer picks their preferred franchise store at checkout from the list of active stores. Any cart item not in stock at the selected store is automatically removed with a notice; the whole order is then assigned to that one store. Best suited when customers have a preferred pickup location or an existing relationship with a specific store.</li></ul>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7368,7 +9349,19 @@ msgid "Postal code"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Products available for franchise orders"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Decide what franchise stores can do and how it affects marketplace operations:<ul><li><strong>Store Order Creation</strong> – Franchise stores can create orders manually (phone sales, walk-ins, offline transactions). These orders follow marketplace commission rules.</li><li><strong>Admin Product/listings Access</strong> – Franchise stores can order products/listings from the admin catalog for resale or restocking. </li></ul>"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store products/listings only"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store and admin products/listings"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7376,7 +9369,15 @@ msgid "Store price override"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Controls whether a franchise store is allowed to set its own Regular/Sale Price for admin-catalog products (a store's own products always keep managing price the normal way). When enabled, the customer always sees and pays the assigned store's price if that store has set one, otherwise the admin price. When disabled, every store uses the admin price - any price a store had previously set is kept on file but ignored, and reappears if this is turned back on later."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Allow quantity splitting"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "When no single store has enough stock for a line item, split its quantity across multiple stores rather than treating it as unfulfillable."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7384,7 +9385,19 @@ msgid "Default low stock threshold"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Marketplace-wide fallback applied to a newly tracked product before its store sets its own default under Inventory Settings."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Default out of stock threshold"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define and publish the rules and guidelines that apply to your marketplace."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Policies created by the admin are displayed by default. Stores can edit and override their own policies."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7393,8 +9406,16 @@ msgid "Store policy"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Admin-created shipping policies are displayed by default. Stores can modify them as needed."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Shipping policy"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Admin creates refund policies. Stores can adjust them for their store."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7403,7 +9424,24 @@ msgid "Refund policy"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Default cancellation, return, or exchange policies set by the admin are displayed. Stores can override them."
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Cancellation / return / exchange policy"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Registration"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Preview the store registration form and edit it in VuloForm."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Only store owners can apply for store registration. Applicants must log in or create an account before proceeding. So, Make sure WooCommerce’s Account & Privacy settings are configured to allow user registration."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7411,11 +9449,19 @@ msgid "Registration form"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Install VuloForm for free"
+msgid "Store name and store email are collected by default."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Enable VuloForm"
+msgid "MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set the bar for new stores"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store name and email are enough to get in the door. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new store is ready to sell from day one."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7423,11 +9469,45 @@ msgid "Activate VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Install VuloForm for free"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The form could not be loaded."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enable VuloForm"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This form is built with VuloForm. Activate the plugin to show it and edit it here."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Edit form"
+msgstr ""
+
+#. translators: %s: VuloForm link.
+#: assets/js/index.js:1
+#, js-format
+msgid "This form is editable in %s. Use Edit form to change its fields and settings. Changes show here after you save the form and reload this page."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enable stores to enhance their product visibility using advanced third-party SEO plugins."
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Third-party SEO tools"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Let stores manage SEO and boost their visibility using advanced plugins."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Stores are enabled to professionally optimize product titles, meta descriptions, keywords, rich snippets, and other SEO features through this advanced, third-party supported SEO integration using Yoast SEO or Rank Math."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7443,6 +9523,10 @@ msgid "Store Status"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Control access and visibility based on store approval status. Configure how pending, denied, under review, suspended, active, and deactivated stores behave within your marketplace."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Activation flow"
 msgstr ""
 
@@ -7452,11 +9536,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "The store is awaiting approval. Sellers can log in to their dashboard but cannot configure settings, add products, or begin selling until approved."
-msgstr ""
-
-#: assets/js/index.js:1
-#: assets/js/index.js:5
-msgid "Rejected"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7508,7 +9587,19 @@ msgid "The store has been permanently deactivated. Stores have read-only access 
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Manage inventory alerts and stock monitoring settings for stores in your marketplace."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "<b>Note: </b>You can configure or customize the notification templates for these alerts from the <b><a class=\"link-item\" href=\"#&tab=settings&subtab=events-delivery\">Notification Settings</a> </b> section."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Low stock alerts"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Notify stores when inventory reaches below"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7532,6 +9623,10 @@ msgid "Configure store permissions"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Control what dashboard sections and tools are available to active stores."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Permanently deactivated"
 msgstr ""
 
@@ -7544,11 +9639,27 @@ msgid "Cannot log in to dashboard"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Cannot access selling privileges"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Cannot view or manage product listings"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Can log in to dashboard"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Cannot modify store settings"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Denied from adding or editing products"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Cannot process or fulfill orders"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7576,6 +9687,10 @@ msgid "Submit new application"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Cannot modify products or settings"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Cannot sell or fulfill orders"
 msgstr ""
 
@@ -7588,15 +9703,11 @@ msgid "What rejected stores can do"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Hide store and products"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Disable checkout"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Disable payouts"
+msgid "Prevents customers from placing new orders from this store while keeping the store and its products visible."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7605,10 +9716,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "What suspended stores can do"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Disable product upload"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7636,12 +9743,19 @@ msgid "Success"
 msgstr ""
 
 #: assets/js/index.js:1
-#: assets/js/index.js:5
-msgid "Error"
+msgid "MCP connection generated successfully."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Could not create a connection credential."
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Revoked"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The MCP connection has been revoked."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7673,7 +9787,31 @@ msgid "Username"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Application Password (copy now — it will not be shown again)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Copy Password"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Copied!"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Generate New MCP Connection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Generate MCP Connection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "You already have an active connection below. Generating a new one does not revoke the old one — revoke credentials you no longer use."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Manage your store’s profile image, banner, and video."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7681,6 +9819,7 @@ msgid "Profile Image"
 msgstr ""
 
 #: assets/js/index.js:1
+#: assets/js/index.js:5
 msgid "Upload Image"
 msgstr ""
 
@@ -7697,7 +9836,15 @@ msgid "Business Address"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Manage your store’s business-address method, pricing rules, and location-based rates."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Contact Information"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Add your store’s contact details so customers can reach you easily through phone, email."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7710,6 +9857,10 @@ msgid "General"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Update your store’s core information - name, slug, description, and buyer message"
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Storefront link"
 msgstr ""
@@ -7719,12 +9870,32 @@ msgid "Connect MCP"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Generate your own credential to connect an MCP client (such as Claude) to your store data."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Please mark this payment method as Primary before connecting it to receive your commission."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Payout"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter your payment information and select the method you’d like to use for receiving store payouts."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Payment Method"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose the payment method you want to use for receiving store payouts."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Define your store’s policies so customers clearly understand your shipping, refund, and return terms."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7736,7 +9907,16 @@ msgid "Deactivation Reason"
 msgstr ""
 
 #: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Manage your store’s shipping method, pricing rules, and location-based rates."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Social Media"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Add your store’s social media links to help buyers connect with you across platforms."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7764,7 +9944,27 @@ msgid "Pinterest"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Your daily snapshot - orders, revenue, commissions, all at a glance. Welcome home!"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set up your store name, payouts, shipping & more - get this right once, and you're sorted!"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Set your store details"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The store name, description, and link are shown to help customers recognize your store."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Every order you earn from lives here - track what's paid, what's pending, all in one place."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Check your available balance and request a payout - your money, whenever you're ready."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7773,11 +9973,23 @@ msgid "Notifications"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "All your important updates land here - tap the bell and stay in the loop!"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Add Your First Product"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "You're all set - let's list your first product and make that first sale happen!"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Transaction Details"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Track your order commissions and watch your earnings grow."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7886,6 +10098,10 @@ msgid "Add Order"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Create a new order manually by adding products, charges, and customer details."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Create Order"
 msgstr ""
 
@@ -7906,7 +10122,19 @@ msgid "Grand Total:"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Select a product"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Add tax"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Apply Tax"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No tax rates set. Contact admin."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7914,7 +10142,19 @@ msgid "Customer details"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Select Customer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Add New Customer"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Guest Customer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Customer ID"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7930,6 +10170,10 @@ msgid "Last name"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Enter email..."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Create"
 msgstr ""
 
@@ -7938,12 +10182,28 @@ msgid "Order note"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Enter order note..."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Add Product"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter your product details - name, price, stock, and image & publish."
 msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "View"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "What kind of product is this?"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose the type that best describes what you are selling."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7975,11 +10235,67 @@ msgid "Organize your product to help customers browse your store"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Product Rejected by Admin"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Admin Note"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "General information - Tell customers what you are selling"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A good name and description help people find your product and feel confident buying it."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product name"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Use names your customers would actually search for."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Short description - One-line summary"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This short texts appears with the product - keep it punchy."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Full description"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "More detail helps customers feel confident buying."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Appeal Rejection Decision"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Explain why you believe this product meets marketplace guidelines. Our team will review your appeal within 48 hours."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Submit Appeal"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your appeal message"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pricing - How much does it cost?"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set your normal price. If you are running a promotion, you can add sale price"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7988,6 +10304,14 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Sale price"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Each variation has its own price — set it in the Variations section below."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pricing for this product type is set further down the page."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8003,11 +10327,20 @@ msgid "Features Image"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Select Featured Image"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product gallery"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Add Gallery Image"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Store saved successfully!"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8088,6 +10421,10 @@ msgid "Download CSV"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Details of commissions earned by your store for every order, including order amount, commission rate and payout status."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Unpaid"
 msgstr ""
@@ -8148,7 +10485,185 @@ msgid "Compliant"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "All product listings must follow platform guidelines. Branded or regulated products require authenticity certificates. Upload the required documents to keep your listings active."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product Images & Descriptions"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "3 of your products are missing descriptions or have low-quality images. Fix them to avoid listing suspension."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product Authenticity Certificates"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Nike Air Max — Authenticity Certificate"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Brand: Nike · Added Mar 12, 2026"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Verified"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Replace"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Missing"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Upload"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Safety Certifications"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Not Uploaded"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Safety / Quality Certification"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "e.g. CE, BIS, ISO, FDA — PDF or image, max 10MB"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Optional"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Recommended for electronics, cosmetics, and baby products to build buyer confidence."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Product Abuse Reporting"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Counterfeit / Fake item"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Incorrect description"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Prohibited category"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Offensive content"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Misleading images"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Multiple reports can result in product removal or account penalties. Ensure all listings comply with platform guidelines."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Payouts Currently On Hold"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your bank account verification is pending. Payouts will be released within 2–3 business days once your bank details and tax documents are verified by our team."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Bank Account Details"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pending Verification"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Cancelled Cheque / Bank Statement"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Must show your name, account number, and IFSC / routing code"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Business Registration"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Business Registration Certificate"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "biz_registration_2024.pdf · Uploaded Mar 9, 2026"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Tax Identification Documents "
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "PAN CardComponent"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "pan_arjun_kumar.pdf · Uploaded Mar 8, 2026"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "GST Registration Certificate"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "gst_cert_2024.pdf · Uploaded Mar 9"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "VAT / TIN / EIN"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Only if applicable in your region"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "5 products have compliance issues. Fix them to keep listings active and avoid restrictions."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Confirms the store is legally registered as a business entity."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Trade License or Permit"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Validates the store is authorised to operate and conduct business legally."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Address Proof of Business Location"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Confirms the stores physical or operational business address."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8161,6 +10676,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Coupon code is required"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Discount type is required"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8247,7 +10766,15 @@ msgid "Select Coupon Type"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Create, view, and manage all your store coupons from one place."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Add Coupon"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set code, discount, and usage limits, then activate."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8259,16 +10786,12 @@ msgid "Coupon code"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Delete Coupon"
+msgid "Description (optional)"
 msgstr ""
 
-#. translators: %d: number of votes.
 #: assets/js/index.js:1
-#, js-format
-msgid "%d vote"
-msgid_plural "%d votes"
-msgstr[0] ""
-msgstr[1] ""
+msgid "Delete Coupon"
+msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:5
@@ -8277,6 +10800,10 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Customer Questions"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Track and respond to customer product questions."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8329,7 +10856,15 @@ msgid "Last 30 days:"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Previous 30 days:"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Sales Overview"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your first sale is just around the corner!"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8340,6 +10875,25 @@ msgstr ""
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Stripe"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Direct to Local Bank (INR)"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "PayPal"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Earnings will appear here once you make a withdrawal."
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "View transaction history"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8355,6 +10909,10 @@ msgid "Best-Selling Products"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Start selling to discover your top products!"
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Commission Overview"
 msgstr ""
@@ -8364,7 +10922,15 @@ msgid "Admin Announcements"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "You're all caught up - check back for updates!"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Pending Refunds"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Refund requests will appear here when submitted."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8373,7 +10939,16 @@ msgid "Top Customers"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Top customers will appear here once you receive orders."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Store Activity"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Activity will show up here as your store grows!"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8381,11 +10956,15 @@ msgid "Latest Reviews"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "No documents found."
+msgid "No reviews yet - they'll show up here once received."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Read more"
+msgid "Admin-shared guides and documentation for managing your store can be accessed."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No documents found."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8427,11 +11006,6 @@ msgid "Tax"
 msgstr ""
 
 #: assets/js/index.js:1
-#: assets/js/index.js:5
-msgid "Error!"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Order #"
 msgstr ""
 
@@ -8441,6 +11015,27 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "No items found."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Commission:"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Total:"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Total Earned:"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Refund Request - Action Required"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Refund Accepted"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8460,7 +11055,48 @@ msgid "Customer's Reason"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Reject Note"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Billing address"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No billing address provided"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Payment method"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Not specified"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Shipping Tracking"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Shipping Providers"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter Tracking Url "
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter Tracking ID"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Update Shipment"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Create Shipment"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8484,11 +11120,15 @@ msgid "Tracking ID:"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "No access to view the order"
+msgid "System Note"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Pending Payment"
+msgid "No order notes found."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No access to view the order"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8501,6 +11141,10 @@ msgid "Download"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "View, track, and manage all your store orders and earnings in one place."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Customer Email"
 msgstr ""
 
@@ -8510,10 +11154,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Send"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Shipping Providers"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8557,6 +11197,11 @@ msgstr ""
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Grand Total"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "Manage your store information and preferences"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8625,6 +11270,10 @@ msgid "All Products"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Products are created, updated, and managed for your store."
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Auto Draft"
 msgstr ""
@@ -8676,6 +11325,10 @@ msgstr ""
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Refund Amount"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Manage and process refund requests from customers."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -8761,7 +11414,35 @@ msgid "Shipping Method"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Local pickup"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Free shipping"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Enter cost"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Set the fee customers need to pay when choosing Local Pickup."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Min Order"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Coupon"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Minimum Order Cost"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Free shipping is applied when the order reaches a minimum amount. Enter that value in the Minimum Order Amount field."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -8781,6 +11462,18 @@ msgid "formula"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid " if you want shipping to change based on the number of items or order value."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Base shipping cost: <b>$10</b> + Heavy item adjustment: <b>$20</b>  Total shipping: <b>$30</b> <br> Leave empty if no additional cost is needed for this shipping class."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Cost of Shipping Class"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Enter class cost"
 msgstr ""
 
@@ -8789,11 +11482,119 @@ msgid "This amount is "
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Store saved successfully!"
+msgid "added to the base shipping cost."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>10 </b> Fixed base shipping cost <br><b> 10 + (2 × [qty]) </b> Base cost + $2 per item <br><b>10 + [fee percent='10'] - </b>  Base cost + 10% of order value <br>  Use <b>[qty]</b> for item count and <b>[fee percent='x']</b> for percentage-based fees. You can also set <b>min_fee or max_fee.</b> <br> If you're unsure, simply enter a <b>fixed amount like 10.</b>"
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Method Type"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Choose your preferred shipping method."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Default Shipping Rules"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Set base rates that apply to all orders"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "This is the shipping cost applied to every order."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "This amount will be added to the Default Shipping Price for each additional product type in the cart."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "This amount will be added to the Default Shipping Price for each additional quantity of the same product."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "If the customer's order total exceeds this amount, shipping becomes free. Leave empty if you do not want to offer free shipping."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "NO Free Shipping"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "This is the fee customers need to pay if they choose Local Pickup as the delivery option."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Country-Specific Rates"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Country-specific rates will be added to the Default Shipping Price. If state/region rates are defined, the final shipping cost will be State Rate + Default Shipping Price."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Distance-wise Shipping Configuration"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Manage your store's shipping rate per delivery distance."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Apply default shipping charge to orders that do not match any configured distance-based shipping range."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Distance Type"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Choose kilometers or miles based on your region so shipping charges are calculated correctly."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Kilometers (km)"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Miles (mi)"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Max Distance"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Set how far you are willing to deliver orders (leave blank to deliver everywhere)."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Set the fee for customers who pick up their order themselves (use 0 for free pickup, or leave blank to turn it off)."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Distance–Cost Rules"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Create custom shipping rates based on distance ranges. <br> For example, charge $5 for 0–10 km, $10 for 11–25 km, and $15 for 26–50 km. These rates replace the default fee so customers pay according to their delivery distance"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Add Rule"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Up to"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No shipping methods are available at the moment."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -8814,6 +11615,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "State / Region Rates"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Add State/Region"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -8853,11 +11658,27 @@ msgid "Verify via Twitter"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "You haven’t enabled any payment methods yet."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to update onboarding status"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Store Profile"
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Set up how your store appears"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "The name shown on your store page and product listings."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Describe your store to help customers understand your business."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -8898,10 +11719,6 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Click to configure"
-msgstr ""
-
-#: assets/js/index.js:5
-msgid "PayPal"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -8969,6 +11786,10 @@ msgid "Add listings to your shop"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Search by an existing listing"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Search by"
 msgstr ""
 
@@ -8982,6 +11803,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "to locate the right listing."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Find and add existing marketplace listings to start selling instantly or"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9005,7 +11830,27 @@ msgid "Store Followers"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "See all your store followers, engage with them, and grow your loyal customer base."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "See all customer reviews and ratings submitted for your store in one centralized list."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "View customer reviews and respond to feedback to build trust with shoppers."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Use these tools if your store dashboard is showing outdated or incorrect information."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Refresh store dashboard data"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Your dashboard stores temporary data (transients) to load faster. If your dashboard shows outdated information or recent changes are not visible, clearing the transients will refresh the data and display the latest updates."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9033,6 +11878,10 @@ msgid "Financial Transactions"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Track your earnings, withdrawals, and current balance at a glance."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Processed"
 msgstr ""
 
@@ -9042,6 +11891,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Method"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Details of this commission including stores, order breakdown, and notes."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9072,6 +11925,10 @@ msgstr ""
 msgid "Activities"
 msgstr ""
 
+#: assets/js/index.js:5
+msgid "Track important marketplace updates and activities, including order alerts, store notifications, and recent actions across the platform."
+msgstr ""
+
 #. translators: 1: Country name, 2: Number of visitors.
 #: assets/js/index.js:5
 #, js-format
@@ -9079,6 +11936,10 @@ msgid "%1$s - %2$d visitor"
 msgid_plural "%1$s - %2$d visitors"
 msgstr[0] ""
 msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "View and keep track of your withdrawals."
+msgstr ""
 
 #: assets/js/index.js:5
 msgid "Ready to withdraw"
@@ -9101,7 +11962,47 @@ msgid "Reserve balance - "
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "reserve balance"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "No reserve set"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Upcoming Balance"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "This amount is being processed and will be released "
+msgstr ""
+
+#: assets/js/index.js:5
+msgid " by the admin."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "automatically every hour."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No pending earning in clearence"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Free Withdrawals"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Then"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "fee"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Request Withdrawal"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9109,11 +12010,31 @@ msgid "Disburse payment"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Release earnings to your stores in a few simple steps - amount, payment processor, and an optional note."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Disburse"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Please configure a valid payment method before requesting a withdrawal."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Withdrawable balance"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Payment Processor"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No payment method saved"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "View and configure your disbursement settings here."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9126,6 +12047,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Commission Value"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Here you can enable or disable marketplace modules."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9153,11 +12078,23 @@ msgid "No stores yet"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Each seller gets a store. They show here once sellers sign up from your registration page, or when you add one yourself."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Add a store"
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Set up registration"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A preview with sample stores. Yours show here once the first one is added."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Special characters are not allowed."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9173,11 +12110,27 @@ msgid "Manage store status"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Whether this store can sell, and what it can do in its dashboard."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Current status"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "What each status allows is set in Settings → Store status."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Manage storefront link"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "The web address of this store’s public page."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Letters, numbers and hyphens. Changing it breaks links shared before."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9189,11 +12142,27 @@ msgid "Contact information"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "How customers and the marketplace reach this store."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Store email(s)"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Every address gets the store’s notifications. The starred one is shown on the storefront."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Country code, then the number."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Communication address"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "The store’s business address, used on invoices and the storefront."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9205,12 +12174,45 @@ msgid "Social links"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Shown on the storefront so customers can follow the store."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to save store settings. Please try again."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Withdrawal methods"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Where this store’s earnings are paid out. The primary method is used first."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No withdrawal methods yet. Add one so the store can be paid."
 msgstr ""
 
 #. translators: %s: link to payment integration settings
 #: assets/js/index.js:5
+#, js-format
+msgid "You haven’t enabled any payment methods yet. Configure payout options <a href=\"%s\">from here</a> to allow stores to receive their earnings."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Store-specific commission"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A rate for this store only, in place of the marketplace’s."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "What the marketplace keeps from each sale. Empty: the "
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "global commission"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9226,7 +12228,27 @@ msgid "Primary owner"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Primary owner cannot be removed."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Transfer"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Additional owners"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Email: "
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Co-owner"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Add additional owner"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9234,7 +12256,43 @@ msgid "Method type"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Choose your preferred payment method."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "0.00"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "This amount will be added to the Default Shipping Price for each additional product type in the cart. Example: If Default Shipping is $5 and this is set to $2, a customer buying Product A and Product B will pay $5 (for Product A) + $2 (for Product B) = $7 total shipping."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "This amount will be added to the Default Shipping Price for each additional quantity of the same product. Example: If Default Shipping is $5 and this is set to $1, a customer buying 3 units of Product A will pay $5 (first unit) + $1 (second unit) + $1 (third unit) = $7 total shipping."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "If the customer's order total exceeds this amount, shipping becomes free. Leave this field empty if you do not want to offer free shipping."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "0"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Distance-Cost Rules"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Please enable or configure shipping methods to continue."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Registration Data"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Store submitted application without filling out registration form."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9250,7 +12308,23 @@ msgid "Store approved successfully!"
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Store details"
+msgid "Store rejected successfully!"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No store details available."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Optional note for approval or rejection"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Reject store permanently"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Approve"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9298,7 +12372,27 @@ msgid "Recent payouts"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "The latest money paid out to this store."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No payouts yet. Each one this store receives shows up here."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Latest products"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "The newest products/listings in this store and their prices."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "sku"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No products/listings yet."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9306,7 +12400,15 @@ msgid "Latest reviews"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "What customers said about this store most recently."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Latest refunds"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Recent refund requests on this store’s orders."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9318,7 +12420,7 @@ msgid "Owner email"
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Payment method"
+msgid "None saved"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9376,6 +12478,14 @@ msgid "%1$s of %2$s"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "All set: customers see a complete store."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A complete store earns more trust from customers."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "(done)"
 msgstr ""
 
@@ -9412,15 +12522,19 @@ msgid "Uploaded"
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Replace"
+msgid "The name, description and images customers see on the storefront."
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Upload"
+msgid "A sentence or two about what the store sells."
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Square, at least 200 × 200 px."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "The wide image across the top of the storefront, e.g. 1500 × 900 px."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9453,6 +12567,13 @@ msgstr[1] ""
 
 #. translators: %s: number of reviews.
 #: assets/js/index.js:5
+#, js-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
 msgid "No reviews yet"
 msgstr ""
 
@@ -9477,16 +12598,57 @@ msgid "Add cover"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Change logo"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Add logo"
 msgstr ""
 
+#: assets/js/index.js:5
+msgid "Owned by"
+msgstr ""
+
 #. translators: %s: the date the store joined, e.g. "Nov 19, 2026".
+#: assets/js/index.js:5
+#, js-format
+msgid "Member since %s"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "View storefront"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "More actions"
+msgstr ""
+
 #: assets/js/index.js:5
 msgid "Manage store deletion"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Choose the appropriate action to take when deleting this store."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Deletion method"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Change store owner"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Assign product to Admin"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Permanently Delete"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Assign new store owner"
 msgstr ""
 
 #. translators: %s: name of another WordPress plugin, e.g. "WooCommerce Bookings".
@@ -9505,6 +12667,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Store sign-up form you can customize"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Approve new stores, products and coupons before they go live"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9528,11 +12694,27 @@ msgid "Compliance checks on stores and listings"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Email and on-site notifications you can customize"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Store membership plans with their own limits and capabilities"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Franchise ordering, with orders assigned to the nearest store"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Products you can sell"
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Simple products, physical or digital"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "One product sold by several stores (shared listing)"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9561,6 +12743,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Gift cards"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Product add-ons, like gift wrap or engraving"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9604,11 +12790,19 @@ msgid "Store location on a map"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Privacy controls to show or hide store details"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Media library for each store"
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Bulk import and export products with CSV"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Stock management, low-stock alerts and waitlists"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9636,11 +12830,47 @@ msgid "Commissions and payouts"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Commission per order or per item, with tiers by price or order value"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Split tax and shipping between marketplace and store"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Store wallets with clearing period, reserve and payout minimum"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Automatic payouts: hourly, daily, weekly or monthly"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Pay stores by bank transfer, PayPal Payouts, Stripe Connect or cash"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Pass payment gateway fees to stores"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Choose who pays for coupons: marketplace or store"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Instant split payments with Stripe Marketplace"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Instant split payments with PayPal Marketplace"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Marketplace fees per order or per store"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Share a commission with a facilitator or agent"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9657,6 +12887,14 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Marketplace refunds"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Delivery stages: processing, shipped, delivered"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Shipping by weight, order value or quantity"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9716,6 +12954,10 @@ msgid "Paid product promotions"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Wholesale prices for selected customer groups"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Affiliate program for stores"
 msgstr ""
 
@@ -9751,6 +12993,14 @@ msgstr ""
 msgid "Not included"
 msgstr ""
 
+#: assets/js/index.js:5
+msgid "Everything in Free, plus memberships, verified stores and new ways to sell"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Keep every store, product and setting you have today. Pro adds store memberships, verification, bookings, subscriptions and more on top."
+msgstr ""
+
 #. translators: %s: lowest Pro license price, e.g. $299.
 #: assets/js/index.js:5
 #, js-format
@@ -9770,10 +13020,29 @@ msgid "Compare feature by feature"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Pro includes every Free feature. Rows marked Pro are what you unlock."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Feature"
 msgstr ""
 
 #. translators: %d: number of features only in Pro.
+#: assets/js/index.js:5
+#, js-format
+msgid "+%d with Pro"
+msgstr ""
+
+#. translators: %d: number of features only in Pro.
+#: assets/js/index.js:5
+#, js-format
+msgid "Unlock all %d Pro features today"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Every plan includes every Pro feature. Plans differ only in how many sites you activate."
+msgstr ""
+
 #: assets/js/index.js:5
 msgid "Critical"
 msgstr ""
@@ -9803,6 +13072,10 @@ msgid "First store signed up"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Sellers sign up from the store registration page, or you add a store yourself. Decide what they fill in under Onboarding."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Set up onboarding"
 msgstr ""
 
@@ -9814,7 +13087,10 @@ msgstr ""
 msgid "A store is selling"
 msgstr ""
 
-#. translators: %s: number of stores.
+#: assets/js/index.js:5
+msgid "A store can list products once it is active. Approve new stores by hand, or let them in automatically."
+msgstr ""
+
 #: assets/js/index.js:5
 msgid "Review stores"
 msgstr ""
@@ -9828,7 +13104,15 @@ msgid "First sale made"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Set what the marketplace keeps from each sale. When a customer buys from a store, the order and its commission show up here."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Set commissions"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "The dashboard figures could not be loaded. Reload the page, or check Settings → Status & Tools."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9837,30 +13121,106 @@ msgstr ""
 
 #. translators: %s: number of stores.
 #: assets/js/index.js:5
+#, js-format
+msgid "%s store is waiting for a payout"
+msgid_plural "%s stores are waiting for a payout"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "They asked to withdraw their earnings. Approve or reject each request so they know where they stand."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Review withdrawals"
 msgstr ""
 
 #. translators: %s: number of refund requests.
 #: assets/js/index.js:5
+#, js-format
+msgid "%s refund request needs a decision"
+msgid_plural "%s refund requests need a decision"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "A customer asked for their money back. Answer quickly to keep their trust in your marketplace."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Review refunds"
 msgstr ""
 
+#. translators: %s: number of stores.
+#: assets/js/index.js:5
+#, js-format
+msgid "%s store is waiting for approval"
+msgid_plural "%s stores are waiting for approval"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "They signed up to sell on your marketplace and can’t list products until you approve them."
+msgstr ""
+
 #. translators: %s: number of products.
+#: assets/js/index.js:5
+#, js-format
+msgid "%s product is waiting for review"
+msgid_plural "%s products are waiting for review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "Stores submitted them for sale. Customers can’t buy them until you publish them."
+msgstr ""
+
 #: assets/js/index.js:5
 msgid "Review products"
 msgstr ""
 
 #. translators: %s: number of coupons.
 #: assets/js/index.js:5
+#, js-format
+msgid "%s store coupon is waiting for review"
+msgid_plural "%s store coupons are waiting for review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "Stores created them for their customers."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Review coupons"
 msgstr ""
 
 #. translators: %s: number of stores.
 #: assets/js/index.js:5
+#, js-format
+msgid "%s store asked to close"
+msgid_plural "%s stores asked to close"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "Read their reasons: some can be kept with a quick conversation."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Review requests"
 msgstr ""
 
 #. translators: 1: percentage drop, 2: number of days.
+#: assets/js/index.js:5
+#, js-format
+msgid "Sales are down %1$s%% on the previous %2$s days"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "See which stores sold less in Reports, and whether their products are still published."
+msgstr ""
+
 #: assets/js/index.js:5
 msgid "Open reports"
 msgstr ""
@@ -9877,6 +13237,13 @@ msgstr ""
 
 #. translators: %s: number of items.
 #: assets/js/index.js:5
+#, js-format
+msgid "%s thing to look at"
+msgid_plural "%s things to look at"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
 msgid "Show fewer"
 msgstr ""
 
@@ -9891,12 +13258,25 @@ msgid "All clear."
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "No store, product or payout is waiting for you."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Get your marketplace selling"
 msgstr ""
 
 #. translators: 1: steps done, 2: total steps.
 #: assets/js/index.js:5
+#, js-format
+msgid "%1$s of %2$s steps done. Each one unlocks the next."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Setup progress"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Read the guide"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9917,7 +13297,28 @@ msgstr ""
 
 #. translators: 1: total sales or number of orders, 2: number of days.
 #: assets/js/index.js:5
+#, js-format
+msgid "%1$s in the last %2$s days"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Chart"
+msgstr ""
+
+#. translators: %s: number of orders.
+#: assets/js/index.js:5
+#, js-format
+msgid "%s order"
+msgid_plural "%s orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:5
+msgid "No orders in this period yet. Each order a store receives shows up here."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No sales in this period yet. Each order a store receives shows up here."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9928,6 +13329,14 @@ msgstr ""
 #: assets/js/index.js:5
 #, js-format
 msgid "By sales, last %s days"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "View store"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Stores that sell in this period are ranked here."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9946,8 +13355,34 @@ msgstr ""
 msgid "What is switched on"
 msgstr ""
 
+#. translators: 1: "MultiVendorX Pro" or "MultiVendorX Free", 2: number of modules.
+#: assets/js/index.js:5
+#, js-format
+msgid "%1$s · %2$s module on"
+msgid_plural "%1$s · %2$s modules on"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of modules.
+#: assets/js/index.js:5
+#, js-format
+msgid "+%s more"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No modules are on yet."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Step-by-step guides to set up and run your marketplace."
+msgstr ""
+
 #: assets/js/index.js:5
 msgid "FAQs"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Quick answers to the questions marketplace owners ask most."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9955,11 +13390,23 @@ msgid "Video tutorials"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Watch setup, store management and payments explained on YouTube."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Setup wizard"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Walk through the main choices again, one screen at a time."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Developer community"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Talk to our team and other builders on Discord."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9975,7 +13422,15 @@ msgid "Check which modules are on"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "A feature and its settings only appear once its module is switched on."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Review store permissions"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A store missing a menu or an action is often a capability its role doesn’t have."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9983,7 +13438,15 @@ msgid "Check the log"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Errors MultiVendorX recorded. Attach them when you contact support."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Support forum"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Ask our team and get an answer in the forum."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9991,7 +13454,15 @@ msgid "Live chat"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Chat with our team for setup and troubleshooting help."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "WordPress.org forum"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Ask in the free plugin’s public support forum."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -9999,15 +13470,31 @@ msgid "Expert consultation"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Book our marketplace specialists for setup advice or a custom feature."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Community"
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "(opens in a new tab)"
+msgid "See how other marketplace owners set things up."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Turn your store into a product catalog with enquiry-based sales."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Back-in-stock alerts and wishlists for WooCommerce."
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Do more with MultiVendorX Pro"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Memberships, verified stores, bookings and subscriptions, in the admin you already use."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10016,6 +13503,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Help & resources"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Learn MultiVendorX, check the usual causes when something is missing, or ask us."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10048,6 +13539,14 @@ msgstr ""
 msgid "Redirecting..."
 msgstr ""
 
+#: assets/js/index.js:5
+msgid "Plugin already installed. Redirecting to activate..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Error!"
+msgstr ""
+
 #. translators: %s: Plugin slug or plugin name.
 #: assets/js/index.js:5
 #, js-format
@@ -10056,6 +13555,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Installing…"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Switch the features your marketplace uses on and off."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10095,7 +13598,19 @@ msgid "times"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "No top coupons found."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No top customers found."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Top Stores"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No top stores found."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10128,6 +13643,22 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Net Sales"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No product sales data found."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Total Sales:"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No reviewed products found."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "No top selling products found."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10175,10 +13706,6 @@ msgid "Account Overview"
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Approve"
-msgstr ""
-
-#: assets/js/index.js:5
 msgid "About"
 msgstr ""
 
@@ -10191,11 +13718,27 @@ msgid "Search stores…"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "No stores waiting for approval"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "When registration needs your approval, each new store waits here until you approve or reject it."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Registration settings"
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "View all stores"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A preview with sample stores. New applications show here."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Enter reason for rejecting this store..."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10207,13 +13750,29 @@ msgid "Search products…"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "No products waiting for review"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "When stores need approval to publish, each product they submit waits here until you publish or reject it."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Store permissions"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A preview with sample products. Submissions show here."
 msgstr ""
 
 #: assets/js/index.js:5
 #: modules/CustomerQueries/assets/js/frontend.js:29
 #: modules/StoreReview/assets/js/frontend.js:167
 msgid "Submitting..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Enter reason for rejecting this product..."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10225,7 +13784,23 @@ msgid "Search coupons…"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "No coupons waiting for review"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "When stores need approval to publish coupons, each one they create waits here until you publish or reject it."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "View coupons"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A preview with sample coupons. Submissions show here."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Enter reason for rejecting this coupon..."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10238,6 +13813,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "No withdrawal requests"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Stores ask to be paid what is in their wallet. Each request waits here until you approve it."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10257,7 +13836,15 @@ msgid "No deactivation requests"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "When a store asks to close, the request and its reason wait here so you can approve it or follow up."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Failed to load notifications"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Nothing to pay out yet. Earnings move here once they clear."
 msgstr ""
 
 #. translators: %s: minimum payout amount, e.g. "$50.00".
@@ -10355,20 +13942,41 @@ msgid "No transactions yet"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "This store’s wallet records each commission it earns and each payout it receives. They show here after its first sale."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "View commissions"
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Payment Processor"
+msgid "A preview with sample transactions. This store’s show here once it sells."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Every store has a wallet: commissions in, payouts out. Its transactions show here once your first store makes a sale."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A preview with sample transactions. Yours show here once stores sell."
 msgstr ""
 
 #. translators: %s: Number of free withdrawals left.
 #: assets/js/index.js:5
-msgid "Total:"
+#, js-format
+msgid "Burning 1 out of %s free withdrawals"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Free withdrawal limit reached"
 msgstr ""
 
 #: assets/js/index.js:5
 msgid "Fee:"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Actual withdrawal:"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10388,6 +13996,10 @@ msgid "Direct transactions"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Track every payment that goes straight to a store through Stripe Connect or PayPal Marketplace, with its order, commission and gateway fee."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Free vs Pro"
 msgstr ""
 
@@ -10404,13 +14016,31 @@ msgid "Reporting period"
 msgstr ""
 
 #. translators: %1$s: number of days (used twice).
+#: assets/js/index.js:5
+#, js-format
+msgid "Last %1$s days, compared with the %1$s days before"
+msgstr ""
+
 #. translators: %s: number of days; "30d" means 30 days.
 #: assets/js/index.js:5
 #, js-format
 msgid "%sd"
 msgstr ""
 
+#: assets/js/index.js:5
+msgid "Here is how your marketplace is selling, and what is waiting for you."
+msgstr ""
+
 #. translators: 1: setup steps done, 2: all setup steps, 3: the next step, e.g. "Approve a store".
+#: assets/js/index.js:5
+#, js-format
+msgid "Welcome to MultiVendorX. %1$s of %2$s setup steps done; next: %3$s."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Welcome to MultiVendorX. See how your marketplace is selling, what is waiting for you, and the next step to take."
+msgstr ""
+
 #. translators: 1: "Good morning" or similar, 2: the admin's first name.
 #: assets/js/index.js:5
 #, js-format
@@ -10422,7 +14052,15 @@ msgid "Read the docs"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Manage marketplace stores with ease. Review, edit, or add new stores anytime."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Add Store"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Create a new store and set it up with essential details."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10431,6 +14069,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "already exists."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Something went wrong while saving the store."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10451,6 +14093,10 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Store slug"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Check Slug"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10478,11 +14124,47 @@ msgid "Marketplace Earning"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Details of commissions earned by each store for every order, including order amount, commission rate, and payout status."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "No commissions yet"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Every order a store fulfils records a commission: the store’s earning and your marketplace’s share. They show here after the first sale."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Set commission rates"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "View stores"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "A preview with sample commissions. Yours show here once stores make sales."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Manage store reviews, support requests, financial transactions, and reported issues."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Looks like customer support isn’t set up yet!"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Turn on a support module to start assisting your customers."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Looks like the compliance module isn’t active yet!"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Enable it to review and manage complaints about stores and products."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10494,11 +14176,43 @@ msgid "Stores waiting for approval"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Approve a store to open it on your marketplace, or reject it with a reason."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "New listings from stores"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Products waiting for review"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Publish a listing to put it on sale, or reject it so the store can fix it."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Discounts stores created"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Coupons waiting for review"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Publish a coupon so shoppers can use it, or reject it before it goes live."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Stores asking to be paid"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Withdrawals waiting for approval"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Approve a request to pay the store from its wallet."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10510,7 +14224,25 @@ msgid "Stores asking to close"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Approve to close the store for good, or reject to keep it open."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Everything stores are waiting on you for: new stores, listings, coupons, payouts and closures."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Error fetching stores:"
+msgstr ""
+
+#. translators: %s: store name.
+#: assets/js/index.js:5
+#, js-format
+msgid "Wallet balance, payouts and statements for %s."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Wallet balance, payouts and statements for each store."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10590,7 +14322,7 @@ msgid "Refunded Orders"
 msgstr ""
 
 #: assets/js/index.js:5
-msgid "Track important marketplace updates and activities, including order alerts, store notifications, and recent actions across the platform."
+msgid "Track sales, earnings, and store performance with real-time marketplace insights."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10610,7 +14342,47 @@ msgid "Import Dummy Data"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "<b>Earn from store memberships:</b> Create paid plans and charge stores to join or access special features on your marketplace."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>Automatic tax invoices:</b> Generate clear invoices for orders, commissions, and payouts so your records stay organized."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>Franchise marketplaces:</b> Let partners operate their own local version of your marketplace under your brand."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>Earn recurring income:</b> Allow stores to sell subscription products and generate regular monthly or yearly revenue."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>Sell services and bookings:</b> Let stores accept bookings for services, appointments, rentals, or experiences."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>Create a rental marketplace:</b> Allow products to be rented for specific dates instead of being purchased permanently."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>Verified stores:</b> Verify store identities using documents and badges to help customers trust your marketplace."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "<b>Vacation mode for stores:</b> Stores can temporarily pause orders during holidays while keeping their products visible."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Modules & Settings"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Get a hands-on feel of your marketplace in minutes."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Get a hands-on feel of your marketplace in minutes. Import demo stores, store owners, products, and commission data to see how everything works together."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10618,7 +14390,99 @@ msgid "Important:"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Delete all demo data before going live so your real marketplace data stays clean and reliable."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Dummy data imported successfully!"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to import dummy data."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Importing store owners..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Store owners imported"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to import store owners"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Creating stores..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Stores created"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to create stores"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Importing products..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Products imported"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to import products"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Creating commissions..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Commissions created"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to create commissions"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Creating orders..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Orders created"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to create orders"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Creating reviews..."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Reviews created"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to create reviews"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Import"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Migrate successfully!"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Failed to migrate."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10631,10 +14495,6 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Add product"
-msgstr ""
-
-#: assets/js/index.js:5
-msgid "View storefront"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10690,6 +14550,10 @@ msgid "Attributes"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Define product attributes such as size, color, or material. These attributes can be used to create product variations and help customers choose the right option."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Add variants Like size or color"
 msgstr ""
 
@@ -10718,6 +14582,10 @@ msgid "Use this file"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "No downloadable files added"
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Add new"
 msgstr ""
 
@@ -10730,11 +14598,23 @@ msgid "Download Expiry"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Track your available quantity and let customers know what's in stock."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Stock management"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Used to identify this product in your inventory."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "GTIN, UPC, EAN, or ISBN"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Enter the product identifier (GTIN, UPC, EAN, or ISBN)."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10755,6 +14635,30 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "Define the minimum and maximum values."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Policies - What should customers know before they buy?"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Being upfront about shipping, returns, and cancellations builds trust and reduces disputes later."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Shipping policy - How will you ship it and how long will it take?"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Refund policy - Can customers return or exchange it?"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Cancellation policy - Can they cancel their order after placing it?"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Where should this product appear in your store?"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10798,7 +14702,55 @@ msgid "Cataloged at"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Related products - Suggest other products from your shop"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Help customers discover more of what you sell - great for increasing your average order size."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Recommend alongside this product"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Shown as \"You might also like\" on the product page."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Offer as an add-on at checkout"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Suggested when a customer adds this item to their cart."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "How will this be delivered?"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Choose how customers receive this product after purchase."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Physical - I pack and post it"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Item is packed and shipped to the customer address."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Customer receives digital file - e.g. a PDF, software etc."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Digital service - Delivered online"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Remote service only. No shipping or downloadable files."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10806,7 +14758,23 @@ msgid "Something else"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Anything that does not fit the above."
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Package dimensions & weight"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Used to calculate accurate shipping rates at checkout."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Weight (kg)"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Shipping classes"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10830,7 +14798,15 @@ msgid "Membership rewards & commission"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Charge stores a monthly or yearly fee to sell on your marketplace: predictable revenue every month."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Verified stores only"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Screen stores with document verification and approval, so buyers trust your marketplace from day one."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10838,7 +14814,15 @@ msgid "Diversified marketplace"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Bookings, subscriptions and auctions alongside simple products."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Vacation mode for stores"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Stores pause for a while and buyers are told automatically."
 msgstr ""
 
 #: assets/js/index.js:5
@@ -10846,7 +14830,15 @@ msgid "Never run out of stock"
 msgstr ""
 
 #: assets/js/index.js:5
+msgid "Inventory tracking with low-stock alerts keeps stores ready and buyers happy."
+msgstr ""
+
+#: assets/js/index.js:5
 msgid "Autopilot notifications"
+msgstr ""
+
+#: assets/js/index.js:5
+msgid "Emails and alerts for every order, refund and payout, so everyone stays in the loop."
 msgstr ""
 
 #: modules/FollowStore/assets/js/frontend.js:46
@@ -10912,4 +14904,9 @@ msgstr ""
 
 #: modules/StoreReview/assets/js/frontend.js:272
 msgid "Write a Review"
+msgstr ""
+
+#: assets/js/block/store-provider/block.json
+msgctxt "block title"
+msgid "Store Provider"
 msgstr ""

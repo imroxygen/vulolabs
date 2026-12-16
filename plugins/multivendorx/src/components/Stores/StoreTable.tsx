@@ -250,7 +250,7 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 									active: __('Active', 'dc-woocommerce-multi-vendor'),
 									under_review: __(
 										'Under Review',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 								},
 								__('All', 'dc-woocommerce-multi-vendor')
@@ -262,7 +262,7 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 						heading: __('No stores yet', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Each seller gets a store. They show here once sellers sign up from your registration page, or when you add one yourself.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 						actions: (
 							<>
@@ -285,7 +285,7 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 						),
 						note: __(
 							'A preview with sample stores. Yours show here once the first one is added.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 				>

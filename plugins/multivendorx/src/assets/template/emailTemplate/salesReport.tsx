@@ -89,7 +89,7 @@ export const salesReport = {
 	name: __('Sales Report', 'dc-woocommerce-multi-vendor'),
 	previewText: __(
 		'Your weekly sales summary from {siteName}',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	blocks: [
 		// Greeting
@@ -113,7 +113,7 @@ export const salesReport = {
 			name: 'email-intro',
 			html: __(
 				"Here's how your store performed on {siteName} this week.",
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			style: {
 				color: '#4a5568',
@@ -203,7 +203,7 @@ export const salesReport = {
 			name: 'email-payout-note',
 			html: __(
 				'Your payout will be processed within 2–3 business days. Reply to this email if you have any questions.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			style: {
 				color: '#4a5568',

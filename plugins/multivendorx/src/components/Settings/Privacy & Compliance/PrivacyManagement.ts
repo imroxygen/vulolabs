@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Privacy Management', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Manage how store details are shared with customers, from branding and contact info to policies and profile visibility.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'privacy',
 	groupBySections: true,
@@ -20,7 +20,7 @@ export default {
 			title: __('Store Profile Visibility', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Which store details customers can see on store pages and in orders.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -29,7 +29,7 @@ export default {
 			label: __('Store branding', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Decide which details appear with products and on store pages.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			moduleEnabled: 'privacy',
 			options: [
@@ -65,7 +65,7 @@ export default {
 			label: __('Store contact informations', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose the contact details visible to customers.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'privacy',
@@ -75,7 +75,7 @@ export default {
 					label: __('Business address', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Make the store’s physical location available.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'show_store_owner_info',
 				},
@@ -84,7 +84,7 @@ export default {
 					label: __('Phone number', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Provide a direct contact number.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'show_store_phone',
 				},
@@ -93,7 +93,7 @@ export default {
 					label: __('Email address', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Offer an email for customer queries.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'show_store_email',
 				},
@@ -106,7 +106,7 @@ export default {
 			label: __('Store-wise order display', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Control whether customers see orders grouped by vendor in cart, checkout, and confirmation emails.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'privacy',
@@ -116,7 +116,7 @@ export default {
 					label: __('Group items by store in cart', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Organize cart contents by individual stores for clarity.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'group_items_by_store_in_cart',
 				},
@@ -129,7 +129,7 @@ export default {
 			label: __('Store policy override', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Give stores the option to create their own policies instead of using marketplace defaults.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'privacy',
@@ -163,7 +163,7 @@ export default {
 			icon: 'supervised-user-circle',
 			desc: __(
 				'Protect your shoppers by deciding how much of their information stores can access.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			title: __('Customer Data Privacy', 'dc-woocommerce-multi-vendor'),
 		},
@@ -173,7 +173,7 @@ export default {
 			label: __('Customer information access', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose what stores can see about customers.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			moduleEnabled: 'privacy',

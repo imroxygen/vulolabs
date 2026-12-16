@@ -66,7 +66,7 @@ const AdditionalInformation = () => {
 						title: __('Great!', 'dc-woocommerce-multi-vendor'),
 						message: __(
 							'Store saved successfully!',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 						type: 'success',
 						position: 'float',

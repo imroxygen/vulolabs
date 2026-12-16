@@ -26,7 +26,7 @@ registerBlockType('multivendorx/store-description', {
 				<p {...blockProps}>
 					{__(
 						'Welcome to our store! Explore our collection of products, discover what we offer, and find the right items to meet your needs. We are committed to providing quality products and a smooth shopping experience.',
-    'multivendorx'
+    'dc-woocommerce-multi-vendor'
 					)}
 				</p>
 			</>

@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Log', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Site errors and events are logged for easy troubleshooting.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'document',
 	submitUrl: 'settings',
@@ -19,11 +19,11 @@ export default {
 			modeTitle: __('What to record', 'dc-woocommerce-multi-vendor'),
 			modeDesc: __(
 				'Basic records usual messages and errors. Advanced also records every marketplace sync and vendor action in detail.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			modeWarning: __(
 				'Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			modeLabels: {
 				on: __('Advanced', 'dc-woocommerce-multi-vendor'),

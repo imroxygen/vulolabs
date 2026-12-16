@@ -188,7 +188,11 @@ class YoastSeoMigrator implements MigratorInterface {
 	 * @return string The real `robots.txt` file's content at the site root, or '' if none exists or it can't be read.
 	 */
 	private function read_physical_robots_txt(): string {
-		$path = trailingslashit( ABSPATH ) . 'robots.txt';
+		if ( ! function_exists( 'get_home_path' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+
+		$path = get_home_path() . 'robots.txt';
 
 		if ( ! file_exists( $path ) || ! is_readable( $path ) ) {
 			return '';

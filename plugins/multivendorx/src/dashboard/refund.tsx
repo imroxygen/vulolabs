@@ -149,7 +149,7 @@ const Refund: React.FC = () => {
 				headerTitle={__('Refund', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Manage and process refund requests from customers.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 			<TableCard

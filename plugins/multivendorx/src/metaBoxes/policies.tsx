@@ -34,19 +34,19 @@ const Policies = ({ product, setProduct, handleChange }) => {
 		<CardComponent
 			title={__(
 				'Policies - What should customers know before they buy?',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 			titleIcon="store-policy"
 			desc={__(
 				'Being upfront about shipping, returns, and cancellations builds trust and reduces disputes later.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 		>
 			<FormGroupWrapperComponent>
 				<FormGroupComponent
 					label={__(
 						'Shipping policy - How will you ship it and how long will it take?',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<TextAreaInput
@@ -60,7 +60,7 @@ const Policies = ({ product, setProduct, handleChange }) => {
 				<FormGroupComponent
 					label={__(
 						'Refund policy - Can customers return or exchange it?',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<TextAreaInput
@@ -74,7 +74,7 @@ const Policies = ({ product, setProduct, handleChange }) => {
 				<FormGroupComponent
 					label={__(
 						'Cancellation policy - Can they cancel their order after placing it?',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				>
 					<TextAreaInput

@@ -32,12 +32,12 @@ const SetupWizard: React.FC = () => {
 			id: 'marketplace_setup',
 			label: __(
 				'Choose what kind of marketplace you are building',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			icon: 'marketplace',
 			desc: __(
 				'This helps us tailor features for your business.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			countBtn: true,
 			isWizardMode: true,
@@ -48,7 +48,7 @@ const SetupWizard: React.FC = () => {
 					type: 'multi-select',
 					label: __(
 						'What kind of marketplace you are building',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					options: [
 						{
@@ -75,7 +75,7 @@ const SetupWizard: React.FC = () => {
 							key: 'subscription',
 							label: __(
 								'Subscription marketplace',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							value: 'subscription',
 						},
@@ -96,7 +96,7 @@ const SetupWizard: React.FC = () => {
 					type: 'multi-select',
 					label: __(
 						'What kind of listings stores can create',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					options: [
 						{
@@ -142,7 +142,7 @@ const SetupWizard: React.FC = () => {
 					label: '',
 					message: __(
 						'Ready to unlock the full potential of your marketplace? Activate WooCommerce Rental with MultiVendorX Pro and start selling like a pro today!',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					noticeType: 'info',
 					display: 'notice',
@@ -158,7 +158,7 @@ const SetupWizard: React.FC = () => {
 					label: '',
 					message: __(
 						'Ready to unlock the full potential of your marketplace? Activate WooCommerce Simple Auction with MultiVendorX Pro and start selling like a pro today!',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					noticeType: 'info',
 					display: 'notice',
@@ -173,7 +173,7 @@ const SetupWizard: React.FC = () => {
 					label: '',
 					message: __(
 						'Ready to unlock the full potential of your marketplace? Activate WooCommerce Subscription with MultiVendorX Pro and start selling like a pro today!',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					noticeType: 'info',
 					display: 'notice',
@@ -188,12 +188,12 @@ const SetupWizard: React.FC = () => {
 
 					label: __(
 						'How stores sell on your marketplace',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 
 					desc: __(
 						'Choose how listings are created and sold by stores.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 
 					options: [
@@ -283,12 +283,12 @@ const SetupWizard: React.FC = () => {
 			id: 'commission_setup',
 			label: __(
 				'How marketplace commission is calculated',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			icon: 'commission',
 			desc: __(
 				'Decide how your marketplace earns money.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			countBtn: true,
 			isWizardMode: true,
@@ -300,7 +300,7 @@ const SetupWizard: React.FC = () => {
 					label: __('How commission is calculated', 'dc-woocommerce-multi-vendor'),
 					settingDescription: __(
 						'Choose how marketplace commission is applied.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					desc: `<ul>
 							<li>${__('Store order based - Calculated on the full order amount of each store.', 'dc-woocommerce-multi-vendor')}</li>
@@ -326,7 +326,7 @@ const SetupWizard: React.FC = () => {
 					single: true,
 					desc: __(
 						'Set global commission rates that apply to each individual item quantity. Commission will be calculated by multiplying the rate with the total number of items across all products in the order.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					nestedFields: [
 						{
@@ -362,7 +362,7 @@ const SetupWizard: React.FC = () => {
 					label: __('When stores earn money', 'dc-woocommerce-multi-vendor'),
 					settingDescription: __(
 						'Choose when store earnings are added to their wallet.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					options: [
 						{
@@ -428,7 +428,7 @@ const SetupWizard: React.FC = () => {
 									/* translators: %s: Active multivendor plugin name. */
 									__(
 										'We found an active multivendor plugin on your site <span class="admin-badge purple">%s</span>',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									multivendorxAppLocalizer.multivendor_plugin
 								),
@@ -442,7 +442,7 @@ const SetupWizard: React.FC = () => {
 									/* translators: 1: Existing multivendor plugin name, 2: Existing multivendor plugin name. */
 									__(
 										"We'll copy all your data from <b>%1$s</b> into MultivendorX. Once the import is done, <b>%2$s</b> will be turned off automatically to prevent any conflicts. Make sure you're ready before you begin.",
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									),
 									multivendorxAppLocalizer.multivendor_plugin,
 									multivendorxAppLocalizer.multivendor_plugin
@@ -454,7 +454,7 @@ const SetupWizard: React.FC = () => {
 								key: 'paid_promotion_limit',
 								label: __(
 									'Before you begin - quick checklist',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								type: 'itemlist',
 								row: false,
@@ -463,14 +463,14 @@ const SetupWizard: React.FC = () => {
 									{
 										title: __(
 											'<b>Back up your database first — </b> export a full backup before starting. If anything goes wrong, you can restore it.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'success',
 									},
 									{
 										title: __(
 											'<b>Turn off caching plugins —</b> plugins like WP Rocket or W3 Total Cache can interfere with the import. Disable them temporarily.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'success',
 									},
@@ -479,7 +479,7 @@ const SetupWizard: React.FC = () => {
 											/* translators: %s: Existing multivendor plugin name. */
 											__(
 												'<b>Keep %s active for now —</b> it must still be installed and enabled so we can read your existing data.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											multivendorxAppLocalizer.multivendor_plugin
 										),
@@ -488,7 +488,7 @@ const SetupWizard: React.FC = () => {
 									{
 										title: __(
 											'<b>Use a stable internet connection —</b> dropping out mid-migration can leave your data in an incomplete state.',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'success',
 									},
@@ -505,7 +505,7 @@ const SetupWizard: React.FC = () => {
 										title: __('Vendors', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											'All vendor accounts and profiles',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'storefront',
 									},
@@ -513,7 +513,7 @@ const SetupWizard: React.FC = () => {
 										title: __('Products', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											'All products listed by vendors',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'single-product',
 									},
@@ -521,40 +521,40 @@ const SetupWizard: React.FC = () => {
 										title: __('Orders', 'dc-woocommerce-multi-vendor'),
 										desc: __(
 											'Vendor-specific order history',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'order',
 									},
 									{
 										title: __(
 											'Store details',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										desc: __(
 											'Store name, logo, and settings',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'store-policy',
 									},
 									{
 										title: __(
 											'Product commissions',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										desc: __(
 											'Per-product commission rates',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'product-advertising',
 									},
 									{
 										title: __(
 											'Vendor commissions',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										desc: __(
 											'Per-vendor commission rules',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										icon: 'commission',
 									},
@@ -566,7 +566,7 @@ const SetupWizard: React.FC = () => {
 								label: '',
 								message: __(
 									'<b> Orders migrate separately.</b> Marketplace orders are not included in this import — they transfer automatically in the background every 5 minutes. Vendor shipping settings will need to be reconfigured manually, as MultivendorX handles shipping differently.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								noticeType: 'warning',
 								display: 'notice',
@@ -577,7 +577,7 @@ const SetupWizard: React.FC = () => {
 								label: '',
 								message: __(
 									"<b>Deleted records can't be recovered. </b>Orders or products that were previously deleted cannot be migrated. Also, <b>do not close or refresh this tab </b> while the migration is running.",
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								noticeType: 'error',
 								display: 'notice',
@@ -588,7 +588,7 @@ const SetupWizard: React.FC = () => {
 								name: __('Start migration', 'dc-woocommerce-multi-vendor'),
 								label: __(
 									'Multivendor migration',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								apilink: 'migrations',
 								method: 'POST',
@@ -620,7 +620,7 @@ const SetupWizard: React.FC = () => {
 			icon: 'setting-fill',
 			desc: __(
 				"You're all set with the basics! Use the quick links below to fine-tune your marketplace now — or come back later anytime.",
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			countBtn: true,
 			isWizardMode: true,
@@ -633,7 +633,7 @@ const SetupWizard: React.FC = () => {
 					label: __('Setup', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Adjust commission rules and payout behavior.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					onClick: () => {
 						window.open(
@@ -672,7 +672,7 @@ const SetupWizard: React.FC = () => {
 			<div className="des">
 				{__(
 					'Thank you for choosing MultiVendorX! This quick setup wizard will help you configure the basic settings and have your marketplace ready in no time. It’s completely optional and shouldn’t take longer than five minutes.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			</div>
 		</div>

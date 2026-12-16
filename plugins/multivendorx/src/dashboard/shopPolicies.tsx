@@ -67,7 +67,7 @@ const ShopPolicies = () => {
 				headerTitle={__('Policy', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Manage your store information and preferences',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 
@@ -101,7 +101,7 @@ const ShopPolicies = () => {
 					<CardComponent
 						title={__(
 							'Cancellation / Return / Exchange Policy',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						titleIcon="store-policy"
 						desc="Define the rules for order cancellations, product returns, and exchanges."

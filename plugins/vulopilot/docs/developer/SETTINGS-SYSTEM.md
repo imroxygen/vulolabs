@@ -31,7 +31,6 @@ Adding a setting:
 | `Settings\GoogleAnalyticsClient` / `GoogleAnalyticsTracker` | GA4 Data API reads; outputs `gtag.js` through the enqueue API |
 | `Settings\GoogleAdSenseClient` | Read-only AdSense data |
 | `Settings\WebmasterToolsManager` | Outputs verification `meta` tags; custom tags are limited to `meta` |
-| `SeoVisibility\TagManagerService` | GTM head script via `wp_add_inline_script()` and the `<noscript>` body fallback |
 | `AiAssistant\VuloCloudAccountConnection`, `AiCreditsConnection` | VuloCloud login and credits |
 | `AiAssistant\ConnectBrokerCallbackHandler` | VuloCloud connect callback |
 | `AiAssistant\AiRequestSender` | Sends AI requests through VuloCloud |
@@ -127,7 +126,9 @@ Alert groups (AI crawler, security, visibility, critical issue) are defined in `
 | `GoogleAnalyticsTracker` | `classes/Settings/GoogleAnalyticsTracker.php` | Real `gtag.js` output on the public-facing site - the "Analytics" settings panel's own "Install analytics code"/"Anonymize IP addresses"/"Self-Hosted Analytics JS File"/"Exclude Logged-in users" toggles (GoogleServicesPanel.tsx) a |
 | `GoogleOAuthBrokerClient` | `classes/Settings/GoogleOAuthBrokerClient.php` | HTTP client for VuloCloud's `/plugin/google/*` broker endpoints - the real fix for the "Redirect URI scaling" trade-off documented in config.php: VuloCloud holds the ONE Google Cloud OAuth Client actually registered with Google (i |
 | `GoogleSearchConsoleOAuthCallbackHandler` | `classes/Settings/GoogleSearchConsoleOAuthCallbackHandler.php` | Handles Google's real OAuth redirect back to this site (`admin-post.php?action=vulopilot_gsc_oauth_callback` - GoogleServicesConnection::get_redirect_uri()'s own exact URL). |
-| `GoogleServicesConnection` | `classes/Settings/GoogleServicesConnection.php` | Real Google OAuth 2.0 connection shared by Search Console, Analytics (GA4), and AdSense - one "Connect Google Services" button/consent screen covering all three read scopes at once, matching the reference flow (a single connect st |
+| `GoogleServicesConnection` | `classes/Settings/GoogleServicesConnection.php` | Real Google OAuth 2.0 connection shared by Search Console, Analytics (GA4), AdSense, and Tag Manager - one "Connect Google Services" button/consent screen covering all four read scopes at once, matching the reference flow (a sing |
+| `GoogleTagManagerClient` | `classes/Settings/GoogleTagManagerClient.php` | Real Google Tag Manager API v2 client (read-only) - backs the "Tag Manager" settings panel's own Account/Container dropdowns (GoogleServicesPanel.tsx), reusing GoogleServicesConnection's shared OAuth token. |
+| `GoogleTagManagerInstaller` | `classes/Settings/GoogleTagManagerInstaller.php` | Real GTM install snippet output on the public-facing site - the "Tag Manager" settings panel's own "Install on this site" toggle (GoogleServicesPanel.tsx) and the connected container's own public id gate whether anything is outpu |
 | `WebmasterToolsManager` | `classes/Settings/WebmasterToolsManager.php` | - |
 | `GoogleServices` | `classes/Settings/Rest/GoogleServices.php` | - |
 | `Settings` | `classes/Settings/Rest/Settings.php` | GET/POST /settings backs src/pages/Settings/Settings.tsx, now built on zyra's real settings framework (`InputRenderer`/`NavigatorComponent`, `getAvailableSettings`/`getSettingById` from zyra's core module - see the free vulolabs p |
@@ -150,9 +151,10 @@ Alert groups (AI crawler, security, visibility, critical issue) are defined in `
 Hooks and routes registered by these classes:
 
 - `GoogleAnalyticsTracker` - hooks: `wp_enqueue_scripts`
+- `GoogleTagManagerInstaller` - hooks: `wp_head`, `wp_body_open`
 - `GoogleSearchConsoleOAuthCallbackHandler` - hooks: `admin_post_vulopilot_gsc_oauth_callback`
 - `WebmasterToolsManager` - hooks: `wp_head`
-- `GoogleServices` - routes: `/google-services/adsense-accounts`, `/google-services/analytics-accounts`, `/google-services/analytics-data-streams`, `/google-services/authorize-url`, `/google-services/disconnect`, `/google-services/search-console-sites`, `/google-services/select-adsense-account`, `/google-services/select-analytics-property`, `/google-services/select-search-console-site`, `/google-services/status`, `/google-services/test-connections`
+- `GoogleServices` - routes: `/google-services/adsense-accounts`, `/google-services/analytics-accounts`, `/google-services/analytics-data-streams`, `/google-services/authorize-url`, `/google-services/disconnect`, `/google-services/gtm-accounts`, `/google-services/gtm-containers`, `/google-services/search-console-sites`, `/google-services/select-adsense-account`, `/google-services/select-analytics-property`, `/google-services/select-gtm-container`, `/google-services/select-search-console-site`, `/google-services/status`, `/google-services/test-connections`
 - `Settings` - routes: `/`, `/settings`, `/settings/clear-cache`, `/settings/reset`, `/settings/reset-ai-visibility-scans`, `/settings/test-crawler-alert`, `/settings/test-email`, `/settings/test-pagespeed`, `/settings/test-report`, `/settings/verify-webmaster`
 - `ConnectBrokerCallbackHandler` - hooks: `admin_post_vulopilot_connect_broker_callback`
 - `SiteTelemetryReporter` - hooks: `init`

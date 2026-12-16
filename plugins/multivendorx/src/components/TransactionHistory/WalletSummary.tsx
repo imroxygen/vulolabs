@@ -63,7 +63,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 
 	let balanceHint = __(
 		'Nothing to pay out yet. Earnings move here once they clear.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	);
 	if (available > 0 && minimum > available) {
 		balanceHint = sprintf(

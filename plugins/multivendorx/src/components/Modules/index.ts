@@ -55,7 +55,7 @@ export default {
 			name: __('Subscription', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Allow sellers to sell subscription-based products, powered by MultiVendorX. You can switch to WooCommerce Subscriptions anytime.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			//settingsLink: multivendorxAppLocalizer.site_url,
 			proModule: true,
@@ -449,7 +449,7 @@ export default {
 			icon: 'weight-shipping',
 			name: __(
 				'Weight Wise Shipping (using Table Rate Shipping)',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __('Shipping cost determined by weight, order value, or product quantity.', 'dc-woocommerce-multi-vendor'),
 			settingsLink: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=shipping`,

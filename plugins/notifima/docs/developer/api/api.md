@@ -78,7 +78,7 @@ class Settings extends \WP_REST_Controller {
         try {
             // ... save settings, do_action( 'notifima_after_save_settings', ... )
         } catch ( \Exception $e ) {
-            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'notifima' ), array( 'status' => 500 ) );
+            return new \WP_Error( 'server_error', __( 'Unexpected server error', 'woocommerce-product-stock-alert' ), array( 'status' => 500 ) );
         }
     }
 }

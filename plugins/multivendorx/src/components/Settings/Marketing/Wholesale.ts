@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Wholesale', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Configure rules for wholesale buyers and pricing.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'wholesale1',
 	submitUrl: 'settings',
@@ -17,11 +17,11 @@ export default {
 			label: __('Wholesale buyer verification', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Decide how wholesale buyers are approved before they can access bulk pricing.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>Automatic - Any user registering as a wholesale buyer is instantly approved without admin review.</li><li>Manual - Admin must review and approve each wholesale buyer request before access is granted.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -44,11 +44,11 @@ export default {
 			label: __('Who can see wholesale prices', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Choose which users can see wholesale pricing in store catalogs.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>All registered users - Every logged-in customer can see wholesale prices, regardless of approval status.</li><li>Approved wholesale buyers only - Only users approved as wholesale buyers can see wholesale prices.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -71,11 +71,11 @@ export default {
 			label: __('How wholesale prices are shown', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Control whether wholesale prices are shown alongside retail prices or separately.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>Along with retail prices - Display both retail and wholesale prices side by side, so buyers can compare.</li><li>Wholesale price only - Replace retail pricing with wholesale pricing for eligible buyers.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{

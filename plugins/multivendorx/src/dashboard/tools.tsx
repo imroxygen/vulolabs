@@ -11,7 +11,7 @@ const Tools: React.FC = () => {
 				headerTitle={__('Tools', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'Use these tools if your store dashboard is showing outdated or incorrect information.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 
@@ -20,7 +20,7 @@ const Tools: React.FC = () => {
 				titleIcon="storefront"
 				desc={__(
 					'Your dashboard stores temporary data (transients) to load faster. If your dashboard shows outdated information or recent changes are not visible, clearing the transients will refresh the data and display the latest updates.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			>
 				<ButtonInput

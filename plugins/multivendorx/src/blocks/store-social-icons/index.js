@@ -1,4 +1,3 @@
-/* global StoreInfo */
 import { registerBlockType } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
 import {
@@ -189,7 +188,7 @@ registerBlockType('multivendorx/store-social-icons', {
 								useThemeColors
 									? __(
 											'Using platform-specific colors',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)
 									: __('Using custom color', 'dc-woocommerce-multi-vendor')
 							}

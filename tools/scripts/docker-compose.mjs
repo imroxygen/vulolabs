@@ -4,7 +4,7 @@ import { execSync } from 'node:child_process';
 import {
 	BACKUP_PORTS,
 	candidatesFrom,
-	isOwnWpEnvContainer,
+	findOwnWpEnvContainer,
 	publishedPort,
 	reservePort,
 	runningContainers,
@@ -13,23 +13,18 @@ import {
 const projectName = path.basename(process.cwd());
 
 /**
- * Find this plugin's running MySQL container. wp-env names its containers `wp-env-{plugin dir}-{hash}-{service}-1`,
- * so other projects' wp-env sites running at the same time (each with their own MySQL) are skipped.
+ * Find this plugin's running MySQL container. See findOwnWpEnvContainer()'s own doc comment for
+ * why this can't just match on a `wp-env-{plugin dir}-{hash}-mysql-1`-shaped name.
  */
-const mysqlContainers = runningContainers('com.docker.compose.service=mysql')
-	.map(({ name }) => name)
-	.filter((name) => isOwnWpEnvContainer(name, 'mysql'));
+const mysqlContainerInfo = findOwnWpEnvContainer('mysql');
 
-if (!mysqlContainers.length) {
+if (!mysqlContainerInfo) {
 	throw new Error(
 		`No running MySQL container found for "${projectName}". Ensure its wp-env site is running (pnpm run env:start).`
 	);
 }
 
-/**
- * Use first detected mysql container
- */
-const mysqlContainer = mysqlContainers[0];
+const mysqlContainer = mysqlContainerInfo.name;
 
 console.log(`✅ Using MySQL container: ${mysqlContainer}`);
 

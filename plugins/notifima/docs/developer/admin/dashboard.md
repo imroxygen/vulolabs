@@ -14,10 +14,10 @@ Four tabs are then registered as real `add_submenu_page()` entries, all pointing
 
 ```php
 $submenu_items = array(
-    'dashboard'         => array( 'name' => __( 'Dashboard', 'notifima' ), 'subtab' => '' ),
-    'settings'          => array( 'name' => __( 'Settings', 'notifima' ), 'subtab' => 'automation' ),
-    'subscribers-list'  => array( 'name' => __( 'Subscriber List', 'notifima' ), 'subtab' => '' ),
-    'inventory-manager' => array( 'name' => __( 'Inventory Manager', 'notifima' ), 'subtab' => '' ),
+    'dashboard'         => array( 'name' => __( 'Dashboard', 'woocommerce-product-stock-alert' ), 'subtab' => '' ),
+    'settings'          => array( 'name' => __( 'Settings', 'woocommerce-product-stock-alert' ), 'subtab' => 'automation' ),
+    'subscribers-list'  => array( 'name' => __( 'Subscriber List', 'woocommerce-product-stock-alert' ), 'subtab' => '' ),
+    'inventory-manager' => array( 'name' => __( 'Inventory Manager', 'woocommerce-product-stock-alert' ), 'subtab' => '' ),
 );
 
 foreach ( $submenu_items as $slug => $submenu_item ) {

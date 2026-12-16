@@ -7,7 +7,7 @@ export default {
     settingTitle: 'Printful settings',
     headerDescription: __(
         'Connect your store with Printful to automate product sync, order fulfillment, and inventory updates.',
-        'multivendorx'
+        'dc-woocommerce-multi-vendor'
     ),
     headerIcon: 'printful',
     submitUrl: 'settings',

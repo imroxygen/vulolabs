@@ -133,7 +133,7 @@ const StoreReview: React.FC<StoreReviewProps> = ({
 													>
 														{__(
 															'Rated ',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 														<strong className="rating">
 															{review.overall_rating?.toFixed(
@@ -142,7 +142,7 @@ const StoreReview: React.FC<StoreReviewProps> = ({
 														</strong>
 														{__(
 															' out of 5',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 												</div>
@@ -204,11 +204,11 @@ const StoreReview: React.FC<StoreReviewProps> = ({
 															{isExpanded
 																? __(
 																		'Read less',
-																		'multivendorx'
+																		'dc-woocommerce-multi-vendor'
 																	)
 																: __(
 																		'Read more',
-																		'multivendorx'
+																		'dc-woocommerce-multi-vendor'
 																	)}
 														</span>
 													)}
@@ -239,7 +239,7 @@ const StoreReview: React.FC<StoreReviewProps> = ({
 																			}
 																			alt={__(
 																				'Review Image',
-																				'multivendorx'
+																				'dc-woocommerce-multi-vendor'
 																			)}
 																			style={{
 																				maxWidth:

@@ -121,7 +121,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 								row
 								desc={__(
 									'Choose your preferred payment method.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							>
 								<ToggleInput
@@ -150,11 +150,11 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<SectionComponent
 											title={__(
 												'Default Shipping Rules',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											desc={__(
 												'Set base rates that apply to all orders',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 
@@ -162,12 +162,12 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<FormGroupComponent
 											label={__(
 												`Default Shipping Price (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="multivendorx_shipping_type_price"
 											desc={__(
 												'This is the shipping cost applied to every order.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											row
 										>
@@ -177,7 +177,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												size={12}
 												placeholder={__(
 													'0.00',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.multivendorx_shipping_type_price ||
@@ -191,7 +191,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												}
 												desc={__(
 													'This is the shipping cost applied to every order.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											/>
 										</FormGroupComponent>
@@ -200,12 +200,12 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												`Per Product Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="multivendorx_additional_product"
 											desc={__(
 												'This amount will be added to the Default Shipping Price for each additional product type in the cart. Example: If Default Shipping is $5 and this is set to $2, a customer buying Product A and Product B will pay $5 (for Product A) + $2 (for Product B) = $7 total shipping.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -214,7 +214,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												size={12}
 												placeholder={__(
 													'0.00',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.multivendorx_additional_product ||
@@ -234,12 +234,12 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												`Per Qty Additional Price (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="multivendorx_additional_qty"
 											desc={__(
 												'This amount will be added to the Default Shipping Price for each additional quantity of the same product. Example: If Default Shipping is $5 and this is set to $1, a customer buying 3 units of Product A will pay $5 (first unit) + $1 (second unit) + $1 (third unit) = $7 total shipping.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -248,7 +248,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												size={12}
 												placeholder={__(
 													'0.00',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.multivendorx_additional_qty ||
@@ -268,12 +268,12 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												`Free Shipping Minimum Order Amount (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="free_shipping_amount"
 											desc={__(
 												"If the customer's order total exceeds this amount, shipping becomes free. Leave this field empty if you do not want to offer free shipping.",
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -282,7 +282,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												size={12}
 												placeholder={__(
 													'NO Free Shipping',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.free_shipping_amount ||
@@ -302,12 +302,12 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol})`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="local_pickup_cost"
 											desc={__(
 												'This is the fee customers need to pay if they choose Local Pickup as the delivery option.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -316,7 +316,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												size={12}
 												placeholder={__(
 													'0.00',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.local_pickup_cost ||
@@ -333,11 +333,11 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<SectionComponent
 											title={__(
 												'Country-Specific Rates',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											desc={__(
 												'Country-specific rates will be added to the Default Shipping Price. If state/region rates are defined, the final shipping cost will be State Rate + Default Shipping Price.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 
@@ -352,7 +352,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 										<SectionComponent
 											title={__(
 												'Distance-wise Shipping Configuration',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 
@@ -361,7 +361,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												`Default Cost (${multivendorxAppLocalizer.currency_symbol}) *`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="distance_default_cost"
 										>
@@ -370,7 +370,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												name="distance_default_cost"
 												placeholder={__(
 													'0.00',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												size={'8rem'}
 												value={
@@ -392,11 +392,11 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												'Distance Type',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											desc={__(
 												'Choose your preferred shipping method.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<ToggleInput
@@ -429,7 +429,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												'Max Distance',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="distance_max"
 										>
@@ -439,7 +439,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												size={'8rem'}
 												placeholder={__(
 													'0',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.distance_max || ''
@@ -459,7 +459,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												`Local Pickup Cost (${multivendorxAppLocalizer.currency_symbol}) (Optional)`,
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											htmlFor="distance_local_pickup_cost"
 										>
@@ -469,7 +469,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 												size={'8rem'}
 												placeholder={__(
 													'0.00',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.distance_local_pickup_cost ||
@@ -490,14 +490,14 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 											row
 											label={__(
 												'Distance-Cost Rules',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<DynamicRowInput
 												keyName="distance_rules"
 												addLabel={__(
 													'Add Rule',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 												value={
 													formData.distance_rules ||
@@ -514,7 +514,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 															// ),
 															placeholder: __(
 																'Up to',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															size: '8rem',
 															step: '0.1',
@@ -529,7 +529,7 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 															// ),
 															placeholder: __(
 																`Cost ${multivendorxAppLocalizer.currency_symbol}`,
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															step: '0.01',
 															size: '8rem',
@@ -557,11 +557,11 @@ const ShippingSettings: React.FC<ShippingSettingsProps> = ({ id, data }) => {
 				<ModuleGuardComponent
 					title={__(
 						'No shipping methods are available at the moment.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 					desc={__(
 						'Please enable or configure shipping methods to continue.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)}
 				/>
 			)}

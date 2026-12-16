@@ -3,7 +3,7 @@
 	"displayName": "VuloPilot",
 	"pluginSlug": "vulopilot",
 	"description": "VuloPilot - AI Operating System for WordPress",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"license": "GPL-2.0-or-later",
 	"author": "VuloLabs",
 	"homepage": "https://vulopilot.com/",
@@ -88,7 +88,7 @@
 		}
 	},
 	"dependencies": {
-		"@multivendorx/zyra": "^1.0.72",
+		"@multivendorx/zyra": "^1.0.74",
 		"@wordpress/element": "wp-6.6",
 		"@wordpress/hooks": "^4.57.0",
 		"@wordpress/i18n": "wp-6.6",

@@ -29,7 +29,6 @@ import {
 	toWcIsoDate,
 } from '../../services/commonFunction';
 import Counter from '@/services/Counter';
-type ToggleState = { [key: string]: boolean };
 
 interface Product {
 	id: number;
@@ -52,11 +51,6 @@ interface ChartDataItem {
 	net_sales: number;
 	items_sold: number;
 }
-interface Category {
-	id: number;
-	name: string;
-}
-
 const ProductReport: React.FC = () => {
 	const [rows, setRows] = useState<TableRow[][]>([]);
 	const [totalRows, setTotalRows] = useState(0);
@@ -503,7 +497,7 @@ const ProductReport: React.FC = () => {
 							<ModuleGuardComponent
 								title={__(
 									'No product sales data found.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -531,7 +525,7 @@ const ProductReport: React.FC = () => {
 											{
 												label: __(
 													'Total Sales:',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: product.total_sales || 0,
 											},
@@ -544,7 +538,7 @@ const ProductReport: React.FC = () => {
 							<ModuleGuardComponent
 								title={__(
 									'No reviewed products found.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -566,7 +560,7 @@ const ProductReport: React.FC = () => {
 											{
 												label: __(
 													'Total Sales:',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: product.total_sales || 0,
 											},
@@ -579,7 +573,7 @@ const ProductReport: React.FC = () => {
 							<ModuleGuardComponent
 								title={__(
 									'No top selling products found.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}

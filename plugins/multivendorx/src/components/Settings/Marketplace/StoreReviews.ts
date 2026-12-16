@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Store Reviews', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Manage how customers rate and review stores on your marketplace.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'store-review',
 	submitUrl: 'settings',
@@ -16,7 +16,7 @@ export default {
 			type: 'notice',
 			message: __(
 				`Store reviews are managed separately from product/listing reviews. You can configure product/listing reviews directly from your <a class="link-item" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=wc-settings&tab=products" target="_blank">WooCommerce settings</a>.`,
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			noticeType: 'info',
 			display: 'notice',
@@ -27,7 +27,7 @@ export default {
 			label: __('Verified buyer reviews only', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Accept reviews only from verified buyers who purchased a product/listing.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -44,12 +44,12 @@ export default {
 			label: __('Rating parameters', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'Define the key factors customers will use to evaluate each store.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			min: 3,
 			desc: __(
 				'Give customers a fair way to share feedback! Define what they rate, like product/listing quality, delivery, or service. You’ll start with five default parameters that can be edited or removed, but make sure at least three stay active for balanced, detailed reviews.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			addNewBtn: true,
 			addNewTemplate: {

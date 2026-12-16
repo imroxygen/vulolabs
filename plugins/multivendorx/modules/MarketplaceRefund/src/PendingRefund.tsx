@@ -354,7 +354,7 @@ const PendingRefund: React.FC<object> = () => {
 					heading: __('No refund requests', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Customers ask for a refund from their order page. Each request waits here, with their reason, for you to review.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					actions: (
 						<>
@@ -368,7 +368,7 @@ const PendingRefund: React.FC<object> = () => {
 					),
 					note: __(
 						'A preview with sample requests. Real ones show here.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -402,7 +402,7 @@ const PendingRefund: React.FC<object> = () => {
 					title: __('Refund Request Details', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Review refund details before taking action.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 				footer={
@@ -412,7 +412,7 @@ const PendingRefund: React.FC<object> = () => {
 								icon: 'external-link',
 								text: __(
 									'View order to release funds',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								),
 								color: 'yellow-bg',
 								onClick: () => {
@@ -494,14 +494,14 @@ const PendingRefund: React.FC<object> = () => {
 														src={img}
 														alt={__(
 															'Refund attachment',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													/>
 												</div>
 												<div className="attachment-name">
 													{__(
 														'Attachment',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}{' '}
 													{index + 1}
 												</div>

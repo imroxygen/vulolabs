@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Product/listing preferences', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Decide which product/listing types, fields, and features stores can access when creating or managing products/listings in their store.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'single-product',
 	groupBySections: true,
@@ -20,7 +20,7 @@ export default {
 			title: __('Product/listing options', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose which product types and editing sections stores can use when creating or updating products.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			
 		},
@@ -30,12 +30,12 @@ export default {
 			label: __('Allowed product/listing options', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			desc: __(
 				'<ul><li>Virtual - Choose this option for products/listing that don’t have a physical form (e.g., services, memberships). <li>Downloadable - Use this option for products/listing that customers can download (e.g., software, eBooks).</li><ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -57,7 +57,7 @@ export default {
 			label: __('Edit product/listing page blocks', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			options: [
@@ -66,7 +66,7 @@ export default {
 					label: __('General information', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Store can add description, and price of the product/listing.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'general',
 				},
@@ -75,7 +75,7 @@ export default {
 					label: __('Stock & inventory', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Stores can configure stock management options like SKU, stock levels, and availability.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'inventory',
 				},
@@ -84,7 +84,7 @@ export default {
 					label: __('Related product', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Let stores link related products, upsells, and cross-sells.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'linked_product',
 				},
@@ -93,7 +93,7 @@ export default {
 					label: __('Policies', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Allow stores to add return, refund, or warranty policies to products/listings.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'policies',
 				},
@@ -102,7 +102,7 @@ export default {
 					label: __('Product tag', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Enable tagging so stores can categorize products/listing for easier search and filtering.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'product_tag',
 				},
@@ -111,7 +111,7 @@ export default {
 					label: __('Attribute', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Give stores the option to add product/listing features such as size, color, or material.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'attribute',
 				},
@@ -124,11 +124,11 @@ export default {
 			icon: 'category',
 			desc: __(
 				'Control how stores select categories while adding products/listing.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			title: __(
 				'How stores choose product/listing categories',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -137,11 +137,11 @@ export default {
 			label: __('Product/listing category selection', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li><strong>Hierarchical selection</strong> – Stores select categories through a structured parent-to-child hierarchy.</li><li><strong>Free selection</strong> – Stores can select multiple categories freely without following a hierarchy.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -163,7 +163,7 @@ export default {
 			icon: 'product',
 			desc: __(
 				'Control how SKUs are handled for products/listing.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			title: __('SKU generation', 'dc-woocommerce-multi-vendor'),
 		},
@@ -173,11 +173,11 @@ export default {
 			label: __('SKU management for products/listing', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li><strong>Never (let me set them)</strong> – SKUs will not be generated automatically. Stores must manually enter a SKU.</li><li><strong>Using the product/listing slug (name)</strong> – Automatically generate the SKU from the product or listing slug if none is provided.</li><li><strong>Using the product/listing ID</strong> – Automatically generate the SKU using the product or listing ID if none is provided.</li></ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -189,7 +189,7 @@ export default {
 					key: 'slugs',
 					label: __(
 						'Using the product/listing slug (name)',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					value: 'slugs',
 				},
@@ -206,11 +206,11 @@ export default {
 			label: __('SKU space handling', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<strong>Space handling options:</strong><ul><li><strong>Keep spaces ( )</strong><br>Spaces in attribute names will remain unchanged in the generated SKU.</li>	<li><strong>Replace with underscore ( _ )</strong><br>Spaces in attribute names will be replaced with underscores when generating the SKU.</li>	<li><strong>Replace with dash ( - )</strong><br>Spaces in attribute names will be replaced with dashes when generating the SKU.</li></ul><strong>Example:</strong><br>Attribute: Blue Large<br>	Keep spaces → Blue Large<br>Underscore → Blue_Large<br>	Dash → Blue-Large',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -236,7 +236,7 @@ export default {
 			icon: 'grouped',
 			desc: __(
 				'Products/listings similar in type, category, or stores are displayed as related items to guide customers toward additional purchases.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			title: __('Related products/listings source', 'dc-woocommerce-multi-vendor'),
 		},
@@ -246,11 +246,11 @@ export default {
 			label: __('Recommendation source', 'dc-woocommerce-multi-vendor'),
 			settingDescription: __(
 				'',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			desc: __(
 				'<ul><li>Same store - Show related products/listing only from the current store.</li><li>All stores - Show related products/listings from across the marketplace.</li><li>Do not display - Hide related products/listings completely.</li><ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{

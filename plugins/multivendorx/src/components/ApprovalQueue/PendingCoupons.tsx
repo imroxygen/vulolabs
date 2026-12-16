@@ -272,11 +272,11 @@ const PendingCoupons: React.FC<object> = () => {
 				empty={{
 					heading: __(
 						'No coupons waiting for review',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					description: __(
 						'When stores need approval to publish coupons, each one they create waits here until you publish or reject it.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					actions: (
 						<>
@@ -296,7 +296,7 @@ const PendingCoupons: React.FC<object> = () => {
 					),
 					note: __(
 						'A preview with sample coupons. Submissions show here.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 			>
@@ -368,7 +368,7 @@ const PendingCoupons: React.FC<object> = () => {
 						onChange={(value: string) => setRejectReason(value)}
 						placeholder={__(
 							'Enter reason for rejecting this coupon...',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						rows={4}
 					/>

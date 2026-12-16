@@ -5,7 +5,6 @@ import { getApiLink } from '@zyra/core';
 import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
-	NoticeComponent,
 	PopupComponent,
 	SectionComponent,
 	ColumnComponent,
@@ -240,7 +239,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 				title: `${__('View Commission', 'dc-woocommerce-multi-vendor')}${commissionId ? ` #${commissionId}` : ''}`,
 				description: __(
 					'Details of this commission including stores, order breakdown, and notes.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 			}}
 		>

@@ -21,7 +21,7 @@
 	function storedToken() {
 		try {
 			return window.localStorage.getItem( TOKEN_KEY ) || '';
-		} catch ( e ) {
+		} catch {
 			return '';
 		}
 	}
@@ -37,7 +37,7 @@
 
 		try {
 			window.localStorage.setItem( TOKEN_KEY, fresh );
-		} catch ( e ) {
+		} catch {
 			// No storage: the cart just won't persist.
 		}
 
@@ -62,7 +62,7 @@
 	function money( amount, currency ) {
 		try {
 			return new Intl.NumberFormat( document.documentElement.lang || undefined, { style: 'currency', currency: currency || 'USD' } ).format( amount );
-		} catch ( e ) {
+		} catch {
 			return amount + ' ' + ( currency || '' );
 		}
 	}
@@ -162,8 +162,7 @@
 	function initCart( root ) {
 		var data = config();
 		var state = { cart: null, shipping: null, error: false, busy: false, focus: '' };
-		var timers = {};
-		var live = h( 'div', { className: 'screen-reader-text', role: 'status', 'aria-live': 'polite' } );
+				var live = h( 'div', { className: 'screen-reader-text', role: 'status', 'aria-live': 'polite' } );
 
 		root.appendChild( live );
 

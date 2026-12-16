@@ -132,12 +132,12 @@ const Compliance = (React.FC = () => {
 			id: 'marketplace_setup',
 			label: __(
 				'Choose what kind of marketplace you are building',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			icon: 'storefront',
 			desc: __(
 				'This helps us tailor features for your business.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			disableBtn: true,
 			formFields: [
@@ -146,7 +146,7 @@ const Compliance = (React.FC = () => {
 					type: 'multi-select',
 					label: __(
 						'What kind of marketplace you are building',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					options: [
 						{
@@ -173,7 +173,7 @@ const Compliance = (React.FC = () => {
 							key: 'subscription',
 							label: __(
 								'Subscription marketplace',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							value: 'subscription',
 						},
@@ -222,12 +222,12 @@ const Compliance = (React.FC = () => {
 			id: 'commission_setup',
 			label: __(
 				'How marketplace commission is calculated',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			icon: 'storefront',
 			desc: __(
 				'Decide how your marketplace earns money.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			formFields: [
 				{
@@ -236,7 +236,7 @@ const Compliance = (React.FC = () => {
 					label: __('How commission is calculated', 'dc-woocommerce-multi-vendor'),
 					settingDescription: __(
 						'Choose how marketplace commission is applied.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					desc: `<ul>
                                 <li>${__('Store order based - Calculated on the full order amount of each store.', 'dc-woocommerce-multi-vendor')}</li>
@@ -263,7 +263,7 @@ const Compliance = (React.FC = () => {
 			icon: 'storefront',
 			desc: __(
 				"You're all set with the basics! Use the quick links below to fine-tune your marketplace now — or come back later anytime.",
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			formFields: [
 				{
@@ -272,7 +272,7 @@ const Compliance = (React.FC = () => {
 					name: __('Setup', 'dc-woocommerce-multi-vendor'),
 					desc: __(
 						'Adjust commission rules and payout behavior.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					onClick: () => {
 						window.open(
@@ -294,14 +294,14 @@ const Compliance = (React.FC = () => {
 							displayPosition="inline-notice"
 							message={__(
 								'All product listings must follow platform guidelines. Branded or regulated products require authenticity certificates. Upload the required documents to keep your listings active.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						/>
 						<ColumnComponent row>
 							<CardComponent
 								title={__(
 									'Product Images & Descriptions',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="product"
 								// desc={__('Each product listing must have at least one clear image and an accurate description matching the actual item being sold.', 'dc-woocommerce-multi-vendor')}
@@ -318,14 +318,14 @@ const Compliance = (React.FC = () => {
 									displayPosition="inline-notice"
 									message={__(
 										'3 of your products are missing descriptions or have low-quality images. Fix them to avoid listing suspension.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								/>
 							</CardComponent>
 							<CardComponent
 								title={__(
 									'Product Authenticity Certificates',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="product"
 								desc="Upload certificates to verify product authenticity and build customer trust."
@@ -338,18 +338,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Nike Air Max — Authenticity Certificate',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'Brand: Nike · Added Mar 12, 2026',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge green">
 														{__(
 															'Verified',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -358,7 +358,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -370,18 +370,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Nike Air Max — Authenticity Certificate',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'Brand: Nike · Added Mar 12, 2026',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge red">
 														{__(
 															'Missing',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -390,7 +390,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Upload',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 															},
 														]}
@@ -407,7 +407,7 @@ const Compliance = (React.FC = () => {
 							<CardComponent
 								title={__(
 									'Safety Certifications',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="section"
 								desc="Upload safety certificates to demonstrate product compliance and safety standards."
@@ -427,18 +427,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Safety / Quality Certification',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'e.g. CE, BIS, ISO, FDA — PDF or image, max 10MB',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge blue">
 														{__(
 															'Optional',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -447,7 +447,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -463,7 +463,7 @@ const Compliance = (React.FC = () => {
 									displayPosition="inline-notice"
 									message={__(
 										'Recommended for electronics, cosmetics, and baby products to build buyer confidence.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								/>
 							</CardComponent>
@@ -471,7 +471,7 @@ const Compliance = (React.FC = () => {
 							<CardComponent
 								title={__(
 									'Product Abuse Reporting',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="product"
 								desc="Allow customers to report products that violate marketplace policies."
@@ -482,31 +482,31 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Counterfeit / Fake item',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
 											title: __(
 												'Incorrect description',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
 											title: __(
 												'Prohibited category',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
 											title: __(
 												'Offensive content',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 										{
 											title: __(
 												'Misleading images',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 										},
 									]}
@@ -516,7 +516,7 @@ const Compliance = (React.FC = () => {
 									displayPosition="inline-notice"
 									message={__(
 										'Multiple reports can result in product removal or account penalties. Ensure all listings comply with platform guidelines.',
-										'multivendorx'
+										'dc-woocommerce-multi-vendor'
 									)}
 								/>
 							</CardComponent>
@@ -531,18 +531,18 @@ const Compliance = (React.FC = () => {
 							displayPosition="inline-notice"
 							title={__(
 								'Payouts Currently On Hold',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 							message={__(
 								'Your bank account verification is pending. Payouts will be released within 2–3 business days once your bank details and tax documents are verified by our team.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						/>
 						<ColumnComponent grid={6}>
 							<CardComponent
 								title={__(
 									'Bank Account Details',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="profile"
 								desc="Add bank details for payout processing and verification."
@@ -551,7 +551,7 @@ const Compliance = (React.FC = () => {
 										<span className="admin-badge yellow">
 											{__(
 												'Pending Verification',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										</span>
 									</>
@@ -565,18 +565,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Cancelled Cheque / Bank Statement',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'Must show your name, account number, and IFSC / routing code',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge green">
 														{__(
 															'Under Review',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -585,7 +585,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -600,7 +600,7 @@ const Compliance = (React.FC = () => {
 							<CardComponent
 								title={__(
 									'Business Registration',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="form"
 								desc="Upload business registration documents to verify your business identity."
@@ -613,18 +613,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Business Registration Certificate',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'biz_registration_2024.pdf · Uploaded Mar 9, 2026',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge green">
 														{__(
 															'Under Review',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -633,7 +633,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -651,7 +651,7 @@ const Compliance = (React.FC = () => {
 							<CardComponent
 								title={__(
 									'Tax Identification Documents ',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="tax-compliance"
 								desc="Upload tax documents to verify your business tax details."
@@ -671,18 +671,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'PAN CardComponent',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'pan_arjun_kumar.pdf · Uploaded Mar 8, 2026',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge blue">
 														{__(
 															'Optional',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -691,7 +691,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -703,18 +703,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'GST Registration Certificate',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'gst_cert_2024.pdf · Uploaded Mar 9',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge blue">
 														{__(
 															'Under Review',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -723,7 +723,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -735,18 +735,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'VAT / TIN / EIN',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'Only if applicable in your region',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge blue">
 														{__(
 															'Optional',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -755,7 +755,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -788,7 +788,7 @@ const Compliance = (React.FC = () => {
 							displayPosition="inline-notice"
 							message={__(
 								'5 products have compliance issues. Fix them to keep listings active and avoid restrictions.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						/>
 					</>
@@ -800,7 +800,7 @@ const Compliance = (React.FC = () => {
 							<CardComponent
 								title={__(
 									'Identity Verification',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="identity-verification"
 								desc="Upload identity documents to verify your identity and build trust."
@@ -813,18 +813,18 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Business Registration Certificate',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'Confirms the store is legally registered as a business entity.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
 													<span className="admin-badge green">
 														{__(
 															'Under Review',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 													</span>
 													<ButtonInput
@@ -833,7 +833,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -845,11 +845,11 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Trade License or Permit',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'Validates the store is authorised to operate and conduct business legally.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
@@ -862,7 +862,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Replace',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'red',
 															},
@@ -874,11 +874,11 @@ const Compliance = (React.FC = () => {
 										{
 											title: __(
 												'Address Proof of Business Location',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											desc: __(
 												'Confirms the stores physical or operational business address.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											),
 											tags: (
 												<>
@@ -891,7 +891,7 @@ const Compliance = (React.FC = () => {
 																icon: 'export',
 																text: __(
 																	'Upload',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 																color: 'green',
 															},
@@ -909,7 +909,7 @@ const Compliance = (React.FC = () => {
 							<CardComponent
 								title={__(
 									'Social Verification',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								titleIcon="identity-verification"
 								desc="Link your social profiles to verify your online presence and build trust."

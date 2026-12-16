@@ -667,16 +667,16 @@ class VuloCloudTracker {
             wp_send_json_error( null, 403 );
         }
 
-        if ( $this->is_configured() ) {
+        if ( $this->is_configured() && $this->is_tracking_enabled() ) {
             $payload                     = $this->get_tracking_payload();
             $payload['Status']           = 'Deactivated';
             $payload['Deactivated Date'] = time();
 
             $credential = $this->is_connected() ? $this->get_site_credential() : null;
 
-            if ( null !== $credential && $this->is_tracking_enabled() ) {
+            if ( null !== $credential ) {
                 $this->report( $credential['site_id'], $credential['secret'], $payload, true, true );
-            } elseif ( null === $credential ) {
+            } else {
                 $this->send_one_time_report( $payload, 'deactivation_report' );
             }
         }

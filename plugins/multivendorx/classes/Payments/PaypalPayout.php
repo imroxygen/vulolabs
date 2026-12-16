@@ -49,7 +49,7 @@ class PaypalPayout {
                     'settingDescription' => __( 'Choose the environment your PayPal payout integration will use.', 'dc-woocommerce-multi-vendor' ),
                     'desc'               => __(
                         'Use <strong>Sandbox</strong> to test payouts using PayPal developer test accounts. Switch to <strong>Live</strong> when you are ready to send real payouts to stores from your PayPal business account.<br/><a href="https://developer.paypal.com/tools/sandbox/" class="link-item" target="blank">Create and manage PayPal sandbox accounts <i class="adminfont-external"/></i></a>',
-                        'multivendorx'
+                        'dc-woocommerce-multi-vendor'
                     ),
 					'options'            => array(
 						array(

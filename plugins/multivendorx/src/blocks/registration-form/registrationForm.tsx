@@ -60,7 +60,7 @@ const DefaultRegistrationFields = ( {
 				setError(
 					__(
 						'Your store could not be registered. Please try again.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)
 				)
 			)

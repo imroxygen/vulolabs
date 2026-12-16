@@ -81,7 +81,7 @@ class Admin {
 			return;
 		}
 
-		add_menu_page(
+		$hook_suffix = add_menu_page(
 			'VuloPilot',
 			'VuloPilot',
 			'manage_options',
@@ -187,6 +187,19 @@ class Admin {
 
 		// The top-level menu click target duplicates the "Dashboard" submenu it was auto-registered as by add_menu_page().
 		remove_submenu_page( 'vulopilot', 'vulopilot' );
+
+		// Removing the submenu above means get_admin_page_title() can no longer match this
+		// page's slug against any submenu entry, so core's $title global is left null - set it
+		// ourselves before admin-header.php runs its strip_tags( $title ).
+		add_action(
+			"load-{$hook_suffix}",
+			function () {
+				global $title;
+				if ( empty( $title ) ) {
+					$title = __( 'VuloPilot', 'vulopilot' );
+				}
+			}
+		);
 
 		// Stash the same $submenus this method just built.
 		$this->registered_submenus = $submenus;

@@ -25,14 +25,14 @@ export default {
 				{
 					title: __(
 						'Denied from adding or editing products',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'cross',
 				},
 				{
 					title: __(
 						'Cannot process or fulfill orders',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					icon: 'cross',
 				},

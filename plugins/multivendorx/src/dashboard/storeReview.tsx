@@ -237,7 +237,7 @@ const StoreReview: React.FC = () => {
 				headerTitle={__('Store Review', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'See all customer reviews and ratings submitted for your store in one centralized list.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 
@@ -266,7 +266,7 @@ const StoreReview: React.FC = () => {
 						title: `${__('Reply to Review', 'dc-woocommerce-multi-vendor')} – ${selectedReview?.store_name}`,
 						description: __(
 							'View customer reviews and respond to feedback to build trust with shoppers.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 					footer={
@@ -353,7 +353,7 @@ const StoreReview: React.FC = () => {
 							<FormGroupComponent
 								label={__(
 									'Respond to customer',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 								htmlFor="reply"
 							>

@@ -35,7 +35,7 @@ addFilter(
 				settingTitle: __('Store reviews at a glance', 'dc-woocommerce-multi-vendor'),
 				settingSubTitle: __(
 					'Track and manage reviews for all stores.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 			},
 		});

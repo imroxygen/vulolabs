@@ -507,7 +507,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 							<ModuleGuardComponent
 								title={__(
 									'No top coupons found.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -534,7 +534,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 											{
 												label: __(
 													'Orders',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value:
 													customer.orders_count || 0,
@@ -542,7 +542,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 											{
 												label: __(
 													'Email:',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: customer.email,
 											},
@@ -557,7 +557,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 							<ModuleGuardComponent
 								title={__(
 									'No top customers found.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}
@@ -584,7 +584,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 											{
 												label: __(
 													'Commission',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: formatCurrency(
 													store.commission_total || 0
@@ -593,7 +593,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 											{
 												label: __(
 													'Refunded',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												value: formatCurrency(
 													store.commission_refunded ||
@@ -611,7 +611,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 							<ModuleGuardComponent
 								title={__(
 									'No top stores found.',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)}
 							/>
 						)}

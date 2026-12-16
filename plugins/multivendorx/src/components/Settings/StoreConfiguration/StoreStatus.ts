@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Store Status', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Control access and visibility based on store approval status. Configure how pending, denied, under review, suspended, active, and deactivated stores behave within your marketplace.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'store-inventory',
 	submitUrl: 'settings',

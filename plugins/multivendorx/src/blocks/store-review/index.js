@@ -1,4 +1,3 @@
-/* global StoreInfo */
 import { registerBlockType } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
 import {
@@ -127,7 +126,7 @@ registerBlockType('multivendorx/store-review', {
 										id="review-1"
 										aria-label={__(
 											'new product Rated 4 out of 5',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										className="wc-block-review-list-item__rating wc-block-components-review-list-item__rating"
 									>
@@ -196,7 +195,7 @@ registerBlockType('multivendorx/store-review', {
 										id="review-2"
 										aria-label={__(
 											'Hat Rated 4 out of 5',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										className="wc-block-review-list-item__rating wc-block-components-review-list-item__rating"
 									>
@@ -265,7 +264,7 @@ registerBlockType('multivendorx/store-review', {
 										id="review-3"
 										aria-label={__(
 											'T-shirt Rated 5 out of 5',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										className="wc-block-review-list-item__rating wc-block-components-review-list-item__rating"
 									>
@@ -309,7 +308,7 @@ registerBlockType('multivendorx/store-review', {
 										<p>
 											{__(
 												'Great quality t-shirt, fits perfectly and the material is super comfortable! Highly recommended.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										</p>
 									</div>

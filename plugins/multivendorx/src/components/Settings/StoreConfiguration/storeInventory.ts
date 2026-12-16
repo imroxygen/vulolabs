@@ -7,7 +7,7 @@ export default {
 	settingTitle: 'Store Inventory Notifications',
 	headerDescription: __(
 		'Manage inventory alerts and stock monitoring settings for stores in your marketplace.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'store-inventory',
 	submitUrl: 'settings',
@@ -17,7 +17,7 @@ export default {
 			type: 'notice',
 			message: __(
 				'<b>Note: </b>You can configure or customize the notification templates for these alerts from the <b><a class="link-item" href="#&tab=settings&subtab=events-delivery">Notification Settings</a> </b> section.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			noticeType: 'info',
 			display: 'notice',
@@ -51,7 +51,7 @@ export default {
 						textType: 'pre',
 						preText: __(
 							'Notify stores when inventory reaches below',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					},
 					afterElement: {
@@ -97,7 +97,7 @@ export default {
 						textType: 'pre',
 						preText: __(
 							'Notify stores when inventory reaches below',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					},
 					afterElement: {

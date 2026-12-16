@@ -107,13 +107,13 @@ export const TransactionHistory: React.FC = () => {
 					/* translators: %s: store name. */
 					__(
 						'Wallet balance, payouts and statements for %s.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 					selectedStoreLabel
 				)
 			: __(
 					'Wallet balance, payouts and statements for each store.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 
 		// Shown in the page header, beside the title it changes. (Pro's Facilitator tab swaps in its own switcher.)

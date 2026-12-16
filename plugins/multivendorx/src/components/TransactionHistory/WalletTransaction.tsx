@@ -124,7 +124,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 		if (!paymentMethod || paymentMethod === '') {
 			newErrors.payment = __(
 				'Please configure a valid payment method before requesting a withdrawal.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			);
 		}
 
@@ -523,7 +523,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							heading: __('No transactions yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'This store’s wallet records each commission it earns and each payout it receives. They show here after its first sale.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							actions: (
 								<a
@@ -535,14 +535,14 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							),
 							note: __(
 								'A preview with sample transactions. This store’s show here once it sells.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}
 					: {
 							heading: __('No stores yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Every store has a wallet: commissions in, payouts out. Its transactions show here once your first store makes a sale.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							actions: (
 								<a
@@ -554,7 +554,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							),
 							note: __(
 								'A preview with sample transactions. Yours show here once stores sell.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}
 			}
@@ -605,7 +605,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 						title: __('Disburse payment', 'dc-woocommerce-multi-vendor'),
 						description: __(
 							'Release earnings to your stores in a few simple steps - amount, payment processor, and an optional note.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 					}}
 					footer={
@@ -669,7 +669,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 														/* translators: %s: Number of free withdrawals left. */
 														__(
 															'Burning 1 out of %s free withdrawals',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 														freeLeft
 													)}
@@ -678,7 +678,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 												<span>
 													{__(
 														'Free withdrawal limit reached',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												</span>
 											)}
@@ -695,7 +695,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 										<span>
 											{__(
 												'Actual withdrawal:',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}{' '}
 											{formatCurrency(amount || 0)}
 										</span>

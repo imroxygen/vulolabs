@@ -19,7 +19,7 @@ const DefaultRegistrationFields: React.FC = () => (
 			titleIcon="form"
 			desc={__(
 				'Store name and store email are collected by default.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 		>
 			<NoticeComponent
@@ -27,7 +27,7 @@ const DefaultRegistrationFields: React.FC = () => (
 				displayPosition="inline-notice"
 				message={__(
 					'MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 
@@ -89,13 +89,13 @@ const DefaultRegistrationFields: React.FC = () => (
 						<h2>
 							{__(
 								'Set the bar for new stores',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						</h2>
 						<p>
 							{__(
 								'Store name and email are enough to get in the door. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new store is ready to sell from day one.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
 						<div className="mvx-locked-actions">
@@ -106,7 +106,7 @@ const DefaultRegistrationFields: React.FC = () => (
 								{multivendorxAppLocalizer.vuloform.can_activate
 									? __(
 											'Activate VuloForm',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)
 									: __('Install VuloForm for free', 'dc-woocommerce-multi-vendor')}
 							</a>
@@ -130,7 +130,7 @@ const DefaultRegistrationFields: React.FC = () => (
 const RegistrationFormPanel: React.FC = () => {
 	const loadErrorMessage = __(
 		'The form could not be loaded.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	);
 	const { data: embed, error } = useVuloFormPreview(
 		multivendorxAppLocalizer.apiUrl,
@@ -155,7 +155,7 @@ const RegistrationFormPanel: React.FC = () => {
 			companionTitle={__('Enable VuloForm', 'dc-woocommerce-multi-vendor')}
 			companionDesc={__(
 				'This form is built with VuloForm. Activate the plugin to show it and edit it here.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 			activateLabel={__('Activate VuloForm', 'dc-woocommerce-multi-vendor')}
 			installLabel={__('Install VuloForm for free', 'dc-woocommerce-multi-vendor')}
@@ -164,7 +164,7 @@ const RegistrationFormPanel: React.FC = () => {
 				/* translators: %s: VuloForm link. */
 				__(
 					'This form is editable in %s. Use Edit form to change its fields and settings. Changes show here after you save the form and reload this page.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				),
 				'<a href="https://wordpress.org/plugins/vuloform/" target="_blank" rel="noopener noreferrer"><strong>VuloForm</strong></a>'
 			)}

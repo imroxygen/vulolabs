@@ -7,7 +7,7 @@ export default {
 	tabTitle: 'Dashboard Caching',
 	headerDescription: __(
 		'Site errors and events are logged for easy troubleshooting.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'database',
 	groupBySections: true,
@@ -21,7 +21,7 @@ export default {
 			title: __('Cache & Database Tools', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Clear cached data and reset stored statistics.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -33,7 +33,7 @@ export default {
 			color: 'red',
 			desc: __(
 				'Clear all store dashboards transient cache.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			apilink: 'status',
 			method: 'POST',
@@ -46,7 +46,7 @@ export default {
 			label: __('Reset visitors stats table', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Clear all the table data of MultivendorX visitors stats.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			apilink: 'status',
 			method: 'POST',
@@ -58,7 +58,7 @@ export default {
 			title: __('Maintenance Tools', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Recreate the MultiVendorX pages and turn on detailed logging.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -69,7 +69,7 @@ export default {
 			label: __('MultiVendorX page', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'This tool will install all the missing MultiVendorX pages. Pages already defined and set up will not be replaced.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			apilink: 'status',
 			method: 'GET',
@@ -77,10 +77,10 @@ export default {
 		{
 			key: 'multivendorx_adv_log',
 			type: 'checkbox',
-			label: __('Developer log', 'moowoodle'),
+			label: __('Developer log', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'View system logs related to MultiVendorX to help identify errors, warnings, and debugging information.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -97,7 +97,7 @@ export default {
 			title: __('Version Control', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Go back to an earlier MultiVendorX version if an update causes trouble.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -106,7 +106,7 @@ export default {
 			label: __('Rollback version', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'Choose the previous MultiVendorX version you want to switch to.<br>Use this option if you are facing issues after an update and need to restore an earlier version.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 
 			size: '30rem',
@@ -126,7 +126,7 @@ export default {
 			title: __('Notification Events Handling', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'How long notifications are kept, and which of their fields stores can change.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 		},
 		{
@@ -136,7 +136,7 @@ export default {
 			label: __('Notification storage period', 'dc-woocommerce-multi-vendor'),
 			desc: __(
 				'<ul>MultiVendorX stores system notifications for both admins and stores.<br>By default, notifications are saved for 180 days. Only notifications within this period are retained; older notifications are automatically deleted.<br>You can set a custom retention period, which will override the default.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			size: 7,
 			postText: __('days', 'dc-woocommerce-multi-vendor'),
@@ -150,7 +150,7 @@ export default {
                         <li><strong>Restore default</strong> - Clears all existing events and inserts the full default event list.<br></li>\
                         <li><strong>Overwrite and update</strong> - Allows selective overriding of predefined events:<br> When a field is selected, its value will be replaced with the default value during sync.<br> Fields not selected will remain unchanged.<br> Any newly added events will automatically appear in the event list.<br></li>\
                     </ul>',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			options: [
 				{
@@ -177,7 +177,7 @@ export default {
 					value: 'override_notifiers',
 					desc: __(
 						'Sync the assigned recipients for the notification. Options: Store, Admin.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -186,7 +186,7 @@ export default {
 					value: 'override_custom',
 					desc: __(
 						'any additional email addresses added to the notification.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -201,7 +201,7 @@ export default {
 					value: 'override_sms_content',
 					desc: __(
 						'Text message content sent via SMS.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 				{
@@ -210,7 +210,7 @@ export default {
 					value: 'override_system_content',
 					desc: __(
 						'Notification message displayed in the system.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				},
 			],

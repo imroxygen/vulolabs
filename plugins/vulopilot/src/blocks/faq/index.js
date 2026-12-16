@@ -142,12 +142,6 @@ registerBlockType( metadata.name, {
 				questions: [ ...questions, { question: '', answer: '' } ],
 			} );
 
-		const duplicateRow = ( index ) => {
-			const next = questions.slice();
-			next.splice( index + 1, 0, { ...questions[ index ] } );
-			setAttributes( { questions: next } );
-		};
-
 		const removeRow = ( index ) =>
 			setAttributes( {
 				questions: questions.filter( ( _row, i ) => i !== index ),

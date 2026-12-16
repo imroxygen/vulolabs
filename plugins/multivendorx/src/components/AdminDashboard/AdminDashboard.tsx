@@ -147,7 +147,7 @@ const AdminDashboard = () => {
 						/* translators: %1$s: number of days (used twice). */
 						__(
 							'Last %1$s days, compared with the %1$s days before',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						),
 						choice
 					)}
@@ -167,20 +167,20 @@ const AdminDashboard = () => {
 		if (!stage) {
 			return __(
 				'Welcome to MultiVendorX. See how your marketplace is selling, what is waiting for you, and the next step to take.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			);
 		}
 		if (stage.setupComplete) {
 			return __(
 				'Here is how your marketplace is selling, and what is waiting for you.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			);
 		}
 		return sprintf(
 			/* translators: 1: setup steps done, 2: all setup steps, 3: the next step, e.g. "Approve a store". */
 			__(
 				'Welcome to MultiVendorX. %1$s of %2$s setup steps done; next: %3$s.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			stage.doneSteps,
 			stage.totalSteps,

@@ -144,7 +144,6 @@ Post editor sidebar (src/post-editor)
 | `SitemapStylesheet` | `classes/SeoVisibility/SitemapStylesheet.php` | Restyles the sitemap's browser view. |
 | `SitemapUrlRewriter` | `classes/SeoVisibility/SitemapUrlRewriter.php` | Rewrites WordPress core's native sitemap URLs from `/wp-sitemap.xml`/`/wp-sitemap-{provider}-{subtype}-{page}.xml` to the more familiar `/sitemap_index.xml`/`/{subtype}-sitemap{page}.xml`. |
 | `SocialMetaTagsManager` | `classes/SeoVisibility/SocialMetaTagsManager.php` | Outputs Open Graph and Twitter Card tags. |
-| `TagManagerService` | `classes/SeoVisibility/TagManagerService.php` | Outputs the Google Tag Manager snippet. |
 | `TitleFormatter` | `classes/SeoVisibility/TitleFormatter.php` | Resolves title and description templates. |
 | `CrawlerTraffic` | `classes/SeoVisibility/Rest/CrawlerTraffic.php` | - |
 | `IndexNow` | `classes/SeoVisibility/Rest/IndexNow.php` | Backs the Instant Indexing tab's two action-driven cards that don't fit Controllers\Settings' per-field auto-save model (Settings.tsx's own "special component" escape hatch - see that class's docblock): the "Submit URLs" textarea/ |

@@ -7,7 +7,7 @@ export default {
 	headerTitle: __('Setup Widget', 'dc-woocommerce-multi-vendor'),
 	headerDescription: __(
 		'Data from your previous marketplace can be seamlessly transferred using this migration tool.',
-		'multivendorx'
+		'dc-woocommerce-multi-vendor'
 	),
 	headerIcon: 'setup',
 	submitUrl: 'settings',
@@ -20,7 +20,7 @@ export default {
 			position: 'left',
 			desc: __(
 				'Launch the step-by-step wizard to configure your marketplace quickly and effortlessly.',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			),
 			redirect_url: `${multivendorxAppLocalizer.admin_url}index.php?page=multivendorx-setup`,
 		},

@@ -69,7 +69,7 @@ const StoreFollower: React.FC = () => {
 				headerTitle={__('Store Followers', 'dc-woocommerce-multi-vendor')}
 				headerDescription={__(
 					'See all your store followers, engage with them, and grow your loyal customer base.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 			/>
 

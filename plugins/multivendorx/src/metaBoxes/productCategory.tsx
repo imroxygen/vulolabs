@@ -289,12 +289,12 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 		<CardComponent
 			title={__(
 				'Category',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 			titleIcon="category"
 			desc={__(
 				'Where should this product appear in your store?',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			)}
 		>
 			{multivendorxAppLocalizer.admin_settings['product-preferences']
