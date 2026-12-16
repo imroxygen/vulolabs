@@ -30,8 +30,8 @@ class Utill {
 	 *
 	 * @return bool
 	 */
-	public static function vuloform_is_populated() {
-		return (bool) apply_filters( 'vuloform_is_data_populated', false );
+	public static function vuloform_is_data_populated() {
+		return (bool) apply_filters( 'vuloform_has_populated_data', false );
 	}
 
 	/**

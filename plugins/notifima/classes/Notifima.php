@@ -119,7 +119,7 @@ class Notifima {
                 'support' => '<a href="https://wordpress.org/support/plugin/woocommerce-product-stock-alert/" aria-label="' . esc_attr__( 'Visit community forums', 'woocommerce-product-stock-alert' ) . '" target="_blank">' . esc_html__( 'Support', 'woocommerce-product-stock-alert' ) . '</a>',
             );
 
-            if ( ! Utill::notifima_is_populated() ) {
+            if ( ! Utill::notifima_is_data_populated() ) {
                 $row_meta['go_pro'] = '<a href="' . NOTIFIMA_PRO_SHOP_URL . '" class="notifima-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ) . '</a>';
             }
 
@@ -303,7 +303,7 @@ class Notifima {
             '<a href="' . admin_url( 'admin.php?page=notifima#&tab=settings&subtab=automation' ) . '">' . __( 'Settings', 'woocommerce-product-stock-alert' ) . '</a>',
         );
 
-        if ( ! Utill::notifima_is_populated() ) {
+        if ( ! Utill::notifima_is_data_populated() ) {
             $links['go_pro'] = '<a href="' . NOTIFIMA_PRO_SHOP_URL . '" class="notifima-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ) . '</a>';
         }
 

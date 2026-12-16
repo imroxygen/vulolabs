@@ -49,7 +49,7 @@ const QuoteEmailPanel: React.FC = () => {
 		}
 	};
 
-	if (!catalogxAppLocalizer.data_populated || !quote) {
+	if (!catalogxAppLocalizer.is_data_populated || !quote) {
 		return (
 			<ShowProPopup
 				feature={{

@@ -53,7 +53,7 @@ const PreviewTable = ({
 		/>
 	);
 
-	if (!notifimaAppLocalizer.data_populated) {
+	if (!notifimaAppLocalizer.is_data_populated) {
 		return <LockedPreview feature={proFeature}>{sampleTable}</LockedPreview>;
 	}
 

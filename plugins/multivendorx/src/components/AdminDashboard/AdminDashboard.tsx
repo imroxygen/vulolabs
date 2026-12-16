@@ -43,7 +43,7 @@ const greeting = (): string => {
  * the Overview shows without a tab bar.
  */
 const AdminDashboard = () => {
-	const isPro = !!multivendorxAppLocalizer.data_populated;
+	const isPro = !!multivendorxAppLocalizer.is_data_populated;
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 	const firstName = multivendorxAppLocalizer.user_first_name ?? '';
 	const location = useLocation();

@@ -36,7 +36,7 @@ export default {
 					label: 'Identity verification',
 					connected: true,
 					disableBtn: true,
-					...(!multivendorxAppLocalizer.data_populated && {
+					...(!multivendorxAppLocalizer.is_data_populated && {
 						badgeColor: 'purple',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
@@ -127,7 +127,7 @@ export default {
 					moduleEnabled: 'marketplace-compliance',
 					proSetting: true,
 					disableBtn: true,
-					...(!multivendorxAppLocalizer.data_populated && {
+					...(!multivendorxAppLocalizer.is_data_populated && {
 						badgeColor: 'purple',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
@@ -225,7 +225,7 @@ export default {
 					disableBtn: true,
 					moduleEnabled: 'marketplace-compliance',
 					proSetting: true,
-					...(!multivendorxAppLocalizer.data_populated && {
+					...(!multivendorxAppLocalizer.is_data_populated && {
 						badgeColor: 'purple',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
@@ -340,7 +340,7 @@ export default {
 					icon: 'product',
 					label: 'Product compliance',
 					disableBtn: true,
-					...(!multivendorxAppLocalizer.data_populated && {
+					...(!multivendorxAppLocalizer.is_data_populated && {
 						badgeColor: 'purple',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),

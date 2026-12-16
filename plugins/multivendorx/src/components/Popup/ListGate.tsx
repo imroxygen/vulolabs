@@ -48,7 +48,7 @@ export function ListGate({
 }: ListGateProps) {
 	const { modules } = useModules();
 
-	if (pro && !multivendorxAppLocalizer.data_populated) {
+	if (pro && !multivendorxAppLocalizer.is_data_populated) {
 		return <LockedPreview feature={feature}>{sample}</LockedPreview>;
 	}
 

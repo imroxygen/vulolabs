@@ -30,7 +30,7 @@ const greeting = (): string => {
  * the Overview shows without a tab bar.
  */
 const AdminDashboard = () => {
-	const isPro = !!catalogxAppLocalizer.data_populated;
+	const isPro = !!catalogxAppLocalizer.is_data_populated;
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 	const firstName = catalogxAppLocalizer.user_first_name ?? '';
 	const location = useLocation();

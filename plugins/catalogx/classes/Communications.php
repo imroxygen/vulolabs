@@ -73,7 +73,7 @@ class Communications {
 
 		$links = array_merge( $plugin_links, $links );
 
-		if ( ! Utill::catalogx_is_populated() ) {
+		if ( ! Utill::catalogx_is_data_populated() ) {
 			$links[] =
 				'<a href="' .
 				esc_url( CATALOGX_PRO_SHOP_URL ) .
@@ -110,7 +110,7 @@ class Communications {
 			),
 		);
 
-		if ( ! Utill::catalogx_is_populated() ) {
+		if ( ! Utill::catalogx_is_data_populated() ) {
 			$row_meta['pro'] = sprintf(
 				'<a href="%s" class="catalogx-pro-plugin" target="_blank" style="font-weight:700;background:linear-gradient(110deg,rgb(63,20,115) 0%%,25%%,rgb(175 59 116) 50%%,75%%,rgb(219 75 84) 100%%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;" title="%s">%s</a>',
 				esc_url( CATALOGX_PRO_SHOP_URL ),

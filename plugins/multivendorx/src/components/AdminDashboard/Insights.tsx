@@ -25,7 +25,7 @@ interface DashboardData {
 	period_choices?: number[];
 	/** The store's currency code. */
 	currency?: string;
-	data_populated?: boolean;
+	is_data_populated?: boolean;
 	/** Ids of the modules that are on. */
 	modules: string[];
 	/** All-time counts, for the setup steps. */
@@ -699,7 +699,7 @@ const Insights: React.FC<InsightsProps> = ({
 	// The figures start with the first sale. Before it every tile and chart would be zero, and the setup card already
 	// says what to do next, so it is the whole dashboard (with anything already waiting in the queue).
 	const hasData = data.totals.orders > 0;
-	const isPro = !!multivendorxAppLocalizer.data_populated;
+	const isPro = !!multivendorxAppLocalizer.is_data_populated;
 	const currency = data.currency ?? 'USD';
 	const money = (amount: number) => formatMoney(amount, currency);
 	const topMax = Math.max(1, ...data.top_stores.map((store) => store.sales));

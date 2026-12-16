@@ -114,7 +114,7 @@ const BrandVisibilityTab = ({ initialScannerId }: BrandVisibilityTabProps) => {
 		'vulopilot_brand_offsite_mentions_card'
 	);
 
-	const isModuleGate = Boolean(vulopilotAppLocalizer.data_populated);
+	const isModuleGate = Boolean(vulopilotAppLocalizer.is_data_populated);
 
 	const [isProPopupOpen, setIsProPopupOpen] = useState(false);
 	const openProPopup = () => setIsProPopupOpen(true);

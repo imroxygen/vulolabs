@@ -250,7 +250,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!multivendorxAppLocalizer.data_populated;
+	const isPro = !!multivendorxAppLocalizer.is_data_populated;
 
 	useEffect(() => {
 		axios

@@ -147,7 +147,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: `https://dualcube.com/custom-development/?${UTM}`,
 	},
-	...(moowoodleAppLocalizer.data_populated
+	...(moowoodleAppLocalizer.is_data_populated
 		? [
 				{
 					icon: 'person',
@@ -229,7 +229,7 @@ const DashboardTab: React.FC<object> = () => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!moowoodleAppLocalizer.data_populated;
+	const isPro = !!moowoodleAppLocalizer.is_data_populated;
 
 	useEffect(() => {
 		axios

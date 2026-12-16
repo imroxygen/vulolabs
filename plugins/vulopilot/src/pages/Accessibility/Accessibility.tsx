@@ -37,7 +37,7 @@ const samplePath = (close: boolean): string => {
 /** Score history without Pro: a sample of the real chart, marked as such, that opens the Pro popup. */
 const AccessibilityHistorySample = () => {
 	// Pro is active but this module is off: point to the switch, nothing to sell.
-	if (vulopilotAppLocalizer.data_populated) {
+	if (vulopilotAppLocalizer.is_data_populated) {
 		return (
 			<Card title={__('Score history', 'vulopilot')} icon="analytics">
 				<EmptyState
