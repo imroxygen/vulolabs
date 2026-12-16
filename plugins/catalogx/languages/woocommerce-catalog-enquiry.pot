@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T08:47:31+00:00\n"
+"POT-Creation-Date: 2026-12-16T11:25:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-catalog-enquiry\n"
@@ -133,50 +133,65 @@ msgstr ""
 msgid "Product already added to quote cart."
 msgstr ""
 
-#: classes/Discovery/Communications.php:54
+#: classes/Discovery/Communications.php:55
 msgid "Customize Your Enquiry Forms with VuloForm!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:55
+#: classes/Discovery/Communications.php:56
 msgid "Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements."
 msgstr ""
 
-#: classes/Discovery/Communications.php:60
+#: classes/Discovery/Communications.php:61
 msgid "VuloForm"
 msgstr ""
 
-#: classes/Discovery/Communications.php:63
-#: classes/Discovery/Communications.php:101
+#: classes/Discovery/Communications.php:64
+#: classes/Discovery/Communications.php:102
 #: assets/js/index.js:1
 msgid "Learn more"
 msgstr ""
 
-#: classes/Discovery/Communications.php:69
-#: classes/Discovery/Communications.php:107
+#: classes/Discovery/Communications.php:70
+#: classes/Discovery/Communications.php:108
+#: classes/Discovery/Communications.php:161
 #: classes/EngagementProvider.php:110
 msgid "Dismiss"
 msgstr ""
 
-#: classes/Discovery/Communications.php:92
+#: classes/Discovery/Communications.php:93
 msgid "Personalize Your Enquiry Emails with VuloMail!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:93
+#: classes/Discovery/Communications.php:94
 msgid "Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers."
 msgstr ""
 
-#: classes/Discovery/Communications.php:98
+#: classes/Discovery/Communications.php:99
 msgid "VuloMail"
 msgstr ""
 
+#: classes/Discovery/Communications.php:144
+msgid "CatalogX Pro needs an update"
+msgstr ""
+
+#. translators: %s: Minimum required CatalogX Pro version.
+#: classes/Discovery/Communications.php:147
+#, php-format
+msgid "This version of CatalogX needs CatalogX Pro %s or later. Update Pro to keep every feature working."
+msgstr ""
+
+#: classes/Discovery/Communications.php:155
+msgid "Update now"
+msgstr ""
+
 #. translators: %s: Plugin name.
-#: classes/Discovery/Communications.php:141
+#: classes/Discovery/Communications.php:194
 #, php-format
 msgid "Activate %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: classes/Discovery/Communications.php:150
+#: classes/Discovery/Communications.php:203
 #, php-format
 msgid "Install %s"
 msgstr ""
@@ -584,19 +599,19 @@ msgstr ""
 msgid "Quarterly"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:132
+#: modules/Enquiry/Rest.php:137
 msgid "Enquiries are not available for your account."
 msgstr ""
 
-#: modules/Enquiry/Rest.php:137
+#: modules/Enquiry/Rest.php:142
 msgid "Enquiries are not available for one or more of these products."
 msgstr ""
 
-#: modules/Enquiry/Rest.php:268
+#: modules/Enquiry/Rest.php:273
 msgid "MULTIPLE PRODUCTS"
 msgstr ""
 
-#: modules/Enquiry/Rest.php:305
+#: modules/Enquiry/Rest.php:310
 msgid "Enquiry sent successfully"
 msgstr ""
 

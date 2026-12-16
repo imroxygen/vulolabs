@@ -61,7 +61,7 @@ The settings forms are the exception: zyra's `InputRenderer` saves them itself (
 | `providers` | Every provider definition (label, fields) |
 | `sms_triggers` | Every alert definition |
 | `active_plugins`, `plugins_url` | Which plugins a locked setting can depend on are active (WooCommerce), and where to get them |
-| `khali_dabba`, `active_modules` | Read by zyra's shared components; always `false` and `[]` here |
+| `data_populated`, `active_modules` | Read by zyra's shared components; always `false` and `[]` here |
 
 ## 5. Conventions
 

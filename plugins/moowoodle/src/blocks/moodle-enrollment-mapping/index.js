@@ -109,8 +109,8 @@ const ProductTab = () => {
 						}}
 					/>
 
-					<Disabled isDisabled={!moowoodleProduct.khali_dabba}>
-						<ProTag isProVersion={moowoodleProduct.khali_dabba} />
+					<Disabled isDisabled={!moowoodleProduct.is_data_populated}>
+						<ProTag isProVersion={moowoodleProduct.is_data_populated} />
 						<RadioControl
 							selected={linkType}
 							options={[
@@ -154,7 +154,7 @@ const ProductTab = () => {
 					</p>
 				)}
 
-				<Disabled isDisabled={!moowoodleProduct.khali_dabba}>
+				<Disabled isDisabled={!moowoodleProduct.is_data_populated}>
 					<>
 						{/* Expiry Days */}
 						<p className="form-field input">
@@ -172,7 +172,7 @@ const ProductTab = () => {
 								}
 							/>
 							<ProTag
-								isProVersion={moowoodleProduct.khali_dabba}
+								isProVersion={moowoodleProduct.is_data_populated}
 							/>
 						</p>
 
@@ -201,7 +201,7 @@ const ProductTab = () => {
 								onChange={setExpiryType}
 							/>
 							<ProTag
-								isProVersion={moowoodleProduct.khali_dabba}
+								isProVersion={moowoodleProduct.is_data_populated}
 							/>
 						</p>
 
@@ -226,7 +226,7 @@ const ProductTab = () => {
 									}}
 								/>
 								<ProTag
-									isProVersion={moowoodleProduct.khali_dabba}
+									isProVersion={moowoodleProduct.is_data_populated}
 								/>
 							</p>
 							{enableEnrollmentExtension && (
@@ -273,7 +273,7 @@ const ProductTab = () => {
 							)}
 						</div>
 
-						{!moowoodleProduct.khali_dabba && (
+						{!moowoodleProduct.is_data_populated && (
 							<span className="description">
 								{__('Available in MooWoodle Pro.', 'moowoodle')}
 							</span>

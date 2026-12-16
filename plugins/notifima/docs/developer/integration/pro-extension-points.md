@@ -2,7 +2,7 @@
 
 ## No PHP-level coupling
 
-Unlike `multivendorx-pro` (which does direct `use MultiVendorX\...` imports against the free `multivendorx` plugin and won't boot without it), `notifima-pro` has **zero PHP-level dependency** on this plugin — no `use Notifima\...` imports found in `plugins/notifima-pro/classes/` or `plugins/notifima-pro/modules/` (there is no `modules/` there either). The two plugins are independent WordPress plugins that happen to share a product line and a license-check convention (`Utill::is_khali_dabba()` here, its own equivalent in `notifima-pro`). See the parent repo's `.claude/rules/plugin-families.md` for the general pattern this follows.
+Unlike `multivendorx-pro` (which does direct `use MultiVendorX\...` imports against the free `multivendorx` plugin and won't boot without it), `notifima-pro` has **zero PHP-level dependency** on this plugin — no `use Notifima\...` imports found in `plugins/notifima-pro/classes/` or `plugins/notifima-pro/modules/` (there is no `modules/` there either). The two plugins are independent WordPress plugins that happen to share a product line and a license-check convention (`Utill::notifima_is_populated()` here, its own equivalent in `notifima-pro`). See the parent repo's `.claude/rules/plugin-families.md` for the general pattern this follows.
 
 ## The entire integration surface: three JS filters
 

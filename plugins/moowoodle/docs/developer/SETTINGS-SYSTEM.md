@@ -26,7 +26,7 @@ The separate **Synchronization** admin page (its own top-level menu item, not a 
 | Cohorts | `Synchronization/cohort.ts` | Cohort↔product synchronization — Pro |
 | Users | `Synchronization/user.ts` | Sync direction, role mapping, profile field mapping, real-time profile sync — mostly Pro |
 
-A field marked `proSetting: true` renders but is disabled/overlaid with an upgrade prompt when the license isn't active (`Util::is_khali_dabba()` on the PHP side, `appLocalizer.khali_dabba` on the JS side) — it is **not** hidden entirely.
+A field marked `proSetting: true` renders but is disabled/overlaid with an upgrade prompt when the license isn't active (`Util::moowoodle_is_populated()` on the PHP side, `moowoodleAppLocalizer.data_populated` on the JS side) — it is **not** hidden entirely.
 
 ## Adding a new settings tab
 
