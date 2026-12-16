@@ -28,7 +28,7 @@ foreach ( $submenu_items as $slug => $submenu_item ) {
 
 Each submenu link's callback is `'__return_null'` — the actual page body is always `create_setting_page()`'s single mount div; only the URL hash differs, and the React app reads it client-side. `remove_submenu_page( 'notifima', 'notifima' )` (`classes/Admin.php:122`) then hides the redundant first auto-generated submenu entry (WordPress always adds one matching the parent slug).
 
-There is **no `multivendorx_submenus`-style filter** here for a third party to register an additional tab — the four tabs above are the complete, hardcoded list. A "Go Pro" submenu is conditionally added (`! Utill::is_khali_dabba()`, `classes/Admin.php:104-120`) pointing at an external redirect handler.
+There is **no `multivendorx_submenus`-style filter** here for a third party to register an additional tab — the four tabs above are the complete, hardcoded list. A "Go Pro" submenu is conditionally added (`! Utill::notifima_is_populated()`, `classes/Admin.php:104-120`) pointing at an external redirect handler.
 
 ## Tab routing, client-side
 

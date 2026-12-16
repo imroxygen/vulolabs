@@ -36,14 +36,18 @@ jQuery(document).ready(function ($) {
 			wrapper.classList.remove('show-register');
 		}
 	}
-	document.querySelectorAll('.multivendorx-tab').forEach((tab) => {
-		tab.addEventListener('click', function () {
-			const type = this.dataset.tab;
-			document.querySelectorAll('.multivendorx-tab').forEach(t => t.classList.remove('active'));
-			this.classList.add('active');
+	document.addEventListener('click', function (event) {
+		const tab = event.target.closest('.multivendorx-tab');
 
-			toggleAuth(type);
-		});
+		if (!tab) {
+			return;
+		}
+
+		const type = tab.dataset.tab;
+		document.querySelectorAll('.multivendorx-tab').forEach(t => t.classList.remove('active'));
+		tab.classList.add('active');
+
+		toggleAuth(type);
 	});
 	toggleAuth('login');
 });

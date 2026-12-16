@@ -29,7 +29,7 @@ Every `apply_filters()` call this plugin defines as a real extension point.
 - [Frontend / Blocks](#frontend--blocks)
   - [`notifima_initialize_blocks`](#notifima_initialize_blocks)
 - [Licensing](#licensing)
-  - [`kothay_dabba_notifima`](#kothay_dabba_notifima-naming-outlier)
+  - [`notifima_is_data_populated`](#notifima_is_data_populated)
   - [`notifima_update_pro_data`](#notifima_update_pro_data)
 - [Third-party pass-through](#third-party-pass-through)
 - [Legacy aliases](#legacy-aliases)
@@ -142,7 +142,7 @@ Same reversed-prefix pattern as above, for admin styles (`notifima-admin-style`)
 
 ### `notifima_subscribe_form_localize_data`
 
-Filters the data object localized to the `notifima-subscribe-form` script handle (`subscription` JS global). Default includes `khali_dabba` (license state), `lead_time`, `display_type`.
+Filters the data object localized to the `notifima-subscribe-form` script handle (`subscription` JS global). Default includes `data_populated` (license state), `lead_time`, `display_type`.
 
 **Source**: `classes/FrontendScripts.php:284`
 
@@ -162,9 +162,9 @@ Filters the list of discovered Gutenberg blocks (name/textdomain/path tuples) be
 
 ## Licensing
 
-### `kothay_dabba_notifima` (naming outlier)
+### `notifima_is_data_populated`
 
-Backs `Utill::is_khali_dabba()` — returns whether the Pro plugin is active/licensed. Default `false`. Prefix segments are in reversed order (product name last, not first) compared to this codebase's convention — a deliberately playful name (mirrors the `is_khali_dabba()`/`kothay_dabba` naming used across this product family's license-check filters, not unique to this plugin) but still an outlier against the `notifima_`-prefix-first convention; don't use this ordering for a new hook.
+Backs `Utill::notifima_is_populated()` — returns whether the Pro plugin is active/licensed. Default `false`.
 
 **Source**: `classes/Utill.php:109`
 

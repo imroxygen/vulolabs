@@ -125,7 +125,7 @@ The complete list is in [REST-API](REST-API.md).
 
 - One webpack entry, `src/index.tsx`. `Admin\Menu` prints a root element on each admin screen and `src/index.tsx` renders the matching tree (see its file comment). The main menu mounts into `#admin-main-wrapper`; Orders, Products, Customers, Inventory, Shipping, AI, Workflows and Marketing use their own root ids.
 - The tabs of the main menu are read from `location.hash` (`#&tab=dashboard`), registered in `src/routes.ts`.
-- `vulocartLocalizer` (printed by `Menu::enqueue_admin_script()`) carries the REST URL, nonce, active modules, formats and the Pro flag `khali_dabba`.
+- `vulocartLocalizer` (printed by `Menu::enqueue_admin_script()`) carries the REST URL, nonce, active modules, formats and the Pro flag `data_populated`.
 - Settings screens are described declaratively in `src/settings/*.ts` and drawn by zyra's `InputRenderer`. See [SETTINGS-SYSTEM](SETTINGS-SYSTEM.md).
 - Pro adds its screens through `@wordpress/hooks` filters (`vulocart_product_edit_sections`, `vulocart_ai_view`, ...). Free reads them with `applyFilters()`. The full list is in [EXTENSION-POINTS](EXTENSION-POINTS.md#javascript-filters).
 - `src/index.tsx` renders on `DOMContentLoaded` so Pro's bundle has already registered its filters.
@@ -141,7 +141,7 @@ Two systems exist side by side:
 
 ## Pro detection
 
-`Utill::is_khali_dabba()` returns the value of the `kothay_dabba_vulocart` filter, which only vulocart-pro answers (true while it is installed, active and licensed). Free code never checks for the Pro plugin directly.
+`Utill::vulocart_is_populated()` returns the value of the `vulocart_is_data_populated` filter, which only vulocart-pro answers (true while it is installed, active and licensed). Free code never checks for the Pro plugin directly.
 
 ## Related
 

@@ -15,7 +15,7 @@ New PHP hooks in this codebase are prefixed `notifima_` (snake_case), per the pa
 - `notifima_pro_subscribers_list` (filters.md) — `_pro` infix, which this codebase's convention explicitly says not to use even in Pro-facing hook names.
 - `admin_notifima_register_scripts` / `admin_notifima_register_styles` (filters.md) — prefix segments in reversed order (`admin_notifima_` instead of `notifima_admin_`).
 - `product_backin_stock_send_admin` (filters.md) — no `notifima_` prefix at all, plus a `backin`/`back_in` spelling inconsistency against this plugin's own `ProductBackInStockEmail` class name.
-- `kothay_dabba_notifima` (filters.md) — prefix segments in reversed order (product name at the end); a deliberately obscure name mirroring the `is_khali_dabba()`/`kothay_dabba` license-check convention used elsewhere in this product family, not a typo, but still a naming-order outlier.
+- `notifima_is_data_populated` (filters.md) — backs `Utill::notifima_is_populated()`, the license-check convention used elsewhere in this product family.
 
 Don't use any of these as a template for a new hook — new hooks should be `notifima_` snake_case, prefix first.
 
