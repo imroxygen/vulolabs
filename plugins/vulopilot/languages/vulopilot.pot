@@ -1,14 +1,14 @@
 # Copyright (c) 2026 VuloLabs Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: VuloPilot 1.0.1\n"
+"Project-Id-Version: VuloPilot 1.0.2\n"
 "Report-Msgid-Bugs-To: https://vulopilot.com/contact/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T09:20:10+00:00\n"
+"POT-Creation-Date: 2026-12-17T06:32:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vulopilot\n"
@@ -16,7 +16,9 @@ msgstr ""
 #. Plugin Name of the plugin
 #: vulopilot.php
 #: classes/Abilities/Abilities.php:66
+#: classes/Admin.php:199
 #: classes/Content/BlockRegistrar.php:40
+#: assets/js/index.js:1
 #: assets/js/index.js:30
 msgid "VuloPilot"
 msgstr ""
@@ -294,7 +296,7 @@ msgid "Performance"
 msgstr ""
 
 #: classes/Admin.php:125
-#: classes/Admin.php:290
+#: classes/Admin.php:303
 #: assets/js/index.js:1
 #: assets/js/index.js:20
 #: assets/js/index.js:30
@@ -334,19 +336,19 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: classes/Admin.php:288
+#: classes/Admin.php:301
 #: assets/js/index.js:1
 #: assets/js/index.js:12
 #: assets/js/post-editor.js:1
 msgid "AI Visibility"
 msgstr ""
 
-#: classes/Admin.php:289
+#: classes/Admin.php:302
 #: assets/js/index.js:1
 msgid "SEO & Content"
 msgstr ""
 
-#: classes/Admin.php:291
+#: classes/Admin.php:304
 msgid "Tools"
 msgstr ""
 
@@ -650,10 +652,26 @@ msgstr ""
 msgid "Table of Contents"
 msgstr ""
 
-#. translators: 1: deleted page/post title, 2: its old URL path, 3: Redirects tab URL.
-#: classes/Content/TrashedPostRedirector.php:95
+#. translators: %s: deleted page/post title.
+#: classes/Content/TrashedPostRedirector.php:106
 #, php-format
-msgid "<strong>%1$s</strong> has been deleted. VuloPilot doesn't redirect it automatically - if %2$s is still linked to elsewhere or indexed by search engines, you can <a href=\"%3$s\">add a redirect for it</a>."
+msgid "\"%s\" has been deleted"
+msgstr ""
+
+#. translators: %s: the deleted post's old URL path.
+#: classes/Content/TrashedPostRedirector.php:108
+#, php-format
+msgid "VuloPilot doesn't redirect it automatically - if %s is still linked to elsewhere or indexed by search engines, you can add a redirect for it."
+msgstr ""
+
+#: classes/Content/TrashedPostRedirector.php:113
+msgid "Add a redirect"
+msgstr ""
+
+#: classes/Content/TrashedPostRedirector.php:119
+#: classes/Sdk/ExtensionManager.php:160
+#: assets/js/index.js:5
+msgid "Dismiss"
 msgstr ""
 
 #: classes/Dashboard/Rest/DashboardLayout.php:76
@@ -672,7 +690,7 @@ msgstr ""
 msgid "Rank Math SEO"
 msgstr ""
 
-#: classes/Migration/RankMathMigrator.php:199
+#: classes/Migration/RankMathMigrator.php:203
 #: classes/Migration/YoastSeoMigrator.php:181
 msgid "robots.txt content was copied into VuloPilot, but a real robots.txt file still exists on your server - WordPress serves that file directly and ignores every plugin's own robots.txt output (VuloPilot's included) while it's there. Remove or rename the physical robots.txt file at your site's root for VuloPilot's version to take effect."
 msgstr ""
@@ -694,7 +712,7 @@ msgid "Yoast SEO"
 msgstr ""
 
 #. translators: %d: Yoast's own readability score, 0-100.
-#: classes/Migration/YoastSeoMigrator.php:284
+#: classes/Migration/YoastSeoMigrator.php:288
 #, php-format
 msgid "Readability score from Yoast: %d/100."
 msgstr ""
@@ -1331,20 +1349,26 @@ msgstr ""
 msgid "Site-wide"
 msgstr ""
 
-#. translators: 1: extension name, 2: extension version, 3: minimum required VuloPilot version, 4: installed VuloPilot version.
-#: classes/Sdk/ExtensionManager.php:114
-#, php-format
-msgid "VuloPilot: \"%1$s\" (v%2$s) requires VuloPilot %3$s or newer - you have %4$s. This extension was not loaded."
-msgstr ""
-
 #. translators: 1: extension name, 2: minimum required VuloPilot version.
-#: classes/Sdk/ExtensionManager.php:140
+#: classes/Sdk/ExtensionManager.php:115
 #, php-format
 msgid "Extension \"%1$s\" was not loaded - it requires VuloPilot %2$s or newer."
 msgstr ""
 
+#. translators: %s: extension name.
+#: classes/Sdk/ExtensionManager.php:147
+#, php-format
+msgid "\"%s\" was not loaded"
+msgstr ""
+
+#. translators: 1: extension name, 2: extension version, 3: minimum required VuloPilot version, 4: installed VuloPilot version.
+#: classes/Sdk/ExtensionManager.php:150
+#, php-format
+msgid "\"%1$s\" (v%2$s) requires VuloPilot %3$s or newer - you have %4$s."
+msgstr ""
+
 #. translators: 1: extension name, 2: exception message.
-#: classes/Sdk/ExtensionManager.php:161
+#: classes/Sdk/ExtensionManager.php:178
 #, php-format
 msgid "Extension \"%1$s\" failed to register: %2$s"
 msgstr ""
@@ -1547,13 +1571,13 @@ msgid "This content is already shaped like %s content (matching headings/list st
 msgstr ""
 
 #: classes/SeoVisibility/HtmlSitemapRenderer.php:24
-#: modules/GeoAnalysis/LlmsTxtGenerator.php:138
+#: modules/GeoAnalysis/LlmsTxtGenerator.php:93
 #: assets/js/index.js:1
 msgid "Posts"
 msgstr ""
 
 #: classes/SeoVisibility/HtmlSitemapRenderer.php:25
-#: modules/GeoAnalysis/LlmsTxtGenerator.php:134
+#: modules/GeoAnalysis/LlmsTxtGenerator.php:89
 #: assets/js/index.js:1
 msgid "Pages"
 msgstr ""
@@ -1564,7 +1588,7 @@ msgid "Media"
 msgstr ""
 
 #: classes/SeoVisibility/HtmlSitemapRenderer.php:27
-#: modules/GeoAnalysis/LlmsTxtGenerator.php:142
+#: modules/GeoAnalysis/LlmsTxtGenerator.php:97
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 #: assets/js/index.js:9
@@ -2403,59 +2427,64 @@ msgstr ""
 msgid "A search-optimized title improves click-through from search results: %s"
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:155
+#: classes/SeoVisibility/SitemapStylesheet.php:167
 #: assets/js/index.js:1
 msgid "XML Sitemap"
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:156
-msgid "This XML Sitemap is generated by VuloPilot powered by WordPress to make your content more visible for search engines."
+#: classes/SeoVisibility/SitemapStylesheet.php:168
+msgid "This XML Sitemap makes your content more visible for search engines."
 msgstr ""
 
 #. translators: %s: real count of child sitemaps in this index.
-#: classes/SeoVisibility/SitemapStylesheet.php:162
+#: classes/SeoVisibility/SitemapStylesheet.php:174
 #, php-format
 msgid "This XML Sitemap Index file contains %s sitemaps."
 msgstr ""
 
 #. translators: %s: real count of URLs in this sitemap.
-#: classes/SeoVisibility/SitemapStylesheet.php:167
+#: classes/SeoVisibility/SitemapStylesheet.php:179
 #, php-format
 msgid "Number of URLs in this XML Sitemap: %s."
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:187
+#: classes/SeoVisibility/SitemapStylesheet.php:199
 msgid "https://www.sitemaps.org/"
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:187
+#: classes/SeoVisibility/SitemapStylesheet.php:199
 msgid "Learn more about XML sitemaps."
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:194
+#: classes/SeoVisibility/SitemapStylesheet.php:206
 #: modules/TechnicalSeo/Scanners/SitemapScanner.php:38
 #: assets/js/index.js:1
 msgid "Sitemap"
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:194
+#: classes/SeoVisibility/SitemapStylesheet.php:206
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "URL"
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:196
+#: classes/SeoVisibility/SitemapStylesheet.php:208
 msgid "Last Modified"
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:199
+#: classes/SeoVisibility/SitemapStylesheet.php:211
 msgid "Change Frequency"
 msgstr ""
 
-#: classes/SeoVisibility/SitemapStylesheet.php:202
+#: classes/SeoVisibility/SitemapStylesheet.php:214
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Priority"
+msgstr ""
+
+#: classes/SeoVisibility/SitemapStylesheet.php:217
+#: assets/js/index.js:1
+msgid "Image"
 msgstr ""
 
 #: classes/SeoVisibility/SocialMetaTagsManager.php:182
@@ -2483,7 +2512,9 @@ msgstr ""
 #: classes/Settings/GoogleAnalyticsClient.php:90
 #: classes/Settings/GoogleAnalyticsClient.php:138
 #: classes/Settings/GoogleAnalyticsClient.php:203
-#: classes/Settings/GoogleServicesConnection.php:258
+#: classes/Settings/GoogleServicesConnection.php:264
+#: classes/Settings/GoogleTagManagerClient.php:40
+#: classes/Settings/GoogleTagManagerClient.php:81
 msgid "Not connected to Google."
 msgstr ""
 
@@ -2521,58 +2552,83 @@ msgstr ""
 msgid "Google connect broker returned a non-JSON response (HTTP %d)."
 msgstr ""
 
-#: classes/Settings/GoogleServicesConnection.php:274
+#: classes/Settings/GoogleServicesConnection.php:280
 msgid "Could not fetch your Search Console properties."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:192
+#: classes/Settings/GoogleTagManagerClient.php:56
+msgid "Could not fetch your Google Tag Manager accounts."
+msgstr ""
+
+#: classes/Settings/GoogleTagManagerClient.php:97
+msgid "Could not fetch this account’s containers."
+msgstr ""
+
+#: classes/Settings/Rest/GoogleServices.php:230
 msgid "Google Connect isn’t configured for this build yet."
 msgstr ""
 
 #. translators: %s: the Google connect service's own explanation.
-#: classes/Settings/Rest/GoogleServices.php:221
+#: classes/Settings/Rest/GoogleServices.php:259
 #, php-format
 msgid "Google connect service: %s"
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:224
+#: classes/Settings/Rest/GoogleServices.php:262
 msgid "The Google connect service could not start the connection. Please try again later."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:288
+#: classes/Settings/Rest/GoogleServices.php:328
 msgid "No site selected."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:299
+#: classes/Settings/Rest/GoogleServices.php:339
 msgid "That property isn’t in your Search Console account."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:328
+#: classes/Settings/Rest/GoogleServices.php:368
 msgid "No property given."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:352
+#: classes/Settings/Rest/GoogleServices.php:392
 msgid "Account, property, and data stream are all required."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:365
+#: classes/Settings/Rest/GoogleServices.php:405
 msgid "That Analytics account isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:371
+#: classes/Settings/Rest/GoogleServices.php:411
 msgid "That Analytics property isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:383
+#: classes/Settings/Rest/GoogleServices.php:423
 msgid "That data stream isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:421
+#: classes/Settings/Rest/GoogleServices.php:461
 msgid "No AdSense account selected."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:433
+#: classes/Settings/Rest/GoogleServices.php:473
 msgid "That AdSense account isn’t available."
+msgstr ""
+
+#: classes/Settings/Rest/GoogleServices.php:503
+msgid "No account given."
+msgstr ""
+
+#: classes/Settings/Rest/GoogleServices.php:516
+#: classes/Settings/Rest/GoogleServices.php:552
+msgid "That Tag Manager account isn’t available."
+msgstr ""
+
+#: classes/Settings/Rest/GoogleServices.php:539
+msgid "Account and container are both required."
+msgstr ""
+
+#: classes/Settings/Rest/GoogleServices.php:564
+msgid "That container isn’t available."
 msgstr ""
 
 #: classes/Settings/Rest/Settings.php:238
@@ -2580,95 +2636,95 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:266
+#: classes/Settings/Rest/Settings.php:256
 #: assets/js/index.js:1
 msgid "Settings reset to defaults."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:285
+#: classes/Settings/Rest/Settings.php:275
 #: assets/js/index.js:1
 msgid "Cache cleared."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:302
-#: classes/Settings/Rest/Settings.php:368
+#: classes/Settings/Rest/Settings.php:292
+#: classes/Settings/Rest/Settings.php:358
 msgid "The notification email address isn't valid."
 msgstr ""
 
 #. translators: %s is the site name.
-#: classes/Settings/Rest/Settings.php:318
+#: classes/Settings/Rest/Settings.php:308
 #, php-format
 msgid "[%s] VuloPilot test email"
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:321
+#: classes/Settings/Rest/Settings.php:311
 msgid "This is a test email from VuloPilot's Notifications settings. If you received this, your notification email is configured correctly."
 msgstr ""
 
 #. translators: %s is the recipient email address.
-#: classes/Settings/Rest/Settings.php:337
+#: classes/Settings/Rest/Settings.php:327
 #, php-format
 msgid "Test email sent to %s."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:340
-#: classes/Settings/Rest/Settings.php:436
+#: classes/Settings/Rest/Settings.php:330
+#: classes/Settings/Rest/Settings.php:426
 msgid "wp_mail() returned false - check your site's mail configuration."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:356
+#: classes/Settings/Rest/Settings.php:346
 msgid "Sending a test report requires VuloPilot Pro."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:399
+#: classes/Settings/Rest/Settings.php:389
 msgid "Could not generate a test report. Please try again."
 msgstr ""
 
 #. translators: %s is the site name.
-#: classes/Settings/Rest/Settings.php:415
+#: classes/Settings/Rest/Settings.php:405
 #, php-format
 msgid "[%s] Your test report is ready"
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:418
+#: classes/Settings/Rest/Settings.php:408
 msgid "This is a test report from VuloPilot's Reports settings. Sign in to your dashboard's Reports page to view and download it."
 msgstr ""
 
 #. translators: %s is the recipient email address.
-#: classes/Settings/Rest/Settings.php:433
+#: classes/Settings/Rest/Settings.php:423
 #, php-format
 msgid "Test report generated and emailed to %s."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:474
+#: classes/Settings/Rest/Settings.php:464
 msgid "Unknown verification provider."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:492
+#: classes/Settings/Rest/Settings.php:482
 msgid "Enter a verification code first."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:506
+#: classes/Settings/Rest/Settings.php:496
 msgid "Could not load your homepage to check - please try again."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:518
+#: classes/Settings/Rest/Settings.php:508
 msgid "Verification tag not found on your homepage yet - if you just saved it, clear any caching and try again."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:529
+#: classes/Settings/Rest/Settings.php:519
 msgid "Verified - the tag is live on your homepage."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:564
+#: classes/Settings/Rest/Settings.php:554
 msgid "AI Crawler Alerts requires VuloPilot Pro, with the AI Crawler Analytics module active."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:575
+#: classes/Settings/Rest/Settings.php:565
 msgid "Could not send a test alert."
 msgstr ""
 
-#: classes/Settings/Rest/Settings.php:630
+#: classes/Settings/Rest/Settings.php:619
 msgid "No module id given."
 msgstr ""
 
@@ -2708,42 +2764,42 @@ msgstr ""
 msgid "The last successful backup completed on %s - longer ago than your configured schedule allows for. Check the Backups tab."
 msgstr ""
 
-#: classes/SiteHealth/BackupManager.php:499
+#: classes/SiteHealth/BackupManager.php:500
 msgid "This backup is not available to restore."
 msgstr ""
 
-#: classes/SiteHealth/BackupManager.php:505
+#: classes/SiteHealth/BackupManager.php:506
 #: classes/SiteHealth/Rest/Backups.php:195
 msgid "This backup's file could not be found on disk."
 msgstr ""
 
-#: classes/SiteHealth/BackupManager.php:511
+#: classes/SiteHealth/BackupManager.php:514
 msgid "Could not create a temporary directory to extract the backup into."
 msgstr ""
 
-#: classes/SiteHealth/BackupManager.php:518
+#: classes/SiteHealth/BackupManager.php:526
 msgid "Could not open this backup's archive."
 msgstr ""
 
 #. translators: %s is the real database error that stopped the restore.
-#: classes/SiteHealth/BackupManager.php:546
+#: classes/SiteHealth/BackupManager.php:554
 #, php-format
 msgid "Restore stopped partway through the database import: %s"
 msgstr ""
 
 #. translators: 1: backup id, 2: real date/time the backup was created.
-#: classes/SiteHealth/BackupManager.php:587
+#: classes/SiteHealth/BackupManager.php:595
 #, php-format
 msgid "Restored the site from backup #%1$d (created %2$s)"
 msgstr ""
 
-#: classes/SiteHealth/BackupManager.php:666
-#: classes/SiteHealth/BackupManager.php:676
-#: classes/SiteHealth/BackupManager.php:694
+#: classes/SiteHealth/BackupManager.php:674
+#: classes/SiteHealth/BackupManager.php:684
+#: classes/SiteHealth/BackupManager.php:702
 msgid "The backup refers to a table outside this site."
 msgstr ""
 
-#: classes/SiteHealth/BackupManager.php:709
+#: classes/SiteHealth/BackupManager.php:717
 msgid "The backup contains a statement this version cannot restore."
 msgstr ""
 
@@ -3069,13 +3125,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d is the number of critical findings.
-#: classes/Utill/ScanPersistenceListener.php:281
+#: classes/Utill/ScanPersistenceListener.php:285
 #, php-format
 msgid "VuloPilot found %d critical issue(s)."
 msgstr ""
 
 #. translators: 1: site name, 2: number of critical findings.
-#: classes/Utill/ScanPersistenceListener.php:309
+#: classes/Utill/ScanPersistenceListener.php:313
 #, php-format
 msgid "[%1$s] VuloPilot found %2$d critical issue(s)"
 msgstr ""
@@ -5636,7 +5692,7 @@ msgid "Anonymous usage data"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Share how features are used to help improve VuloPilot. Only your preference is saved for now - nothing is collected yet, and never site content, passwords or customer data."
+msgid "When enabled, and only while this site is connected to VuloCloud AI, a daily report of your aggregate open-finding counts (by severity and category) is sent to VuloCloud. Off by default. Never finding content, URLs, site content, passwords or customer data. Turning this on also starts emailing you about critical issues (security, downtime, performance, SEO) without having to pick each type under Settings → Notifications - Critical issue alerts."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5708,6 +5764,10 @@ msgid "Read your real AdSense account, if this site has one."
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Connect Google Tag Manager and install a container without pasting its ID in by hand."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Search Console"
 msgstr ""
 
@@ -5720,11 +5780,20 @@ msgid "AdSense"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Tag Manager"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Connected"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Not Connected"
+msgid "Setup needed"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:30
+msgid "Close"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5732,19 +5801,7 @@ msgid "More actions"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Test Connection"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Reconnect Google Account"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Disconnecting…"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Disconnect Google Account"
+msgid "Test connection"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5760,6 +5817,14 @@ msgid "Could not start the Google connection. Please try again."
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Could not load your Google Tag Manager accounts. Please try again."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Could not load this account’s Tag Manager containers. Please try again."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Connection OK."
 msgstr ""
 
@@ -5768,21 +5833,11 @@ msgid "This service isn’t responding - try reconnecting."
 msgstr ""
 
 #: assets/js/index.js:1
-#: assets/js/index.js:9
-#: assets/js/index.js:12
-#: assets/js/index.js:30
-#: assets/js/post-editor.js:1
-msgid "Loading…"
+msgid "Connect your Google account"
 msgstr ""
 
 #: assets/js/index.js:1
-#: assets/js/index.js:9
-msgid "Benefits of connecting your Google account"
-msgstr ""
-
-#: assets/js/index.js:1
-#: assets/js/index.js:9
-msgid "We don’t store any of your Google account’s data on our servers - everything is processed and stored on your own site. Tokens are encrypted at rest the same way every other API key in VuloPilot is."
+msgid "One sign-in covers Search Console, Analytics, AdSense and Tag Manager. Everything is processed and stored on your own site, and tokens are encrypted at rest."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5802,8 +5857,30 @@ msgstr ""
 msgid "This build doesn’t have a Google Cloud OAuth Client configured yet - that’s a one-time setup VuloLabs does, not something you configure. Flag if you’re seeing this on a real release."
 msgstr ""
 
+#. translators: %d: number of Google services finished setting up, out of 4.
 #: assets/js/index.js:1
-msgid "Connect"
+#, js-format
+msgid "%d of 4 services set up"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Google account connected"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Test all"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Reconnect"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disconnecting…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disconnect"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5831,11 +5908,11 @@ msgid "Already connected. Disconnect and reconnect to choose a different propert
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Choose which verified property to use:"
+msgid "Verified property"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "No verified Search Console properties found on this Google account."
+msgid "No verified Search Console properties found on this Google account. Verify this site in Search Console, then reopen this panel."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5851,28 +5928,39 @@ msgid "Choose an account, property, and data stream to finish connecting Analyti
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Connect your Google account."
+msgid "No Analytics accounts were returned for this Google account. Create a GA4 property, or test the connection from the menu."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Choose the Account, Property and Data Stream for this site."
+msgid "1. Account"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Turn on “Install analytics code” - only if no other plugin or theme already adds it, to avoid duplicate tracking."
-msgstr ""
-
-#: assets/js/index.js:1
+#: assets/js/index.js:9
+#: assets/js/index.js:12
 #: assets/js/index.js:30
-msgid "Account"
+#: assets/js/post-editor.js:1
+msgid "Loading…"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Property"
+msgid "Select account"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Data Stream"
+msgid "2. Property"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select property"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "3. Data stream"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select data stream"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5880,7 +5968,7 @@ msgid "Install analytics code"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Outputs a real gtag.js snippet on the frontend for the selected property. Only takes effect once a Data Stream is selected above."
+msgid "Adds the gtag.js snippet for the selected data stream to your site. Leave it off if another plugin or your theme already adds Analytics, to avoid double-counting."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5916,33 +6004,71 @@ msgid "Already connected. Disconnect and reconnect to choose a different account
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "AdSense account"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "No AdSense account found on this Google account - that’s fine, AdSense is optional."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "OK"
+msgid "Connect a Google Tag Manager container and install it on this site."
 msgstr ""
 
 #: assets/js/index.js:1
-#: assets/js/index.js:9
-#: assets/js/index.js:12
-msgid "Failed"
+msgid "Container:"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "VuloPilot only reads data from your Google services. We never make changes to your account. We don’t store any of your Google account’s data on our servers - everything is processed and stored on your own site."
+msgid "Container ID:"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Connecting and selecting a property only proves this site can read your real Google data. Storing/reporting on that data over time - the Analytics Database, Frontend Stats Bar, Email Reports, and pulling real ranking keywords onto the Keywords tab - is the next step, not built yet. Flag if you want any of it scoped next."
+msgid "Installed on this site."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Disconnect your Google account? This affects Search Console, Analytics, and AdSense all at once - they share one connection."
+msgid "Connected, but not installed yet - turn on “Install on this site” below."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Disconnect"
+msgid "Choose an account and container to finish connecting Tag Manager."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connect Tag Manager"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Install on this site"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Adds the container snippet in <head> and right after <body> on every page."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No Tag Manager accounts were returned for this Google account. Create one at tagmanager.google.com, or test the connection from the menu."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "2. Container"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Select container"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Read-only access: VuloPilot never changes anything in your Google account, and your Google data stays on this site - nothing is stored on our servers."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disconnect Google Account"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disconnect your Google account? This affects Search Console, Analytics, AdSense, and Tag Manager all at once - they share one connection."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -5970,14 +6096,6 @@ msgid "Connect your Google account to allow VuloPilot to fetch real data from Go
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Tag Manager"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Add your Google Tag Manager container and VuloPilot loads it on every page - Google Analytics and your other tags included."
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "PageSpeed Insights"
 msgstr ""
 
@@ -5991,6 +6109,34 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Enter verification codes for third-party webmaster tools. Each one is rendered as its own <meta> tag on every page."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Logs"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Recent errors recorded by VuloPilot."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "What to record"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic records usual messages and errors. Advanced also records detailed debug output for every module."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6422,7 +6568,15 @@ msgid "Google API key"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Not Connected"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Testing…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connect"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7873,22 +8027,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Use the link beside each service. Save your code here, then return to the provider to verify."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Container ID"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Your Google Tag Manager container ID"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "GTM-XXXXXXX"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Use the format GTM-XXXXXXX, for example GTM-AB12CD3. This ID has not been saved."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -10027,11 +10165,6 @@ msgid "Page details"
 msgstr ""
 
 #: assets/js/index.js:1
-#: assets/js/index.js:30
-msgid "Close"
-msgstr ""
-
-#: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Type"
 msgstr ""
@@ -11294,10 +11427,6 @@ msgid "Last checked"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Image"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Link"
 msgstr ""
 
@@ -11631,10 +11760,6 @@ msgstr ""
 
 #: assets/js/index.js:5
 msgid "No referrer found - likely a direct visit or a bookmark."
-msgstr ""
-
-#: assets/js/index.js:5
-msgid "Dismiss"
 msgstr ""
 
 #: assets/js/index.js:5
@@ -12834,6 +12959,11 @@ msgid "Passing"
 msgstr ""
 
 #: assets/js/index.js:9
+#: assets/js/index.js:12
+msgid "Failed"
+msgstr ""
+
+#: assets/js/index.js:9
 msgid "Passed"
 msgstr ""
 
@@ -12939,6 +13069,14 @@ msgstr ""
 
 #: assets/js/index.js:9
 msgid "Enable module"
+msgstr ""
+
+#: assets/js/index.js:9
+msgid "Benefits of connecting your Google account"
+msgstr ""
+
+#: assets/js/index.js:9
+msgid "We don’t store any of your Google account’s data on our servers - everything is processed and stored on your own site. Tokens are encrypted at rest the same way every other API key in VuloPilot is."
 msgstr ""
 
 #: assets/js/index.js:9
@@ -16510,6 +16648,10 @@ msgstr ""
 
 #: assets/js/index.js:30
 msgid "Run content audit"
+msgstr ""
+
+#: assets/js/index.js:30
+msgid "Account"
 msgstr ""
 
 #: assets/js/index.js:30
