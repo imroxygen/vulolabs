@@ -427,9 +427,11 @@ class Rest {
             return false;
         }
 
-        // Collections are scoped separately, by the *_object_query filters.
+        // Product collections are scoped separately, by the *_object_query
+        // filters. Coupon collections are never public: a coupon only works
+        // because it exists, not because a store meant to advertise it.
         if ( ! $object_id ) {
-            return true;
+            return 'shop_coupon' !== $post_type;
         }
 
         if ( 'publish' !== get_post_status( $object_id ) ) {
