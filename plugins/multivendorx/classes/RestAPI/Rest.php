@@ -458,18 +458,10 @@ class Rest {
             return $this->get_object_store_id( $post_type, $object_id ) === $store_id;
         }
 
-        // Customers: read/create/edit plain customers only, never other roles.
+        // Customers: creation is fine; a store member has no business reading
+        // or editing anyone's customer record through this REST API.
         if ( 'user' === $post_type ) {
-            if ( in_array( $context, array( 'read', 'create' ), true ) && ! $object_id ) {
-                return true;
-            }
-
-            $customer = get_userdata( $object_id );
-            if ( ! $customer || ! in_array( 'customer', (array) $customer->roles, true ) ) {
-                return false;
-            }
-
-            return 'read' === $context || ( 'edit' === $context && $this->is_plain_customer( $object_id ) );
+            return 'create' === $context && ! $object_id;
         }
 
         // Reference data the product and order editors read.
@@ -503,18 +495,6 @@ class Rest {
     }
 
     /**
-     * Check whether a user is a customer with no other role.
-     *
-     * @param int $user_id User ID.
-     * @return bool
-     */
-    private function is_plain_customer( $user_id ) {
-        $user = get_userdata( $user_id );
-
-        return $user && array( 'customer' ) === array_values( (array) $user->roles );
-    }
-
-    /**
      * Scope WooCommerce routes that WooCommerce's own permission check doesn't cover per object.
      *
      * @param mixed            $response Result to send to the client, usually unset.
@@ -527,7 +507,7 @@ class Rest {
 
         $route = $request->get_route();
 
-        if ( 0 !== strpos( $route, '/wc/v3/' ) || $this->is_marketplace_admin() ) {
+        if ( ! preg_match( '#^/wc/v\d+/#', $route ) || $this->is_marketplace_admin() ) {
             return $response;
         }
 
@@ -543,7 +523,7 @@ class Rest {
         );
 
         // Batch endpoints skip WooCommerce's per-item permission checks.
-        if ( preg_match( '#^/wc/v3/(products|orders|coupons)/batch/?$#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v\d+/(products|orders|coupons)/batch/?$#', $route, $matches ) ) {
             $object_type = array(
                 'products' => 'product',
                 'orders'   => 'shop_order',
@@ -565,21 +545,21 @@ class Rest {
         }
 
         // Settings groups are marketplace-wide, not per-store.
-        if ( preg_match( '#^/wc/v3/settings#', $route ) ) {
+        if ( preg_match( '#^/wc/v\d+/settings#', $route ) ) {
             return $forbidden;
         }
 
         // Order notes/variations: checked by WooCommerce without the parent ID.
-        if ( preg_match( '#^/wc/v3/orders/(\d+)/notes#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v\d+/orders/(\d+)/notes#', $route, $matches ) ) {
             return $this->get_object_store_id( 'shop_order', absint( $matches[1] ) ) === $store_id ? $response : $forbidden;
         }
 
-        if ( preg_match( '#^/wc/v3/products/(\d+)/variations#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v\d+/products/(\d+)/variations#', $route, $matches ) ) {
             return $this->get_object_store_id( 'product', absint( $matches[1] ) ) === $store_id ? $response : $forbidden;
         }
 
         // Customers: never let a store member change credentials or roles.
-        if ( preg_match( '#^/wc/v3/customers(/(\d+))?/?$#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v\d+/customers(/(\d+))?/?$#', $route, $matches ) ) {
             if ( 'GET' === $request->get_method() ) {
                 $request->set_param( 'role', 'customer' );
                 return $response;

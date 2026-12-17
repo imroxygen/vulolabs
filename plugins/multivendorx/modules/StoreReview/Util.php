@@ -28,6 +28,16 @@ class Util {
 	const MAX_REVIEW_IMAGE_SIZE = 5 * MB_IN_BYTES;
 
 	/**
+	 * Most images accepted on a single review.
+	 */
+	const MAX_REVIEW_IMAGES = 5;
+
+	/**
+	 * Shortest allowed gap between two review submissions by the same user, in seconds.
+	 */
+	const REVIEW_SUBMIT_COOLDOWN = 60;
+
+	/**
 	 * Sanitize submitted per-parameter ratings, dropping anything outside 1-5.
 	 *
 	 * @param mixed $ratings Raw ratings keyed by parameter name.
@@ -66,6 +76,11 @@ class Util {
 		if ( empty( $file_names ) ) {
 			return array();
 		}
+
+		$file_names  = array_slice( $file_names, 0, self::MAX_REVIEW_IMAGES, true );
+		$file_tmp    = array_intersect_key( $file_tmp, $file_names );
+		$file_errors = array_intersect_key( $file_errors, $file_names );
+		$file_sizes  = array_intersect_key( $file_sizes, $file_names );
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 
@@ -174,6 +189,39 @@ class Util {
 
         return 0; // Not a verified buyer.
     }
+
+	/**
+	 * Whether the "verified buyers only" setting is enabled.
+	 *
+	 * @return bool
+	 */
+	public static function is_verified_buyer_only_required() {
+		$storereview = MultiVendorX()->setting->get_setting( 'is_store_review_verified', array() );
+
+		return (bool) reset( $storereview );
+	}
+
+	/**
+	 * Whether the given user may submit another review right now, or must
+	 * wait out `REVIEW_SUBMIT_COOLDOWN` since their last one.
+	 *
+	 * @param int $user_id User ID.
+	 * @return bool
+	 */
+	public static function can_submit_review( $user_id ) {
+		$transient_key = 'multivendorx_review_cooldown_' . absint( $user_id );
+
+		return false === get_transient( $transient_key );
+	}
+
+	/**
+	 * Start the submission cooldown for a user after they successfully post a review.
+	 *
+	 * @param int $user_id User ID.
+	 */
+	public static function start_review_cooldown( $user_id ) {
+		set_transient( 'multivendorx_review_cooldown_' . absint( $user_id ), 1, self::REVIEW_SUBMIT_COOLDOWN );
+	}
 
 	/**
 	 * Check if user has already submitted a review for a store

@@ -190,6 +190,10 @@ class Stores extends \WP_REST_Controller {
                 }
             }
 
+            if ( ! $is_admin ) {
+                $payload['filter_status'] = 'active';
+            }
+
             $args = $this->get_store_query_args( $payload );
 
             $store_ids = $args['nearest_store_ids'] ?? array();
@@ -234,19 +238,21 @@ class Stores extends \WP_REST_Controller {
 
             $response = rest_ensure_response( $formatted_stores );
 
-            // Status counters in headers.
-            foreach ( $status_filters as $key => $filter ) {
-                $count = StoreUtil::get_store_information(
-                    array_merge( $filter, array( 'count' => true ) )
-                );
-
-                if ( 'all' === $key ) {
-                    $response->header( 'X-WP-Total', (int) $count );
-                } else {
-                    $response->header(
-                        'X-WP-Status-' . ucfirst( str_replace( '_', '-', $key ) ),
-                        (int) $count
+            // Status counters in headers, admins only.
+            if ( $is_admin ) {
+                foreach ( $status_filters as $key => $filter ) {
+                    $count = StoreUtil::get_store_information(
+                        array_merge( $filter, array( 'count' => true ) )
                     );
+
+                    if ( 'all' === $key ) {
+                        $response->header( 'X-WP-Total', (int) $count );
+                    } else {
+                        $response->header(
+                            'X-WP-Status-' . ucfirst( str_replace( '_', '-', $key ) ),
+                            (int) $count
+                        );
+                    }
                 }
             }
 
@@ -792,23 +798,23 @@ class Stores extends \WP_REST_Controller {
      * @return array Fields the store member is allowed to save.
      */
     private function remove_admin_only_store_fields( $store_fields ) {
-        $admin_only_fields = apply_filters(
-            'multivendorx_admin_only_store_fields',
-            array(
-                Utill::STORE_SETTINGS_KEYS['status'],
-                Utill::STORE_SETTINGS_KEYS['create_time'],
-                Utill::STORE_SETTINGS_KEYS['who_created'],
-                Utill::STORE_SETTINGS_KEYS['withdrawals_count'],
-                Utill::STORE_SETTINGS_KEYS['followers'],
-                Utill::STORE_SETTINGS_KEYS['store_reject_note'],
-                Utill::STORE_SETTINGS_KEYS['registration_data'],
-                Utill::STORE_SETTINGS_KEYS['deactivation_request_date'],
-                'commission_percentage',
-                'commission_fixed',
-            )
+        $admin_only_fields = array(
+            Utill::STORE_SETTINGS_KEYS['status'],
+            Utill::STORE_SETTINGS_KEYS['create_time'],
+            Utill::STORE_SETTINGS_KEYS['who_created'],
+            Utill::STORE_SETTINGS_KEYS['withdrawals_count'],
+            Utill::STORE_SETTINGS_KEYS['followers'],
+            Utill::STORE_SETTINGS_KEYS['store_reject_note'],
+            Utill::STORE_SETTINGS_KEYS['registration_data'],
+            Utill::STORE_SETTINGS_KEYS['deactivation_request_date'],
+            'commission_percentage',
+            'commission_fixed',
         );
 
-        return array_diff_key( (array) $store_fields, array_flip( $admin_only_fields ) );
+        $store_editable_fields = array_diff( array_values( Utill::STORE_SETTINGS_KEYS ), $admin_only_fields );
+        $store_editable_fields = apply_filters( 'multivendorx_store_editable_fields', $store_editable_fields );
+
+        return array_intersect_key( (array) $store_fields, array_flip( $store_editable_fields ) );
     }
 
     /**

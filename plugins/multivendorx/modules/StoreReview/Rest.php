@@ -376,7 +376,23 @@ class Rest extends \WP_REST_Controller {
                 );
             }
 
+            if ( ! Util::can_submit_review( $user_id ) ) {
+                return new \WP_Error(
+                    'review_cooldown',
+                    __( 'Please wait a moment before submitting another review.', 'dc-woocommerce-multi-vendor' ),
+                    array( 'status' => 429 )
+                );
+            }
+
             $order_id = Util::is_verified_buyer( $store_id, $user_id );
+
+            if ( Util::is_verified_buyer_only_required() && ! $order_id ) {
+                return new \WP_Error(
+                    'not_verified_buyer',
+                    __( 'Only verified buyers can review this store.', 'dc-woocommerce-multi-vendor' ),
+                    array( 'status' => 403 )
+                );
+            }
 
             $overall = array_sum( $ratings ) / count( $ratings );
 
@@ -392,6 +408,8 @@ class Rest extends \WP_REST_Controller {
                 $order_id,
                 $uploaded_images
             );
+
+            Util::start_review_cooldown( $user_id );
 
             Util::insert_ratings( $review_id, $ratings );
 
