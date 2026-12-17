@@ -62,13 +62,15 @@ class Ajax {
 			wp_send_json_error( array( 'message' => __( 'You have already reviewed this store.', 'dc-woocommerce-multi-vendor' ) ) );
 		}
 
-		if ( ! Util::can_submit_review( $user_id ) ) {
+        $transient_key = 'multivendorx_review_cooldown_' . absint( $user_id );
+
+		if ( false !== get_transient( $transient_key ) ) {
 			wp_send_json_error( array( 'message' => __( 'Please wait a moment before submitting another review.', 'dc-woocommerce-multi-vendor' ) ) );
 		}
 
 		$order_id = Util::is_verified_buyer( $store_id, $user_id );
-
-		if ( Util::is_verified_buyer_only_required() && ! $order_id ) {
+		$storereview = MultiVendorX()->setting->get_setting( 'is_store_review_verified', array() );
+		if ( (bool) reset( $storereview ) && ! $order_id ) {
 			wp_send_json_error( array( 'message' => __( 'Only verified buyers can review this store.', 'dc-woocommerce-multi-vendor' ) ) );
 		}
 
@@ -87,7 +89,7 @@ class Ajax {
 		// Insert review with image data.
 		$review_id = Util::insert_review( $store_id, $user_id, $review_title, $review_content, $overall, $order_id, $uploaded_images );
 		Util::insert_ratings( $review_id, $ratings );
-		Util::start_review_cooldown( $user_id );
+		set_transient( 'multivendorx_review_cooldown_' . absint( $user_id ), 1, 60 );
 		MultiVendorX()->notifications->send_notification_helper(
 			'new_store_review',
 			$store,

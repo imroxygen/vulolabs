@@ -376,7 +376,9 @@ class Rest extends \WP_REST_Controller {
                 );
             }
 
-            if ( ! Util::can_submit_review( $user_id ) ) {
+            $transient_key = 'multivendorx_review_cooldown_' . absint( $user_id );
+
+            if ( false !== get_transient( $transient_key ) ) {
                 return new \WP_Error(
                     'review_cooldown',
                     __( 'Please wait a moment before submitting another review.', 'dc-woocommerce-multi-vendor' ),
@@ -385,8 +387,9 @@ class Rest extends \WP_REST_Controller {
             }
 
             $order_id = Util::is_verified_buyer( $store_id, $user_id );
-
-            if ( Util::is_verified_buyer_only_required() && ! $order_id ) {
+            
+            $storereview = MultiVendorX()->setting->get_setting( 'is_store_review_verified', array() );
+            if ( (bool) reset( $storereview ) && ! $order_id ) {
                 return new \WP_Error(
                     'not_verified_buyer',
                     __( 'Only verified buyers can review this store.', 'dc-woocommerce-multi-vendor' ),
@@ -409,7 +412,7 @@ class Rest extends \WP_REST_Controller {
                 $uploaded_images
             );
 
-            Util::start_review_cooldown( $user_id );
+            set_transient( 'multivendorx_review_cooldown_' . absint( $user_id ), 1, 60 );
 
             Util::insert_ratings( $review_id, $ratings );
 
