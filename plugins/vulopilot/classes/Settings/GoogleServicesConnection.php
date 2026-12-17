@@ -344,6 +344,29 @@ class GoogleServicesConnection {
 		);
 	}
 
+	/** The real, allow-listed set `disconnect_service()` accepts - keys map to the fields each one clears. */
+	private const SERVICE_FIELDS = array(
+		'search_console' => array( 'search_console_site' ),
+		'analytics'      => array( 'ga4_account_id', 'ga4_account_name', 'ga4_property_id', 'ga4_property_name', 'ga4_measurement_id' ),
+		'adsense'        => array( 'adsense_account_id', 'adsense_account_name' ),
+		'tag_manager'    => array( 'gtm_account_id', 'gtm_container_id', 'gtm_container_name', 'gtm_public_id' ),
+	);
+
+	/**
+	 * Clears one service's own selected property/account, leaving the shared OAuth token and
+	 * every other service's selection untouched - unlike `disconnect()`, which drops all four.
+	 *
+	 * @param string $service One of self::SERVICE_FIELDS's own keys.
+	 * @return void
+	 */
+	public function disconnect_service( string $service ): void {
+		if ( ! isset( self::SERVICE_FIELDS[ $service ] ) ) {
+			return;
+		}
+
+		$this->save_connection( array_fill_keys( self::SERVICE_FIELDS[ $service ], '' ) );
+	}
+
 	/**
 	 * Clears tokens/selected properties but keeps the saved Client ID/Secret.
 	 *

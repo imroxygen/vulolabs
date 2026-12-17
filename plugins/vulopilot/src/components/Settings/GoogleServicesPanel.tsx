@@ -1,9 +1,9 @@
 /* global vulopilotAppLocalizer */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
 import { NoticeManager, PopupComponent } from '@zyra/components';
-import { ButtonInput, ToggleInput, SelectInput } from '@zyra/inputs';
+import { ButtonInput, SelectInput } from '@zyra/inputs';
 import ShowProPopup from '../Popup/Popup';
 import { useSetting } from '../../contexts/SettingContext';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -86,6 +86,8 @@ interface GoogleServiceCardProps {
 	isMenuOpen: boolean;
 	onToggleMenu: () => void;
 	onTest: () => void;
+	onDisconnect: () => void;
+	isDisconnecting: boolean;
 	isExpanded: boolean;
 	children?: React.ReactNode;
 }
@@ -102,6 +104,8 @@ const GoogleServiceCard = ( {
 	isMenuOpen,
 	onToggleMenu,
 	onTest,
+	onDisconnect,
+	isDisconnecting,
 	isExpanded,
 	children,
 }: GoogleServiceCardProps ) => (
@@ -147,6 +151,11 @@ const GoogleServiceCard = ( {
 							<button type="button" onClick={ onTest }>
 								{ __( 'Test connection', 'vulopilot' ) }
 							</button>
+							{ isConnected && (
+								<button type="button" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
+									{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
+								</button>
+							) }
 						</div>
 					) }
 				</div>
@@ -171,6 +180,34 @@ const GscEmpty = ( { icon = 'info', children }: { icon?: string; children: React
 		<i className={ `adminfont-${ icon }` } />
 		<span>{ children }</span>
 	</div>
+);
+
+/**
+ * A real on/off switch (track + thumb + "On"/"Off" text), not zyra's `ToggleInput` -
+ * for a lone checkbox, its checked/unchecked states only differ by a faint shadow,
+ * which reads as an inert button rather than something that just changed state.
+ */
+const GscSwitch = ( {
+	label,
+	checked,
+	onChange,
+}: {
+	label: string;
+	checked: boolean;
+	onChange: () => void;
+} ) => (
+	<label className="gsc-switch-row">
+		<span className={ `gsc-switch${ checked ? ' is-on' : '' }` }>
+			<input type="checkbox" role="switch" checked={ checked } onChange={ onChange } />
+			<span className="gsc-switch-track">
+				<span className="gsc-switch-thumb" />
+			</span>
+		</span>
+		<span className="gsc-switch-label">
+			{ label }
+			<span className="gsc-switch-state">{ checked ? __( 'On', 'vulopilot' ) : __( 'Off', 'vulopilot' ) }</span>
+		</span>
+	</label>
 );
 
 /** Settings → Connections → Google Services. */
@@ -203,8 +240,73 @@ const GoogleServicesPanel = () => {
 
 	const [ expandedCard, setExpandedCard ] = useState<string | null>( null );
 	const [ openMenu, setOpenMenu ] = useState<string | null>( null );
-	/** Shown via the `confirmMode` popup below instead of `window.confirm()`. */
-	const [ confirmDisconnectOpen, setConfirmDisconnectOpen ] = useState( false );
+	const panelRef = useRef<HTMLDivElement>( null );
+
+	// react-select's own text input has no `name`/`autocomplete` of its own, so a password
+	// manager guesses from the visible "Account"/"Container" labels next to it and rewrites
+	// the input's real `type` to "password" (masked dots) - blocking autofill isn't enough,
+	// since that's a request the extension can ignore; the `type` it set has to be undone.
+	// None of these are real form fields - every value here is written via onChange, not
+	// submitted - so autofill is never wanted.
+	useEffect( () => {
+		const root = panelRef.current;
+
+		if ( ! root ) {
+			return;
+		}
+
+		const delockInput = ( input: HTMLInputElement ) => {
+			if ( 'password' === input.type ) {
+				input.type = 'text';
+			}
+
+			input.setAttribute( 'autocomplete', 'off' );
+			input.setAttribute( 'data-lpignore', 'true' );
+			input.setAttribute( 'data-1p-ignore', 'true' );
+			input.setAttribute( 'data-bwignore', 'true' );
+		};
+
+		root.querySelectorAll( 'input' ).forEach( delockInput );
+
+		// A password manager can rewrite `type` again after its own scan runs, asynchronously,
+		// after this effect already ran once - keep correcting it for as long as the panel exists.
+		// Also covers inputs that don't exist yet (e.g. a card's picker only mounts once expanded).
+		const observer = new MutationObserver( ( mutations ) => {
+			mutations.forEach( ( mutation ) => {
+				if ( 'attributes' === mutation.type && mutation.target instanceof HTMLInputElement ) {
+					delockInput( mutation.target );
+					return;
+				}
+
+				mutation.addedNodes.forEach( ( node ) => {
+					if ( ! ( node instanceof Element ) ) {
+						return;
+					}
+
+					if ( node instanceof HTMLInputElement ) {
+						delockInput( node );
+					}
+
+					node.querySelectorAll?.( 'input' ).forEach( delockInput );
+				} );
+			} );
+		} );
+
+		observer.observe( root, {
+			attributes: true,
+			attributeFilter: [ 'type' ],
+			childList: true,
+			subtree: true,
+		} );
+
+		return () => observer.disconnect();
+	}, [] );
+	/**
+	 * Shown via the `confirmMode` popup below instead of `window.confirm()`. `'all'` confirms the
+	 * shared account disconnect; any other value confirms unlinking just that one service.
+	 */
+	const [ confirmDisconnectTarget, setConfirmDisconnectTarget ] = useState<null | 'all' | keyof TestResults>( null );
+	const [ disconnectingService, setDisconnectingService ] = useState<keyof TestResults | null>( null );
 
 	const installTrackingCode = ( ( setting.ga_install_tracking_code as string[] ) || [] ).length > 0;
 	const anonymizeIp = ( ( setting.ga_anonymize_ip as string[] ) || [] ).length > 0;
@@ -313,13 +415,18 @@ const GoogleServicesPanel = () => {
 		).then( ( response ) => setGa4Streams( response ?? [] ) );
 	}, [ selectedPropertyId ] );
 
-	/** Opens the `confirmMode` popup. */
+	/** Opens the `confirmMode` popup for the shared account disconnect. */
 	const disconnectAndResetPickers = () => {
-		setConfirmDisconnectOpen( true );
+		setConfirmDisconnectTarget( 'all' );
+	};
+
+	/** Opens the `confirmMode` popup for unlinking just one service. */
+	const disconnectServiceConfirm = ( service: keyof TestResults ) => {
+		setConfirmDisconnectTarget( service );
 	};
 
 	const confirmDisconnect = () => {
-		setConfirmDisconnectOpen( false );
+		setConfirmDisconnectTarget( null );
 
 		handleDisconnect().then( () => {
 			setGscSites( null );
@@ -334,6 +441,32 @@ const GoogleServicesPanel = () => {
 			setTestResults( null );
 		} );
 		setOpenMenu( null );
+	};
+
+	/** Unlinks one service's selected property/account - the shared Google login stays connected. */
+	const confirmDisconnectService = ( service: keyof TestResults ) => {
+		setConfirmDisconnectTarget( null );
+		setOpenMenu( null );
+		setDisconnectingService( service );
+
+		sendApiResponse<GoogleServicesStatus>(
+			vulopilotAppLocalizer,
+			getApiLink( vulopilotAppLocalizer, 'google-services/disconnect-service' ),
+			{ service }
+		).then( ( response ) => {
+			if ( response ) {
+				setStatus( response );
+			}
+
+			if ( 'analytics' === service ) {
+				setSelectedAccountId( '' );
+				setSelectedPropertyId( '' );
+			}
+
+			if ( 'tag_manager' === service ) {
+				setSelectedGtmAccountId( '' );
+			}
+		} ).finally( () => setDisconnectingService( null ) );
 	};
 
 	const handleTestConnections = ( onlyService?: keyof TestResults ) => {
@@ -508,7 +641,7 @@ const GoogleServicesPanel = () => {
 	);
 
 	return (
-		<div className="gsc-panel">
+		<div className="gsc-panel" ref={ panelRef }>
 			<div className="gsc-account-bar">
 				<span className="gsc-account-icon">
 					<i className="adminfont-google" />
@@ -583,6 +716,8 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'gsc' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'gsc' ? null : 'gsc' ) }
 				onTest={ () => handleTestConnections( 'search_console' ) }
+				onDisconnect={ () => disconnectServiceConfirm( 'search_console' ) }
+				isDisconnecting={ 'search_console' === disconnectingService }
 				isExpanded={ expandedCard === 'gsc' }
 			>
 				{ status.search_console_site ? (
@@ -591,7 +726,6 @@ const GoogleServicesPanel = () => {
 					</GscEmpty>
 				) : (
 					<GscField label={ __( 'Verified property', 'vulopilot' ) }>
-						{ null === gscSites && <div className="gsc-skeleton is-small" /> }
 						{ gscSites && 0 === gscSites.length && (
 							<GscEmpty>
 								{ __(
@@ -600,20 +734,19 @@ const GoogleServicesPanel = () => {
 								) }
 							</GscEmpty>
 						) }
-						{ gscSites && gscSites.length > 0 && (
-							<div className="gsc-option-list">
-								{ gscSites.map( ( site ) => (
-									<button
-										key={ site.site_url }
-										type="button"
-										className="gsc-option"
-										onClick={ () => handleSelectSite( site.site_url ) }
-									>
-										<span className="gsc-option-label">{ site.site_url }</span>
-										<span className="gsc-option-meta">{ site.permission_level }</span>
-									</button>
-								) ) }
-							</div>
+						{ ( null === gscSites || gscSites.length > 0 ) && (
+							<SelectInput
+								type="single-select"
+								name="gsc_site"
+								placeholder={ null === gscSites ? __( 'Loading…', 'vulopilot' ) : __( 'Select property', 'vulopilot' ) }
+								value={ status.search_console_site }
+								options={ ( gscSites ?? [] ).map( ( site ) => ( {
+									label: `${ site.site_url } (${ site.permission_level })`,
+									value: site.site_url,
+								} ) ) }
+								onChange={ ( value ) => handleSelectSite( value as string ) }
+								size="100%"
+							/>
 						) }
 					</GscField>
 				) }
@@ -645,6 +778,8 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'analytics' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'analytics' ? null : 'analytics' ) }
 				onTest={ () => handleTestConnections( 'analytics' ) }
+				onDisconnect={ () => disconnectServiceConfirm( 'analytics' ) }
+				isDisconnecting={ 'analytics' === disconnectingService }
 				isExpanded={ 'analytics' === expandedCard }
 			>
 				{ ga4Accounts && 0 === ga4Accounts.length && (
@@ -702,17 +837,9 @@ const GoogleServicesPanel = () => {
 				</div>
 
 				<div className="gsc-toggle-block">
-					<ToggleInput
-						options={ [
-							{
-								key: 'ga_install_tracking_code',
-								value: 'ga_install_tracking_code',
-								label: __( 'Install analytics code', 'vulopilot' ),
-							},
-						] }
-						value={ installTrackingCode ? [ 'ga_install_tracking_code' ] : [] }
-						multiSelect
-						modules={ [] }
+					<GscSwitch
+						label={ __( 'Install analytics code', 'vulopilot' ) }
+						checked={ installTrackingCode }
 						onChange={ () => toggleSetting( 'ga_install_tracking_code', installTrackingCode ) }
 					/>
 					<p className="gsc-toggle-help">
@@ -732,14 +859,7 @@ const GoogleServicesPanel = () => {
 								[ 'ga_exclude_logged_in_users', __( 'Exclude logged-in users', 'vulopilot' ), excludeLoggedInUsers ],
 							] as const
 						).map( ( [ key, label, isOn ] ) => (
-							<ToggleInput
-								key={ key }
-								options={ [ { key, value: key, label } ] }
-								value={ isOn ? [ key ] : [] }
-								multiSelect
-								modules={ [] }
-								onChange={ () => toggleSetting( key, isOn ) }
-							/>
+							<GscSwitch key={ key } label={ label } checked={ isOn } onChange={ () => toggleSetting( key, isOn ) } />
 						) ) }
 					</div>
 				) }
@@ -772,6 +892,8 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'adsense' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'adsense' ? null : 'adsense' ) }
 				onTest={ () => handleTestConnections( 'adsense' ) }
+				onDisconnect={ () => disconnectServiceConfirm( 'adsense' ) }
+				isDisconnecting={ 'adsense' === disconnectingService }
 				isExpanded={ 'adsense' === expandedCard }
 			>
 				{ status.adsense_account_name ? (
@@ -780,7 +902,6 @@ const GoogleServicesPanel = () => {
 					</GscEmpty>
 				) : (
 					<GscField label={ __( 'AdSense account', 'vulopilot' ) }>
-						{ null === adsenseAccounts && <div className="gsc-skeleton is-small" /> }
 						{ adsenseAccounts && 0 === adsenseAccounts.length && (
 							<GscEmpty>
 								{ __(
@@ -789,20 +910,19 @@ const GoogleServicesPanel = () => {
 								) }
 							</GscEmpty>
 						) }
-						{ adsenseAccounts && adsenseAccounts.length > 0 && (
-							<div className="gsc-option-list">
-								{ adsenseAccounts.map( ( account ) => (
-									<button
-										key={ account.account_id }
-										type="button"
-										className="gsc-option"
-										onClick={ () => handleSelectAdsense( account.account_id ) }
-									>
-										<span className="gsc-option-label">{ account.display_name }</span>
-										<span className="gsc-option-meta">{ account.account_id }</span>
-									</button>
-								) ) }
-							</div>
+						{ ( null === adsenseAccounts || adsenseAccounts.length > 0 ) && (
+							<SelectInput
+								type="single-select"
+								name="adsense_account"
+								placeholder={ null === adsenseAccounts ? __( 'Loading…', 'vulopilot' ) : __( 'Select account', 'vulopilot' ) }
+								value={ status.adsense_account_id }
+								options={ ( adsenseAccounts ?? [] ).map( ( account ) => ( {
+									label: account.display_name,
+									value: account.account_id,
+								} ) ) }
+								onChange={ ( value ) => handleSelectAdsense( value as string ) }
+								size="100%"
+							/>
 						) }
 					</GscField>
 				) }
@@ -841,21 +961,15 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'gtm' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'gtm' ? null : 'gtm' ) }
 				onTest={ () => handleTestConnections( 'tag_manager' ) }
+				onDisconnect={ () => disconnectServiceConfirm( 'tag_manager' ) }
+				isDisconnecting={ 'tag_manager' === disconnectingService }
 				isExpanded={ 'gtm' === expandedCard }
 			>
 				{ status.gtm_container_id ? (
 					<div className="gsc-toggle-block">
-						<ToggleInput
-							options={ [
-								{
-									key: 'gtm_install_tracking_code',
-									value: 'gtm_install_tracking_code',
-									label: __( 'Install on this site', 'vulopilot' ),
-								},
-							] }
-							value={ gtmInstallTrackingCode ? [ 'gtm_install_tracking_code' ] : [] }
-							multiSelect
-							modules={ [] }
+						<GscSwitch
+							label={ __( 'Install on this site', 'vulopilot' ) }
+							checked={ gtmInstallTrackingCode }
 							onChange={ () => toggleSetting( 'gtm_install_tracking_code', gtmInstallTrackingCode ) }
 						/>
 						<p className="gsc-toggle-help">
@@ -919,23 +1033,49 @@ const GoogleServicesPanel = () => {
 
 			<PopupComponent
 				position="lightbox"
-				open={ confirmDisconnectOpen }
-				onClose={ () => setConfirmDisconnectOpen( false ) }
+				open={ null !== confirmDisconnectTarget }
+				onClose={ () => setConfirmDisconnectTarget( null ) }
 				width={ 31.25 }
 				height="auto"
 			>
-				<ShowProPopup
-					confirmMode
-					title={ __( 'Disconnect Google Account', 'vulopilot' ) }
-					confirmMessage={ __(
-						'Disconnect your Google account? This affects Search Console, Analytics, AdSense, and Tag Manager all at once - they share one connection.',
-						'vulopilot'
-					) }
-					confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
-					confirmNoText={ __( 'Cancel', 'vulopilot' ) }
-					onConfirm={ confirmDisconnect }
-					onCancel={ () => setConfirmDisconnectOpen( false ) }
-				/>
+				{ 'all' === confirmDisconnectTarget ? (
+					<ShowProPopup
+						confirmMode
+						title={ __( 'Disconnect Google Account', 'vulopilot' ) }
+						confirmMessage={ __(
+							'Disconnect your Google account? This affects Search Console, Analytics, AdSense, and Tag Manager all at once - they share one connection.',
+							'vulopilot'
+						) }
+						confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
+						confirmNoText={ __( 'Cancel', 'vulopilot' ) }
+						onConfirm={ confirmDisconnect }
+						onCancel={ () => setConfirmDisconnectTarget( null ) }
+					/>
+				) : (
+					confirmDisconnectTarget && (
+						<ShowProPopup
+							confirmMode
+							title={ sprintf(
+								/* translators: %s: the one service being unlinked, e.g. "Tag Manager". */
+								__( 'Disconnect %s', 'vulopilot' ),
+								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
+							) }
+							confirmMessage={ sprintf(
+								/* translators: %s: the one service being unlinked, e.g. "Tag Manager". */
+								__(
+									'Unlink %s? Your Google account stays connected for the other services - you can reconnect %s on its own at any time.',
+									'vulopilot'
+								),
+								TEST_RESULT_LABEL[ confirmDisconnectTarget ],
+								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
+							) }
+							confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
+							confirmNoText={ __( 'Cancel', 'vulopilot' ) }
+							onConfirm={ () => confirmDisconnectService( confirmDisconnectTarget ) }
+							onCancel={ () => setConfirmDisconnectTarget( null ) }
+						/>
+					)
+				) }
 			</PopupComponent>
 		</div>
 	);
