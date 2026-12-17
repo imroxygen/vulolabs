@@ -1,11 +1,12 @@
-# VuloPilot - AI SEO & Site Health Monitoring #
+# VuloPilot - AI SEO, Site Health, Performance, Accessibility, WooCommerce & AI Visibility monitoring for WordPress. #
 
 **Contributors:** [vulolabs](https://profiles.wordpress.org/vulolabs/)  
 **Tags:** seo, website optimization, site health, performance, security  
-**Requires at least:** 6.7  
-**Tested up to:** 7.1.3  
-**Requires PHP:** 8.1  
-**Stable tag:** 1.0.1  
+**Donate link:** https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vulopilotwporg  
+**Requires at least:** 6.4  
+**Tested up to:** 7.2  
+**Requires PHP:** 8.0  
+**Stable tag:** 1.0.2  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -448,6 +449,40 @@ By default, scans provide findings and recommendations.
 
 Supported one-click fixes require approval. If you enable Pro automation, review the actions and conditions configured for each workflow.
 
+## External services ##
+
+VuloPilot does not connect to any external service by default. Each service below is used only if you choose to enable and configure it.
+
+### VuloCloud AI Assistant (optional) ###
+
+If you connect VuloPilot's AI Assistant (consuming AI credits), your prompts and the site content you ask it to analyse are sent to VuloCloud, a service operated by VuloLabs (this plugin's author), which forwards them to an AI provider and returns the result. If you separately enable "Anonymous usage data" under Settings → Developer Tools, VuloPilot additionally sends a daily report of your aggregate open-finding counts (by severity and category) to VuloCloud while connected - off by default, never finding content, URLs, or any other site-identifying detail.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
+### Google Analytics, Search Console, AdSense and Tag Manager (optional) ###
+
+If you connect your Google account under Settings → Google Services, VuloPilot requests read-only access to your Analytics, Search Console, AdSense and/or Tag Manager data and fetches the reports/accounts/containers you view or pick in its dashboards. For Tag Manager, VuloPilot only lists your accounts/containers and, if you choose to install one, outputs that container's own standard snippet on your site - it never creates, edits or deletes anything in your Tag Manager account. Depending on how you connect, the OAuth sign-in may be brokered through a VuloLabs-operated connect service instead of your own Google Cloud OAuth app; your Google credentials in that case stay with Google/the broker and never reach this site in plain form.
+
+* Service: Google (Analytics, Search Console, AdSense, Tag Manager) - [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+
+### Google PageSpeed Insights (optional) ###
+
+If you enter a PageSpeed Insights API key under Settings → Performance, VuloPilot sends your site's page URLs to Google's PageSpeed Insights API to fetch mobile/desktop performance scores, on a daily schedule and when you view the Performance dashboard.
+
+* Service: Google PageSpeed Insights - [Terms](https://developers.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+
+### IndexNow (optional) ###
+
+If you enable IndexNow and enter an API key under Settings → SEO & Content, VuloPilot submits the URL of any post/page you publish or update to the IndexNow protocol's API, which relays it to participating search engines (e.g. Bing, Yandex) so they can recrawl it sooner.
+
+* Service: IndexNow (jointly operated by Microsoft Bing and Yandex) - [Terms](https://www.indexnow.org/terms) | [Bing Terms of Use](https://www.bing.com/new/termsofuse)
+
+### WordPress.com mShots (always on) ###
+
+The Website Health dashboard's site snapshot widget requests a homepage screenshot of your site's own public URL from WordPress.com's mShots service, so it can show that screenshot to you. No data about you or your visitors is sent - only your site's own already-public URL. Local/private hostnames (localhost, .local/.test, private IP ranges) are never sent and show no screenshot.
+
+* Service: WordPress.com mShots (operated by Automattic) - [Terms](https://wordpress.com/tos/) | [Privacy Policy](https://automattic.com/privacy/)
+
 ## Source Code ##
 
 VuloPilot's admin interface, scanners and dashboard widgets are built with React/TypeScript and compiled with webpack into `assets/js/index.js` and `assets/js/vendors.js`. The human-readable source for these bundles - everything under `src/`, plus `webpack.config.js` - is public:
@@ -470,8 +505,14 @@ VuloPilot's admin interface, scanners and dashboard widgets are built with React
 
 ## Changelog ##
 
-### 1.0.1 ###
+### 1.0.2 - 2026-12-15 ###
 
+* Added     - Compatibility of WordPress 7.2.
+
+### 1.0.1 - 2026-11-23 ###
+
+* Added - UI/UX improvements.
+* Added - SEO details and settings for all pages.
 * Added - Import SEO data from Yoast SEO, Rank Math, All in One SEO and ThinkRank.
 * Added - 0-100 SEO score for every post, with tips in the post editor.
 * Added - Bulk Dismiss and Sort by for the 404 Log.
@@ -485,8 +526,9 @@ VuloPilot's admin interface, scanners and dashboard widgets are built with React
 * Fixed - Broken Links tab showing empty with broken links present.
 * Fixed - Duplicate rows in Broken Links and Broken Images.
 * Fixed - FAQ and Table of Contents styles missing in the block editor.
+* Fixed - Ignore option not working under bulk actions.
 
-### 1.0.0 ###
+### 1.0.0 - 2026-10-10 ###
 
 * Initial release.
 * Website health dashboard.
@@ -506,10 +548,5 @@ VuloPilot's admin interface, scanners and dashboard widgets are built with React
 
 ## Upgrade Notice ##
 
-### 1.0.1 ###
-
-Fixes the 404 Log, Broken Links and Broken Images tables, updates the FAQ block styles and the XML sitemap page, and adds bulk dismiss and sorting to the 404 Log.
-
 ### 1.0.0 ###
-
-Start checking your WordPress website’s SEO, performance, accessibility, site health, and AI search readiness from one dashboard.
+Initial release.

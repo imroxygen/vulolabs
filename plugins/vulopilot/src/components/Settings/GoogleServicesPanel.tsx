@@ -1,14 +1,9 @@
 /* global vulopilotAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import {
-	NoticeComponent,
-	NoticeManager,
-	PopupComponent,
-} from '@zyra/components';
+import { NoticeManager, PopupComponent } from '@zyra/components';
 import { ButtonInput, ToggleInput, SelectInput } from '@zyra/inputs';
-import CardHeader from '../CardHeader';
 import ShowProPopup from '../Popup/Popup';
 import { useSetting } from '../../contexts/SettingContext';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -91,14 +86,11 @@ interface GoogleServiceCardProps {
 	isMenuOpen: boolean;
 	onToggleMenu: () => void;
 	onTest: () => void;
-	onReconnect: () => void;
-	onDisconnect: () => void;
-	isDisconnecting: boolean;
 	isExpanded: boolean;
 	children?: React.ReactNode;
 }
 
-/** One Search Console/Analytics/AdSense summary card. */
+/** One Google service row: summary on top, setup panel below when expanded. */
 const GoogleServiceCard = ( {
 	icon,
 	title,
@@ -110,56 +102,50 @@ const GoogleServiceCard = ( {
 	isMenuOpen,
 	onToggleMenu,
 	onTest,
-	onReconnect,
-	onDisconnect,
-	isDisconnecting,
 	isExpanded,
 	children,
 }: GoogleServiceCardProps ) => (
-	<CardHeader
-		className="gsc-service-card"
-		icon={ icon }
-		title={ title }
-		desc={ desc }
-		action={
-			<span className={ `admin-badge ${ isConnected ? 'green' : 'red' }` }>
-				{ isConnected ? __( 'Connected', 'vulopilot' ) : __( 'Not Connected', 'vulopilot' ) }
+	<div className={ `gsc-card${ isExpanded ? ' is-expanded' : '' }${ isConnected ? ' is-connected' : '' }` }>
+		<div className="gsc-card-row">
+			<span className="gsc-card-icon">
+				<i className={ `adminfont-${ icon }` } />
 			</span>
-		}
-	>
 
-		<div className="ai-provider-card-body gsc-service-body">
-			<div className="gsc-service-info">{ statusLines }</div>
-			<div className="gsc-service-actions">
+			<div className="gsc-card-main">
+				<div className="gsc-card-title">
+					{ title }
+					<span className={ `gsc-status-pill ${ isConnected ? 'is-on' : 'is-off' }` }>
+						<span className="gsc-status-dot" />
+						{ isConnected ? __( 'Connected', 'vulopilot' ) : __( 'Setup needed', 'vulopilot' ) }
+					</span>
+				</div>
+				<div className="gsc-card-desc">{ desc }</div>
+				<div className="gsc-card-meta">{ statusLines }</div>
+			</div>
+
+			<div className="gsc-card-actions">
 				<ButtonInput
 					buttons={ {
-						text: manageLabel,
-						icon: isConnected ? 'admin-links' : undefined,
-						color: isConnected ? 'border-purple' : undefined,
+						text: isExpanded ? __( 'Close', 'vulopilot' ) : manageLabel,
+						icon: isExpanded ? undefined : isConnected ? 'setting' : undefined,
+						color: isConnected || isExpanded ? 'border-purple' : undefined,
 						onClick: onManage,
 					} }
 				/>
 				<div className="gsc-service-menu">
 					<button
 						type="button"
-						className="ai-provider-inline-action gsc-service-menu-trigger"
+						className="gsc-icon-button"
 						onClick={ onToggleMenu }
 						aria-label={ __( 'More actions', 'vulopilot' ) }
+						aria-expanded={ isMenuOpen }
 					>
 						<i className="adminfont-more-vertical" />
 					</button>
 					{ isMenuOpen && (
 						<div className="gsc-service-menu-dropdown">
 							<button type="button" onClick={ onTest }>
-								{ __( 'Test Connection', 'vulopilot' ) }
-							</button>
-							<button type="button" onClick={ onReconnect }>
-								{ __( 'Reconnect Google Account', 'vulopilot' ) }
-							</button>
-							<button type="button" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
-								{ isDisconnecting
-									? __( 'Disconnecting…', 'vulopilot' )
-									: __( 'Disconnect Google Account', 'vulopilot' ) }
+								{ __( 'Test connection', 'vulopilot' ) }
 							</button>
 						</div>
 					) }
@@ -167,8 +153,24 @@ const GoogleServiceCard = ( {
 			</div>
 		</div>
 
-		{ isExpanded && <div className="ai-provider-card-body gsc-service-expand">{ children }</div> }
-	</CardHeader>
+		{ isExpanded && <div className="gsc-card-panel">{ children }</div> }
+	</div>
+);
+
+/** Labelled field wrapper for the setup panels. */
+const GscField = ( { label, children }: { label: string; children: React.ReactNode } ) => (
+	<div className="gsc-field">
+		<span className="gsc-field-label">{ label }</span>
+		{ children }
+	</div>
+);
+
+/** Empty/info state inside a setup panel. */
+const GscEmpty = ( { icon = 'info', children }: { icon?: string; children: React.ReactNode } ) => (
+	<div className="gsc-empty">
+		<i className={ `adminfont-${ icon }` } />
+		<span>{ children }</span>
+	</div>
 );
 
 /** Settings → Connections → Google Services. */
@@ -255,7 +257,17 @@ const GoogleServicesPanel = () => {
 			getApiResponse<GtmAccount[]>(
 				getApiLink( vulopilotAppLocalizer, 'google-services/gtm-accounts' ),
 				nonceHeaders
-			).then( ( response ) => setGtmAccounts( response ?? [] ) );
+			).then( ( response ) => {
+				if ( null === response ) {
+					NoticeManager.add( {
+						uniqueKey: 'vulopilot-gtm-accounts-failed',
+						type: 'error',
+						position: 'float',
+						message: __( 'Could not load your Google Tag Manager accounts. Please try again.', 'vulopilot' ),
+					} );
+				}
+				setGtmAccounts( response ?? [] );
+			} );
 		}
 	}, [ status?.connected ] );
 
@@ -272,7 +284,17 @@ const GoogleServicesPanel = () => {
 				`google-services/gtm-containers?account_id=${ encodeURIComponent( selectedGtmAccountId ) }`
 			),
 			nonceHeaders
-		).then( ( response ) => setGtmContainers( response ?? [] ) );
+		).then( ( response ) => {
+			if ( null === response ) {
+				NoticeManager.add( {
+					uniqueKey: 'vulopilot-gtm-containers-failed',
+					type: 'error',
+					position: 'float',
+					message: __( 'Could not load this account’s Tag Manager containers. Please try again.', 'vulopilot' ),
+				} );
+			}
+			setGtmContainers( response ?? [] );
+		} );
 	}, [ selectedGtmAccountId ] );
 
 	// Real data streams load whenever the selected property changes.
@@ -402,68 +424,139 @@ const GoogleServicesPanel = () => {
 	const selectedAccount = ga4Accounts?.find( ( account ) => account.account_id === selectedAccountId );
 
 	if ( isLoading || ! status ) {
-		return <div className="desc">{ __( 'Loading…', 'vulopilot' ) }</div>;
+		return (
+			<div className="gsc-panel" aria-busy="true">
+				{ [ 0, 1, 2 ].map( ( row ) => (
+					<div key={ row } className="gsc-skeleton" />
+				) ) }
+			</div>
+		);
 	}
 
 	if ( ! status.connected ) {
 		return (
-			<>
+			<div className="gsc-panel">
 				{ ! status.has_broker ? (
-					<CardHeader
-						icon="error red"
-						title={ __( 'Google Connect isn’t available yet', 'vulopilot' ) }
-						desc={ __(
-							'This build doesn’t have a Google Cloud OAuth Client configured yet - that’s a one-time setup VuloLabs does, not something you configure. Flag if you’re seeing this on a real release.',
-							'vulopilot'
-						) }
-						action={
-							<ButtonInput
-								buttons={ {
-									text: __( 'Connect', 'vulopilot' ),
-									icon: 'link',
-									color: 'purple-bg',
-									onClick: () => {},
-								} }
-							/>
-						}
-					/>
+					<div className="gsc-connect-card is-unavailable">
+						<span className="gsc-connect-icon">
+							<i className="adminfont-error" />
+						</span>
+						<div className="gsc-connect-body">
+							<div className="gsc-connect-title">{ __( 'Google Connect isn’t available yet', 'vulopilot' ) }</div>
+							<p className="gsc-connect-desc">
+								{ __(
+									'This build doesn’t have a Google Cloud OAuth Client configured yet - that’s a one-time setup VuloLabs does, not something you configure. Flag if you’re seeing this on a real release.',
+									'vulopilot'
+								) }
+							</p>
+						</div>
+					</div>
 				) : (
-					<CardHeader
-						icon="check green"
-						title={ __( 'Benefits of connecting your Google account', 'vulopilot' ) }
-						desc={ __(
-							'We don’t store any of your Google account’s data on our servers - everything is processed and stored on your own site. Tokens are encrypted at rest the same way every other API key in VuloPilot is.',
-							'vulopilot'
-						) }
-						action={
-							<ButtonInput
-								buttons={ {
-									text: isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Connect Google Services', 'vulopilot' ),
-									icon: 'link',
-									onClick: handleConnect,
-									disabled: isConnecting,
-								} }
-							/>
-						}
-					>
-						<ul className="gsc-benefits-list">
+					<div className="gsc-connect-card">
+						<div className="gsc-connect-head">
+							<span className="gsc-connect-icon">
+								<i className="adminfont-google" />
+							</span>
+							<div className="gsc-connect-body">
+								<div className="gsc-connect-title">{ __( 'Connect your Google account', 'vulopilot' ) }</div>
+								<p className="gsc-connect-desc">
+									{ __(
+										'One sign-in covers Search Console, Analytics, AdSense and Tag Manager. Everything is processed and stored on your own site, and tokens are encrypted at rest.',
+										'vulopilot'
+									) }
+								</p>
+							</div>
+							<div className="gsc-connect-cta">
+								<ButtonInput
+									buttons={ {
+										text: isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Connect Google Services', 'vulopilot' ),
+										icon: 'google',
+										onClick: handleConnect,
+										disabled: isConnecting,
+									} }
+								/>
+							</div>
+						</div>
+
+						<ul className="gsc-benefit-grid">
 							{ BENEFITS.map( ( benefit ) => (
 								<li key={ benefit }>
-									<i className="adminfont-check" /> { benefit }
+									<i className="adminfont-check" />
+									<span>{ benefit }</span>
 								</li>
 							) ) }
 						</ul>
+
 						{ connectError && <FieldError variant="block">{ connectError }</FieldError> }
-					</CardHeader>
+					</div>
 				) }
-			</>
+			</div>
 		);
 	}
 
 	const connectedSince = status.connected_at ? formatWpDate( status.connected_at ) : null;
+	const connectedCount = [
+		status.search_console_site,
+		status.ga4_measurement_id,
+		status.adsense_account_name,
+		status.gtm_container_id,
+	].filter( Boolean ).length;
+	const connectedCountLabel = sprintf(
+		/* translators: %d: number of Google services finished setting up, out of 4. */
+		__( '%d of 4 services set up', 'vulopilot' ),
+		connectedCount
+	);
 
 	return (
-		<>
+		<div className="gsc-panel">
+			<div className="gsc-account-bar">
+				<span className="gsc-account-icon">
+					<i className="adminfont-google" />
+				</span>
+				<div className="gsc-account-info">
+					<div className="gsc-account-title">
+						{ __( 'Google account connected', 'vulopilot' ) }
+						<span className="gsc-account-count">{ connectedCountLabel }</span>
+					</div>
+					{ connectedSince && (
+						<div className="gsc-account-sub">
+							{ __( 'Connected', 'vulopilot' ) } { connectedSince }
+						</div>
+					) }
+				</div>
+				<div className="gsc-account-actions">
+					<button type="button" className="gsc-text-button" onClick={ () => handleTestConnections() }>
+						<i className="adminfont-refresh" />
+						{ __( 'Test all', 'vulopilot' ) }
+					</button>
+					<button type="button" className="gsc-text-button" onClick={ handleConnect } disabled={ isConnecting }>
+						<i className="adminfont-google" />
+						{ isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Reconnect', 'vulopilot' ) }
+					</button>
+					<button
+						type="button"
+						className="gsc-text-button is-destructive"
+						onClick={ disconnectAndResetPickers }
+						disabled={ isDisconnecting }
+					>
+						<i className="adminfont-close" />
+						{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
+					</button>
+				</div>
+
+				{ testResults && (
+					<div className="gsc-test-results">
+						{ ( [ 'search_console', 'analytics', 'adsense', 'tag_manager' ] as const ).map( ( key ) => (
+							<span key={ key } className={ `gsc-test-chip ${ testResults[ key ] ? 'is-ok' : 'is-fail' }` }>
+								<i className={ `adminfont-${ testResults[ key ] ? 'check' : 'close' }` } />
+								{ TEST_RESULT_LABEL[ key ] }
+							</span>
+						) ) }
+					</div>
+				) }
+			</div>
+
+			<div className="gsc-card-list">
 			<GoogleServiceCard
 				icon="search-discovery"
 				title={ __( 'Search Console', 'vulopilot' ) }
@@ -490,35 +583,39 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'gsc' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'gsc' ? null : 'gsc' ) }
 				onTest={ () => handleTestConnections( 'search_console' ) }
-				onReconnect={ handleConnect }
-				onDisconnect={ disconnectAndResetPickers }
-				isDisconnecting={ isDisconnecting }
 				isExpanded={ expandedCard === 'gsc' }
 			>
 				{ status.search_console_site ? (
-					<div className="desc">
+					<GscEmpty icon="check">
 						{ __( 'Already connected. Disconnect and reconnect to choose a different property.', 'vulopilot' ) }
-					</div>
+					</GscEmpty>
 				) : (
-					<div className="gsc-site-picker">
-						<div className="desc">{ __( 'Choose which verified property to use:', 'vulopilot' ) }</div>
-						{ null === gscSites && <div className="desc">{ __( 'Loading…', 'vulopilot' ) }</div> }
+					<GscField label={ __( 'Verified property', 'vulopilot' ) }>
+						{ null === gscSites && <div className="gsc-skeleton is-small" /> }
 						{ gscSites && 0 === gscSites.length && (
-							<div className="desc">
-								{ __( 'No verified Search Console properties found on this Google account.', 'vulopilot' ) }
+							<GscEmpty>
+								{ __(
+									'No verified Search Console properties found on this Google account. Verify this site in Search Console, then reopen this panel.',
+									'vulopilot'
+								) }
+							</GscEmpty>
+						) }
+						{ gscSites && gscSites.length > 0 && (
+							<div className="gsc-option-list">
+								{ gscSites.map( ( site ) => (
+									<button
+										key={ site.site_url }
+										type="button"
+										className="gsc-option"
+										onClick={ () => handleSelectSite( site.site_url ) }
+									>
+										<span className="gsc-option-label">{ site.site_url }</span>
+										<span className="gsc-option-meta">{ site.permission_level }</span>
+									</button>
+								) ) }
 							</div>
 						) }
-						{ gscSites?.map( ( site ) => (
-							<button
-								key={ site.site_url }
-								type="button"
-								className="gsc-site-option"
-								onClick={ () => handleSelectSite( site.site_url ) }
-							>
-								{ site.site_url }
-							</button>
-						) ) }
-					</div>
+					</GscField>
 				) }
 			</GoogleServiceCard>
 
@@ -548,65 +645,63 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'analytics' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'analytics' ? null : 'analytics' ) }
 				onTest={ () => handleTestConnections( 'analytics' ) }
-				onReconnect={ handleConnect }
-				onDisconnect={ disconnectAndResetPickers }
-				isDisconnecting={ isDisconnecting }
 				isExpanded={ 'analytics' === expandedCard }
 			>
-				<ol className="desc gsc-steps">
-					<li>{ __( 'Connect your Google account.', 'vulopilot' ) }</li>
-					<li>{ __( 'Choose the Account, Property and Data Stream for this site.', 'vulopilot' ) }</li>
-					<li>
-						{ __(
-							'Turn on “Install analytics code” - only if no other plugin or theme already adds it, to avoid duplicate tracking.',
-							'vulopilot'
-						) }
-					</li>
-				</ol>
+				{ ga4Accounts && 0 === ga4Accounts.length && (
+					<GscEmpty>
+						{ __( 'No Analytics accounts were returned for this Google account. Create a GA4 property, or test the connection from the menu.', 'vulopilot' ) }
+					</GscEmpty>
+				) }
 
-				<div className="gsc-select-row">
-					<SelectInput
-						type="single-select"
-						name="ga4_account"
-						placeholder={ __( 'Account', 'vulopilot' ) }
-						value={ selectedAccountId }
-						options={ ( ga4Accounts ?? [] ).map( ( account ) => ( {
-							label: account.account_name,
-							value: account.account_id,
-						} ) ) }
-						onChange={ ( value ) => {
-							setSelectedAccountId( value as string );
-							setSelectedPropertyId( '' );
-						} }
-						size="14rem"
-					/>
-					<SelectInput
-						type="single-select"
-						name="ga4_property"
-						placeholder={ __( 'Property', 'vulopilot' ) }
-						value={ selectedPropertyId }
-						options={ ( selectedAccount?.properties ?? [] ).map( ( property ) => ( {
-							label: property.property_name,
-							value: property.property_id,
-						} ) ) }
-						onChange={ ( value ) => setSelectedPropertyId( value as string ) }
-						size="14rem"
-					/>
-					<SelectInput
-						type="single-select"
-						name="ga4_data_stream"
-						placeholder={ __( 'Data Stream', 'vulopilot' ) }
-						value={ status.ga4_measurement_id }
-						options={ ( ga4Streams ?? [] ).map( ( stream ) => ( {
-							label: `${ stream.display_name } (${ stream.measurement_id })`,
-							value: stream.data_stream_id,
-						} ) ) }
-						onChange={ ( value ) => handleSelectDataStream( value as string ) }
-						size="16rem"
-					/>
+				<div className="gsc-field-grid">
+					<GscField label={ __( '1. Account', 'vulopilot' ) }>
+						<SelectInput
+							type="single-select"
+							name="ga4_account"
+							placeholder={ null === ga4Accounts ? __( 'Loading…', 'vulopilot' ) : __( 'Select account', 'vulopilot' ) }
+							value={ selectedAccountId }
+							options={ ( ga4Accounts ?? [] ).map( ( account ) => ( {
+								label: account.account_name,
+								value: account.account_id,
+							} ) ) }
+							onChange={ ( value ) => {
+								setSelectedAccountId( value as string );
+								setSelectedPropertyId( '' );
+							} }
+							size="100%"
+						/>
+					</GscField>
+					<GscField label={ __( '2. Property', 'vulopilot' ) }>
+						<SelectInput
+							type="single-select"
+							name="ga4_property"
+							placeholder={ __( 'Select property', 'vulopilot' ) }
+							value={ selectedPropertyId }
+							options={ ( selectedAccount?.properties ?? [] ).map( ( property ) => ( {
+								label: property.property_name,
+								value: property.property_id,
+							} ) ) }
+							onChange={ ( value ) => setSelectedPropertyId( value as string ) }
+							size="100%"
+						/>
+					</GscField>
+					<GscField label={ __( '3. Data stream', 'vulopilot' ) }>
+						<SelectInput
+							type="single-select"
+							name="ga4_data_stream"
+							placeholder={ __( 'Select data stream', 'vulopilot' ) }
+							value={ status.ga4_measurement_id }
+							options={ ( ga4Streams ?? [] ).map( ( stream ) => ( {
+								label: `${ stream.display_name } (${ stream.measurement_id })`,
+								value: stream.data_stream_id,
+							} ) ) }
+							onChange={ ( value ) => handleSelectDataStream( value as string ) }
+							size="100%"
+						/>
+					</GscField>
 				</div>
 
-				<div className="gsc-toggle-row">
+				<div className="gsc-toggle-block">
 					<ToggleInput
 						options={ [
 							{
@@ -620,12 +715,12 @@ const GoogleServicesPanel = () => {
 						modules={ [] }
 						onChange={ () => toggleSetting( 'ga_install_tracking_code', installTrackingCode ) }
 					/>
-					<div className="desc">
+					<p className="gsc-toggle-help">
 						{ __(
-							'Outputs a real gtag.js snippet on the frontend for the selected property. Only takes effect once a Data Stream is selected above.',
+							'Adds the gtag.js snippet for the selected data stream to your site. Leave it off if another plugin or your theme already adds Analytics, to avoid double-counting.',
 							'vulopilot'
 						) }
-					</div>
+					</p>
 				</div>
 
 				{ installTrackingCode && (
@@ -677,37 +772,39 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'adsense' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'adsense' ? null : 'adsense' ) }
 				onTest={ () => handleTestConnections( 'adsense' ) }
-				onReconnect={ handleConnect }
-				onDisconnect={ disconnectAndResetPickers }
-				isDisconnecting={ isDisconnecting }
 				isExpanded={ 'adsense' === expandedCard }
 			>
 				{ status.adsense_account_name ? (
-					<div className="desc">
+					<GscEmpty icon="check">
 						{ __( 'Already connected. Disconnect and reconnect to choose a different account.', 'vulopilot' ) }
-					</div>
+					</GscEmpty>
 				) : (
-					<>
-						{ null === adsenseAccounts && <div className="desc">{ __( 'Loading…', 'vulopilot' ) }</div> }
+					<GscField label={ __( 'AdSense account', 'vulopilot' ) }>
+						{ null === adsenseAccounts && <div className="gsc-skeleton is-small" /> }
 						{ adsenseAccounts && 0 === adsenseAccounts.length && (
-							<div className="desc">
+							<GscEmpty>
 								{ __(
 									'No AdSense account found on this Google account - that’s fine, AdSense is optional.',
 									'vulopilot'
 								) }
+							</GscEmpty>
+						) }
+						{ adsenseAccounts && adsenseAccounts.length > 0 && (
+							<div className="gsc-option-list">
+								{ adsenseAccounts.map( ( account ) => (
+									<button
+										key={ account.account_id }
+										type="button"
+										className="gsc-option"
+										onClick={ () => handleSelectAdsense( account.account_id ) }
+									>
+										<span className="gsc-option-label">{ account.display_name }</span>
+										<span className="gsc-option-meta">{ account.account_id }</span>
+									</button>
+								) ) }
 							</div>
 						) }
-						{ adsenseAccounts?.map( ( account ) => (
-							<button
-								key={ account.account_id }
-								type="button"
-								className="gsc-site-option"
-								onClick={ () => handleSelectAdsense( account.account_id ) }
-							>
-								{ account.display_name }
-							</button>
-						) ) }
-					</>
+					</GscField>
 				) }
 			</GoogleServiceCard>
 
@@ -744,13 +841,10 @@ const GoogleServicesPanel = () => {
 				isMenuOpen={ openMenu === 'gtm' }
 				onToggleMenu={ () => setOpenMenu( openMenu === 'gtm' ? null : 'gtm' ) }
 				onTest={ () => handleTestConnections( 'tag_manager' ) }
-				onReconnect={ handleConnect }
-				onDisconnect={ disconnectAndResetPickers }
-				isDisconnecting={ isDisconnecting }
 				isExpanded={ 'gtm' === expandedCard }
 			>
 				{ status.gtm_container_id ? (
-					<div className="gsc-toggle-row">
+					<div className="gsc-toggle-block">
 						<ToggleInput
 							options={ [
 								{
@@ -764,76 +858,63 @@ const GoogleServicesPanel = () => {
 							modules={ [] }
 							onChange={ () => toggleSetting( 'gtm_install_tracking_code', gtmInstallTrackingCode ) }
 						/>
-						<div className="desc">
+						<p className="gsc-toggle-help">
 							{ __(
-								'Outputs the real GTM container snippet in <head> and right after <body> on every page.',
+								'Adds the container snippet in <head> and right after <body> on every page.',
 								'vulopilot'
 							) }
-						</div>
+						</p>
 					</div>
 				) : (
-					<div className="gsc-select-row">
-						<SelectInput
-							type="single-select"
-							name="gtm_account"
-							placeholder={ __( 'Account', 'vulopilot' ) }
-							value={ selectedGtmAccountId }
-							options={ ( gtmAccounts ?? [] ).map( ( account ) => ( {
-								label: account.account_name,
-								value: account.account_id,
-							} ) ) }
-							onChange={ ( value ) => setSelectedGtmAccountId( value as string ) }
-							size="14rem"
-						/>
-						<SelectInput
-							type="single-select"
-							name="gtm_container"
-							placeholder={ __( 'Container', 'vulopilot' ) }
-							value={ status.gtm_container_id }
-							options={ ( gtmContainers ?? [] ).map( ( container ) => ( {
-								label: `${ container.container_name } (${ container.public_id })`,
-								value: container.container_id,
-							} ) ) }
-							onChange={ ( value ) => handleSelectGtmContainer( value as string ) }
-							size="16rem"
-						/>
-					</div>
+					<>
+						{ gtmAccounts && 0 === gtmAccounts.length && (
+							<GscEmpty>
+								{ __( 'No Tag Manager accounts were returned for this Google account. Create one at tagmanager.google.com, or test the connection from the menu.', 'vulopilot' ) }
+							</GscEmpty>
+						) }
+						<div className="gsc-field-grid is-two">
+							<GscField label={ __( '1. Account', 'vulopilot' ) }>
+								<SelectInput
+									type="single-select"
+									name="gtm_account"
+									placeholder={ null === gtmAccounts ? __( 'Loading…', 'vulopilot' ) : __( 'Select account', 'vulopilot' ) }
+									value={ selectedGtmAccountId }
+									options={ ( gtmAccounts ?? [] ).map( ( account ) => ( {
+										label: account.account_name,
+										value: account.account_id,
+									} ) ) }
+									onChange={ ( value ) => setSelectedGtmAccountId( value as string ) }
+									size="100%"
+								/>
+							</GscField>
+							<GscField label={ __( '2. Container', 'vulopilot' ) }>
+								<SelectInput
+									type="single-select"
+									name="gtm_container"
+									placeholder={ __( 'Select container', 'vulopilot' ) }
+									value={ status.gtm_container_id }
+									options={ ( gtmContainers ?? [] ).map( ( container ) => ( {
+										label: `${ container.container_name } (${ container.public_id })`,
+										value: container.container_id,
+									} ) ) }
+									onChange={ ( value ) => handleSelectGtmContainer( value as string ) }
+									size="100%"
+								/>
+							</GscField>
+						</div>
+					</>
 				) }
 			</GoogleServiceCard>
+			</div>
 
-			{ testResults && (
-				<div className="gsc-test-results">
-					{ (
-						[ 'search_console', 'analytics', 'adsense', 'tag_manager' ] as const
-					).map( ( key ) => (
-						<span
-							key={ key }
-							className={ `ai-provider-connection-status ${ testResults[ key ] ? 'is-success' : 'is-error' }` }
-						>
-							{ TEST_RESULT_LABEL[ key ] }: { testResults[ key ] ? __( 'OK', 'vulopilot' ) : __( 'Failed', 'vulopilot' ) }
-						</span>
-					) ) }
-				</div>
-			) }
-
-			<NoticeComponent
-				displayPosition="inline"
-				message={ __(
-					'VuloPilot only reads data from your Google services. We never make changes to your account. We don’t store any of your Google account’s data on our servers - everything is processed and stored on your own site.',
-					'vulopilot'
-				) }
-			/>
-
-			<div className="ui-notice type-info display-notice">
-				<i className="admin-font adminfont-info" />
-				<div className="notice-details">
-					<div className="notice-desc">
-						{ __(
-							'Connecting and selecting a property only proves this site can read your real Google data. Storing/reporting on that data over time - the Analytics Database, Frontend Stats Bar, Email Reports, and pulling real ranking keywords onto the Keywords tab - is the next step, not built yet. Flag if you want any of it scoped next.',
-							'vulopilot'
-						) }
-					</div>
-				</div>
+			<div className="gsc-footnote">
+				<i className="adminfont-lock" />
+				<p>
+					{ __(
+						'Read-only access: VuloPilot never changes anything in your Google account, and your Google data stays on this site - nothing is stored on our servers.',
+						'vulopilot'
+					) }
+				</p>
 			</div>
 
 			<PopupComponent
@@ -856,7 +937,7 @@ const GoogleServicesPanel = () => {
 					onCancel={ () => setConfirmDisconnectOpen( false ) }
 				/>
 			</PopupComponent>
-		</>
+		</div>
 	);
 };
 

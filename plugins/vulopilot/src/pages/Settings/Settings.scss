@@ -252,6 +252,611 @@
 	border-radius: 0 0 0.5rem 0.5rem;
 }
 
+// Settings → Connections → Google Services.
+.gsc-panel {
+	--gsc-radius: 0.75rem;
+	--gsc-ok: #16a34a;
+	--gsc-ok-bg: #ecfdf3;
+	--gsc-warn: #b45309;
+	--gsc-warn-bg: #fff7ed;
+	--gsc-danger: #dc2626;
+
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	width: 100%;
+	box-sizing: border-box;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.gsc-skeleton {
+	height: 4.5rem;
+	border-radius: var(--gsc-radius, 0.75rem);
+	background: linear-gradient(90deg, $background-color 25%, $background-white 50%, $background-color 75%);
+	background-size: 200% 100%;
+	animation: gsc-shimmer 1.4s ease-in-out infinite;
+
+	&.is-small {
+		height: 2.5rem;
+		border-radius: 0.5rem;
+	}
+}
+
+@keyframes gsc-shimmer {
+	from {
+		background-position: 200% 0;
+	}
+
+	to {
+		background-position: -200% 0;
+	}
+}
+
+// Not connected yet.
+.gsc-connect-card {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	padding: 1.5rem;
+	border: $border-light-small;
+	border-radius: var(--gsc-radius);
+	background: linear-gradient(135deg, $theme-background-color 0%, $background-white 60%);
+
+	&.is-unavailable {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 1rem;
+		background: var(--gsc-warn-bg);
+		border-color: color-mix(in srgb, var(--gsc-warn) 25%, transparent);
+
+		.gsc-connect-icon {
+			color: var(--gsc-warn);
+			background: color-mix(in srgb, var(--gsc-warn) 12%, transparent);
+		}
+	}
+}
+
+.gsc-connect-head {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 1rem;
+}
+
+.gsc-connect-icon,
+.gsc-account-icon,
+.gsc-card-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: $theme-color;
+	background: $theme-background-color;
+}
+
+.gsc-connect-icon {
+	width: 3rem;
+	height: 3rem;
+	border-radius: 0.75rem;
+	font-size: 1.5rem;
+}
+
+.gsc-connect-body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.gsc-connect-title {
+	font-size: 1.0625rem;
+	font-weight: 600;
+	color: $text-color;
+}
+
+.gsc-connect-desc {
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: $sub-text-color;
+}
+
+.gsc-benefit-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 0.625rem 1.5rem;
+	margin: 0;
+	padding: 1rem 0 0;
+	list-style: none;
+	border-top: $border-light-small;
+
+	li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.625rem;
+		margin: 0;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: $text-color;
+	}
+
+	i {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: 0.0625rem;
+		border-radius: 50%;
+		font-size: 0.75rem;
+		color: var(--gsc-ok);
+		background: var(--gsc-ok-bg);
+	}
+}
+
+// Connected: shared account bar.
+.gsc-account-bar {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.75rem 1rem;
+	padding: 1rem 1.25rem;
+	border: $border-light-small;
+	border-radius: var(--gsc-radius);
+	background: $background-white;
+
+	.gsc-test-results {
+		grid-column: 1 / -1;
+		margin: 0;
+		padding-top: 0.75rem;
+		border-top: $border-light-small;
+	}
+}
+
+.gsc-account-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	font-size: 1.25rem;
+}
+
+.gsc-account-info {
+	min-width: 0;
+}
+
+.gsc-account-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: $text-color;
+}
+
+.gsc-account-count {
+	padding: 0.125rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: $theme-color;
+	background: $theme-background-color;
+}
+
+.gsc-account-sub {
+	margin-top: 0.125rem;
+	font-size: 0.8125rem;
+	color: $sub-text-color;
+}
+
+.gsc-account-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.25rem;
+}
+
+.gsc-text-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.4375rem 0.625rem;
+	border: 0;
+	border-radius: 0.5rem;
+	background: none;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: $text-color;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease;
+
+	i {
+		font-size: 0.875rem;
+		color: $sub-text-color;
+	}
+
+	&:hover:not(:disabled) {
+		background: $background-color;
+		color: $theme-color;
+
+		i {
+			color: inherit;
+		}
+	}
+
+	&.is-destructive:hover:not(:disabled) {
+		background: color-mix(in srgb, var(--gsc-danger) 8%, transparent);
+		color: var(--gsc-danger);
+	}
+
+	&:disabled {
+		opacity: 0.55;
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $theme-color;
+		outline-offset: 1px;
+	}
+}
+
+.gsc-test-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.25rem 0.625rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 500;
+
+	i {
+		font-size: 0.6875rem;
+	}
+
+	&.is-ok {
+		color: var(--gsc-ok);
+		background: var(--gsc-ok-bg);
+	}
+
+	&.is-fail {
+		color: var(--gsc-danger);
+		background: color-mix(in srgb, var(--gsc-danger) 8%, transparent);
+	}
+}
+
+// Service list.
+.gsc-card-list {
+	border: $border-light-small;
+	border-radius: var(--gsc-radius);
+	background: $background-white;
+	overflow: visible;
+}
+
+.gsc-card {
+	border-bottom: $border-light-small;
+	transition: background 0.15s ease;
+
+	&:last-child {
+		border-bottom: 0;
+	}
+
+	&.is-expanded {
+		background: color-mix(in srgb, $background-color 55%, $background-white);
+	}
+}
+
+.gsc-card-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.125rem 1.25rem;
+}
+
+.gsc-card-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 0.625rem;
+	font-size: 1.25rem;
+	align-self: flex-start;
+}
+
+.gsc-card-main {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.gsc-card-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: $text-color;
+}
+
+.gsc-card-desc {
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: $sub-text-color;
+}
+
+.gsc-card-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin-top: 0.25rem;
+	font-size: 0.8125rem;
+	color: $text-color;
+
+	&:empty {
+		display: none;
+	}
+
+	.desc {
+		margin: 0;
+		font-size: 0.8125rem;
+		color: $sub-text-color;
+	}
+
+	code {
+		padding: 0.0625rem 0.375rem;
+		border-radius: 0.25rem;
+		font-size: 0.75rem;
+		background: $background-color;
+	}
+}
+
+.gsc-status-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.125rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+
+	&.is-on {
+		color: var(--gsc-ok);
+		background: var(--gsc-ok-bg);
+	}
+
+	&.is-off {
+		color: var(--gsc-warn);
+		background: var(--gsc-warn-bg);
+	}
+}
+
+.gsc-status-dot {
+	width: 0.375rem;
+	height: 0.375rem;
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+.gsc-card-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	white-space: nowrap;
+}
+
+.gsc-icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 0;
+	border-radius: 0.5rem;
+	background: none;
+	font-size: 1.125rem;
+	color: $sub-text-color;
+	cursor: pointer;
+
+	&:hover,
+	&[aria-expanded='true'] {
+		background: $background-color;
+		color: $text-color;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $theme-color;
+		outline-offset: 1px;
+	}
+}
+
+// Expanded setup panel - always its own full-width row under the summary.
+.gsc-card-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	margin: 0 1.25rem 1.25rem calc(1.25rem + 2.5rem + 1rem);
+	padding: 1.125rem;
+	border: $border-light-small;
+	border-radius: 0.625rem;
+	background: $background-white;
+	animation: gsc-reveal 0.18s ease-out;
+}
+
+@keyframes gsc-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(-0.25rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.gsc-field-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+
+	&.is-two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.gsc-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	min-width: 0;
+}
+
+.gsc-field-label {
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: $sub-text-color;
+}
+
+.gsc-option-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.gsc-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	padding: 0.625rem 0.875rem;
+	border: $border-light-small;
+	border-radius: 0.5rem;
+	background: $background-white;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+	&:hover,
+	&:focus-visible {
+		border-color: $theme-color;
+		box-shadow: 0 0 0 3px $theme-background-color;
+		outline: none;
+	}
+}
+
+.gsc-option-label {
+	min-width: 0;
+	overflow: hidden;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: $text-color;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.gsc-option-meta {
+	flex-shrink: 0;
+	font-size: 0.75rem;
+	color: $sub-text-color;
+}
+
+.gsc-empty {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.625rem;
+	padding: 0.75rem 0.875rem;
+	border-radius: 0.5rem;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: $sub-text-color;
+	background: $background-color;
+
+	i {
+		margin-top: 0.125rem;
+		font-size: 0.9375rem;
+		color: $theme-color;
+	}
+}
+
+.gsc-toggle-block {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	padding-top: 1rem;
+	border-top: $border-light-small;
+
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+}
+
+.gsc-toggle-help {
+	max-width: 40rem;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: $sub-text-color;
+}
+
+.gsc-panel .gsc-sub-toggles {
+	margin-left: 0;
+	padding-left: 1rem;
+	border-left: 2px solid $theme-background-color;
+}
+
+.gsc-footnote {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.625rem;
+	padding: 0 0.25rem;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: $sub-text-color;
+
+	i {
+		margin-top: 0.125rem;
+		color: var(--gsc-ok);
+	}
+}
+
+// Narrow screens: stack every row instead of squeezing columns.
+@media (max-width: 960px) {
+	.gsc-connect-head,
+	.gsc-account-bar,
+	.gsc-card-row {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.gsc-connect-cta,
+	.gsc-account-actions,
+	.gsc-card-actions {
+		grid-column: 1 / -1;
+		justify-content: flex-start;
+	}
+
+	.gsc-card-panel {
+		margin-left: 1.25rem;
+	}
+
+	.gsc-field-grid,
+	.gsc-field-grid.is-two {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 .psi-usage {
 	width: 100%;
 }
