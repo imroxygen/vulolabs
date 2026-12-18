@@ -1,6 +1,6 @@
 /* global enquiryFormData */
 import './EnquiryForm.scss';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -26,9 +26,16 @@ const DefaultEnquiryFields = ({
     );
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
+    const submittingRef = useRef(false);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (submittingRef.current) {
+            return;
+        }
+
+        submittingRef.current = true;
         setSubmitting(true);
         setError('');
 
@@ -48,7 +55,10 @@ const DefaultEnquiryFields = ({
                         )
                 )
             )
-            .finally(() => setSubmitting(false));
+            .finally(() => {
+                submittingRef.current = false;
+                setSubmitting(false);
+            });
     };
 
     return (
@@ -169,6 +179,10 @@ const EnquiryForm = () => {
                     formId={formData.vuloform.form_id}
                     apiUrl={formData.apiUrl}
                     className="catalogx-vuloform-embed"
+                    queryParams={{
+                        product_id: productId,
+                        quantity,
+                    }}
                     fieldValues={{
                         product_id: productId,
                         quantity,

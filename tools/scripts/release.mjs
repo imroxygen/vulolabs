@@ -45,7 +45,6 @@ const includeFiles = [
 	'config.php',
 	'composer.json',
 	'composer.lock',
-	'blueprint.json',
 	mainPluginFile
 ];
 
