@@ -509,7 +509,7 @@ class Rest {
 
         $route = $request->get_route();
 
-        if ( ! preg_match( '#^/wc/v\d+/#', $route ) || $this->is_marketplace_admin() ) {
+        if ( ! preg_match( '#^/wc/v3/#', $route ) || $this->is_marketplace_admin() ) {
             return $response;
         }
 
@@ -525,7 +525,7 @@ class Rest {
         );
 
         // Batch endpoints skip WooCommerce's per-item permission checks.
-        if ( preg_match( '#^/wc/v\d+/(products|orders|coupons)/batch/?$#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v3/(products|orders|coupons)/batch/?$#', $route, $matches ) ) {
             $object_type = array(
                 'products' => 'product',
                 'orders'   => 'shop_order',
@@ -547,21 +547,21 @@ class Rest {
         }
 
         // Settings groups are marketplace-wide, not per-store.
-        if ( preg_match( '#^/wc/v\d+/settings#', $route ) ) {
+        if ( preg_match( '#^/wc/v3/settings#', $route ) ) {
             return $forbidden;
         }
 
         // Order notes/variations: checked by WooCommerce without the parent ID.
-        if ( preg_match( '#^/wc/v\d+/orders/(\d+)/notes#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v3/orders/(\d+)/notes#', $route, $matches ) ) {
             return $this->get_object_store_id( 'shop_order', absint( $matches[1] ) ) === $store_id ? $response : $forbidden;
         }
 
-        if ( preg_match( '#^/wc/v\d+/products/(\d+)/variations#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v3/products/(\d+)/variations#', $route, $matches ) ) {
             return $this->get_object_store_id( 'product', absint( $matches[1] ) ) === $store_id ? $response : $forbidden;
         }
 
         // Customers: never let a store member change credentials or roles.
-        if ( preg_match( '#^/wc/v\d+/customers(/(\d+))?/?$#', $route, $matches ) ) {
+        if ( preg_match( '#^/wc/v3/customers(/(\d+))?/?$#', $route, $matches ) ) {
             if ( 'GET' === $request->get_method() ) {
                 $request->set_param( 'role', 'customer' );
                 return $response;
