@@ -63,6 +63,7 @@ class Rest {
         add_filter( 'woocommerce_rest_product_shipping_class_query', array( $this, 'filter_shipping_classes_by_meta' ), 10, 2 );
         add_filter( 'rest_request_before_callbacks', array( $this, 'guard_store_member_woocommerce_routes' ), 10, 3 );
         add_filter( 'woocommerce_rest_pre_insert_product_object', array( $this, 'assign_member_store_to_object' ), 20, 3 );
+        add_filter( 'woocommerce_rest_pre_insert_product_variation_object', array( $this, 'assign_member_store_to_object' ), 20, 3 );
         add_filter( 'woocommerce_rest_pre_insert_shop_coupon_object', array( $this, 'assign_member_store_to_object' ), 20, 3 );
         add_filter( 'woocommerce_rest_prepare_payment_gateway', array( $this, 'hide_payment_gateway_settings' ), 10, 3 );
     }
@@ -602,9 +603,10 @@ class Rest {
     }
 
     /**
-     * Force store members' products and coupons to belong to their own store.
+     * Force store members' products, variations and coupons to belong to their own store,
+     * and keep the admin-set commission meta as it was.
      *
-     * @param \WC_Data         $wc_object Product or coupon about to be saved.
+     * @param \WC_Data         $wc_object Product, variation or coupon about to be saved.
      * @param \WP_REST_Request $request   Request object.
      * @param bool             $creating  Whether the object is being created.
      * @return \WC_Data
@@ -612,14 +614,32 @@ class Rest {
     public function assign_member_store_to_object( $wc_object, $request, $creating ) {
         unset( $request, $creating );
 
-        if ( $this->is_marketplace_admin() ) {
+        if ( $this->is_marketplace_admin() || ! $wc_object instanceof \WC_Data ) {
             return $wc_object;
         }
 
         $store_id = $this->get_current_member_store_id();
 
-        if ( $store_id && $wc_object instanceof \WC_Data ) {
+        // A variation's store comes from its parent product.
+        if ( $store_id && ! $wc_object instanceof \WC_Product_Variation ) {
             $wc_object->update_meta_data( Utill::POST_META_SETTINGS['store_id'], $store_id );
+        }
+
+        $admin_only_keys = array(
+            Utill::POST_META_SETTINGS['fixed_commission'],
+            Utill::POST_META_SETTINGS['percentage_commission'],
+            Utill::POST_META_SETTINGS['variable_product_fixed'],
+            Utill::POST_META_SETTINGS['variable_product_percentage'],
+        );
+
+        foreach ( $admin_only_keys as $key ) {
+            $stored = $wc_object->get_id() ? get_post_meta( $wc_object->get_id(), $key, true ) : '';
+
+            if ( '' === $stored ) {
+                $wc_object->delete_meta_data( $key );
+            } else {
+                $wc_object->update_meta_data( $key, $stored );
+            }
         }
 
         return $wc_object;
