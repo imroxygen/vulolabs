@@ -19,6 +19,23 @@ type CsvRow = Record<string, string | number | boolean | null | undefined>;
 export const formatLocalDate = (date?: Date) =>
 	date ? date.toISOString().split('T')[0] : '';
 
+/**
+ * Quotes a CSV field safely: doubles embedded `"`, and prefixes a value that
+ * would otherwise open as a formula (`=`, `+`, `-`, `@`) or break the row
+ * (a leading tab/CR) with `'` so spreadsheet apps treat it as inert text,
+ * not something to evaluate. Exported fields can carry attacker-controlled
+ * data (phone numbers, product names), so this runs on every cell.
+ */
+const csvEscape = (value: unknown): string => {
+	let text = value != null ? String(value) : '';
+
+	if (/^[=+\-@\t\r]/.test(text)) {
+		text = `'${text}`;
+	}
+
+	return `"${text.replace(/"/g, '""')}"`;
+};
+
 /** Builds a CSV from `rows` (one column per header not marked `csvDisplay: false`) and downloads it. */
 export const downloadCSV = (
 	headers: CsvHeaders,
@@ -35,15 +52,12 @@ export const downloadCSV = (
 		.map(([key, h]) => ({ key, label: h.label }));
 
 	// Header row
-	const csvRows = [csvColumns.map((c) => `"${c.label}"`).join(',')];
+	const csvRows = [csvColumns.map((c) => csvEscape(c.label)).join(',')];
 
 	// Data rows
 	rows.forEach((row) => {
 		const rowData = csvColumns
-			.map((col) => {
-				const value = row[col.key];
-				return `"${value != null ? value : ''}"`;
-			})
+			.map((col) => csvEscape(row[col.key]))
 			.join(',');
 		csvRows.push(rowData);
 	});
