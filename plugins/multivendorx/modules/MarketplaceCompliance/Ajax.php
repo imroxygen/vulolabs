@@ -38,6 +38,16 @@ class Ajax {
         // Verify nonce.
         check_ajax_referer( 'multivendorx-report-abuse-frontend-script', 'nonce' );
 
+        // Honeypot: real visitors never fill this hidden field in.
+        if ( ! empty( filter_input( INPUT_POST, 'website', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) ) {
+            wp_send_json_error( 'Something went wrong, please try again.' );
+        }
+
+        $ip_cooldown_key = 'multivendorx_report_abuse_cooldown_' . md5( (string) filter_input( INPUT_SERVER, 'REMOTE_ADDR' ) );
+        if ( false !== get_transient( $ip_cooldown_key ) ) {
+            wp_send_json_error( 'Please wait a moment before submitting another report.' );
+        }
+
         // Get and sanitize inputs.
         $name       = filter_input( INPUT_POST, 'name', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
         $email      = filter_input( INPUT_POST, 'email', FILTER_SANITIZE_EMAIL );
@@ -86,6 +96,8 @@ class Ajax {
         if ( ! $report_id ) {
             wp_send_json_error( 'Something went wrong, please try again.' );
         }
+
+        set_transient( $ip_cooldown_key, 1, 60 );
 
         $store = new Store( $store_id );
 

@@ -427,9 +427,11 @@ class Rest {
             return false;
         }
 
-        // Collections are scoped separately, by the *_object_query filters.
+        // Product collections are scoped separately, by the *_object_query
+        // filters. Coupon collections are never public: a coupon only works
+        // because it exists, not because a store meant to advertise it.
         if ( ! $object_id ) {
-            return true;
+            return 'shop_coupon' !== $post_type;
         }
 
         if ( 'publish' !== get_post_status( $object_id ) ) {
@@ -458,18 +460,10 @@ class Rest {
             return $this->get_object_store_id( $post_type, $object_id ) === $store_id;
         }
 
-        // Customers: read/create/edit plain customers only, never other roles.
+        // Customers: creation is fine; a store member has no business reading
+        // or editing anyone's customer record through this REST API.
         if ( 'user' === $post_type ) {
-            if ( in_array( $context, array( 'read', 'create' ), true ) && ! $object_id ) {
-                return true;
-            }
-
-            $customer = get_userdata( $object_id );
-            if ( ! $customer || ! in_array( 'customer', (array) $customer->roles, true ) ) {
-                return false;
-            }
-
-            return 'read' === $context || ( 'edit' === $context && $this->is_plain_customer( $object_id ) );
+            return 'create' === $context && ! $object_id;
         }
 
         // Reference data the product and order editors read.
@@ -503,18 +497,6 @@ class Rest {
     }
 
     /**
-     * Check whether a user is a customer with no other role.
-     *
-     * @param int $user_id User ID.
-     * @return bool
-     */
-    private function is_plain_customer( $user_id ) {
-        $user = get_userdata( $user_id );
-
-        return $user && array( 'customer' ) === array_values( (array) $user->roles );
-    }
-
-    /**
      * Scope WooCommerce routes that WooCommerce's own permission check doesn't cover per object.
      *
      * @param mixed            $response Result to send to the client, usually unset.
@@ -527,7 +509,7 @@ class Rest {
 
         $route = $request->get_route();
 
-        if ( 0 !== strpos( $route, '/wc/v3/' ) || $this->is_marketplace_admin() ) {
+        if ( ! preg_match( '#^/wc/v3/#', $route ) || $this->is_marketplace_admin() ) {
             return $response;
         }
 

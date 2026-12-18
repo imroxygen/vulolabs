@@ -28,6 +28,11 @@ class Util {
 	const MAX_REVIEW_IMAGE_SIZE = 5 * MB_IN_BYTES;
 
 	/**
+	 * Most images accepted on a single review.
+	 */
+	const MAX_REVIEW_IMAGES = 5;
+
+	/**
 	 * Sanitize submitted per-parameter ratings, dropping anything outside 1-5.
 	 *
 	 * @param mixed $ratings Raw ratings keyed by parameter name.
@@ -66,6 +71,11 @@ class Util {
 		if ( empty( $file_names ) ) {
 			return array();
 		}
+
+		$file_names  = array_slice( $file_names, 0, self::MAX_REVIEW_IMAGES, true );
+		$file_tmp    = array_intersect_key( $file_tmp, $file_names );
+		$file_errors = array_intersect_key( $file_errors, $file_names );
+		$file_sizes  = array_intersect_key( $file_sizes, $file_names );
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 
