@@ -477,7 +477,7 @@ const WebhooksPanel: React.FC = () => {
                             onChange={(value) => handleChange('name', value as string)}
                         />
                         {validationErrors.name && (
-                            <p className="mw-field-error" role="alert">
+                            <p role="alert">
                                 {validationErrors.name}
                             </p>
                         )}
@@ -498,7 +498,7 @@ const WebhooksPanel: React.FC = () => {
                             onChange={(value) => handleChange('delivery_url', value as string)}
                         />
                         {validationErrors.delivery_url && (
-                            <p className="mw-field-error" role="alert">
+                            <p role="alert">
                                 {validationErrors.delivery_url}
                             </p>
                         )}
@@ -521,7 +521,7 @@ const WebhooksPanel: React.FC = () => {
                         />
 
                         {validationErrors.topic && (
-                            <p className="mw-field-error" role="alert">
+                            <p role="alert">
                                 {validationErrors.topic}
                             </p>
                         )}
