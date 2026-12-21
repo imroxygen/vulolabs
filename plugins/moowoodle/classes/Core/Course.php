@@ -27,6 +27,7 @@ class Course {
 		// Add Link Moodle Course in WooCommerce edit product tab.
 		add_action( 'add_meta_boxes', array( $this, 'add_additional_metabox' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ), 20 );
+		add_filter( 'moowoodle_get_wordpress_linked_resource', array( $this, 'get_wordpress_linked_resource' ), 10, 2 );
 	}
 
 	/**
@@ -272,4 +273,25 @@ class Course {
 			$wpdb->delete( $table_name, array( 'id' => $course_id ) );
 		}
 	}
+	/**
+	 * Get the linked course details for the given product.
+	 *
+	 * @param array $default_value Default resource details.
+	 * @param int   $post_id       Post ID.
+	 * @return array
+	 */
+	public function get_wordpress_linked_resource( $default_value, $post_id ) {
+
+		$course_id = get_post_meta( $post_id, Util::MOOWOODLE_PRODUCT_META['wordpress_course_id'], true );
+
+		if ( ! empty( $course_id ) ) {
+			return array(
+				'type' => 'course',
+				'id'   => $course_id,
+			);
+		}
+
+		return $default_value;
+	}
+
 }

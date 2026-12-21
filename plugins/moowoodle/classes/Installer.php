@@ -101,6 +101,7 @@ class Installer {
             `user_email` varchar(100) NOT NULL,
             `course_id` bigint(20) NOT NULL,
             `cohort_id` bigint(20) NOT NULL,
+            `company_id` bigint(20) NOT NULL,
             `group_id` bigint(20) NOT NULL,
             `order_id` bigint(20) NOT NULL,
             `order_item_id` bigint(20) NOT NULL,
@@ -232,7 +233,11 @@ class Installer {
         if ( version_compare( $previous_version, '3.4.3', '<' ) ) {
             self::migrate_enrollment_expiry_3_4_3();
         }
+        if ( version_compare( $previous_version, '3.5.3', '<' ) ) {
+            self::migrate_enrollment_company_id_3_5_3();
+        }
     }
+
 
     /**
      * Migrate WordPress term data to the MooWoodle categories table.
@@ -505,6 +510,37 @@ class Installer {
                     'ALTER TABLE %i
                     ADD COLUMN expiry_date TIMESTAMP NULL DEFAULT NULL
                     AFTER enrollment_date',
+                    $table_name
+                )
+            );
+        }
+    }
+
+    /**
+     * Add the company_id column to the enrollment table.
+     *
+     * Adds support for storing company IDs against user enrollment records.
+     *
+     * @return void
+     */
+    public static function migrate_enrollment_company_id_3_5_3() {
+        global $wpdb;
+
+        $table_name = $wpdb->prefix . Util::TABLES['enrollment'];
+
+        $column_exists = $wpdb->get_var(
+            $wpdb->prepare(
+                'SHOW COLUMNS FROM %i LIKE %s',
+                $table_name,
+                'company_id'
+            )
+        );
+
+        if ( ! $column_exists ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+            $wpdb->query(
+                $wpdb->prepare(
+                    'ALTER TABLE %i ADD COLUMN company_id BIGINT(20) NOT NULL AFTER cohort_id',
                     $table_name
                 )
             );

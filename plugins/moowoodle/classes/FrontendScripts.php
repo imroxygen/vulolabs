@@ -290,10 +290,17 @@ class FrontendScripts {
 	public static function localize_scripts( $handle ) {
 		global $post;
 		if ( $post ) {
-			$wordpress_course_id = get_post_meta( $post->ID, Util::MOOWOODLE_PRODUCT_META['wordpress_course_id'], true );
-			$wordpress_cohort_id = apply_filters( 'moowoodle_get_wordpress_cohort_id', null, $post->ID );
-			$default_type        = $wordpress_course_id ? 'course' : ( $wordpress_cohort_id ? 'cohort' : '' );
-			$selected_id         = $wordpress_course_id ? $wordpress_course_id : $wordpress_cohort_id;
+			$linked_resource = apply_filters(
+				'moowoodle_get_wordpress_linked_resource',
+				array(
+					'type' => '',
+					'id'   => '',
+				),
+				$post->ID
+			);
+
+			$default_type = $linked_resource['type'] ?? '';
+			$selected_id  = $linked_resource['id'] ?? '';
 		}
 
 		$base_rest = array(

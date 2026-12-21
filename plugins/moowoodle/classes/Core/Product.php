@@ -212,6 +212,7 @@ class Product {
 		// Only process if it's a course link.
 		if ( 'course' === $link_type ) {
 			do_action( 'moowoodle_clean_cohort_previous_link', $product_id );
+			do_action( 'moowoodle_clean_company_previous_link', $product_id );
 
 			if ( empty( $link_item_id ) ) {
 				$this->unlink_previous_course( $product_id );

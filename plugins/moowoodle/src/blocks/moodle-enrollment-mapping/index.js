@@ -72,7 +72,7 @@ const ProductTab = () => {
 		})
 			.then((response) => {
 				const formattedOptions = (response.items || []).map((item) => ({
-					label: [item.fullname, item.cohort_name]
+					label: [item.fullname, item.cohort_name,item.name]
 						.filter(Boolean)
 						.join(' || '),
 
