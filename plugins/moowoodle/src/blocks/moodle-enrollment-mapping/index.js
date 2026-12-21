@@ -19,6 +19,12 @@ const ProTag = ({ isProVersion }) => {
 	) : null;
 };
 
+const endpoints = {
+	course: 'courses',
+	cohort: 'cohorts',
+	company: 'companies',
+};
+
 const ProductTab = () => {
 	const [linkType, setLinkType] = useState(moowoodleProduct.linkType || '');
 
@@ -58,7 +64,7 @@ const ProductTab = () => {
 
 		setLoading(true);
 
-		const endpoint = 'course' === linkType ? 'courses' : 'cohorts';
+		const endpoint = endpoints[linkType];
 
 		apiFetch({
 			path: `/moowoodle/v1/${endpoint}?unlinked_resources_for=${moowoodleProduct.postId}`,
@@ -125,6 +131,20 @@ const ProductTab = () => {
 							}}
 						/>
 					</Disabled>
+					<RadioControl
+						selected={linkType}
+						options={[
+							{
+								label: __('Company', 'moowoodle'),
+								value: 'company',
+							},
+						]}
+						onChange={(value) => {
+							setLinkType(value);
+							setLinkedItemId('');
+						}}
+					/>
+
 				</div>
 
 				{loading && (
@@ -293,7 +313,7 @@ const ProductTab = () => {
 					]}
 				>
 					<p>
-						{__("Can't find your course or cohort?", 'moowoodle')}
+						{__("Can't find your course, cohort or company?", 'moowoodle')}
 					</p>
 				</Notice>
 			</div>

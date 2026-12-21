@@ -55,7 +55,7 @@ const nestedFields = [
 ];
 export default {
 	id: 'synchronize-user',
-	priority: 20,
+	priority: 2,
 	headerTitle: __('Users', 'moowoodle'),
 	headerDescription: __(
 		'Manage how accounts and profiles sync between systems.',

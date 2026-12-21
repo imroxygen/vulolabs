@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export default {
 	id: 'synchronize-cohort',
-	priority: 30,
+	priority: 3,
 	headerTitle: __('Cohorts', 'moowoodle'),
 	headerDescription: __(
 		'Manage how Moodle cohorts sync into products.',
