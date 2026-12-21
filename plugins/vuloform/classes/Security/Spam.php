@@ -38,6 +38,13 @@ class Spam {
 			return self::verdict( 'reject', __( 'This form has expired. Please reload the page and try again.', 'vuloform' ) );
 		}
 
+		// A token is good for one accepted submission: replaying it (to send many submissions past
+		// the rate limit, with a new address each time) is refused the same as an expired one. A
+		// validation error does not mark a token used, so fixing and resubmitting still works.
+		if ( Token::is_used( (string) ( $post['vf_token'] ?? '' ) ) ) {
+			return self::verdict( 'reject', __( 'This form has expired. Please reload the page and try again.', 'vuloform' ) );
+		}
+
 		if ( self::is_rate_limited( $form['id'] ) ) {
 			return self::verdict( 'reject', __( 'You are sending messages too quickly. Please wait a minute and try again.', 'vuloform' ) );
 		}
@@ -53,7 +60,7 @@ class Spam {
 
 		// Last, so Google is only asked about submissions the free checks have let through.
 		if ( Recaptcha::is_active( $form ) ) {
-			$recaptcha = Recaptcha::check( $post );
+			$recaptcha = Recaptcha::check( $post, $form );
 
 			if ( 'ok' !== $recaptcha['verdict'] ) {
 				return $recaptcha;
@@ -118,14 +125,26 @@ class Spam {
 
 	/**
 	 * The address the request came from. Forwarding headers are ignored: they are set by the client
-	 * and would let anyone dodge the rate limit.
+	 * and would let anyone dodge the rate limit. An IPv6 address is cut down to its /64: a client is
+	 * routinely handed a whole /64 (or larger) to pick addresses from, so the full address lets a
+	 * rate limit be dodged by requesting with a new one each time.
 	 *
 	 * @return string
 	 */
 	public static function ip() {
 		$ip = sanitize_text_field( wp_unslash( (string) filter_input( INPUT_SERVER, 'REMOTE_ADDR' ) ) );
 
-		return filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '';
+		if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+			return '';
+		}
+
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			$packed = inet_pton( $ip );
+
+			return false !== $packed ? inet_ntop( substr( $packed, 0, 8 ) . str_repeat( "\0", 8 ) ) : '';
+		}
+
+		return $ip;
 	}
 
 	/**

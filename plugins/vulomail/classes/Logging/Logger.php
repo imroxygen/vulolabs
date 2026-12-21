@@ -9,6 +9,7 @@ namespace VuloMail\Logging;
 
 use VuloMail\Delivery\Result;
 use VuloMail\Email\Message;
+use VuloMail\Email\Tracking;
 use VuloMail\Security\Redactor;
 use VuloMail\Settings\Settings;
 use VuloMail\Utill;
@@ -180,8 +181,10 @@ class Logger {
 				'used_fallback' => $used_fallback ? 1 : 0,
 				'recipients'    => implode( ', ', $recipients ),
 				'subject'       => mb_substr( wp_strip_all_tags( $subject ), 0, 255 ),
-				// Message content is personal data; only stored when the site owner has opted in.
-				'body'          => $this->settings->get( 'log_content' ) ? $body : null,
+				// Message content is personal data; only stored when the site owner has opted in, and never for reset/verify/OTP-shaped messages even then.
+				'body'          => $this->settings->get( 'log_content' ) && ! preg_match( Tracking::SENSITIVE_PATTERN, $subject . ' ' . $body )
+					? $body
+					: null,
 				'message_id'    => $result->message_id,
 				'error_code'    => $result->error_code,
 				'error_message' => $result->success ? null : $result->error_message,

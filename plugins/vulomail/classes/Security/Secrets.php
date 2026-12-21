@@ -11,7 +11,12 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Encrypts provider credentials at rest and masks them for display. Key is derived from WordPress's
- * auth salt plus a random stored value, so neither a database dump nor wp-config.php alone is enough to read a credential. Override with VULOMAIL_ENCRYPTION_KEY.
+ * auth salt plus a random stored value, so neither a database dump nor wp-config.php alone is enough to read a credential.
+ *
+ * Rotating WordPress's salts (e.g. during incident response) makes every stored credential undecryptable with no warning,
+ * since AUTH_SALT feeds the key. Define VULOMAIL_ENCRYPTION_KEY in wp-config.php to pin the key independently of the salts;
+ * sites that rotate salts regularly should set it. ConnectionRepository::undecryptable_fields() flags affected connections
+ * so the admin UI can tell the admin to re-enter them, rather than reporting them as merely incomplete.
  */
 class Secrets {
 
@@ -77,7 +82,7 @@ class Secrets {
 	}
 
 	/**
-	 * Returns a display-safe hint for a credential: bullets plus its last four characters.
+	 * Returns a display-safe placeholder for a credential: a fixed run of bullets, no part of the real value.
 	 *
 	 * @param string $plain Plain-text credential.
 	 * @return string
@@ -89,9 +94,7 @@ class Secrets {
 			return '';
 		}
 
-		$tail = strlen( $plain ) > 8 ? substr( $plain, -4 ) : '';
-
-		return str_repeat( '•', 8 ) . $tail;
+		return str_repeat( '•', 8 );
 	}
 
 	/**

@@ -155,6 +155,7 @@ class GoogleOAuth {
 				'connection' => $connection['id'],
 				'mode'       => $mode,
 				'verifier'   => $verifier,
+				'user_id'    => get_current_user_id(),
 			),
 			15 * MINUTE_IN_SECONDS
 		);
@@ -201,6 +202,10 @@ class GoogleOAuth {
 
 		if ( ! is_array( $pending ) ) {
 			return self::outcome( false, __( 'That sign-in link has expired. Open the Gmail connection and click "Sign in with Google" again.', 'vulomail' ) );
+		}
+
+		if ( (int) ( $pending['user_id'] ?? 0 ) !== get_current_user_id() ) {
+			return self::outcome( false, __( 'This sign-in link must be opened in the same browser session that started it. Open the Gmail connection and click "Sign in with Google" again.', 'vulomail' ) );
 		}
 
 		if ( ! empty( $error ) || '' === (string) $code ) {
