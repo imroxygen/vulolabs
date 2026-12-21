@@ -149,8 +149,8 @@ class Formatter {
 			// with a line break would end up with its "<br>" doubled.
 			$cells[] = sprintf(
 				'<tr><td style="padding:6px 12px;border-bottom:1px solid #e2e4e7;color:#50575e;font-weight:600;white-space:nowrap;vertical-align:top;">%s</td><td style="padding:6px 12px;border-bottom:1px solid #e2e4e7;color:#1d2327;">%s</td></tr>',
-				$row[0],
-				'' === $row[1] ? '&nbsp;' : $row[1]
+				esc_html( $row[0] ),
+				'' === $row[1] ? '&nbsp;' : esc_html( $row[1] )
 			);
 		}
 

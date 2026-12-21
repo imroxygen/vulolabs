@@ -12,6 +12,7 @@ use VuloForm\Forms\Calculator;
 use VuloForm\Forms\Conditions;
 use VuloForm\Forms\Schema;
 use VuloForm\Security\Spam;
+use VuloForm\Security\Token;
 use VuloForm\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -88,10 +89,37 @@ class Processor {
 
 		self::apply_calculations( $form['schema']['fields'], $values );
 
-		$stored = self::store_uploads( $uploads, $values );
+		/**
+		 * Lets an extension refuse a submission once its values (including calculations) are known,
+		 * for example because what the visitor entered would make it charge nothing for something
+		 * that should be paid. Return a message for the visitor to refuse, '' to carry on.
+		 *
+		 * @param string $message Refusal message, '' to accept.
+		 * @param array  $form    Form.
+		 * @param array  $values  Field key => value, calculations included.
+		 */
+		$refusal = (string) apply_filters( 'vuloform_refuse_submission_after_values', '', $form, $values );
 
-		if ( ! $stored ) {
-			return self::failure( __( 'Your file could not be saved. Please try again later.', 'vuloform' ) );
+		if ( ! empty( $refusal ) ) {
+			return self::failure( $refusal );
+		}
+
+		// Past this point the submission is going to be accepted one way or another, so the token
+		// that proved it is a real page load is spent: a later failure here is environmental, not
+		// something the visitor can fix by resubmitting with the same token.
+		Token::mark_used( (string) ( $post['vf_token'] ?? '' ), $form['id'] );
+
+		$status     = 'spam' === $spam['verdict'] ? 'spam' : 'unread';
+		$will_store = ! empty( $settings['store_submissions'] ) || 'spam' === $status;
+
+		// A form that does not store submissions must not leave uploaded files on disk either: there
+		// would be no record to show them, clean them up on a retention schedule, or ever delete them.
+		if ( $uploads && $will_store ) {
+			$stored = self::store_uploads( $uploads, $values );
+
+			if ( ! $stored ) {
+				return self::failure( __( 'Your file could not be saved. Please try again later.', 'vuloform' ) );
+			}
 		}
 
 		/**
@@ -101,10 +129,9 @@ class Processor {
 		 * @param array $form   Form.
 		 */
 		$values = (array) apply_filters( 'vuloform_submission_values', $values, $form );
-		$status = 'spam' === $spam['verdict'] ? 'spam' : 'unread';
 		$id     = 0;
 
-		if ( ! empty( $settings['store_submissions'] ) || 'spam' === $status ) {
+		if ( $will_store ) {
 			$id = $this->submissions->insert( $form['id'], $values, self::meta( $post ), $status );
 
 			if ( ! $id ) {
@@ -416,12 +443,12 @@ class Processor {
 					return __( 'Enter a number.', 'vuloform' );
 				}
 
-				if ( ! empty( $field['min'] ) && (float) $text < (float) $field['min'] ) {
+				if ( isset( $field['min'] ) && is_numeric( $field['min'] ) && (float) $text < (float) $field['min'] ) {
 					/* translators: %s: smallest allowed number. */
 					return sprintf( __( 'Enter a number of %s or more.', 'vuloform' ), $field['min'] );
 				}
 
-				if ( ! empty( $field['max'] ) && (float) $text > (float) $field['max'] ) {
+				if ( isset( $field['max'] ) && is_numeric( $field['max'] ) && (float) $text > (float) $field['max'] ) {
 					/* translators: %s: largest allowed number. */
 					return sprintf( __( 'Enter a number of %s or less.', 'vuloform' ), $field['max'] );
 				}

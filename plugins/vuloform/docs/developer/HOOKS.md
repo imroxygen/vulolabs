@@ -45,8 +45,10 @@ add_action( 'vuloform_submission_created', function ( $id, $values, $form ) {
 | `vuloform_form_extensions` | Per-form extension settings, id => array | `$fields` |
 | `vuloform_form_problems` | What stops a form being published | `$schema` |
 | `vuloform_refuse_submission` | A message to refuse a submission before anything is stored, `''` to accept | `$form` |
+| `vuloform_refuse_submission_after_values` | A message to refuse a submission once values (including calculations) are known, `''` to accept | `$form, $values` |
 | `vuloform_submission_result` | What an accepted submission answers with: `message`, `redirect`, ... | `$values, $form` |
 | `vuloform_localize_data` | Data handed to the admin app | |
+| `vuloform_recaptcha_fail_open` | Whether to accept a submission when Google's siteverify could not be reached, `true` by default | `$form` |
 
 See [EXTENSIONS.md](EXTENSIONS.md) for how these fit together.
 

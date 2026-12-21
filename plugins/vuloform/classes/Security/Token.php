@@ -51,6 +51,43 @@ class Token {
 	}
 
 	/**
+	 * Whether a token was already marked used by mark_used() - so replaying it for a second
+	 * submission can be refused before anything about this request is checked or stored.
+	 *
+	 * @param string $token Token from the request.
+	 * @return bool
+	 */
+	public static function is_used( $token ) {
+		return false !== get_transient( self::used_key( $token ) );
+	}
+
+	/**
+	 * Marks a token used, once a submission using it is actually going to be accepted (not on a
+	 * validation error or a filter's refusal, which the visitor can fix and resubmit with the same
+	 * token/page load). A transient per token, for its remaining lifetime, is cheap because there is
+	 * at most one per accepted submission.
+	 *
+	 * @param string $token   Token from the request.
+	 * @param int    $form_id Form id it belongs to.
+	 * @return void
+	 */
+	public static function mark_used( $token, $form_id ) {
+		$age = self::age( $token, $form_id );
+
+		if ( false !== $age ) {
+			set_transient( self::used_key( $token ), 1, max( 1, self::LIFETIME - $age ) );
+		}
+	}
+
+	/**
+	 * @param string $token Token from the request.
+	 * @return string
+	 */
+	private static function used_key( $token ) {
+		return 'vuloform_tk_' . md5( (string) $token );
+	}
+
+	/**
 	 * @param int $form_id Form id.
 	 * @param int $time    Issue time.
 	 * @return string

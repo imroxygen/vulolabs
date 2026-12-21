@@ -78,9 +78,11 @@ class Recaptcha {
 	 * Verifies the token sent with a submission.
 	 *
 	 * @param array $post Request fields.
+	 * @param array $form Form (schema), so an extension can ask for a closed default - see
+	 *                    `vuloform_recaptcha_fail_open`.
 	 * @return array{verdict: string, message: string} verdict is ok, spam or reject.
 	 */
-	public static function check( array $post ) {
+	public static function check( array $post, array $form = array() ) {
 		$settings = Utill::settings();
 		$token    = trim( (string) ( $post[ self::FIELD ] ?? '' ) );
 
@@ -113,15 +115,22 @@ class Recaptcha {
 
 		if ( ! is_array( $body ) ) {
 			/**
-			 * Filters what happens when Google cannot be reached to verify a token. By default the
-			 * submission is let through, so an outage at Google does not close every form; the
-			 * trap field, minimum fill time and rate limit still apply.
+			 * Filters what happens when Google cannot be reached to verify a token. The default is
+			 * open (the submission is let through, so an outage at Google does not close every form;
+			 * the trap field, minimum fill time and rate limit still apply) unless an extension asked
+			 * for this form to fail closed - see `extensions.{id}.fails_closed` (for example, a form
+			 * that takes a payment).
 			 *
-			 * @param bool $accept Whether to accept the submission.
+			 * @param bool  $accept Whether to accept the submission.
+			 * @param array $form   Form (schema).
 			 */
-			return apply_filters( 'vuloform_recaptcha_fail_open', true )
+			return apply_filters( 'vuloform_recaptcha_fail_open', ! self::wants_closed( $form ), $form )
 				? self::verdict( 'ok' )
 				: self::verdict( 'reject', __( 'The spam check is unavailable right now. Please try again in a moment.', 'vuloform' ) );
+		}
+
+		if ( ! self::hostname_matches( $body ) ) {
+			return self::verdict( 'reject', __( 'The "I\'m not a robot" check did not pass or has expired. Please try again.', 'vuloform' ) );
 		}
 
 		$outcome = self::judge( $body, (string) $settings['recaptcha_type'], (float) $settings['recaptcha_score'] );
@@ -157,6 +166,37 @@ class Recaptcha {
 		}
 
 		return (float) ( $body['score'] ?? 0 ) < $threshold ? 'spam' : 'ok';
+	}
+
+	/**
+	 * @param array $form Form (schema).
+	 * @return bool Whether an enabled extension asked for this form to fail closed.
+	 */
+	private static function wants_closed( array $form ) {
+		foreach ( (array) ( $form['schema']['settings']['extensions'] ?? array() ) as $extension ) {
+			if ( ! empty( $extension['enabled'] ) && ! empty( $extension['fails_closed'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Google's response names the site the token was solved on; it must be this one, or the token
+	 * proves nothing about this form.
+	 *
+	 * @param array $body Decoded siteverify response.
+	 * @return bool
+	 */
+	private static function hostname_matches( array $body ) {
+		if ( empty( $body['hostname'] ) ) {
+			return true;
+		}
+
+		$site = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+
+		return '' === $site || hash_equals( strtolower( $site ), strtolower( (string) $body['hostname'] ) );
 	}
 
 	/**
