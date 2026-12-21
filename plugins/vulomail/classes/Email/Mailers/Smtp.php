@@ -120,6 +120,12 @@ class Smtp implements MailerInterface {
 	 * @return Result
 	 */
 	public function send( Message $message ) {
+		$host_error = self::check_host( (string) ( $this->config['host'] ?? '' ) );
+
+		if ( $host_error ) {
+			return $host_error;
+		}
+
 		try {
 			$mailer = $this->factory ? call_user_func( $this->factory ) : self::new_phpmailer();
 
@@ -204,6 +210,38 @@ class Smtp implements MailerInterface {
 		$mailer->Timeout     = (int) apply_filters( 'vulomail_smtp_timeout', 15 );
 		$mailer->SMTPDebug   = 0;
 		// phpcs:enable
+	}
+
+	/**
+	 * Refuses a host that resolves to a private/reserved IP, so an admin's "Send test" can't be used to probe the internal network. Hostless transports (Gmail/API mailers) don't go through this class.
+	 *
+	 * @param string $host SMTP host, as entered by the admin.
+	 * @return Result|null Failure result if the host is blocked, null if it's allowed.
+	 */
+	private static function check_host( $host ) {
+		$host = trim( $host );
+
+		if ( '' === $host ) {
+			return null;
+		}
+
+		// IPv6 literals arrive bracketed; gethostbyname()/filter_var() need them bare.
+		$bare = trim( $host, '[]' );
+
+		$ips = filter_var( $bare, FILTER_VALIDATE_IP ) ? array( $bare ) : array( gethostbyname( $host ) );
+
+		foreach ( $ips as $ip ) {
+			$is_public = filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+
+			if ( ! $is_public && ! apply_filters( 'vulomail_allow_private_smtp_host', false, $host, $ip ) ) {
+				return Result::fail(
+					'smtp_host_blocked',
+					__( 'This SMTP host resolves to a private or reserved address and is blocked. Use the vulomail_allow_private_smtp_host filter to allow it (e.g. for a local dev relay).', 'vulomail' )
+				);
+			}
+		}
+
+		return null;
 	}
 
 	/**

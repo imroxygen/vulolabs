@@ -330,6 +330,15 @@ class Tracking {
 			return false;
 		}
 
+		// A replayed pixel URL (forward, mail scanner, reload) shouldn't keep inflating the count.
+		$dedup_key = 'vulomail_open_' . $token;
+
+		if ( get_transient( $dedup_key ) ) {
+			return false;
+		}
+
+		set_transient( $dedup_key, 1, (int) apply_filters( 'vulomail_open_dedup_window', MINUTE_IN_SECONDS * 5 ) );
+
 		return $this->logs->record_open( (int) $row['id'], gmdate( 'Y-m-d H:i:s' ) );
 	}
 

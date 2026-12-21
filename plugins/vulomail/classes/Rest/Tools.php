@@ -104,6 +104,13 @@ class Tools extends Controller {
 			return new \WP_Error( 'vulomail_connection_not_found', __( 'That connection no longer exists.', 'vulomail' ), array( 'status' => 404 ) );
 		}
 
+		$undecryptable = VuloMail()->connections->undecryptable_fields( $connection );
+
+		if ( $undecryptable ) {
+			/* translators: %s: field names. */
+			return $this->respond( false, sprintf( __( 'This connection\'s credentials could not be decrypted (your site\'s security keys may have changed). Please re-enter: %s.', 'vulomail' ), implode( ', ', $undecryptable ) ), $connection['provider'] );
+		}
+
 		$missing = VuloMail()->connections->missing_fields( $connection );
 
 		if ( $missing ) {
@@ -162,6 +169,13 @@ class Tools extends Controller {
 
 		if ( ! $connection || Utill::CHANNEL_SMS !== $connection['channel'] ) {
 			return new \WP_Error( 'vulomail_connection_not_found', __( 'That connection no longer exists.', 'vulomail' ), array( 'status' => 404 ) );
+		}
+
+		$undecryptable = VuloMail()->connections->undecryptable_fields( $connection );
+
+		if ( $undecryptable ) {
+			/* translators: %s: field names. */
+			return $this->respond( false, sprintf( __( 'This connection\'s credentials could not be decrypted (your site\'s security keys may have changed). Please re-enter: %s.', 'vulomail' ), implode( ', ', $undecryptable ) ), $connection['provider'] );
 		}
 
 		$missing = VuloMail()->connections->missing_fields( $connection );

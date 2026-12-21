@@ -59,7 +59,7 @@ if ( ! function_exists( 'vulomail_send_email' ) ) {
 	 * - `subject` (string) Subject. Required.
 	 * - `message` (string) Body. Required.
 	 * - `headers` (string|string[]) Optional. Same formats as wp_mail().
-	 * - `attachments` (string|string[]) Optional. Absolute file paths.
+	 * - `attachments` (string|string[]) Optional. Absolute file paths; must resolve inside the uploads dir or the system temp dir, and never a .php file. Never pass a path built from user input.
 	 * - `source` (string) Optional. Your plugin's slug, shown in the delivery log.
 	 *
 	 * @param array $args Email arguments, see above.
