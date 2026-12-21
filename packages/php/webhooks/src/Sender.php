@@ -142,22 +142,27 @@ class Sender {
 			);
 		}
 
-		$status_code = wp_remote_retrieve_response_code( $response );
-		$success     = $status_code >= 200 && $status_code < 300;
+		$status_code   = wp_remote_retrieve_response_code( $response );
+		$success       = $status_code >= 200 && $status_code < 300;
+		$response_body = wp_remote_retrieve_body( $response );
 
 		$this->logger->log(
 			$success ? 'Webhook delivered successfully.' : 'Webhook delivery failed.',
 			$success ? 'INFO' : 'ERROR',
 			array(
-				'event'       => isset( $payload['event'] ) ? $payload['event'] : '',
-				'status_code' => $status_code,
+				'type'             => 'webhook',
+				'event'            => isset( $payload['event'] ) ? $payload['event'] : '',
+				'delivery_url'     => $webhook['delivery_url'],
+				'status_code'      => $status_code,
+				'request_payload'  => $payload,
+				'response_payload' => $response_body,
 			)
 		);
 
 		return array(
 			'success'     => $success,
 			'status_code' => $status_code,
-			'response'    => wp_remote_retrieve_body( $response ),
+			'response'    => $response_body,
 		);
 	}
 }

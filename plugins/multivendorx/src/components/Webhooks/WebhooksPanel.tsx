@@ -530,7 +530,7 @@ const WebhooksPanel: React.FC = () => {
                     <FormGroupComponent
                         label={__('Signing Secret', 'dc-woocommerce-multi-vendor')}
                         desc={__(
-                            'Optional. Provide your own signing secret. Leave empty to generate one automatically.',
+                            'The signing secret is generated automatically.',
                             'dc-woocommerce-multi-vendor'
                         )}
                         htmlFor="webhook-secret"
@@ -538,7 +538,8 @@ const WebhooksPanel: React.FC = () => {
                         <TextInput
                             name="secret"
                             value={formData.secret}
-                            onChange={(value) => handleChange('secret', value as string)}
+                            disabled
+                            onChange={() => {}}
                         />
                     </FormGroupComponent>
 
