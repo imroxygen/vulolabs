@@ -256,7 +256,7 @@ class MessageFactory {
 		foreach ( $attachments as $name => $path ) {
 			$path = trim( (string) $path );
 
-			if ( '' === $path || ! is_file( $path ) || ! is_readable( $path ) ) {
+			if ( '' === $path || ! is_file( $path ) || ! is_readable( $path ) || ! self::is_allowed_attachment_path( $path ) ) {
 				continue;
 			}
 
@@ -275,5 +275,54 @@ class MessageFactory {
 		}
 
 		return $files;
+	}
+
+	/**
+	 * Whether a local attachment path is safe to read and send, defence in depth against a caller passing user-controlled paths into wp_mail()/vulomail_send_email().
+	 *
+	 * @param string $path Absolute file path, already confirmed to be a readable file.
+	 * @return bool
+	 */
+	private static function is_allowed_attachment_path( $path ) {
+		$real = realpath( $path );
+
+		if ( false === $real ) {
+			return false;
+		}
+
+		if ( 'php' === strtolower( pathinfo( $real, PATHINFO_EXTENSION ) ) || 'wp-config.php' === strtolower( basename( $real ) ) ) {
+			return false;
+		}
+
+		$allowed_dirs = array();
+
+		$upload_dir = wp_upload_dir();
+		if ( empty( $upload_dir['error'] ) && ! empty( $upload_dir['basedir'] ) ) {
+			$allowed_dirs[] = $upload_dir['basedir'];
+		}
+
+		$allowed_dirs[] = get_temp_dir();
+
+		/**
+		 * Filters the directories local attachment paths may be read from.
+		 *
+		 * @since 1.0.0
+		 * @param string[] $allowed_dirs Absolute directory paths.
+		 */
+		$allowed_dirs = apply_filters( 'vulomail_attachment_allowed_dirs', $allowed_dirs );
+
+		foreach ( $allowed_dirs as $dir ) {
+			$dir = realpath( (string) $dir );
+
+			if ( false === $dir ) {
+				continue;
+			}
+
+			if ( $real === $dir || 0 === strpos( $real, rtrim( $dir, '/\\' ) . DIRECTORY_SEPARATOR ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }
