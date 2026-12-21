@@ -178,15 +178,42 @@ class Utill {
     }
 
     /**
-     * Token proving a guest request's email/product pair came from the
-     * subscribe response for that same pair, not a guessed email.
+     * Token proving a guest email-action link (unsubscribe, double opt-in, ...) actually came
+     * from the email sent for that submission, not a guessed email/product pair.
      *
+     * @param string $action         Action name, e.g. 'unsubscribe', 'double_optin'.
      * @param string $customer_email Subscriber email.
      * @param int    $product_id    Product (or variation) ID.
+     * @param string $customer_phone Subscriber phone, if collected; '' when not relevant.
+     * @param int    $expires       Unix timestamp the link stops being valid at; 0 when not relevant.
      * @return string
      */
-    public static function get_unsubscribe_token( $customer_email, $product_id ) {
-        return wp_hash( 'notifima_unsubscribe|' . strtolower( $customer_email ) . '|' . (int) $product_id );
+    public static function get_action_token( $action, $customer_email, $product_id, $customer_phone = '', $expires = 0 ) {
+        $customer_phone = preg_replace( '/[^0-9+]/', '', (string) $customer_phone );
+
+        return wp_hash( 'notifima_' . $action . '|' . strtolower( $customer_email ) . '|' . (int) $product_id . '|' . $customer_phone . '|' . (int) $expires );
+    }
+
+    /**
+     * Published product for this id, checking a variation's parent status. Null otherwise.
+     *
+     * @param int $product_id Product or variation id.
+     * @return \WC_Product|null
+     */
+    public static function get_visible_product( $product_id ) {
+        $product = wc_get_product( $product_id );
+
+        if ( ! $product ) {
+            return null;
+        }
+
+        $status_post_id = $product->is_type( 'variation' ) ? $product->get_parent_id() : $product->get_id();
+
+        if ( 'publish' !== get_post_status( $status_post_id ) ) {
+            return null;
+        }
+
+        return $product;
     }
 
     /**
