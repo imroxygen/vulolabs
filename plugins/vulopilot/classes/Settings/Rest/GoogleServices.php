@@ -64,6 +64,18 @@ class GoogleServices extends \WP_REST_Controller {
 
 		register_rest_route(
 			VuloPilot()->rest_namespace,
+			'/' . $this->rest_base . '/disconnect-service',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'disconnect_service' ),
+					'permission_callback' => array( $this, 'permissions_check' ),
+				),
+			)
+		);
+
+		register_rest_route(
+			VuloPilot()->rest_namespace,
 			'/' . $this->rest_base . '/test-connections',
 			array(
 				array(
@@ -275,6 +287,26 @@ class GoogleServices extends \WP_REST_Controller {
 	public function disconnect() {
 		$connection = new GoogleServicesConnection();
 		$connection->disconnect();
+
+		return rest_ensure_response( $connection->get_status() );
+	}
+
+	/**
+	 * `service` is validated against `GoogleServicesConnection::SERVICE_FIELDS`'s own keys -
+	 * an unknown value is a silent no-op there, so it's rejected here instead.
+	 *
+	 * @param \WP_REST_Request $request Full request object.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function disconnect_service( $request ) {
+		$service = sanitize_text_field( (string) $request->get_param( 'service' ) );
+
+		if ( ! in_array( $service, array( 'search_console', 'analytics', 'adsense', 'tag_manager' ), true ) ) {
+			return new \WP_Error( 'vulopilot_gsc_unknown_service', __( 'Unknown Google service.', 'vulopilot' ), array( 'status' => 400 ) );
+		}
+
+		$connection = new GoogleServicesConnection();
+		$connection->disconnect_service( $service );
 
 		return rest_ensure_response( $connection->get_status() );
 	}
