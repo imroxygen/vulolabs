@@ -6,9 +6,9 @@
   "homepage": "https://vulolabs.com/",
   "license": "GPL-2.0-or-later",
   "author": "VuloLabs",
-  "packageManager": "pnpm@10.34.1",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
-    "node": "^22.22.3"
+    "node": ">=24"
   },
   "repository": {
     "type": "git",
@@ -80,10 +80,5 @@
     "wireit": "^0.14.13",
     "wp-readme-to-markdown": "^1.0.1",
     "wp-textdomain": "^1.0.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "extract-zip@1>yauzl": "^3.4.0"
-    } 
   }
 }

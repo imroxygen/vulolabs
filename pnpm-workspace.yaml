@@ -13,10 +13,5 @@ allowBuilds:
   fs-ext-extra-prebuilt: true
   unrs-resolver: true
 
-onlyBuiltDependencies:
-  - core-js
-  - core-js-pure
-  - esbuild
-  - '@parcel/watcher'
-  - fs-ext-extra-prebuilt
-  - unrs-resolver
+overrides:
+  'extract-zip@1>yauzl': ^3.4.0
