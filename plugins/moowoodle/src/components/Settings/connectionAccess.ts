@@ -177,7 +177,7 @@ export default {
 			settingDescription: sprintf(
 				/* translators: %s: URL to Moodle SSO settings page */
 				__(
-					'Generate a unique SSO secret key (must be at least 32 characters) and copy it. Then, go to your Moodle site and paste the copied SSO key <a href="%s" target="_blank" rel="noreferrer">there</a>.',
+					'Generate a unique SSO secret key (must be at least 32 characters) and copy it. Then, go to your Moodle site and paste the copied SSO key <a href="%s" target="_blank" rel="noreferrer">there</a>. If you change the SSO key here, make sure to update the same key on your Moodle site as well.',
 					'moowoodle'
 				),
 				moowoodleAppLocalizer.moodle_site_url +
