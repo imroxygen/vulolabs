@@ -99,6 +99,7 @@ jQuery(function ($) {
 				: reason;
 
 		var pid = $form.find('.report_abuse_product_id').val();
+		var website = $form.find('.report-abuse-website').val();
 		var $msgBox = $form.find('.report-abuse-msg-box');
 
 		$msgBox.empty();
@@ -139,6 +140,7 @@ jQuery(function ($) {
 				email: email,
 				message: msg,
 				product_id: pid,
+				website: website,
 			},
 			success: function (res) {
 				if (res.success) {

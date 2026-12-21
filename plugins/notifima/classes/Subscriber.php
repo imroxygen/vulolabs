@@ -422,6 +422,10 @@ class Subscriber {
      * @return void
      */
     public static function insert_subscriber_email_trigger( $product, $customer_email ) {
+        if ( ! $product ) {
+            return;
+        }
+
         // Get additional email from global setting.
         $additional_email = Notifima()->setting->get_setting( 'additional_alert_email' );
 

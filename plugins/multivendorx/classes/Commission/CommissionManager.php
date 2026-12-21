@@ -521,6 +521,9 @@ class CommissionManager {
             if ( apply_filters( 'multivendorx_admin_pay_commission_more_than_order_amount', true ) && $amount > $product_value_total ) {
                 $amount = $product_value_total;
             }
+
+            // A negative commission would push the store's earning above what the customer paid.
+            $amount = max( 0, $amount );
         }
 
         return apply_filters( 'store_commission_amount', $amount, $product_id, $item, $order );

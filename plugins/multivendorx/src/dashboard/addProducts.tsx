@@ -143,17 +143,10 @@ const AddProduct = () => {
 		);
 
 		if (shouldContinue) {
-			const {
-				booking_location_type: _booking_location_type,
-				booking_duration_unit: _booking_duration_unit,
-				exclude_global_add_ons: _exclude_global_add_ons,
-				...productData
-			} = payload;
-
 			axios
 				.post(
 					`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/${productId}`,
-					productData,
+					payload,
 					{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
 				)
 				.then(() => {
