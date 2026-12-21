@@ -4,6 +4,11 @@ import path from 'path';
 
 const targetFiles = [
 	'dist',
+	'assets',
+	'build',
+	'release',
+	'log',
+	'.phpunit.result.cache',
 	'.cache'
 ];
 
