@@ -344,32 +344,86 @@ class GoogleServicesConnection {
 		);
 	}
 
+	/** The real, allow-listed set `disconnect_service()` accepts - keys map to the fields each one clears. */
+	private const SERVICE_FIELDS = array(
+		'search_console' => array( 'search_console_site' ),
+		'analytics'      => array( 'ga4_account_id', 'ga4_account_name', 'ga4_property_id', 'ga4_property_name', 'ga4_measurement_id' ),
+		'adsense'        => array( 'adsense_account_id', 'adsense_account_name' ),
+		'tag_manager'    => array( 'gtm_account_id', 'gtm_container_id', 'gtm_container_name', 'gtm_public_id' ),
+	);
+
+	/** `vulopilot_settings` keys each service owns, reset alongside its connection fields. */
+	private const SERVICE_SETTINGS = array(
+		'search_console' => array(),
+		'analytics'      => array( 'ga_install_tracking_code', 'ga_anonymize_ip', 'ga_self_hosted_js', 'ga_exclude_logged_in_users' ),
+		'adsense'        => array(),
+		'tag_manager'    => array( 'gtm_install_tracking_code' ),
+	);
+
 	/**
-	 * Clears tokens/selected properties but keeps the saved Client ID/Secret.
+	 * Deletes one service's saved selection, settings and synced data; the shared OAuth token and other services stay.
+	 *
+	 * @param string $service One of self::SERVICE_FIELDS's own keys.
+	 * @return void
+	 */
+	public function disconnect_service( string $service ): void {
+		if ( ! isset( self::SERVICE_FIELDS[ $service ] ) ) {
+			return;
+		}
+
+		$previous = $this->get_status();
+
+		$this->save_connection( array_fill_keys( self::SERVICE_FIELDS[ $service ], '' ) );
+		$this->reset_service_settings( array( $service ) );
+
+		/**
+		 * Lets features that stored data pulled from this service (synced rankings, cached reports) delete it.
+		 *
+		 * @param string $service  One of 'search_console', 'analytics', 'adsense', 'tag_manager'.
+		 * @param array  $previous get_status() as it was before the disconnect.
+		 */
+		do_action( 'vulopilot_google_service_disconnected', $service, $previous );
+	}
+
+	/**
+	 * Deletes the whole Google connection and every service's saved settings and synced data.
 	 *
 	 * @return void
 	 */
 	public function disconnect(): void {
-		$this->save_connection(
-			array(
-				'access_token_enc'     => '',
-				'refresh_token_enc'    => '',
-				'token_expires_at'     => 0,
-				'search_console_site'  => '',
-				'ga4_account_id'       => '',
-				'ga4_account_name'     => '',
-				'ga4_property_id'      => '',
-				'ga4_property_name'    => '',
-				'ga4_measurement_id'   => '',
-				'adsense_account_id'   => '',
-				'adsense_account_name' => '',
-				'gtm_account_id'       => '',
-				'gtm_container_id'     => '',
-				'gtm_container_name'   => '',
-				'gtm_public_id'        => '',
-				'connected_at'         => '',
-			)
-		);
+		$previous = $this->get_status();
+
+		delete_option( self::OPTION_KEY );
+		$this->reset_service_settings( array_keys( self::SERVICE_SETTINGS ) );
+
+		foreach ( array_keys( self::SERVICE_FIELDS ) as $service ) {
+			/** This action is documented in disconnect_service(). */
+			do_action( 'vulopilot_google_service_disconnected', $service, $previous );
+		}
+	}
+
+	/**
+	 * @param string[] $services Keys of self::SERVICE_SETTINGS.
+	 * @return void
+	 */
+	private function reset_service_settings( array $services ): void {
+		$keys = array_merge( ...array_map( static fn( $service ) => self::SERVICE_SETTINGS[ $service ], $services ) );
+
+		if ( empty( $keys ) ) {
+			return;
+		}
+
+		$settings = get_option( \VuloPilot\Utill::VULOPILOT_SETTINGS_KEY, array() );
+
+		if ( ! is_array( $settings ) ) {
+			return;
+		}
+
+		foreach ( $keys as $key ) {
+			unset( $settings[ $key ] );
+		}
+
+		update_option( \VuloPilot\Utill::VULOPILOT_SETTINGS_KEY, $settings );
 	}
 
 	/**

@@ -134,6 +134,11 @@ class Frontend {
 
                         <input type="hidden" class="report_abuse_product_id" value="<?php echo esc_attr( $product->get_id() ); ?>">
 
+                        <!-- Honeypot: left empty by real visitors, hidden from them via CSS. -->
+                        <p style="position:absolute; left:-9999px;" aria-hidden="true">
+                            <input type="text" name="website" class="report-abuse-website" tabindex="-1" autocomplete="off">
+                        </p>
+
                         <!-- Submit button -->
                         <button type="button" class="submit-report-abuse woocommerce-button button wp-element-button wp-block-button__link">
                             <?php esc_html_e( 'Report', 'dc-woocommerce-multi-vendor' ); ?>

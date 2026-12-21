@@ -63,6 +63,7 @@ class Rest {
         add_filter( 'woocommerce_rest_product_shipping_class_query', array( $this, 'filter_shipping_classes_by_meta' ), 10, 2 );
         add_filter( 'rest_request_before_callbacks', array( $this, 'guard_store_member_woocommerce_routes' ), 10, 3 );
         add_filter( 'woocommerce_rest_pre_insert_product_object', array( $this, 'assign_member_store_to_object' ), 20, 3 );
+        add_filter( 'woocommerce_rest_pre_insert_product_variation_object', array( $this, 'assign_member_store_to_object' ), 20, 3 );
         add_filter( 'woocommerce_rest_pre_insert_shop_coupon_object', array( $this, 'assign_member_store_to_object' ), 20, 3 );
         add_filter( 'woocommerce_rest_prepare_payment_gateway', array( $this, 'hide_payment_gateway_settings' ), 10, 3 );
     }
@@ -427,9 +428,11 @@ class Rest {
             return false;
         }
 
-        // Collections are scoped separately, by the *_object_query filters.
+        // Product collections are scoped separately, by the *_object_query
+        // filters. Coupon collections are never public: a coupon only works
+        // because it exists, not because a store meant to advertise it.
         if ( ! $object_id ) {
-            return true;
+            return 'shop_coupon' !== $post_type;
         }
 
         if ( 'publish' !== get_post_status( $object_id ) ) {
@@ -458,18 +461,10 @@ class Rest {
             return $this->get_object_store_id( $post_type, $object_id ) === $store_id;
         }
 
-        // Customers: read/create/edit plain customers only, never other roles.
+        // Customers: creation is fine; a store member has no business reading
+        // or editing anyone's customer record through this REST API.
         if ( 'user' === $post_type ) {
-            if ( in_array( $context, array( 'read', 'create' ), true ) && ! $object_id ) {
-                return true;
-            }
-
-            $customer = get_userdata( $object_id );
-            if ( ! $customer || ! in_array( 'customer', (array) $customer->roles, true ) ) {
-                return false;
-            }
-
-            return 'read' === $context || ( 'edit' === $context && $this->is_plain_customer( $object_id ) );
+            return 'create' === $context && ! $object_id;
         }
 
         // Reference data the product and order editors read.
@@ -503,18 +498,6 @@ class Rest {
     }
 
     /**
-     * Check whether a user is a customer with no other role.
-     *
-     * @param int $user_id User ID.
-     * @return bool
-     */
-    private function is_plain_customer( $user_id ) {
-        $user = get_userdata( $user_id );
-
-        return $user && array( 'customer' ) === array_values( (array) $user->roles );
-    }
-
-    /**
      * Scope WooCommerce routes that WooCommerce's own permission check doesn't cover per object.
      *
      * @param mixed            $response Result to send to the client, usually unset.
@@ -527,7 +510,7 @@ class Rest {
 
         $route = $request->get_route();
 
-        if ( 0 !== strpos( $route, '/wc/v3/' ) || $this->is_marketplace_admin() ) {
+        if ( ! preg_match( '#^/wc/v3/#', $route ) || $this->is_marketplace_admin() ) {
             return $response;
         }
 
@@ -620,9 +603,10 @@ class Rest {
     }
 
     /**
-     * Force store members' products and coupons to belong to their own store.
+     * Force store members' products, variations and coupons to belong to their own store,
+     * and keep the admin-set commission meta as it was.
      *
-     * @param \WC_Data         $wc_object Product or coupon about to be saved.
+     * @param \WC_Data         $wc_object Product, variation or coupon about to be saved.
      * @param \WP_REST_Request $request   Request object.
      * @param bool             $creating  Whether the object is being created.
      * @return \WC_Data
@@ -630,14 +614,32 @@ class Rest {
     public function assign_member_store_to_object( $wc_object, $request, $creating ) {
         unset( $request, $creating );
 
-        if ( $this->is_marketplace_admin() ) {
+        if ( $this->is_marketplace_admin() || ! $wc_object instanceof \WC_Data ) {
             return $wc_object;
         }
 
         $store_id = $this->get_current_member_store_id();
 
-        if ( $store_id && $wc_object instanceof \WC_Data ) {
+        // A variation's store comes from its parent product.
+        if ( $store_id && ! $wc_object instanceof \WC_Product_Variation ) {
             $wc_object->update_meta_data( Utill::POST_META_SETTINGS['store_id'], $store_id );
+        }
+
+        $admin_only_keys = array(
+            Utill::POST_META_SETTINGS['fixed_commission'],
+            Utill::POST_META_SETTINGS['percentage_commission'],
+            Utill::POST_META_SETTINGS['variable_product_fixed'],
+            Utill::POST_META_SETTINGS['variable_product_percentage'],
+        );
+
+        foreach ( $admin_only_keys as $key ) {
+            $stored = $wc_object->get_id() ? get_post_meta( $wc_object->get_id(), $key, true ) : '';
+
+            if ( '' === $stored ) {
+                $wc_object->delete_meta_data( $key );
+            } else {
+                $wc_object->update_meta_data( $key, $stored );
+            }
         }
 
         return $wc_object;

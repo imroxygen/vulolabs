@@ -376,7 +376,26 @@ class Rest extends \WP_REST_Controller {
                 );
             }
 
+            $transient_key = 'multivendorx_review_cooldown_' . absint( $user_id );
+
+            if ( false !== get_transient( $transient_key ) ) {
+                return new \WP_Error(
+                    'review_cooldown',
+                    __( 'Please wait a moment before submitting another review.', 'dc-woocommerce-multi-vendor' ),
+                    array( 'status' => 429 )
+                );
+            }
+
             $order_id = Util::is_verified_buyer( $store_id, $user_id );
+            
+            $storereview = MultiVendorX()->setting->get_setting( 'is_store_review_verified', array() );
+            if ( (bool) reset( $storereview ) && ! $order_id ) {
+                return new \WP_Error(
+                    'not_verified_buyer',
+                    __( 'Only verified buyers can review this store.', 'dc-woocommerce-multi-vendor' ),
+                    array( 'status' => 403 )
+                );
+            }
 
             $overall = array_sum( $ratings ) / count( $ratings );
 
@@ -392,6 +411,8 @@ class Rest extends \WP_REST_Controller {
                 $order_id,
                 $uploaded_images
             );
+
+            set_transient( 'multivendorx_review_cooldown_' . absint( $user_id ), 1, 60 );
 
             Util::insert_ratings( $review_id, $ratings );
 

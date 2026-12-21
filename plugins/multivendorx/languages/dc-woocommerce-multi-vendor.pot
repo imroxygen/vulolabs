@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T11:05:36+00:00\n"
+"POT-Creation-Date: 2026-12-17T11:24:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dc-woocommerce-multi-vendor\n"
@@ -1284,9 +1284,9 @@ msgstr ""
 #: classes/RestAPI/Controllers/Status.php:72
 #: classes/RestAPI/Controllers/Status.php:111
 #: classes/RestAPI/Controllers/Stores.php:128
-#: classes/RestAPI/Controllers/Stores.php:349
-#: classes/RestAPI/Controllers/Stores.php:623
-#: classes/RestAPI/Controllers/Stores.php:826
+#: classes/RestAPI/Controllers/Stores.php:355
+#: classes/RestAPI/Controllers/Stores.php:629
+#: classes/RestAPI/Controllers/Stores.php:832
 #: classes/RestAPI/Controllers/Tour.php:71
 #: classes/RestAPI/Controllers/Tour.php:133
 #: classes/RestAPI/Controllers/Transactions.php:91
@@ -1315,8 +1315,8 @@ msgstr ""
 #: modules/StoreReview/Rest.php:128
 #: modules/StoreReview/Rest.php:291
 #: modules/StoreReview/Rest.php:350
-#: modules/StoreReview/Rest.php:436
-#: modules/StoreReview/Rest.php:553
+#: modules/StoreReview/Rest.php:457
+#: modules/StoreReview/Rest.php:574
 #: modules/StoreShipping/Rest.php:116
 #: modules/StoreShipping/Rest.php:151
 #: modules/StoreShipping/Rest.php:246
@@ -1341,10 +1341,10 @@ msgstr ""
 #: classes/RestAPI/Controllers/Settings.php:290
 #: classes/RestAPI/Controllers/Status.php:93
 #: classes/RestAPI/Controllers/Status.php:178
-#: classes/RestAPI/Controllers/Stores.php:258
-#: classes/RestAPI/Controllers/Stores.php:606
-#: classes/RestAPI/Controllers/Stores.php:782
-#: classes/RestAPI/Controllers/Stores.php:1303
+#: classes/RestAPI/Controllers/Stores.php:264
+#: classes/RestAPI/Controllers/Stores.php:612
+#: classes/RestAPI/Controllers/Stores.php:788
+#: classes/RestAPI/Controllers/Stores.php:1309
 #: classes/RestAPI/Controllers/Tour.php:121
 #: classes/RestAPI/Controllers/Tour.php:182
 #: classes/RestAPI/Controllers/Transactions.php:238
@@ -1366,9 +1366,9 @@ msgstr ""
 #: modules/MarketplaceRefund/Rest.php:277
 #: modules/StoreReview/Rest.php:279
 #: modules/StoreReview/Rest.php:331
-#: modules/StoreReview/Rest.php:422
-#: modules/StoreReview/Rest.php:541
-#: modules/StoreReview/Rest.php:599
+#: modules/StoreReview/Rest.php:443
+#: modules/StoreReview/Rest.php:562
+#: modules/StoreReview/Rest.php:620
 #: modules/StoreShipping/Rest.php:139
 #: modules/StoreShipping/Rest.php:234
 #: modules/StoreShipping/Rest.php:283
@@ -1549,7 +1549,7 @@ msgid "You are not allowed to change role permissions."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Settings.php:228
-#: classes/RestAPI/Controllers/Stores.php:1295
+#: classes/RestAPI/Controllers/Stores.php:1301
 msgid "Settings Saved"
 msgstr ""
 
@@ -1557,52 +1557,52 @@ msgstr ""
 msgid "MultiVendorX visitors stats successfully deleted"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:490
+#: classes/RestAPI/Controllers/Stores.php:496
 msgid "Store registered successfully and approved automatically."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:500
+#: classes/RestAPI/Controllers/Stores.php:506
 msgid "Store registered successfully and pending for approval."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:652
+#: classes/RestAPI/Controllers/Stores.php:658
 msgid "You are not allowed to access this store."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:857
+#: classes/RestAPI/Controllers/Stores.php:863
 msgid "You are not allowed to change the status of these stores."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:883
+#: classes/RestAPI/Controllers/Stores.php:889
 msgid "You are not allowed to update this store."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:910
+#: classes/RestAPI/Controllers/Stores.php:916
 msgid "You are not allowed to perform this action on the store."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:1002
+#: classes/RestAPI/Controllers/Stores.php:1008
 msgid "New owner ID missing."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:1037
+#: classes/RestAPI/Controllers/Stores.php:1043
 msgid "Store registration approved."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:1098
+#: classes/RestAPI/Controllers/Stores.php:1104
 msgid "Store registration rejected permanently."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:1112
+#: classes/RestAPI/Controllers/Stores.php:1118
 msgid "Store registration rejected."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:1320
+#: classes/RestAPI/Controllers/Stores.php:1326
 #: modules/FollowStore/Rest.php:226
 msgid "Invalid store ID"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Stores.php:1493
+#: classes/RestAPI/Controllers/Stores.php:1499
 msgid "You are not allowed to view this store's visitor data."
 msgstr ""
 
@@ -1662,25 +1662,25 @@ msgstr ""
 msgid "Withdrawal request submitted successfully."
 msgstr ""
 
-#: classes/RestAPI/Rest.php:541
+#: classes/RestAPI/Rest.php:523
 msgid "You can only manage items that belong to your store."
 msgstr ""
 
 #. translators: 1: refund id, 2: date, 3: user
-#: classes/RestAPI/Rest.php:748
+#: classes/RestAPI/Rest.php:730
 #, php-format
 msgid "Refund #%1$s - %2$s by %3$s"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:751
+#: classes/RestAPI/Rest.php:733
 msgid "system"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:945
+#: classes/RestAPI/Rest.php:927
 msgid "Variation SKU is not generated!"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:985
+#: classes/RestAPI/Rest.php:967
 msgid "SKU is not generated!"
 msgstr ""
 
@@ -1866,7 +1866,7 @@ msgid "Invalid visibility value"
 msgstr ""
 
 #: modules/CustomerQueries/Rest.php:378
-#: modules/StoreReview/Rest.php:503
+#: modules/StoreReview/Rest.php:524
 msgid "No valid fields to update"
 msgstr ""
 
@@ -2082,7 +2082,7 @@ msgstr ""
 msgid "Knowledge Base article deleted successfully"
 msgstr ""
 
-#: modules/MarketplaceCompliance/Ajax.php:122
+#: modules/MarketplaceCompliance/Ajax.php:134
 msgid "Other"
 msgstr ""
 
@@ -2109,7 +2109,7 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: modules/MarketplaceCompliance/Frontend.php:139
+#: modules/MarketplaceCompliance/Frontend.php:144
 msgid "Report"
 msgstr ""
 
@@ -2494,16 +2494,26 @@ msgstr ""
 msgid "You have already reviewed this store."
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:89
+#: modules/StoreReview/Ajax.php:68
+#: modules/StoreReview/Rest.php:384
+msgid "Please wait a moment before submitting another review."
+msgstr ""
+
+#: modules/StoreReview/Ajax.php:74
+#: modules/StoreReview/Rest.php:395
+msgid "Only verified buyers can review this store."
+msgstr ""
+
+#: modules/StoreReview/Ajax.php:101
 msgid "Review submitted successfully!"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:107
+#: modules/StoreReview/Ajax.php:119
 msgid "Anonymous"
 msgstr ""
 
 #. translators: %s is the rating value out of 5.
-#: modules/StoreReview/Ajax.php:125
+#: modules/StoreReview/Ajax.php:137
 #: modules/StoreReview/Widgets/StoreRating.php:302
 #: templates/store/store-banner-info.php:144
 #: assets/js/block/marketplace-stores/index.js:1
@@ -2512,7 +2522,7 @@ msgstr ""
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:131
+#: modules/StoreReview/Ajax.php:143
 #: modules/StoreReview/Widgets/StoreRating.php:308
 #: templates/store/store-banner-info.php:149
 #: assets/js/block/marketplace-stores/index.js:1
@@ -2525,21 +2535,21 @@ msgid "out of 5"
 msgstr ""
 
 #. translators: %s: time difference
-#: modules/StoreReview/Ajax.php:142
+#: modules/StoreReview/Ajax.php:154
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:162
+#: modules/StoreReview/Ajax.php:174
 #: assets/js/block/store-review/view.js:1
 msgid "Review Image"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:172
+#: modules/StoreReview/Ajax.php:184
 msgid "Store's reply:"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:185
+#: modules/StoreReview/Ajax.php:197
 msgid "No reviews yet — they'll show up here once received."
 msgstr ""
 
@@ -2551,33 +2561,33 @@ msgstr ""
 msgid "You are not allowed to view this review."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:405
+#: modules/StoreReview/Rest.php:426
 msgid "Review could not be created."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:451
-#: modules/StoreReview/Rest.php:568
+#: modules/StoreReview/Rest.php:472
+#: modules/StoreReview/Rest.php:589
 msgid "Invalid review ID"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:461
-#: modules/StoreReview/Rest.php:578
+#: modules/StoreReview/Rest.php:482
+#: modules/StoreReview/Rest.php:599
 msgid "Review not found"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:469
+#: modules/StoreReview/Rest.php:490
 msgid "You are not allowed to manage this review."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:494
+#: modules/StoreReview/Rest.php:515
 msgid "Invalid status value"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:589
+#: modules/StoreReview/Rest.php:610
 msgid "Failed to delete review"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:611
+#: modules/StoreReview/Rest.php:632
 #: assets/js/index.js:1
 msgid "Guest"
 msgstr ""
@@ -9747,7 +9757,7 @@ msgstr ""
 
 #: assets/js/index.js:1
 #: assets/js/index.js:5
-#: modules/MarketplaceCompliance/assets/js/frontend.js:149
+#: modules/MarketplaceCompliance/assets/js/frontend.js:151
 msgid "Success"
 msgstr ""
 
@@ -14841,15 +14851,15 @@ msgstr ""
 msgid "Follower"
 msgstr ""
 
-#: modules/MarketplaceCompliance/assets/js/frontend.js:112
+#: modules/MarketplaceCompliance/assets/js/frontend.js:113
 msgid "All fields are required."
 msgstr ""
 
-#: modules/MarketplaceCompliance/assets/js/frontend.js:122
+#: modules/MarketplaceCompliance/assets/js/frontend.js:123
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: modules/MarketplaceCompliance/assets/js/frontend.js:179
+#: modules/MarketplaceCompliance/assets/js/frontend.js:181
 msgid "Something went wrong. Try again."
 msgstr ""
 

@@ -118,15 +118,21 @@ class Utill {
     /**
      * Create atachment from array of fiels.
      *
-     * @param mixed $uploaded_file Array representing the uploaded file.
+     * @param mixed  $uploaded_file Array representing the uploaded file.
+     * @param string $post_status   Attachment post status. Default 'inherit' (public, as a normal
+     *                              Media Library item). Pass 'private' to keep it out of public listing/URLs.
      * @return int|\WP_Error
      */
-    public static function create_attachment_from_files_array( $uploaded_file ) {
+    public static function create_attachment_from_files_array( $uploaded_file, $post_status = 'inherit' ) {
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/image.php';
 
         // Handle the file upload.
         $upload = wp_handle_upload( $uploaded_file, array( 'test_form' => false ) );
+
+        if ( ! empty( $upload['error'] ) ) {
+            return 0;
+        }
 
         // Prepare the attachment.
         $file_path = $upload['file'];
@@ -139,7 +145,7 @@ class Utill {
             'post_mime_type' => $file_type['type'],
             'post_title'     => preg_replace( '/\.[^.]+$/', '', $file_name ),
             'post_content'   => '',
-            'post_status'    => 'inherit',
+            'post_status'    => $post_status,
         );
 
         // Insert attachment into the media library.
