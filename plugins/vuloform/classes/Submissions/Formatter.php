@@ -131,9 +131,11 @@ class Formatter {
 	}
 
 	/**
-	 * `{all_fields}` as a clean, email-safe table instead of plain "Label: value" lines.
+	 * `{all_fields}` as a clean, email-safe list instead of plain "Label: value" lines: each field's
+	 * label above its value, since a long value (a textarea, an address) reads better than squeezed
+	 * into a narrow second column.
 	 *
-	 * @param array<int, array{0: string, 1: string}> $rows Label, text - already escaped.
+	 * @param array<int, array{0: string, 1: string}> $rows Label, text - raw; escaped below.
 	 * @return string
 	 */
 	private static function all_fields_html( array $rows ) {
@@ -141,19 +143,21 @@ class Formatter {
 			return '';
 		}
 
-		$cells = array();
+		$blocks = array();
+		$last   = count( $rows ) - 1;
 
-		foreach ( $rows as $row ) {
+		foreach ( $rows as $i => $row ) {
 			// A multi-line value's own "\n" is converted along with the rest of the message, in one
 			// nl2br() pass the caller makes over the whole filled template - not here, or a value
 			// with a line break would end up with its "<br>" doubled.
-			$cells[] = sprintf(
-				'<tr><td style="padding:6px 12px;border-bottom:1px solid #e2e4e7;color:#50575e;font-weight:600;white-space:nowrap;vertical-align:top;">%s</td><td style="padding:6px 12px;border-bottom:1px solid #e2e4e7;color:#1d2327;">%s</td></tr>',
+			$blocks[] = sprintf(
+				'<div style="padding:10px 0;%s"><div style="color:#50575e;font-weight:600;">%s</div><div>%s</div></div>',
+				$i < $last ? 'border-bottom:1px solid #e2e4e7;' : '',
 				esc_html( $row[0] ),
 				'' === $row[1] ? '&nbsp;' : esc_html( $row[1] )
 			);
 		}
 
-		return '<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #e2e4e7;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px;">' . implode( '', $cells ) . '</table>';
+		return '<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px;">' . implode( '', $blocks ) . '</div>';
 	}
 }
