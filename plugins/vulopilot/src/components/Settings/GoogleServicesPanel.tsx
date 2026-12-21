@@ -425,6 +425,12 @@ const GoogleServicesPanel = () => {
 		setConfirmDisconnectTarget( service );
 	};
 
+	const GA_SETTING_KEYS = [ 'ga_install_tracking_code', 'ga_anonymize_ip', 'ga_self_hosted_js', 'ga_exclude_logged_in_users' ];
+	const GTM_SETTING_KEYS = [ 'gtm_install_tracking_code' ];
+
+	// The server already deleted these; clearing local state stops a later settings save from writing them back.
+	const clearLocalSettings = ( keys: string[] ) => keys.forEach( ( key ) => updateSetting( key, [] ) );
+
 	const confirmDisconnect = () => {
 		setConfirmDisconnectTarget( null );
 
@@ -439,11 +445,12 @@ const GoogleServicesPanel = () => {
 			setSelectedPropertyId( '' );
 			setSelectedGtmAccountId( '' );
 			setTestResults( null );
+			clearLocalSettings( [ ...GA_SETTING_KEYS, ...GTM_SETTING_KEYS ] );
 		} );
 		setOpenMenu( null );
 	};
 
-	/** Unlinks one service's selected property/account - the shared Google login stays connected. */
+	/** Deletes one service's saved selection and settings - the shared Google login stays connected. */
 	const confirmDisconnectService = ( service: keyof TestResults ) => {
 		setConfirmDisconnectTarget( null );
 		setOpenMenu( null );
@@ -461,10 +468,12 @@ const GoogleServicesPanel = () => {
 			if ( 'analytics' === service ) {
 				setSelectedAccountId( '' );
 				setSelectedPropertyId( '' );
+				clearLocalSettings( GA_SETTING_KEYS );
 			}
 
 			if ( 'tag_manager' === service ) {
 				setSelectedGtmAccountId( '' );
+				clearLocalSettings( GTM_SETTING_KEYS );
 			}
 		} ).finally( () => setDisconnectingService( null ) );
 	};
@@ -1043,7 +1052,7 @@ const GoogleServicesPanel = () => {
 						confirmMode
 						title={ __( 'Disconnect Google Account', 'vulopilot' ) }
 						confirmMessage={ __(
-							'Disconnect your Google account? This affects Search Console, Analytics, AdSense, and Tag Manager all at once - they share one connection.',
+							'Disconnect your Google account? Search Console, Analytics, AdSense, and Tag Manager share one connection, so all four are disconnected and their saved settings and synced data are deleted.',
 							'vulopilot'
 						) }
 						confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
@@ -1061,12 +1070,11 @@ const GoogleServicesPanel = () => {
 								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
 							) }
 							confirmMessage={ sprintf(
-								/* translators: %s: the one service being unlinked, e.g. "Tag Manager". */
+								/* translators: %1$s: the one service being unlinked, e.g. "Tag Manager". */
 								__(
-									'Unlink %s? Your Google account stays connected for the other services - you can reconnect %s on its own at any time.',
+									'Unlink %1$s? Its saved settings and synced data are deleted. Your Google account stays connected for the other services, and you can reconnect %1$s at any time.',
 									'vulopilot'
 								),
-								TEST_RESULT_LABEL[ confirmDisconnectTarget ],
 								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
 							) }
 							confirmYesText={ __( 'Disconnect', 'vulopilot' ) }

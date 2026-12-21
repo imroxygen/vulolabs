@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T13:25:17+00:00\n"
+"POT-Creation-Date: 2026-12-17T13:36:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vulopilot\n"
@@ -2564,70 +2564,74 @@ msgstr ""
 msgid "Could not fetch this account’s containers."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:230
+#: classes/Settings/Rest/GoogleServices.php:242
 msgid "Google Connect isn’t configured for this build yet."
 msgstr ""
 
 #. translators: %s: the Google connect service's own explanation.
-#: classes/Settings/Rest/GoogleServices.php:259
+#: classes/Settings/Rest/GoogleServices.php:271
 #, php-format
 msgid "Google connect service: %s"
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:262
+#: classes/Settings/Rest/GoogleServices.php:274
 msgid "The Google connect service could not start the connection. Please try again later."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:328
+#: classes/Settings/Rest/GoogleServices.php:305
+msgid "Unknown Google service."
+msgstr ""
+
+#: classes/Settings/Rest/GoogleServices.php:360
 msgid "No site selected."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:339
+#: classes/Settings/Rest/GoogleServices.php:371
 msgid "That property isn’t in your Search Console account."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:368
+#: classes/Settings/Rest/GoogleServices.php:400
 msgid "No property given."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:392
+#: classes/Settings/Rest/GoogleServices.php:424
 msgid "Account, property, and data stream are all required."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:405
+#: classes/Settings/Rest/GoogleServices.php:437
 msgid "That Analytics account isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:411
+#: classes/Settings/Rest/GoogleServices.php:443
 msgid "That Analytics property isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:423
+#: classes/Settings/Rest/GoogleServices.php:455
 msgid "That data stream isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:461
+#: classes/Settings/Rest/GoogleServices.php:493
 msgid "No AdSense account selected."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:473
+#: classes/Settings/Rest/GoogleServices.php:505
 msgid "That AdSense account isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:503
+#: classes/Settings/Rest/GoogleServices.php:535
 msgid "No account given."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:516
-#: classes/Settings/Rest/GoogleServices.php:552
+#: classes/Settings/Rest/GoogleServices.php:548
+#: classes/Settings/Rest/GoogleServices.php:584
 msgid "That Tag Manager account isn’t available."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:539
+#: classes/Settings/Rest/GoogleServices.php:571
 msgid "Account and container are both required."
 msgstr ""
 
-#: classes/Settings/Rest/GoogleServices.php:564
+#: classes/Settings/Rest/GoogleServices.php:596
 msgid "That container isn’t available."
 msgstr ""
 
@@ -5805,6 +5809,14 @@ msgid "Test connection"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Disconnecting…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disconnect"
+msgstr ""
+
+#: assets/js/index.js:1
 #: assets/js/index.js:9
 msgid "On"
 msgstr ""
@@ -5878,14 +5890,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Reconnect"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Disconnecting…"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Disconnect"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -6074,6 +6078,18 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Disconnect your Google account? This affects Search Console, Analytics, AdSense, and Tag Manager all at once - they share one connection."
+msgstr ""
+
+#. translators: %s: the one service being unlinked, e.g. "Tag Manager".
+#: assets/js/index.js:1
+#, js-format
+msgid "Disconnect %s"
+msgstr ""
+
+#. translators: %s: the one service being unlinked, e.g. "Tag Manager".
+#: assets/js/index.js:1
+#, js-format
+msgid "Unlink %s? Your Google account stays connected for the other services - you can reconnect %s on its own at any time."
 msgstr ""
 
 #: assets/js/index.js:1
