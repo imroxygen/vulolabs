@@ -101,7 +101,14 @@ class Abilities {
     public function question_permissions_check( $input ) {
         $question = reset( Util::query_questions( array( 'id' => (int) ( $input['id'] ?? 0 ) ) ) );
 
-        return $question && StoreUtil::current_user_can_manage_store( $question['store_id'] ?? 0 );
+        if ( ! $question ) {
+            return false;
+        }
+
+        return Utill::store_permissions_check(
+            array( 'store_id' => $question['store_id'] ?? 0 ),
+            'reply_customer_questions'
+        );
     }
 
     /**
