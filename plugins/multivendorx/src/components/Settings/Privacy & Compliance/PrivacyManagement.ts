@@ -206,5 +206,32 @@ export default {
 			],
 			selectDeselect: true,
 		},
+		{
+			key: 'separator_visitor_analytics',
+			type: 'section',
+			icon: 'supervised-user-circle',
+			desc: __(
+				'Visitor location statistics send a visitor’s IP address to a third-party geolocation service. Disabled by default.',
+				'dc-woocommerce-multi-vendor'
+			),
+			title: __('Visitor Analytics', 'dc-woocommerce-multi-vendor'),
+		},
+		{
+			key: 'enable_visitor_geolocation',
+			type: 'checkbox',
+			label: __('Visitor location tracking', 'dc-woocommerce-multi-vendor'),
+			desc: __(
+				'When enabled, a visitor’s IP address is sent to ip-api.com to determine their approximate location for store visitor statistics. Off by default.',
+				'dc-woocommerce-multi-vendor'
+			),
+			options: [
+				{
+					key: 'enable_visitor_geolocation',
+					value: 'enable_visitor_geolocation',
+				},
+			],
+			look: 'toggle',
+			moduleEnabled: 'privacy',
+		},
 	],
 };

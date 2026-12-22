@@ -544,7 +544,13 @@ class Frontend {
         $user_id     = MultiVendorX()->current_user_id;
         $user_cookie = filter_input( INPUT_COOKIE, '_multivendorx_user_cookie_' . $user_id );
 
-        if ( $product_store && $user_cookie ) {
+        $geolocation_enabled = in_array(
+            'enable_visitor_geolocation',
+            (array) MultiVendorX()->setting->get_setting( 'enable_visitor_geolocation', array() ),
+            true
+        );
+
+        if ( $product_store && $user_cookie && $geolocation_enabled ) {
             $ip_data = $this->get_visitor_ip_data();
 
             if ( ! empty( $ip_data ) && 'success' === $ip_data->status ) {
