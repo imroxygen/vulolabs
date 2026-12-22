@@ -8,6 +8,7 @@
 namespace VuloForm\Rest;
 
 use VuloForm\Migration\MigrationManager;
+use VuloLabs\PluginLifecycle\Deactivation;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -69,10 +70,6 @@ class Migration extends Controller {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function deactivate_source( $request ) {
-		if ( ! current_user_can( 'activate_plugins' ) ) {
-			return new \WP_Error( 'vuloform_cannot_deactivate_plugin', __( 'You are not allowed to deactivate plugins.', 'vuloform' ), array( 'status' => 403 ) );
-		}
-
 		$input  = (array) $request->get_json_params();
 		$source = sanitize_key( (string) ( $input['source'] ?? '' ) );
 
@@ -80,16 +77,16 @@ class Migration extends Controller {
 			return new \WP_Error( 'vuloform_unknown_migration_source', __( 'Unknown migration source.', 'vuloform' ), array( 'status' => 400 ) );
 		}
 
-		if ( ! function_exists( 'deactivate_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
+		$plugin_file = $this->manager->resolve_source_plugin_file( $source );
 
-		$deactivated = $this->manager->deactivate_source_plugin( $source );
-
-		if ( ! $deactivated ) {
+		if ( '' === $plugin_file ) {
 			return new \WP_Error( 'vuloform_plugin_already_inactive', __( 'That plugin is already inactive.', 'vuloform' ), array( 'status' => 400 ) );
 		}
 
-		return rest_ensure_response( array( 'deactivated' => true ) );
+		if ( ! Deactivation::current_user_can_deactivate( $plugin_file ) ) {
+			return new \WP_Error( 'vuloform_cannot_deactivate_plugin', __( 'You are not allowed to deactivate plugins.', 'vuloform' ), array( 'status' => 403 ) );
+		}
+
+		return rest_ensure_response( array( 'deactivated' => Deactivation::deactivate( $plugin_file ) ) );
 	}
 }

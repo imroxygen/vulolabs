@@ -7,6 +7,8 @@
 
 namespace VuloForm\Migration;
 
+use VuloLabs\PluginLifecycle\Deactivation;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -84,24 +86,30 @@ class MigrationManager {
 
 	/**
 	 * @param string $id One of `get_migrators()`'s keys.
-	 * @return bool Whether the source plugin was active and is now deactivated.
+	 * @return string The source plugin's basename if it's currently active, '' otherwise.
 	 */
-	public function deactivate_source_plugin( string $id ): bool {
+	public function resolve_source_plugin_file( string $id ): string {
 		$migrator = $this->get_migrator( $id );
 
 		if ( ! $migrator ) {
-			return false;
+			return '';
 		}
 
-		$plugin_file = $this->resolve_active_plugin_file( $migrator->plugin_files() );
+		return $this->resolve_active_plugin_file( $migrator->plugin_files() );
+	}
+
+	/**
+	 * @param string $id One of `get_migrators()`'s keys.
+	 * @return bool Whether the source plugin was active and is now deactivated.
+	 */
+	public function deactivate_source_plugin( string $id ): bool {
+		$plugin_file = $this->resolve_source_plugin_file( $id );
 
 		if ( '' === $plugin_file ) {
 			return false;
 		}
 
-		deactivate_plugins( $plugin_file );
-
-		return true;
+		return Deactivation::deactivate( $plugin_file );
 	}
 
 	/**
@@ -109,14 +117,6 @@ class MigrationManager {
 	 * @return string The first one that is currently active, or '' when none is.
 	 */
 	private function resolve_active_plugin_file( array $candidates ): string {
-		$active = (array) get_option( 'active_plugins', array() );
-
-		foreach ( $candidates as $candidate ) {
-			if ( in_array( $candidate, $active, true ) ) {
-				return $candidate;
-			}
-		}
-
-		return '';
+		return Deactivation::first_active( $candidates );
 	}
 }

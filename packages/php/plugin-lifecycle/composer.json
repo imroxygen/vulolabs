@@ -1,0 +1,16 @@
+{
+    "name": "vulolabs/plugin-lifecycle",
+    "description": "Shared plugin-lifecycle toolkit: admin-confirmed deactivation/replacement workflows, plugin state detection, compatibility checks and dependency validation, and upgrade-lifecycle extension points - for every VuloLabs plugin.",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "VuloLabs\\PluginLifecycle\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=7.4",
+        "vulolabs/engagement": "*"
+    }
+}

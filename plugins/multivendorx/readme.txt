@@ -229,13 +229,13 @@ Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/m
 
 == External services ==
 
-= Store visitor geolocation (always on) =
+Every service below is used only if you choose to enable and configure it.
 
-Sends visitor IPs to ip-api.com for country/city lookup, shown to store owners. Always on; cached 2 months per IP.
+= Store visitor geolocation (optional) =
+
+If enabled in Settings &gt; Privacy &amp; Compliance, sends visitor IPs to ip-api.com for country/city lookup, shown to store owners. Off by default; cached 2 months per IP.
 
 * Service: ip-api.com - [Terms](https://ip-api.com/docs/legal) | [Privacy Policy](https://ip-api.com/docs/legal)
-
-Each service below is used only if you choose to enable and configure it.
 
 = Usage diagnostics (optional) =
 
