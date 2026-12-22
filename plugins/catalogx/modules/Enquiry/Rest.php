@@ -95,17 +95,6 @@ class Rest {
             $user_name  = $user->display_name;
             $user_email = $user->user_email;
 
-            $attachment_id = null;
-            $attachments   = array();
-
-            // Create attachment of files.
-            foreach ( $uploaded_files as $file ) {
-                $attachment_id = \CatalogX\Utill::create_attachment_from_files_array( $file );
-                if ( ! empty( $attachment_id ) ) {
-                    $attachments[] = get_attached_file( $attachment_id );
-                }
-            }
-
             unset( $enquiry_form_fields['quantity'], $enquiry_form_fields['productId'], $enquiry_form_fields['user_id'] );
 
             // Gather product information. `productId` is either a single product id (the
@@ -140,6 +129,18 @@ class Rest {
             foreach ( array_keys( $product_info ) as $enquiry_product_id ) {
                 if ( ! Util::is_available_for_product( (int) $enquiry_product_id ) ) {
                     return new \WP_Error( 'catalogx_enquiry_not_available', __( 'Enquiries are not available for one or more of these products.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
+                }
+            }
+
+            $attachment_id = null;
+            $attachments   = array();
+
+            // Create attachment of files - only after the exclusion checks above have passed,
+            // so an excluded user's files are never written to the media library at all.
+            foreach ( $uploaded_files as $file ) {
+                $attachment_id = \CatalogX\Utill::create_attachment_from_files_array( $file );
+                if ( ! empty( $attachment_id ) ) {
+                    $attachments[] = get_attached_file( $attachment_id );
                 }
             }
 
