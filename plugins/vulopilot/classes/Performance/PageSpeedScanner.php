@@ -352,7 +352,7 @@ class PageSpeedScanner {
 
 			if ( $saving >= $best_saving ) {
 				$best_saving = $saving;
-				$best_title  = (string) $audit['title'];
+				$best_title  = sanitize_text_field( (string) $audit['title'] );
 			}
 		}
 

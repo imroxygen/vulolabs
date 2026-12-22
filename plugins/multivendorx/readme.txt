@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 5.1.3
+Stable tag: 5.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -229,13 +229,13 @@ Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/m
 
 == External services ==
 
-= Store visitor geolocation (always on) =
+Every service below is used only if you choose to enable and configure it.
 
-Sends visitor IPs to ip-api.com for country/city lookup, shown to store owners. Always on; cached 2 months per IP.
+= Store visitor geolocation (optional) =
+
+If enabled in Settings &gt; Privacy &amp; Compliance, sends visitor IPs to ip-api.com for country/city lookup, shown to store owners. Off by default; cached 2 months per IP.
 
 * Service: ip-api.com - [Terms](https://ip-api.com/docs/legal) | [Privacy Policy](https://ip-api.com/docs/legal)
-
-Each service below is used only if you choose to enable and configure it.
 
 = Usage diagnostics (optional) =
 
@@ -301,6 +301,11 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 15. Store-admin-list.
 
 == Changelog ==
+
+= 5.1.4 - 2026-12-22 =
+* Added     - Compatibility of WooCommerce 11.4.1.
+* Fixed     - Issue allowing a product to be reassigned to an arbitrary store.
+* Updated   - Store visitor geolocation documentation to reflect that it is opt-in and off by default.
 
 = 5.1.3 - 2026-12-14 =
 * Updated   - Prefixed internal JavaScript global and WordPress filter/hook names to avoid naming collisions with other plugins.
