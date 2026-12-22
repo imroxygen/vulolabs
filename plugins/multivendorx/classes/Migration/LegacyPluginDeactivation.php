@@ -58,12 +58,16 @@ class LegacyPluginDeactivation {
 	 * frequency/promotional caps - see Notices::render()/immediate_notice()).
 	 */
 	public function maybe_register_notice() {
-		if ( ! class_exists( Engagement::class ) || ! current_user_can( 'manage_options' ) ) {
+		if ( ! class_exists( Engagement::class ) || ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
 
 		$pending = get_option( self::OPTION, array() );
 		if ( empty( $pending ) ) {
+			return;
+		}
+
+		if ( $this->pending_requires_network_capability( $pending ) && ! current_user_can( 'manage_network_plugins' ) ) {
 			return;
 		}
 
@@ -107,15 +111,22 @@ class LegacyPluginDeactivation {
 	public function handle_confirm() {
 		check_admin_referer( self::ACTION );
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'dc-woocommerce-multi-vendor' ) );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
 		$pending = get_option( self::OPTION, array() );
+
+		if ( $this->pending_requires_network_capability( $pending ) && ! current_user_can( 'manage_network_plugins' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'dc-woocommerce-multi-vendor' ) );
+		}
+
 		foreach ( $pending as $basename ) {
-			if ( is_plugin_active( $basename ) ) {
+			if ( is_multisite() && is_plugin_active_for_network( $basename ) ) {
+				deactivate_plugins( $basename, false, true );
+			} elseif ( is_plugin_active( $basename ) ) {
 				deactivate_plugins( $basename );
 			}
 		}
@@ -124,5 +135,31 @@ class LegacyPluginDeactivation {
 
 		wp_safe_redirect( wp_get_referer() ?: admin_url() ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 		exit;
+	}
+
+	/**
+	 * Whether any of the given legacy plugin basenames is network-active, which requires the
+	 * `manage_network_plugins` capability (not merely `activate_plugins`/`manage_options`) to
+	 * deactivate on a multisite install - deactivating it affects every site on the network.
+	 *
+	 * @param array $basenames Plugin basenames to check.
+	 * @return bool
+	 */
+	private function pending_requires_network_capability( $basenames ) {
+		if ( ! is_multisite() ) {
+			return false;
+		}
+
+		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		foreach ( $basenames as $basename ) {
+			if ( is_plugin_active_for_network( $basename ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }
