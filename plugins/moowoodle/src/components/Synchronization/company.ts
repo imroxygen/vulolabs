@@ -25,6 +25,28 @@ export default {
 			),
 		},
 		{
+			key: 'sync_company_options',
+			type: 'checkbox',
+			settingDescription: __(
+				'Company licence information is synchronized between Moodle and WordPress.',
+				'moowoodle-pro'
+			),
+			label: __('Company licence mapping', 'moowoodle-pro'),
+			selectDeselect: true,
+			options: [
+				{
+					key: 'sync_company_licenses',
+					label: __('Company licences', 'moowoodle-pro'),
+					hints: __(
+						'Fetches company licence details from Moodle and synchronizes them with WordPress.',
+						'moowoodle-pro'
+					),
+					value: 'sync_company_licenses',
+					proSetting: true,
+				},
+			],
+		},
+		{
 			key: 'company_sync_option',
 			type: 'checkbox',
 			settingDescription: __(
