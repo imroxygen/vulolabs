@@ -589,8 +589,9 @@ class Frontend {
             $service_endpoint = 'https://ip-api.com/json/%s';
             $response         = wp_safe_remote_get( sprintf( $service_endpoint, $ip_address ), array( 'timeout' => 2 ) );
             if ( ! is_wp_error( $response ) && $response['body'] ) {
-                set_transient( 'multivendorx_' . $ip_address, json_decode( $response['body'] ), 2 * MONTH_IN_SECONDS );
-                return json_decode( $response['body'] );
+                $data = $this->sanitize_ip_geolocation_data( json_decode( $response['body'] ) );
+                set_transient( 'multivendorx_' . $ip_address, $data, 2 * MONTH_IN_SECONDS );
+                return $data;
             } else {
                 $data         = new \stdClass();
                 $data->status = 'error';
@@ -599,6 +600,41 @@ class Frontend {
             }
         }
     }
+
+	/**
+	 * Keep only the known ip-api.com response fields this plugin actually uses, each
+	 * sanitized for its own type, before the response is cached or stored - the service's
+	 * raw JSON must never be trusted as-is.
+	 *
+	 * @param mixed $raw Decoded JSON response from ip-api.com.
+	 * @return \stdClass Sanitized geolocation data.
+	 */
+	private function sanitize_ip_geolocation_data( $raw ) {
+		$data = new \stdClass();
+
+		$status = is_object( $raw ) && isset( $raw->status ) ? (string) $raw->status : 'error';
+
+		$data->status = 'success' === $status ? 'success' : 'error';
+
+		if ( 'success' !== $data->status ) {
+			return $data;
+		}
+
+		$data->query       = isset( $raw->query ) ? sanitize_text_field( (string) $raw->query ) : '';
+		$data->city        = isset( $raw->city ) ? sanitize_text_field( (string) $raw->city ) : '';
+		$data->zip         = isset( $raw->zip ) ? sanitize_text_field( (string) $raw->zip ) : '';
+		$data->region      = isset( $raw->region ) ? sanitize_text_field( (string) $raw->region ) : '';
+		$data->regionName  = isset( $raw->regionName ) ? sanitize_text_field( (string) $raw->regionName ) : ''; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+		$data->regionCode  = $data->region; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+		$data->countryCode = isset( $raw->countryCode ) ? sanitize_text_field( (string) $raw->countryCode ) : ''; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+		$data->country     = isset( $raw->country ) ? sanitize_text_field( (string) $raw->country ) : '';
+		$data->isp         = isset( $raw->isp ) ? sanitize_text_field( (string) $raw->isp ) : '';
+		$data->timezone    = isset( $raw->timezone ) ? sanitize_text_field( (string) $raw->timezone ) : '';
+		$data->lat         = isset( $raw->lat ) ? (float) $raw->lat : 0;
+		$data->lon         = isset( $raw->lon ) ? (float) $raw->lon : 0;
+
+		return $data;
+	}
 
 	/**
 	 * Save visitor stats for store.
