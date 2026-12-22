@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 5.1.3
+Stable tag: 5.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -301,6 +301,11 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 15. Store-admin-list.
 
 == Changelog ==
+
+= 5.1.4 - 2026-12-22 =
+* Added     - Compatibility of WooCommerce 11.4.1.
+* Fixed     - Issue allowing a product to be reassigned to an arbitrary store.
+* Updated   - Store visitor geolocation documentation to reflect that it is opt-in and off by default.
 
 = 5.1.3 - 2026-12-14 =
 * Updated   - Prefixed internal JavaScript global and WordPress filter/hook names to avoid naming collisions with other plugins.
