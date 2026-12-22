@@ -261,10 +261,15 @@ class Rest extends \WP_REST_Controller {
             $rejected_count          = Util::query_reviews( $rejected_args );
 
             $response = rest_ensure_response( $formatted );
-            $response->header( 'X-WP-Total', $all_count );
-            $response->header( 'X-WP-Status-Pending', $pending_count );
             $response->header( 'X-WP-Status-Approved', $approved_count );
-            $response->header( 'X-WP-Status-Rejected', $rejected_count );
+
+            if ( $can_manage ) {
+                $response->header( 'X-WP-Total', $all_count );
+                $response->header( 'X-WP-Status-Pending', $pending_count );
+                $response->header( 'X-WP-Status-Rejected', $rejected_count );
+            } else {
+                $response->header( 'X-WP-Total', $approved_count );
+            }
 
             if ( 'same-origin' === $sec_fetch_site && preg_match( '#/dashboard/?$#', $referer ) ) {
                 set_transient(
