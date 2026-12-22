@@ -78,21 +78,6 @@ class Deactivation {
 	}
 
 	/**
-	 * @param string $basename Plugin basename.
-	 * @return bool
-	 */
-	public function is_pending( $basename ) {
-		return isset( $this->get_pending_raw()[ $basename ] );
-	}
-
-	/**
-	 * @return string[] Every basename currently pending.
-	 */
-	public function get_pending() {
-		return array_keys( $this->get_pending_raw() );
-	}
-
-	/**
 	 * Drop a basename's pending request without deactivating it.
 	 *
 	 * @param string $basename Plugin basename.
@@ -148,7 +133,46 @@ class Deactivation {
 				continue;
 			}
 
-			$this->register_notice( $basename, $request );
+			if ( ! class_exists( Engagement::class ) ) {
+				continue;
+			}
+
+			Engagement::instance()->notices->request(
+				array(
+					'kind'     => 'notice',
+					'id'       => $this->action . '_' . sanitize_key( $basename ),
+					'type'     => 'system',
+					'source'   => $request['source'],
+					'priority' => 'immediate',
+					'content'  => array(
+						'title'       => $request['title'],
+						'description' => $request['description'],
+						'layout'      => 'card',
+					),
+					'actions'  => array(
+						array(
+							'id'    => 'deactivate',
+							'label' => $request['deactivate_label'],
+							'type'  => 'url',
+							'url'   => wp_nonce_url(
+								add_query_arg(
+									array(
+										'action' => $this->action,
+										'plugin' => rawurlencode( $basename ),
+									),
+									admin_url( 'admin-post.php' )
+								),
+								$this->action . '_' . $basename
+							),
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => $request['dismiss_label'],
+							'type'  => 'dismiss',
+						),
+					),
+				)
+			);
 		}
 	}
 
@@ -168,53 +192,6 @@ class Deactivation {
 
 		wp_safe_redirect( wp_get_referer() ?: admin_url() ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 		exit;
-	}
-
-	/**
-	 * @param string $basename Plugin basename.
-	 * @param array  $request  Its stored request() args.
-	 */
-	private function register_notice( $basename, array $request ) {
-		if ( ! class_exists( Engagement::class ) ) {
-			return;
-		}
-
-		Engagement::instance()->notices->request(
-			array(
-				'kind'     => 'notice',
-				'id'       => $this->action . '_' . sanitize_key( $basename ),
-				'type'     => 'system',
-				'source'   => $request['source'],
-				'priority' => 'immediate',
-				'content'  => array(
-					'title'       => $request['title'],
-					'description' => $request['description'],
-					'layout'      => 'card',
-				),
-				'actions'  => array(
-					array(
-						'id'    => 'deactivate',
-						'label' => $request['deactivate_label'],
-						'type'  => 'url',
-						'url'   => wp_nonce_url(
-							add_query_arg(
-								array(
-									'action' => $this->action,
-									'plugin' => rawurlencode( $basename ),
-								),
-								admin_url( 'admin-post.php' )
-							),
-							$this->action . '_' . $basename
-						),
-					),
-					array(
-						'id'    => 'dismiss',
-						'label' => $request['dismiss_label'],
-						'type'  => 'dismiss',
-					),
-				),
-			)
-		);
 	}
 
 	/**

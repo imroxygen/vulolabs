@@ -77,7 +77,7 @@ class MigrationManager {
 				),
 				'forms' => $forms,
 				// '' when none of the migrator's candidate basenames is an active plugin.
-				'plugin_file' => $this->resolve_active_plugin_file( $migrator->plugin_files() ),
+				'plugin_file' => Deactivation::first_active( $migrator->plugin_files() ),
 			);
 		}
 
@@ -95,7 +95,7 @@ class MigrationManager {
 			return '';
 		}
 
-		return $this->resolve_active_plugin_file( $migrator->plugin_files() );
+		return Deactivation::first_active( $migrator->plugin_files() );
 	}
 
 	/**
@@ -110,13 +110,5 @@ class MigrationManager {
 		}
 
 		return Deactivation::deactivate( $plugin_file );
-	}
-
-	/**
-	 * @param string[] $candidates Plugin basenames that could be the source plugin.
-	 * @return string The first one that is currently active, or '' when none is.
-	 */
-	private function resolve_active_plugin_file( array $candidates ): string {
-		return Deactivation::first_active( $candidates );
 	}
 }
