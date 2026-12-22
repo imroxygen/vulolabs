@@ -628,6 +628,6 @@ class Utill {
             return true;
         }
 
-        return self::current_user_has_capability( array_merge( array( 'manage_options', 'edit_stores' ), (array) $capability ) );
+        return self::current_user_has_capability( array_merge( array( 'manage_options' ), (array) $capability ) );
     }
 }

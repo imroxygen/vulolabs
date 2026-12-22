@@ -227,8 +227,10 @@ class Rest extends \WP_REST_Controller {
                 $args['order_dir'] = 'DESC';
             }
 
-			if ( 'same-origin' === $sec_fetch_site && preg_match( '#/dashboard/?$#', $referer ) && get_transient( Utill::MULTIVENDORX_TRANSIENT_KEYS['review_transient'] . $store_id ) ) {
-                    return get_transient( Utill::MULTIVENDORX_TRANSIENT_KEYS['review_transient'] . $store_id );
+			$cache_key = Utill::MULTIVENDORX_TRANSIENT_KEYS['review_transient'] . $store_id . ( $can_manage ? '_managed' : '_public' );
+
+			if ( 'same-origin' === $sec_fetch_site && preg_match( '#/dashboard/?$#', $referer ) && get_transient( $cache_key ) ) {
+                    return get_transient( $cache_key );
             }
             $reviews   = Util::query_reviews( $args );
             $formatted = array_map( array( $this, 'prepare_rest_item_for_response' ), $reviews ? $reviews : array() );
@@ -259,14 +261,19 @@ class Rest extends \WP_REST_Controller {
             $rejected_count          = Util::query_reviews( $rejected_args );
 
             $response = rest_ensure_response( $formatted );
-            $response->header( 'X-WP-Total', $all_count );
-            $response->header( 'X-WP-Status-Pending', $pending_count );
             $response->header( 'X-WP-Status-Approved', $approved_count );
-            $response->header( 'X-WP-Status-Rejected', $rejected_count );
+
+            if ( $can_manage ) {
+                $response->header( 'X-WP-Total', $all_count );
+                $response->header( 'X-WP-Status-Pending', $pending_count );
+                $response->header( 'X-WP-Status-Rejected', $rejected_count );
+            } else {
+                $response->header( 'X-WP-Total', $approved_count );
+            }
 
             if ( 'same-origin' === $sec_fetch_site && preg_match( '#/dashboard/?$#', $referer ) ) {
                 set_transient(
-                    Utill::MULTIVENDORX_TRANSIENT_KEYS['review_transient'] . $store_id,
+                    $cache_key,
                     $response,
                     DAY_IN_SECONDS
                 );

@@ -337,7 +337,7 @@ class Rest extends \WP_REST_Controller {
                 );
             }
 
-            if ( ! StoreUtil::current_user_can_manage_store( (int) $question['store_id'] ) ) {
+            if ( ! Utill::store_permissions_check( array( 'store_id' => $question['store_id'] ), 'reply_customer_questions' ) ) {
                 return new \WP_Error(
                     'forbidden',
                     __( 'You cannot manage this question.', 'dc-woocommerce-multi-vendor' ),
