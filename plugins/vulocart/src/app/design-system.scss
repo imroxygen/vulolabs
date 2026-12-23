@@ -2153,7 +2153,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 .admin-main-wrapper.admin-main-wrapper .vulocart-settings.vulocart-settings.vulocart-settings .settings-input-content .choice-toggle-wrapper:has(.pro-tag) {
 	flex-wrap: nowrap;
 	max-width: 100%;
-	margin-top: 0.75rem;
 	overflow: visible;
 
 	.toggle-option {
@@ -2163,6 +2162,10 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	.toggle-option > label {
 		padding-left: 0.75rem;
 		padding-right: 0.75rem;
+	}
+
+	.toggle-option:has(> .pro-tag) > label {
+		padding-right: 1.5rem;
 	}
 
 	.details-title {
@@ -2182,18 +2185,29 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 }
 
-// Corner placement for the Pro tag on a locked segment ("Open checkout as"): pinned to the top-right corner, with a
-// white ring so it reads cleanly over the strip's edge.
+// A locked segment ("Open checkout as") carries just the lock, inside the segment after its label: the field's own
+// help text already says these need VuloCart Pro, so a "Pro" pill over every segment only added noise.
 #wpbody .vulocart-settings .choice-toggle-wrapper .toggle-option > .admin-tag.pro-tag {
 	position: absolute;
-	top: -0.875rem;
-	right: -0.375rem;
+	top: 50%;
+	right: 0.5rem;
 	bottom: auto;
 	left: auto;
 	z-index: 1;
+	justify-content: center;
+	width: auto;
 	margin: 0;
-	border: 2px solid #fff;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	font-size: 0;
+	color: var(--vc-muted);
+	transform: translateY(-50%);
 	pointer-events: none;
+
+	i {
+		font-size: 0.6875rem;
+	}
 }
 
 // ---- Pro tag: one look everywhere ----
@@ -2539,5 +2553,83 @@ $vc-avatar-pastels: (#efe9fe #5007aa) (#e3f4ea #12804a) (#fdf0dc #b45309) (#e5ee
 	.admin-main-wrapper.admin-main-wrapper .admin-table-body .admin-row:nth-child(5n + #{$i}) .zyra-avatar {
 		background: nth(nth($vc-avatar-pastels, $i), 1);
 		color: nth(nth($vc-avatar-pastels, $i), 2);
+	}
+}
+
+// ---- Settings, in the dashboard's look ----
+// Section cards get the dashboard's 14px corners and each heading icon sits in a lavender chip, like the dashboard's
+// list icons. Fields are as wide as what goes in them: a postcode or a "5" in a 560px box read as an unfinished form.
+.admin-main-wrapper.admin-main-wrapper .settings-wrapper.vulocart-settings.vulocart-settings[data-template] {
+	.settings-section-group {
+		padding: 1.375rem 1.5rem 0.25rem;
+		border-color: #ebebef;
+		border-radius: 14px;
+		box-shadow: 0 1px 2px rgba(22, 21, 29, 0.03);
+	}
+
+	.settings-left-section .divider-section {
+		column-gap: 0.875rem;
+	}
+
+	.settings-left-section .title-wrapper i {
+		display: grid;
+		place-items: center;
+		align-self: center;
+		width: 2.375rem;
+		height: 2.375rem;
+		margin: 0;
+		border-radius: 0.75rem;
+		background: #f0ebfe;
+		font-size: 1.0625rem;
+		color: var(--vc-primary);
+	}
+
+	.settings-right-section .settings-input-content {
+		> .setting-form-input,
+		> .form-select-field {
+			max-width: 26rem;
+		}
+
+		> .setting-form-input:has(> input[type="number"]) {
+			max-width: 9rem;
+		}
+	}
+}
+
+// Settings → Advanced → Logs: the console stays dark once it holds log lines (they read best as a terminal), but
+// "empty", "loading" and "could not load" are messages, not output: light, like every other empty state.
+#wpbody .vulocart-settings .log-console:has(> .log-state) {
+	border: 1px solid var(--vc-border-soft, #f0f0f3);
+	background: #fafafb;
+
+	.log-state-title {
+		font-weight: 600;
+		color: var(--vc-ink, #16151d);
+	}
+
+	.log-state-text {
+		color: var(--vc-muted, #75747f);
+	}
+}
+
+// A settings folder with a single page (Advanced → Logs) shows no sub-tab bar: one tab is not a choice.
+.admin-main-wrapper.admin-main-wrapper .vulocart-settings .tabs-wrapper.sub-tabs:has(> .tabs-item > .tab:only-child) {
+	display: none;
+}
+
+// The log sits in a settings card like every other tab's section, not on a square white sheet.
+.admin-main-wrapper.admin-main-wrapper .vulocart-settings .form-group.row.log-section {
+	padding: 1.25rem 1.5rem;
+	border: 1px solid #ebebef;
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(22, 21, 29, 0.03);
+
+	.log-panel {
+		border-color: #ebebef;
+		border-radius: 12px;
+	}
+
+	.log-console {
+		border-radius: 0 0 12px 12px;
 	}
 }

@@ -82,7 +82,7 @@ class ProductService {
     /**
      * Creates a new product and broadcasts `product_created`.
      *
-     * @param array{type: string, title: string, sku?: string, status?: string, price?: float, currency?: string, meta?: array<string, mixed>} $data Already-sanitized input.
+     * @param array{type: string, title: string, slug?: string, sku?: string, status?: string, price?: float, currency?: string, meta?: array<string, mixed>} $data Already-sanitized input. `slug` defaults to one made from the title; either way a taken slug gets `-2`, `-3`...
      * @return Product
      * @throws ProductRuleViolation If the product would get a subtype whose module is off.
      */
@@ -93,7 +93,7 @@ class ProductService {
             null,
             $data['type'],
             $data['title'],
-            $this->unique_slug( sanitize_title( $data['title'] ) ),
+            $this->unique_slug( sanitize_title( ! empty( $data['slug'] ) ? $data['slug'] : $data['title'] ) ),
             isset( $data['sku'] ) ? $data['sku'] : null,
             isset( $data['status'] ) ? $data['status'] : 'draft',
             isset( $data['price'] ) ? (float) $data['price'] : null,

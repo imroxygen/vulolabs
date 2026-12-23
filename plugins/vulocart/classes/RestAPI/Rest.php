@@ -103,6 +103,7 @@ class Rest {
             'product_types' => new Controllers\ProductTypes(),
             'checkout'       => new Controllers\Checkout(),
             'sdk'            => new Controllers\Sdk(),
+            'migration'      => new \VuloCart\Migration\Rest(),
             'logs'           => new LogsController( \VuloCart()->logger, \VuloCart()->rest_namespace ),
         );
 

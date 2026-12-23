@@ -627,6 +627,11 @@ class Products extends \WP_REST_Controller {
             $data['sku'] = sanitize_text_field( (string) $request->get_param( 'sku' ) );
         }
 
+        // Optional: the product's URL slug. Made from the title when left out (a migration keeps the old store's).
+        if ( null !== $request->get_param( 'slug' ) ) {
+            $data['slug'] = sanitize_title( (string) $request->get_param( 'slug' ) );
+        }
+
         $invalid = $this->validate_sku_and_price( $request, 0 );
 
         if ( $invalid ) {
