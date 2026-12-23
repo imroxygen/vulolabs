@@ -176,6 +176,22 @@ class CouponRepository {
     }
 
     /**
+     * A JSON list column (`product_ids`, `categories`) as an array; empty when there is no limit.
+     *
+     * @param mixed $value Column value: a JSON string, an array or null.
+     * @return array<int, int|string>
+     */
+    public static function list_field( $value ): array {
+        if ( is_string( $value ) && '' !== $value ) {
+            $value = json_decode( $value, true );
+        }
+
+        return is_array( $value ) ? array_values( array_filter( $value, static function ( $item ) {
+            return '' !== $item && null !== $item && 0 !== $item;
+        } ) ) : array();
+    }
+
+    /**
      * The stored form of a code: trimmed and upper-case.
      *
      * @param string $code Code as typed.
