@@ -8,3 +8,4 @@ import './ShippingStep';
 import './PaymentStep';
 import './ReviewStep';
 import './ConfirmationStep';
+import '../payments'; // Stripe and PayPal forms for the Payment step.

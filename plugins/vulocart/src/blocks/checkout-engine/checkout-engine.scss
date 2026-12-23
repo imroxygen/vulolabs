@@ -1024,3 +1024,41 @@
 	margin-top: 0.5rem;
 	font-weight: 600;
 }
+
+// Online payment forms (payments/StripeWidget.tsx, payments/PaypalWidget.tsx).
+.vulocart-stripe-widget,
+.vulocart-paypal-widget {
+	display: grid;
+	gap: 0.75rem;
+	max-width: 28rem;
+	margin-top: 0.75rem;
+}
+
+.vulocart-stripe-card {
+	padding: 0.75rem 0.875rem;
+	border: 1px solid var(--vc-line-strong);
+	border-radius: var(--vc-radius-input);
+	background: var(--wp--preset--color--base, Canvas);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.vulocart-payment-widget-note {
+	margin: 0;
+	color: var(--vc-muted);
+	font-size: 0.875rem;
+}
+
+.vulocart-payment-widget-error {
+	margin: 0;
+	color: var(--vc-danger);
+	font-size: 0.875rem;
+}
+
+.vulocart-payment-widget-confirmed {
+	margin: 0;
+	font-weight: 600;
+	font-size: 0.875rem;
+}

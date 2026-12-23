@@ -187,6 +187,8 @@ Payment methods, payment intents, webhooks and order payment actions.
 | GET | `/payment/methods` | Public | Returns every currently-available payment method |
 | POST | `/payment/intent` | Public | Creates a payment intent against a cart |
 | POST | `/payments/webhook/{gateway}` | Public | Dispatches an inbound gateway webhook - public, see class docblock for why |
+| GET | `/payments/stripe/config` | Public | `{ publishable_key }` for Stripe.js; empty unless Stripe is configured |
+| GET | `/payments/paypal/config` | Public | `{ client_id, currency, intent }` for the PayPal SDK; `intent` is `capture` or `authorize` from the capture mode |
 | POST | `/orders/{id}/capture-payment` | Admin | Captures an order's authorized payment - admin only |
 | POST | `/orders/{id}/cancel-payment` | Admin | Voids an order's authorized (not yet captured) payment - admin only |
 | GET | `/orders/{id}/payment-transactions` | Admin | Returns an order's own payment transaction history - admin only |

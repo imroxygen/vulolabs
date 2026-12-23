@@ -15,7 +15,9 @@ Code: `modules/Payment/`.
 | `Application\PaymentService` | Orchestrates: picks the gateway, calls it, writes the ledger |
 | `Infrastructure\WPDBTransactionLedger` | Writes `vulocart_payment_transactions` |
 | `Gateways\ManualGateway`, `BankTransferGateway`, `CashOnDeliveryGateway` | The three offline gateways |
+| `Gateways\StripeGateway`, `PaypalGateway` | The two online gateways (see [Stripe and PayPal](#stripe-and-paypal)) |
 | `Rest` | `/payment/methods`, `/payment/intent`, `/payments/webhook/{gateway}`, order capture / cancel / history |
+| `GatewayConfigRest` | The public config the storefront widgets need: `GET /payments/stripe/config`, `GET /payments/paypal/config`. Never a secret |
 
 A gateway never sees a cart or an order object. This keeps the payment layer reusable: a subscription renewal calls the same `authorize()` an order does.
 
@@ -91,7 +93,26 @@ add_filter( 'vulocart_payment_gateways', function ( $gateways ) {
 3. For a gateway that needs the browser, expose the public key through your own route and register a payment method renderer for your id.
 4. Verify the signature of every webhook inside `handle_webhook()`.
 
-vulocart-pro's Stripe, PayPal and Razorpay modules are complete examples.
+`StripeGateway` and `PaypalGateway` (with their widgets in `src/blocks/checkout-engine/payments/`) are complete examples; so is vulocart-pro's Razorpay module.
+
+To change a built-in gateway rather than add one, register a gateway with the same id after it (priority above 10): the last one registered under an id wins. That is how vulocart-pro's Stripe module adds saved cards.
+
+## Stripe and PayPal
+
+Both talk to the provider's REST API with `wp_remote_request()`; no SDK is bundled. Amounts are converted to the provider's unit inside the class.
+
+| | Stripe | PayPal |
+|---|---|---|
+| API | PaymentIntents | Orders v2 (OAuth token cached in the `vulocart_paypal_token_{hash}` transient) |
+| Widget | `StripeWidget.tsx`: loads Stripe.js, mounts a card element, creates a PaymentMethod and POSTs `/payment/intent` with `payment_data.payment_method_id`. On `requires_action` it runs `confirmCardPayment()` and POSTs again with `payment_data.payment_intent_id`, which reads the intent back | `PaypalWidget.tsx`: loads the PayPal SDK with the store currency and `intent=capture` or `authorize` (from the capture mode). `createOrder` POSTs `/payment/intent` (creates a PayPal order); `onApprove` POSTs again with `payment_data.order_id` (captures or authorizes it) |
+| PaymentIntent / order options | `automatic_payment_methods` with `allow_redirects: never` (no payment method that leaves the page); `receipt_email` is the buyer's email | `custom_id` is the order id |
+| Recurring | No (`supports_recurring()` false). vulocart-pro replaces the gateway with one that keeps the card; its hook is the protected `StripeGateway::intent_body()` | No |
+| Partial capture / refund | yes / yes | no / yes |
+| Webhook check | `Stripe-Signature` (`t=…,v1=…`): HMAC-SHA256 of `{t}.{body}` with the signing secret, compared in constant time; events older than 5 minutes are refused | PayPal's `/v1/notifications/verify-webhook-signature` with the configured webhook id |
+
+Both are offered only when `is_configured()` (enabled, and the keys saved). The widgets are registered in `src/blocks/checkout-engine/payments/index.tsx`, so they ship in the checkout block's `view.js` and in `storefront.js`.
+
+On the first admin page load after this version, `Module::adopt_pro_gateway_settings()` copies the keys of a store that used vulocart-pro's old Stripe and PayPal modules (`vulocart_pro_stripe_*`, `vulocart_pro_paypal_*`) into the new ones, only where the new key is empty, once (option `vulocart_gateway_settings_adopted`).
 
 ## Settings
 
@@ -102,3 +123,5 @@ vulocart-pro's Stripe, PayPal and Razorpay modules are complete examples.
 | `enable_bank_transfer`, `bank_transfer_instructions` | off | Offer bank transfer and show the instructions on the confirmation |
 | `enable_cash_on_delivery` | off | Offer cash on delivery |
 | `payment_capture_mode` | `immediate` | `immediate` or `manual` |
+| `enable_stripe`, `stripe_publishable_key`, `stripe_secret_key`, `stripe_webhook_secret` | off, empty | Stripe |
+| `enable_paypal`, `paypal_sandbox`, `paypal_client_id`, `paypal_client_secret`, `paypal_webhook_id` | off, empty | PayPal |

@@ -122,6 +122,15 @@ class Utill {
         'enable_bank_transfer'          => array(),
         'bank_transfer_instructions'    => '',
         'enable_cash_on_delivery'       => array(),
+        'enable_stripe'                 => array(),
+        'stripe_publishable_key'        => '',
+        'stripe_secret_key'             => '',
+        'stripe_webhook_secret'         => '',
+        'enable_paypal'                 => array(),
+        'paypal_sandbox'                => array(),
+        'paypal_client_id'              => '',
+        'paypal_client_secret'          => '',
+        'paypal_webhook_id'             => '',
         'payment_capture_mode'          => 'immediate',
 
         // Shipping.

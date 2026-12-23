@@ -46,7 +46,7 @@ Activating also switches on the basics a store needs: cart, orders, customers, a
 The Dashboard shows a "Get ready for your first order" panel with these steps.
 
 1. **Add products.** Go to **Products → Add New**, choose what you are selling, give it a name and a price, and press **Save**. See [PRODUCTS](PRODUCTS.md).
-2. **Set up payments.** Go to **VuloCart → Settings → Payments** and switch on at least one method, for example Manual payment, Bank transfer or Cash on delivery. See [PAYMENTS](PAYMENTS.md).
+2. **Set up payments.** Go to **VuloCart → Settings → Payments** and switch on at least one method: Stripe or PayPal for online payments (you need an account with the provider), or Manual payment, Bank transfer or Cash on delivery. See [PAYMENTS](PAYMENTS.md).
 3. **Place a test order.** Put the shop and checkout on a page (see [CHECKOUT](CHECKOUT.md)), add a product to the cart as a shopper would, and place the order. Then open **Orders** to see it.
 
 Until a product has a price and is **Published**, shoppers cannot buy it.

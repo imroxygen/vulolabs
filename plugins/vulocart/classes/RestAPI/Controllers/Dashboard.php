@@ -127,6 +127,14 @@ class Dashboard extends \WP_REST_Controller {
         $current  = $empty_period;
         $previous = $empty_period;
         $series   = array();
+        // Filled below when the orders table exists.
+        $previous_series = array();
+        $month           = array(
+            'revenue'          => 0.0,
+            'previous_to_date' => 0.0,
+            'previous_total'   => 0.0,
+            'days_left'        => (int) $today->format( 't' ) - (int) $today->format( 'j' ),
+        );
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are fixed prefixes; values are prepared.
         if ( $has_orders ) {
@@ -169,7 +177,7 @@ class Dashboard extends \WP_REST_Controller {
                     WHERE status <> 'draft' AND created_at >= %s
                     GROUP BY day",
                     $offset,
-                    $start_utc
+                    $prev_utc
                 ),
                 ARRAY_A
             );
@@ -179,14 +187,48 @@ class Dashboard extends \WP_REST_Controller {
                 $by_day[ $row['day'] ] = $row;
             }
 
-            for ( $day = $start; $day <= $today; $day = $day->modify( '+1 day' ) ) {
-                $key      = $day->format( 'Y-m-d' );
-                $series[] = array(
+            $day_point = static function ( \DateTimeImmutable $day ) use ( $by_day ) {
+                $key = $day->format( 'Y-m-d' );
+
+                return array(
                     'date'    => $key,
                     'revenue' => (float) ( $by_day[ $key ]['revenue'] ?? 0 ),
                     'orders'  => (int) ( $by_day[ $key ]['orders'] ?? 0 ),
                 );
+            };
+
+            for ( $day = $start; $day <= $today; $day = $day->modify( '+1 day' ) ) {
+                $series[] = $day_point( $day );
             }
+
+            // The range before, day for day: the chart's dashed comparison line and "vs last Wednesday".
+            for ( $day = $prev_start; $day < $start; $day = $day->modify( '+1 day' ) ) {
+                $previous_series[] = $day_point( $day );
+            }
+
+            // This month so far against last month: the same days, and last month in full.
+            $month_start      = $today->modify( 'first day of this month' );
+            $last_month_start = $month_start->modify( '-1 month' );
+            $last_month_same  = $last_month_start->modify( '+' . ( (int) $today->format( 'j' ) ) . ' days' );
+            if ( $last_month_same > $month_start ) {
+                $last_month_same = $month_start;
+            }
+            $paid_between = static function ( \DateTimeImmutable $from, \DateTimeImmutable $to ) use ( $wpdb, $orders_table, $utc ): float {
+                return (float) $wpdb->get_var(
+                    $wpdb->prepare(
+                        "SELECT COALESCE( SUM( total - COALESCE( refunded_amount, 0 ) ), 0 ) FROM `{$orders_table}`
+                        WHERE status <> 'draft' AND payment_status = 'paid' AND created_at >= %s AND created_at < %s",
+                        $from->setTimezone( $utc )->format( 'Y-m-d H:i:s' ),
+                        $to->setTimezone( $utc )->format( 'Y-m-d H:i:s' )
+                    )
+                );
+            };
+            $month = array(
+                'revenue'          => $paid_between( $month_start, $today->modify( '+1 day' ) ),
+                'previous_to_date' => $paid_between( $last_month_start, $last_month_same ),
+                'previous_total'   => $paid_between( $last_month_start, $month_start ),
+                'days_left'        => (int) $today->format( 't' ) - (int) $today->format( 'j' ),
+            );
         }
 
         if ( $has_customers ) {
@@ -396,6 +438,8 @@ class Dashboard extends \WP_REST_Controller {
                 'current'       => $current,
                 'previous'      => $previous,
                 'series'        => $series,
+                'prev_series'   => $previous_series,
+                'month'         => $month,
                 'attention'     => $attention,
                 'recent_orders' => $recent_orders,
                 'top_products'  => $top_products,

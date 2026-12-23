@@ -1,0 +1,396 @@
+<?php
+/**
+ * PaypalGateway class file.
+ *
+ * @package VuloCart
+ */
+
+namespace VuloCart\Payment\Gateways;
+
+use VuloCart\Payment\Domain\PaymentContext;
+use VuloCart\Payment\Domain\PaymentGatewayInterface;
+use VuloCart\Payment\Domain\PaymentResult;
+use VuloCart\Utill;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * PayPal Checkout (Orders API v2) for one-time payments, with `wp_remote_request()` and no SDK.
+ *
+ * The flow: the checkout's PayPal button calls `POST /payment/intent` with no `payment_data`, and `authorize()`
+ * creates a PayPal order (`requires_action`, its id as both the transaction id and the client secret). The buyer
+ * approves it in PayPal's window; the button calls `POST /payment/intent` again with `payment_data.order_id`, and
+ * `authorize()` captures it, or only authorizes it when Settings → Payments says to charge later.
+ *
+ * @class       PaypalGateway class
+ * @version     1.0.0
+ * @author      VuloLabs
+ */
+class PaypalGateway implements PaymentGatewayInterface {
+
+    /**
+     * {@inheritDoc}
+     */
+    public function get_id(): string {
+        return 'paypal';
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function get_label(): string {
+        return __( 'PayPal', 'vulocart' );
+    }
+
+    /**
+     * This gateway's settings (Settings → Payments → PayPal).
+     *
+     * @return array{enabled: bool, client_id: string, client_secret: string, sandbox: bool, webhook_id: string}
+     */
+    public static function settings(): array {
+        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+
+        return array(
+            'enabled'       => ! empty( $settings['enable_paypal'] ),
+            'client_id'     => trim( (string) $settings['paypal_client_id'] ),
+            'client_secret' => trim( (string) $settings['paypal_client_secret'] ),
+            'sandbox'       => ! empty( $settings['paypal_sandbox'] ),
+            'webhook_id'    => trim( (string) $settings['paypal_webhook_id'] ),
+        );
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function is_configured(): bool {
+        $settings = self::settings();
+
+        return $settings['enabled'] && '' !== $settings['client_id'] && '' !== $settings['client_secret'];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function supports_recurring(): bool {
+        return false;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function supports_partial_capture(): bool {
+        return false;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function supports_partial_refund(): bool {
+        return true;
+    }
+
+    /**
+     * PayPal's API host: sandbox or live.
+     *
+     * @return string
+     */
+    private function base_url(): string {
+        return self::settings()['sandbox'] ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
+    }
+
+    /**
+     * An OAuth access token, cached until shortly before it expires.
+     *
+     * @return string|null Null when PayPal refused the credentials or could not be reached.
+     */
+    private function access_token() {
+        $settings  = self::settings();
+        $cache_key = 'vulocart_paypal_token_' . md5( $settings['client_id'] . ( $settings['sandbox'] ? 'sandbox' : 'live' ) );
+        $cached    = get_transient( $cache_key );
+
+        if ( $cached ) {
+            return (string) $cached;
+        }
+
+        $response = wp_remote_post(
+            $this->base_url() . '/v1/oauth2/token',
+            array(
+                'headers' => array(
+                    'Authorization' => 'Basic ' . base64_encode( $settings['client_id'] . ':' . $settings['client_secret'] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- PayPal's documented HTTP Basic auth, not obfuscation.
+                    'Content-Type'  => 'application/x-www-form-urlencoded',
+                ),
+                'body'    => array( 'grant_type' => 'client_credentials' ),
+                'timeout' => 30,
+            )
+        );
+
+        if ( is_wp_error( $response ) ) {
+            return null;
+        }
+
+        $data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+        if ( empty( $data['access_token'] ) ) {
+            return null;
+        }
+
+        set_transient( $cache_key, $data['access_token'], max( 60, (int) ( $data['expires_in'] ?? 300 ) - 60 ) );
+
+        return (string) $data['access_token'];
+    }
+
+    /**
+     * A JSON request to PayPal's API.
+     *
+     * @param string                    $method HTTP method.
+     * @param string                    $path   Path under the API host.
+     * @param array<string, mixed>|null $body   JSON body, or null for none.
+     * @return array{success: bool, data: array<string, mixed>}
+     */
+    private function request( string $method, string $path, $body = null ): array {
+        $token = $this->access_token();
+
+        if ( ! $token ) {
+            return array(
+                'success' => false,
+                'data'    => array( 'message' => __( 'Could not sign in to PayPal. Check the client ID and secret.', 'vulocart' ) ),
+            );
+        }
+
+        $args = array(
+            'method'  => $method,
+            'headers' => array(
+                'Authorization' => 'Bearer ' . $token,
+                'Content-Type'  => 'application/json',
+            ),
+            'timeout' => 30,
+        );
+
+        if ( null !== $body ) {
+            $args['body'] = wp_json_encode( $body );
+        }
+
+        $response = wp_remote_request( $this->base_url() . $path, $args );
+
+        if ( is_wp_error( $response ) ) {
+            return array(
+                'success' => false,
+                'data'    => array( 'message' => $response->get_error_message() ),
+            );
+        }
+
+        $code = (int) wp_remote_retrieve_response_code( $response );
+        $data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+        return array(
+            'success' => $code >= 200 && $code < 300,
+            'data'    => is_array( $data ) ? $data : array(),
+        );
+    }
+
+    /**
+     * An amount in PayPal's format.
+     *
+     * @param float  $amount   Amount.
+     * @param string $currency ISO 4217 code.
+     * @return array{currency_code: string, value: string}
+     */
+    private function money( float $amount, string $currency ): array {
+        return array(
+            'currency_code' => strtoupper( $currency ),
+            'value'         => number_format( $amount, 2, '.', '' ),
+        );
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function authorize( PaymentContext $context ): PaymentResult {
+        // Second call: the buyer approved the order in PayPal's window.
+        if ( ! empty( $context->payment_data['order_id'] ) ) {
+            $action = $context->capture_immediately ? 'capture' : 'authorize';
+
+            return $this->order_response_to_result( $this->request( 'POST', '/v2/checkout/orders/' . rawurlencode( (string) $context->payment_data['order_id'] ) . '/' . $action ) );
+        }
+
+        $result = $this->request(
+            'POST',
+            '/v2/checkout/orders',
+            array(
+                'intent'         => $context->capture_immediately ? 'CAPTURE' : 'AUTHORIZE',
+                'purchase_units' => array(
+                    array(
+                        'custom_id' => $context->order_id ? (string) $context->order_id : null,
+                        'amount'    => $this->money( $context->amount, $context->currency ),
+                    ),
+                ),
+            )
+        );
+
+        if ( ! $result['success'] ) {
+            return PaymentResult::failed( isset( $result['data']['message'] ) ? (string) $result['data']['message'] : __( 'PayPal could not start this payment.', 'vulocart' ), $result['data'] );
+        }
+
+        $order_id = isset( $result['data']['id'] ) ? (string) $result['data']['id'] : null;
+
+        return new PaymentResult( true, PaymentResult::REQUIRES_ACTION, $order_id, 0.0, 0.0, 0.0, $order_id, null, $result['data'] );
+    }
+
+    /**
+     * Converts a PayPal order response into a `PaymentResult`.
+     *
+     * @param array{success: bool, data: array<string, mixed>} $result A `request()` result.
+     * @return PaymentResult
+     */
+    private function order_response_to_result( array $result ): PaymentResult {
+        if ( ! $result['success'] ) {
+            $message = isset( $result['data']['message'] ) ? (string) $result['data']['message'] : __( 'The PayPal payment could not be completed.', 'vulocart' );
+
+            return PaymentResult::failed( $message, $result['data'] );
+        }
+
+        $order          = $result['data'];
+        $order_id       = isset( $order['id'] ) ? (string) $order['id'] : null;
+        $status         = isset( $order['status'] ) ? (string) $order['status'] : '';
+        $captures       = $order['purchase_units'][0]['payments']['captures'] ?? array();
+        $authorizations = $order['purchase_units'][0]['payments']['authorizations'] ?? array();
+
+        if ( ! empty( $captures[0]['amount']['value'] ) ) {
+            return new PaymentResult( true, PaymentResult::CAPTURED, $order_id, 0.0, (float) $captures[0]['amount']['value'], 0.0, null, null, $order );
+        }
+
+        if ( ! empty( $authorizations[0]['amount']['value'] ) ) {
+            return new PaymentResult( true, PaymentResult::AUTHORIZED, $order_id, (float) $authorizations[0]['amount']['value'], 0.0, 0.0, null, null, $order );
+        }
+
+        if ( 'COMPLETED' === $status ) {
+            return new PaymentResult( true, PaymentResult::CAPTURED, $order_id, 0.0, 0.0, 0.0, null, null, $order );
+        }
+
+        return new PaymentResult( true, PaymentResult::REQUIRES_ACTION, $order_id, 0.0, 0.0, 0.0, $order_id, null, $order );
+    }
+
+    /**
+     * The first authorization or capture id under a PayPal order.
+     *
+     * @param string $order_id  PayPal order id.
+     * @param string $node_type 'authorizations' or 'captures'.
+     * @return string|null
+     */
+    private function child_resource_id( string $order_id, string $node_type ) {
+        $result = $this->request( 'GET', '/v2/checkout/orders/' . rawurlencode( $order_id ) );
+
+        return $result['data']['purchase_units'][0]['payments'][ $node_type ][0]['id'] ?? null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function capture( string $gateway_transaction_id, $amount, PaymentContext $context ): PaymentResult {
+        $authorization_id = $this->child_resource_id( $gateway_transaction_id, 'authorizations' );
+
+        if ( ! $authorization_id ) {
+            return PaymentResult::failed( __( 'No PayPal authorization was found for this order.', 'vulocart' ) );
+        }
+
+        $body   = null !== $amount ? array( 'amount' => $this->money( (float) $amount, $context->currency ) ) : null;
+        $result = $this->request( 'POST', '/v2/payments/authorizations/' . rawurlencode( $authorization_id ) . '/capture', $body );
+
+        if ( ! $result['success'] ) {
+            return PaymentResult::failed( isset( $result['data']['message'] ) ? (string) $result['data']['message'] : __( 'PayPal could not capture this payment.', 'vulocart' ), $result['data'] );
+        }
+
+        $captured = isset( $result['data']['amount']['value'] ) ? (float) $result['data']['amount']['value'] : (float) $amount;
+
+        return new PaymentResult( true, PaymentResult::CAPTURED, $gateway_transaction_id, 0.0, $captured, 0.0, null, null, $result['data'] );
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function refund( string $gateway_transaction_id, $amount, PaymentContext $context ): PaymentResult {
+        $capture_id = $this->child_resource_id( $gateway_transaction_id, 'captures' );
+
+        if ( ! $capture_id ) {
+            return PaymentResult::failed( __( 'No PayPal capture was found for this order.', 'vulocart' ) );
+        }
+
+        $body   = null !== $amount ? array( 'amount' => $this->money( (float) $amount, $context->currency ) ) : null;
+        $result = $this->request( 'POST', '/v2/payments/captures/' . rawurlencode( $capture_id ) . '/refund', $body );
+
+        if ( ! $result['success'] ) {
+            return PaymentResult::failed( isset( $result['data']['message'] ) ? (string) $result['data']['message'] : __( 'PayPal could not refund this payment.', 'vulocart' ), $result['data'] );
+        }
+
+        $refunded = isset( $result['data']['amount']['value'] ) ? (float) $result['data']['amount']['value'] : (float) $amount;
+
+        return new PaymentResult( true, PaymentResult::REFUNDED, $gateway_transaction_id, 0.0, 0.0, $refunded, null, null, $result['data'] );
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function cancel( string $gateway_transaction_id, PaymentContext $context ): PaymentResult {
+        $authorization_id = $this->child_resource_id( $gateway_transaction_id, 'authorizations' );
+
+        if ( ! $authorization_id ) {
+            return PaymentResult::failed( __( 'No PayPal authorization was found for this order.', 'vulocart' ) );
+        }
+
+        $result = $this->request( 'POST', '/v2/payments/authorizations/' . rawurlencode( $authorization_id ) . '/void' );
+
+        if ( ! $result['success'] ) {
+            return PaymentResult::failed( __( 'PayPal could not void this authorization.', 'vulocart' ), $result['data'] );
+        }
+
+        return new PaymentResult( true, PaymentResult::CANCELED, $gateway_transaction_id );
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Verified by PayPal itself (`/v1/notifications/verify-webhook-signature`) against the webhook id from the
+     * PayPal developer dashboard. The event's order is then read back from PayPal rather than trusted from the body.
+     */
+    public function handle_webhook( \WP_REST_Request $request ): PaymentResult {
+        $webhook_id = self::settings()['webhook_id'];
+        $payload    = json_decode( $request->get_body(), true );
+
+        if ( '' === $webhook_id || ! is_array( $payload ) ) {
+            return PaymentResult::failed( 'PayPal webhook id not configured, or malformed payload.' );
+        }
+
+        $verification = $this->request(
+            'POST',
+            '/v1/notifications/verify-webhook-signature',
+            array(
+                'transmission_id'   => $request->get_header( 'paypal-transmission-id' ),
+                'transmission_time' => $request->get_header( 'paypal-transmission-time' ),
+                'cert_url'          => $request->get_header( 'paypal-cert-url' ),
+                'auth_algo'         => $request->get_header( 'paypal-auth-algo' ),
+                'transmission_sig'  => $request->get_header( 'paypal-transmission-sig' ),
+                'webhook_id'        => $webhook_id,
+                'webhook_event'     => $payload,
+            )
+        );
+
+        if ( ! $verification['success'] || 'SUCCESS' !== ( $verification['data']['verification_status'] ?? '' ) ) {
+            return PaymentResult::failed( 'PayPal webhook signature verification failed.' );
+        }
+
+        $event_type = (string) ( $payload['event_type'] ?? '' );
+
+        if ( 0 !== strpos( $event_type, 'CHECKOUT.ORDER.' ) && 0 !== strpos( $event_type, 'PAYMENT.CAPTURE.' ) && 0 !== strpos( $event_type, 'PAYMENT.AUTHORIZATION.' ) ) {
+            return new PaymentResult( true, PaymentResult::REQUIRES_ACTION, null );
+        }
+
+        $resource = is_array( $payload['resource'] ?? null ) ? $payload['resource'] : array();
+        $order_id = $resource['supplementary_data']['related_ids']['order_id'] ?? ( $resource['id'] ?? null );
+
+        if ( ! $order_id ) {
+            return new PaymentResult( true, PaymentResult::REQUIRES_ACTION, null );
+        }
+
+        return $this->order_response_to_result( $this->request( 'GET', '/v2/checkout/orders/' . rawurlencode( (string) $order_id ) ) );
+    }
+}

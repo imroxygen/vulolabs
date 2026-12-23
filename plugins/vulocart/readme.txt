@@ -39,6 +39,10 @@ Connecting sends your site's domain to VuloCloud and receives back a site id and
 
 This service is provided by VuloLabs: [Terms](https://vulolabs.com/terms/), [Privacy Policy](https://vulolabs.com/privacy/).
 
+**Stripe** (card payments) is used only if you turn on Stripe and enter your own Stripe API keys under Settings → Payments. On the checkout page, the card form loads Stripe.js from js.stripe.com, and the card details go from the shopper's browser straight to Stripe; they never reach your site. When an order is paid, your site sends Stripe the amount, currency, order id, a description and the buyer's email (for the receipt), and receives the payment's status. Refunds and captures you make in the admin are sent to Stripe as well, and Stripe sends payment events back to your site's webhook URL. This service is provided by Stripe, Inc.: [Services Agreement](https://stripe.com/legal/ssa), [Privacy Policy](https://stripe.com/privacy).
+
+**PayPal** is used only if you turn on PayPal and enter your own PayPal REST app credentials under Settings → Payments. On the checkout page, the PayPal buttons are loaded from www.paypal.com, and the shopper signs in and approves the payment with PayPal directly. Your site sends PayPal the order amount, currency and order id, and receives the payment's status. Refunds, captures and voids you make in the admin are sent to PayPal as well, and PayPal sends payment events back to your site's webhook URL, which your site asks PayPal to verify. This service is provided by PayPal: [User Agreement](https://www.paypal.com/us/legalhub/useragreement-full), [Privacy Statement](https://www.paypal.com/us/legalhub/privacy-full).
+
 == Source Code ==
 
 The admin app, storefront blocks and SDK under `assets/js/` (`index.js`, `vendors.js`, `storefront.js`, `vulocart-sdk.js`) are compiled with webpack. Their human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
