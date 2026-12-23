@@ -10,6 +10,7 @@ namespace VuloCart\Payment\Gateways;
 use VuloCart\Payment\Domain\PaymentContext;
 use VuloCart\Payment\Domain\PaymentGatewayInterface;
 use VuloCart\Payment\Domain\PaymentResult;
+use VuloCart\Currency;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -18,8 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * Card payments through Stripe, for one-time payments.
  *
  * Talks to Stripe's REST API with `wp_remote_request()`, without the `stripe-php` SDK (which could conflict with
- * other plugins' copies). Amounts are converted to Stripe's smallest currency unit (cents) here; `PaymentContext` and
- * `PaymentResult` stay in the site's normal decimal unit.
+ * other plugins' copies). Amounts are converted to Stripe's smallest currency unit here (`to_minor_unit()`: cents, whole
+ * yen, thousandths of a dinar); `PaymentContext` and `PaymentResult` stay in the site's normal decimal unit.
  *
  * The flow (see `PaymentGatewayInterface`): the checkout's card form (Stripe Elements, so card details go from the
  * shopper's browser to Stripe and never touch this site) creates a PaymentMethod, then calls `POST /payment/intent`
@@ -100,14 +101,55 @@ class StripeGateway implements PaymentGatewayInterface {
     }
 
     /**
-     * Converts a site-decimal amount to Stripe's smallest unit. Zero-decimal currencies (JPY and others) are not
-     * special-cased yet.
+     * Stripe's exceptions: currencies without decimals that Stripe still takes in hundredths, always ending in 00.
+     */
+    const HUNDREDTHS_WITHOUT_DECIMALS = array( 'ISK', 'UGX' );
+
+    /**
+     * How many of Stripe's units make one unit of a currency: 1 for the yen and other currencies without decimals,
+     * 1000 for three-decimal dinars, 100 for the rest (and for ISK and UGX, see HUNDREDTHS_WITHOUT_DECIMALS).
      *
-     * @param float $amount Amount in the site's normal decimal unit.
+     * @param string $currency ISO 4217 code.
      * @return int
      */
-    protected function to_minor_unit( float $amount ): int {
-        return (int) round( $amount * 100 );
+    protected function minor_factor( string $currency ): int {
+        if ( in_array( strtoupper( $currency ), self::HUNDREDTHS_WITHOUT_DECIMALS, true ) ) {
+            return 100;
+        }
+
+        return (int) pow( 10, Currency::decimals( $currency ) );
+    }
+
+    /**
+     * Converts a site-decimal amount to Stripe's smallest unit: 12.50 USD is 1250, 1500 JPY is 1500, 1.250 KWD is 1250.
+     * Stripe wants three-decimal amounts to end in 0, so those are rounded to the nearest ten.
+     *
+     * @param float  $amount   Amount in the site's normal decimal unit.
+     * @param string $currency ISO 4217 code.
+     * @return int
+     */
+    protected function to_minor_unit( float $amount, string $currency ): int {
+        $factor = $this->minor_factor( $currency );
+
+        if ( $factor !== (int) pow( 10, Currency::decimals( $currency ) ) ) {
+            // ISK, UGX: whole units, sent in hundredths.
+            return (int) round( $amount ) * $factor;
+        }
+
+        $minor = (int) round( $amount * $factor );
+
+        return 1000 === $factor ? (int) round( $minor / 10 ) * 10 : $minor;
+    }
+
+    /**
+     * Converts an amount in Stripe's smallest unit back to the site's decimal unit.
+     *
+     * @param int|float|string $minor    Amount from Stripe.
+     * @param string           $currency ISO 4217 code.
+     * @return float
+     */
+    protected function from_minor_unit( $minor, string $currency ): float {
+        return Currency::round( (float) $minor / $this->minor_factor( $currency ), $currency );
     }
 
     /**
@@ -174,7 +216,7 @@ class StripeGateway implements PaymentGatewayInterface {
         }
 
         $body = array(
-            'amount'                    => $this->to_minor_unit( $context->amount ),
+            'amount'                    => $this->to_minor_unit( $context->amount, $context->currency ),
             'currency'                  => strtolower( $context->currency ),
             'capture_method'            => $context->capture_immediately ? 'automatic' : 'manual',
             'description'               => $context->description ? $context->description : 'VuloCart order',
@@ -214,8 +256,9 @@ class StripeGateway implements PaymentGatewayInterface {
         $status        = isset( $intent['status'] ) ? (string) $intent['status'] : '';
         $intent_id     = isset( $intent['id'] ) ? (string) $intent['id'] : null;
         $client_secret = isset( $intent['client_secret'] ) ? (string) $intent['client_secret'] : null;
-        $received      = isset( $intent['amount_received'] ) ? ( (float) $intent['amount_received'] ) / 100 : 0.0;
-        $amount        = isset( $intent['amount'] ) ? ( (float) $intent['amount'] ) / 100 : 0.0;
+        $currency      = isset( $intent['currency'] ) ? (string) $intent['currency'] : '';
+        $received      = isset( $intent['amount_received'] ) ? $this->from_minor_unit( $intent['amount_received'], $currency ) : 0.0;
+        $amount        = isset( $intent['amount'] ) ? $this->from_minor_unit( $intent['amount'], $currency ) : 0.0;
 
         switch ( $status ) {
             case 'succeeded':
@@ -234,7 +277,7 @@ class StripeGateway implements PaymentGatewayInterface {
      * {@inheritDoc}
      */
     public function capture( string $gateway_transaction_id, $amount, PaymentContext $context ): PaymentResult {
-        $body = null !== $amount ? array( 'amount_to_capture' => $this->to_minor_unit( (float) $amount ) ) : array();
+        $body = null !== $amount ? array( 'amount_to_capture' => $this->to_minor_unit( (float) $amount, $context->currency ) ) : array();
 
         return $this->intent_response_to_result( $this->request( 'POST', 'payment_intents/' . rawurlencode( $gateway_transaction_id ) . '/capture', $body ) );
     }
@@ -246,7 +289,7 @@ class StripeGateway implements PaymentGatewayInterface {
         $body = array( 'payment_intent' => $gateway_transaction_id );
 
         if ( null !== $amount ) {
-            $body['amount'] = $this->to_minor_unit( (float) $amount );
+            $body['amount'] = $this->to_minor_unit( (float) $amount, $context->currency );
         }
 
         $result = $this->request( 'POST', 'refunds', $body );
@@ -257,7 +300,7 @@ class StripeGateway implements PaymentGatewayInterface {
             return PaymentResult::failed( $message, $result['data'] );
         }
 
-        $refunded = isset( $result['data']['amount'] ) ? ( (float) $result['data']['amount'] ) / 100 : (float) $amount;
+        $refunded = isset( $result['data']['amount'] ) ? $this->from_minor_unit( $result['data']['amount'], isset( $result['data']['currency'] ) ? (string) $result['data']['currency'] : $context->currency ) : (float) $amount;
 
         return new PaymentResult( true, PaymentResult::REFUNDED, $gateway_transaction_id, 0.0, 0.0, $refunded, null, null, $result['data'] );
     }

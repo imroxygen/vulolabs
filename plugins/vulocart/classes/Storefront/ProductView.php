@@ -52,11 +52,6 @@ class ProductView {
 	);
 
 	/**
-	 * Currencies with no minor unit.
-	 */
-	const ZERO_DECIMAL = array( 'JPY', 'KRW' );
-
-	/**
 	 * Formats an amount for display: symbol, thousands separator and the currency's decimals.
 	 *
 	 * @param float       $amount   Amount.
@@ -65,8 +60,7 @@ class ProductView {
 	 */
 	public static function money( $amount, $currency = null ) {
 		$currency = strtoupper( (string) ( $currency ? $currency : self::default_currency() ) );
-		$decimals = in_array( $currency, self::ZERO_DECIMAL, true ) ? 0 : 2;
-		$number   = number_format_i18n( (float) $amount, $decimals );
+		$number   = number_format_i18n( (float) $amount, \VuloCart\Currency::decimals( $currency ) );
 
 		return isset( self::SYMBOLS[ $currency ] ) ? self::SYMBOLS[ $currency ] . $number : $number . ' ' . $currency;
 	}

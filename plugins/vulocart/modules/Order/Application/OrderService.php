@@ -258,7 +258,7 @@ class OrderService {
         $payment_service        = $this->resolve_optional_service( 'payment_service' );
         $initial_payment_status = $payment_service ? $payment_service->get_initial_payment_status() : PaymentStatus::PENDING;
 
-        $total = round( $totals['subtotal'] + $shipping_cost + $tax_amount, 2 );
+        $total = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount, $cart->currency );
 
         // Same `vulocart_order_total` filter, same $context shape, as
         // Review\Application\OrderReviewService::build_summary()'s own

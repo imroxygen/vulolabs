@@ -132,7 +132,7 @@ class ShippingService {
             $methods[] = array(
                 'id'    => 'zone-rate-' . $rate['id'],
                 'label' => $rate['label'],
-                'cost'  => $free ? 0.0 : round( $rate['base_cost'] + max( 0.0, $weight - $rate['min_weight'] ) * $rate['cost_per_weight_unit'], 2 ),
+                'cost'  => $free ? 0.0 : \VuloCart\Currency::round( $rate['base_cost'] + max( 0.0, $weight - $rate['min_weight'] ) * $rate['cost_per_weight_unit'] ),
             );
         }
 

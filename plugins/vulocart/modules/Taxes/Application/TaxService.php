@@ -164,7 +164,7 @@ class TaxService {
             $meta    = $this->product_tax_meta( (int) $item->product_id );
             $items[] = array(
                 'product_id' => (int) $item->product_id,
-                'amount'     => round( (float) $item->unit_price * (int) $item->quantity, 2 ),
+                'amount'     => \VuloCart\Currency::round( (float) $item->unit_price * (int) $item->quantity, $cart->currency ?? null ),
                 'taxable'    => 'none' !== $meta['status'],
                 'tax_class'  => $meta['class'],
                 'tax_code'   => $meta['code'],
@@ -258,7 +258,7 @@ class TaxService {
             $lines[] = array(
                 'name'   => $labels[ $key ]['name'],
                 'rate'   => $labels[ $key ]['rate'],
-                'amount' => round( $amount, 2 ),
+                'amount' => \VuloCart\Currency::round( $amount, $context['currency'] ),
             );
         }
 
@@ -439,7 +439,8 @@ class TaxService {
      * @return array{amount: float, included: float, inclusive: bool, lines: array, source: string}
      */
     private function result( array $lines, bool $inclusive, string $source ): array {
-        $sum = round( array_sum( array_column( $lines, 'amount' ) ), 2 );
+        // The lines are already rounded to the currency's decimals; this only clears float noise from the sum.
+        $sum = round( array_sum( array_column( $lines, 'amount' ) ), 4 );
 
         return array(
             'amount'    => $inclusive ? 0.0 : $sum,

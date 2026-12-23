@@ -1,6 +1,7 @@
-import { createPortal, useEffect, useLayoutEffect, useRef, useState } from '@wordpress/element';
+import { createPortal, useEffect, useRef, useState } from '@wordpress/element';
 import type { RefObject } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { useDockedPosition } from './useDockedPosition';
 
 type Action = { label: string; value: string };
 
@@ -11,7 +12,7 @@ const VISIBLE = 3;
 const isDanger = ( action: Action ) => /delete|trash|remove/i.test( action.value );
 
 /**
- * The bulk bar: a dark strip that floats at the bottom of the screen, centred under the table, while rows are
+ * The bulk bar: a dark strip that floats just under the table (or at the bottom of the screen, for a long table) while rows are
  * ticked. It names how many rows are ticked, offers to tick the whole page, and shows the actions as buttons (the
  * first three, then "More"), with Delete last and in red. Escape clears the selection.
  */
@@ -35,24 +36,12 @@ export function BulkBar( {
 	onToggleAll: () => void;
 	onClear: () => void;
 } ) {
-	const [ left, setLeft ] = useState< number | null >( null );
 	const [ menu, setMenu ] = useState( false );
 	const menuRef = useRef< HTMLDivElement >( null );
 
-	// Centre the bar under the table (the admin menu takes the left of the screen).
-	useLayoutEffect( () => {
-		const place = () => {
-			const table = anchor.current?.querySelector( '.admin-table-wrapper' ) as HTMLElement | null;
-			const rect = table?.getBoundingClientRect();
-
-			setLeft( rect ? rect.left + rect.width / 2 : null );
-		};
-
-		place();
-		window.addEventListener( 'resize', place );
-
-		return () => window.removeEventListener( 'resize', place );
-	}, [ anchor ] );
+	// Just under the table's last row, centred on it (see useDockedPosition).
+	const barRef = useRef< HTMLDivElement >( null );
+	const position = useDockedPosition( () => anchor.current?.querySelector< HTMLElement >( ':scope > .admin-table-wrapper' ), barRef );
 
 	useEffect( () => {
 		const onKey = ( event: KeyboardEvent ) => {
@@ -87,7 +76,7 @@ export function BulkBar( {
 	const more = safe.length > VISIBLE + 1 ? safe.slice( VISIBLE ) : [];
 
 	return createPortal(
-		<div className="vc-bulk-bar" role="toolbar" aria-label={ __( 'Bulk actions', 'vulocart' ) } style={ null !== left ? { left } : undefined }>
+		<div ref={ barRef } className="vc-bulk-bar" role="toolbar" aria-label={ __( 'Bulk actions', 'vulocart' ) } style={ position }>
 			<span className="vc-bulk-count" aria-live="polite">
 				{ sprintf( /* translators: %d: number of selected rows. */ _n( '%d selected', '%d selected', count, 'vulocart' ), count ) }
 			</span>

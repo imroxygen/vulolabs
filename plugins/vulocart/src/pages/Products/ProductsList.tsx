@@ -1135,7 +1135,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 	const firstRun =
 		0 === total
 			? {
-					icon: 'product',
+					icon: 'add-product',
 					title: __('Add your first product', 'vulocart'),
 					description: listButtons.length
 						? __('Start from scratch, or bring the products you already sell over in one go.', 'vulocart')

@@ -130,7 +130,7 @@ class OrderReviewService {
             );
         }
 
-        $total = round( $totals['subtotal'] + $shipping_cost + $tax_amount, 2 );
+        $total = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount, $cart->currency );
 
         /**
          * `vulocart_order_total` - the one place a cart's final total gets

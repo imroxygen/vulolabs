@@ -189,16 +189,24 @@ class PaypalGateway implements PaymentGatewayInterface {
     }
 
     /**
-     * An amount in PayPal's format.
+     * Currencies PayPal refuses decimals for, although HUF and TWD have them.
+     */
+    const WHOLE_UNITS = array( 'HUF', 'JPY', 'TWD' );
+
+    /**
+     * An amount in PayPal's format: a decimal string with the currency's decimals ("12.50", "1500" for JPY).
      *
      * @param float  $amount   Amount.
      * @param string $currency ISO 4217 code.
      * @return array{currency_code: string, value: string}
      */
     private function money( float $amount, string $currency ): array {
+        $code     = strtoupper( $currency );
+        $decimals = in_array( $code, self::WHOLE_UNITS, true ) ? 0 : \VuloCart\Currency::decimals( $code );
+
         return array(
-            'currency_code' => strtoupper( $currency ),
-            'value'         => number_format( $amount, 2, '.', '' ),
+            'currency_code' => $code,
+            'value'         => number_format( $amount, $decimals, '.', '' ),
         );
     }
 

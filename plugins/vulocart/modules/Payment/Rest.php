@@ -189,7 +189,7 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_empty_cart', esc_html__( 'Cart is empty or does not exist.', 'vulocart' ), array( 'status' => 400 ) );
         }
 
-        $amount = round( (float) $summary['total'], 2 );
+        $amount = \VuloCart\Currency::round( (float) $summary['total'], $cart->currency );
 
         // A free order is placed without a payment (OrderService::create_from_cart()); the checkout hides the gateways.
         if ( $amount <= 0 ) {

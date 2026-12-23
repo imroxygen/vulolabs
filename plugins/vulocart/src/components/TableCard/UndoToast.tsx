@@ -1,5 +1,7 @@
 import { createPortal, useEffect, useRef, useState } from '@wordpress/element';
+import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
+import { useDockedPosition } from './useDockedPosition';
 
 type RowId = number;
 
@@ -24,6 +26,18 @@ const typing = ( target: EventTarget | null ) => {
 
 	return !! element && ( [ 'INPUT', 'TEXTAREA', 'SELECT' ].includes( element.tagName ) || element.isContentEditable );
 };
+
+/** The toast's box, docked under the list's table like the bulk bar it replaces. */
+function DockedToast( { children }: { children: ReactNode } ) {
+	const ref = useRef< HTMLDivElement >( null );
+	const position = useDockedPosition( () => document.querySelector< HTMLElement >( '.vc-table-card > .admin-table-wrapper' ), ref );
+
+	return (
+		<div ref={ ref } className="vc-undo-toast" role="status" style={ position }>
+			{ children }
+		</div>
+	);
+}
 
 /**
  * Delete with Undo instead of "Are you sure?": the rows leave the list at once and a toast offers Undo for a few
@@ -110,7 +124,7 @@ export function useUndoableDelete( { commit, message }: Options ) {
 
 	const toast = waiting.length
 		? createPortal(
-				<div className="vc-undo-toast" role="status" key={ waiting.join( ',' ) }>
+				<DockedToast key={ waiting.join( ',' ) }>
 					<span className="vc-undo-text">{ message( waiting.length ) }</span>
 					<button type="button" className="vc-undo-button" onClick={ undo }>
 						{ __( 'Undo', 'vulocart' ) }
@@ -119,7 +133,7 @@ export function useUndoableDelete( { commit, message }: Options ) {
 						<i className="adminfont-close" aria-hidden="true" />
 					</button>
 					<span className="vc-undo-timer" style={ { animationDuration: `${ UNDO_MS }ms` } } aria-hidden="true" />
-				</div>,
+				</DockedToast>,
 				document.body
 		  )
 		: null;
