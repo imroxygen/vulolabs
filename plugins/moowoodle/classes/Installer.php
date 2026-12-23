@@ -102,6 +102,7 @@ class Installer {
             `course_id` bigint(20) NOT NULL,
             `cohort_id` bigint(20) NOT NULL,
             `company_id` bigint(20) NOT NULL,
+            `company_license_id` bigint(20) NOT NULL,
             `group_id` bigint(20) NOT NULL,
             `order_id` bigint(20) NOT NULL,
             `order_item_id` bigint(20) NOT NULL,
@@ -517,9 +518,9 @@ class Installer {
     }
 
     /**
-     * Add the company_id column to the enrollment table.
+     * Add the company_id and company_license_id columns to the enrollment table.
      *
-     * Adds support for storing company IDs against user enrollment records.
+     * Adds support for storing company and company license IDs against user enrollment records.
      *
      * @return void
      */
@@ -528,22 +529,27 @@ class Installer {
 
         $table_name = $wpdb->prefix . Util::TABLES['enrollment'];
 
-        $column_exists = $wpdb->get_var(
-            $wpdb->prepare(
-                'SHOW COLUMNS FROM %i LIKE %s',
-                $table_name,
-                'company_id'
-            )
-        );
-
-        if ( ! $column_exists ) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
-            $wpdb->query(
+        foreach ( array(
+            'company_id'         => 'BIGINT(20) NOT NULL AFTER cohort_id',
+            'company_license_id' => 'BIGINT(20) NOT NULL AFTER company_id',
+        ) as $column => $definition ) {
+            $column_exists = $wpdb->get_var(
                 $wpdb->prepare(
-                    'ALTER TABLE %i ADD COLUMN company_id BIGINT(20) NOT NULL AFTER cohort_id',
-                    $table_name
+                    'SHOW COLUMNS FROM %i LIKE %s',
+                    $table_name,
+                    $column
                 )
             );
+
+            if ( ! $column_exists ) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+                $wpdb->query(
+                    $wpdb->prepare(
+                        "ALTER TABLE %i ADD COLUMN {$column} {$definition}",
+                        $table_name
+                    )
+                );
+            }
         }
     }
 }
