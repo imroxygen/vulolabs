@@ -342,8 +342,8 @@ class ProductView {
 					continue;
 				}
 
-				// A donation's page shows its goal and choices itself (vulocart-pro's Donations module).
-				if ( 'donation' === $product->type ) {
+				// These pages show their goal, contents and choices themselves (vulocart-pro's Donations and Bundles).
+				if ( in_array( $product->type, array( 'donation', 'bundle' ), true ) ) {
 					continue;
 				}
 

@@ -2,6 +2,7 @@ import { registerVuloCartRoute } from './routeRegistry';
 
 import Dashboard from './pages/Dashboard/Dashboard';
 import Settings from './pages/Settings/Settings';
+import SetupWizard from './pages/SetupWizard/SetupWizard';
 import { ReviewsPage } from './pages/Reviews/ReviewsPage';
 import { ReportsPage } from './pages/Reports/ReportsPage';
 
@@ -12,6 +13,9 @@ import { ReportsPage } from './pages/Reports/ReportsPage';
 // components/Settings/ModulesPanel.tsx).
 registerVuloCartRoute( { tab: 'dashboard', component: Dashboard } );
 registerVuloCartRoute( { tab: 'settings', component: Settings } );
+
+// The setup wizard has no menu entry: a new install opens it once (classes/Setup.php), then the Dashboard links to it.
+registerVuloCartRoute( { tab: 'setup', component: SetupWizard } );
 
 // Sales reports (`vulocart#&tab=reports`, RestAPI\Controllers\Reports).
 registerVuloCartRoute( { tab: 'reports', component: ReportsPage } );

@@ -95,6 +95,7 @@ class Rest {
             'products'      => new Controllers\Products(),
             'modules'        => new Controllers\Modules(),
             'settings'       => new Controllers\Settings(),
+            'setup'          => new Controllers\Setup(),
             'terms'          => new Controllers\Terms(),
             'attributes'     => new Controllers\Attributes(),
             'inventory'      => new Controllers\Inventory(),

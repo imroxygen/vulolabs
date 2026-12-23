@@ -57,6 +57,8 @@ interface Summary {
 	customers: { buyers: number; returning: number };
 	/** Ids of the payment methods checkout offers right now. */
 	payments: string[];
+	/** Whether the setup wizard was finished. */
+	setup_done?: boolean;
 }
 
 const RANGES = [
@@ -583,6 +585,18 @@ const buildTodo = ( summary: Summary, range: number, currency: string ): Todo[] 
 
 	// A store that has never had an order: the first steps, before any advice.
 	if ( ! summary.recent_orders.length ) {
+		if ( ! summary.setup_done ) {
+			list.push( {
+				id: 'setup',
+				group: 'start',
+				icon: 'setting',
+				title: __( 'Set up your store', 'vulocart' ),
+				meta: __( 'Currency, payments, shipping and your store pages, in a few minutes', 'vulocart' ),
+				cta: __( 'Start setup', 'vulocart' ),
+				href: 'admin.php?page=vulocart#&tab=setup',
+			} );
+		}
+
 		if ( ! catalog.products ) {
 			list.push( {
 				id: 'first-product',

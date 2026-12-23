@@ -463,6 +463,7 @@ class Dashboard extends \WP_REST_Controller {
                 'last_order_at' => $last_order_at,
                 'customers'     => $customers,
                 'payments'      => array_values( $payment_methods ),
+                'setup_done'    => \VuloCart\Setup::is_done(),
             )
         );
     }

@@ -19,6 +19,9 @@ defined( 'ABSPATH' ) || exit;
  * - A paid order takes its units off stock once, whether it was paid when placed or later (cash on delivery, a bank
  *   transfer, a webhook). Nothing is held before payment, and a refund does not put units back.
  *
+ * A line can stand for several products (vulocart-pro's bundles): `cart_item_lines()` says which, so a bundle and a loose
+ * unit of the same product in one cart share what is left.
+ *
  * Variants keep their own stock (ProductVariants\Checkout). A module that keeps stock elsewhere (vulocart-pro's
  * Inventory, per warehouse) answers `vulocart_take_product_stock`.
  *
@@ -94,13 +97,129 @@ class ProductStock {
     }
 
     /**
+     * What a line uses when nothing says otherwise: its own product, and variant if it has one.
+     *
+     * @param object $item     Cart or order line.
+     * @param int    $quantity Units.
+     * @return array<int, array{product_id: int, quantity: int, variant_id: int}>
+     */
+    public static function own_line( $item, int $quantity ): array {
+        return array(
+            array(
+                'product_id' => (int) $item->product_id,
+                'quantity'   => $quantity,
+                'variant_id' => is_array( $item->meta ) ? (int) ( $item->meta['variant_id'] ?? 0 ) : 0,
+            ),
+        );
+    }
+
+    /**
+     * Drops anything from a filtered list of lines that is not a product and a quantity.
+     *
+     * @param mixed $lines Lines as a filter returned them.
+     * @return array<int, array{product_id: int, quantity: int, variant_id: int}>
+     */
+    public static function clean_lines( $lines ): array {
+        $clean = array();
+
+        foreach ( is_array( $lines ) ? $lines : array() as $line ) {
+            if ( is_array( $line ) && ! empty( $line['product_id'] ) && isset( $line['quantity'] ) && (int) $line['quantity'] > 0 ) {
+                $clean[] = array(
+                    'product_id' => (int) $line['product_id'],
+                    'quantity'   => (int) $line['quantity'],
+                    'variant_id' => (int) ( $line['variant_id'] ?? 0 ),
+                );
+            }
+        }
+
+        return $clean;
+    }
+
+    /**
+     * The products a cart line uses, the cart's counterpart of `OrderService::stock_lines()`.
+     *
+     * @param \VuloCart\Cart\Domain\CartItem $item     The line.
+     * @param int|null                       $quantity Units, when not the line's own quantity.
+     * @return array<int, array{product_id: int, quantity: int, variant_id: int}>
+     */
+    public static function cart_item_lines( $item, ?int $quantity = null ): array {
+        $quantity = null === $quantity ? (int) $item->quantity : $quantity;
+
+        /**
+         * `vulocart_cart_item_stock_lines` - which products' stock a cart line uses, and how much of each. Answer the
+         * same here as in `vulocart_order_item_stock_lines`.
+         *
+         * @param array<int, array{product_id: int, quantity: int, variant_id: int}> $lines    Its own product, quantity and variant (0 for none).
+         * @param \VuloCart\Cart\Domain\CartItem                                     $item     The line.
+         * @param int                                                                $quantity Units of the line.
+         */
+        return self::clean_lines( apply_filters( 'vulocart_cart_item_stock_lines', self::own_line( $item, $quantity ), $item, $quantity ) );
+    }
+
+    /**
+     * Why these units cannot be added to a cart, or null. Counts what the cart already holds.
+     *
+     * @param array<int, array{product_id: int, quantity: int, variant_id: int}> $lines     Units wanted.
+     * @param string                                                             $token     Cart token.
+     * @param int                                                                $skip_item Cart line id these units replace.
+     * @return \WP_Error|null
+     */
+    public static function lines_problem( array $lines, $token, int $skip_item = 0 ) {
+        $products = array();
+        $variants = array();
+
+        foreach ( $lines as $line ) {
+            $products[ $line['product_id'] ] = ( $products[ $line['product_id'] ] ?? 0 ) + $line['quantity'];
+
+            if ( $line['variant_id'] ) {
+                $variants[ $line['variant_id'] ] = ( $variants[ $line['variant_id'] ] ?? 0 ) + $line['quantity'];
+            }
+        }
+
+        $cart = VuloCart()->cart_service->find_cart( $token );
+
+        foreach ( $cart ? $cart->items : array() as $item ) {
+            if ( (int) $item->id === $skip_item ) {
+                continue;
+            }
+
+            foreach ( self::cart_item_lines( $item ) as $line ) {
+                if ( isset( $products[ $line['product_id'] ] ) ) {
+                    $products[ $line['product_id'] ] += $line['quantity'];
+                }
+
+                if ( isset( $variants[ $line['variant_id'] ] ) ) {
+                    $variants[ $line['variant_id'] ] += $line['quantity'];
+                }
+            }
+        }
+
+        foreach ( $products as $product_id => $quantity ) {
+            $problem = self::problem( VuloCart()->product_service->get_product( $product_id ), $quantity );
+
+            if ( $problem ) {
+                return $problem;
+            }
+        }
+
+        /**
+         * `vulocart_variant_stock_problem` - return a WP_Error when a variant cannot be sold in this quantity. Answered
+         * by the Product Variants module, which keeps variant stock.
+         *
+         * @param \WP_Error|null  $error    Null when nothing refused it yet.
+         * @param array<int, int> $variants Variant id => units wanted in total.
+         */
+        return $variants ? apply_filters( 'vulocart_variant_stock_problem', null, $variants ) : null;
+    }
+
+    /**
      * Why a product cannot be sold in this quantity, or null.
      *
      * @param \VuloCart\Domain\Product\Product|null $product  The product.
      * @param int                                   $quantity Units wanted in total.
      * @return \WP_Error|null
      */
-    private function problem( $product, int $quantity ) {
+    private static function problem( $product, int $quantity ) {
         $left = self::units_left( $product );
 
         if ( null === $left || $quantity <= $left ) {
@@ -120,27 +239,6 @@ class ProductStock {
     }
 
     /**
-     * Units of a product already in a cart, optionally leaving one line out.
-     *
-     * @param string $token      Cart token.
-     * @param int    $product_id Product id.
-     * @param int    $skip_item  Cart line id to leave out.
-     * @return int
-     */
-    private function in_cart( $token, int $product_id, int $skip_item = 0 ): int {
-        $cart  = VuloCart()->cart_service->find_cart( $token );
-        $units = 0;
-
-        foreach ( $cart ? $cart->items : array() as $item ) {
-            if ( (int) $item->product_id === $product_id && (int) $item->id !== $skip_item ) {
-                $units += (int) $item->quantity;
-            }
-        }
-
-        return $units;
-    }
-
-    /**
      * Refuses adding more than is left.
      *
      * @param \WP_Error|null                   $error     Earlier refusal.
@@ -156,7 +254,16 @@ class ProductStock {
             return $error;
         }
 
-        return $this->problem( $product, (int) $quantity + $this->in_cart( $token, (int) $product->id ) );
+        return self::lines_problem(
+            array(
+                array(
+                    'product_id' => (int) $product->id,
+                    'quantity'   => (int) $quantity,
+                    'variant_id' => 0,
+                ),
+            ),
+            $token
+        );
     }
 
     /**
@@ -174,13 +281,7 @@ class ProductStock {
             return $error;
         }
 
-        $product = VuloCart()->product_service->get_product( (int) $item->product_id );
-
-        if ( ! self::is_tracked( $product ) ) {
-            return $error;
-        }
-
-        return $this->problem( $product, (int) $quantity + $this->in_cart( $token, (int) $item->product_id, (int) $item->id ) );
+        return self::lines_problem( self::cart_item_lines( $item, (int) $quantity ), $token, (int) $item->id );
     }
 
     /**
@@ -198,11 +299,13 @@ class ProductStock {
         $units = array();
 
         foreach ( $cart->items as $item ) {
-            $units[ (int) $item->product_id ] = ( $units[ (int) $item->product_id ] ?? 0 ) + (int) $item->quantity;
+            foreach ( self::cart_item_lines( $item ) as $line ) {
+                $units[ $line['product_id'] ] = ( $units[ $line['product_id'] ] ?? 0 ) + $line['quantity'];
+            }
         }
 
         foreach ( $units as $product_id => $quantity ) {
-            $problem = $this->problem( VuloCart()->product_service->get_product( $product_id ), $quantity );
+            $problem = self::problem( VuloCart()->product_service->get_product( $product_id ), $quantity );
 
             if ( $problem ) {
                 return $problem;

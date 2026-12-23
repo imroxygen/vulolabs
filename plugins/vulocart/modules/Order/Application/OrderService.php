@@ -494,36 +494,19 @@ class OrderService {
      *
      * @param OrderItem $item  The line.
      * @param Order     $order The order it belongs to.
-     * @return array<int, array{product_id: int, quantity: int}>
+     * @return array<int, array{product_id: int, quantity: int, variant_id: int}>
      */
     public function stock_lines( OrderItem $item, Order $order ): array {
-        $default = array(
-            array(
-                'product_id' => (int) $item->product_id,
-                'quantity'   => (int) $item->quantity,
-            ),
-        );
+        $default = \VuloCart\Application\ProductStock::own_line( $item, (int) $item->quantity );
 
         /**
          * `vulocart_order_item_stock_lines` - which products' stock an order line uses, and how much of each.
          *
-         * @param array<int, array{product_id: int, quantity: int}> $lines Its own product and quantity.
-         * @param OrderItem                                         $item  The line.
-         * @param Order                                             $order The order.
+         * @param array<int, array{product_id: int, quantity: int, variant_id: int}> $lines Its own product, quantity and variant (0 for none).
+         * @param OrderItem                                                          $item  The line.
+         * @param Order                                                              $order The order.
          */
-        $lines = apply_filters( 'vulocart_order_item_stock_lines', $default, $item, $order );
-        $clean = array();
-
-        foreach ( is_array( $lines ) ? $lines : array() as $line ) {
-            if ( is_array( $line ) && ! empty( $line['product_id'] ) && isset( $line['quantity'] ) && (int) $line['quantity'] > 0 ) {
-                $clean[] = array(
-                    'product_id' => (int) $line['product_id'],
-                    'quantity'   => (int) $line['quantity'],
-                );
-            }
-        }
-
-        return $clean;
+        return \VuloCart\Application\ProductStock::clean_lines( apply_filters( 'vulocart_order_item_stock_lines', $default, $item, $order ) );
     }
 
     /**

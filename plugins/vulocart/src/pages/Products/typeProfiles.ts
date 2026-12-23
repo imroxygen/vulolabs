@@ -302,8 +302,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'mix_and_match', label: __( 'Mix & match', 'vulocart' ), hint: __( 'Customer picks some from a list.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'bundle_items', label: __( 'Bundle items', 'vulocart' ), kind: 'text', hint: __( 'Comma-separated product ids included in this bundle.', 'vulocart' ) },
-			{ key: 'pick_count', label: __( 'Items the customer picks', 'vulocart' ), kind: 'number', subtypes: [ 'mix_and_match' ] },
+			{ key: 'bundle_items', label: __( 'Bundle items', 'vulocart' ), kind: 'text', hint: __( 'Physical and digital products. The price above is for the whole bundle.', 'vulocart' ) },
+			{ key: 'pick_count', label: __( 'Items the customer picks', 'vulocart' ), kind: 'number', hint: __( 'How many items make one bundle, for example 6.', 'vulocart' ), subtypes: [ 'mix_and_match' ] },
 		],
 	},
 	{

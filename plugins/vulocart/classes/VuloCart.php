@@ -85,6 +85,7 @@ final class VuloCart {
      */
     public function activate() {
         add_option( Utill::OTHER_SETTINGS['run_installer'], true );
+        Setup::on_activation();
         flush_rewrite_rules();
     }
 
@@ -211,6 +212,7 @@ final class VuloCart {
         }
 
         $this->container['admin']        = new Admin\Menu();
+        $this->container['setup']        = new Setup();
         $this->container['rest']         = new RestAPI\Rest();
         $this->container['cors']         = new RestAPI\Cors();
         $this->container['block']        = new Block();

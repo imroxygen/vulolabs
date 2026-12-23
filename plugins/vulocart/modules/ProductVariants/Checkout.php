@@ -7,6 +7,7 @@
 
 namespace VuloCart\ProductVariants;
 
+use VuloCart\Application\ProductStock;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Order\Domain\PaymentStatus;
 
@@ -47,6 +48,7 @@ class Checkout {
         add_filter( 'vulocart_cart_item_unit_price', array( $this, 'variant_price' ), 10, 4 );
         add_filter( 'vulocart_cart_item_quantity_validation', array( $this, 'validate_quantity' ), 10, 4 );
         add_filter( 'vulocart_validate_cart_for_order', array( $this, 'validate_cart' ), 10, 2 );
+        add_filter( 'vulocart_variant_stock_problem', array( $this, 'units_problem' ), 10, 2 );
         add_action( 'vulocart_order_created', array( $this, 'take_stock' ) );
         add_action( 'vulocart_order_payment_status_changed', array( $this, 'take_stock' ) );
     }
@@ -115,12 +117,36 @@ class Checkout {
         $units = 0;
 
         foreach ( $cart ? $cart->items : array() as $item ) {
-            if ( (int) $item->id !== $skip_item && (int) ( $item->meta['variant_id'] ?? 0 ) === $variant_id ) {
-                $units += (int) $item->quantity;
+            if ( (int) $item->id === $skip_item ) {
+                continue;
+            }
+
+            foreach ( ProductStock::cart_item_lines( $item ) as $line ) {
+                $units += $line['variant_id'] === $variant_id ? $line['quantity'] : 0;
             }
         }
 
         return $units;
+    }
+
+    /**
+     * Refuses more units of a variant than are left, wherever they are asked for (a line of its own, a bundle).
+     *
+     * @param \WP_Error|null  $error    Earlier refusal.
+     * @param array<int, int> $variants Variant id => units wanted in total.
+     * @return \WP_Error|null
+     */
+    public function units_problem( $error, $variants ) {
+        foreach ( is_wp_error( $error ) ? array() : (array) $variants as $variant_id => $quantity ) {
+            $variant = $this->util->find( (int) $variant_id );
+            $problem = $variant ? $this->stock_problem( $variant, (int) $quantity ) : new \WP_Error( 'vulocart_variant_unavailable', __( 'An option in your cart is no longer available. Remove it to continue.', 'vulocart' ) );
+
+            if ( $problem ) {
+                return $problem;
+            }
+        }
+
+        return $error;
     }
 
     /**
@@ -257,28 +283,19 @@ class Checkout {
         foreach ( $cart->items as $item ) {
             $product = VuloCart()->product_service->get_product( (int) $item->product_id );
 
-            if ( ! self::is_variable( $product ) ) {
-                continue;
-            }
-
-            if ( empty( $item->meta['variant_id'] ) ) {
+            if ( self::is_variable( $product ) && empty( $item->meta['variant_id'] ) ) {
                 /* translators: %s: product name. */
                 return new \WP_Error( 'vulocart_variant_required', sprintf( __( 'Choose an option for %s. Remove it from your cart and add it again.', 'vulocart' ), $product->title ) );
             }
 
-            $units[ (int) $item->meta['variant_id'] ] = ( $units[ (int) $item->meta['variant_id'] ] ?? 0 ) + (int) $item->quantity;
-        }
-
-        foreach ( $units as $variant_id => $quantity ) {
-            $variant = $this->util->find( $variant_id );
-            $problem = $variant ? $this->stock_problem( $variant, $quantity ) : new \WP_Error( 'vulocart_variant_unavailable', __( 'An option in your cart is no longer available. Remove it to continue.', 'vulocart' ) );
-
-            if ( $problem ) {
-                return $problem;
+            foreach ( ProductStock::cart_item_lines( $item ) as $line ) {
+                if ( $line['variant_id'] ) {
+                    $units[ $line['variant_id'] ] = ( $units[ $line['variant_id'] ] ?? 0 ) + $line['quantity'];
+                }
             }
         }
 
-        return $error;
+        return $this->units_problem( $error, $units );
     }
 
     /**
@@ -297,8 +314,10 @@ class Checkout {
         $sold = array();
 
         foreach ( (array) $order->items as $item ) {
-            if ( ! empty( $item->meta['variant_id'] ) ) {
-                $sold[ (int) $item->meta['variant_id'] ] = ( $sold[ (int) $item->meta['variant_id'] ] ?? 0 ) + (int) $item->quantity;
+            foreach ( VuloCart()->order_service->stock_lines( $item, $order ) as $line ) {
+                if ( $line['variant_id'] ) {
+                    $sold[ $line['variant_id'] ] = ( $sold[ $line['variant_id'] ] ?? 0 ) + $line['quantity'];
+                }
             }
         }
 

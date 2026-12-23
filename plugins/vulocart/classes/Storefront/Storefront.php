@@ -1773,6 +1773,15 @@ class Storefront {
 	}
 
 	/**
+	 * The customer account page, as block markup.
+	 *
+	 * @return string
+	 */
+	public static function account_markup() {
+		return '<!-- wp:vulocart/account --><div class="wp-block-vulocart-account"><div class="vulocart-account-block"></div></div><!-- /wp:vulocart/account -->';
+	}
+
+	/**
 	 * A wide, bold page title for the page templates.
 	 *
 	 * @param bool $with_title Whether to include it.

@@ -1282,6 +1282,20 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	const renderTypeDetailField = ( field: TypeDetailField ) => {
 		const rawValue = formData.typeDetails[ field.key ];
 
+		// `vulocart_product_type_detail_field`: a module's own input for one of its type's fields (the product list of a
+		// bundle). Null keeps the plain input below.
+		const custom = applyFilters( 'vulocart_product_type_detail_field', null, {
+			field: field.key,
+			type: formData.type,
+			subtype: subtype.value,
+			value: String( rawValue ?? '' ),
+			onChange: ( value: string ) => updateTypeDetail( field.key, value ),
+		} ) as ReactNode;
+
+		if ( custom ) {
+			return custom;
+		}
+
 		if ( 'checkbox' === field.kind ) {
 			return (
 				<MultiCheckboxInput

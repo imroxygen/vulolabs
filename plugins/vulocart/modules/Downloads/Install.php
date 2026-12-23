@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Downloads module Install class.
  *
- * Owns `vulocart_download_grants` - one row per paid order line of a digital product: the buyer's own link (its
+ * Owns `vulocart_download_grants` - one row per digital product of a paid order line (a bundle can hold several): the buyer's own link (its
  * `token`), how many downloads it allows and until when. Same version-gated activation-hook pattern as
  * VuloCart\Order\Install.
  *
@@ -34,7 +34,7 @@ class Install {
      *
      * @var string
      */
-    const TABLE_SCHEMA_VERSION = '1.0.0';
+    const TABLE_SCHEMA_VERSION = '1.1.0';
 
     /**
      * Install constructor.
@@ -61,7 +61,7 @@ class Install {
 
         $collate = $wpdb->get_charset_collate();
 
-        // `order_item_id` is unique: a line is granted once, and granting again (a second "paid" event) is a no-op.
+        // `item_product` is unique: a line's product is granted once, and granting again (a second "paid" event) is a no-op.
         // `file_ref` is the product's file at the time of purchase: a `vulocart-private://` reference or a URL.
         $sql = "CREATE TABLE {$wpdb->prefix}vulocart_download_grants (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -82,13 +82,20 @@ class Install {
             created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY  (id),
             UNIQUE KEY token (token),
-            UNIQUE KEY order_item_id (order_item_id),
+            UNIQUE KEY item_product (order_item_id,product_id),
             KEY order_id (order_id),
             KEY customer_email (customer_email),
             KEY customer_user_id (customer_user_id)
         ) {$collate};";
 
         dbDelta( $sql );
+
+        // Until 1.1.0 a line had one grant at most. dbDelta() adds keys but never drops one.
+        $table = $wpdb->prefix . 'vulocart_download_grants';
+
+        if ( $wpdb->get_var( $wpdb->prepare( 'SHOW INDEX FROM %i WHERE Key_name = %s', $table, 'order_item_id' ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP INDEX order_item_id', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
 
         Application\PrivateFiles::ensure_folder();
 

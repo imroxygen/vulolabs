@@ -150,6 +150,34 @@ class DownloadService {
     }
 
     /**
+     * Everything digital in an order: the lines that are downloads, and the downloads inside a line (a bundle's).
+     *
+     * @param object $order Order\Domain\Order.
+     * @return array<int, array{item: object, product_id: int, title: string, delivery: array<string, mixed>}>
+     */
+    private function digital_lines( $order ): array {
+        $found = array();
+
+        foreach ( (array) $order->items as $item ) {
+            foreach ( array_unique( array_column( VuloCart()->order_service->stock_lines( $item, $order ), 'product_id' ) ) as $product_id ) {
+                $product  = VuloCart()->product_service->get_product( $product_id );
+                $delivery = $this->delivery_for( $product );
+
+                if ( $delivery ) {
+                    $found[] = array(
+                        'item'       => $item,
+                        'product_id' => $product_id,
+                        'title'      => (string) ( (int) $item->product_id === $product_id ? $item->title : $product->title ),
+                        'delivery'   => $delivery,
+                    );
+                }
+            }
+        }
+
+        return $found;
+    }
+
+    /**
      * Creates the missing grants for a paid order.
      *
      * @param object $order Order\Domain\Order.
@@ -163,10 +191,11 @@ class DownloadService {
         // A refund that was reversed (refunded → paid) gives the links back.
         $this->set_revoked( (int) $order->id, false );
 
-        foreach ( (array) $order->items as $item ) {
-            $delivery = $this->delivery_for( VuloCart()->product_service->get_product( (int) $item->product_id ) );
+        foreach ( $this->digital_lines( $order ) as $line ) {
+            $item     = $line['item'];
+            $delivery = $line['delivery'];
 
-            if ( ! $delivery || $this->find_by_item( (int) $item->id ) ) {
+            if ( $this->find_by_item( (int) $item->id, $line['product_id'] ) ) {
                 continue;
             }
 
@@ -175,12 +204,12 @@ class DownloadService {
                 array(
                     'order_id'         => (int) $order->id,
                     'order_item_id'    => (int) $item->id,
-                    'product_id'       => (int) $item->product_id,
+                    'product_id'       => $line['product_id'],
                     'customer_email'   => $order->customer_email ? (string) $order->customer_email : null,
                     'customer_user_id' => $order->customer_user_id ? (int) $order->customer_user_id : null,
                     'token'            => strtolower( wp_generate_password( 40, false ) ),
                     'kind'             => $delivery['kind'],
-                    'title'            => (string) $item->title,
+                    'title'            => $line['title'],
                     'file_ref'         => $delivery['ref'],
                     'download_limit'   => $delivery['limit'],
                     'expires_at'       => $delivery['days'] ? gmdate( 'Y-m-d H:i:s', time() + $delivery['days'] * DAY_IN_SECONDS ) : null,
@@ -222,15 +251,16 @@ class DownloadService {
     }
 
     /**
-     * The grant of one order line.
+     * The grant of one product of an order line.
      *
      * @param int $order_item_id Order line id.
+     * @param int $product_id    The line's product, or one inside it.
      * @return array<string, mixed>|null
      */
-    private function find_by_item( int $order_item_id ) {
+    private function find_by_item( int $order_item_id, int $product_id ) {
         global $wpdb;
 
-        return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE order_item_id = %d", $order_item_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE order_item_id = %d AND product_id = %d", $order_item_id, $product_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     /**
@@ -398,13 +428,11 @@ class DownloadService {
 
         // Paid by bank transfer or cash and not marked paid yet: say the downloads are on their way.
         if ( ! $items && PaymentStatus::PENDING === $order->payment_status ) {
-            foreach ( (array) $order->items as $item ) {
-                if ( $this->delivery_for( VuloCart()->product_service->get_product( (int) $item->product_id ) ) ) {
-                    $items[] = array(
-                        'label' => (string) $item->title,
-                        'value' => __( 'Available once your payment is confirmed', 'vulocart' ),
-                    );
-                }
+            foreach ( $this->digital_lines( $order ) as $line ) {
+                $items[] = array(
+                    'label' => $line['title'],
+                    'value' => __( 'Available once your payment is confirmed', 'vulocart' ),
+                );
             }
         }
 

@@ -302,6 +302,25 @@ const MODULES_CATALOG: {
 				__( 'Receipts by email and PDF', 'vulocart' ),
 			],
 		},
+		{
+			id: 'bundles',
+			settingsLink: '?page=products',
+			icon: 'category',
+			name: __( 'Bundles', 'vulocart' ),
+			desc: __(
+				'Makes Bundle products work: sell a fixed set, or let customers fill a box from a list. Stock comes off the products inside, and the order shows what to pack.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Fixed sets, and mix & match boxes with a set number of items', 'vulocart' ),
+				__( 'Sold out as soon as a product inside runs out', 'vulocart' ),
+				__( 'Customers choose size or colour of the products inside', 'vulocart' ),
+				__( 'Downloads inside a bundle are delivered too', 'vulocart' ),
+			],
+		},
 
 		// Customers: Reviews and keeping customers coming back
 		{
