@@ -39,7 +39,7 @@ Some badges help you spot problems: **Marked out of stock**, **No price** (canno
 |---|---|
 | **Product Details** | Name, short description (one-line summary) and full description. You can mark a product **Featured** |
 | **Pricing** | One or more prices (amount, optional sale amount) and the currency. A product can have several prices, for example sizes or tiers; one is the default. Pro adds recurring prices |
-| **Type Details** | Fields that only matter for this type, for example lessons and skill level for a course, billing interval for a subscription, denominations for a gift card |
+| **Type Details** | Fields that only matter for this type, for example lessons and skill level for a course, the goal and lowest amount for a donation, billing interval for a subscription, denominations for a gift card |
 | **Variants** | Shown for a Variable product: its options (size, colour) and one variant per combination, each with its own price and stock. See [Variable products](#variable-products) |
 | **Inventory** | **Track stock**, units on hand, availability (In stock, Out of stock, Available on backorder) and a running-low warning. Shown only for types that have stock |
 | **Shipping** | Weight, package size (length, width, height) and shipping class (Standard, Fragile, Oversized, Free shipping). Shown only for types that ship, so checkout can price delivery |

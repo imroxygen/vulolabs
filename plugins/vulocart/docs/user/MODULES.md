@@ -41,6 +41,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 |---|---|---|
 | **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, upsells |
 | **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
+| **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |
 
 ### Customers
 
