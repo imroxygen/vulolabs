@@ -90,10 +90,13 @@ export function OrderSummary( { cart, summary, hasShipping, cartToken }: OrderSu
 						<dt>{ __( 'Subtotal', 'vulocart' ) }</dt>
 						<dd>{ formatMoney( subtotal, currency ) }</dd>
 					</div>
-					<div>
-						<dt>{ __( 'Shipping', 'vulocart' ) }</dt>
-						<dd>{ hasShipping ? ( 0 === shipping ? __( 'Free', 'vulocart' ) : formatMoney( shipping, currency ) ) : __( 'Next step', 'vulocart' ) }</dd>
-					</div>
+					{ /* Nothing to ship (a download, a donation): no shipping line. */ }
+					{ false !== cart.needs_shipping && (
+						<div>
+							<dt>{ __( 'Shipping', 'vulocart' ) }</dt>
+							<dd>{ hasShipping ? ( 0 === shipping ? __( 'Free', 'vulocart' ) : formatMoney( shipping, currency ) ) : __( 'Next step', 'vulocart' ) }</dd>
+						</div>
+					) }
 					{ taxLines.map( ( line ) => (
 						<div key={ `${ line.name }-${ line.rate }` }>
 							<dt>

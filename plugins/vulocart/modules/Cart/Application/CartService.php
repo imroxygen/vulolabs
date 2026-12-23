@@ -156,6 +156,7 @@ class CartService {
         /**
          * `vulocart_cart_item_meta` - extra, already-sanitized meta for the new line. Setting `item_key` makes the
          * line distinct from other lines of the same product and price (two booking slots stay two lines).
+         * `price_label` replaces the price's own label, for an amount that is not that price (a donor's own).
          *
          * @param array<string, mixed> $extra     Meta to merge in.
          * @param Product              $product   The product being added.
@@ -209,7 +210,7 @@ class CartService {
                 $extra_meta,
                 array(
                     'price_id'       => (string) $price['id'],
-                    'price_label'    => (string) $price['label'],
+                    'price_label'    => (string) ( $extra_meta['price_label'] ?? $price['label'] ),
                     'price_type'     => (string) $price['type'],
                     'interval'       => (string) $price['interval'],
                     'interval_count' => (int) $price['interval_count'],
