@@ -232,11 +232,9 @@ class Rest extends \WP_REST_Controller {
             'item_count'         => array_sum( array_map( fn( $item ) => $item->quantity, $order->items ) ),
             'items'              => array_map( array( $this, 'format_order_item_for_response' ), $order->items ),
             'discount_total'     => max( 0, round( (float) $order->subtotal + (float) $order->shipping_cost + (float) $order->tax_amount - (float) $order->total, 2 ) ),
-            // The coupon code the order used and what it took off (Coupons module), or null.
-            'coupon'             => is_array( $order->meta ) && isset( $order->meta['coupon']['code'] ) ? array(
-                'code'     => (string) $order->meta['coupon']['code'],
-                'discount' => (float) ( $order->meta['coupon']['discount'] ?? 0 ),
-            ) : null,
+            // The coupon codes the order used and what each took off (Coupons module). `coupon` is the first, or null.
+            'coupons'            => \VuloCart\Coupons\Discounts::order_coupons( $order->meta ),
+            'coupon'             => \VuloCart\Coupons\Discounts::order_coupons( $order->meta )[0] ?? null,
             'payment_requests'   => isset( $order->meta['payment_requests'] ) && is_array( $order->meta['payment_requests'] ) ? array_values( $order->meta['payment_requests'] ) : array(),
             'tags'               => isset( $order->meta['tags'] ) && is_array( $order->meta['tags'] ) ? array_values( $order->meta['tags'] ) : array(),
             'customer'           => $this->customer_summary( $order ),

@@ -1,8 +1,10 @@
 /* global vulocartLocalizer */
+import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { InformationItemComponent } from '@zyra/components';
 import { ResourceList } from '../../components/ResourceList/ResourceList';
+import { fetchAll } from '../../components/ResourceList/ListKit';
 import { formatWpLocalDateTime } from '../../services/formatWpDate';
 
 type Coupon = {
@@ -15,6 +17,9 @@ type Coupon = {
 	times_used: number;
 	expires_at: string | null;
 	is_active: boolean;
+	product_ids: number[];
+	categories: string[];
+	individual_use: boolean;
 };
 
 const client = axios.create( {
@@ -36,6 +41,29 @@ function statusOf( row: Coupon ): string {
 
 /** Marketing → Coupons: discount codes a shopper enters at checkout (the Coupons module). */
 export function CouponsPage() {
+	const [ products, setProducts ] = useState< { id: number; title: string }[] >( [] );
+	const [ categories, setCategories ] = useState< { slug: string; name: string }[] >( [] );
+
+	// Every page, for the "Only these products" picker.
+	useEffect( () => {
+		fetchAll< { id: number; title: string } >( client, '/products', { orderby: 'title' } )
+			.then( setProducts )
+			.catch( () => setProducts( [] ) );
+		fetchAll< { slug: string; name: string } >( client, '/categories' )
+			.then( setCategories )
+			.catch( () => setCategories( [] ) );
+	}, [] );
+	const productOptions = products.map( ( product ) => ( { label: product.title, value: String( product.id ) } ) );
+	const categoryOptions = categories.map( ( category ) => ( { label: category.name, value: category.slug } ) );
+	const limitText = ( row: Coupon ) => {
+		const names = [
+			...row.product_ids.map( ( id ) => products.find( ( product ) => product.id === id )?.title || `#${ id }` ),
+			...row.categories.map( ( slug ) => categories.find( ( category ) => category.slug === slug )?.name || slug ),
+		];
+
+		return names.length ? names.join( ', ' ) : __( 'Every product', 'vulocart' );
+	};
+
 	return (
 		<ResourceList< Coupon >
 			client={ client }
@@ -74,6 +102,10 @@ export function CouponsPage() {
 					label: __( 'Discount', 'vulocart' ),
 					render: ( row ) => ( 'percentage' === row.amount_type ? `${ row.amount }%` : String( row.amount ) ),
 				},
+				applies: {
+					label: __( 'Applies to', 'vulocart' ),
+					render: ( row ) => limitText( row ),
+				},
 				minimum: {
 					label: __( 'Minimum order', 'vulocart' ),
 					render: ( row ) => ( null !== row.min_subtotal ? String( row.min_subtotal ) : '—' ),
@@ -95,12 +127,29 @@ export function CouponsPage() {
 					],
 				},
 				{ key: 'amount', label: __( 'Amount', 'vulocart' ), type: 'number', required: true, hint: __( 'A percentage (up to 100) or an amount in your store currency. It comes off the products, not shipping or tax.', 'vulocart' ) },
+				{
+					key: 'product_ids',
+					label: __( 'Only these products (optional)', 'vulocart' ),
+					type: 'multiselect',
+					options: productOptions,
+					placeholder: __( 'Every product', 'vulocart' ),
+					hint: __( 'The discount comes off these products only. A variable product includes all its variants.', 'vulocart' ),
+				},
+				{
+					key: 'categories',
+					label: __( 'Only these categories (optional)', 'vulocart' ),
+					type: 'multiselect',
+					options: categoryOptions,
+					placeholder: __( 'Every category', 'vulocart' ),
+					hint: __( 'Also covers their subcategories. With products and categories both set, either one qualifies.', 'vulocart' ),
+				},
 				{ key: 'min_subtotal', label: __( 'Minimum order (optional)', 'vulocart' ), type: 'number', hint: __( 'The code only works when the products in the cart add up to at least this much.', 'vulocart' ) },
 				{ key: 'usage_limit', label: __( 'Usage limit (optional)', 'vulocart' ), type: 'number', hint: __( 'How many orders in total can use it.', 'vulocart' ) },
 				{ key: 'expires_at', label: __( 'Expires (optional)', 'vulocart' ), type: 'datetime' },
+				{ key: 'individual_use', label: __( 'Cannot be combined with other codes', 'vulocart' ), type: 'toggle', hint: __( 'An order can use up to 5 codes. Turn this on for a code that must be used alone.', 'vulocart' ) },
 				{ key: 'is_active', label: __( 'Active', 'vulocart' ), type: 'toggle' },
 			] }
-			emptyForm={ { code: '', amount_type: 'percentage', amount: '', min_subtotal: '', usage_limit: '', expires_at: '', is_active: true } }
+			emptyForm={ { code: '', amount_type: 'percentage', amount: '', product_ids: [], categories: [], min_subtotal: '', usage_limit: '', expires_at: '', individual_use: false, is_active: true } }
 			toForm={ ( row ) => ( {
 				code: row.code,
 				amount_type: row.amount_type,
@@ -108,6 +157,9 @@ export function CouponsPage() {
 				min_subtotal: null !== row.min_subtotal ? String( row.min_subtotal ) : '',
 				usage_limit: null !== row.usage_limit ? String( row.usage_limit ) : '',
 				expires_at: row.expires_at || '',
+				product_ids: row.product_ids.map( String ),
+				categories: row.categories,
+				individual_use: row.individual_use,
 				is_active: row.is_active,
 			} ) }
 			toPayload={ ( form ) => ( {
@@ -117,6 +169,9 @@ export function CouponsPage() {
 				min_subtotal: form.min_subtotal ? Number( form.min_subtotal ) : null,
 				usage_limit: form.usage_limit ? Number( form.usage_limit ) : null,
 				expires_at: form.expires_at || null,
+				product_ids: ( form.product_ids as string[] ).map( Number ),
+				categories: form.categories as string[],
+				individual_use: form.individual_use,
 				is_active: form.is_active,
 			} ) }
 		/>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import type { AxiosInstance } from 'axios';
 import { CardComponent, ContainerComponent, FormGroupComponent, FormGroupWrapperComponent, ModuleGuardComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput, MultiCheckboxInput, SelectInput, TextAreaInput, TextInput } from '@zyra/inputs';
@@ -9,14 +9,17 @@ import { TableCard } from '../TableCard/TableCard';
 import './resource-list.scss';
 import { ConfirmPopup, downloadCsv, fetchAll, headerButtons, notify, useClientTable, useHeaderNode } from './ListKit';
 
-export type FormValue = string | boolean | Array< Record< string, string > >;
+export type FormValue = string | boolean | string[] | Array< Record< string, string > >;
 export type Form = Record< string, FormValue >;
 
 export interface FieldDef {
 	key: string;
 	label: string;
-	type: 'text' | 'number' | 'email' | 'textarea' | 'select' | 'toggle' | 'datetime';
-	options?: { label: string; value: string }[];
+	type: 'text' | 'number' | 'email' | 'textarea' | 'select' | 'multiselect' | 'toggle' | 'datetime';
+	/** Choices of a select; a function when they depend on the form (regions of the chosen countries). */
+	options?: { label: string; value: string }[] | ( ( form: Form ) => { label: string; value: string }[] );
+	/** A multiselect that also takes typed values (codes not in the list). */
+	creatable?: boolean;
 	hint?: string;
 	placeholder?: string;
 	/** Hide the field for some form states, e.g. an initial balance that can't change after creation. */
@@ -317,12 +320,27 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 			);
 		}
 
+		const options = 'function' === typeof field.options ? field.options( form ) : field.options ?? [];
+
+		if ( 'multiselect' === field.type ) {
+			return (
+				<SelectInput
+					type={ field.creatable ? 'creatable-multi' : 'multi-select' }
+					name={ field.key }
+					options={ options }
+					placeholder={ field.placeholder }
+					value={ Array.isArray( value ) ? ( value as string[] ) : [] }
+					onChange={ ( next ) => setValue( field.key, Array.isArray( next ) ? next : [ next ].filter( Boolean ) ) }
+				/>
+			);
+		}
+
 		if ( 'select' === field.type ) {
 			return (
 				<SelectInput
 					type="single-select"
 					name={ field.key }
-					options={ field.options ?? [] }
+					options={ options }
 					value={ String( value ?? '' ) }
 					onChange={ ( next ) => setValue( field.key, next as string ) }
 				/>
@@ -365,7 +383,12 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 
 	const isRequired = ( field: FieldDef ) => 'toggle' !== field.type && ( field.required || field.key === fields[ 0 ].key );
 	const missingFields = () =>
-		fields.filter( ( field ) => isRequired( field ) && ! field.hidden?.( form, null !== editingId ) && '' === String( form[ field.key ] ?? '' ).trim() );
+		fields.filter( ( field ) => {
+			const value = form[ field.key ];
+			const empty = Array.isArray( value ) ? 0 === value.length : '' === String( value ?? '' ).trim();
+
+			return isRequired( field ) && ! field.hidden?.( form, null !== editingId ) && empty;
+		} );
 
 	return (
 		<ContainerComponent general>
@@ -414,7 +437,9 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 									downloadCsv( csvColumns, rows.filter( ( row ) => ids.includes( row.id ) ), csvName ),
 						  }
 						: {} ) }
-					emptyMessage={ `${ __( 'No', 'vulocart' ) } ${ plural.toLowerCase() } ${ __( 'match your search.', 'vulocart' ) }` }
+					// TableCard words the search and filter cases itself ("No coupons match …").
+					emptyMessage={ sprintf( /* translators: %s: what the list holds, plural, e.g. "coupons". */ __( 'No %s yet', 'vulocart' ), plural.toLowerCase() ) }
+					noun={ plural.toLowerCase() }
 				/>
 			) }
 

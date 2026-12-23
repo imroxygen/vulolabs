@@ -431,6 +431,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 					downloadCSV( csvHeaders, items.filter( ( item ) => ids.includes( item.id ) ) as unknown as Record< string, unknown >[], `vulocart-inventory-selected-${ today() }.csv` )
 				}
 				emptyMessage={ __( 'No stock-tracked products yet.', 'vulocart' ) }
+				noun={ __( 'products', 'vulocart' ) }
 			/>
 		</>
 	);

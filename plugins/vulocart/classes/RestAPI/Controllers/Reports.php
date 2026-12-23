@@ -433,7 +433,8 @@ class Reports extends \WP_REST_Controller {
 
     /**
      * Which coupon codes were used: orders and the discount given per code, the biggest first. Read from each
-     * order's `meta.coupon` (Coupons module).
+     * order's `meta.coupons` (Coupons module; `meta.coupon` on orders placed before 1.1). An order that used two codes counts
+     * once for each.
      *
      * @param \DateTimeImmutable $from First day.
      * @param \DateTimeImmutable $to   Last day.
@@ -453,7 +454,7 @@ class Reports extends \WP_REST_Controller {
                 "SELECT o.meta FROM `{$orders}` o WHERE {$where} AND o.meta LIKE %s",
                 $start,
                 $end,
-                '%' . $wpdb->esc_like( '"coupon"' ) . '%'
+                '%' . $wpdb->esc_like( '"coupon' ) . '%'
             )
         );
         // phpcs:enable
@@ -461,22 +462,18 @@ class Reports extends \WP_REST_Controller {
         $codes = array();
 
         foreach ( $metas as $raw ) {
-            $meta = json_decode( (string) $raw, true );
+            foreach ( \VuloCart\Coupons\Discounts::order_coupons( json_decode( (string) $raw, true ) ) as $used ) {
+                $code = $used['code'];
 
-            if ( ! is_array( $meta ) || empty( $meta['coupon']['code'] ) ) {
-                continue;
+                $codes[ $code ] = $codes[ $code ] ?? array(
+                    'code'     => $code,
+                    'orders'   => 0,
+                    'discount' => 0.0,
+                );
+
+                ++$codes[ $code ]['orders'];
+                $codes[ $code ]['discount'] += $used['discount'];
             }
-
-            $code = (string) $meta['coupon']['code'];
-
-            $codes[ $code ] = $codes[ $code ] ?? array(
-                'code'     => $code,
-                'orders'   => 0,
-                'discount' => 0.0,
-            );
-
-            ++$codes[ $code ]['orders'];
-            $codes[ $code ]['discount'] += (float) ( $meta['coupon']['discount'] ?? 0 );
         }
 
         $codes = array_values( $codes );

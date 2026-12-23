@@ -471,6 +471,17 @@ export function OrdersList( { filter }: OrdersListProps ) {
 						handleBulkAction( action, selectedIds )
 					}
 					onSelectCsvDownloadApply={ downloadSelectedCSV }
+					noun={ __( 'orders', 'vulocart' ) }
+					emptyState={
+						0 === categoryCounts.find( ( count ) => 'all' === count.value )?.count
+							? {
+									icon: 'order',
+									title: __( 'No orders yet', 'vulocart' ),
+									description: __( 'Orders show up here the moment a buyer checks out. You can also add one by hand, e.g. for a phone order.', 'vulocart' ),
+									actions: [ { label: __( 'Add order', 'vulocart' ), icon: 'plus', href: 'admin.php?page=orders&action=add', primary: true } ],
+							  }
+							: undefined
+					}
 				/>
 			</ColumnComponent>
 

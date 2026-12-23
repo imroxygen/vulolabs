@@ -70,7 +70,7 @@ class Test_Checkout_Totals extends TestCase {
 		$this->assertSame( (float) $summary['total'], (float) $order->total );
 		$this->assertSame( (float) $summary['tax_amount'], (float) $order->tax_amount );
 		$this->assertSame( (float) $summary['shipping_cost'], (float) $order->shipping_cost );
-		$this->assertSame( 11.77, (float) $order->meta['coupon']['discount'] );
+		$this->assertSame( 11.77, (float) $order->meta['coupons'][0]['discount'] );
 	}
 
 	/**

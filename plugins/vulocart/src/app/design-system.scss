@@ -20,10 +20,12 @@
 	--vc-radius: 0.5rem;
 	--vc-radius-card: 14px;
 
-	// The dashboard's lavender band, as a soft wash behind every screen's header that fades into the page.
+	// The dashboard's lavender band behind every screen's header: the same lavender and the same rings in the top
+	// right corner (Dashboard.tsx draws them as an SVG), fading into the page below the header.
 	background:
-		radial-gradient(48rem 14rem at 90% -6rem, rgba(80, 7, 170, 0.06), transparent 70%) no-repeat,
-		linear-gradient(180deg, #f5f2fe 0, rgba(245, 242, 254, 0) 18rem) no-repeat;
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='620' viewBox='0 0 620 620'%3E%3Ccircle cx='310' cy='310' r='110' fill='%23e9e1fe'/%3E%3Cg fill='none' stroke='%23e1d6fd' stroke-width='1.5'%3E%3Ccircle cx='310' cy='310' r='110'/%3E%3Ccircle cx='310' cy='310' r='170'/%3E%3Ccircle cx='310' cy='310' r='230'/%3E%3Ccircle cx='310' cy='310' r='290'/%3E%3C/g%3E%3C/svg%3E")
+			right -7.5rem top -12.5rem / 38.75rem 38.75rem no-repeat,
+		linear-gradient(180deg, #f0ebfe 0, #f2eefd 9rem, rgba(246, 246, 249, 0) 22rem) no-repeat;
 
 	// ---- Page header: a large bold title and one quiet line under it. No icon and no divider: the toolbar or
 	// tabs right below it are the next thing on the page. ----

@@ -436,6 +436,9 @@ export function TableCard( {
 		};
 	} else if ( emptyState ) {
 		emptyPanel = emptyState;
+	} else if ( emptyMessage ) {
+		// A list that only names its empty state still gets the panel, not zyra's grey "i" guard.
+		emptyPanel = { icon: 'folder-open', title: emptyMessage };
 	}
 
 	// zyra hides its filter row on an empty table; here the row stays while a search or filter is on, so a filter

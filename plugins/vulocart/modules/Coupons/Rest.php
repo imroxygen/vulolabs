@@ -13,8 +13,9 @@ defined( 'ABSPATH' ) || exit;
  * Coupon routes.
  *
  * - `GET|POST /coupons`, `PATCH|DELETE /coupons/{id}`: the admin list (`manage_options`).
- * - `POST /coupons/apply` and `POST /coupons/remove`: the checkout's coupon field. Public, because a guest has no
- *   WordPress session; they only act on the cart whose token is sent, and only change which code that cart uses.
+ * - `GET /coupons/applied`, `POST /coupons/apply` and `POST /coupons/remove`: the checkout's coupon field. Public,
+ *   because a guest has no WordPress session; they only act on the cart whose token is sent, and only change which
+ *   codes that cart uses. Each answers with the codes applied and what each takes off.
  *
  * @class       Rest class
  * @version     1.0.0
@@ -106,6 +107,16 @@ class Rest extends \WP_REST_Controller {
 
         register_rest_route(
             $namespace,
+            '/coupons/applied',
+            array(
+                'methods'             => \WP_REST_Server::READABLE,
+                'callback'            => array( $this, 'applied' ),
+                'permission_callback' => '__return_true',
+            )
+        );
+
+        register_rest_route(
+            $namespace,
             '/coupons/apply',
             array(
                 'methods'             => \WP_REST_Server::CREATABLE,
@@ -151,6 +162,9 @@ class Rest extends \WP_REST_Controller {
             'times_used'   => (int) $row['times_used'],
             'expires_at'   => $row['expires_at'],
             'is_active'    => (bool) $row['is_active'],
+            'product_ids'  => array_map( 'intval', CouponRepository::list_field( $row['product_ids'] ?? null ) ),
+            'categories'   => array_map( 'strval', CouponRepository::list_field( $row['categories'] ?? null ) ),
+            'individual_use' => ! empty( $row['individual_use'] ),
             'created_at'   => $row['created_at'],
             'updated_at'   => $row['updated_at'],
         );
@@ -215,6 +229,21 @@ class Rest extends \WP_REST_Controller {
 
         if ( array_key_exists( 'is_active', $params ) ) {
             $data['is_active'] = rest_sanitize_boolean( $params['is_active'] ) ? 1 : 0;
+        }
+
+        if ( array_key_exists( 'individual_use', $params ) ) {
+            $data['individual_use'] = rest_sanitize_boolean( $params['individual_use'] ) ? 1 : 0;
+        }
+
+        // Empty means no limit, stored as NULL.
+        if ( array_key_exists( 'product_ids', $params ) ) {
+            $ids                 = array_values( array_unique( array_filter( array_map( 'absint', (array) $params['product_ids'] ) ) ) );
+            $data['product_ids'] = $ids ? wp_json_encode( array_slice( $ids, 0, 500 ) ) : null;
+        }
+
+        if ( array_key_exists( 'categories', $params ) ) {
+            $slugs              = array_values( array_unique( array_filter( array_map( 'sanitize_key', array_map( 'strval', (array) $params['categories'] ) ) ) ) );
+            $data['categories'] = $slugs ? wp_json_encode( array_slice( $slugs, 0, 200 ) ) : null;
         }
 
         $type   = $data['amount_type'] ?? null;
@@ -347,9 +376,46 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * `POST /coupons/apply`: checks a code against the cart and, when it can be used, applies it to the checkout.
-     * Replaces any code applied before (one code per order). To stop codes being guessed, one address may try
-     * MAX_FAILED_ATTEMPTS codes that don't work in 15 minutes; after that every try is refused with a 429.
+     * The codes applied to a cart and what each takes off.
+     *
+     * @param \VuloCart\Cart\Domain\Cart $cart Cart.
+     * @return array{codes: array<int, array{code: string, discount: float}>, discount: float}
+     */
+    private function applied_response( $cart ): array {
+        $result = $this->discounts->calculate( $cart->token, $this->discounts->cart_lines( $cart ), $cart->currency );
+        $codes  = array();
+
+        foreach ( $result['coupons'] as $entry ) {
+            $codes[] = array(
+                'code'     => (string) $entry['coupon']['code'],
+                'discount' => (float) $entry['discount'],
+            );
+        }
+
+        return array(
+            'codes'    => $codes,
+            'discount' => (float) $result['total'],
+        );
+    }
+
+    /**
+     * `GET /coupons/applied`: the codes applied to the cart's checkout and what each takes off. A code that stopped
+     * being valid is left out.
+     *
+     * @param \WP_REST_Request $request Request with the cart token.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    public function applied( $request ) {
+        $cart = $this->cart( $request );
+
+        return is_wp_error( $cart ) ? $cart : rest_ensure_response( $this->applied_response( $cart ) );
+    }
+
+    /**
+     * `POST /coupons/apply`: checks a code against the cart and, when it can be used, adds it to the codes applied to
+     * the checkout (up to Discounts::MAX_CODES; a code marked individual use cannot be combined with another). To stop
+     * codes being guessed, one address may try MAX_FAILED_ATTEMPTS codes that don't work in 15 minutes; after that
+     * every try is refused with a 429.
      *
      * @param \WP_REST_Request $request Request with `code` and the cart token.
      * @return \WP_REST_Response|\WP_Error
@@ -375,9 +441,9 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_coupon_throttled', esc_html__( 'Too many codes were tried. Please wait a few minutes and try again.', 'vulocart' ), array( 'status' => 429 ) );
         }
 
-        $subtotal = (float) VuloCart()->cart_service->get_totals( $cart )['subtotal'];
-        $coupon   = $this->coupons->find_by_code( $code );
-        $problem  = $coupon ? $this->coupons->problem( $coupon, $subtotal ) : __( 'This coupon code is not valid.', 'vulocart' );
+        $lines   = $this->discounts->cart_lines( $cart );
+        $coupon  = $this->coupons->find_by_code( $code );
+        $problem = $coupon ? $this->discounts->problem_for_lines( $coupon, $lines ) : __( 'This coupon code is not valid.', 'vulocart' );
 
         if ( null !== $problem ) {
             set_transient( $limit, $failures + 1, 15 * MINUTE_IN_SECONDS );
@@ -385,21 +451,64 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_invalid_coupon', esc_html( $problem ), array( 'status' => 400 ) );
         }
 
+        // A real code that cannot join the ones applied is not a guess: these do not count towards the limit.
+        $current = $this->applied_response( $cart )['codes'];
+        $codes   = array_column( $current, 'code' );
+
+        if ( in_array( $coupon['code'], $codes, true ) ) {
+            return new \WP_Error( 'vulocart_coupon_already_applied', esc_html__( 'This coupon code is already applied.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        if ( count( $codes ) >= Discounts::MAX_CODES ) {
+            return new \WP_Error(
+                'vulocart_too_many_coupons',
+                /* translators: %d: how many codes one order can use. */
+                esc_html( sprintf( _n( 'An order can use %d coupon code.', 'An order can use up to %d coupon codes.', Discounts::MAX_CODES, 'vulocart' ), Discounts::MAX_CODES ) ),
+                array( 'status' => 400 )
+            );
+        }
+
+        if ( $codes && ( ! empty( $coupon['individual_use'] ) || $this->any_individual_use( $codes ) ) ) {
+            return new \WP_Error( 'vulocart_coupon_not_combinable', esc_html__( 'This coupon code cannot be combined with the code already applied.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
         VuloCart()->checkout_service->start_session( $cart->token, 'multi_step' );
-        VuloCart()->checkout_service->update_progress( $cart->token, array( 'meta' => array( Discounts::SESSION_KEY => $coupon['code'] ) ) );
+        $this->discounts->save_codes( $cart->token, array_merge( $codes, array( (string) $coupon['code'] ) ) );
+
+        $response = $this->applied_response( $cart );
+        $added    = wp_list_filter( $response['codes'], array( 'code' => (string) $coupon['code'] ) );
 
         return rest_ensure_response(
-            array(
-                'code'     => (string) $coupon['code'],
-                'discount' => CouponRepository::discount( $coupon, $subtotal ),
+            $response + array(
+                'code' => (string) $coupon['code'],
+                // What the new code takes off on top of the others.
+                'code_discount' => $added ? (float) reset( $added )['discount'] : 0.0,
             )
         );
     }
 
     /**
-     * `POST /coupons/remove`: takes the applied code off the checkout.
+     * Whether any of these codes is marked individual use.
      *
-     * @param \WP_REST_Request $request Request with the cart token.
+     * @param string[] $codes Codes.
+     * @return bool
+     */
+    private function any_individual_use( array $codes ): bool {
+        foreach ( $codes as $code ) {
+            $row = $this->coupons->find_by_code( $code );
+
+            if ( $row && ! empty( $row['individual_use'] ) ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * `POST /coupons/remove`: takes one code (`code`) or every code off the checkout.
+     *
+     * @param \WP_REST_Request $request Request with the cart token and optionally `code`.
      * @return \WP_REST_Response|\WP_Error
      */
     public function remove( $request ) {
@@ -409,8 +518,11 @@ class Rest extends \WP_REST_Controller {
             return $cart;
         }
 
-        VuloCart()->checkout_service->update_progress( $cart->token, array( 'meta' => array( Discounts::SESSION_KEY => null ) ) );
+        $code  = CouponRepository::normalize( sanitize_text_field( (string) $request->get_param( 'code' ) ) );
+        $codes = '' === $code ? array() : array_values( array_diff( $this->discounts->applied_codes( $cart->token ), array( $code ) ) );
 
-        return rest_ensure_response( array( 'removed' => true ) );
+        $this->discounts->save_codes( $cart->token, $codes );
+
+        return rest_ensure_response( array( 'removed' => true ) + $this->applied_response( $cart ) );
     }
 }

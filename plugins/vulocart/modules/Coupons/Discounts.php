@@ -118,9 +118,9 @@ class Discounts {
     }
 
     /**
-     * A cart's lines as the discount sees them: product and price × quantity.
+     * A cart's (or an order's) lines as the discount sees them: product and price × quantity.
      *
-     * @param object $cart Cart with `items` and `currency`.
+     * @param object $cart Cart or order, with `items` and `currency`.
      * @return array<int, array{product_id: int, amount: float}>
      */
     public function cart_lines( $cart ): array {
@@ -394,7 +394,8 @@ class Discounts {
             return;
         }
 
-        $result = $this->for_cart( (string) $order->cart_token );
+        // The cart is emptied once the order is placed; the order's lines are the same products at the same prices.
+        $result = $this->calculate( (string) $order->cart_token, $this->cart_lines( $order ), $order->currency );
 
         if ( ! $result['coupons'] ) {
             return;

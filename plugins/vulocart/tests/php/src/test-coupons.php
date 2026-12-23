@@ -156,8 +156,8 @@ class Test_Coupons extends TestCase {
 		$this->assertSame( 60.0, (float) $order->subtotal );
 
 		$stored = VuloCart()->order_service->get_order( $order->id );
-		$this->assertSame( 'TEN', $stored->meta['coupon']['code'] );
-		$this->assertSame( 6.0, (float) $stored->meta['coupon']['discount'] );
+		$this->assertSame( 'TEN', $stored->meta['coupons'][0]['code'] );
+		$this->assertSame( 6.0, (float) $stored->meta['coupons'][0]['discount'] );
 		$this->assertSame( 1, (int) $this->stored_coupon( (int) $coupon['id'] )['times_used'] );
 	}
 
