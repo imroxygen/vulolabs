@@ -341,6 +341,7 @@ class Rest extends \WP_REST_Controller {
 
         $response             = $this->prepare_order_for_response( $order );
         $response['sections'] = \VuloCart\Notifications\OrderSections::for_order( $order, 'tracking' );
+        $response['payment']  = isset( VuloCart()->order_payments ) ? VuloCart()->order_payments->offer( $order ) : null;
 
         return rest_ensure_response( $response );
     }

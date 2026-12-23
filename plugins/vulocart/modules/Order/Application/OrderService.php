@@ -686,10 +686,11 @@ class OrderService {
      * @param string|null                              $customer_email Buyer's email, if given.
      * @param string|null                              $customer_name  Buyer's display name, if given.
      * @param string|null                              $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
+     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total.
      * @return Order
      * @throws \InvalidArgumentException If $items is empty or references no valid product.
      */
-    public function create_manual_order( array $items, $customer_email = null, $customer_name = null, $payment_method = null ) {
+    public function create_manual_order( array $items, $customer_email = null, $customer_name = null, $payment_method = null, array $details = array() ) {
         if ( empty( $items ) ) {
             throw new \InvalidArgumentException( 'At least one item is required.' );
         }
@@ -725,6 +726,9 @@ class OrderService {
             throw new \InvalidArgumentException( 'None of the given items reference a valid product.' );
         }
 
+        $shipping_cost = (float) ( $details['shipping_cost'] ?? 0 );
+        $tax_amount    = (float) ( $details['tax_amount'] ?? 0 );
+
         $order = new Order(
             null,
             null,
@@ -733,22 +737,22 @@ class OrderService {
             $customer_email,
             $customer_name,
             PaymentStatus::PENDING,
-            FulfillmentStatus::DRAFT,
+            $details['fulfillment_status'] ?? FulfillmentStatus::DRAFT,
             $currency,
             $subtotal,
-            $subtotal,
+            $details ? \VuloCart\Currency::round( $subtotal + $shipping_cost + $tax_amount, $currency ) : $subtotal,
             null,
             array(),
             array(),
             null,
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            0.0,
-            0.0,
+            $details['customer_phone'] ?? null,
+            $details['customer_user_id'] ?? null,
+            $details['billing_address'] ?? null,
+            $details['shipping_address'] ?? null,
+            $details['shipping_method'] ?? null,
+            $shipping_cost,
+            $tax_amount,
             $payment_method
         );
 

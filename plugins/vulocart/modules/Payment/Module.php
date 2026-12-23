@@ -34,6 +34,7 @@ class Module {
         $service  = new Application\PaymentService( $registry, $ledger );
 
         VuloCart()->payment_service = $service;
+        VuloCart()->order_payments  = new Application\OrderPayments( $service, $ledger );
 
         new Application\AbandonedPayments( $service, $ledger );
 

@@ -268,8 +268,8 @@ class OrderEmails {
     }
 
     /**
-     * Emails the customer a request to pay what is still owed on an order: what they bought, the amount due and,
-     * when bank transfer is switched on, the transfer instructions. Static so the admin REST route can call it
+     * Emails the customer a request to pay what is still owed on an order: what they bought, the amount due, a link
+     * to pay it online and, when bank transfer is switched on, the transfer instructions. Static so the admin REST route can call it
      * without a second instance of this class (the constructor registers the order listeners).
      *
      * @param object $order Order\Domain\Order.
@@ -296,6 +296,13 @@ class OrderEmails {
             $order->order_number,
             number_format_i18n( (float) $order->total, 2 ) . ' ' . $order->currency
         ) . implode( "\n", $lines ) . "\n\n";
+
+        $link = isset( VuloCart()->order_payments ) ? VuloCart()->order_payments->link( $order ) : '';
+
+        if ( '' !== $link ) {
+            /* translators: %s: link to the page where the order can be paid. */
+            $body .= sprintf( __( 'Pay online: %s', 'vulocart' ), $link ) . "\n\n";
+        }
 
         if ( ! empty( $settings['enable_bank_transfer'] ) && ! empty( $settings['bank_transfer_instructions'] ) ) {
             $body .= __( 'How to pay (bank transfer):', 'vulocart' ) . "\n" . $settings['bank_transfer_instructions'] . "\n\n";

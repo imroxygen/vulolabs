@@ -153,6 +153,13 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_missing_cart_token', __( 'A cart_token (or X-Cart-Token header) is required.', 'vulocart' ), array( 'status' => 400 ) );
         }
 
+        // An order that already exists, paid from the account page.
+        if ( VuloCart()->order_payments->is_pay_token( $cart_token ) ) {
+            $payment_data = $request->get_param( 'payment_data' );
+
+            return rest_ensure_response( VuloCart()->order_payments->pay( $cart_token, $gateway_id, is_array( $payment_data ) ? $payment_data : array() ) );
+        }
+
         $cart = VuloCart()->cart_service->find_cart( $cart_token );
 
         if ( ! $cart || empty( $cart->items ) ) {
@@ -328,6 +335,13 @@ class Rest extends \WP_REST_Controller {
         $order    = $order_id ? VuloCart()->order_service->get_order( $order_id ) : null;
 
         if ( ! $order_id && 'paid' === $status ) {
+            // Made for an order that already exists.
+            $settled = VuloCart()->order_payments->settle( (string) $result->gateway_transaction_id );
+
+            if ( null !== $settled ) {
+                return $settled;
+            }
+
             VuloCart()->payment_service->return_late_payment( (string) $result->gateway_transaction_id );
         }
 

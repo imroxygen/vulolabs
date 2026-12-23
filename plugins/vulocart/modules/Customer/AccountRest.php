@@ -19,10 +19,11 @@ defined( 'ABSPATH' ) || exit;
  * - `GET /customer/me/account/{tab}`: a module tab's content as sections (`{ id, title, items: [ { label, value?,
  *   url? } ] }`, the same shape as an order's sections), from filter `vulocart_account_tab_{tab}`. A module that
  *   needs a richer screen registers a renderer for its tab id in the browser instead
- *   (`window.vulocartAccount.registerTab()`).
+ *   (`window.vulocartAccountTabs`, see src/blocks/account/Account.tsx).
  * - `GET /customer/me/orders`: the customer's orders, newest first: placed while signed in, or as a guest with the
  *   account's email.
- * - `GET /customer/me/orders/{order_number}`: one of those orders, with its sections (downloads, codes, bookings).
+ * - `GET /customer/me/orders/{order_number}`: one of those orders, with its sections (downloads, codes, bookings) and,
+ *   while it is unpaid, `payment`: how to pay it (Payment\Application\OrderPayments::offer()).
  *
  * A guest has no account; the account block shows them one order from the link in their order email (order number
  * and access token, through `GET /orders/track`).
@@ -295,6 +296,7 @@ class AccountRest extends \WP_REST_Controller {
             $out['billing_address']  = $order->billing_address;
             $out['shipping_address'] = $order->shipping_address;
             $out['sections']         = OrderSections::for_order( $order, 'account' );
+            $out['payment']          = isset( VuloCart()->order_payments ) ? VuloCart()->order_payments->offer( $order ) : null;
         }
 
         return $out;

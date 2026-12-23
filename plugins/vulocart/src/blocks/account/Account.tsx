@@ -6,6 +6,7 @@ import axios from 'axios';
 import { formatMoney } from '../shared/money';
 import { countryName, getCountries, getStates } from '../shared/geo';
 import { OrderSections, type OrderSection } from '../shared/OrderSections';
+import { PayOrder, type OrderPayment } from './PayOrder';
 import './account.scss';
 
 /**
@@ -55,6 +56,8 @@ interface AccountOrder {
 	items: OrderLine[];
 	shipping_address?: Record< string, string > | null;
 	sections?: OrderSection[];
+	/** How to pay it, while it is unpaid. */
+	payment?: OrderPayment | null;
 }
 
 interface Download {
@@ -128,9 +131,13 @@ const addressText = ( address?: Record< string, string | null | undefined > | nu
 				.join( ', ' )
 		: '';
 
-/** One order in full: lines, totals, what came with it (downloads, codes, bookings) and where it ships. */
-function OrderDetail( { order, onBack }: { order: AccountOrder; onBack?: () => void } ) {
+/**
+ * One order in full: lines, totals, how to pay it while it is unpaid, what came with it (downloads, codes, bookings) and
+ * where it ships.
+ */
+function OrderDetail( { order, onBack, onPaid }: { order: AccountOrder; onBack?: () => void; onPaid: () => void } ) {
 	const shipTo = addressText( order.shipping_address );
+	const [ paid, setPaid ] = useState( false );
 
 	return (
 		<div className="vulocart-account-order">
@@ -186,6 +193,20 @@ function OrderDetail( { order, onBack }: { order: AccountOrder; onBack?: () => v
 					<dd>{ formatMoney( order.total, order.currency ) }</dd>
 				</div>
 			</dl>
+			{ paid && (
+				<p className="vulocart-account-paid" role="status">
+					{ __( 'Thank you. We have received your payment.', 'vulocart' ) }
+				</p>
+			) }
+			{ ! paid && order.payment && (
+				<PayOrder
+					payment={ order.payment }
+					onPaid={ () => {
+						setPaid( true );
+						onPaid();
+					} }
+				/>
+			) }
 			<OrderSections sections={ order.sections } />
 			{ shipTo && (
 				<p className="vulocart-account-ship-to">
@@ -204,7 +225,7 @@ function OrdersTab() {
 	const [ open, setOpen ] = useState< AccountOrder | null >( null );
 	const [ error, setError ] = useState< string | null >( null );
 
-	useEffect( () => {
+	const load = () => {
 		setOrders( null );
 		client
 			.get< AccountOrder[] >( '/customer/me/orders', { params: { page, per_page: 10 } } )
@@ -213,6 +234,11 @@ function OrdersTab() {
 				setPages( Number( response.headers[ 'x-wp-totalpages' ] ) || 1 );
 			} )
 			.catch( () => setError( __( 'Your orders could not be loaded.', 'vulocart' ) ) );
+	};
+
+	useEffect( () => {
+		load();
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- `load` only depends on the page.
 	}, [ page ] );
 
 	const openOrder = ( number: string ) => {
@@ -223,7 +249,16 @@ function OrdersTab() {
 	};
 
 	if ( open ) {
-		return <OrderDetail order={ open } onBack={ () => setOpen( null ) } />;
+		return (
+			<OrderDetail
+				order={ open }
+				onBack={ () => {
+					setOpen( null );
+					load();
+				} }
+				onPaid={ () => openOrder( open.order_number ) }
+			/>
+		);
 	}
 
 	if ( error ) {
@@ -607,9 +642,10 @@ function GuestAccount( { linked }: { linked: { number: string; token: string } |
 	const [ number, setNumber ] = useState( '' );
 	const [ token, setToken ] = useState( '' );
 	const loginUrl = vulocartFrontendData.currentUser?.loginUrl;
+	const credentials = linked ?? { number: number.trim(), token: token.trim() };
 
 	if ( order ) {
-		return <OrderDetail order={ order } />;
+		return <OrderDetail order={ order } onPaid={ () => lookUp( credentials.number, credentials.token ) } />;
 	}
 
 	return (

@@ -363,3 +363,46 @@
 		gap: 0.25rem 0.75rem;
 	}
 }
+
+// Paying an unpaid order. The payment forms are the checkout's, so they get the checkout's own variables here.
+.vulocart-account-pay {
+	--vc-line-strong: color-mix(in srgb, currentColor 32%, transparent);
+	--vc-radius-input: 0.5rem;
+	--vc-danger: #dc2626;
+
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem;
+	border: 1px solid var(--vc-line);
+	border-radius: 0.75rem;
+
+	h4,
+	p {
+		margin: 0;
+	}
+
+	.vulocart-stripe-card {
+		margin-bottom: 0.75rem;
+	}
+}
+
+.vulocart-account-pay-methods {
+	display: grid;
+	gap: 0.5rem;
+
+	label {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+}
+
+.vulocart-account-pay-bank p {
+	margin-top: 0.25rem;
+	white-space: pre-line;
+}
+
+.vulocart-account-paid {
+	margin: 0;
+	font-weight: 600;
+}
