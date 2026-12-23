@@ -178,11 +178,36 @@ class ShippingService {
     }
 
     /**
+     * Why an order cannot go out with this shipping choice, or null. An order placed without a method is only accepted
+     * when free shipping is on offer; one naming a method that is not offered for its address and weight is refused,
+     * so shipping cannot be skipped by leaving the method out or making one up.
+     *
+     * @param string|null          $method_id Chosen method id.
+     * @param array<string, mixed> $context   See context_for_cart().
+     * @return string|null Shopper-facing reason.
+     */
+    public function selection_problem( $method_id, array $context ): ?string {
+        $methods = $this->get_available_methods( $context );
+
+        if ( ! $methods ) {
+            return __( 'No shipping method is available for this address.', 'vulocart' );
+        }
+
+        foreach ( $methods as $method ) {
+            if ( $method_id ? $method['id'] === $method_id : (float) $method['cost'] <= 0.0 ) {
+                return null;
+            }
+        }
+
+        return $method_id
+            ? __( 'That shipping method is not available for this address. Choose another one.', 'vulocart' )
+            : __( 'Choose a shipping method.', 'vulocart' );
+    }
+
+    /**
      * Resolves a chosen method id to its cost - 0.0 for an unrecognized
-     * id rather than throwing, since this runs server-side at
-     * order-creation time and an order shouldn't fail to place over a
-     * stale/unknown method id (Order\Application\OrderService's own
-     * "checkout still works" graceful-degradation rule).
+     * id. Only the Review preview can meet one: the order and the payment
+     * intent check the choice with selection_problem() first.
      *
      * @param string               $method_id A `get_available_methods()` id.
      * @param array<string, mixed> $context   Optional zone/weight-based rate inputs, passed through to `get_available_methods()`.

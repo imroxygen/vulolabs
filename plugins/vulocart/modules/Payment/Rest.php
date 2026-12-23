@@ -174,14 +174,31 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_cart_item_rejected', $refusal->get_error_message(), array( 'status' => 409 ) );
         }
 
+        $billing_address  = $this->clean_address( $request->get_param( 'billing_address' ) );
+        $shipping_address = $this->clean_address( $request->get_param( 'shipping_address' ) );
+        $shipping_method  = $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null;
+
+        // Also as create_from_cart() does: never charge for a shipping choice the order would then refuse.
+        if ( isset( VuloCart()->shipping_service ) && VuloCart()->cart_service->needs_shipping( $cart ) ) {
+            $totals  = VuloCart()->cart_service->get_totals( $cart );
+            $problem = VuloCart()->shipping_service->selection_problem(
+                $shipping_method,
+                VuloCart()->shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] )
+            );
+
+            if ( null !== $problem ) {
+                return new \WP_Error( 'vulocart_shipping_method_rejected', esc_html( $problem ), array( 'status' => 409 ) );
+            }
+        }
+
         // The amount to charge is the order's total as the Review step shows it and the order will record it: shipping
         // priced for this address and weight, tax for where it goes, and any discount (`vulocart_order_total`).
         try {
             $summary = VuloCart()->order_review_service->build_summary(
                 $cart_token,
-                $this->clean_address( $request->get_param( 'billing_address' ) ),
-                $this->clean_address( $request->get_param( 'shipping_address' ) ),
-                $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null,
+                $billing_address,
+                $shipping_address,
+                $shipping_method,
                 null,
                 $customer_email
             );

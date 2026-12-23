@@ -68,6 +68,15 @@ interface OrderRepositoryInterface {
     public function count_by_fulfillment_status(): array;
 
     /**
+     * Marks an order's units as taken off stock. Atomic, and kept outside `Order`, so saving an older copy of the order
+     * can never clear it.
+     *
+     * @param int $id Order id.
+     * @return bool True for the one caller that may take the stock, false when it was already taken.
+     */
+    public function claim_stock( int $id ): bool;
+
+    /**
      * Persists a new order (without items - see insert_item()).
      *
      * @param Order $order An order with $id === null.

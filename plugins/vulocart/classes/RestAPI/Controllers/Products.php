@@ -113,8 +113,13 @@ class Products extends \WP_REST_Controller {
             'goal_amount'         => 'float',
         ),
         'gift_card'    => array(
-            'denominations' => 'text',
-            'expiry_days'   => 'int',
+            'denominations'       => 'text',
+            'expiry_days'         => 'int',
+            'allow_custom_amount' => 'bool',
+            'min_amount'          => 'float',
+            'max_amount'          => 'float',
+            'bonus_min_spend'     => 'float',
+            'bonus_amount'        => 'float',
         ),
     );
 

@@ -403,6 +403,19 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
     }
 
     /**
+     * Marks an order's units as taken off stock. Atomic, and kept outside `Order`, so saving an older copy of the order
+     * can never clear it.
+     *
+     * @param int $id Order id.
+     * @return bool True for the one caller that may take the stock, false when it was already taken.
+     */
+    public function claim_stock( int $id ): bool {
+        global $wpdb;
+
+        return 1 === (int) $wpdb->query( $wpdb->prepare( "UPDATE {$this->get_orders_table()} SET stock_taken = 1 WHERE id = %d AND stock_taken = 0", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+    }
+
+    /**
      * Persists a new line item under an order.
      *
      * @param OrderItem $item An item with $id === null.

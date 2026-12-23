@@ -88,7 +88,7 @@ class OrderReviewService {
         }
 
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
-        $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method, $shipping_service->context_for_cart( $cart, $shipping_address, (float) $totals['subtotal'] ) ) : 0.0;
+        $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method, $shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] ) ) : 0.0;
 
         $tax_service = $this->resolve_optional_service( 'tax_service' );
         $tax         = $tax_service

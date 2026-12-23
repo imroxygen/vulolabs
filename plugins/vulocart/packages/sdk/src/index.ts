@@ -17,7 +17,7 @@ import { mountEmbeddedCart } from './widgets/embedded-cart';
 import { mountEmbeddedCheckout } from './widgets/embedded-checkout';
 
 export type { SdkConfig, Cart, CartItem, AddressFields, Order, ShippingMethod } from './types';
-export { getOrCreateCartToken, createEphemeralCartToken, getCart, addItem, updateItem, removeItem } from './cart';
+export { getOrCreateCartToken, createEphemeralCartToken, getCart, addItem, updateItem, removeItem, shippingMethodsPath } from './cart';
 export { mountBuyButton, mountEmbeddedCart, mountEmbeddedCheckout };
 export { registerWidget } from './registry';
 export { getConfig, getStoreUrl, request, VuloCartSdkError } from './client';

@@ -87,7 +87,7 @@ abstract class TestCase extends \WP_UnitTestCase {
 			$data + array(
 				'type'     => 'physical',
 				'title'    => 'Test product ' . wp_rand(),
-				'status'   => 'publish',
+				'status'   => 'published',
 				'price'    => $price,
 				'currency' => 'USD',
 			)

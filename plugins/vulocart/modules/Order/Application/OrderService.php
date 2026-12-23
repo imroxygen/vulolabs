@@ -177,6 +177,7 @@ class OrderService {
      * @param string|null                $payment_intent_id A payment intent id from `POST /payment/intent`, when the chosen gateway needed one (Payment\Application\PaymentService's own docblock explains the two charge paths).
      * @return Order
      * @throws \InvalidArgumentException If the cart doesn't exist or has no items.
+     * @throws \VuloCart\Cart\Domain\CartItemRejected If a line can no longer be bought, or the shipping method is missing or not offered.
      */
     public function create_from_cart(
         $cart_token,
@@ -236,9 +237,18 @@ class OrderService {
         }
 
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
-        $shipping_cost    = ( $shipping_service && $shipping_method )
-            ? $shipping_service->calculate_cost( $shipping_method, $shipping_service->context_for_cart( $cart, $shipping_address, (float) $totals['subtotal'] ) )
-            : 0.0;
+        $shipping_cost    = 0.0;
+
+        if ( $shipping_service && $this->cart_service->needs_shipping( $cart ) ) {
+            $shipping_context = $shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] );
+            $shipping_problem = $shipping_service->selection_problem( $shipping_method, $shipping_context );
+
+            if ( null !== $shipping_problem ) {
+                throw new \VuloCart\Cart\Domain\CartItemRejected( esc_html( $shipping_problem ) );
+            }
+
+            $shipping_cost = $shipping_method ? $shipping_service->calculate_cost( $shipping_method, $shipping_context ) : 0.0;
+        }
 
         $tax_service = $this->resolve_optional_service( 'tax_service' );
         $tax         = $tax_service
@@ -399,6 +409,16 @@ class OrderService {
         }
 
         return $clean;
+    }
+
+    /**
+     * Claims the right to take an order's units off stock. True once per order, however many payment events arrive.
+     *
+     * @param int $id Order id.
+     * @return bool
+     */
+    public function claim_stock( int $id ): bool {
+        return $this->repository->claim_stock( $id );
     }
 
     /**

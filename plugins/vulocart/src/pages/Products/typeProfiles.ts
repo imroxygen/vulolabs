@@ -337,7 +337,14 @@ export const TYPE_PROFILES: TypeProfile[] = [
 				cards: { inventory: true, shipping: true, shippingPolicy: true },
 			},
 		],
-		fields: [{ key: 'expiry_days', label: __( 'Expires after (days)', 'vulocart' ), kind: 'number', hint: __( 'Leave blank to never expire.', 'vulocart' ) }],
+		fields: [
+			{ key: 'expiry_days', label: __( 'Expires after (days)', 'vulocart' ), kind: 'number', hint: __( 'Leave blank to never expire.', 'vulocart' ) },
+			{ key: 'allow_custom_amount', label: __( 'Let buyers choose the amount', 'vulocart' ), kind: 'checkbox', hint: __( 'Shown next to the prices you set.', 'vulocart' ) },
+			{ key: 'min_amount', label: __( 'Lowest amount', 'vulocart' ), kind: 'number', hint: __( 'For an amount the buyer chooses.', 'vulocart' ) },
+			{ key: 'max_amount', label: __( 'Highest amount', 'vulocart' ), kind: 'number', hint: __( 'Leave blank for no limit.', 'vulocart' ) },
+			{ key: 'bonus_amount', label: __( 'Bonus card for the buyer', 'vulocart' ), kind: 'number', hint: __( 'Value of a free extra card. Leave blank for none.', 'vulocart' ) },
+			{ key: 'bonus_min_spend', label: __( 'Bonus from', 'vulocart' ), kind: 'number', hint: __( 'Smallest card that earns the bonus.', 'vulocart' ) },
+		],
 	},
 	{
 		value: 'license',

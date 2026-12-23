@@ -8,7 +8,14 @@ import type { CheckoutSummary } from './registry';
 import { OrderSummary } from './OrderSummary';
 import { applyThemeTokens } from './themeTokens';
 import { applyStepOptions, setCheckoutOptions, type CheckoutOptions } from './options';
+import { failureMessage } from './payments/intent';
 import './checkout-engine.scss';
+
+interface ShippingMethod {
+	id: string;
+	label: string;
+	cost: number;
+}
 
 interface StepDescriptor {
 	id: string;
@@ -106,6 +113,52 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- `priceInputs` is the serialised list of everything the request reads.
 	}, [ priceInputs ] );
 
+	// The shipping methods for this cart and where it goes. The country and state decide the zone, so they are fetched
+	// again when either changes; a choice that is no longer offered moves to the first one that is. This runs here, not
+	// in the Shipping step, so a checkout that hides that step still sends a method the server accepts.
+	const shipTo = ( ( false !== data.shippingSameAsBilling ? data.billingAddress : data.shippingAddress || data.billingAddress ) || {} ) as Record< string, string | undefined >;
+	const shipCountry = shipTo.country || '';
+	const shipState = shipTo.state || '';
+	const shippable = Boolean( cart && cart.items.length > 0 && cartNeedsShipping( cart ) );
+
+	useEffect( () => {
+		if ( ! shippable || data.confirmation ) {
+			return undefined;
+		}
+
+		let stale = false;
+
+		setData( ( prev ) => ( { ...prev, shippingMethods: undefined } ) );
+
+		const timer = window.setTimeout( () => {
+			client
+				.get< ShippingMethod[] >( '/shipping/methods', {
+					params: { cart_token: cartToken, country: shipCountry || undefined, state: shipState || undefined },
+				} )
+				.then( ( response ) => response.data )
+				.catch( (): ShippingMethod[] => [] ) // The Shipping module is off: orders are priced without shipping.
+				.then( ( methods ) => {
+					if ( stale ) {
+						return;
+					}
+
+					setData( ( prev ) => ( {
+						...prev,
+						shippingMethods: methods,
+						selectedShippingMethod: methods.some( ( method ) => method.id === prev.selectedShippingMethod )
+							? prev.selectedShippingMethod
+							: methods[ 0 ]?.id,
+					} ) );
+				} );
+		}, 250 );
+
+		return () => {
+			stale = true;
+			window.clearTimeout( timer );
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- only what changes the methods on offer.
+	}, [ shippable, shipCountry, shipState, cart?.totals.subtotal, Boolean( data.confirmation ) ] );
+
 	const update = ( patch: CheckoutRunData ) => setData( ( prev ) => ( { ...prev, ...patch } ) );
 
 	const reportProgress = ( stepId: string ) => {
@@ -189,7 +242,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				// The cart link and any open cart page now show an empty cart.
 				window.dispatchEvent( new CustomEvent( 'vulocart:cart-updated', { detail: { item_count: 0, items: [] } } ) );
 			} )
-			.catch( () => setError( __( 'Could not place order. Your cart may be empty.', 'vulocart' ) ) )
+			.catch( ( failure ) => setError( failureMessage( failure, __( 'Could not place order. Your cart may be empty.', 'vulocart' ) ) ) )
 			.finally( () => setIsPlacingOrder( false ) );
 	};
 
@@ -308,7 +361,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				{ 'single_page' === mode ? interactiveSteps.map( renderStep ) : renderStep( interactiveSteps[ activeIndex ], activeIndex ) }
 			</div>
 
-				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && Boolean( data.selectedShippingMethod ) } cartToken={ cartToken } />
+				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && Boolean( data.selectedShippingMethod ) && ( Boolean( shipCountry ) || ! steps.some( ( step ) => 'address' === step.id ) ) } cartToken={ cartToken } />
 			</div>
 		</div>
 	);

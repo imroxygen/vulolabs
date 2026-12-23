@@ -342,6 +342,47 @@ class ProductService {
     }
 
     /**
+     * Takes sold units off a product's own stock, down to 0. The last unit also marks it out of stock, unless it may be
+     * bought on backorder. Does nothing when its stock is not counted (ProductStock::is_tracked()).
+     *
+     * @param int $id    Product id.
+     * @param int $units Units sold.
+     * @return bool Whether the stock changed.
+     */
+    public function reduce_stock( int $id, int $units ): bool {
+        global $wpdb;
+
+        // Stock is part of the product's JSON meta, so two orders paid at the same moment take turns here; otherwise
+        // both could read the same count.
+        $lock = $wpdb->prefix . 'vulocart_stock_' . $id;
+        $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+        try {
+            $product  = $this->repository->refresh( $id );
+            $quantity = $product && ProductStock::is_tracked( $product ) ? ( $product->meta['stock_quantity'] ?? null ) : null;
+
+            if ( ! is_numeric( $quantity ) ) {
+                return false;
+            }
+
+            $left                             = max( 0, (int) $quantity - $units );
+            $product->meta['stock_quantity'] = $left;
+
+            if ( 0 === $left && 'backorder' !== ( $product->meta['stock_status'] ?? '' ) ) {
+                $product->meta['stock_status'] = 'out_of_stock';
+            }
+
+            $product = $this->repository->update( $product );
+        } finally {
+            $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
+
+        $this->events->dispatch( 'product_updated', array( 'product' => $product ) );
+
+        return true;
+    }
+
+    /**
      * Bulk-deletes products.
      *
      * @param int[] $ids Product ids.

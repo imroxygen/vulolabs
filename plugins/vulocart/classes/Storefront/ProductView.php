@@ -148,7 +148,7 @@ class ProductView {
 
 		$has_price = $default ? true : null !== $product->price;
 		$on_sale   = $has_price && ! $from && $regular > 0 && $current < $regular;
-		$sold_out  = ! empty( $meta['stock_management'] ) && isset( $meta['stock_status'] ) && 'out_of_stock' === $meta['stock_status'];
+		$sold_out  = \VuloCart\Application\ProductStock::is_sold_out( $product );
 		$image     = isset( $meta['featured_image'] ) && is_array( $meta['featured_image'] ) ? $meta['featured_image'] : null;
 
 		$unavailable = null !== \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product );

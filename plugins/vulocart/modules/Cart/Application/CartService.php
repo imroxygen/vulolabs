@@ -111,14 +111,15 @@ class CartService {
      * @param array       $item_data   Shopper choices for this line (a booking's slot, ...). Free reads none of it;
      *                                 listeners of the filters below validate and store what they own.
      * @return Cart
-     * @throws \InvalidArgumentException If no product with $product_id exists, or $price_id is not one of its
+     * @throws \InvalidArgumentException If no published product with $product_id exists, or $price_id is not one of its
      *                                   prices, or that price cannot be bought (inactive, or its type's plugin is off).
      * @throws CartItemRejected If a `vulocart_add_to_cart_validation` listener refuses the line.
      */
     public function add_item( $token, $product_id, $quantity, $price_id = null, array $item_data = array() ) {
         $product = $this->product_service->get_product( $product_id );
 
-        if ( ! $product ) {
+        // A draft or archived product answers like one that does not exist, so its name is not given away.
+        if ( ! $product || 'published' !== $product->status ) {
             throw new \InvalidArgumentException( 'Unknown product.' );
         }
 
@@ -258,7 +259,15 @@ class CartService {
     public function blocked_line_reason( Cart $cart ) {
         foreach ( $cart->items as $item ) {
             $product = $this->product_service->get_product( $item->product_id );
-            $reason  = $product ? \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product ) : null;
+
+            if ( ! $product ) {
+                return __( 'A product in your cart is no longer sold. Remove it from your cart to continue.', 'vulocart' );
+            }
+
+            $reason = 'published' === $product->status
+                ? \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product )
+                /* translators: %s: product name. */
+                : sprintf( __( '%s is not available to buy right now.', 'vulocart' ), $product->title );
 
             if ( null !== $reason ) {
                 return $reason . ' ' . __( 'Remove it from your cart to continue.', 'vulocart' );
