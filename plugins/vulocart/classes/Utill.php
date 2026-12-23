@@ -62,7 +62,7 @@ class Utill {
      * Most values are read by Shipping\Application\ShippingService, Taxes\Application\TaxService,
      * Payment\Application\PaymentService and Order\Application\OrderService::create_from_cart(), which use them to
      * work out the shipping cost, tax amount and initial payment status on the server. Checkout options (guest
-     * checkout, terms, phone number) are sent to the checkout block by Block::print_frontend_config() and checked
+     * checkout, terms, phone number) are sent to the checkout block by Block::enqueue_frontend_config() and checked
      * again on the server by Order\Rest::create_item().
      *
      * There is no on/off key for MCP or AI: turning those on is done by activating their module on the Modules

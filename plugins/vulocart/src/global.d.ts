@@ -43,7 +43,7 @@ interface VuloCartLocalizer {
 
 /**
  * Printed unconditionally on every frontend page load (classes/Block.php's
- * `print_frontend_config()`) - a separate, much smaller global than
+ * `enqueue_frontend_config()`) - a separate, much smaller global than
  * `VuloCartLocalizer` above, since frontend blocks (src/blocks/*) have no
  * wp-admin context, no nonce (Cart/Order's REST routes are deliberately
  * public - see classes/RestAPI/Controllers/Cart.php's own docblock), and

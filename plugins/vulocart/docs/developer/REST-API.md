@@ -14,6 +14,10 @@ Every route of the free plugin. All routes are in the namespace **`vulocart/v1`*
 
 This page is generated from the controllers. If a description looks stale, fix the docblock of the controller method and regenerate.
 
+## Error messages
+
+An error response is `{ code, message, data: { status } }`, and `message` is plain text, safe to show as text and never to insert as HTML. In PHP, write every message escaped where it is made (`esc_html__()`, and `esc_html()` around the message of an exception you throw), as the WordPress.org review requires. `RestAPI\Rest::plain_error_messages()` (on `rest_post_dispatch`) undoes that escaping for error responses of `vulocart/v1` routes only, so a client sees "Ada's mug", not "Ada&#039;s mug". A message that leaves PHP another way (an MCP tool result, a log row, a field other than `message`) needs `wp_specialchars_decode( $message, ENT_QUOTES )` where it is written.
+
 ## Products
 
 Catalog products. Reading is public; changing is admin only.

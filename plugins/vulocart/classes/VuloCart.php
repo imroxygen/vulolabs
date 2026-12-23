@@ -74,7 +74,6 @@ final class VuloCart {
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
         add_action( 'plugins_loaded', array( $this, 'init_plugin' ) );
-        add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
     }
 
     /**
@@ -226,19 +225,6 @@ final class VuloCart {
         }
 
         do_action( 'vulocart_loaded' );
-    }
-
-    /**
-     * Loads translation files.
-     *
-     * @return void
-     */
-    public function load_plugin_textdomain() {
-        if ( version_compare( $GLOBALS['wp_version'], '6.7', '<' ) ) {
-            load_plugin_textdomain( 'vulocart', false, plugin_basename( dirname( $this->file ) ) . '/languages' );
-        } else {
-            load_textdomain( 'vulocart', WP_LANG_DIR . '/plugins/vulocart-' . determine_locale() . '.mo' );
-        }
     }
 
     /**

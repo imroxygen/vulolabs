@@ -130,13 +130,22 @@ class Dashboard extends \WP_REST_Controller {
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are fixed prefixes; values are prepared.
         if ( $has_orders ) {
-            $period_sql = "SELECT
-                    COUNT(*) AS orders,
-                    SUM( payment_status = 'paid' ) AS paid_orders,
-                    COALESCE( SUM( CASE WHEN status <> 'cancelled' THEN total ELSE 0 END ), 0 ) AS order_value,
-                    COALESCE( SUM( CASE WHEN payment_status = 'paid' THEN total - COALESCE( refunded_amount, 0 ) ELSE 0 END ), 0 ) AS revenue
-                FROM `{$orders_table}`
-                WHERE status <> 'draft' AND created_at >= %s AND created_at < %s";
+            $period_row = static function ( string $from, string $to ) use ( $wpdb, $orders_table ) {
+                return $wpdb->get_row(
+                    $wpdb->prepare(
+                        "SELECT
+                            COUNT(*) AS orders,
+                            SUM( payment_status = 'paid' ) AS paid_orders,
+                            COALESCE( SUM( CASE WHEN status <> 'cancelled' THEN total ELSE 0 END ), 0 ) AS order_value,
+                            COALESCE( SUM( CASE WHEN payment_status = 'paid' THEN total - COALESCE( refunded_amount, 0 ) ELSE 0 END ), 0 ) AS revenue
+                        FROM `{$orders_table}`
+                        WHERE status <> 'draft' AND created_at >= %s AND created_at < %s",
+                        $from,
+                        $to
+                    ),
+                    ARRAY_A
+                );
+            };
 
             $read_period = static function ( array $period, $row ) {
                 $period['revenue']     = (float) ( $row['revenue'] ?? 0 );
@@ -147,8 +156,8 @@ class Dashboard extends \WP_REST_Controller {
                 return $period;
             };
 
-            $current  = $read_period( $current, $wpdb->get_row( $wpdb->prepare( $period_sql, $start_utc, gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) ), ARRAY_A ) );
-            $previous = $read_period( $previous, $wpdb->get_row( $wpdb->prepare( $period_sql, $prev_utc, $start_utc ), ARRAY_A ) );
+            $current  = $read_period( $current, $period_row( $start_utc, gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) ) );
+            $previous = $read_period( $previous, $period_row( $prev_utc, $start_utc ) );
 
             // Daily series in the site's timezone. CONVERT_TZ with numeric offsets needs no timezone tables.
             $rows = $wpdb->get_results(
@@ -181,10 +190,12 @@ class Dashboard extends \WP_REST_Controller {
         }
 
         if ( $has_customers ) {
-            $customer_sql = "SELECT COUNT(*) FROM `{$customers_table}` WHERE created_at >= %s AND created_at < %s";
+            $new_customers = static function ( string $from, string $to ) use ( $wpdb, $customers_table ): int {
+                return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM `{$customers_table}` WHERE created_at >= %s AND created_at < %s", $from, $to ) );
+            };
 
-            $current['new_customers']  = (int) $wpdb->get_var( $wpdb->prepare( $customer_sql, $start_utc, gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) ) );
-            $previous['new_customers'] = (int) $wpdb->get_var( $wpdb->prepare( $customer_sql, $prev_utc, $start_utc ) );
+            $current['new_customers']  = $new_customers( $start_utc, gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) );
+            $previous['new_customers'] = $new_customers( $prev_utc, $start_utc );
         }
 
         // What needs doing, regardless of the range.
@@ -220,9 +231,24 @@ class Dashboard extends \WP_REST_Controller {
             $last_order_at           = $wpdb->get_var( "SELECT MAX( created_at ) FROM `{$orders_table}` WHERE status <> 'draft'" );
 
             // The work itself, oldest first: what has waited longest is what to do next.
-            $queue_sql            = "SELECT id, order_number, customer_name, customer_email, total, currency, payment_status, fulfillment_status, created_at FROM `{$orders_table}` WHERE %s ORDER BY created_at ASC, id ASC LIMIT 5";
-            $queue['to_ship']     = array_map( array( $this, 'order_row' ), (array) $wpdb->get_results( sprintf( $queue_sql, $to_ship_where ), ARRAY_A ) );
-            $queue['unpaid']      = array_map( array( $this, 'order_row' ), (array) $wpdb->get_results( sprintf( $queue_sql, $unpaid_where ), ARRAY_A ) );
+            $queue['to_ship'] = array_map(
+                array( $this, 'order_row' ),
+                (array) $wpdb->get_results(
+                    "SELECT id, order_number, customer_name, customer_email, total, currency, payment_status, fulfillment_status, created_at FROM `{$orders_table}`
+                    WHERE status NOT IN ( 'draft', 'cancelled' ) AND payment_status = 'paid' AND fulfillment_status IN ( 'pending', 'processing' )
+                    ORDER BY created_at ASC, id ASC LIMIT 5",
+                    ARRAY_A
+                )
+            );
+            $queue['unpaid']  = array_map(
+                array( $this, 'order_row' ),
+                (array) $wpdb->get_results(
+                    "SELECT id, order_number, customer_name, customer_email, total, currency, payment_status, fulfillment_status, created_at FROM `{$orders_table}`
+                    WHERE status NOT IN ( 'draft', 'cancelled' ) AND payment_status IN ( 'pending', 'failed' )
+                    ORDER BY created_at ASC, id ASC LIMIT 5",
+                    ARRAY_A
+                )
+            );
 
             // Of the people who bought in this range, how many had bought before it.
             $buyers = $wpdb->get_row(

@@ -125,7 +125,7 @@ class CartService {
         $blocked = \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product );
 
         if ( null !== $blocked ) {
-            throw new CartItemRejected( $blocked );
+            throw new CartItemRejected( esc_html( $blocked ) );
         }
 
         $price = $product->find_price( $price_id );
@@ -149,7 +149,7 @@ class CartService {
         $error = apply_filters( 'vulocart_add_to_cart_validation', null, $product, $price, $quantity, $item_data, $token );
 
         if ( is_wp_error( $error ) ) {
-            throw CartItemRejected::from_error( $error );
+            throw new CartItemRejected( esc_html( $error->get_error_message() ) );
         }
 
         /**
@@ -298,7 +298,7 @@ class CartService {
                     $error = apply_filters( 'vulocart_cart_item_quantity_validation', null, $item, $quantity, $token );
 
                     if ( is_wp_error( $error ) ) {
-                        throw CartItemRejected::from_error( $error );
+                        throw new CartItemRejected( esc_html( $error->get_error_message() ) );
                     }
 
                     $item->quantity = $quantity;

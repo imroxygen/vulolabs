@@ -233,7 +233,7 @@ class OrderService {
         $blocked = $this->cart_service->blocked_line_reason( $cart );
 
         if ( null !== $blocked ) {
-            throw new \VuloCart\Cart\Domain\CartItemRejected( $blocked );
+            throw new \VuloCart\Cart\Domain\CartItemRejected( esc_html( $blocked ) );
         }
 
         /**
@@ -258,7 +258,7 @@ class OrderService {
         );
 
         if ( is_wp_error( $error ) ) {
-            throw \VuloCart\Cart\Domain\CartItemRejected::from_error( $error );
+            throw new \VuloCart\Cart\Domain\CartItemRejected( esc_html( $error->get_error_message() ) );
         }
 
         $totals = $this->cart_service->get_totals( $cart );

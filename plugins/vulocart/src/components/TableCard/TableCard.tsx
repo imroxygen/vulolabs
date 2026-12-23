@@ -22,14 +22,6 @@ const LABELS: TableLabels = {
 	reset: __( 'Clear filters', 'vulocart' ),
 };
 
-/** What a date filter shows before one is picked: the last month (zyra's own default). */
-const lastMonth = () => {
-	const startDate = new Date();
-	startDate.setMonth( startDate.getMonth() - 1 );
-
-	return { startDate, endDate: new Date() };
-};
-
 const isSet = ( value: unknown ) => ( Array.isArray( value ) ? value.length > 0 : !! value );
 
 /** The filter row: one control per filter, then "Clear filters" once any is set. */
@@ -64,8 +56,11 @@ function FilterRow( {
 				{ filters.map( ( filter ) =>
 					'date' === filter.type ? (
 						<div className="group-field" key={ filter.key }>
+							{ /* Only a range that is really applied is shown; until one is picked the field reads as the
+							filter's name, like the selects beside it (it used to show the last month without filtering). */ }
 							<CalendarInput
-								value={ values[ filter.key ] || lastMonth() }
+								value={ values[ filter.key ] || undefined }
+								placeholder={ filter.label }
 								onChange={ ( range: FilterValues[ string ] ) => range && onChange( filter.key, range ) }
 								format={ format }
 							/>

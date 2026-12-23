@@ -64,7 +64,7 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `item_data` / `data-vulocart-item-field` | markup | inputs inside `.vulocart-purchase` | `blocks/view.js` sends every `[data-vulocart-item-field]` input in the purchase block as `item_data[name]`; one with `data-vulocart-item-required="message"` must be filled first. A 409 refusal is shown under the button and fires `vulocart:add-refused` |
 | `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current`, `from`, `quick_add`, `sold_out`) |
 | `vulocart_storefront_product_sections` | filter | `string[]`, `$product` | Extra HTML sections on the product page (the "Product Extras" block) |
-| `vulocart_frontend_config_printed` | action | none | Fires after `vulocartFrontendData` is printed; print your own storefront config here |
+| `vulocart_frontend_config_printed` | action | none | Fires on `wp_head`, after `vulocartFrontendData` is enqueued; enqueue your own storefront script and its data here (with `wp_add_inline_script()`, not a printed tag) |
 | `vulocart_cart_item_needs_shipping` | filter | `$needs`, `$product`, `$meta` | Whether a cart or order line is shipped. Free says yes for physical, rental and bundle products, subscription boxes and physical gift cards. When no line ships, the checkout drops the Shipping step and the shipping address, and the order is priced without shipping |
 | `vulocart_order_item_stock_lines` | filter | `[{product_id, quantity}]`, `$order_item`, `$order` | Which products' stock an order line uses (a bundle answers with its contents). Read it through `VuloCart()->order_service->stock_lines()` wherever stock is taken |
 

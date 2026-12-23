@@ -1,4 +1,4 @@
-=== VuloCart - AI-Native Commerce Engine for WordPress ===
+=== VuloCart ===
 Contributors: vulolabs
 Tags: ecommerce, commerce, headless commerce, rest api, cart
 Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vulocartwporg

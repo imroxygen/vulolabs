@@ -35,6 +35,8 @@ const zipName =
 
 const includeFiles = [
 	'assets',
+	// Storefront blocks VuloCart registers at runtime (block.json, view scripts, storefront.css); skipped where absent.
+	'blocks',
 	'classes',
 	'languages',
 	'templates',

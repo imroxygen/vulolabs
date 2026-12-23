@@ -37,6 +37,50 @@ class Rest {
      */
     public function __construct() {
         add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+        add_filter( 'rest_post_dispatch', array( $this, 'plain_error_messages' ), 10, 3 );
+    }
+
+    /**
+     * Error messages are HTML-escaped where they are made (`esc_html__()`, `esc_html()` when an exception is thrown),
+     * because a message can also end up on an HTML page. A REST response is JSON, read as text by the admin, the
+     * storefront, the SDK and other clients, so for this plugin's own routes the escaping is undone here: a shopper
+     * sees "Ada's mug", not "Ada&#039;s mug". Nothing reads these messages as HTML.
+     *
+     * @param \WP_HTTP_Response $response The response about to be sent.
+     * @param \WP_REST_Server   $server   The REST server.
+     * @param \WP_REST_Request  $request  The request.
+     * @return \WP_HTTP_Response
+     */
+    public function plain_error_messages( $response, $server, $request ) {
+        unset( $server );
+
+        if ( ! $response instanceof \WP_HTTP_Response || $response->get_status() < 400 || ! $request instanceof \WP_REST_Request ) {
+            return $response;
+        }
+
+        if ( 0 !== strpos( ltrim( $request->get_route(), '/' ), VuloCart()->rest_namespace . '/' ) ) {
+            return $response;
+        }
+
+        $data = $response->get_data();
+
+        if ( ! is_array( $data ) || ! isset( $data['message'] ) || ! is_string( $data['message'] ) ) {
+            return $response;
+        }
+
+        $data['message'] = wp_specialchars_decode( $data['message'], ENT_QUOTES );
+
+        if ( isset( $data['additional_errors'] ) && is_array( $data['additional_errors'] ) ) {
+            foreach ( $data['additional_errors'] as $index => $error ) {
+                if ( is_array( $error ) && isset( $error['message'] ) && is_string( $error['message'] ) ) {
+                    $data['additional_errors'][ $index ]['message'] = wp_specialchars_decode( $error['message'], ENT_QUOTES );
+                }
+            }
+        }
+
+        $response->set_data( $data );
+
+        return $response;
     }
 
     /**

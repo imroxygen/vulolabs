@@ -1631,8 +1631,7 @@ class Storefront {
 
 ' : '';
 
-		return $title . <<<MARKUP
-<!-- wp:vulocart/product-collection {"align":"wide","perPage":12} -->
+		return $title . '<!-- wp:vulocart/product-collection {"align":"wide","perPage":12} -->
 <!-- wp:vulocart/product-filters /-->
 
 <!-- wp:vulocart/product-template -->
@@ -1651,7 +1650,7 @@ class Storefront {
 
 <!-- wp:vulocart/product-no-results -->
 <!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">{$empty}</p>
+<p class="has-text-align-center">' . $empty . '</p>
 <!-- /wp:paragraph -->
 <!-- /wp:vulocart/product-no-results -->
 <!-- /wp:vulocart/product-collection -->
@@ -1706,8 +1705,7 @@ class Storefront {
 <!-- wp:vulocart/product-reviews /-->
 
 <!-- wp:vulocart/product-related /-->
-<!-- /wp:vulocart/product-details -->
-MARKUP;
+<!-- /wp:vulocart/product-details -->';
 	}
 
 	/**

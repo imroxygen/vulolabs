@@ -34,27 +34,23 @@ class Block {
      */
     public function __construct() {
         add_action( 'init', array( $this, 'register_blocks' ) );
-        add_action( 'wp_head', array( $this, 'print_frontend_config' ) );
+        add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_config' ), 1 );
+        add_action( 'wp_head', array( $this, 'announce_frontend_config' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_shared_vendors_chunk' ), 20 );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_storefront_bootstrap' ), 21 );
         add_action( 'save_post', array( $this, 'clear_block_page_url_cache' ) );
     }
 
     /**
-     * Prints a tiny inline `vulocartFrontendData` global on every frontend
-     * page load - deliberately not `wp_localize_script()` against a
-     * specific block's auto-generated view-script handle (fragile to
-     * depend on WordPress's exact handle-naming convention); `wp_head`
-     * always runs before any `viewScript` (typically footer-enqueued), so
-     * this is guaranteed to exist by the time a block's view.js runs.
-     * Cheap and harmless to print unconditionally even on pages with no
-     * VuloCart block - same tradeoff Cart/Order's public REST routes
-     * already accept (no nonce needed since these routes don't require
-     * one, see RestAPI/Controllers/Cart.php's own docblock).
+     * Adds the small `vulocartFrontendData` global to every frontend page, as an inline script on its own source-less
+     * handle (`vulocart-frontend-data`) - deliberately not `wp_localize_script()` against a specific block's
+     * auto-generated view-script handle (fragile to depend on WordPress's exact handle-naming convention). The handle
+     * prints in the head, so the global exists before any block's `viewScript` (footer) runs. Cheap and harmless on
+     * pages with no VuloCart block - same tradeoff Cart/Order's public REST routes already accept.
      *
      * @return void
      */
-    public function print_frontend_config(): void {
+    public function enqueue_frontend_config(): void {
         $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
 
         $config = array(
@@ -106,8 +102,17 @@ class Block {
             'shopPageUrl'            => $this->find_page_url_with_block( 'vulocart/product-collection' ),
         );
 
-        echo '<script id="vulocart-frontend-data">window.vulocartFrontendData = ' . wp_json_encode( $config ) . ';</script>' . "\n"; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- a ~2-property inline config object, not a real script asset; every other frontend block's view.js depends on this existing before it runs (see docblock).
+        wp_register_script( 'vulocart-frontend-data', false, array(), VULOCART_PLUGIN_VERSION, false );
+        wp_enqueue_script( 'vulocart-frontend-data' );
+        wp_add_inline_script( 'vulocart-frontend-data', 'window.vulocartFrontendData = ' . wp_json_encode( $config ) . ';' );
+    }
 
+    /**
+     * Fires `vulocart_frontend_config_printed` on `wp_head`, once the config above is on the page.
+     *
+     * @return void
+     */
+    public function announce_frontend_config(): void {
         /**
          * Fires unconditionally on every `wp_head`, same "cheap and
          * harmless" posture this whole method already has - lets

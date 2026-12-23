@@ -107,24 +107,42 @@ class PrivateFiles {
             return new \WP_Error( 'vulocart_upload_type', __( 'This type of file is not allowed on this site.', 'vulocart' ), array( 'status' => 400 ) );
         }
 
-        $folder = wp_generate_password( 24, false );
-        $target = self::base_path() . $folder;
-
-        if ( ! wp_mkdir_p( $target ) ) {
-            return new \WP_Error( 'vulocart_upload_folder', __( 'The private downloads folder could not be created. Check that the uploads folder is writable.', 'vulocart' ), array( 'status' => 500 ) );
+        if ( ! function_exists( 'wp_handle_upload' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
         }
 
-        $path = $target . '/' . $name;
+        // WordPress's own upload handling (it checks the file really was uploaded, and its type), pointed at a new
+        // random folder inside the private one for this upload only. A REST upload is not a form post: no test_form.
+        $folder     = wp_generate_password( 24, false );
+        $subdir     = '/' . self::FOLDER . '/' . $folder;
+        $dir_filter = static function ( $dirs ) use ( $subdir ) {
+            $dirs['subdir'] = $subdir;
+            $dirs['path']   = $dirs['basedir'] . $subdir;
+            $dirs['url']    = $dirs['baseurl'] . $subdir;
 
-        // A REST upload is not a form post, so is_uploaded_file() still guards it; move_uploaded_file() is the safe move.
-        if ( ! is_uploaded_file( (string) $file['tmp_name'] ) || ! move_uploaded_file( (string) $file['tmp_name'], $path ) ) {
+            return $dirs;
+        };
+
+        $file['name'] = $name;
+
+        add_filter( 'upload_dir', $dir_filter );
+        $moved = wp_handle_upload( $file, array( 'test_form' => false ) );
+        remove_filter( 'upload_dir', $dir_filter );
+
+        if ( is_array( $moved ) && ! empty( $moved['error'] ) ) {
+            return new \WP_Error( 'vulocart_upload_failed', wp_strip_all_tags( (string) $moved['error'] ), array( 'status' => 400 ) );
+        }
+
+        if ( ! is_array( $moved ) || empty( $moved['file'] ) ) {
             return new \WP_Error( 'vulocart_upload_failed', __( 'The file could not be uploaded.', 'vulocart' ), array( 'status' => 500 ) );
         }
 
+        $stored = wp_basename( (string) $moved['file'] );
+
         return array(
-            'ref'  => self::SCHEME . $folder . '/' . $name,
-            'name' => $name,
-            'size' => (int) filesize( $path ),
+            'ref'  => self::SCHEME . $folder . '/' . $stored,
+            'name' => $stored,
+            'size' => (int) filesize( (string) $moved['file'] ),
         );
     }
 

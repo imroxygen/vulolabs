@@ -84,11 +84,11 @@ A tab that is not a plain field list sets `PanelComponent` (Payments, Modules, T
 
 ## Reading settings in JavaScript
 
-Settings that the storefront needs are printed by `Block::print_frontend_config()` as `vulocartFrontendData`. Admin screens receive module state and capability flags in `vulocartLocalizer`. They fetch the settings option itself through `GET /settings`.
+Settings that the storefront needs are sent by `Block::enqueue_frontend_config()` as `vulocartFrontendData`. Admin screens receive module state and capability flags in `vulocartLocalizer`. They fetch the settings option itself through `GET /settings`.
 
 ## Adding a setting
 
 1. Add the key and its default to `Utill::SETTINGS_DEFAULTS` (toggle defaults are arrays).
 2. Add the field to the right file in `src/settings/`.
-3. Read it in PHP through `wp_parse_args()` as above. If the storefront needs it, add it to `print_frontend_config()`.
+3. Read it in PHP through `wp_parse_args()` as above. If the storefront needs it, add it to `enqueue_frontend_config()`.
 4. If the server must enforce it (guest checkout, terms), check it again in the REST controller; never trust a value the browser sends.
