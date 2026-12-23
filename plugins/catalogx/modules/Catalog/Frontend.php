@@ -20,7 +20,7 @@ class Frontend {
      */
     public function __construct() {
         // Check the exclusion.
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_catalog() ) {
 			return;
         }
 
@@ -50,7 +50,7 @@ class Frontend {
         // For exclusion.
         foreach ( WC()->cart->get_cart() as $cart_item ) {
             $product_id = $cart_item['product_id'];
-            if ( ! Util::is_available_for_product( $product_id ) ) {
+            if ( ! Util::is_product_eligible_for_catalog( $product_id ) ) {
                 return;
             }
         }
@@ -79,7 +79,7 @@ class Frontend {
     public static function show_description_box() {
         global $post;
 
-        if ( ! Util::is_available_for_product( $post->ID ) ) {
+        if ( ! Util::is_product_eligible_for_catalog( $post->ID ) ) {
             return;
         }
 
@@ -108,7 +108,7 @@ class Frontend {
     public function exclude_price_for_selected_product( $price, $product ) {
         $price_hide_product_page = CatalogX()->setting->get_setting( 'hide_product_price','visible' );
 
-        if ( Util::is_available_for_product( $product->get_id() ) && 'hidden' === $price_hide_product_page ) {
+        if ( Util::is_product_eligible_for_catalog( $product->get_id() ) && 'hidden' === $price_hide_product_page ) {
             return '';
         }
 
@@ -123,7 +123,7 @@ class Frontend {
      * @return string              The modified (or original) button HTML.
      */
     public function exclude_add_to_cart_button( $button, $product ) {
-        if ( ! Util::is_available_for_product( $product->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_catalog( $product->get_id() ) ) {
             return $button;
         }
 
@@ -138,7 +138,7 @@ class Frontend {
     public function remove_add_to_cart_on_single_product_page() {
         global $post;
 
-        if ( Util::is_available_for_product( $post->ID ) && is_product() && 'catalog_only' === CatalogX()->setting->get_setting( 'enable_cart_checkout' ) ) {
+        if ( Util::is_product_eligible_for_catalog( $post->ID ) && is_product() && 'catalog_only' === CatalogX()->setting->get_setting( 'enable_cart_checkout' ) ) {
             remove_action( 'woocommerce_single_variation', 'woocommerce_single_variation_add_to_cart_button', 20 );
             // for block support.
             remove_action( 'woocommerce_simple_add_to_cart', 'woocommerce_simple_add_to_cart', 30 );

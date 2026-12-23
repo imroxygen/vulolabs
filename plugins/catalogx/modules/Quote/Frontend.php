@@ -28,7 +28,7 @@ class Frontend {
         // Ensure scripts are available on frontend when quote button is rendered.
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_quote() ) {
 			return;
         }
 
@@ -78,7 +78,7 @@ class Frontend {
     public function add_button_for_quote( $product_obj ) {
         global $product;
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_quote() ) {
             return;
         }
 
@@ -97,7 +97,7 @@ class Frontend {
         $this->enqueue_scripts();
 
         // Exclusion settings for shop and single product page.
-        if ( ! Util::is_available_for_product( $product_obj->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_quote( $product_obj->get_id() ) ) {
             return;
         }
 
@@ -131,7 +131,7 @@ class Frontend {
     public function catalogx_quote_button_shortcode( $attr ) {
         global $product;
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_quote() ) {
             return '';
         }
 

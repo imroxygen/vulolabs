@@ -21,7 +21,7 @@ class Util {
      *
      * @return bool
      */
-    public static function is_available() {
+    public static function is_user_eligible_for_quote() {
         // Get the current user.
         $current_user = CatalogX()->current_user;
 
@@ -64,7 +64,7 @@ class Util {
      * @param int $product_id Product ID to check availability for.
      * @return bool
      */
-    public static function is_available_for_product( $product_id ) {
+    public static function is_product_eligible_for_quote( $product_id ) {
         return ! \CatalogX\Utill::is_product_excluded( $product_id, 'quote' );
     }
 
