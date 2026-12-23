@@ -10,6 +10,7 @@ import { formatWpDate } from '../../services/formatWpDate';
 import { ModuleRequired, type EngineView } from '../../components/EngineScreen/EngineScreen';
 import { proLocked } from '../../components/Popup/ProSample';
 import Popup from '../../components/Popup/Popup';
+import { MigrationCard } from '../../components/Migration/MigrationCard';
 import './dashboard.scss';
 
 interface Period {
@@ -978,6 +979,9 @@ const Dashboard = () => {
 						) }
 					</div>
 				</div>
+
+				{ /* Shown while WooCommerce holds a store to migrate, then until it is deactivated. */ }
+				<MigrationCard />
 
 				<section className="vcd-card vcd-perf" aria-labelledby="vcd-perf-title">
 					<header className="vcd-head">

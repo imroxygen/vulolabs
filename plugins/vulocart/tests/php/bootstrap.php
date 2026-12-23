@@ -25,6 +25,34 @@ if ( ! $vulocart_tests_dir || ! file_exists( $vulocart_tests_dir . '/includes/fu
 
 require_once $vulocart_tests_dir . '/includes/functions.php';
 
+// WooCommerce, for the migration tests (test-woocommerce-migration.php): only when VULOCART_TESTS_WOOCOMMERCE names
+// its main file, e.g. /tmp/vc-woo/woocommerce/woocommerce.php. Those tests are skipped otherwise.
+$vulocart_woocommerce = (string) getenv( 'VULOCART_TESTS_WOOCOMMERCE' );
+$vulocart_woocommerce = '' !== $vulocart_woocommerce && file_exists( $vulocart_woocommerce ) ? $vulocart_woocommerce : '';
+
+if ( $vulocart_woocommerce ) {
+	tests_add_filter(
+		'muplugins_loaded',
+		static function () use ( $vulocart_woocommerce ) {
+			define( 'WC_TAX_ROUNDING_MODE', 'auto' );
+			define( 'WC_USE_TRANSACTIONS', false );
+
+			require $vulocart_woocommerce;
+		}
+	);
+
+	tests_add_filter(
+		'setup_theme',
+		static function () {
+			// Creates WooCommerce's tables, roles and options in the test database.
+			\WC_Install::install();
+
+			$GLOBALS['wp_roles'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- reload the roles WooCommerce just added.
+			wp_roles();
+		}
+	);
+}
+
 tests_add_filter(
 	'muplugins_loaded',
 	static function () use ( $vulocart_root ) {

@@ -37,6 +37,10 @@ function resolveRegionFields( modal: Field[], values: Record< string, unknown > 
  * Settings screen. Settings are one flat option (`Utill::SETTINGS_KEY`). `getTemplateData()`
  * (services/templateService.ts) scans `src/settings/*.ts` for the tabs.
  */
+// Tabs with no autosaved fields (Licensing has its own Activate button, Logs only reads), where "Changes save
+// automatically" in the header would be untrue.
+const NO_AUTOSAVE_TABS = [ 'licensing', 'debug-log' ];
+
 const Settings = () => {
 	const [ isLoading, setIsLoading ] = useState( true );
 	const [ error, setError ] = useState< string | null >( null );
@@ -218,7 +222,11 @@ const Settings = () => {
 				// rows). Without it the fields sit flush against their labels and the row edges.
 				className="admin-settings vulocart-settings"
 				menuIcon
-				saveStatus={ saveStatus }
+				saveStatus={
+					NO_AUTOSAVE_TABS.includes( location.get( 'subtab' ) ?? '' )
+						? undefined
+						: saveStatus
+				}
 			/>
 		</SettingProvider>
 	);
