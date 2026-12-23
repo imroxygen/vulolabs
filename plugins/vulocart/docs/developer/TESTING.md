@@ -14,6 +14,9 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 | `test-sales-reports.php` | Gross, discounts, shipping, tax, refunds and net for a period, buckets, breakdowns, the previous period, admin access |
 | `test-digital-delivery.php` | Billing-only checkout when nothing ships; Online access pages locked to buyers with a working link |
 | `test-account.php` | A customer's own address book (and that another customer cannot touch it); privacy export and erase; the page URL cache |
+| `test-coupon-rules.php` | Several codes on one order, adding up and stopping at the price; codes that cannot be combined; codes limited to products or to categories (subcategories included); the five-code limit, removing one code, and orders from before several codes were possible |
+| `test-currency.php` | Zero- and three-decimal currencies: a yen cart's totals, tax and coupon stay in whole yen; Stripe gets yen as they are (not 100 times) and three-decimal amounts in thousandths; PayPal gets whole yen |
+| `test-woocommerce-migration.php` | Moving a WooCommerce store: categories with parents, products with prices, stock, slugs and text, downloads, a variable product with an *Any* variation, a coupon with its limits, a customer's address, a completed order with a refund; external products left out with a warning; running it again creates nothing twice; the REST routes. **Needs WooCommerce** (below), skipped otherwise |
 
 `tests/php/src/TestCase.php` is the base class. It resets the settings each test changes (USD, no tax, free flat shipping) and has helpers: `product()`, `cart()`, `address()`, `summary()`, `place_order()`, `coupon()`, `as_admin()` and `rest()`, which dispatches a REST request and returns `[ status, data ]`.
 
@@ -44,6 +47,19 @@ VULOCART_TESTS_ABSPATH=/path/to/wordpress pnpm test:php:direct
 | `VULOCART_TESTS_ABSPATH` | `/var/www/html` |
 
 Add `--filter test_name` or a file path to run part of the suite.
+
+### The WooCommerce migration tests
+
+`test-woocommerce-migration.php` needs WooCommerce, which VuloCart does not depend on. Point `VULOCART_TESTS_WOOCOMMERCE` at a WooCommerce copy's main file anywhere on the machine that runs PHPUnit (it does not have to be in the site's plugins folder); the bootstrap loads it and runs `WC_Install::install()` in the test database. Without the variable these tests are skipped.
+
+```
+# Once, in the container that runs the tests:
+mkdir -p /tmp/vc-woo && cd /tmp/vc-woo && curl -sSLO https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip && unzip -q woocommerce.latest-stable.zip
+
+VULOCART_TESTS_WOOCOMMERCE=/tmp/vc-woo/woocommerce/woocommerce.php pnpm test:php:direct
+```
+
+The tests were written against WooCommerce 11.4.1.
 
 ## Writing a test
 

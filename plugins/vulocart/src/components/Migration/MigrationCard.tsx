@@ -92,7 +92,7 @@ export function MigrationCard() {
 				setRunning( { step: step.label, done, total } );
 
 				while ( page ) {
-					const { data } = await axios.post< Batch >( api( 'migration/run' ), { source: source.id, step: step.id, page }, { headers: headers() } );
+					const { data }: { data: Batch } = await axios.post< Batch >( api( 'migration/run' ), { source: source.id, step: step.id, page }, { headers: headers() } );
 
 					result.migrated += data.migrated;
 					result.warnings.push( ...data.warnings );
@@ -116,7 +116,6 @@ export function MigrationCard() {
 	};
 
 	const deactivate = ( source: Source ) => {
-		// eslint-disable-next-line no-alert
 		if ( ! window.confirm( sprintf( /* translators: %s: plugin name, e.g. WooCommerce. */ __( 'Deactivate %s? Its pages, such as the shop and checkout, stop working, and its data stays in the database. You can activate it again from Plugins.', 'vulocart' ), source.label ) ) ) {
 			return;
 		}

@@ -26,10 +26,11 @@ All table names below are shown without the WordPress table prefix (`$wpdb->pref
 | `vulocart_customer_notes` | Customers | Customer module | Private notes the store team keeps on a customer. |
 | `vulocart_shipping_zones` | Shipping | Shipping module | Shipping zones: `countries` and `regions` (`US:NY`) as JSON arrays, and a `priority`. |
 | `vulocart_shipping_rates` | Shipping | Shipping module | A zone's rates: `base_cost`, weight band (`min_weight`, `max_weight` null for no limit), `cost_per_weight_unit`, `free_shipping_threshold` (null for never). |
-| `vulocart_coupons` | Marketing | Coupons module | Coupon codes (unique, upper case): `amount_type` percentage or fixed, `amount`, `min_subtotal`, `usage_limit`, `times_used`, `expires_at`, `is_active`. |
+| `vulocart_coupons` | Marketing | Coupons module | Coupon codes (unique, upper case): `amount_type` percentage or fixed, `amount`, `min_subtotal`, `usage_limit`, `times_used`, `expires_at`, `is_active`, `individual_use` (never combined with another code), and the limits `product_ids` (JSON array of product ids) and `categories` (JSON array of category slugs); NULL means no limit. Schema 1.1.0. |
 | `vulocart_product_variants` | Catalog | Product Variants module | One row per option combination of a Variable product: `variant_key`, `attribute_values` (JSON), price, sale price, stock, SKU, weight, barcode, image, `enabled`. |
 | `vulocart_product_variant_options` | Catalog | Product Variants module | A product's options and values in the merchant's order (JSON), keyed by `product_id`. |
 | `vulocart_product_variant_stock_log` | Catalog | Product Variants module | Orders whose variant stock was already taken off, so a payment event repeated never takes it twice. |
+| `vulocart_migration_map` | Migration | `Migration\AbstractMigrator`, on first use | Which source record became which VuloCart record: `source` (e.g. `woocommerce`), `entity` (the step, e.g. `products`), `source_id`, `target_id` (0 for a record left out on purpose), unique on source, entity and source id. Only a store that migrates gets it. Version in `vulocart_migration_map_version`. |
 
 Coupons, zones, rates and variants were vulocart-pro tables (`vulocart_pro_*`) until 2026-12-23. Each module copies its old rows over once, ids included, when its new table is empty; the old tables are left in place.
 

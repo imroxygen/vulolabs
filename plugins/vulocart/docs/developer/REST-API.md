@@ -25,7 +25,7 @@ Catalog products. Reading is public; changing is admin only.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/products` | Public | Lists products, paginated |
-| POST | `/products` | Admin | Creates a new product |
+| POST | `/products` | Admin | Creates a new product. Optional `slug` (default: made from the title; a taken slug gets `-2`, `-3`...) |
 | GET | `/products/{id}` | Public | Fetches one product by id |
 | PUT / PATCH | `/products/{id}` | Admin | Updates an existing product |
 | DELETE | `/products/{id}` | Admin | Deletes a single product - the Products list screen's per-row delete action |
@@ -107,6 +107,18 @@ The sales report behind VuloCart → Reports (`RestAPI\Controllers\Reports`).
 | GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `series`, `products` (top 50), `payment_methods` and `coupons` |
 
 A sale is an order with `payment_status` paid or refunded that is not a draft or cancelled, counted on the day it was placed. Refunds count against their order.
+
+## Migration
+
+Copying another store plugin's data into VuloCart (`Migration\Rest`, `classes/Migration/`). Admin only. The Dashboard's migration card drives it.
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/migration/sources` | Admin | The store plugins found active, each with `id`, `label`, `steps` (`[{id, label, total, migrated}]`, in the order they must run), `count` (records not migrated yet), `migrated`, `notices` (settings to change first, such as a different currency) and `plugin_file` (its basename while active) |
+| POST | `/migration/run` | Admin | Migrates one batch: `source` (e.g. `woocommerce`), `step` (e.g. `products`), `page` (from 1). Returns `{migrated, skipped, warnings, errors, done, next_page}`. Call it with `next_page` until `done`, step after step. A record migrated before is skipped, so any batch can be run again |
+| POST | `/migration/deactivate-source` | Admin, `activate_plugins` | Deactivates the source plugin (`source`) |
+
+Order responses carry `migrated_from` (`{source, order_number}`) for an order copied from WooCommerce, else `null`.
 
 ## Settings
 
@@ -220,10 +232,13 @@ Shipping methods offered at checkout.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`) |
+| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`, `individual_use`, `product_ids` (up to 500 product ids) and `categories` (up to 200 category slugs; subcategories count)) |
 | PATCH, DELETE | `/coupons/{id}` | Admin | Updates or deletes a coupon |
-| POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and applies it to the checkout session. Returns `{code, discount}` or 400 with the reason; 429 after 10 failed codes from one IP address in 15 minutes |
-| POST | `/coupons/remove` | Public | Takes the code off the checkout session |
+| GET | `/coupons/applied` | Public | The codes on the cart's checkout session: `{codes: [{code, discount}], discount}` |
+| POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and adds it to the checkout session's codes, up to 5. Returns the applied codes as above plus `code` and `code_discount`, or 400 with the reason (`vulocart_coupon_already_applied`, `vulocart_too_many_coupons`, `vulocart_coupon_not_combinable`, or why the code cannot be used); 429 after 10 codes that do not exist from one IP address in 15 minutes |
+| POST | `/coupons/remove` | Public | Takes `code` off the checkout session, or every code when `code` is left out. Returns `removed` and the codes still applied |
+
+An order keeps its codes in `meta.coupons` (`[{code, discount}]`); the order response has `coupons`, and `coupon` (the first) for older clients. Orders placed before several codes were possible have `meta.coupon` instead, read the same way (`Coupons\Discounts::order_coupons()`).
 
 ## Product Variants module
 

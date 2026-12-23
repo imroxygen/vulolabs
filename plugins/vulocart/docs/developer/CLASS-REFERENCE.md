@@ -21,7 +21,13 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\Application\ProductService` | `classes/Application/ProductService.php` | Where product business logic lives |
 | `VuloCart\Application\ReviewService` | `classes/Application/ReviewService.php` | Where Review business logic lives - backs `classes/RestAPI/Controllers/Reviews.php` |
 | `VuloCart\Application\TermService` | `classes/Application/TermService.php` | Where Category/Brand/Collection business logic lives - backs `classes/RestAPI/Controllers/Terms.php`'s three taxonomy-scoped route sets |
+| `VuloCart\Currency` | `classes/Currency.php` | Decimals of a currency (0 for JPY, KRW and other zero-decimal currencies, 3 for BHD, KWD and others, else 2; filter `vulocart_currency_decimals`), `round()` to them, and `code()`, the store currency. Every total is rounded with it, and Stripe and PayPal amounts are converted with it |
 | `VuloCart\Block` | `classes/Block.php` | Each `src/blocks/{name}/` folder is built into `assets/js/block/{name}/` (with its block.json copied alongside) |
+| `VuloCart\Migration\MigratorInterface` (interface) | `classes/Migration/MigratorInterface.php` | One "move a store from another plugin" migrator: id, label, whether the plugin is active, its plugin files, its ordered `steps()`, `count()` per step and `migrate_batch( step, page )`. Same shape as VuloForm's and VuloPilot's migrators, in batches |
+| `VuloCart\Migration\AbstractMigrator` | `classes/Migration/AbstractMigrator.php` | The source-id → VuloCart-id mapping (table `vulocart_migration_map`, created on first use), skipping what was migrated before, per-record error reporting and the per-step `summary()`. A record left out on purpose is mapped to 0 |
+| `VuloCart\Migration\WooCommerceMigrator` | `classes/Migration/WooCommerceMigrator.php` | Copies categories, tags, brands, products (variable ones with their variants), coupons, customers and orders from WooCommerce, reading through WooCommerce's API (posts or HPOS) and writing products and coupons through VuloCart's REST routes. `notices()` flags a different currency or tax-inclusive pricing |
+| `VuloCart\Migration\MigrationManager` | `classes/Migration/MigrationManager.php` | The migrators (`vulocart_migrator_classes`), the sources the migration card lists, and the source plugin's basename for deactivation (`vulolabs/plugin-lifecycle`) |
+| `VuloCart\Migration\Rest` | `classes/Migration/Rest.php` | `GET /migration/sources`, `POST /migration/run`, `POST /migration/deactivate-source` |
 | `VuloCart\Domain\Attribute\AttributeRepositoryInterface` (interface) | `classes/Domain/Attribute/AttributeRepositoryInterface.php` | The contract Application\AttributeService depends on |
 | `VuloCart\Domain\Attribute\AttributeValue` | `classes/Domain/Attribute/AttributeValue.php` | One value belonging to an Attribute (e.g. "Red" under "Color") |
 | `VuloCart\Domain\Attribute\ProductAttribute` | `classes/Domain/Attribute/ProductAttribute.php` | A named property products can be described by (e.g. "Color", "Size") - deliberately NOT a Domain\Term\Term (Taxonomy's own docblock explains why): an attribute's whole purpose is its list of AttributeValue children, not a flat… |
@@ -113,10 +119,10 @@ This page is generated from the class docblocks. If a description looks stale, f
 | Class | File | Purpose |
 |---|---|---|
 | `VuloCart\Coupons\CouponRepository` | `modules/Coupons/CouponRepository.php` | Reads and writes coupons; `problem()` says why a code cannot be used, `discount()` what it takes off |
-| `VuloCart\Coupons\Discounts` | `modules/Coupons/Discounts.php` | Takes the applied code's discount off `vulocart_order_total` and off the taxed lines (`vulocart_tax_items`); records it on the order and counts the use |
+| `VuloCart\Coupons\Discounts` | `modules/Coupons/Discounts.php` | The codes applied to a cart (up to 5, `VuloCart()->discounts`) and what each takes off: worked out on the full price of the lines it is for (its products or categories, subcategories included), capped by what is left, `individual_use` never combined. Takes the total off `vulocart_order_total` and spreads it over the taxed lines (`vulocart_tax_items`); records `meta.coupons` on the order and counts each use. `order_coupons()` reads an order's codes, old `meta.coupon` included |
 | `VuloCart\Coupons\Install` | `modules/Coupons/Install.php` | Creates `vulocart_coupons`; copies vulocart-pro's old coupons once |
 | `VuloCart\Coupons\Module` | `modules/Coupons/Module.php` | Coupons module (the Marketing card) |
-| `VuloCart\Coupons\Rest` | `modules/Coupons/Rest.php` | Admin coupon routes and the public apply/remove routes; apply allows 10 failed codes per IP address in 15 minutes (429 after) |
+| `VuloCart\Coupons\Rest` | `modules/Coupons/Rest.php` | Admin coupon routes and the public applied/apply/remove routes; apply allows 10 codes that do not exist per IP address in 15 minutes (429 after) |
 
 ## `modules/Customer`
 

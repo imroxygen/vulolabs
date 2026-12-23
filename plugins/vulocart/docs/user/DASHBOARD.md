@@ -35,6 +35,10 @@ Before your first order the Dashboard shows "Get ready for your first order" wit
 
 For any dates, a breakdown by week or month, and a CSV export, use **VuloCart → Reports** ([REPORTS](REPORTS.md)).
 
+### Moving from WooCommerce
+
+While WooCommerce is active and holds products, coupons, customers or orders VuloCart has not copied yet, a **Bring your WooCommerce store into VuloCart** card offers to migrate them, then to deactivate WooCommerce. See [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md).
+
 ### Store insights (Pro)
 
 With VuloCart Pro and the Analytics module switched on, a **Store insights** section appears with conversion, lifetime value, retention, the checkout funnel, abandoned carts, top customers, AI insights and stock forecasts. Without it the section is not shown.

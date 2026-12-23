@@ -92,6 +92,8 @@ interface OrderDetail {
 	discount_total: number;
 	/** The coupon codes the order used, and what each took off. `coupon` is the first. */
 	coupons?: { code: string; discount: number }[];
+	/** Set on an order copied from WooCommerce (classes/Migration/WooCommerceMigrator.php). */
+	migrated_from?: { source: string; order_number: string } | null;
 	coupon: { code: string; discount: number } | null;
 	tags: string[];
 	payment_requests: string[];
@@ -800,6 +802,9 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						<span>{ sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ) }</span>
 						<span>{ money( order.total, order.currency ) }</span>
 						{ ( order.customer_name || order.customer_email ) && <span>{ order.customer_name || order.customer_email }</span> }
+						{ 'woocommerce' === order.migrated_from?.source && order.migrated_from.order_number && (
+							<span>{ sprintf( /* translators: %s: the order's number in WooCommerce. */ __( 'WooCommerce order #%s', 'vulocart' ), order.migrated_from.order_number ) }</span>
+						) }
 					</div>
 				</div>
 

@@ -16,6 +16,7 @@ Every hook, filter and JavaScript slot that vulocart-pro and third parties use t
 | `vulocart_update_pro_data` | filter | `array` | Pro reports its version and account link here |
 | `vulocart_is_data_populated` | filter | `false` | Pro answers `true` while installed, active and licensed. Read it through `Utill::vulocart_is_populated()` |
 | `vulocart_rest_controllers` | filter | `array<string, WP_REST_Controller>` | Add a controller to the central dispatcher. Anything that is not a `WP_REST_Controller` is ignored |
+| `vulocart_migrator_classes` | filter | `string[]` class names | Add a store migrator to the Dashboard's migration card: a class implementing `VuloCart\Migration\MigratorInterface` (extend `AbstractMigrator` for the mapping and batching) |
 
 ## Events
 
@@ -45,6 +46,7 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_checkout_steps` | filter | `array<{id, label, order, rest_base}>` | Add a checkout step descriptor |
 | `vulocart_checkout_mode` | filter | `'single_page'\|'multi_step'` | Change the checkout layout |
 | `vulocart_checkout_delivery` | filter | `'page'\|'popup'\|'drawer'\|'hosted'\|'one_click'` | Change where "Proceed to checkout" leads |
+| `vulocart_currency_decimals` | filter | `$decimals`, `$currency` | Decimals a currency's amounts have (`Currency::decimals()`): 0 for JPY and the other zero-decimal currencies, 3 for BHD, KWD and others, else 2. Totals are rounded to it |
 | `vulocart_payment_gateways` | filter | `array<id, PaymentGatewayInterface>` | Register a payment gateway |
 | `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address`, `cart_weight`, `cart_subtotal` |
 | `vulocart_tax_calculation` | filter | `null`, `$context` | A tax provider returns the whole result array (with `amount`), or null to use the built-in rates |

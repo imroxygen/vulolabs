@@ -36,8 +36,8 @@ Go to **Settings → Shipping & Tax → Zones** and click **Add Zone**. A zone i
 | Field | What it does |
 |---|---|
 | **Name** | For you; shoppers see the rate labels, not the zone name |
-| **Countries** | Two-letter country codes separated by commas, for example `US, CA` |
-| **Regions (optional)** | Country:state codes, for example `US:CA, US:NY`. A country with regions listed matches only those regions; the zone's other countries still match in full |
+| **Countries** | Search and pick the countries, for example *United States* and *Canada* |
+| **Regions (optional)** | Pick states or regions of the countries chosen, for example *California, United States*. A country with regions picked matches only those regions; the zone's other countries still match in full. For a country VuloCart has no region list for, type its code as country:region, for example `FR:IDF`. Removing a country also removes its regions |
 | **Priority** | When an address is in more than one zone, the higher priority wins. Give a narrow zone (one state) a higher priority than a wide one (the whole country) |
 
 Deleting a zone deletes its rates.
