@@ -27,6 +27,13 @@ class Test_Payments extends TestCase {
 	private $requests = array();
 
 	/**
+	 * What PayPal says about the money.
+	 *
+	 * @var string
+	 */
+	private $paypal_capture = 'COMPLETED';
+
+	/**
 	 * Switches both gateways on and answers their API calls.
 	 *
 	 * @return void
@@ -43,6 +50,7 @@ class Test_Payments extends TestCase {
 				'enable_paypal'           => true,
 				'paypal_client_id'        => 'client',
 				'paypal_client_secret'    => 'secret',
+				'paypal_webhook_id'       => 'hook',
 				'flat_rate_shipping_cost' => 5,
 			)
 		);
@@ -89,13 +97,28 @@ class Test_Payments extends TestCase {
 			);
 		}
 
-		$id = basename( dirname( $path ) );
+		if ( false !== strpos( $path, 'verify-webhook-signature' ) ) {
+			return $this->json( array( 'verification_status' => 'SUCCESS' ) );
+		}
+
+		$id = 'GET' === $args['method'] ? basename( $path ) : basename( dirname( $path ) );
 
 		return $this->json(
 			array(
 				'id'             => $id,
 				'status'         => 'COMPLETED',
-				'purchase_units' => array( array( 'payments' => array( 'captures' => array( array( 'amount' => $this->payments[ $id ] ) ) ) ) ),
+				'purchase_units' => array(
+					array(
+						'payments' => array(
+							'captures' => array(
+								array(
+									'status' => $this->paypal_capture,
+									'amount' => $this->payments[ $id ],
+								),
+							),
+						),
+					),
+				),
 			)
 		);
 	}
@@ -291,6 +314,87 @@ class Test_Payments extends TestCase {
 		$this->assertSame( 201, $status, wp_json_encode( $data ) );
 		$this->assertSame( 'paid', $this->stored( $data )->payment_status );
 		$this->assertSame( 25.0, (float) $this->stored( $data )->captured_amount );
+	}
+
+	/**
+	 * An order whose number is still being written (another shopper checking out at the same moment) does not stop this one.
+	 */
+	public function test_orders_placed_at_the_same_moment() {
+		global $wpdb;
+
+		$starting = array();
+		$watch    = static function ( $query ) use ( &$starting ) {
+			if ( preg_match( "/INSERT INTO \S*vulocart_orders\S* .*?VALUES \('([^']*)'/s", $query, $matches ) ) {
+				$starting[] = $matches[1];
+			}
+
+			return $query;
+		};
+		add_filter( 'query', $watch );
+		$this->place_order( $this->cart( array( array( $this->product( 10, array( 'type' => 'digital' ) ), 1 ) ) ) );
+		$order = $this->place_order( $this->cart( array( array( $this->product( 10, array( 'type' => 'digital' ) ), 1 ) ) ) );
+		remove_filter( 'query', $watch );
+
+		$this->assertCount( 2, array_unique( array_filter( $starting ) ), 'Two unfinished orders can exist side by side.' );
+		$this->assertSame( sprintf( 'VC-%06d', $order->id ), $order->order_number );
+		$this->assertSame( '', $wpdb->last_error );
+	}
+
+	/**
+	 * PayPal's window closed, but the money was declined: no order.
+	 */
+	public function test_declined_paypal_payment_is_refused() {
+		$token                = $this->cart( array( array( $this->product( 20 ), 1 ) ) );
+		$id                   = $this->start( $token, array(), 'paypal' )[1]['gateway_transaction_id'];
+		$this->paypal_capture = 'DECLINED';
+
+		$data = $this->finish( $token, array( 'order_id' => $id ), 'paypal' )[1];
+		$this->assertSame( 'failed', $data['status'] );
+		$this->assertNotEmpty( $data['error_message'] );
+		$this->assertSame( 409, $this->order( $token, $id, 'paypal' )[0] );
+	}
+
+	/**
+	 * A PayPal payment still clearing (an eCheck) leaves the order unpaid until PayPal reports how it ended.
+	 *
+	 * @dataProvider endings
+	 * @param string $capture  PayPal's final word.
+	 * @param string $expected The order's payment status.
+	 */
+	public function test_pending_paypal_payment_waits_for_paypal( string $capture, string $expected ) {
+		$token                = $this->cart( array( array( $this->product( 20 ), 1 ) ) );
+		$id                   = $this->start( $token, array(), 'paypal' )[1]['gateway_transaction_id'];
+		$this->paypal_capture = 'PENDING';
+		$this->finish( $token, array( 'order_id' => $id ), 'paypal' );
+
+		list( $status, $data ) = $this->order( $token, $id, 'paypal' );
+		$this->assertSame( 201, $status, wp_json_encode( $data ) );
+		$this->assertSame( 'pending', $this->stored( $data )->payment_status );
+
+		$this->paypal_capture = $capture;
+		$request              = new \WP_REST_Request( 'POST', '/' . VuloCart()->rest_namespace . '/payments/webhook/paypal' );
+		$request->set_body(
+			wp_json_encode(
+				array(
+					'event_type' => 'PAYMENT.CAPTURE.' . $capture,
+					'resource'   => array( 'supplementary_data' => array( 'related_ids' => array( 'order_id' => $id ) ) ),
+				)
+			)
+		);
+		$this->assertSame( 200, rest_do_request( $request )->get_status() );
+		$this->assertSame( $expected, $this->stored( $data )->payment_status );
+	}
+
+	/**
+	 * How a pending PayPal payment can end.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public function endings(): array {
+		return array(
+			'cleared'  => array( 'COMPLETED', 'paid' ),
+			'declined' => array( 'DECLINED', 'failed' ),
+		);
 	}
 
 	/**

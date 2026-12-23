@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { client } from '../../shared/cart';
 import type { CheckoutStepContext } from '../registry';
-import { failureMessage, intentBody } from './intent';
+import { acceptedIntentId, failureMessage, intentBody } from './intent';
+import type { IntentResponse } from './intent';
 
 interface PaypalButtons {
 	render: ( element: HTMLElement ) => Promise< void >;
@@ -93,18 +94,19 @@ export function PaypalWidget( context: CheckoutStepContext ) {
 					.Buttons( {
 						createOrder: () =>
 							client
-								.post< { gateway_transaction_id: string } >( '/payment/intent', intentBody( 'paypal', latest.current ), headers )
-								.then( ( response ) => response.data.gateway_transaction_id )
+								.post< IntentResponse >( '/payment/intent', intentBody( 'paypal', latest.current ), headers )
+								.then( ( response ) => acceptedIntentId( response.data ) )
 								.catch( ( failure ) => {
 									setError( failureMessage( failure ) );
 									throw failure;
 								} ),
 						onApprove: ( approval: { orderID: string } ) =>
 							client
-								.post< { gateway_transaction_id: string } >( '/payment/intent', { gateway: 'paypal', payment_data: { order_id: approval.orderID } }, headers )
+								.post< IntentResponse >( '/payment/intent', { gateway: 'paypal', payment_data: { order_id: approval.orderID } }, headers )
 								.then( ( response ) => {
+									const paymentIntentId = acceptedIntentId( response.data );
 									setError( null );
-									update( { paymentIntentId: response.data.gateway_transaction_id } );
+									update( { paymentIntentId } );
 								} )
 								.catch( ( failure ) => setError( failureMessage( failure ) ) ),
 						onCancel: () => setError( __( 'The PayPal payment was cancelled. You can try again.', 'vulocart' ) ),

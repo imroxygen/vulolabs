@@ -220,9 +220,11 @@ class PaypalGateway implements PaymentGatewayInterface {
             $path   = '/v2/checkout/orders/' . rawurlencode( (string) $context->payment_data['order_id'] );
             $result = $this->order_response_to_result( $this->request( 'POST', $path . '/' . $action ) );
 
-            // PayPal may answer without the amount taken, which the order is checked against: read it back.
-            if ( PaymentResult::CAPTURED === $result->status && $result->captured_amount <= 0 ) {
-                $result = $this->order_response_to_result( $this->request( 'GET', $path ) );
+            // PayPal may answer without saying what became of the money: read the order back.
+            if ( PaymentResult::REQUIRES_ACTION === $result->status && empty( $result->raw['purchase_units'][0]['payments'] ) ) {
+                $read = $this->order_response_to_result( $this->request( 'GET', $path ) );
+
+                return $read->gateway_transaction_id ? $read : $result;
             }
 
             return $result;
@@ -252,7 +254,8 @@ class PaypalGateway implements PaymentGatewayInterface {
     }
 
     /**
-     * Converts a PayPal order response into a `PaymentResult`.
+     * Converts a PayPal order response into a `PaymentResult`. A PayPal order is `COMPLETED` once it was processed, also
+     * when the money was declined or is still clearing, so the capture or authorization under it decides.
      *
      * @param array{success: bool, data: array<string, mixed>} $result A `request()` result.
      * @return PaymentResult
@@ -264,29 +267,54 @@ class PaypalGateway implements PaymentGatewayInterface {
             return PaymentResult::failed( $message, $result['data'] );
         }
 
-        $order          = $result['data'];
-        $order_id       = isset( $order['id'] ) ? (string) $order['id'] : null;
-        $status         = isset( $order['status'] ) ? (string) $order['status'] : '';
-        $captures       = $order['purchase_units'][0]['payments']['captures'] ?? array();
-        $authorizations = $order['purchase_units'][0]['payments']['authorizations'] ?? array();
+        $order    = $result['data'];
+        $order_id = isset( $order['id'] ) ? (string) $order['id'] : null;
+        $payments = $order['purchase_units'][0]['payments'] ?? array();
+        $payment  = $this->deciding_payment( $payments['captures'] ?? array() );
+        $payment  = $payment ? $payment : $this->deciding_payment( $payments['authorizations'] ?? array() );
+        $amount   = (float) ( $payment['amount']['value'] ?? 0 );
 
-        if ( ! empty( $captures[0]['amount']['value'] ) ) {
-            return new PaymentResult( true, PaymentResult::CAPTURED, $order_id, 0.0, (float) $captures[0]['amount']['value'], 0.0, null, null, $order );
+        switch ( $payment['status'] ?? '' ) {
+            case 'COMPLETED':
+            case 'PARTIALLY_REFUNDED':
+                return new PaymentResult( true, PaymentResult::CAPTURED, $order_id, 0.0, $amount, 0.0, null, null, $order );
+            case 'REFUNDED':
+                return new PaymentResult( true, PaymentResult::REFUNDED, $order_id, 0.0, 0.0, $amount, null, null, $order );
+            case 'CREATED':
+                return new PaymentResult( true, PaymentResult::AUTHORIZED, $order_id, $amount, 0.0, 0.0, null, null, $order );
+            case 'VOIDED':
+            case 'EXPIRED':
+                return new PaymentResult( true, PaymentResult::CANCELED, $order_id, 0.0, 0.0, 0.0, null, null, $order );
+            case 'DECLINED':
+            case 'DENIED':
+            case 'FAILED':
+                // `success` says PayPal's answer was read, not that the buyer paid: a webhook with this news is accepted.
+                return new PaymentResult( true, PaymentResult::FAILED, $order_id, 0.0, 0.0, 0.0, null, __( 'PayPal declined this payment. Try again or choose another way to pay.', 'vulocart' ), $order );
         }
 
-        if ( ! empty( $authorizations[0]['amount']['value'] ) ) {
-            return new PaymentResult( true, PaymentResult::AUTHORIZED, $order_id, (float) $authorizations[0]['amount']['value'], 0.0, 0.0, null, null, $order );
-        }
-
-        if ( 'COMPLETED' === $status ) {
-            return new PaymentResult( true, PaymentResult::CAPTURED, $order_id, 0.0, 0.0, 0.0, null, null, $order );
-        }
-
+        // Not approved yet, or PENDING: an eCheck or a review PayPal reports the end of by webhook.
         return new PaymentResult( true, PaymentResult::REQUIRES_ACTION, $order_id, 0.0, 0.0, 0.0, $order_id, null, $order );
     }
 
     /**
-     * The first authorization or capture id under a PayPal order.
+     * The capture (or authorization) that says how a PayPal order stands. A declined try can sit next to a later one
+     * that worked, so one that took or holds money comes first, then the newest.
+     *
+     * @param array<int, array<string, mixed>> $payments Captures or authorizations under one order.
+     * @return array<string, mixed>|null
+     */
+    private function deciding_payment( array $payments ) {
+        foreach ( $payments as $payment ) {
+            if ( in_array( $payment['status'] ?? '', array( 'COMPLETED', 'PARTIALLY_REFUNDED', 'REFUNDED', 'CREATED' ), true ) ) {
+                return $payment;
+            }
+        }
+
+        return $payments ? end( $payments ) : null;
+    }
+
+    /**
+     * The id of the authorization or capture that counts under a PayPal order.
      *
      * @param string $order_id  PayPal order id.
      * @param string $node_type 'authorizations' or 'captures'.
@@ -295,7 +323,9 @@ class PaypalGateway implements PaymentGatewayInterface {
     private function child_resource_id( string $order_id, string $node_type ) {
         $result = $this->request( 'GET', '/v2/checkout/orders/' . rawurlencode( $order_id ) );
 
-        return $result['data']['purchase_units'][0]['payments'][ $node_type ][0]['id'] ?? null;
+        $payment = $this->deciding_payment( $result['data']['purchase_units'][0]['payments'][ $node_type ] ?? array() );
+
+        return $payment['id'] ?? null;
     }
 
     /**
@@ -313,6 +343,17 @@ class PaypalGateway implements PaymentGatewayInterface {
 
         if ( ! $result['success'] ) {
             return PaymentResult::failed( isset( $result['data']['message'] ) ? (string) $result['data']['message'] : __( 'PayPal could not capture this payment.', 'vulocart' ), $result['data'] );
+        }
+
+        $status = (string) ( $result['data']['status'] ?? 'COMPLETED' );
+
+        if ( in_array( $status, array( 'DECLINED', 'FAILED' ), true ) ) {
+            return PaymentResult::failed( __( 'PayPal could not capture this payment.', 'vulocart' ), $result['data'] );
+        }
+
+        if ( 'PENDING' === $status ) {
+            // Still clearing: PayPal's webhook reports the end.
+            return new PaymentResult( true, PaymentResult::REQUIRES_ACTION, $gateway_transaction_id, $context->amount, 0.0, 0.0, null, null, $result['data'] );
         }
 
         $captured = isset( $result['data']['amount']['value'] ) ? (float) $result['data']['amount']['value'] : (float) $amount;

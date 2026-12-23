@@ -307,7 +307,18 @@ class PaymentService {
             return null;
         }
 
-        return $this->row_to_result( $this->current_state( $rows ) );
+        // Read again: a webhook may have been recorded just before the payment was claimed.
+        return $this->row_to_result( $this->current_state( $this->ledger->list_by_gateway_transaction_id( $gateway_transaction_id ) ) );
+    }
+
+    /**
+     * The order a payment belongs to.
+     *
+     * @param string $gateway_transaction_id The gateway's own id.
+     * @return int 0 when no order has it.
+     */
+    public function get_order_id_for_payment( string $gateway_transaction_id ): int {
+        return (int) current( array_filter( array_column( $this->ledger->list_by_gateway_transaction_id( $gateway_transaction_id ), 'order_id' ) ) );
     }
 
     /**

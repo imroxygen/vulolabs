@@ -22,6 +22,23 @@ export function intentBody( gateway: string, { cart, data }: CheckoutStepContext
 	};
 }
 
+/** What `POST /payment/intent` answers. A declined payment is a normal answer with `status: 'failed'`. */
+export interface IntentResponse {
+	gateway_transaction_id: string | null;
+	status: string;
+	client_secret: string | null;
+	error_message?: string | null;
+}
+
+/** The payment's id, or an error with the gateway's reason when it was declined. */
+export function acceptedIntentId( { status, gateway_transaction_id: id, error_message: message }: IntentResponse ): string {
+	if ( ! id || 'failed' === status || 'canceled' === status ) {
+		throw new Error( message || __( 'The payment could not be completed.', 'vulocart' ) );
+	}
+
+	return id;
+}
+
 /** The server's own message from a failed request, or the given fallback. */
 export function failureMessage( failure: unknown, fallback: string = __( 'The payment could not be completed.', 'vulocart' ) ): string {
 	const error = failure as { response?: { data?: { message?: string } }; message?: string } | null;

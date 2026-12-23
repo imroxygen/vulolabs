@@ -60,7 +60,7 @@ A gateway never sees a cart or an order object. This keeps the payment layer reu
 1. The storefront calls `POST /payment/intent` against the cart before the order exists. The gateway creates an intent and returns a `client_secret` (or equivalent).
 2. The gateway's JavaScript widget finishes the payment in the browser. The widget is the one registered with `registerPaymentMethodRenderer()` ([CHECKOUT-ENGINE](CHECKOUT-ENGINE.md)); until it has confirmed, "Place order" stays disabled.
 3. The storefront places the order with the intent's `gateway_transaction_id`. `check_intent_for_order()` refuses the order (409) unless the payment was made for this cart, is unused, was not failed or returned, is in the order's currency and covers its total. The order takes the gateway from the ledger, not from the request. `finalize_intent_for_order()` then claims the payment for the new order id and reports its current state. A webhook may already have moved it past what the synchronous call returned.
-4. Later changes arrive through `POST /payments/webhook/{gateway}`; `PaymentService::handle_webhook()` records each as a new ledger row.
+4. Later changes arrive through `POST /payments/webhook/{gateway}`; `PaymentService::handle_webhook()` records each as a new ledger row. An order still waiting for its payment then becomes paid or failed (`Rest::settle_order()`); orders already settled do not change.
 
 `charge_off_session()` charges a saved payment method with no cart or order (used by subscription renewals).
 

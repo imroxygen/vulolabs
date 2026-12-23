@@ -118,7 +118,15 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_methods( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
-        return rest_ensure_response( VuloCart()->payment_service->get_available_methods() );
+        /**
+         * `vulocart_checkout_payment_methods` - the payment methods this shopper is offered. Leave out one they cannot
+         * use (a wallet with nothing in it). Hiding is not a check: the gateway must still refuse.
+         *
+         * @param array<int, array{id: string, label: string, supports_recurring: bool}> $methods Methods switched on.
+         */
+        $methods = (array) apply_filters( 'vulocart_checkout_payment_methods', VuloCart()->payment_service->get_available_methods() );
+
+        return rest_ensure_response( array_values( $methods ) );
     }
 
     /**
@@ -295,7 +303,49 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_webhook_verification_failed', esc_html( (string) $result->error_message ), array( 'status' => 400 ) );
         }
 
+        if ( $result->gateway_transaction_id && ! $this->settle_order( $result ) ) {
+            return new \WP_Error( 'vulocart_webhook_too_early', 'The order is still being written. Send this event again.', array( 'status' => 503 ) );
+        }
+
         return rest_ensure_response( array( 'received' => true ) );
+    }
+
+    /**
+     * Brings a waiting order up to date when its gateway reports how the payment ended: an eCheck that cleared, a bank
+     * that said no. Only an unpaid order changes; refunds are recorded where they are made.
+     *
+     * @param \VuloCart\Payment\Domain\PaymentResult $result What the gateway reported.
+     * @return bool False when the order is still being written, so the gateway must send the event again.
+     */
+    private function settle_order( $result ): bool {
+        $status = $result->to_order_payment_status();
+
+        if ( ! in_array( $status, array( 'paid', 'failed' ), true ) || ! isset( VuloCart()->order_service ) ) {
+            return true;
+        }
+
+        $order_id = VuloCart()->payment_service->get_order_id_for_payment( (string) $result->gateway_transaction_id );
+        $order    = $order_id ? VuloCart()->order_service->get_order( $order_id ) : null;
+
+        if ( ! $order ) {
+            return true;
+        }
+
+        // Checkout has claimed the payment but not saved it on the order yet.
+        if ( ! $order->gateway_transaction_id ) {
+            return false;
+        }
+
+        if ( $order->gateway_transaction_id !== $result->gateway_transaction_id || 'pending' !== $order->payment_status ) {
+            return true;
+        }
+
+        $order->payment_status    = $status;
+        $order->authorized_amount = $result->authorized_amount;
+        $order->captured_amount   = $result->captured_amount;
+        VuloCart()->order_service->apply_payment_result( $order );
+
+        return true;
     }
 
     /**

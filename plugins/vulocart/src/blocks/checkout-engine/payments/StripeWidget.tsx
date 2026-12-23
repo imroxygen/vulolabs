@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { client } from '../../shared/cart';
 import type { CheckoutStepContext } from '../registry';
-import { failureMessage, intentBody } from './intent';
+import { acceptedIntentId, failureMessage, intentBody } from './intent';
+import type { IntentResponse } from './intent';
 
 interface StripeCardElement {
 	mount: ( element: HTMLElement ) => void;
@@ -19,12 +20,6 @@ declare global {
 	interface Window {
 		Stripe?: ( publishableKey: string ) => StripeInstance;
 	}
-}
-
-interface IntentResponse {
-	gateway_transaction_id: string;
-	status: string;
-	client_secret: string | null;
 }
 
 let stripeJs: Promise< void > | null = null;
@@ -118,7 +113,8 @@ export function StripeWidget( context: CheckoutStepContext ) {
 				return client.post< IntentResponse >( '/payment/intent', intentBody( 'stripe', context, { payment_data: { payment_method_id: paymentMethod.id } } ), headers );
 			} )
 			.then( ( response ) => {
-				const { status, gateway_transaction_id: intentId, client_secret: clientSecret } = response.data;
+				const { status, client_secret: clientSecret } = response.data;
+				const intentId = acceptedIntentId( response.data );
 
 				if ( 'requires_action' !== status || ! clientSecret || ! stripe.current ) {
 					return intentId;
@@ -132,7 +128,7 @@ export function StripeWidget( context: CheckoutStepContext ) {
 
 					return client
 						.post< IntentResponse >( '/payment/intent', { gateway: 'stripe', payment_data: { payment_intent_id: intentId } }, headers )
-						.then( ( final ) => final.data.gateway_transaction_id );
+						.then( ( final ) => acceptedIntentId( final.data ) );
 				} );
 			} )
 			.then( ( intentId ) => update( { paymentIntentId: intentId } ) )

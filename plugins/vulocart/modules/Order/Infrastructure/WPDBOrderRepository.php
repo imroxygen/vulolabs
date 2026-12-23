@@ -332,7 +332,9 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
         $wpdb->insert(
             $this->get_orders_table(),
             array(
-                'order_number'       => '',
+                // The number needs the row's id. Until then a value of its own: the column is unique, so two orders
+                // placed at the same moment must not both start out blank.
+                'order_number'       => 'new-' . wp_generate_password( 28, false ),
                 'access_token'       => $order->access_token,
                 'cart_token'         => $order->cart_token,
                 'customer_email'     => $order->customer_email,
