@@ -139,7 +139,7 @@ class Discounts {
     /**
      * Which lines a coupon applies to: all of them, or those of its products and categories.
      *
-     * @param array<string, mixed>                  $coupon Coupon row.
+     * @param array<string, mixed>                    $coupon Coupon row.
      * @param array<int|string, array<string, mixed>> $lines  Lines with `product_id`.
      * @return array<int, int|string> Line keys.
      */
@@ -168,7 +168,7 @@ class Discounts {
     /**
      * Why a coupon cannot be used on these lines, or null when it can.
      *
-     * @param array<string, mixed>                  $coupon Coupon row.
+     * @param array<string, mixed>                    $coupon Coupon row.
      * @param array<int|string, array<string, mixed>> $lines  Lines with `product_id` and `amount`.
      * @return string|null A message for the shopper.
      */
@@ -185,9 +185,9 @@ class Discounts {
     /**
      * Works out the discount of the codes applied to a cart on some lines.
      *
-     * @param string                                $cart_token Cart token.
+     * @param string                                  $cart_token Cart token.
      * @param array<int|string, array<string, mixed>> $lines      Lines with `product_id` and `amount`.
-     * @param string|null                           $currency   ISO 4217 code; null means the store currency.
+     * @param string|null                             $currency   ISO 4217 code; null means the store currency.
      * @return array{coupons: array<int, array{coupon: array<string, mixed>, discount: float}>, lines: array<int|string, float>, total: float}
      */
     public function calculate( string $cart_token, array $lines, $currency = null ): array {
@@ -254,11 +254,11 @@ class Discounts {
      * Spreads one coupon's discount over its lines by what is left of each; the last line takes the rounding
      * difference, and no line goes below zero.
      *
-     * @param float                   $discount  The coupon's discount.
-     * @param array<int, int|string>  $keys      Its lines.
+     * @param float                    $discount  The coupon's discount.
+     * @param array<int, int|string>   $keys      Its lines.
      * @param array<int|string, float> $remaining What is left of each line, updated.
      * @param array<int|string, float> $taken     The discount on each line so far, updated.
-     * @param string|null             $currency  ISO 4217 code.
+     * @param string|null              $currency  ISO 4217 code.
      * @return void
      */
     private function spread( float $discount, array $keys, array &$remaining, array &$taken, $currency ): void {

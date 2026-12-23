@@ -5,29 +5,45 @@ import { formatMoney } from '../shared/money';
 
 interface CouponFieldProps {
 	cartToken: string;
-	/** The discount the order summary currently shows, so an applied code reads "−$5.00". */
+	/** The discount the order summary currently shows; when it changes, the codes are read again. */
 	discount: number;
 	currency: string | null;
 }
 
+interface AppliedCode {
+	code: string;
+	discount: number;
+}
+
+interface AppliedResponse {
+	codes: AppliedCode[];
+	discount: number;
+}
+
+/** How many codes one order can use (Coupons\Discounts::MAX_CODES). */
+const MAX_CODES = 5;
+
 /**
- * "Have a coupon?" in the checkout's order summary (the Coupons module). `POST /coupons/apply` checks the code against
- * the cart and keeps it on the checkout session; the summary then re-prices (`vulocart:checkout-refresh`), and the
- * order is placed with the same discount. A code applied earlier (another tab, a reload) is read back from the session.
+ * "Have a coupon?" in the checkout's order summary (the Coupons module). `POST /coupons/apply` checks a code against
+ * the cart and adds it to the codes kept on the checkout session; the summary then re-prices
+ * (`vulocart:checkout-refresh`), and the order is placed with the same discount. Each applied code is listed with what
+ * it takes off and can be removed on its own. Codes applied earlier (another tab, a reload) are read back from
+ * `GET /coupons/applied`, which leaves out a code that stopped being valid.
  */
 export function CouponField( { cartToken, discount, currency }: CouponFieldProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ code, setCode ] = useState( '' );
-	const [ applied, setApplied ] = useState< string | null >( null );
+	const [ applied, setApplied ] = useState< AppliedCode[] >( [] );
 	const [ error, setError ] = useState< string | null >( null );
 	const [ isBusy, setIsBusy ] = useState( false );
+	const headers = { 'X-Cart-Token': cartToken };
 
 	useEffect( () => {
 		client
-			.get< { meta?: { coupon_code?: string | null } } >( `/checkout/sessions/${ cartToken }` )
-			.then( ( response ) => setApplied( response.data?.meta?.coupon_code || null ) )
+			.get< AppliedResponse >( '/coupons/applied', { headers } )
+			.then( ( response ) => setApplied( response.data?.codes || [] ) )
 			.catch( () => undefined );
-	}, [ cartToken ] );
+	}, [ cartToken, discount ] );
 
 	const refresh = () => window.dispatchEvent( new Event( 'vulocart:checkout-refresh' ) );
 
@@ -40,9 +56,9 @@ export function CouponField( { cartToken, discount, currency }: CouponFieldProps
 		setError( null );
 
 		client
-			.post< { code: string } >( '/coupons/apply', { code: code.trim() }, { headers: { 'X-Cart-Token': cartToken } } )
+			.post< AppliedResponse >( '/coupons/apply', { code: code.trim() }, { headers } )
 			.then( ( response ) => {
-				setApplied( response.data.code );
+				setApplied( response.data.codes || [] );
 				setCode( '' );
 				setIsOpen( false );
 				refresh();
@@ -51,45 +67,57 @@ export function CouponField( { cartToken, discount, currency }: CouponFieldProps
 			.finally( () => setIsBusy( false ) );
 	};
 
-	const remove = () => {
+	const remove = ( removed: string ) => {
 		setIsBusy( true );
 
 		client
-			.post( '/coupons/remove', {}, { headers: { 'X-Cart-Token': cartToken } } )
-			.then( () => {
-				setApplied( null );
+			.post< AppliedResponse >( '/coupons/remove', { code: removed }, { headers } )
+			.then( ( response ) => {
+				setApplied( response.data.codes || [] );
 				refresh();
 			} )
 			.catch( () => undefined )
 			.finally( () => setIsBusy( false ) );
 	};
 
-	if ( applied ) {
-		return (
-			<div className="vulocart-checkout-coupon is-applied">
-				<span>
-					{ sprintf( /* translators: %s: coupon code. */ __( 'Coupon %s', 'vulocart' ), applied ) }
-					{ discount > 0 && <strong>{ ` −${ formatMoney( discount, currency ) }` }</strong> }
-				</span>
-				<button type="button" className="vulocart-checkout-coupon-remove" disabled={ isBusy } onClick={ remove }>
-					{ __( 'Remove', 'vulocart' ) }
-				</button>
-			</div>
-		);
-	}
+	const list = applied.length > 0 && (
+		<ul className="vulocart-checkout-coupon-codes">
+			{ applied.map( ( entry ) => (
+				<li key={ entry.code } className="vulocart-checkout-coupon-code">
+					<span>
+						{ sprintf( /* translators: %s: coupon code. */ __( 'Coupon %s', 'vulocart' ), entry.code ) }
+						{ entry.discount > 0 && <strong>{ ` −${ formatMoney( entry.discount, currency ) }` }</strong> }
+					</span>
+					<button
+						type="button"
+						className="vulocart-checkout-coupon-remove"
+						disabled={ isBusy }
+						aria-label={ sprintf( /* translators: %s: coupon code. */ __( 'Remove coupon %s', 'vulocart' ), entry.code ) }
+						onClick={ () => remove( entry.code ) }
+					>
+						{ __( 'Remove', 'vulocart' ) }
+					</button>
+				</li>
+			) ) }
+		</ul>
+	);
 
 	if ( ! isOpen ) {
 		return (
 			<div className="vulocart-checkout-coupon">
-				<button type="button" className="vulocart-checkout-coupon-toggle" onClick={ () => setIsOpen( true ) }>
-					{ __( 'Have a coupon code?', 'vulocart' ) }
-				</button>
+				{ list }
+				{ applied.length < MAX_CODES && (
+					<button type="button" className="vulocart-checkout-coupon-toggle" onClick={ () => setIsOpen( true ) }>
+						{ applied.length > 0 ? __( 'Add another code', 'vulocart' ) : __( 'Have a coupon code?', 'vulocart' ) }
+					</button>
+				) }
 			</div>
 		);
 	}
 
 	return (
 		<div className="vulocart-checkout-coupon is-open">
+			{ list }
 			<div className="vulocart-checkout-coupon-form">
 				<label className="screen-reader-text" htmlFor="vulocart-coupon-code">
 					{ __( 'Coupon code', 'vulocart' ) }

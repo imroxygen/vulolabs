@@ -131,7 +131,7 @@ class StripeGateway implements PaymentGatewayInterface {
     protected function to_minor_unit( float $amount, string $currency ): int {
         $factor = $this->minor_factor( $currency );
 
-        if ( $factor !== (int) pow( 10, Currency::decimals( $currency ) ) ) {
+        if ( (int) pow( 10, Currency::decimals( $currency ) ) !== $factor ) {
             // ISK, UGX: whole units, sent in hundredths.
             return (int) round( $amount ) * $factor;
         }

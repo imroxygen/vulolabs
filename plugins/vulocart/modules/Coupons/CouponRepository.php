@@ -186,9 +186,18 @@ class CouponRepository {
             $value = json_decode( $value, true );
         }
 
-        return is_array( $value ) ? array_values( array_filter( $value, static function ( $item ) {
-            return '' !== $item && null !== $item && 0 !== $item;
-        } ) ) : array();
+        if ( ! is_array( $value ) ) {
+            return array();
+        }
+
+        return array_values(
+            array_filter(
+                $value,
+                static function ( $item ) {
+                    return '' !== $item && null !== $item && 0 !== $item;
+                }
+            )
+        );
     }
 
     /**

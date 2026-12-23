@@ -15,7 +15,6 @@ use VuloCart\Cart\Domain\CartItemRejected;
 use VuloCart\Cart\Domain\CartRepositoryInterface;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Events\EventDispatcher;
-use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -93,7 +92,8 @@ class CartService {
             return $cart;
         }
 
-        $cart = new Cart( null, $token, Utill::SETTINGS_DEFAULTS['default_currency'] );
+        // The store's currency (Settings → General), not the built-in default: a cart is charged in its currency.
+        $cart = new Cart( null, $token, \VuloCart\Currency::code() );
 
         return $this->repository->insert( $cart );
     }

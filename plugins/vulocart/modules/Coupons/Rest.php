@@ -153,20 +153,20 @@ class Rest extends \WP_REST_Controller {
      */
     private function to_response( array $row ): array {
         return array(
-            'id'           => (int) $row['id'],
-            'code'         => (string) $row['code'],
-            'amount_type'  => (string) $row['amount_type'],
-            'amount'       => (float) $row['amount'],
-            'min_subtotal' => null === $row['min_subtotal'] ? null : (float) $row['min_subtotal'],
-            'usage_limit'  => null === $row['usage_limit'] ? null : (int) $row['usage_limit'],
-            'times_used'   => (int) $row['times_used'],
-            'expires_at'   => $row['expires_at'],
-            'is_active'    => (bool) $row['is_active'],
-            'product_ids'  => array_map( 'intval', CouponRepository::list_field( $row['product_ids'] ?? null ) ),
-            'categories'   => array_map( 'strval', CouponRepository::list_field( $row['categories'] ?? null ) ),
+            'id'             => (int) $row['id'],
+            'code'           => (string) $row['code'],
+            'amount_type'    => (string) $row['amount_type'],
+            'amount'         => (float) $row['amount'],
+            'min_subtotal'   => null === $row['min_subtotal'] ? null : (float) $row['min_subtotal'],
+            'usage_limit'    => null === $row['usage_limit'] ? null : (int) $row['usage_limit'],
+            'times_used'     => (int) $row['times_used'],
+            'expires_at'     => $row['expires_at'],
+            'is_active'      => (bool) $row['is_active'],
+            'product_ids'    => array_map( 'intval', CouponRepository::list_field( $row['product_ids'] ?? null ) ),
+            'categories'     => array_map( 'strval', CouponRepository::list_field( $row['categories'] ?? null ) ),
             'individual_use' => ! empty( $row['individual_use'] ),
-            'created_at'   => $row['created_at'],
-            'updated_at'   => $row['updated_at'],
+            'created_at'     => $row['created_at'],
+            'updated_at'     => $row['updated_at'],
         );
     }
 
@@ -480,7 +480,7 @@ class Rest extends \WP_REST_Controller {
 
         return rest_ensure_response(
             $response + array(
-                'code' => (string) $coupon['code'],
+                'code'          => (string) $coupon['code'],
                 // What the new code takes off on top of the others.
                 'code_discount' => $added ? (float) reset( $added )['discount'] : 0.0,
             )
