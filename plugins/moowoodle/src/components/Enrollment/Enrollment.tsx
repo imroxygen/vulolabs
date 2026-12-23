@@ -57,8 +57,10 @@ const Enrollment: React.FC = () => {
 					title = row.group_name;
 				} else if (row.cohort_name) {
 					title = row.cohort_name;
-				}else if (row.company_name) {
+				} else if (row.company_name) {
 					title = row.company_name;
+				} else if (row.company_license_name) {
+					title = row.company_license_name;
 				}
 
 				return (
