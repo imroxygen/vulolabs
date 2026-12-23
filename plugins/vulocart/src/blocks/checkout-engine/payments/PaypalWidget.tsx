@@ -57,7 +57,7 @@ function loadPaypalSdk( config: PaypalConfig ): Promise< void > {
  * The `paypal` payment method's form: PayPal's own button, which runs the approval in PayPal's window.
  * `createOrder` is the first `POST /payment/intent` (PaypalGateway::authorize() creates the PayPal order);
  * `onApprove` is the second, with `payment_data.order_id`, which captures or authorizes it. Then `paymentIntentId` is
- * set and the checkout's "Place order" button appears.
+ * set and the checkout places the order.
  */
 export function PaypalWidget( context: CheckoutStepContext ) {
 	const { data, update, cartToken } = context;

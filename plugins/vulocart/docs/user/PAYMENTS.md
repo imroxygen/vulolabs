@@ -53,7 +53,7 @@ For each: create an account with the provider, copy its keys into VuloCart, then
 | **Client ID** and **Client secret** | From your app in the PayPal developer dashboard (Apps & Credentials) |
 | **Webhook ID** | From a webhook on that app pointing to `https://your-site.com/wp-json/vulocart/v1/payments/webhook/paypal` |
 
-A method is offered at checkout only when it is switched on and its keys are saved. On the **Payment** step the buyer sees a card form (Stripe) or the PayPal buttons, and **Place order** stays disabled until the provider has confirmed the payment. Some cards ask for an extra check (3-D Secure); the buyer completes it in the same window. Card details go from the buyer to Stripe or PayPal directly and never reach your site.
+A method is offered at checkout only when it is switched on and its keys are saved. On the **Payment** step the buyer sees a card form (Stripe) or the PayPal buttons. Paying places the order; there is no second button to press. If the order cannot be placed (a product just sold out), the money goes back automatically, and if a buyer loses the page right after paying, it goes back within about two hours. If the provider refuses to return it, you get an email. This relies on WordPress's scheduled tasks (WP-Cron) running on your site. Some cards ask for an extra check (3-D Secure); the buyer completes it in the same window. Card details go from the buyer to Stripe or PayPal directly and never reach your site.
 
 ### Card charging (online gateways)
 

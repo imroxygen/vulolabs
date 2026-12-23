@@ -158,12 +158,12 @@ class WPDBTransactionLedger {
                 WHERE gateway_transaction_id IS NOT NULL
                 GROUP BY gateway_transaction_id
                 HAVING MIN(id) > %d
-                    AND MAX(cart_token) IS NOT NULL
+                    AND COUNT(DISTINCT cart_token) = 1
                     AND MAX(order_id) IS NULL
                     AND MAX(amount) > 0
-                    AND SUM(type IN ('refund', 'cancel') OR status IN ('failed', 'refunded', 'canceled')) = 0
+                    AND SUM(type IN ('refund', 'cancel') OR status IN ('refunded', 'canceled')) = 0
                     AND ( ( SUM(status IN ('captured', 'authorized')) > 0 AND MAX(created_at) < DATE_SUB(NOW(), INTERVAL %d HOUR) )
-                        OR MAX(created_at) < DATE_SUB(NOW(), INTERVAL %d HOUR) )
+                        OR ( SUM(status = 'failed') = 0 AND MAX(created_at) < DATE_SUB(NOW(), INTERVAL %d HOUR) ) )
                 ORDER BY MIN(id)
                 LIMIT %d",
                 $since_id,

@@ -751,7 +751,14 @@ class PaymentService {
         }
 
         $existing = $this->ledger->find_by_gateway_transaction_id( $result->gateway_transaction_id );
-        $amount   = max( $result->captured_amount, $result->authorized_amount );
+
+        // Razorpay's payment has its own id and names the payment checkout started in `order_id`: that one knows the cart.
+        if ( ! $existing && ! empty( $result->raw['order_id'] ) && is_string( $result->raw['order_id'] ) ) {
+            $started  = $this->ledger->find_by_gateway_transaction_id( $result->raw['order_id'] );
+            $existing = $started && $gateway_id === $started['gateway'] ? $started : null;
+        }
+
+        $amount = max( $result->captured_amount, $result->authorized_amount );
 
         // An event about a payment that took nothing yet: keep the amount asked for.
         if ( $amount <= 0 && $existing ) {

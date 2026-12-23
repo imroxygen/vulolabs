@@ -88,11 +88,12 @@ class Test_Payments extends TestCase {
 				$status                = 'pm_3ds' === ( $body['payment_method'] ?? '' ) ? 'requires_action' : $status;
 				$this->payments[ $id ] = $this->stripe( $id, (int) $body['amount'], $body['currency'], $status );
 			} elseif ( in_array( basename( $path ), array( 'cancel', 'capture' ), true ) ) {
-				if ( $this->refuse_refunds ) {
+				$id = basename( dirname( $path ) );
+
+				if ( $this->refuse_refunds || 'succeeded' === $this->payments[ $id ]['status'] ) {
 					return $this->json( array( 'error' => array( 'message' => 'Not possible now.' ) ), 400 );
 				}
 
-				$id                              = basename( dirname( $path ) );
 				$this->payments[ $id ]['status'] = 'cancel' === basename( $path ) ? 'canceled' : 'succeeded';
 			} else {
 				$id = basename( $path );
@@ -575,6 +576,99 @@ class Test_Payments extends TestCase {
 		);
 
 		return rest_do_request( $request )->get_status();
+	}
+
+	/**
+	 * Runs the hourly job as if every payment so far was made some hours ago.
+	 *
+	 * @param int $hours Hours.
+	 * @return void
+	 */
+	private function hours_later( int $hours ): void {
+		global $wpdb;
+
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}vulocart_payment_transactions SET created_at = DATE_SUB(created_at, INTERVAL %d HOUR)", $hours ) ); // phpcs:ignore WordPress.DB
+		do_action( 'vulocart_return_abandoned_payments' );
+	}
+
+	/**
+	 * Paid, then the page was closed: the money goes back after an hour, once. Paid orders are not touched.
+	 */
+	public function test_payment_left_without_an_order_is_returned() {
+		update_option( 'vulocart_abandoned_payments_since', 0 );
+		list( $token, $payment ) = $this->paid_cart( 10 );
+		list( $other, $used )    = $this->paid_cart( 10 );
+		$placed                  = $this->order( $other, $used )[1];
+
+		$this->hours_later( 0 );
+		$this->assertSame( 0, $this->sent( 'POST /v1/refunds' ), 'The shopper may still be there.' );
+
+		$this->hours_later( 2 );
+		$this->hours_later( 2 );
+		$this->assertSame( 1, $this->sent( 'POST /v1/refunds' ) );
+		$this->assertSame( 'paid', $this->stored( $placed )->payment_status );
+
+		list( $status, $data ) = $this->order( $token, $payment );
+		$this->assertSame( array( 409, true ), array( $status, $data['data']['pay_again'] ), 'Back after all: pay again.' );
+	}
+
+	/**
+	 * The gateway refuses: the store is emailed once and the payment is not tried every hour.
+	 */
+	public function test_abandoned_payment_that_cannot_be_returned() {
+		update_option( 'vulocart_abandoned_payments_since', 0 );
+		$payment              = $this->paid_cart( 10 )[1];
+		$this->refuse_refunds = true;
+		reset_phpmailer_instance();
+		$this->hours_later( 2 );
+		$this->hours_later( 2 );
+
+		$this->assertSame( 1, $this->sent( 'POST /v1/refunds' ) );
+		$mails = tests_retrieve_phpmailer_instance()->mock_sent;
+		$this->assertCount( 1, $mails );
+		$this->assertStringContainsString( $payment, $mails[0]['body'] );
+	}
+
+	/**
+	 * Left at the bank's 3-D Secure page: cancelled after a day, or refunded when Stripe took the money and the store
+	 * never heard. A declined try before a successful one does not hide the payment.
+	 */
+	public function test_unfinished_payment_is_ended_after_a_day() {
+		update_option( 'vulocart_abandoned_payments_since', 0 );
+		$ids = array();
+
+		foreach ( array( 'left', 'taken', 'declined' ) as $case ) {
+			$token        = $this->cart( array( array( $this->product( 10 ), 1 ) ) );
+			$ids[ $case ] = $this->start( $token, array( 'payment_method_id' => 'pm_3ds' ) )[1]['gateway_transaction_id'];
+		}
+
+		$this->payments[ $ids['taken'] ]['status'] = 'succeeded';
+		$this->webhook( 'payment_failed', $this->stripe( $ids['declined'], 1500, 'usd', 'requires_payment_method' ) );
+		$this->webhook( 'succeeded', $this->stripe( $ids['declined'], 1500 ) );
+
+		$this->hours_later( 2 );
+		$this->assertSame( 1, $this->sent( 'POST /v1/refunds' ), 'Only the one known to be paid.' );
+		$this->assertSame( 0, $this->sent( "POST /v1/payment_intents/{$ids['left']}/cancel" ) );
+
+		$this->hours_later( 24 );
+		$this->hours_later( 24 );
+		$this->assertSame( 1, $this->sent( "POST /v1/payment_intents/{$ids['left']}/cancel" ) );
+		$this->assertSame( 1, $this->sent( "POST /v1/payment_intents/{$ids['taken']}/cancel" ) );
+		$this->assertSame( 2, $this->sent( 'POST /v1/refunds' ) );
+	}
+
+	/**
+	 * Payments from before the store had this job may have been settled by hand.
+	 */
+	public function test_older_payments_are_left_alone() {
+		$this->paid_cart( 10 );
+		delete_option( 'vulocart_abandoned_payments_since' );
+		wp_clear_scheduled_hook( 'vulocart_return_abandoned_payments' );
+		( new \VuloCart\Payment\Application\AbandonedPayments( VuloCart()->payment_service, new \VuloCart\Payment\Infrastructure\WPDBTransactionLedger() ) )->maybe_schedule();
+		$this->assertNotFalse( wp_next_scheduled( 'vulocart_return_abandoned_payments' ) );
+
+		$this->hours_later( 48 );
+		$this->assertSame( 0, $this->sent( 'POST /v1/refunds' ) );
 	}
 
 	/**

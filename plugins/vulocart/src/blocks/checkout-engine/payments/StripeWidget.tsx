@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { client } from '../../shared/cart';
+import { formatMoney } from '../../shared/money';
 import type { CheckoutStepContext } from '../registry';
 import { acceptedIntentId, failureMessage, intentBody } from './intent';
 import type { IntentResponse } from './intent';
@@ -54,10 +55,10 @@ function loadStripeJs(): Promise< void > {
  * The `stripe` payment method's form: a Stripe Elements card field. The card is turned into a PaymentMethod in the
  * browser, then `POST /payment/intent` creates and confirms the payment (StripeGateway::authorize()). A 3-D Secure
  * challenge is finished with `confirmCardPayment()` and read back with a second call. Once confirmed,
- * `paymentIntentId` is set and the checkout's "Place order" button appears.
+ * `paymentIntentId` is set and the checkout places the order.
  */
 export function StripeWidget( context: CheckoutStepContext ) {
-	const { data, update, cartToken } = context;
+	const { data, update, cartToken, summary, isLastStep } = context;
 	const [ isReady, setIsReady ] = useState( false );
 	const [ isSubmitting, setIsSubmitting ] = useState( false );
 	const [ error, setError ] = useState< string | null >( null );

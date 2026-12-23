@@ -12,7 +12,7 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 | `test-shipping-zones.php` | Zones by country and region, priority, weight bands, the free-shipping threshold, carts with nothing to ship, validation and admin access |
 | `test-product-variants.php` | Variant prices, weights and stock; a variant is required; sold-out and too-many are refused; stock is taken once |
 | `test-product-stock.php` | Sold-out, too-many and unpublished products are refused in the cart and at checkout; stock is taken once, when paid; the update of the orders table; an order needs a shipping method offered for its address |
-| `test-payments.php` | Stripe and PayPal checkouts, both answered by the test: 3-D Secure, payments that are too small, already used, from another cart or made up, webhooks out of order; a refused order gives the payment back (refund, release, one that clears later, one the gateway keeps); refused refunds, captures and releases change nothing |
+| `test-payments.php` | Stripe and PayPal checkouts, both answered by the test: 3-D Secure, payments that are too small, already used, from another cart or made up, webhooks out of order; a refused order gives the payment back (refund, release, one that clears later, one the gateway keeps); refused refunds, captures and releases change nothing; payments left without an order are returned by the hourly job |
 | `test-sales-reports.php` | Gross, discounts, shipping, tax, refunds and net for a period, buckets, breakdowns, the previous period, admin access |
 | `test-dashboard.php` | Dashboard revenue after part refunds, full refunds and unpaid orders |
 | `test-digital-delivery.php` | Billing-only checkout when nothing ships; Online access pages locked to buyers with a working link |
