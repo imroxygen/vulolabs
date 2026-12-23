@@ -51,15 +51,15 @@ class WooCommerceMigrator extends AbstractMigrator {
 	 * WooCommerce payment method id => VuloCart gateway id. Anything else keeps WooCommerce's id.
 	 */
 	const PAYMENT_METHODS = array(
-		'stripe'           => 'stripe',
-		'stripe_cc'        => 'stripe',
+		'stripe'               => 'stripe',
+		'stripe_cc'            => 'stripe',
 		'woocommerce_payments' => 'stripe',
-		'ppcp-gateway'     => 'paypal',
-		'ppec_paypal'      => 'paypal',
-		'paypal'           => 'paypal',
-		'cod'              => 'cash-on-delivery',
-		'bacs'             => 'bank-transfer',
-		'cheque'           => 'manual',
+		'ppcp-gateway'         => 'paypal',
+		'ppec_paypal'          => 'paypal',
+		'paypal'               => 'paypal',
+		'cod'                  => 'cash-on-delivery',
+		'bacs'                 => 'bank-transfer',
+		'cheque'               => 'manual',
 	);
 
 	/**
@@ -507,7 +507,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 			}
 
 			if ( ! isset( $this->term_slugs[ $target ] ) ) {
-				$term                         = VuloCart()->term_service->get_term( $target );
+				$term                        = VuloCart()->term_service->get_term( $target );
 				$this->term_slugs[ $target ] = $term ? (string) $term->slug : '';
 			}
 
@@ -1018,9 +1018,9 @@ class WooCommerceMigrator extends AbstractMigrator {
 	/**
 	 * Whether a WooCommerce variation covers one combination of values. An empty value on the variation means "any".
 	 *
-	 * @param \WC_Product_Variation              $variation   WooCommerce variation.
-	 * @param array<int, array<string, mixed>>   $options     Options, with `match` keys.
-	 * @param array<int, array<string, string>>  $combination One value per option, with `match` keys.
+	 * @param \WC_Product_Variation             $variation   WooCommerce variation.
+	 * @param array<int, array<string, mixed>>  $options     Options, with `match` keys.
+	 * @param array<int, array<string, string>> $combination One value per option, with `match` keys.
 	 * @return bool
 	 */
 	private function variation_matches( \WC_Product_Variation $variation, array $options, array $combination ): bool {
@@ -1131,14 +1131,14 @@ class WooCommerceMigrator extends AbstractMigrator {
 
 		$unsupported = array_filter(
 			array(
-				__( 'excluded products', 'vulocart' )     => (bool) $coupon->get_excluded_product_ids( 'edit' ),
-				__( 'excluded categories', 'vulocart' )   => (bool) $coupon->get_excluded_product_categories( 'edit' ),
-				__( 'a maximum spend', 'vulocart' )       => (float) $coupon->get_maximum_amount( 'edit' ) > 0,
-				__( 'free shipping', 'vulocart' )         => (bool) $coupon->get_free_shipping( 'edit' ),
-				__( 'allowed emails', 'vulocart' )        => (bool) $coupon->get_email_restrictions( 'edit' ),
-				__( 'a limit per customer', 'vulocart' )  => $coupon->get_usage_limit_per_user( 'edit' ) > 0,
-				__( 'a limit of items', 'vulocart' )      => $coupon->get_limit_usage_to_x_items( 'edit' ) > 0,
-				__( 'excluding sale items', 'vulocart' )  => (bool) $coupon->get_exclude_sale_items( 'edit' ),
+				__( 'excluded products', 'vulocart' )    => (bool) $coupon->get_excluded_product_ids( 'edit' ),
+				__( 'excluded categories', 'vulocart' )  => (bool) $coupon->get_excluded_product_categories( 'edit' ),
+				__( 'a maximum spend', 'vulocart' )      => (float) $coupon->get_maximum_amount( 'edit' ) > 0,
+				__( 'free shipping', 'vulocart' )        => (bool) $coupon->get_free_shipping( 'edit' ),
+				__( 'allowed emails', 'vulocart' )       => (bool) $coupon->get_email_restrictions( 'edit' ),
+				__( 'a limit per customer', 'vulocart' ) => $coupon->get_usage_limit_per_user( 'edit' ) > 0,
+				__( 'a limit of items', 'vulocart' )     => $coupon->get_limit_usage_to_x_items( 'edit' ) > 0,
+				__( 'excluding sale items', 'vulocart' ) => (bool) $coupon->get_exclude_sale_items( 'edit' ),
 			)
 		);
 
@@ -1192,8 +1192,11 @@ class WooCommerceMigrator extends AbstractMigrator {
 			return (int) $customer->id;
 		}
 
+		// The address book has no company field (an order's address does).
 		$billing  = self::address( $wc_customer, 'billing' );
 		$shipping = self::address( $wc_customer, 'shipping' );
+		$billing  = $billing ? array_diff_key( $billing, array( 'company' => true ) ) : null;
+		$shipping = $shipping ? array_diff_key( $shipping, array( 'company' => true ) ) : null;
 
 		if ( $billing && $shipping && self::same_address( $billing, $shipping ) ) {
 			$service->add_address(
@@ -1208,11 +1211,23 @@ class WooCommerceMigrator extends AbstractMigrator {
 		}
 
 		if ( $billing ) {
-			$service->add_address( (int) $customer->id, $billing + array( 'label' => __( 'Billing', 'vulocart' ), 'is_default_billing' => 1 ) );
+			$service->add_address(
+                (int) $customer->id,
+                $billing + array(
+					'label'              => __( 'Billing', 'vulocart' ),
+					'is_default_billing' => 1,
+                )
+            );
 		}
 
 		if ( $shipping ) {
-			$service->add_address( (int) $customer->id, $shipping + array( 'label' => __( 'Shipping', 'vulocart' ), 'is_default_shipping' => 1 ) );
+			$service->add_address(
+                (int) $customer->id,
+                $shipping + array(
+					'label'               => __( 'Shipping', 'vulocart' ),
+					'is_default_shipping' => 1,
+                )
+            );
 		}
 
 		return (int) $customer->id;

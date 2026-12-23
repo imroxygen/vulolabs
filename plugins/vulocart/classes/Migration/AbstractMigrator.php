@@ -201,7 +201,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 
 		self::install_map();
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin table, written once per record.
 		$wpdb->replace(
 			self::map_table(),
 			array(

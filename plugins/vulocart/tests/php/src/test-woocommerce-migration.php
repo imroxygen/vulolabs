@@ -68,8 +68,9 @@ class Test_WooCommerce_Migration extends TestCase {
 		$mug->set_status( 'publish' );
 		$mug->save();
 
-		// WooCommerce only accepts a download from an approved folder.
-		wc_get_container()->get( \Automattic\WooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register::class )->add_approved_directory( 'https://example.com/' );
+		// WooCommerce accepts downloads only from approved folders unless that check is off.
+		$approved = '\Automattic\WooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register';
+		wc_get_container()->get( $approved )->set_mode( $approved::MODE_DISABLED );
 
 		$download = new \WC_Product_Download();
 		$download->set_name( 'Guide' );
@@ -266,7 +267,8 @@ class Test_WooCommerce_Migration extends TestCase {
 		$this->assertEqualsWithDelta( 12.5, (float) $mug->price, 0.001 );
 		$this->assertEqualsWithDelta( 10.0, (float) $mug->meta['sale_price'], 0.001 );
 		$this->assertTrue( $mug->meta['stock_management'] );
-		$this->assertSame( 7, $mug->meta['stock_quantity'] );
+		// 7, less the 2 the completed order took.
+		$this->assertSame( 5, $mug->meta['stock_quantity'] );
 		$this->assertSame( array( 'hoodies' ), $mug->meta['categories'] );
 		$this->assertSame( array( 'gifts' ), $mug->meta['tags'] );
 		$this->assertSame( "Line one\n\nLine two & more", $mug->meta['full_description'] );
