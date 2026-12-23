@@ -49,8 +49,10 @@ The list's status filter shows *Active*, *Ended* (expired or used up) and *Inact
 ## Good to know
 
 - The discount is taken off the products, not shipping or tax.
-- Tax is calculated on the price before the discount.
-- A 100% code on an order with no shipping makes the total 0. Card payments need an amount above 0, so offer an offline method (for example cash on delivery) for free orders.
+- Tax is calculated on the price after the discount.
+- When a code brings the total to 0 (a 100% code on an order with no shipping), the checkout asks for no payment method. The order is placed as paid, and its payment method shows as *No payment needed*.
+- One code per order. Entering a new code replaces the one applied.
+- To stop codes being guessed, one visitor can try 10 codes that don't work in 15 minutes. After that the checkout says to wait a few minutes.
 
 ## Related
 

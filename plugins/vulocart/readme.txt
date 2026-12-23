@@ -27,6 +27,7 @@ VuloCart is a commerce engine built around its own REST API (`vulocart/v1`): pro
 * **Orders and customers**: payment and fulfillment status, refunds, manual orders, customer records and notes.
 * **Reports**: sales for any dates by day, week or month, compared with the period before, with top products, payment methods, coupons and CSV export.
 * **Product reviews** with moderation, and a REST API for everything.
+* **Privacy**: customer data is included in WordPress's personal data export and erase tools, with suggested privacy policy text.
 
 == Installation ==
 
@@ -43,6 +44,22 @@ No. VuloCart is its own commerce engine with its own database tables and REST AP
 = Can I use VuloCart headless? =
 
 Yes. Every feature is available over the `vulocart/v1` REST API, so it can drive a separate frontend or app.
+
+= Does VuloCart take a fee from my sales? =
+
+No. VuloCart adds no fee of its own. Stripe and PayPal charge their usual fees on your own account.
+
+= Is everything listed above free? =
+
+Yes. VuloCart Pro is a separate plugin for stores that need more: other product types (subscriptions, bookings, memberships, bundles and more), gift cards, pricing rules, abandoned checkout recovery, upsells, live carrier rates and labels, and deeper analytics. You don't need it to run a store.
+
+= Can a customer check out without an account? =
+
+Yes. Guest checkout is on by default. A customer who signs in sees their orders and downloads on the account page.
+
+= What happens to customer data when someone asks to be erased? =
+
+Tools → Erase Personal Data removes their customer record, saved addresses, notes, unfinished checkouts, and their name and email on reviews. Orders are kept for your sales records; a developer can turn on anonymising finished orders with the `vulocart_privacy_erase_order_data` filter.
 
 == External services ==
 

@@ -195,7 +195,7 @@ Payment methods, payment intents, webhooks and order payment actions.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/payment/methods` | Public | Returns every currently-available payment method |
-| POST | `/payment/intent` | Public | Creates a payment intent against a cart |
+| POST | `/payment/intent` | Public | Creates a payment intent against a cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment |
 | POST | `/payments/webhook/{gateway}` | Public | Dispatches an inbound gateway webhook - public, see class docblock for why |
 | GET | `/payments/stripe/config` | Public | `{ publishable_key }` for Stripe.js; empty unless Stripe is configured |
 | GET | `/payments/paypal/config` | Public | `{ client_id, currency, intent }` for the PayPal SDK; `intent` is `capture` or `authorize` from the capture mode |
@@ -222,7 +222,7 @@ Shipping methods offered at checkout.
 |---|---|---|---|
 | GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`) |
 | PATCH, DELETE | `/coupons/{id}` | Admin | Updates or deletes a coupon |
-| POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and applies it to the checkout session. Returns `{code, discount}` or 400 with the reason |
+| POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and applies it to the checkout session. Returns `{code, discount}` or 400 with the reason; 429 after 10 failed codes from one IP address in 15 minutes |
 | POST | `/coupons/remove` | Public | Takes the code off the checkout session |
 
 ## Product Variants module

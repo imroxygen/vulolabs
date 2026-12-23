@@ -39,6 +39,7 @@ class Block {
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_shared_vendors_chunk' ), 20 );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_storefront_bootstrap' ), 21 );
         add_action( 'save_post', array( $this, 'clear_block_page_url_cache' ) );
+        add_action( 'deleted_post', array( $this, 'clear_block_page_url_cache' ) );
     }
 
     /**
@@ -230,14 +231,14 @@ class Block {
      * `checkoutPageUrl` and `shopPageUrl` in `vulocartFrontendData`, so storefront blocks can link to each other
      * (for example the "Go to checkout" link) without the merchant entering a page URL in Settings.
      *
-     * The result is cached in a transient and cleared on every `save_post` (clear_block_page_url_cache()). It only
+     * The result is cached in a transient and cleared on every `save_post` and `deleted_post` (clear_block_page_url_cache()). It only
      * needs to be roughly fresh: a page's blocks rarely change, and a stale URL for one save is harmless.
      *
      * @param string $block_name Registered block name, e.g. 'vulocart/checkout'.
      * @return string|null Permalink, or null if no published page/post has this block.
      */
     private function find_page_url_with_block( string $block_name ): ?string {
-        $cache_key = 'vulocart_page_url_' . str_replace( '/', '_', $block_name );
+        $cache_key = self::page_url_cache_key( $block_name );
         $cached    = get_transient( $cache_key );
 
         if ( false !== $cached ) {
@@ -261,19 +262,30 @@ class Block {
     }
 
     /**
-     * Clears find_page_url_with_block()'s cache whenever any post/page is
-     * saved - cheap and broad rather than trying to detect exactly which
-     * save could have added/removed a `vulocart/checkout`/
-     * `vulocart/product-collection` block, since `save_post` isn't hot enough
-     * (admin-only, infrequent) to make that precision worth the
-     * complexity.
+     * The transient key a block's page URL is cached under. Shared with `Storefront::page_url_with()`, which caches
+     * the same lookup.
+     *
+     * The key carries a version number (the `vulocart_page_url_cache_version` option) so that
+     * clear_block_page_url_cache() can drop every cached URL at once, whatever block it was for: the Storefront caches
+     * any block a page asks about (a Compare page, for example), so there is no fixed list of keys to delete. Keys of
+     * an older version are never read again and expire within the hour.
+     *
+     * @param string $block_name Registered block name, e.g. 'vulocart/checkout'.
+     * @return string
+     */
+    public static function page_url_cache_key( string $block_name ): string {
+        return 'vulocart_page_url_' . (int) get_option( 'vulocart_page_url_cache_version', 0 ) . '_' . str_replace( '/', '_', $block_name );
+    }
+
+    /**
+     * Drops every cached block page URL whenever a post or page is saved (which includes trashing and restoring) or
+     * deleted. Cheap and broad rather than working out which save could have added or removed a block: saves are
+     * admin-only and infrequent.
      *
      * @return void
      */
     public function clear_block_page_url_cache(): void {
-        delete_transient( 'vulocart_page_url_vulocart_checkout' );
-        delete_transient( 'vulocart_page_url_vulocart_account' );
-        delete_transient( 'vulocart_page_url_vulocart_products' );
+        update_option( 'vulocart_page_url_cache_version', (int) get_option( 'vulocart_page_url_cache_version', 0 ) + 1, true );
     }
 
     /**

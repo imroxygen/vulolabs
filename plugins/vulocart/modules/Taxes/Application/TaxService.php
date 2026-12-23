@@ -171,6 +171,15 @@ class TaxService {
             );
         }
 
+        /**
+         * Lets a discount lower what each line is taxed on. Free's Coupons module spreads the applied coupon across
+         * the lines, so tax is charged on the discounted price.
+         *
+         * @param array<int, array{product_id: int, amount: float, taxable: bool, tax_class: string, tax_code: string}> $items Lines, `amount` being price × quantity.
+         * @param array<string, mixed> $extra `cart_token`, `customer_email`.
+         */
+        $items = (array) apply_filters( 'vulocart_tax_items', $items, $extra );
+
         $context = array(
             'items'            => $items,
             'shipping_cost'    => $shipping_cost,

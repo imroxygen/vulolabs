@@ -69,6 +69,7 @@
 				"src/**/*.{js,jsx,ts,tsx,scss,png,jpg,jpeg,gif,svg,webp}",
 				"modules/**/*.{js,jsx,ts,tsx,scss,png,jpg,jpeg,gif,svg,webp}",
 				"webpack.config.js",
+				"../../tools/webpack/**",
 				"tsconfig.json",
 				"packages/sdk/dist/vulocart-sdk.js"
 			],

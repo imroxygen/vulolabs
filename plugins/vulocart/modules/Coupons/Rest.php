@@ -23,6 +23,11 @@ defined( 'ABSPATH' ) || exit;
 class Rest extends \WP_REST_Controller {
 
     /**
+     * Codes that don't work one address may try in 15 minutes (apply()).
+     */
+    const MAX_FAILED_ATTEMPTS = 10;
+
+    /**
      * Route base.
      *
      * @var string
@@ -343,7 +348,8 @@ class Rest extends \WP_REST_Controller {
 
     /**
      * `POST /coupons/apply`: checks a code against the cart and, when it can be used, applies it to the checkout.
-     * Replaces any code applied before (one code per order).
+     * Replaces any code applied before (one code per order). To stop codes being guessed, one address may try
+     * MAX_FAILED_ATTEMPTS codes that don't work in 15 minutes; after that every try is refused with a 429.
      *
      * @param \WP_REST_Request $request Request with `code` and the cart token.
      * @return \WP_REST_Response|\WP_Error
@@ -361,11 +367,21 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_missing_coupon_code', esc_html__( 'Enter a coupon code.', 'vulocart' ), array( 'status' => 400 ) );
         }
 
+        $address  = isset( $_SERVER['REMOTE_ADDR'] ) ? filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ), FILTER_VALIDATE_IP ) : false; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated as an IP address. filter_input( INPUT_SERVER ) returns nothing on some FastCGI hosts, which would put every visitor in one bucket.
+        $limit    = 'vulocart_coupon_tries_' . md5( $address ? $address : 'unknown' );
+        $failures = (int) get_transient( $limit );
+
+        if ( $failures >= self::MAX_FAILED_ATTEMPTS ) {
+            return new \WP_Error( 'vulocart_coupon_throttled', esc_html__( 'Too many codes were tried. Please wait a few minutes and try again.', 'vulocart' ), array( 'status' => 429 ) );
+        }
+
         $subtotal = (float) VuloCart()->cart_service->get_totals( $cart )['subtotal'];
         $coupon   = $this->coupons->find_by_code( $code );
         $problem  = $coupon ? $this->coupons->problem( $coupon, $subtotal ) : __( 'This coupon code is not valid.', 'vulocart' );
 
         if ( null !== $problem ) {
+            set_transient( $limit, $failures + 1, 15 * MINUTE_IN_SECONDS );
+
             return new \WP_Error( 'vulocart_invalid_coupon', esc_html( $problem ), array( 'status' => 400 ) );
         }
 

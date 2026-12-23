@@ -276,6 +276,17 @@ class OrderService {
             )
         );
 
+        // Nothing to pay (a 100% coupon, a gift card covering it all): the order is paid as placed and no gateway is
+        // asked to charge 0, which Stripe and PayPal refuse.
+        $is_free = $total <= 0.0;
+
+        if ( $is_free ) {
+            $total                  = 0.0;
+            $initial_payment_status = PaymentStatus::PAID;
+            $payment_method         = 'free';
+            $payment_intent_id      = null;
+        }
+
         $order = new Order(
             null,
             null,
@@ -329,7 +340,7 @@ class OrderService {
         // Charge the gateway now that the order, its id and its total exist (see Payment\Application\PaymentService
         // for the inline versus intent-first flows this branches on). When the Payment module is not active, the
         // status stays at $initial_payment_status, the default from Settings → Payments.
-        if ( $payment_service && ( $payment_intent_id || $payment_method ) ) {
+        if ( ! $is_free && $payment_service && ( $payment_intent_id || $payment_method ) ) {
             $result = $payment_intent_id
                 ? $payment_service->finalize_intent_for_order( $order->id, (string) $payment_intent_id )
                 : $payment_service->authorize_for_order( (string) $payment_method, $order->id, $order->total, (string) $order->currency, array(

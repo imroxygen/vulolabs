@@ -1594,7 +1594,7 @@ class Storefront {
 		global $wpdb;
 
 		foreach ( $block_names as $name ) {
-			$key = 'vulocart_page_url_' . str_replace( '/', '_', $name );
+			$key = \VuloCart\Block::page_url_cache_key( $name );
 			$url = get_transient( $key );
 
 			if ( false === $url ) {

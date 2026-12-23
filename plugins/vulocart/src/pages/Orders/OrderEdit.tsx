@@ -751,7 +751,10 @@ export function OrderEdit( { id }: OrderEditProps ) {
 		!! order.shipping_address &&
 		!! order.billing_address &&
 		JSON.stringify( order.shipping_address ) === JSON.stringify( order.billing_address );
-	const methodLabel = order.payment_method ? methodLabels[ order.payment_method ] || order.payment_method : '';
+	// 'free': nothing was left to pay (a 100% coupon), so no gateway was used.
+	const methodLabel = order.payment_method
+		? methodLabels[ order.payment_method ] || ( 'free' === order.payment_method ? __( 'No payment needed', 'vulocart' ) : order.payment_method )
+		: '';
 	const shipTo = order.shipping_address ? [ order.shipping_address.city, order.shipping_address.state, order.shipping_address.country ].filter( Boolean ).join( ', ' ) : '';
 
 	// The next fulfilment step, offered as one button under the items (Shopify-style), and what it says.

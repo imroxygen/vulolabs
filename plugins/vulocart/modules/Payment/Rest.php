@@ -191,6 +191,11 @@ class Rest extends \WP_REST_Controller {
 
         $amount = round( (float) $summary['total'], 2 );
 
+        // A free order is placed without a payment (OrderService::create_from_cart()); the checkout hides the gateways.
+        if ( $amount <= 0 ) {
+            return new \WP_Error( 'vulocart_nothing_to_pay', esc_html__( 'There is nothing to pay for this order. Place the order without a payment.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
         $payment_data = $request->get_param( 'payment_data' );
 
         $result = VuloCart()->payment_service->create_intent(

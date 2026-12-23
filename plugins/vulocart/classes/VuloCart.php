@@ -218,6 +218,7 @@ final class VuloCart {
         $this->container['permalinks']   = new Storefront\Permalinks();
         $this->container['discovery']    = new Storefront\Discovery();
         $this->container['order_emails'] = new Notifications\OrderEmails();
+        $this->container['privacy']      = new Privacy();
         $this->container['engagement']   = new EngagementProvider();
 
         $previous_version = get_option( Utill::OTHER_SETTINGS['plugin_db_version'], '' );

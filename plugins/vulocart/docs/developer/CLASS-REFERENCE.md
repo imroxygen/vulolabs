@@ -48,6 +48,7 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\Logger` | `classes/Logger.php` | When Settings → Advanced → "Enable debug logging" is on, problems such as a module that failed to load are written to one file in the uploads folder, one line per entry (`Y-m-d H:i:s:message`) |
 | `VuloCart\Modules` | `classes/Modules.php` | Module loader: finds, activates and boots the plugin's modules |
 | `VuloCart\Notifications\OrderEmails` | `classes/Notifications/OrderEmails.php` | Sends the order emails: a confirmation when an order is created, and a status update when its payment or fulfillment status changes |
+| `VuloCart\Privacy` | `classes/Privacy.php` | Registers VuloCart's personal data exporters (customer, addresses, reviews, downloads; orders in pages of 50) and eraser with Tools → Export/Erase Personal Data, and suggests privacy policy text. Orders are kept unless `vulocart_privacy_erase_order_data` is true |
 | `VuloCart\RestAPI\Controllers\Attributes` | `classes/RestAPI/Controllers/Attributes.php` | Backs the Products menu's "Attributes" admin page (`src/pages/Attributes/`) |
 | `VuloCart\RestAPI\Controllers\Checkout` | `classes/RestAPI/Controllers/Checkout.php` | VuloCart Checkout REST controller - the Checkout Engine's own routes |
 | `VuloCart\RestAPI\Controllers\Dashboard` | `classes/RestAPI/Controllers/Dashboard.php` | One read-only summary for the VuloCart → Dashboard page (`src/pages/Dashboard/`): sales figures for a date range (with the previous range for comparison), a daily series, what needs the merchant's attention, recent orders, top… |
@@ -112,10 +113,10 @@ This page is generated from the class docblocks. If a description looks stale, f
 | Class | File | Purpose |
 |---|---|---|
 | `VuloCart\Coupons\CouponRepository` | `modules/Coupons/CouponRepository.php` | Reads and writes coupons; `problem()` says why a code cannot be used, `discount()` what it takes off |
-| `VuloCart\Coupons\Discounts` | `modules/Coupons/Discounts.php` | Takes the applied code's discount off `vulocart_order_total`; records it on the order and counts the use |
+| `VuloCart\Coupons\Discounts` | `modules/Coupons/Discounts.php` | Takes the applied code's discount off `vulocart_order_total` and off the taxed lines (`vulocart_tax_items`); records it on the order and counts the use |
 | `VuloCart\Coupons\Install` | `modules/Coupons/Install.php` | Creates `vulocart_coupons`; copies vulocart-pro's old coupons once |
 | `VuloCart\Coupons\Module` | `modules/Coupons/Module.php` | Coupons module (the Marketing card) |
-| `VuloCart\Coupons\Rest` | `modules/Coupons/Rest.php` | Admin coupon routes and the public apply/remove routes |
+| `VuloCart\Coupons\Rest` | `modules/Coupons/Rest.php` | Admin coupon routes and the public apply/remove routes; apply allows 10 failed codes per IP address in 15 minutes (429 after) |
 
 ## `modules/Customer`
 

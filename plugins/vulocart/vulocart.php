@@ -2,7 +2,7 @@
 /**
  * Plugin Name: VuloCart
  * Plugin URI: https://vulolabs.com/
- * Description: An AI-native, API-first commerce engine - Assets, Passports, and a headless-ready REST core for WordPress.
+ * Description: An AI-native, API-first commerce engine - products, cart, checkout, orders and payments, as a headless-ready REST core for WordPress.
  * Version: 1.0.0
  * Author: VuloLabs
  * Author URI: https://vulolabs.com/
