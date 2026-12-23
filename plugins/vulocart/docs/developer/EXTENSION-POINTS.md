@@ -49,7 +49,7 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address`, `cart_weight`, `cart_subtotal` |
 | `vulocart_tax_calculation` | filter | `null`, `$context` | A tax provider returns the whole result array (with `amount`), or null to use the built-in rates |
 | `vulocart_tax_exempt` | filter | `false`, `$context` | Return true to make an order tax-free |
-| `vulocart_order_total` | filter | `$total`, `$context` | Change an order's total (coupons and gift cards). Used by order creation and the Review summary alike |
+| `vulocart_order_total` | filter | `$total`, `$context` | Change an order's total (the Coupons module; gift cards with Pro). Used by order creation, the Review summary and the payment intent alike, so all three agree |
 | `vulocart_order_timeline` | filter | `$events`, `$order_id` | Add entries to an order's timeline |
 | `vulocart_product_effective_price` | filter | `$price`, `$product` | Change the price a product is added to the cart at |
 | `vulocart_add_to_cart_validation` | filter | `null`, `$product`, `$price`, `$quantity`, `$item_data`, `$cart_token` | Return a `WP_Error` to refuse a line; its message is shown to the shopper (409). `$item_data` is the request's `item_data` (a booking's chosen slot) |
@@ -133,7 +133,7 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_product_checklist` | Setup progress items (`{key, label, desc, done}`); a module may adjust them. Receives `{ id, type, subtype }` |
 | `vulocart_product_type_details_after` | Cards placed directly under the type's own details card (Booking Details), for settings that belong with it. Receives `{ id, type, subtype }`; `id` is null on a new product |
 | `vulocart_product_pending_sections` | Descriptors of "coming" sections shown as notices |
-| `vulocart_product_variants_section` | Replaces the "Attributes & Variations" notice (single winner) |
+| `vulocart_product_variants_section` | The Variants card's body (single winner). The Product Variants module's editor (`src/features/product-variants/`) answers it while the module is on |
 | `vulocart_product_pricing_section`, `vulocart_product_inventory_section` | Content inside the pricing and inventory cards |
 | `vulocart_product_organization_fields` | Extra fields in the Organization card |
 | `vulocart_product_price_types` | Price types the editor offers |
@@ -151,7 +151,7 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_settings_context` | Add settings tabs (a `require.context`) |
 | `vulocart_settings_fields` | Add fields to a settings panel (the Payments tab applies it) |
 | `vulocart_settings_panel_licensing`, `vulocart_settings_panel_shipping-zones`, `vulocart_settings_panel_shipping-packaging` | Replace the content of those tabs with a component |
-| `vulocart_shipping_rates` | Extra content on the shipping rates tab |
+| `vulocart_shipping_rates` | The zone rates under the flat rate on the Shipping rates tab. The Shipping module's `RatesPage` answers it while the module is on |
 | `vulocart_checkout_states` | Add states or regions for a country in the checkout address form |
 
 ## The checkout registry

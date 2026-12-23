@@ -99,6 +99,7 @@ class Rest {
             'attributes'     => new Controllers\Attributes(),
             'inventory'      => new Controllers\Inventory(),
             'dashboard'      => new Controllers\Dashboard(),
+            'reports'        => new Controllers\Reports(),
             'product_types' => new Controllers\ProductTypes(),
             'checkout'       => new Controllers\Checkout(),
             'sdk'            => new Controllers\Sdk(),

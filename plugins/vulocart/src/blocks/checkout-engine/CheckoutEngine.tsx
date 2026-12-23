@@ -64,7 +64,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- cartToken/mode are fixed for this component's lifetime.
 	}, [] );
 
-	// A step that changes the price without touching the fields below (vulocart-pro's coupon and gift card boxes)
+	// Something that changes the price without touching the fields below (the coupon field, vulocart-pro's gift card box)
 	// asks for a fresh breakdown with `window.dispatchEvent( new Event( 'vulocart:checkout-refresh' ) )`.
 	useEffect( () => {
 		const refresh = () => setRefreshTick( ( tick ) => tick + 1 );
@@ -308,7 +308,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				{ 'single_page' === mode ? interactiveSteps.map( renderStep ) : renderStep( interactiveSteps[ activeIndex ], activeIndex ) }
 			</div>
 
-				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && Boolean( data.selectedShippingMethod ) } />
+				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && Boolean( data.selectedShippingMethod ) } cartToken={ cartToken } />
 			</div>
 		</div>
 	);

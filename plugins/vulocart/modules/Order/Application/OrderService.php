@@ -158,40 +158,6 @@ class OrderService {
     }
 
     /**
-     * Builds `ShippingService::calculate_cost()`'s own optional
-     * `$context` - same cart-weight-summed-from-Product-meta shape
-     * `Shipping\Rest::build_context()` computes for the pre-order
-     * `GET /shipping/methods` call, just resolved from the cart/address
-     * this method already has in hand rather than a fresh REST request.
-     *
-     * @param object                     $cart             Cart\Domain\Cart.
-     * @param array<string, mixed>|null  $shipping_address Sanitized shipping address, if given.
-     * @param float                      $cart_subtotal    Cart's own subtotal, already computed by the caller.
-     * @return array{shipping_address?: array<string, mixed>, cart_weight?: float, cart_subtotal?: float}
-     */
-    private function build_shipping_context( $cart, $shipping_address, float $cart_subtotal ): array {
-        $context = array( 'cart_subtotal' => $cart_subtotal );
-
-        if ( $shipping_address ) {
-            $context['shipping_address'] = $shipping_address;
-        }
-
-        $weight = 0.0;
-
-        foreach ( $cart->items as $cart_item ) {
-            $product = $this->product_service->get_product( $cart_item->product_id );
-
-            if ( $product && ! empty( $product->meta['weight'] ) ) {
-                $weight += (float) $product->meta['weight'] * (int) $cart_item->quantity;
-            }
-        }
-
-        $context['cart_weight'] = $weight;
-
-        return $context;
-    }
-
-    /**
      * Converts a cart into a placed order: snapshots every line item
      * (title, price, currency), computes shipping/tax via the Shipping/
      * Taxes modules when active (0.0 either way when they're not -
@@ -271,7 +237,7 @@ class OrderService {
 
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
         $shipping_cost    = ( $shipping_service && $shipping_method )
-            ? $shipping_service->calculate_cost( $shipping_method, $this->build_shipping_context( $cart, $shipping_address, $totals['subtotal'] ) )
+            ? $shipping_service->calculate_cost( $shipping_method, $shipping_service->context_for_cart( $cart, $shipping_address, (float) $totals['subtotal'] ) )
             : 0.0;
 
         $tax_service = $this->resolve_optional_service( 'tax_service' );
@@ -696,6 +662,33 @@ class OrderService {
 
         $order->meta                     = is_array( $order->meta ) ? $order->meta : array();
         $order->meta['payment_requests'] = array_slice( array_merge( (array) ( $order->meta['payment_requests'] ?? array() ), array( current_time( 'mysql' ) ) ), -10 );
+
+        return $this->repository->update( $order );
+    }
+
+    /**
+     * Sets one key of an order's `meta` (a module's own record on the order, such as the coupon it used). A null
+     * value removes the key.
+     *
+     * @param int    $id    Order id.
+     * @param string $key   Meta key.
+     * @param mixed  $value Any JSON-encodable value.
+     * @return Order|null Null if no order with this id exists.
+     */
+    public function set_meta( $id, string $key, $value ) {
+        $order = $this->repository->find( $id );
+
+        if ( ! $order ) {
+            return null;
+        }
+
+        $order->meta = is_array( $order->meta ) ? $order->meta : array();
+
+        if ( null === $value ) {
+            unset( $order->meta[ $key ] );
+        } else {
+            $order->meta[ $key ] = $value;
+        }
 
         return $this->repository->update( $order );
     }

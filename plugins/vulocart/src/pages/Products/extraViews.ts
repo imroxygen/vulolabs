@@ -17,8 +17,9 @@ export const productsExtraViews: Record< string, EngineView > = {
 };
 
 /**
- * Pro pages that aren't about products - promotions, cart recovery and checkout setup. They live in the
- * Marketing menu (MarketingEngine.tsx), one submenu each, filled in by vulocart-pro through `vulocart_marketing_view`.
+ * Pages that aren't about products - promotions, cart recovery and checkout setup. They live in the Marketing menu
+ * (MarketingEngine.tsx), one submenu each, filled in through `vulocart_marketing_view`: Coupons by this plugin
+ * (src/features), the rest by vulocart-pro.
  */
 export const storeExtraViews: Record< string, EngineView > = {
 	coupons: {
@@ -26,7 +27,6 @@ export const storeExtraViews: Record< string, EngineView > = {
 		description: __( 'Discount codes a shopper can enter at checkout.', 'vulocart' ),
 		icon: 'coupon',
 		module: 'coupons',
-		pro: true,
 	},
 	'pricing-rules': {
 		title: __( 'Pricing Rules', 'vulocart' ),

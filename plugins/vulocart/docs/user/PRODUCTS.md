@@ -39,7 +39,7 @@ Some badges help you spot problems: **Marked out of stock**, **No price** (canno
 | **Product Details** | Name, short description (one-line summary) and full description. You can mark a product **Featured** |
 | **Pricing** | One or more prices (amount, optional sale amount) and the currency. A product can have several prices, for example sizes or tiers; one is the default. Pro adds recurring prices |
 | **Type Details** | Fields that only matter for this type, for example lessons and skill level for a course, billing interval for a subscription, denominations for a gift card |
-| **Attributes & Variations** | Options such as size or colour. Variants need the Pro module *Variants*; without it the card says variants are not supported |
+| **Variants** | Shown for a Variable product: its options (size, colour) and one variant per combination, each with its own price and stock. See [Variable products](#variable-products) |
 | **Inventory** | **Track stock**, units on hand, availability (In stock, Out of stock, Available on backorder) and a running-low warning. Shown only for types that have stock |
 | **Shipping** | Weight, package size (length, width, height) and shipping class (Standard, Fragile, Oversized, Free shipping). Shown only for types that ship, so checkout can price delivery |
 | **Policies & Related Products** | Shipping, refund and cancellation policies, "Recommend alongside this product" (you might also like) and "Offer as an add-on at checkout". Related products are entered as comma-separated product ids |
@@ -66,6 +66,24 @@ VuloCart warns you when:
 - **Change product type** goes back to the type screen.
 - **More actions (…)** holds extra actions; Pro adds "Save as template".
 - A **Storefront preview** shows how the card will look as you type.
+
+## Variable products
+
+A Variable product is one product sold in several options, such as a T-shirt in three sizes and two colours. Each combination (Small / Red) is a **variant** with its own price and stock. It needs the **Product Variants** module, which is on in a new store.
+
+1. On **What are you selling?** choose **Variable product** (or a Physical product of kind *Variable*), enter the name and save.
+2. In the **Variants** card click **+ Add an option**. Name it (*Size*) and add its values (*S*, *M*, *L*). Click **Done**. Add up to three options.
+3. Every combination appears as a row. Enter each one's **Price** and **Qty** (stock). Leave Qty empty for unlimited; 0 shows the variant as sold out. **Same price for all** fills every row at once.
+4. Use ▾ on a row for its **Sale price**, **SKU**, **Barcode**, weight, photo and a note. **Fill empty SKUs** makes SKUs for the rows without one.
+5. Switch a row off to hide that combination from the store. Save the product.
+
+A product can have up to 250 variants. The product's own price becomes the lowest price of its variants that are on.
+
+**In the store:** the product page shows one dropdown per option, and the price, stock and *Add to cart* follow the combination chosen. Product cards show "From" the lowest price and send shoppers to the product page to choose. A sold-out combination cannot be added; the cart says how many are left when stock is low.
+
+**After the sale:** the cart, checkout and order show the chosen options ("Size: M, Colour: Red"), and a paid order takes the units off that variant's stock. Shipping uses the variant's weight when it has one.
+
+Switching the module off keeps everything: existing Variable products stay as they are but cannot be bought until it is back on.
 
 ## Product types you can turn off
 

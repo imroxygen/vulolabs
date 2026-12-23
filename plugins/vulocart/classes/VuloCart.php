@@ -191,7 +191,8 @@ final class VuloCart {
         // fire.
         $this->container['modules'] = new Modules();
 
-        // Cart, Order, the checkout modules and Product Reviews are activated once on a new install. The flag is
+        // Cart, Order, the checkout modules, Coupons, Product Variants and Product Reviews are activated once on a new
+        // install. The flag is
         // stored, so switching a module off later is respected and it is never turned back on. `$modules_activated_now`
         // stops load_active_modules() from running a second time in the same request, because activate_modules()
         // already calls it.
@@ -199,7 +200,7 @@ final class VuloCart {
 
         if ( ! get_option( 'vulocart_modules_seeded' ) ) {
             $this->container['modules']->activate_modules(
-                array( 'cart', 'order', 'customer', 'address', 'shipping', 'taxes', 'payment', 'review', 'confirmation', 'product-reviews' )
+                array( 'cart', 'order', 'customer', 'address', 'shipping', 'taxes', 'payment', 'review', 'confirmation', 'coupons', 'product-variants', 'product-reviews' )
             );
             update_option( 'vulocart_modules_seeded', true );
             $modules_activated_now = true;

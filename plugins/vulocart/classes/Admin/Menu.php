@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers VuloCart's admin menus and mounts the React admin app.
  *
- * The main "VuloCart" menu has one submenu entry per tab (Dashboard, Reviews, Settings), each pointing to
+ * The main "VuloCart" menu has one submenu entry per tab (Dashboard, Reports, Reviews, Settings), each pointing to
  * `vulocart#&tab={tab}`. The part after `#` never reaches the server, so every entry loads the same page
  * (render_admin_page()); the client-side route registry (src/routeRegistry.ts, src/routes.ts, App.tsx) reads `tab`
  * from `location.hash` to decide what to show.
@@ -62,6 +62,11 @@ class Menu {
         );
 
         $tabs = array( 'dashboard' => __( 'Dashboard', 'vulocart' ) );
+
+        // Reports reads orders, so its tab exists while the Order module is on.
+        if ( VuloCart()->modules->is_active( 'order' ) ) {
+            $tabs['reports'] = __( 'Reports', 'vulocart' );
+        }
 
         // Reviews is the ProductReviews module: its tab exists while the module is on.
         if ( VuloCart()->modules->is_active( 'product-reviews' ) ) {
@@ -115,6 +120,7 @@ class Menu {
 
         $order = array(
             'vulocart#&tab=dashboard',
+            'vulocart#&tab=reports',
             'ai',
             'workflows',
             'inventory',
@@ -651,6 +657,8 @@ class Menu {
                 'shop_url'       => defined( 'VULOCART_PRO_SHOP_URL' ) ? VULOCART_PRO_SHOP_URL : '',
                 'site_url'       => esc_url_raw( site_url() ),
                 'user_display_name' => wp_get_current_user()->display_name,
+                // Settings → Inventory: at or under this many units a tracked product reads "Low" in the lists.
+                'low_stock_threshold' => (int) ( wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['low_stock_threshold'] ?? 5 ),
                 // Settings → General date/time format (PHP `date()` syntax) and timezone as a minute offset from UTC;
                 // services/formatWpDate.ts formats every date the admin shows with them.
                 'date_format'        => get_option( 'date_format' ),

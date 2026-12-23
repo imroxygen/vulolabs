@@ -523,6 +523,9 @@ class Products extends \WP_REST_Controller {
         $search   = sanitize_text_field( (string) $request->get_param( 'search' ) );
         $category = sanitize_key( (string) $request->get_param( 'category' ) );
         $view     = sanitize_key( (string) $request->get_param( 'view' ) );
+        // The repository whitelists these (newest, oldest, title, title_desc, price_asc, price_desc); anything else
+        // falls back to newest first.
+        $orderby = sanitize_key( (string) $request->get_param( 'orderby' ) );
 
         // Anyone without manage_options is a public storefront request
         // (see get_items_permissions_check()'s docblock) - force
@@ -542,6 +545,7 @@ class Products extends \WP_REST_Controller {
                 'search'   => $search,
                 'category' => $category,
                 'view'     => current_user_can( 'manage_options' ) ? $view : '',
+                'orderby'  => $orderby,
             )
         );
 

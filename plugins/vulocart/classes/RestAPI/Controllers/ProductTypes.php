@@ -153,9 +153,10 @@ class ProductTypes extends \WP_REST_Controller {
     );
 
     /**
-     * Subtypes that only work while a vulocart-pro module is active: type => subtype => module id. While the module
-     * is off no product can become that subtype, and products that already are stay as they are but cannot be bought
-     * (see `purchase_block_reason()`), so nothing is deleted and nothing is sold without the module.
+     * Subtypes that only work while a module is active: type => subtype => module id. Product Variants ships in this
+     * plugin; Pre-orders and Software Licensing are not built yet. While the module is off no product can become that
+     * subtype, and products that already are stay as they are but cannot be bought (see `purchase_block_reason()`), so
+     * nothing is deleted and nothing is sold without the module.
      *
      * @var array<string, array<string, string>>
      */

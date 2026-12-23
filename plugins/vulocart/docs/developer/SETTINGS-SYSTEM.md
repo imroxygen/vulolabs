@@ -61,7 +61,7 @@ Each tab is one file under `src/settings/` (`General.ts`, `Checkout.ts`, `Paymen
 
 `services/templateService.ts` scans the folder with `require.context` and builds the navigation tree. A folder with a `FolderPriority.ts` becomes a group (Shipping & Tax is a folder). The `vulocart_settings_context` filter lets vulocart-pro add tabs.
 
-A tab that is not a plain field list sets `PanelComponent` (Payments, Modules, Tax rates). Pro replaces whole panels through `vulocart_settings_panel_{tab id}` (`licensing`, `shipping-zones`, `shipping-packaging`) and adds fields to existing tabs through `vulocart_settings_fields`.
+A tab that is not a plain field list sets `PanelComponent` (Payments, Modules, Tax rates). A module replaces a whole panel through `vulocart_settings_panel_{tab id}`: the free Shipping module fills `shipping-zones` (`src/features/shipping/`), vulocart-pro fills `licensing` and `shipping-packaging`. Pro adds fields to existing tabs through `vulocart_settings_fields`.
 
 | Order | Tab | File |
 |---|---|---|

@@ -51,6 +51,7 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\RestAPI\Controllers\Attributes` | `classes/RestAPI/Controllers/Attributes.php` | Backs the Products menu's "Attributes" admin page (`src/pages/Attributes/`) |
 | `VuloCart\RestAPI\Controllers\Checkout` | `classes/RestAPI/Controllers/Checkout.php` | VuloCart Checkout REST controller - the Checkout Engine's own routes |
 | `VuloCart\RestAPI\Controllers\Dashboard` | `classes/RestAPI/Controllers/Dashboard.php` | One read-only summary for the VuloCart → Dashboard page (`src/pages/Dashboard/`): sales figures for a date range (with the previous range for comparison), a daily series, what needs the merchant's attention, recent orders, top… |
+| `VuloCart\RestAPI\Controllers\Reports` | `classes/RestAPI/Controllers/Reports.php` | The sales report behind VuloCart → Reports: totals against the period before, a day/week/month series, top products, payment methods and coupons |
 | `VuloCart\RestAPI\Controllers\Inventory` | `classes/RestAPI/Controllers/Inventory.php` | Backs the Products menu's "Inventory" admin page (`src/pages/Inventory/`) - a specialized, admin-only view over the existing `vulocart_products` table (Application\ProductService), not a new domain entity of its own:… |
 | `VuloCart\RestAPI\Controllers\Logs` | `classes/RestAPI/Controllers/Logs.php` | VuloCart Logs REST controller: the three routes the admin UI's log viewer field (`type: 'log'`, used the same way in the other VuloLabs and MultiVendorX plugins) calls to show, clear and download the debug log of Settings →… |
 | `VuloCart\RestAPI\Controllers\Modules` | `classes/RestAPI/Controllers/Modules.php` | `GET` / `POST /vulocart/v1/modules`: reads and changes which modules are active |
@@ -105,6 +106,16 @@ This page is generated from the class docblocks. If a description looks stale, f
 |---|---|---|
 | `VuloCart\Confirmation\Module` | `modules/Confirmation/Module.php` | Confirmation module: the "Thank you" step shown after an order is placed |
 | `VuloCart\Confirmation\Rest` | `modules/Confirmation/Rest.php` | Confirmation REST controller |
+
+## `modules/Coupons`
+
+| Class | File | Purpose |
+|---|---|---|
+| `VuloCart\Coupons\CouponRepository` | `modules/Coupons/CouponRepository.php` | Reads and writes coupons; `problem()` says why a code cannot be used, `discount()` what it takes off |
+| `VuloCart\Coupons\Discounts` | `modules/Coupons/Discounts.php` | Takes the applied code's discount off `vulocart_order_total`; records it on the order and counts the use |
+| `VuloCart\Coupons\Install` | `modules/Coupons/Install.php` | Creates `vulocart_coupons`; copies vulocart-pro's old coupons once |
+| `VuloCart\Coupons\Module` | `modules/Coupons/Module.php` | Coupons module (the Marketing card) |
+| `VuloCart\Coupons\Rest` | `modules/Coupons/Rest.php` | Admin coupon routes and the public apply/remove routes |
 
 ## `modules/Customer`
 
@@ -166,6 +177,16 @@ This page is generated from the class docblocks. If a description looks stale, f
 |---|---|---|
 | `VuloCart\ProductReviews\Module` | `modules/ProductReviews/Module.php` | VuloCart ProductReviews Module - customer reviews on products: the moderation queue (VuloCart → Reviews), the `reviews` REST routes (list, submit, moderate, delete) and the dashboard's "reviews to moderate" count |
 
+## `modules/ProductVariants`
+
+| Class | File | Purpose |
+|---|---|---|
+| `VuloCart\ProductVariants\Checkout` | `modules/ProductVariants/Checkout.php` | The chosen variant's price, stock checks, line details and stock taken on payment |
+| `VuloCart\ProductVariants\Module` | `modules/ProductVariants/Module.php` | Product Variants module |
+| `VuloCart\ProductVariants\Rest` | `modules/ProductVariants/Rest.php` | Variant setup and variant routes |
+| `VuloCart\ProductVariants\Storefront` | `modules/ProductVariants/Storefront.php` | "From" prices on cards and the option picker on the product page |
+| `VuloCart\ProductVariants\Util` | `modules/ProductVariants/Util.php` | The variant tables, setup sync, price range and stock log; copies vulocart-pro's old tables once |
+
 ## `modules/Review`
 
 | Class | File | Purpose |
@@ -178,9 +199,12 @@ This page is generated from the class docblocks. If a description looks stale, f
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\Shipping\Application\ShippingService` | `modules/Shipping/Application/ShippingService.php` | The free tier's own lightweight shipping engine: one marketplace-wide flat rate (the Shipping tab's `flat_rate_shipping_cost`), not zones or per-product carrier rates. `get_available_methods()` always returns at least one… |
-| `VuloCart\Shipping\Module` | `modules/Shipping/Module.php` | Shipping module: shipping methods and shipping cost at checkout |
-| `VuloCart\Shipping\Rest` | `modules/Shipping/Rest.php` | Shipping REST controller |
+| `VuloCart\Shipping\Application\ShippingService` | `modules/Shipping/Application/ShippingService.php` | The shipping methods a cart can use and their cost: the matching zone's rates that fit the weight, else the flat rate; `context_for_cart()` builds the address/weight/subtotal context |
+| `VuloCart\Shipping\Application\ZoneRepository` | `modules/Shipping/Application/ZoneRepository.php` | Reads and writes zones and rates; `zone_for()` finds the zone an address falls in |
+| `VuloCart\Shipping\Install` | `modules/Shipping/Install.php` | Creates the zone and rate tables; copies vulocart-pro's old ones once |
+| `VuloCart\Shipping\Module` | `modules/Shipping/Module.php` | Shipping module: zones, rates, shipping methods and shipping cost at checkout |
+| `VuloCart\Shipping\Rest` | `modules/Shipping/Rest.php` | Public `GET /shipping/methods` |
+| `VuloCart\Shipping\ZonesRest` | `modules/Shipping/ZonesRest.php` | Admin routes for zones and rates |
 
 ## `modules/Taxes`
 

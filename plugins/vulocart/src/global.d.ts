@@ -33,6 +33,8 @@ interface VuloCartLocalizer {
 	site_url: string;
 	/** Display name of the signed-in user (Dashboard greeting). */
 	user_display_name?: string;
+	/** Settings → Inventory low-stock level (units). */
+	low_stock_threshold?: number;
 	/** Settings → General date format, PHP `date()` syntax (services/formatWpDate.ts). */
 	date_format: string;
 	/** Settings → General time format, PHP `date()` syntax. */
@@ -87,6 +89,8 @@ interface VuloCartFrontendData {
 	checkoutSteps: string[];
 	/** The optional checkout fields turned on: name, phone, address_2. */
 	checkoutFields: string[];
+	/** Whether the order summary offers a coupon field (the Coupons module is on). */
+	couponsEnabled?: boolean;
 	homeUrl: string;
 	userEmail: string;
 	/** The WordPress session: a signed-in user's details with a sign-out link, or just a login link for a guest. */

@@ -80,6 +80,8 @@ class Block {
             // What the checkout shows by default (Settings → Checkout); a checkout block can override both for its page.
             'checkoutExtras'        => $this->checkout_list( $settings['checkout_extras'], array( 'order_notes', 'address_autocomplete' ), array() ),
             'checkoutSteps'           => $this->checkout_list( $settings['checkout_steps'], array( 'customer', 'address', 'shipping', 'payment', 'review' ), array( 'customer', 'payment' ) ),
+            // The order summary's coupon field, while the Coupons module ("Marketing" card) is on.
+            'couponsEnabled'          => VuloCart()->modules->is_active( 'coupons' ),
             'checkoutFields'          => $this->checkout_list( array_merge( (array) $settings['checkout_fields'], 'hidden' === $settings['checkout_phone'] ? array() : array( 'phone' ) ), array( 'name', 'phone', 'address_2' ), array() ),
             'homeUrl'                 => esc_url_raw( home_url( '/' ) ),
             // Only the signed-in shopper's own address, so one-click checkout can offer it as the default.

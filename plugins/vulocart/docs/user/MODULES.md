@@ -23,24 +23,24 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Shipping** | Flat-rate shipping at checkout | Zone and weight rates, packaging, tracked shipments, carriers and labels, returns, local pickup |
+| **Shipping** | Shipping zones by country and region, zone rates by weight with free shipping above an order total, a flat rate everywhere else | Live carrier rates and labels, packaging, tracked shipments, returns, local pickup |
 | **Taxes** | Rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices, presets | Automatic rates with Stripe Tax, EU VAT reverse charge and GSTIN capture |
 
 ### Catalog
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Product Variants** | - | Attribute-combination generator, per-variant SKU, price and stock |
+| **Product Variants** | Variable products: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image; option picker on the product page; "From" prices on cards | - |
 | **Product tools** | - | Bulk edit, CSV import, product templates |
 | **Digital Product Passport** | - | EU Digital Product Passport per product, public page with a QR code |
 | **Inventory** | - | Warehouses, purchase orders, transfers, reservations, batch/serial tracking, history, forecasting, suppliers, back-in-stock alerts |
 
 ### Sales & Marketing
 
-| Card | What it adds (Pro) |
-|---|---|
-| **Marketing** | Coupons, gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, upsells |
-| **Recurring Billing** | Recurring prices, renewal charges, retries, customer self-service |
+| Card | Free | With Pro |
+|---|---|---|
+| **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, upsells |
+| **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
 
 ### Customers
 
@@ -53,7 +53,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | What it adds |
 |---|---|
-| **Analytics** | Sales, revenue, customers, funnels, lifetime value, retention and forecasts |
+| **Analytics** | Customer and product insights, funnels, conversion, lifetime value, retention and forecasts on the Dashboard. Sales reports are free under **VuloCart → Reports** ([REPORTS](REPORTS.md)) |
 | **PDF Invoices & Packing Slips** | Invoice, packing slip and credit note for every order |
 
 ### Automation & AI

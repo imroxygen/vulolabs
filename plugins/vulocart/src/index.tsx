@@ -15,6 +15,8 @@ import WorkflowsEngine from './pages/WorkflowsEngine/WorkflowsEngine';
 import { registerRestErrorToasts } from './lib/rest-errors';
 import { TableCard } from './components/TableCard/TableCard';
 import { CollapsibleCard } from './pages/Products/CollapsibleCard';
+// Free's own pages for the module slots (coupons, shipping zones and rates, product variants).
+import './features';
 
 /**
  * Entry point of the admin app.

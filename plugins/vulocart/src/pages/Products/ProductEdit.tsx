@@ -26,6 +26,7 @@ import { BookingDetails } from './BookingDetails';
 import { DownloadFileField } from './DownloadFileField';
 import { TYPE_PROFILES, cardsFor, fieldsFor, lockedSubtypeModule, profileFor, subtypeFor, type TypeDetailField } from './typeProfiles';
 import './products-page.scss';
+import './product-edit-v2.scss';
 import { CURRENCIES } from '../../lib/currencies';
 
 const PRODUCT_STATUS_OPTIONS = [
@@ -354,6 +355,35 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	const [ showStatusMenu, setShowStatusMenu ] = useState( false );
 	const statusRef = useRef< HTMLDivElement >( null );
 	const [ showMoreMenu, setShowMoreMenu ] = useState( false );
+	// The type chip's popover (Delivered as / Product type), in the page header.
+	const [ showTypeMenu, setShowTypeMenu ] = useState( false );
+	const typeRef = useRef< HTMLDivElement >( null );
+
+	useEffect( () => {
+		if ( ! showTypeMenu ) {
+			return undefined;
+		}
+
+		const onPointerDown = ( event: MouseEvent ) => {
+			if ( typeRef.current && ! typeRef.current.contains( event.target as Node ) ) {
+				setShowTypeMenu( false );
+			}
+		};
+		const onKeyDown = ( event: KeyboardEvent ) => {
+			// The pickers inside close themselves first; Escape on the popover itself closes it.
+			if ( 'Escape' === event.key && ! typeRef.current?.querySelector( '.vulocart-type-button.is-open' ) ) {
+				setShowTypeMenu( false );
+			}
+		};
+
+		document.addEventListener( 'mousedown', onPointerDown );
+		document.addEventListener( 'keydown', onKeyDown );
+
+		return () => {
+			document.removeEventListener( 'mousedown', onPointerDown );
+			document.removeEventListener( 'keydown', onKeyDown );
+		};
+	}, [ showTypeMenu ] );
 	const moreRef = useRef< HTMLDivElement >( null );
 
 	useEffect( () => {
@@ -1250,28 +1280,66 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							? formData.title || __( 'Untitled product', 'vulocart' )
 							: __( 'Add product', 'vulocart' ) }
 					</h1>
-					{ /* The type picked on the "What are you selling?" step, as one chip; its hint is the tooltip, and
-					      clicking it goes back to that step. The type and kind can also be changed in Product Details. */ }
-					{ ! isEditMode && (
+					{ /* The product's type and kind as one chip beside the title; its popover holds both pickers. While adding,
+					      it also leads back to the "What are you selling?" step. */ }
+					<div className="vulocart-type-chip-anchor" ref={ typeRef }>
 						<button
 							type="button"
-							className="vulocart-type-chip"
-							onClick={ bringBackTypeStep }
+							className={ `vulocart-type-chip${ showTypeMenu ? ' is-open' : '' }` }
+							aria-haspopup="dialog"
+							aria-expanded={ showTypeMenu }
 							title={ subtype.hint }
+							onClick={ () => setShowTypeMenu( ! showTypeMenu ) }
 						>
 							<span className="vulocart-type-chip-icon" aria-hidden="true">
-								<i className={ `adminfont-${ profile.icon }` } />
+								{ /* The "product" glyph is a lettered disc; at chip size a parcel reads better for Physical. */ }
+								<i className={ `adminfont-${ 'product' === profile.icon ? 'delivery' : profile.icon }` } />
 							</span>
 							<span className="vulocart-type-chip-label">
 								{ profile.label }
-								<span aria-hidden="true">·</span>
-								{ subtype.label }
+								{ profile.subtypes.length > 1 && (
+									<>
+										<span aria-hidden="true">·</span>
+										{ subtype.label }
+									</>
+								) }
 							</span>
-							<span className="vulocart-type-chip-action">
-								{ vulocartLocalizer.ask_product_type ? __( 'Change', 'vulocart' ) : __( 'Change type', 'vulocart' ) }
-							</span>
+							<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
 						</button>
-					) }
+						{ showTypeMenu && (
+							<section className="vulocart-type-popover" role="dialog" aria-label={ __( 'Product type', 'vulocart' ) }>
+								<HeaderPicker
+									caption={ 'physical' === formData.type ? __( 'Delivered as', 'vulocart' ) : __( 'Type', 'vulocart' ) }
+									ariaLabel={ __( 'Product type', 'vulocart' ) }
+									options={ TYPE_PROFILES.filter( ( entry ) => entry.value === formData.type || ! ( vulocartLocalizer.disabled_product_types ?? [] ).includes( entry.value ) ).map( ( entry ) => ( { value: entry.value, label: entry.label, hint: entry.hint } ) ) }
+									value={ formData.type }
+									onSelect={ ( value ) => leaveVariants( () => update( { type: value, subtype: profileFor( value ).subtypes[ 0 ].value } ) ) }
+								/>
+								{ profile.subtypes.length > 1 && (
+									<HeaderPicker
+										caption={ 'physical' === formData.type ? __( 'Product type', 'vulocart' ) : __( 'Kind', 'vulocart' ) }
+										ariaLabel={ __( 'Product subtype', 'vulocart' ) }
+										options={ kindOptions.some( ( option ) => option.value === subtype.value ) ? kindOptions : [ subtype, ...kindOptions ] }
+										value={ subtype.value }
+										onSelect={ ( value ) => ( 'variable' === value ? update( { subtype: value } ) : leaveVariants( () => update( { subtype: value } ) ) ) }
+									/>
+								) }
+								<p>{ subtype.hint }</p>
+								{ ! isEditMode && (
+									<button
+										type="button"
+										className="vulocart-type-popover-link"
+										onClick={ () => {
+											setShowTypeMenu( false );
+											bringBackTypeStep();
+										} }
+									>
+										{ __( 'Back to "What are you selling?"', 'vulocart' ) }
+									</button>
+								) }
+							</section>
+						) }
+					</div>
 				</div>
 
 				<div className="vulocart-topbar-actions">
@@ -1484,26 +1552,6 @@ export function ProductEdit( { id }: ProductEditProps ) {
 									<span>{ formData.featured ? __( 'Featured', 'vulocart' ) : __( 'Feature this', 'vulocart' ) }</span>
 								</button>
 							</span>
-						}
-						action={
-						<div className="vulocart-details-actions vulocart-topbar-controls">
-							{ profile.subtypes.length > 1 && (
-								<HeaderPicker
-									caption={ 'physical' === formData.type ? __( 'Product type', 'vulocart' ) : __( 'Kind', 'vulocart' ) }
-									ariaLabel={ __( 'Product subtype', 'vulocart' ) }
-									options={ kindOptions }
-									value={ subtype.value }
-									onSelect={ ( value ) => ( 'variable' === value ? update( { subtype: value } ) : leaveVariants( () => update( { subtype: value } ) ) ) }
-								/>
-							) }
-							<HeaderPicker
-								caption={ 'physical' === formData.type ? __( 'Delivered as', 'vulocart' ) : __( 'Type', 'vulocart' ) }
-								ariaLabel={ __( 'Product type', 'vulocart' ) }
-								options={ TYPE_PROFILES.filter( ( entry ) => entry.value === formData.type || ! ( vulocartLocalizer.disabled_product_types ?? [] ).includes( entry.value ) ).map( ( entry ) => ( { value: entry.value, label: entry.label, hint: entry.hint } ) ) }
-								value={ formData.type }
-								onSelect={ ( value ) => leaveVariants( () => update( { type: value, subtype: profileFor( value ).subtypes[ 0 ].value } ) ) }
-							/>
-						</div>
 						}
 					>
 						<FormGroupWrapperComponent>

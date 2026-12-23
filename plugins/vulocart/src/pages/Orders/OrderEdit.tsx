@@ -90,6 +90,8 @@ interface OrderDetail {
 	item_count: number;
 	items: OrderItem[];
 	discount_total: number;
+	/** The coupon code the order used, and what it took off. */
+	coupon: { code: string; discount: number } | null;
 	tags: string[];
 	payment_requests: string[];
 	customer_user_id: number | null;
@@ -939,7 +941,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						>
 							<div className="vc-order-sum">
 								{ summaryRow( __( 'Subtotal', 'vulocart' ), formatMoney( Number( order.subtotal ), order.currency ) ) }
-								{ order.discount_total > 0 && summaryRow( __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
+								{ order.discount_total > 0 && summaryRow( order.coupon ? sprintf( /* translators: %s: coupon code. */ __( 'Discount · %s', 'vulocart' ), order.coupon.code ) : __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
 								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
 								{ order.tax_amount > 0 && summaryRow( __( 'Tax', 'vulocart' ), formatMoney( Number( order.tax_amount ), order.currency ) ) }
 								{ summaryRow( __( 'Total', 'vulocart' ), formatMoney( Number( order.total ), order.currency ), 'is-total' ) }

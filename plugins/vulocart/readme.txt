@@ -15,6 +15,19 @@ An AI-native, API-first commerce engine - products, cart, checkout, orders and p
 
 VuloCart is a commerce engine built around its own REST API (`vulocart/v1`): products, cart, checkout, orders, shipping, taxes, payments and customers, usable from WordPress admin, a storefront theme, blocks, or any other client. It needs no other VuloLabs product to install, activate, or use.
 
+= What's included =
+
+* **Physical products and digital downloads**: stock, weights and dimensions; downloads delivered by secure links after payment.
+* **Variable products**: up to 3 options (size, colour) and 250 variants, each with its own price, sale price, stock, SKU, weight and image, with an option picker on the product page.
+* **Checkout** as blocks or on any website: customer, address, shipping, payment and review steps, guest checkout.
+* **Payments**: Stripe and PayPal card payments, bank transfer, cash on delivery and manual payment.
+* **Coupons**: percentage or fixed codes with a minimum order, usage limit and expiry date.
+* **Shipping zones**: rates by country and region, by weight, with free shipping above an order total, and a flat rate everywhere else.
+* **Taxes**: rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices and ready-made sets.
+* **Orders and customers**: payment and fulfillment status, refunds, manual orders, customer records and notes.
+* **Reports**: sales for any dates by day, week or month, compared with the period before, with top products, payment methods, coupons and CSV export.
+* **Product reviews** with moderation, and a REST API for everything.
+
 == Installation ==
 
 1. Install and activate VuloCart.

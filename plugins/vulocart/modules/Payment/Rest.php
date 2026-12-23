@@ -174,36 +174,22 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_cart_item_rejected', $refusal->get_error_message(), array( 'status' => 409 ) );
         }
 
-        $totals = VuloCart()->cart_service->get_totals( $cart );
-
-        $shipping_method = $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null;
-
-        $shipping_cost = 0.0;
+        // The amount to charge is the order's total as the Review step shows it and the order will record it: shipping
+        // priced for this address and weight, tax for where it goes, and any discount (`vulocart_order_total`).
         try {
-            $shipping_cost = ( $shipping_method ) ? VuloCart()->shipping_service->calculate_cost( $shipping_method ) : 0.0;
-        } catch ( \Exception $e ) {
-            unset( $e );
-        }
-
-        // Tax depends on where the order is going, so the checkout sends the addresses along with the intent request.
-        $tax_amount = 0.0;
-        try {
-            $tax        = VuloCart()->tax_service->calculate_cart(
-                $cart,
-                $this->clean_address( $request->get_param( 'shipping_address' ) ),
+            $summary = VuloCart()->order_review_service->build_summary(
+                $cart_token,
                 $this->clean_address( $request->get_param( 'billing_address' ) ),
-                (float) $shipping_cost,
-                array(
-                    'cart_token'     => $cart_token,
-                    'customer_email' => $request->get_param( 'customer_email' ) ? sanitize_email( (string) $request->get_param( 'customer_email' ) ) : null,
-                )
+                $this->clean_address( $request->get_param( 'shipping_address' ) ),
+                $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null,
+                null,
+                $customer_email
             );
-            $tax_amount = (float) $tax['amount'];
         } catch ( \Exception $e ) {
-            unset( $e );
+            return new \WP_Error( 'vulocart_empty_cart', esc_html__( 'Cart is empty or does not exist.', 'vulocart' ), array( 'status' => 400 ) );
         }
 
-        $amount = round( $totals['subtotal'] + $shipping_cost + $tax_amount, 2 );
+        $amount = round( (float) $summary['total'], 2 );
 
         $payment_data = $request->get_param( 'payment_data' );
 

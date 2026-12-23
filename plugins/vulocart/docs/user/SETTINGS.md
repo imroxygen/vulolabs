@@ -13,7 +13,7 @@ You can also find any setting from the **search box** in the header: it searches
 | **General** | Store currency, "Start with What are you selling?", low stock threshold, product listing layout | below |
 | **Checkout** | How checkout opens, steps and fields, phone number, guest checkout, terms, carts | [CHECKOUT](CHECKOUT.md) |
 | **Payments** | Manual payment, bank transfer, cash on delivery, capture mode | [PAYMENTS](PAYMENTS.md) |
-| **Shipping & Tax** | Flat rate shipping, tax rates, tax classes, tax settings (Pro adds Zones and Packaging) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
+| **Shipping & Tax** | Shipping rates (flat rate and zone rates), zones, tax rates, tax classes, tax settings (Pro adds Packaging) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
 | **Integrations** | Order emails, MCP, VuloCloud AI | below |
 | **Advanced** | Logging switch and the Debug log | below |
 | **Modules** | Switch features on and off | [MODULES](MODULES.md) |

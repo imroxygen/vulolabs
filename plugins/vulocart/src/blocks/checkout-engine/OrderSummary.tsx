@@ -5,12 +5,15 @@ import type { CartResponse } from '../shared/cart';
 import { formatMoney } from '../shared/money';
 import { billingText } from '../../lib/priceText';
 import type { CheckoutSummary } from './registry';
+import { CouponField } from './CouponField';
 
 interface OrderSummaryProps {
 	cart: CartResponse | null;
 	summary: CheckoutSummary | null;
 	/** Whether a shipping method has been picked yet (until then shipping shows as "next step"). */
 	hasShipping: boolean;
+	/** The cart's token, for the coupon field. */
+	cartToken: string;
 }
 
 /**
@@ -19,7 +22,7 @@ interface OrderSummaryProps {
  * the form stays in reach. The numbers come from the engine's `/review/summary` call, so shipping, tax and a
  * coupon's discount appear here the moment they apply.
  */
-export function OrderSummary( { cart, summary, hasShipping }: OrderSummaryProps ) {
+export function OrderSummary( { cart, summary, hasShipping, cartToken }: OrderSummaryProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
 
 	if ( ! cart ) {
@@ -79,6 +82,8 @@ export function OrderSummary( { cart, summary, hasShipping }: OrderSummaryProps 
 						);
 					} ) }
 				</ul>
+
+				{ vulocartFrontendData.couponsEnabled && <CouponField cartToken={ cartToken } discount={ discount } currency={ currency } /> }
 
 				<dl className="vulocart-checkout-summary-rows">
 					<div>

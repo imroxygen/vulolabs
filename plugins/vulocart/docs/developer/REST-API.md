@@ -98,6 +98,16 @@ Numbers for the admin dashboard.
 |---|---|---|---|
 | GET | `/dashboard` | Admin | Builds the dashboard summary |
 
+## Reports
+
+The sales report behind VuloCart → Reports (`RestAPI\Controllers\Reports`).
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `series`, `products` (top 50), `payment_methods` and `coupons` |
+
+A sale is an order with `payment_status` paid or refunded that is not a draft or cancelled, counted on the day it was placed. Refunds count against their order.
+
 ## Settings
 
 Reads and saves the plugin settings.
@@ -200,6 +210,28 @@ Shipping methods offered at checkout.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/shipping/methods` | Public | Returns every currently-available shipping method |
+| GET, POST | `/shipping/zones` | Admin | Lists zones, highest priority first; creates one (`name`, `countries`, optional `regions`, `priority`) |
+| PATCH, DELETE | `/shipping/zones/{id}` | Admin | Updates a zone; deletes it with its rates |
+| GET, POST | `/shipping/zones/{id}/rates` | Admin | Lists one zone's rates; creates a rate in it |
+| GET, POST | `/shipping/rates` | Admin | Lists every rate; creates one (`zone_id`, `label`, `base_cost`, `min_weight`, `max_weight`, `cost_per_weight_unit`, `free_shipping_threshold`) |
+| PATCH, DELETE | `/shipping/rates/{id}` | Admin | Updates or deletes a rate |
+
+## Coupons module
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`) |
+| PATCH, DELETE | `/coupons/{id}` | Admin | Updates or deletes a coupon |
+| POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and applies it to the checkout session. Returns `{code, discount}` or 400 with the reason |
+| POST | `/coupons/remove` | Public | Takes the code off the checkout session |
+
+## Product Variants module
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET, PUT | `/products/{id}/variant-setup` | Admin | Reads or replaces a Variable product's `variants_config` (options, variants, default variant, swatch shape) |
+| GET | `/products/{id}/product-variants` | Admin | The product's variant rows |
+| PATCH, DELETE | `/product-variants/{id}` | Admin | Updates or deletes one variant |
 
 ## Taxes module
 

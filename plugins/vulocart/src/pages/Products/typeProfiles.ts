@@ -377,7 +377,7 @@ export function fieldsFor( type: string, subtype: string ): TypeDetailField[] {
 }
 
 /**
- * Kinds that need a vulocart-pro module (mirrors `ProductTypes::SUBTYPE_MODULES` in PHP, which enforces it): type =>
+ * Kinds that need a module (mirrors `ProductTypes::SUBTYPE_MODULES` in PHP, which enforces it): type =>
  * subtype => module id and the module's name.
  */
 export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; name: string; soon?: boolean } > > = {

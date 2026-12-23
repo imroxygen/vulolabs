@@ -22,7 +22,7 @@ You see problems early: unpaid orders, orders waiting to be fulfilled, products 
    - **Reorder** - products that are running low
    - **Moderate** - product reviews waiting for approval
 
-   When there is nothing to do the panel says "You're all caught up" and offers **Create a coupon** (a Pro feature).
+   When there is nothing to do the panel says "You're all caught up" and offers **Create a coupon** ([COUPONS](COUPONS.md)).
 5. **Recent orders** lists the latest orders with their payment and fulfillment status. Press **All orders** for the full list.
 6. **Top products** shows your best sellers and how much of your revenue they bring.
 7. **Stock health** shows how many products are healthy, low or out of stock, and lists the ones that need action.
@@ -32,6 +32,8 @@ The header buttons **Add product**, **Create order** and **View store** are shor
 ### First-time checklist
 
 Before your first order the Dashboard shows "Get ready for your first order" with three steps: **Add products**, **Set up payments** and **Place a test order**.
+
+For any dates, a breakdown by week or month, and a CSV export, use **VuloCart → Reports** ([REPORTS](REPORTS.md)).
 
 ### Store insights (Pro)
 

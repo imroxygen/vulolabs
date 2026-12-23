@@ -83,20 +83,21 @@ const MODULES_CATALOG: {
 			icon: 'shipping',
 			name: __( 'Shipping', 'vulocart' ),
 			desc: __(
-				'Checkout Shipping step - flat-rate shipping, configured under Shipping & Tax. With Pro, the same card also turns on zone and weight-based rates, packaging, the Shipment page (tracked shipments, carriers, returns, local pickup). Switch it off for a store that does not ship.',
+				'Checkout Shipping step: shipping zones with rates by weight, free shipping above an order total, and a flat rate everywhere else, all set up under Shipping & Tax. With Pro, the same card also turns on live carrier rates, packaging and the Shipment page (tracked shipments, carriers, returns, local pickup). Switch it off for a store that does not ship.',
 				'vulocart'
 			),
 			proModule: false,
 			category: 'store-setup',
 			freeFeatures: [
-				__( 'Flat-rate shipping cost', 'vulocart' ),
-				__( 'Configured under Shipping & Tax', 'vulocart' ),
+				__( 'Shipping zones by country and region', 'vulocart' ),
+				__( 'Zone rates by weight band, with a cost per weight unit', 'vulocart' ),
+				__( 'Free shipping above an order total', 'vulocart' ),
+				__( 'Flat rate for addresses outside every zone', 'vulocart' ),
 			],
 			proFeatures: [
-				__( 'Zone and weight-based rates', 'vulocart' ),
+				__( 'Live carrier rates and labels', 'vulocart' ),
 				__( 'Packaging presets', 'vulocart' ),
 				__( 'Multi-shipment fulfillment with tracking', 'vulocart' ),
-				__( 'Pluggable carrier and label framework', 'vulocart' ),
 				__( 'Returns (RMA) with automatic refunds', 'vulocart' ),
 				__( 'Local pickup', 'vulocart' ),
 			],
@@ -136,15 +137,16 @@ const MODULES_CATALOG: {
 			icon: 'catalog',
 			name: __( 'Product Variants', 'vulocart' ),
 			desc: __(
-				'Sell one product in several options, such as Color × Size, each with its own SKU, price and stock.',
+				'Sell one product in several options, such as Colour × Size: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image, and an option picker on the product page.',
 				'vulocart'
 			),
-			proModule: true,
+			proModule: false,
 			category: 'catalog',
-			freeFeatures: [],
-			proFeatures: [
-				__( 'Attribute-combination generator', 'vulocart' ),
-				__( 'Per-variant SKU, price and stock', 'vulocart' ),
+			freeFeatures: [
+				__( 'Up to 3 options and 250 variants per product', 'vulocart' ),
+				__( 'Per-variant price, sale price, stock, SKU, weight and image', 'vulocart' ),
+				__( 'Option picker on the product page', 'vulocart' ),
+				__( '"From" prices on product cards', 'vulocart' ),
 			],
 		},
 		{
@@ -221,18 +223,20 @@ const MODULES_CATALOG: {
 			icon: 'coupon',
 			name: __( 'Marketing', 'vulocart' ),
 			desc: __(
-				'Everything for promoting and recovering sales: coupons, gift cards, automatic pricing rules, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole Marketing menu.',
+				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
 				'vulocart'
 			),
-			proModule: true,
+			proModule: false,
 			category: 'sales-marketing',
-			freeFeatures: [],
+			freeFeatures: [
+				__( 'Percentage and fixed coupon codes', 'vulocart' ),
+				__( 'Minimum order, usage limit and expiry date', 'vulocart' ),
+				__( 'Coupon field at checkout', 'vulocart' ),
+			],
 			proFeatures: [
-				__( 'Percentage and fixed discount codes', 'vulocart' ),
-				__( 'Code validation and redemption at checkout', 'vulocart' ),
 				__( 'Stored-value gift card codes', 'vulocart' ),
 				__( 'Partial or full redemption toward an order', 'vulocart' ),
-				__( 'Percentage and fixed discounts', 'vulocart' ),
+				__( 'Automatic pricing rules, percentage or fixed', 'vulocart' ),
 				__( 'Scope to all, a type, a category or one product', 'vulocart' ),
 				__( 'Effective-price lookup per product', 'vulocart' ),
 				__( 'List of started-but-unfinished checkouts', 'vulocart' ),
@@ -334,14 +338,14 @@ const MODULES_CATALOG: {
 			icon: 'analytics',
 			name: __( 'Analytics', 'vulocart' ),
 			desc: __(
-				'Sales, revenue, customers, products, funnels, abandonment, conversion, lifetime value, retention and forecasts on one dashboard.',
+				'Deeper analytics on top of the free sales reports (VuloCart → Reports): customers, funnels, abandonment, conversion, lifetime value, retention and forecasts on the dashboard.',
 				'vulocart'
 			),
 			proModule: true,
 			category: 'reports',
 			freeFeatures: [],
 			proFeatures: [
-				__( 'Sales, revenue and customer reports', 'vulocart' ),
+				__( 'Customer and product insights', 'vulocart' ),
 				__( 'Funnels, conversion and abandonment', 'vulocart' ),
 				__( 'Lifetime value, retention and forecasts', 'vulocart' ),
 			],

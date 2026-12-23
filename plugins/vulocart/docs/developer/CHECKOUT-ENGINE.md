@@ -41,7 +41,7 @@ Because the callback is registered by the module's own `Module.php`, a module th
 `registry.ts` keeps three lists and exposes them on `window.vulocartCheckoutEngine`, so a separate bundle (vulocart-pro's storefront scripts) can use them without importing the module:
 
 - `registerCheckoutStep( { id, render } )` maps a step id to a component. `render( context )` receives a `CheckoutStepContext`.
-- `registerCheckoutStepExtension( stepId, fn )` adds content inside an existing step (vulocart-pro's order notes, coupons and gift cards use the `review` step).
+- `registerCheckoutStepExtension( stepId, fn )` adds content inside an existing step (vulocart-pro's order notes and gift cards use the `review` step). The coupon field is not an extension: `OrderSummary` shows `CouponField` while the Coupons module is on (`vulocartFrontendData.couponsEnabled`), and it dispatches `vulocart:checkout-refresh` so the summary re-prices.
 - `registerOrderPlacedHandler( fn )` runs after `POST /orders` succeeds and the order has an id. Handlers run in parallel and never delay the confirmation screen.
 - `registerPaymentMethodRenderer( methodId, fn )` supplies the widget of an online gateway for the Payment step.
 

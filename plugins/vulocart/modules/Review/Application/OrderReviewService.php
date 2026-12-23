@@ -55,6 +55,7 @@ class OrderReviewService {
      * @param array<string, mixed>|null $shipping_address Sanitized shipping address, if given.
      * @param string|null               $shipping_method  Chosen shipping method id.
      * @param string|null               $payment_method   Chosen payment method id.
+     * @param string|null               $customer_email   The buyer's email, when known (a tax exemption can depend on it).
      * @return array<string, mixed>
      * @throws \InvalidArgumentException If the Cart module isn't active, or the cart doesn't exist/is empty.
      */
@@ -63,7 +64,8 @@ class OrderReviewService {
         $billing_address = null,
         $shipping_address = null,
         $shipping_method = null,
-        $payment_method = null
+        $payment_method = null,
+        $customer_email = null
     ): array {
         $cart_service = $this->resolve_optional_service( 'cart_service' );
 
@@ -86,7 +88,7 @@ class OrderReviewService {
         }
 
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
-        $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method ) : 0.0;
+        $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method, $shipping_service->context_for_cart( $cart, $shipping_address, (float) $totals['subtotal'] ) ) : 0.0;
 
         $tax_service = $this->resolve_optional_service( 'tax_service' );
         $tax         = $tax_service
@@ -95,7 +97,10 @@ class OrderReviewService {
                 $shipping_address,
                 $billing_address,
                 (float) $shipping_cost,
-                array( 'cart_token' => $cart_token )
+                array(
+                    'cart_token'     => $cart_token,
+                    'customer_email' => $customer_email,
+                )
             )
             : array(
                 'amount'    => 0.0,

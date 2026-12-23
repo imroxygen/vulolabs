@@ -56,13 +56,14 @@ Until a product has a price and is **Published**, shoppers cannot buy it.
 | Menu | What is in it |
 |---|---|
 | **VuloCart → Dashboard** | Sales figures, recent orders, stock health and what needs attention |
+| **VuloCart → Reports** | Sales for any dates by day, week or month, top products, payment methods and coupons, with CSV export |
 | **VuloCart → Reviews** | Product reviews waiting for you (appears while the Product Reviews module is on) |
 | **VuloCart → Inventory / Shipment / AI / Workflows** | Screens that need a Pro module; without it they explain what is missing |
 | **VuloCart → Settings** | General, Checkout, Payments, Shipping & Tax, Integrations, Advanced and Modules |
 | **Products** | All products, Add New, Categories, Collections, Brands, Tags, Attributes, Product Types |
 | **Orders** | All orders and Add New (for orders you take by phone or email) |
 | **Customers** | Everyone who has bought, with their orders, addresses and notes |
-| **Marketing** | Coupons, gift cards and recovery tools (VuloCart Pro) |
+| **Marketing** | Coupons; with VuloCart Pro also gift cards, pricing rules and recovery tools |
 
 ## 5. Ideas you will see everywhere
 

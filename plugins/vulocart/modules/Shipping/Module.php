@@ -12,9 +12,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Shipping module: shipping methods and shipping cost at checkout.
  *
- * Offers the flat rate set in Settings → Shipping (a rate of 0 shows as free shipping) and adds the Shipping step to the
- * checkout. The cost is always calculated on the server when the order is created. vulocart-pro's Fulfillment module
- * adds zone-based rates to the same list.
+ * Offers the rates of the shopper's shipping zone (Settings → Shipping & Tax → Zones, priced by weight band with an
+ * optional free-shipping threshold) and, outside every zone, the flat rate set in Settings → Shipping (a rate of 0
+ * shows as free shipping). Adds the Shipping step to the checkout. The cost is always calculated on the server when
+ * the order is created. vulocart-pro's Fulfillment module adds live carrier quotes to the same list.
  *
  * @class       Module class
  * @version     1.0.0
@@ -23,14 +24,19 @@ defined( 'ABSPATH' ) || exit;
 class Module {
 
     /**
-     * Creates the shipping service (`VuloCart()->shipping_service`), its route and the checkout's Shipping step.
+     * Creates the zone tables, the shipping service (`VuloCart()->shipping_service`), its routes and the checkout's
+     * Shipping step.
      */
     public function __construct() {
-        $service = new Application\ShippingService();
+        new Install();
+
+        $zones   = new Application\ZoneRepository();
+        $service = new Application\ShippingService( $zones );
 
         VuloCart()->shipping_service = $service;
 
         new Rest();
+        new ZonesRest( $zones );
 
         add_filter( 'vulocart_checkout_steps', array( $this, 'register_checkout_step' ) );
     }
