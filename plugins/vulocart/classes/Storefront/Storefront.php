@@ -658,6 +658,7 @@ class Storefront {
 		}
 
 		$label = in_array( $product['type'], array( 'physical', 'digital' ), true ) ? __( 'Select options', 'vulocart' ) : $product['cta'];
+		$label = 'bundle' === $product['type'] ? __( 'View bundle', 'vulocart' ) : $label;
 
 		return sprintf( '<div %s><a class="wp-element-button vulocart-add__button" href="%s">%s</a></div>', $wrapper, esc_url( $product['url'] ), esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}

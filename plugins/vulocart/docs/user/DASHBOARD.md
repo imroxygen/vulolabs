@@ -22,6 +22,8 @@ You see problems early: unpaid orders, orders waiting to be fulfilled, products 
    - **Reorder** - products that are running low
    - **Moderate** - product reviews waiting for approval
 
+   On a new store the list starts with **Set up your store**, which opens the setup wizard ([GETTING-STARTED](GETTING-STARTED.md#3-set-up-your-store)). It leaves the list when you finish the wizard or get your first order.
+
    When there is nothing to do the panel says "You're all caught up" and offers **Create a coupon** ([COUPONS](COUPONS.md)).
 5. **Recent orders** lists the latest orders with their payment and fulfillment status. Press **All orders** for the full list.
 6. **Top products** shows your best sellers and how much of your revenue they bring.

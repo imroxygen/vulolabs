@@ -33,8 +33,8 @@ VuloCart is a commerce engine built around its own REST API (`vulocart/v1`): pro
 == Installation ==
 
 1. Install and activate VuloCart.
-2. Add products and configure shipping, taxes and a payment method from the VuloCart admin.
-3. Add the storefront blocks to a page, or integrate against the REST API directly.
+2. Follow the setup wizard: it sets your currency, payments, shipping and tax, and creates your Shop, Cart, Checkout and My account pages.
+3. Add your products.
 
 == Frequently Asked Questions ==
 

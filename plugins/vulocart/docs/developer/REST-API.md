@@ -129,6 +129,16 @@ Reads and saves the plugin settings.
 | GET | `/settings` | Admin | Returns the stored settings, merged over the defaults |
 | PUT / PATCH | `/settings` | Admin | Merges the posted field subset into the stored settings |
 
+## Setup
+
+The setup wizard (`RestAPI\Controllers\Setup`). It saves its settings through `/settings`.
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/setup` | Admin | `done` (whether the wizard was finished) and `pages` (Shop, Cart, Checkout, My account: `id`, `title`, `description`, `url`; `url` is empty while no published page holds that block) |
+| POST | `/setup/pages` | Admin | Creates and publishes the missing pages named in `pages` (`shop`, `cart`, `checkout`, `account`); one that exists is left alone. Returns the same as `GET /setup` |
+| POST | `/setup/done` | Admin | Marks setup finished, so the Dashboard stops offering the wizard. Returns the same as `GET /setup` |
+
 ## Modules
 
 Reads and changes which modules are active.
