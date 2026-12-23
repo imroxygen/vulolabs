@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T13:36:21+00:00\n"
+"POT-Creation-Date: 2026-12-21T11:17:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vulopilot\n"
@@ -6077,7 +6077,7 @@ msgid "Disconnect Google Account"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Disconnect your Google account? This affects Search Console, Analytics, AdSense, and Tag Manager all at once - they share one connection."
+msgid "Disconnect your Google account? Search Console, Analytics, AdSense, and Tag Manager share one connection, so all four are disconnected and their saved settings and synced data are deleted."
 msgstr ""
 
 #. translators: %s: the one service being unlinked, e.g. "Tag Manager".
@@ -6086,10 +6086,10 @@ msgstr ""
 msgid "Disconnect %s"
 msgstr ""
 
-#. translators: %s: the one service being unlinked, e.g. "Tag Manager".
+#. translators: %1$s: the one service being unlinked, e.g. "Tag Manager".
 #: assets/js/index.js:1
 #, js-format
-msgid "Unlink %s? Your Google account stays connected for the other services - you can reconnect %s on its own at any time."
+msgid "Unlink %1$s? Its saved settings and synced data are deleted. Your Google account stays connected for the other services, and you can reconnect %1$s at any time."
 msgstr ""
 
 #: assets/js/index.js:1
