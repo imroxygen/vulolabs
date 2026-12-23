@@ -57,11 +57,12 @@ class ProductTypes extends \WP_REST_Controller {
     );
 
     /**
-     * The only type the free plugin sells; every other type needs VuloCart Pro.
+     * The types the free plugin sells; every other type needs VuloCart Pro. Digital is free because Free delivers the
+     * file itself (the Downloads module); license keys stay in Pro (see SUBTYPE_MODULES).
      *
      * @var string[]
      */
-    const FREE_TYPES = array( 'physical' );
+    const FREE_TYPES = array( 'physical', 'digital' );
 
     /**
      * Option holding the types a merchant has switched off (everything else is on).
@@ -71,7 +72,11 @@ class ProductTypes extends \WP_REST_Controller {
     /**
      * Types that cannot be sold without a vulocart-pro module: type => the module and the page that manages it.
      *
-     * @var array<string, array{module: string, label: string, page: string, view: string}>
+     * A product of one of these types cannot be added to a cart while its module is off (see `type_block_reason()`),
+     * so a store never sells something nothing will deliver. Some modules are not built yet (Memberships, Courses,
+     * ...): their types stay blocked until a module with that id exists, and have no page to link to (`page` null).
+     *
+     * @var array<string, array{module: string, label: string, page: string|null, view: string|null}>
      */
     const PRO_REQUIRED = array(
         'subscription' => array(
@@ -92,6 +97,59 @@ class ProductTypes extends \WP_REST_Controller {
             'page'   => 'products',
             'view'   => 'gift-cards',
         ),
+        'course'       => array(
+            'module' => 'courses',
+            'label'  => 'Courses',
+            'page'   => null,
+            'view'   => null,
+        ),
+        'service'      => array(
+            'module' => 'services',
+            'label'  => 'Services',
+            'page'   => null,
+            'view'   => null,
+        ),
+        'membership'   => array(
+            'module' => 'memberships',
+            'label'  => 'Memberships',
+            'page'   => null,
+            'view'   => null,
+        ),
+        'rental'       => array(
+            'module' => 'rentals',
+            'label'  => 'Rentals',
+            'page'   => null,
+            'view'   => null,
+        ),
+        'bundle'       => array(
+            'module' => 'bundles',
+            'label'  => 'Bundles',
+            'page'   => null,
+            'view'   => null,
+        ),
+        'donation'     => array(
+            'module' => 'donations',
+            'label'  => 'Donations',
+            'page'   => null,
+            'view'   => null,
+        ),
+        'license'      => array(
+            'module' => 'licensing',
+            'label'  => 'Software Licensing',
+            'page'   => null,
+            'view'   => null,
+        ),
+    );
+
+    /**
+     * Shopper- and merchant-facing names of the modules a subtype needs (SUBTYPE_MODULES).
+     *
+     * @var array<string, string>
+     */
+    const MODULE_LABELS = array(
+        'product-variants' => 'Product Variants',
+        'licensing'        => 'Software Licensing',
+        'pre-orders'       => 'Pre-orders',
     );
 
     /**
@@ -102,7 +160,14 @@ class ProductTypes extends \WP_REST_Controller {
      * @var array<string, array<string, string>>
      */
     const SUBTYPE_MODULES = array(
-        'physical' => array( 'variable' => 'product-variants' ),
+        // Pre-order and Made to order: nothing in Free holds the stock, ships on the release date or shows the lead
+        // time, so they stay locked until a Pre-orders module exists.
+        'physical' => array(
+            'variable'      => 'product-variants',
+            'preorder'      => 'pre-orders',
+            'made_to_order' => 'pre-orders',
+        ),
+        'digital'  => array( 'software' => 'licensing' ),
     );
 
     /**
@@ -130,8 +195,70 @@ class ProductTypes extends \WP_REST_Controller {
     }
 
     /**
-     * Why a product cannot be bought right now, or null when it can. A product whose subtype needs a module that is
-     * off (a product with options while Product Variants is off) would otherwise sell without its options.
+     * The module a subtype needs, by name, for messages.
+     *
+     * @param string $module Module id.
+     * @return string
+     */
+    public static function module_label( string $module ): string {
+        return self::MODULE_LABELS[ $module ] ?? ucwords( str_replace( '-', ' ', $module ) );
+    }
+
+    /**
+     * The module a type needs (PRO_REQUIRED), or null when the type needs none.
+     *
+     * @param string $type Product type.
+     * @return string|null
+     */
+    public static function required_module( string $type ) {
+        return self::PRO_REQUIRED[ $type ]['module'] ?? null;
+    }
+
+    /**
+     * Whether no installed plugin offers the module a type needs yet, so the type cannot be turned on at all. Only
+     * answered while Pro is active and licensed: without Pro every Pro module is missing, and "needs VuloCart Pro" is
+     * the right message then.
+     *
+     * @param string $type Product type.
+     * @return bool
+     */
+    public static function is_coming_soon( string $type ): bool {
+        $module = self::required_module( $type );
+
+        if ( null === $module || ! VuloCart()->util->vulocart_is_data_populated() ) {
+            return false;
+        }
+
+        foreach ( VuloCart()->modules->get_all_modules() as $entry ) {
+            if ( isset( $entry['id'] ) && $entry['id'] === $module ) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Whether products of a type can be sold right now: the type is free, or Pro is licensed and the module the type
+     * needs (if any) is active.
+     *
+     * @param string $type Product type.
+     * @return bool
+     */
+    public static function is_type_sellable( string $type ): bool {
+        if ( in_array( $type, self::locked_types(), true ) ) {
+            return false;
+        }
+
+        $module = self::required_module( $type );
+
+        return null === $module || VuloCart()->modules->is_active( $module );
+    }
+
+    /**
+     * Why a product cannot be bought right now, or null when it can: its type needs VuloCart Pro or a module that is
+     * off (nothing would deliver it: no subscription renews, no booking is held), or its subtype needs a module that
+     * is off (a product with options while Product Variants is off would sell without its options).
      *
      * @param \VuloCart\Domain\Product\Product $product The product.
      * @return string|null Shopper-facing reason.
@@ -139,7 +266,7 @@ class ProductTypes extends \WP_REST_Controller {
     public static function purchase_block_reason( $product ) {
         $subtype = is_array( $product->meta ) && isset( $product->meta['subtype'] ) ? (string) $product->meta['subtype'] : '';
 
-        if ( self::is_subtype_locked( (string) $product->type, $subtype ) ) {
+        if ( ! self::is_type_sellable( (string) $product->type ) || self::is_subtype_locked( (string) $product->type, $subtype ) ) {
             /* translators: %s: product name. */
             return sprintf( __( '%s is not available to buy right now.', 'vulocart' ), $product->title );
         }
@@ -317,6 +444,7 @@ class ProductTypes extends \WP_REST_Controller {
                     'enabled'        => ! in_array( $type, $disabled, true ),
                     'pro_only'       => self::is_pro_type( $type ),
                     'pro'            => self::PRO_REQUIRED[ $type ] ?? null,
+                    'coming_soon'    => self::is_coming_soon( $type ),
                     'pro_extras'     => self::pro_extras( $type ),
                     'settings'       => self::SETTINGS[ $type ] ?? null,
                 );

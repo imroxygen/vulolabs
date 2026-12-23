@@ -75,6 +75,10 @@ interface VuloCartFrontendData {
 	cartPageUrl: string | null;
 	/** The shop page (the page holding the Product Collection block). */
 	shopPageUrl: string | null;
+	/** The customer account page (the page holding the Account block), when one exists. */
+	accountPageUrl?: string | null;
+	/** REST nonce for the signed-in shopper's own requests; empty for a guest. */
+	restNonce?: string;
 	/** `single_page`|`multi_step` - Domain\Checkout\CheckoutMode::free()'s own two values, read by Checkout.tsx to pick which mode it mounts CheckoutEngine in. */
 	checkoutMode: string;
 	/** `page` or a vulocart-pro style: popup, drawer, hosted, one_click. */

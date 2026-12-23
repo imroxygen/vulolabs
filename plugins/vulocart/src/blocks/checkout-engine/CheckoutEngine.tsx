@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { client, CART_TOKEN_STORAGE_KEY } from '../shared/cart';
+import { client, cartNeedsShipping, CART_TOKEN_STORAGE_KEY } from '../shared/cart';
 import type { CartResponse } from '../shared/cart';
 import { getCheckoutStep, getOrderPlacedHandlers, CheckoutRunData } from './registry';
 import type { CheckoutSummary } from './registry';
@@ -85,11 +85,17 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 
 		const billing = ( data.billingAddress as Record< string, unknown > ) || {};
 		const shipping = false !== data.shippingSameAsBilling ? billing : ( data.shippingAddress as Record< string, unknown > ) || billing;
+		const ships = cartNeedsShipping( cart );
 		const timer = window.setTimeout( () => {
 			client
 				.post< CheckoutSummary >(
 					'/review/summary',
-					{ billing_address: billing, shipping_address: shipping, shipping_method: data.selectedShippingMethod, payment_method: data.selectedPaymentMethod },
+					{
+						billing_address: billing,
+						shipping_address: ships ? shipping : undefined,
+						shipping_method: ships ? data.selectedShippingMethod : undefined,
+						payment_method: data.selectedPaymentMethod,
+					},
 					{ headers: { 'X-Cart-Token': cartToken } }
 				)
 				.then( ( response ) => setSummary( response.data ) )
@@ -112,7 +118,11 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 	// Review folds into Payment when both exist: the order summary beside the steps already shows what is being bought,
 	// so a separate "Review" page only repeated it. Payment then carries the extras and the Place order button.
 	const hasPayment = steps.some( ( step ) => 'payment' === step.id );
-	const interactiveSteps = steps.filter( ( step ) => 'confirmation' !== step.id && ! ( hasPayment && 'review' === step.id ) );
+	// Nothing to ship (downloads, donations, e-gift cards): no Shipping step. The Address step then asks only for billing.
+	const ships = cartNeedsShipping( cart );
+	const interactiveSteps = steps.filter(
+		( step ) => 'confirmation' !== step.id && ! ( hasPayment && 'review' === step.id ) && ! ( ! ships && 'shipping' === step.id )
+	);
 	const confirmationStep = steps.find( ( step ) => 'confirmation' === step.id );
 
 	const goNext = () => {
@@ -143,6 +153,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 		const billing = ( data.billingAddress as Record< string, unknown > ) || {};
 		const shippingSame = false !== data.shippingSameAsBilling;
 		const shipping = shippingSame ? billing : ( data.shippingAddress as Record< string, unknown > ) || billing;
+		const ships = cartNeedsShipping( cart );
 
 		client
 			.post(
@@ -152,8 +163,8 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 					customer_name: data.customerName || undefined,
 					customer_phone: data.customerPhone || undefined,
 					billing_address: billing,
-					shipping_address: shipping,
-					shipping_method: data.selectedShippingMethod,
+					shipping_address: ships ? shipping : undefined,
+					shipping_method: ships ? data.selectedShippingMethod : undefined,
 					payment_method: data.selectedPaymentMethod,
 					payment_intent_id: data.paymentIntentId || undefined,
 				},
@@ -297,7 +308,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				{ 'single_page' === mode ? interactiveSteps.map( renderStep ) : renderStep( interactiveSteps[ activeIndex ], activeIndex ) }
 			</div>
 
-				<OrderSummary cart={ cart } summary={ summary } hasShipping={ Boolean( data.selectedShippingMethod ) } />
+				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && Boolean( data.selectedShippingMethod ) } />
 			</div>
 		</div>
 	);

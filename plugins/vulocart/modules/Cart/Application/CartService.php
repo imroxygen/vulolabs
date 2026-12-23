@@ -361,6 +361,64 @@ class CartService {
     }
 
     /**
+     * Product kinds that are shipped to the buyer: type => the subtypes that ship, or true for every subtype. Anything
+     * else (a download, a donation, a gift card sent by email, a booking) is delivered without a parcel.
+     *
+     * @var array<string, true|string[]>
+     */
+    const SHIPPED_KINDS = array(
+        'physical'     => true,
+        'rental'       => true,
+        'bundle'       => true,
+        'subscription' => array( 'box' ),
+        'gift_card'    => array( 'physical' ),
+    );
+
+    /**
+     * Whether one line has to be shipped. Filter `vulocart_cart_item_needs_shipping` lets a module decide for the
+     * kinds it owns (a rental collected in store, a bundle made only of downloads).
+     *
+     * @param Product|null         $product The line's product; null when it was deleted.
+     * @param array<string, mixed> $meta    The line's meta.
+     * @return bool
+     */
+    public function item_needs_shipping( $product, $meta = array() ): bool {
+        $needs = false;
+
+        if ( $product ) {
+            $kinds   = self::SHIPPED_KINDS[ (string) $product->type ] ?? false;
+            $subtype = is_array( $product->meta ) && isset( $product->meta['subtype'] ) ? (string) $product->meta['subtype'] : '';
+            $needs   = true === $kinds || ( is_array( $kinds ) && in_array( $subtype, $kinds, true ) );
+        }
+
+        /**
+         * `vulocart_cart_item_needs_shipping` - whether a cart or order line has to be shipped.
+         *
+         * @param bool                 $needs   Free's answer from the product's type and subtype.
+         * @param Product|null         $product The line's product.
+         * @param array<string, mixed> $meta    The line's meta.
+         */
+        return (bool) apply_filters( 'vulocart_cart_item_needs_shipping', $needs, $product, is_array( $meta ) ? $meta : array() );
+    }
+
+    /**
+     * Whether anything in a cart has to be shipped. When nothing does, the checkout skips the shipping address and
+     * shipping method, and the order is priced without shipping.
+     *
+     * @param Cart $cart The cart.
+     * @return bool
+     */
+    public function needs_shipping( Cart $cart ): bool {
+        foreach ( $cart->items as $item ) {
+            if ( $this->item_needs_shipping( $this->product_service->get_product( $item->product_id ), $item->meta ) ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Computes a cart's totals.
      *
      * `total` equals `subtotal` here. Shipping and tax are added when the order is created

@@ -65,6 +65,28 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current`, `from`, `quick_add`, `sold_out`) |
 | `vulocart_storefront_product_sections` | filter | `string[]`, `$product` | Extra HTML sections on the product page (the "Product Extras" block) |
 | `vulocart_frontend_config_printed` | action | none | Fires after `vulocartFrontendData` is printed; print your own storefront config here |
+| `vulocart_cart_item_needs_shipping` | filter | `$needs`, `$product`, `$meta` | Whether a cart or order line is shipped. Free says yes for physical, rental and bundle products, subscription boxes and physical gift cards. When no line ships, the checkout drops the Shipping step and the shipping address, and the order is priced without shipping |
+| `vulocart_order_item_stock_lines` | filter | `[{product_id, quantity}]`, `$order_item`, `$order` | Which products' stock an order line uses (a bundle answers with its contents). Read it through `VuloCart()->order_service->stock_lines()` wherever stock is taken |
+
+## What the buyer receives with an order
+
+Every place a buyer sees an order (the order emails, the checkout's confirmation step, `GET /confirmation/{number}`, order tracking and the customer account) reads the same list of sections from `Notifications\OrderSections`. A section is `{ id, title, items: [ { label, value?, url? } ] }`: an item with a `url` is a link (a download), one with a `value` is a fact (a code, a date).
+
+| Hook | Type | Arguments | Purpose |
+|---|---|---|---|
+| `vulocart_order_sections` | filter | `$sections`, `$order`, `$context` | Add what a buyer receives: download links, gift card codes, booking details, license keys. `$context` is `confirmation` (thank-you page and order email), `tracking`, `account`, `payment_status`, `fulfillment_status` (status emails) or `downloads` (the resend email) |
+| `vulocart_order_email_item_lines` | filter | `string[]`, `$order_item`, `$order`, `$context` | Plain-text lines printed under one line item in the order emails. Starts with the line's own `details` |
+| `vulocart_download_served` | action | `$grant`, `$target` | A buyer's download is starting (Free's Downloads module) |
+
+## Customer account
+
+The `vulocart/account` block. Routes are in `modules/Customer/AccountRest.php`.
+
+| Hook | Type | Arguments | Purpose |
+|---|---|---|---|
+| `vulocart_account_tabs` | filter | `[{id, label}]`, `$user` | Add a tab to the account (Subscriptions, Bookings, Licenses...). Free has `orders`, `downloads` and `addresses` |
+| `vulocart_account_tab_{id}` | filter | `$sections`, `$user` | A tab's content, as sections (same shape as an order's), served by `GET /customer/me/account/{id}` |
+| `window.vulocartAccountTabs[id]` | browser | `( { tab, client, customer } ) => ReactNode` | A richer screen for a tab instead of its sections. `client` is axios with the shopper's REST nonce. Set it before or after the account script loads: `( window.vulocartAccountTabs = window.vulocartAccountTabs \|\| {} ).subscriptions = render` |
 
 ## vulocart-pro hooks
 

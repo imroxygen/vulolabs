@@ -241,6 +241,9 @@ class Rest extends \WP_REST_Controller {
 
         if ( $include_token ) {
             $response['access_token'] = $order->access_token;
+            // Only for the buyer who just placed it: download links and codes carry their own credentials.
+            $response['sections']    = \VuloCart\Notifications\OrderSections::for_order( $order, 'confirmation' );
+            $response['account_url'] = \VuloCart\Notifications\OrderEmails::account_link( $order );
         }
 
         return $response;
@@ -328,7 +331,10 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );
         }
 
-        return rest_ensure_response( $this->prepare_order_for_response( $order ) );
+        $response             = $this->prepare_order_for_response( $order );
+        $response['sections'] = \VuloCart\Notifications\OrderSections::for_order( $order, 'tracking' );
+
+        return rest_ensure_response( $response );
     }
 
     /**

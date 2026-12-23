@@ -239,6 +239,15 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
             $where_values[]  = gmdate( 'Y-m-d 23:59:59', strtotime( (string) $args['date_to'] ) );
         }
 
+        // One customer's own orders (the customer account): theirs by account, or placed with their email as a guest.
+        // Exact matches, unlike `search` below, so one customer never sees another's orders.
+        if ( ! empty( $args['customer_user_id'] ) || ! empty( $args['customer_email'] ) ) {
+            $where_clauses[] = '(customer_user_id = %d OR (customer_email = %s AND %s <> \'\'))';
+            $where_values[]  = (int) ( $args['customer_user_id'] ?? 0 );
+            $where_values[]  = (string) ( $args['customer_email'] ?? '' );
+            $where_values[]  = (string) ( $args['customer_email'] ?? '' );
+        }
+
         // Matches order number, customer email, and customer name - the
         // three fields the admin grid's search box is realistically used
         // to look someone/something up by (Orders.tsx's search prop).

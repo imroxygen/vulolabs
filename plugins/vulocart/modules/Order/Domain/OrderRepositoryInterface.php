@@ -55,7 +55,7 @@ interface OrderRepositoryInterface {
     /**
      * Returns a page of orders, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, payment_status?: string, fulfillment_status?: string, search?: string, date_from?: string, date_to?: string} $args Pagination/filter args.
+     * @param array{page?: int, per_page?: int, payment_status?: string, fulfillment_status?: string, search?: string, date_from?: string, date_to?: string, customer_user_id?: int, customer_email?: string} $args Pagination/filter args.
      * @return array{data: Order[], total: int}
      */
     public function paginate( array $args = array() ): array;

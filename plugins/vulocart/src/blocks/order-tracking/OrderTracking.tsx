@@ -2,6 +2,7 @@
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import axios from 'axios';
+import { OrderSections, type OrderSection } from '../shared/OrderSections';
 
 interface OrderItem {
 	id: number;
@@ -19,6 +20,7 @@ interface OrderDetail {
 	currency: string | null;
 	created_at: string;
 	items: OrderItem[];
+	sections?: OrderSection[];
 }
 
 const client = axios.create( { baseURL: `${ vulocartFrontendData.apiUrl }/${ vulocartFrontendData.restUrl }` } );
@@ -111,6 +113,7 @@ export function OrderTracking() {
 					<p style={ { fontWeight: 700 } }>
 						{ __( 'Total:', 'vulocart' ) } { order.total } { order.currency }
 					</p>
+					<OrderSections sections={ order.sections } />
 				</div>
 			) }
 		</div>

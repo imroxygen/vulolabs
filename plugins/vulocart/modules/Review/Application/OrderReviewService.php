@@ -79,6 +79,12 @@ class OrderReviewService {
 
         $totals = $cart_service->get_totals( $cart );
 
+        // Same rule as OrderService::create_from_cart(): a cart with nothing to ship is priced without shipping.
+        if ( ! $cart_service->needs_shipping( $cart ) ) {
+            $shipping_method  = null;
+            $shipping_address = null;
+        }
+
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
         $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method ) : 0.0;
 

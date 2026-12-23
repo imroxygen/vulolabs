@@ -15,6 +15,7 @@ import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
 import { formatMoney } from '../../blocks/shared/money';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 import { countryName, getCountries, getStates } from '../../blocks/shared/geo';
+import { OrderDownloads } from './OrderDownloads';
 
 /**
  * Order\Domain\FulfillmentStatus::all() (modules/Order/Domain/FulfillmentStatus.php).
@@ -1223,6 +1224,8 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							) }
 						</CardComponent>
 					) }
+
+					<OrderDownloads orderId={ order.id } />
 
 					{ applyFilters( 'vulocart_order_edit_sections', null, { id: order.id } ) as ReactNode }
 				</div>

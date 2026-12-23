@@ -100,6 +100,9 @@ class Block {
             // has to fill in by hand.
             'checkoutPageUrl'         => $this->find_page_url_with_block( 'vulocart/checkout' ),
             'cartPageUrl'            => $this->find_page_url_with_block( 'vulocart/cart' ),
+            'accountPageUrl'         => $this->find_page_url_with_block( 'vulocart/account' ),
+            // The signed-in shopper's own REST calls (the account page) need a nonce for WordPress to see the session.
+            'restNonce'              => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
             'shopPageUrl'            => $this->find_page_url_with_block( 'vulocart/product-collection' ),
         );
 
@@ -262,6 +265,7 @@ class Block {
      */
     public function clear_block_page_url_cache(): void {
         delete_transient( 'vulocart_page_url_vulocart_checkout' );
+        delete_transient( 'vulocart_page_url_vulocart_account' );
         delete_transient( 'vulocart_page_url_vulocart_products' );
     }
 
@@ -367,6 +371,13 @@ class Block {
 
         if ( file_exists( $engine_css ) ) {
             wp_enqueue_style( 'vulocart-checkout-engine', VuloCart()->plugin_url . 'assets/styles/block/checkout/view.css', array(), (string) filemtime( $engine_css ) );
+        }
+
+        // The customer account block's stylesheet, only where that block is.
+        $account_css = VuloCart()->plugin_path . 'assets/styles/block/account/view.css';
+
+        if ( file_exists( $account_css ) && is_singular() && has_block( 'vulocart/account', get_post() ) ) {
+            wp_enqueue_style( 'vulocart-account', VuloCart()->plugin_url . 'assets/styles/block/account/view.css', array(), (string) filemtime( $account_css ) );
         }
 
         $asset_file = VuloCart()->plugin_path . 'assets/js/storefront.asset.php';

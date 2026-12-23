@@ -129,7 +129,17 @@ class ProductService {
         $had = $current && $current->type === $type && is_array( $current->meta ) && ( $current->meta['subtype'] ?? '' ) === $subtype;
 
         if ( ! $had ) {
-            throw new ProductRuleViolation( __( 'Variable products need the Product Variants module. Turn it on under Modules first.', 'vulocart' ) );
+            $module = (string) \VuloCart\RestAPI\Controllers\ProductTypes::subtype_module( $type, $subtype );
+
+            throw new ProductRuleViolation(
+                esc_html(
+                    sprintf(
+                        /* translators: %s: module name, e.g. Product Variants. */
+                        __( 'This kind of product needs the %s module. Turn it on under Modules first.', 'vulocart' ),
+                        \VuloCart\RestAPI\Controllers\ProductTypes::module_label( $module )
+                    )
+                )
+            );
         }
     }
 

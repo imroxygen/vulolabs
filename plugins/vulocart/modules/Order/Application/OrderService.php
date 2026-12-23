@@ -119,7 +119,7 @@ class OrderService {
     /**
      * Returns a page of orders, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, payment_status?: string, fulfillment_status?: string, search?: string, date_from?: string, date_to?: string} $args Pagination/filter args, already sanitized by the caller.
+     * @param array{page?: int, per_page?: int, payment_status?: string, fulfillment_status?: string, search?: string, date_from?: string, date_to?: string, customer_user_id?: int, customer_email?: string} $args Pagination/filter args, already sanitized by the caller.
      * @return array{data: Order[], total: int}
      */
     public function list_orders( $args = array() ) {
@@ -263,6 +263,12 @@ class OrderService {
 
         $totals = $this->cart_service->get_totals( $cart );
 
+        // Nothing to ship (downloads, donations, gift cards sent by email): no shipping address, method or cost.
+        if ( ! $this->cart_service->needs_shipping( $cart ) ) {
+            $shipping_method  = null;
+            $shipping_address = null;
+        }
+
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
         $shipping_cost    = ( $shipping_service && $shipping_method )
             ? $shipping_service->calculate_cost( $shipping_method, $this->build_shipping_context( $cart, $shipping_address, $totals['subtotal'] ) )
@@ -377,6 +383,45 @@ class OrderService {
         $this->events->dispatch( 'order_created', array( 'order' => $order ) );
 
         return $order;
+    }
+
+    /**
+     * The stock one order line uses: by default its own product and quantity. A bundle answers with the products
+     * inside it, so whatever takes stock for an order (vulocart-pro's Inventory and Product Variants modules) takes
+     * it from each of them rather than from the bundle.
+     *
+     * @param OrderItem $item  The line.
+     * @param Order     $order The order it belongs to.
+     * @return array<int, array{product_id: int, quantity: int}>
+     */
+    public function stock_lines( OrderItem $item, Order $order ): array {
+        $default = array(
+            array(
+                'product_id' => (int) $item->product_id,
+                'quantity'   => (int) $item->quantity,
+            ),
+        );
+
+        /**
+         * `vulocart_order_item_stock_lines` - which products' stock an order line uses, and how much of each.
+         *
+         * @param array<int, array{product_id: int, quantity: int}> $lines Its own product and quantity.
+         * @param OrderItem                                         $item  The line.
+         * @param Order                                             $order The order.
+         */
+        $lines = apply_filters( 'vulocart_order_item_stock_lines', $default, $item, $order );
+        $clean = array();
+
+        foreach ( is_array( $lines ) ? $lines : array() as $line ) {
+            if ( is_array( $line ) && ! empty( $line['product_id'] ) && isset( $line['quantity'] ) && (int) $line['quantity'] > 0 ) {
+                $clean[] = array(
+                    'product_id' => (int) $line['product_id'],
+                    'quantity'   => (int) $line['quantity'],
+                );
+            }
+        }
+
+        return $clean;
     }
 
     /**

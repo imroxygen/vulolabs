@@ -167,6 +167,7 @@ class Rest extends \WP_REST_Controller {
             'subtotal'    => round( $item->unit_price * $item->quantity, 2 ),
             'price'       => PriceCatalog::line_price( $item->meta ),
             'details'     => self::line_details( $item->meta ),
+            'needs_shipping' => VuloCart()->cart_service->item_needs_shipping( $product, $item->meta ),
         );
     }
 
@@ -205,6 +206,8 @@ class Rest extends \WP_REST_Controller {
             'item_count' => array_sum( array_map( fn( $item ) => $item->quantity, $cart->items ) ),
             'items'      => array_map( array( $this, 'format_cart_item_for_response' ), $cart->items ),
             'totals'     => VuloCart()->cart_service->get_totals( $cart ),
+            // False when nothing in the cart is shipped: the checkout then skips the shipping address and method.
+            'needs_shipping' => VuloCart()->cart_service->needs_shipping( $cart ),
             'created_at' => $cart->created_at,
             'updated_at' => $cart->updated_at,
         );
@@ -236,6 +239,7 @@ class Rest extends \WP_REST_Controller {
                         'subtotal'   => 0.0,
                         'total'      => 0.0,
                     ),
+                    'needs_shipping' => false,
                     'created_at' => null,
                     'updated_at' => null,
                 )

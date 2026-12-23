@@ -6,6 +6,7 @@ import type { CheckoutStepContext } from '../registry';
 import { getCountries, getStates } from '../../shared/geo';
 import { SelectField, TextField } from '../Field';
 import { hasCheckoutField } from '../options';
+import { cartNeedsShipping } from '../../shared/cart';
 
 export interface AddressFields {
 	full_name: string;
@@ -97,11 +98,13 @@ type Props = CheckoutStepContext;
  * continuing.
  */
 function AddressStepView( props: Props ) {
-	const { data, update, mode, goNext, goBack, isFirstStep } = props;
+	const { data, update, mode, goNext, goBack, isFirstStep, cart } = props;
+	// Nothing in the cart is shipped: only the billing address is asked for.
+	const ships = cartNeedsShipping( cart );
 	const [ error, setError ] = useState< string | null >( null );
 
 	const billing = ( data.billingAddress as AddressFields ) || EMPTY_ADDRESS;
-	const shippingSameAsBilling = false !== data.shippingSameAsBilling;
+	const shippingSameAsBilling = ! ships || false !== data.shippingSameAsBilling;
 	const shipping = ( data.shippingAddress as AddressFields ) || EMPTY_ADDRESS;
 	const termsAccepted = Boolean( data.termsAccepted );
 
@@ -142,14 +145,16 @@ function AddressStepView( props: Props ) {
 			) ) }
 			{ renderAddressFields( billing, ( next ) => update( { billingAddress: next } ) ) }
 
-			<label className="vulocart-checkout-checkbox-row">
-				<input
-					type="checkbox"
-					checked={ shippingSameAsBilling }
-					onChange={ ( event ) => update( { shippingSameAsBilling: event.target.checked } ) }
-				/>
-				{ __( 'Shipping address is the same as billing', 'vulocart' ) }
-			</label>
+			{ ships && (
+				<label className="vulocart-checkout-checkbox-row">
+					<input
+						type="checkbox"
+						checked={ shippingSameAsBilling }
+						onChange={ ( event ) => update( { shippingSameAsBilling: event.target.checked } ) }
+					/>
+					{ __( 'Shipping address is the same as billing', 'vulocart' ) }
+				</label>
+			) }
 
 			{ ! shippingSameAsBilling && (
 				<>

@@ -3,12 +3,17 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { registerCheckoutStep } from '../registry';
 import { formatMoney } from '../../shared/money';
+import { AccountLink, OrderSections, type OrderSection } from '../../shared/OrderSections';
 
 interface OrderConfirmation {
 	order_number: string;
 	access_token: string;
 	total: number;
 	currency: string | null;
+	/** Downloads, codes and bookings that came with the order. */
+	sections?: OrderSection[];
+	/** The order on the customer account page, when the store has one. */
+	account_url?: string;
 }
 
 /** Button that copies the order tracking token to the clipboard and briefly confirms it. */
@@ -71,6 +76,8 @@ registerCheckoutStep( {
 						<CopyToken token={ confirmation.access_token } />
 					</span>
 				</div>
+				<OrderSections sections={ confirmation.sections } />
+				<AccountLink url={ confirmation.account_url } />
 				{ vulocartFrontendData.shopPageUrl && (
 					<a className="vulocart-checkout-confirmation-continue" href={ vulocartFrontendData.shopPageUrl }>
 						{ __( 'Continue shopping', 'vulocart' ) }

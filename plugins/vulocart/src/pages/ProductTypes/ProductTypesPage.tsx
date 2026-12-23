@@ -11,8 +11,9 @@ import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 interface ProLink {
 	module: string;
 	label: string;
-	page: string;
-	view: string;
+	/** Null for a module that is not built yet. */
+	page: string | null;
+	view: string | null;
 }
 
 interface ProductTypeInfo {
@@ -24,6 +25,8 @@ interface ProductTypeInfo {
 	pro_only: boolean;
 	/** Set when the type only works with a vulocart-pro module. */
 	pro: ProLink | null;
+	/** The module the type needs is not built yet: the type cannot be sold. */
+	coming_soon: boolean;
 	/** Pro pages that add to this type (Pro is not needed to sell it). */
 	pro_extras: Omit< ProLink, 'module' >[];
 	/** The Settings screen that configures this type, when there is one. */
@@ -94,8 +97,8 @@ export function ProductTypesPage() {
 				<CardComponent isLoading={ isLoading }>
 					<div className="vulocart-type-grid">
 						{ types.map( ( row ) => {
-							const locked = ( row.pro_only || !! row.pro ) && ! proActive;
-							const manageUrl = row.pro ? `${ adminUrl }admin.php?page=${ row.pro.page }&view=${ row.pro.view }` : '';
+							const locked = ( ( row.pro_only || !! row.pro ) && ! proActive ) || row.coming_soon;
+							const manageUrl = row.pro?.page ? `${ adminUrl }admin.php?page=${ row.pro.page }&view=${ row.pro.view }` : '';
 
 							return (
 								<article key={ row.type } className={ `vulocart-type-card${ row.enabled && ! locked ? '' : ' is-off' }` }>
@@ -121,7 +124,7 @@ export function ProductTypesPage() {
 										</span>
 										) }
 										{ locked ? (
-											<i className="adminfont-lock vulocart-type-lock" aria-label={ __( 'Needs VuloCart Pro', 'vulocart' ) } />
+											<i className="adminfont-lock vulocart-type-lock" aria-label={ row.coming_soon ? __( 'Coming soon', 'vulocart' ) : __( 'Needs VuloCart Pro', 'vulocart' ) } />
 										) : (
 											<button
 												type="button"
@@ -150,7 +153,8 @@ export function ProductTypesPage() {
 											<UpgradeToPro className="vulocart-type-upgrade" label={ __( 'See what Pro adds', 'vulocart' ) } feature={ { title: humanize( row.type ), description: row.description, icon: TYPE_ICONS[ row.type ] ?? 'catalog' } } />
 										) : (
 											<>
-												{ row.pro && <a href={ manageUrl }>{ row.pro.label }</a> }
+												{ row.coming_soon && <span className="vulocart-type-soon">{ __( 'Coming soon', 'vulocart' ) }</span> }
+												{ row.pro && manageUrl && <a href={ manageUrl }>{ row.pro.label }</a> }
 												{ row.pro_extras.map( ( extra ) => (
 													<a key={ `${ extra.page }-${ extra.view }` } href={ `${ adminUrl }admin.php?page=${ extra.page }&view=${ extra.view }` }>
 														{ extra.label }

@@ -59,6 +59,8 @@ export interface CartItem {
 	} | null;
 	/** Shopper-facing facts a module added to the line (a booking's date and time, a plan's renewal terms). */
 	details?: Array< { label: string; value: string } >;
+	/** Whether this line is shipped to the buyer. */
+	needs_shipping?: boolean;
 }
 
 export interface CartResponse {
@@ -67,4 +69,9 @@ export interface CartResponse {
 	item_count: number;
 	items: CartItem[];
 	totals: { currency: string | null; item_count: number; subtotal: number; total: number };
+	/** False when nothing in the cart is shipped (downloads, donations, e-gift cards): no shipping address or method. */
+	needs_shipping?: boolean;
 }
+
+/** Whether a cart has anything to ship. A cart from an older server without the flag is treated as shippable. */
+export const cartNeedsShipping = ( cart: CartResponse | null | undefined ): boolean => false !== cart?.needs_shipping;

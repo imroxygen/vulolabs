@@ -15,7 +15,11 @@ interface StoreType {
 	pro_only?: boolean;
 	/** Set when the type only works with a vulocart-pro module. */
 	pro: { module: string; label: string } | null;
+	/** The module the type needs is not built yet, so nothing can turn it on. */
+	coming_soon?: boolean;
 }
+
+const COMING_SOON = () => __( 'Coming soon', 'vulocart' );
 
 /** Why a type cannot be picked right now, or null when it can. */
 /** Only a type switched off in Product Types can be enabled from there. */
@@ -43,6 +47,10 @@ const reasonOff = ( row: StoreType | undefined ): string | null => {
 
 	if ( row.pro_only && ! vulocartLocalizer.is_data_populated ) {
 		return __( 'Needs VuloCart Pro', 'vulocart' );
+	}
+
+	if ( row.coming_soon ) {
+		return COMING_SOON();
 	}
 
 	if ( ! row.enabled ) {
@@ -106,7 +114,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 		const row = rows?.find( ( item ) => item.type === profile.value );
 		// A licensed store whose type only waits on a Pro module gets a one-click switch instead of a reason.
 		const moduleOff =
-			!! row?.pro && row.enabled && !! vulocartLocalizer.is_data_populated && ! vulocartLocalizer.active_modules.includes( row.pro.module );
+			!! row?.pro && ! row.coming_soon && row.enabled && !! vulocartLocalizer.is_data_populated && ! vulocartLocalizer.active_modules.includes( row.pro.module );
 		const off = moduleOff ? null : reasonOff( row );
 
 		all.push( { key: profile.value, profile, off, needs: moduleOff && row?.pro ? { module: row.pro.module, name: row.pro.label } : null } );
@@ -158,7 +166,8 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 	// Unavailable types are grouped by what it takes to use them, so each group needs only one way forward.
 	const needsPro = unavailable.filter( ( card ) => card.off === __( 'Needs VuloCart Pro', 'vulocart' ) );
 	const turnedOff = unavailable.filter( ( card ) => card.off && canEnable( card.off ) );
-	const needsModule = unavailable.filter( ( card ) => ! needsPro.includes( card ) && ! turnedOff.includes( card ) );
+	const comingSoon = unavailable.filter( ( card ) => card.off === COMING_SOON() );
+	const needsModule = unavailable.filter( ( card ) => ! needsPro.includes( card ) && ! turnedOff.includes( card ) && ! comingSoon.includes( card ) );
 
 	const tile = ( { key, profile, off, needs }: ChooserCard, action?: ReactNode ) => (
 		<li key={ key } className="vulocart-type-tile" title={ profile.hint }>
@@ -207,9 +216,13 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 							>
 								{ kindsShown( profile ).map( ( kind ) => {
 									const locked = lockedSubtypeModule( profile.value, kind.value, vulocartLocalizer.active_modules );
-									const lockedText = locked
-										? sprintf( /* translators: %s: module name. */ __( 'Turn on %s in Modules to use this.', 'vulocart' ), locked.name )
-										: '';
+									let lockedText = '';
+
+									if ( locked ) {
+										lockedText = locked.soon
+											? sprintf( /* translators: %s: module name. */ __( 'Coming soon with %s.', 'vulocart' ), locked.name )
+											: sprintf( /* translators: %s: module name. */ __( 'Turn on %s in Modules to use this.', 'vulocart' ), locked.name );
+									}
 
 									return (
 										<button
@@ -249,6 +262,13 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 							)
 						) }
 					</ul>
+				</section>
+			) }
+
+			{ comingSoon.length > 0 && (
+				<section className="vulocart-type-more">
+					<h2>{ __( 'Coming soon', 'vulocart' ) }</h2>
+					<ul className="vulocart-type-tiles">{ comingSoon.map( ( card ) => tile( card ) ) }</ul>
 				</section>
 			) }
 

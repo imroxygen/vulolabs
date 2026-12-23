@@ -49,6 +49,8 @@ class Module {
         VuloCart()->customer_service = $this->service;
 
         new Rest();
+        // The customer account page's routes (the `vulocart/account` block).
+        new AccountRest();
 
         add_filter( 'vulocart_checkout_steps', array( $this, 'register_checkout_step' ) );
         add_action( 'vulocart_order_created', array( $this, 'maybe_record_order' ) );

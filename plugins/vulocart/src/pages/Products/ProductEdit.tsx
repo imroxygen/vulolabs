@@ -23,6 +23,7 @@ import { HeaderPicker } from './HeaderPicker';
 import { ProModuleHint } from './ProModuleHint';
 import { TypeChooser } from './TypeChooser';
 import { BookingDetails } from './BookingDetails';
+import { DownloadFileField } from './DownloadFileField';
 import { TYPE_PROFILES, cardsFor, fieldsFor, lockedSubtypeModule, profileFor, subtypeFor, type TypeDetailField } from './typeProfiles';
 import './products-page.scss';
 import { CURRENCIES } from '../../lib/currencies';
@@ -1162,6 +1163,10 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					onChange={ ( val ) => updateTypeDetail( field.key, val.includes( 'on' ) ) }
 				/>
 			);
+		}
+
+		if ( 'file' === field.kind ) {
+			return <DownloadFileField value={ ( rawValue as string ) ?? '' } onChange={ ( value ) => updateTypeDetail( field.key, value ) } />;
 		}
 
 		if ( 'select' === field.kind ) {

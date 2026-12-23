@@ -970,3 +970,57 @@
 		color: var(--vc-danger);
 	}
 }
+
+// ------------------------------------------------------------ Order sections (downloads, codes, bookings)
+
+.vulocart-checkout-confirmation .vulocart-order-sections {
+	width: 100%;
+	text-align: start;
+}
+
+.vulocart-order-sections {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+}
+
+.vulocart-order-section {
+	padding: 0.875rem 1rem;
+	border: 1px solid var(--vc-line, #e5e7eb);
+	border-radius: 0.75rem;
+
+	h4 {
+		margin: 0 0 0.5rem;
+		font-size: 0.9375rem;
+	}
+
+	ul {
+		display: grid;
+		gap: 0.375rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 0.75rem;
+	}
+
+	a {
+		font-weight: 600;
+	}
+}
+
+.vulocart-order-section-value {
+	color: var(--vc-muted, #6b7280);
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+.vulocart-order-account-link {
+	margin-top: 0.5rem;
+	font-weight: 600;
+}

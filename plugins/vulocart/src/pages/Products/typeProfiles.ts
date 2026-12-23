@@ -16,7 +16,8 @@ import { __ } from '@wordpress/i18n';
 export interface TypeDetailField {
 	key: string;
 	label: string;
-	kind: 'text' | 'number' | 'select' | 'checkbox' | 'date';
+	/** `file`: a private upload or a pasted link (DownloadFileField). */
+	kind: 'text' | 'number' | 'select' | 'checkbox' | 'date' | 'file';
 	options?: { label: string; value: string }[];
 	hint?: string;
 	/** Show only for these subtypes; omitted = every subtype of the type. */
@@ -111,12 +112,12 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'access', label: __( 'Online access', 'vulocart' ), hint: __( 'A private link, community or stream.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'download_url', label: __( 'Download file URL', 'vulocart' ), kind: 'text', subtypes: [ 'download', 'software' ], hint: __( 'Link the customer receives after purchase.', 'vulocart' ) },
+			{ key: 'download_url', label: __( 'File', 'vulocart' ), kind: 'file', subtypes: [ 'download', 'software' ], hint: __( 'Upload the file to keep it private, or paste a link. Buyers get their own link once they have paid.', 'vulocart' ) },
 			{ key: 'download_limit', label: __( 'Download limit', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank for unlimited downloads.', 'vulocart' ) },
 			{ key: 'download_expiry_days', label: __( 'Link expires after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank to never expire.', 'vulocart' ) },
 			{ key: 'activations_limit', label: __( 'Sites / devices per key', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'How many activations one license allows.', 'vulocart' ) },
 			{ key: 'validity_days', label: __( 'License valid for (days)', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for a lifetime license.', 'vulocart' ) },
-			{ key: 'access_url', label: __( 'Access link', 'vulocart' ), kind: 'text', subtypes: [ 'access' ], hint: __( 'Where the customer goes after purchase.', 'vulocart' ) },
+			{ key: 'access_url', label: __( 'Access link', 'vulocart' ), kind: 'text', subtypes: [ 'access' ], hint: __( 'Where the customer goes after paying. They reach it through their own link, which you can reset from the order.', 'vulocart' ) },
 		],
 	},
 	{
@@ -379,12 +380,19 @@ export function fieldsFor( type: string, subtype: string ): TypeDetailField[] {
  * Kinds that need a vulocart-pro module (mirrors `ProductTypes::SUBTYPE_MODULES` in PHP, which enforces it): type =>
  * subtype => module id and the module's name.
  */
-export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; name: string } > > = {
-	physical: { variable: { module: 'product-variants', name: __( 'Product Variants', 'vulocart' ) } },
+export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; name: string; soon?: boolean } > > = {
+	physical: {
+		variable: { module: 'product-variants', name: __( 'Product Variants', 'vulocart' ) },
+		// Not built yet: these kinds stay locked until a Pre-orders module exists.
+		preorder: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ), soon: true },
+		made_to_order: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ), soon: true },
+	},
+	// Not built yet: the kind stays locked until a Software Licensing module exists.
+	digital: { software: { module: 'licensing', name: __( 'Software Licensing', 'vulocart' ), soon: true } },
 };
 
 /** The module a kind needs while it is switched off, or null when the kind can be used. */
-export function lockedSubtypeModule( type: string, subtype: string, activeModules: string[] ): { module: string; name: string } | null {
+export function lockedSubtypeModule( type: string, subtype: string, activeModules: string[] ): { module: string; name: string; soon?: boolean } | null {
 	const needs = SUBTYPE_MODULES[ type ]?.[ subtype ];
 
 	return needs && ! activeModules.includes( needs.module ) ? needs : null;
