@@ -459,6 +459,15 @@ class Rest extends \WP_REST_Controller {
                 $payment_method,
                 $payment_intent_id
             );
+        } catch ( \VuloCart\Order\Domain\OrderRefused $exception ) {
+            return new \WP_Error(
+                'vulocart_cart_item_rejected',
+                $exception->getMessage(),
+                array(
+                    'status'    => 409,
+                    'pay_again' => $exception->pay_again,
+                )
+            );
         } catch ( \VuloCart\Cart\Domain\CartItemRejected $exception ) {
             return new \WP_Error( 'vulocart_cart_item_rejected', $exception->getMessage(), array( 'status' => 409 ) );
         } catch ( \InvalidArgumentException $exception ) {
@@ -720,6 +729,10 @@ class Rest extends \WP_REST_Controller {
         }
 
         $order = VuloCart()->order_service->refund_order_via_gateway( absint( $request->get_param( 'id' ) ), (float) $amount );
+
+        if ( is_wp_error( $order ) ) {
+            return $order;
+        }
 
         if ( ! $order ) {
             return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );

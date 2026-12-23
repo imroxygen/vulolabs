@@ -128,6 +128,57 @@ class WPDBTransactionLedger {
     }
 
     /**
+     * The newest row's id.
+     *
+     * @return int 0 when there is none.
+     */
+    public function last_id(): int {
+        global $wpdb;
+
+        return (int) $wpdb->get_var( "SELECT MAX(id) FROM {$this->get_table()}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+    }
+
+    /**
+     * Checkout payments no order has, that nobody has returned or tried to return yet, oldest first.
+     *
+     * @param int $since_id         Only payments started after this row.
+     * @param int $settled_hours    Age in hours of a payment that went through.
+     * @param int $unfinished_hours Age in hours of a payment the shopper or the gateway did not finish.
+     * @param int $limit            How many.
+     * @return array<int, array{gateway_transaction_id: string, cart_token: string}>
+     */
+    public function list_without_order( int $since_id, int $settled_hours, int $unfinished_hours, int $limit ): array {
+        global $wpdb;
+
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $rows = $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT gateway_transaction_id, MAX(cart_token) AS cart_token
+                FROM {$this->get_table()}
+                WHERE gateway_transaction_id IS NOT NULL
+                GROUP BY gateway_transaction_id
+                HAVING MIN(id) > %d
+                    AND MAX(cart_token) IS NOT NULL
+                    AND MAX(order_id) IS NULL
+                    AND MAX(amount) > 0
+                    AND SUM(type IN ('refund', 'cancel') OR status IN ('failed', 'refunded', 'canceled')) = 0
+                    AND ( ( SUM(status IN ('captured', 'authorized')) > 0 AND MAX(created_at) < DATE_SUB(NOW(), INTERVAL %d HOUR) )
+                        OR MAX(created_at) < DATE_SUB(NOW(), INTERVAL %d HOUR) )
+                ORDER BY MIN(id)
+                LIMIT %d",
+                $since_id,
+                $settled_hours,
+                $unfinished_hours,
+                $limit
+            ),
+            ARRAY_A
+        );
+        // phpcs:enable
+
+        return $rows ? $rows : array();
+    }
+
+    /**
      * Gives a payment to an order. The first row is claimed in one statement, so when two orders are placed with the
      * same payment at once only one gets it; the payment's other rows follow.
      *

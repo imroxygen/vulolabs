@@ -35,6 +35,8 @@ class Module {
 
         VuloCart()->payment_service = $service;
 
+        new Application\AbandonedPayments( $service, $ledger );
+
         new Rest();
         new GatewayConfigRest();
 

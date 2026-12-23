@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * (with the previous range for comparison), a daily series, what needs the merchant's attention, recent orders, top
  * products and low stock. One request instead of the page stitching six list endpoints together.
  *
- * Revenue counts paid orders only (`payment_status = paid`, less refunds); order counts leave drafts out. Dates are
+ * Revenue counts paid orders less what was refunded, including part refunds; order counts leave drafts out. Dates are
  * grouped in the site's timezone.
  *
  * @class       Dashboard class
@@ -136,16 +136,23 @@ class Dashboard extends \WP_REST_Controller {
             'days_left'        => (int) $today->format( 't' ) - (int) $today->format( 'j' ),
         );
 
-        // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are fixed prefixes; values are prepared.
+        // What the store kept of an order. Any refund, even of part of it, makes the order "refunded"; one with no
+        // amount recorded was refunded in full. Reports counts refunds the same way.
+        $kept = "CASE payment_status
+            WHEN 'paid' THEN total - LEAST( COALESCE( refunded_amount, 0 ), total )
+            WHEN 'refunded' THEN total - LEAST( COALESCE( refunded_amount, total ), total )
+            ELSE 0 END";
+
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are fixed prefixes and $kept is a fixed string; values are prepared.
         if ( $has_orders ) {
-            $period_row = static function ( string $from, string $to ) use ( $wpdb, $orders_table ) {
+            $period_row = static function ( string $from, string $to ) use ( $wpdb, $orders_table, $kept ) {
                 return $wpdb->get_row(
                     $wpdb->prepare(
                         "SELECT
                             COUNT(*) AS orders,
                             SUM( payment_status = 'paid' ) AS paid_orders,
                             COALESCE( SUM( CASE WHEN status <> 'cancelled' THEN total ELSE 0 END ), 0 ) AS order_value,
-                            COALESCE( SUM( CASE WHEN payment_status = 'paid' THEN total - COALESCE( refunded_amount, 0 ) ELSE 0 END ), 0 ) AS revenue
+                            COALESCE( SUM( {$kept} ), 0 ) AS revenue
                         FROM `{$orders_table}`
                         WHERE status <> 'draft' AND created_at >= %s AND created_at < %s",
                         $from,
@@ -172,7 +179,7 @@ class Dashboard extends \WP_REST_Controller {
                 $wpdb->prepare(
                     "SELECT DATE( CONVERT_TZ( created_at, '+00:00', %s ) ) AS day,
                         COUNT(*) AS orders,
-                        COALESCE( SUM( CASE WHEN payment_status = 'paid' THEN total - COALESCE( refunded_amount, 0 ) ELSE 0 END ), 0 ) AS revenue
+                        COALESCE( SUM( {$kept} ), 0 ) AS revenue
                     FROM `{$orders_table}`
                     WHERE status <> 'draft' AND created_at >= %s
                     GROUP BY day",
@@ -213,11 +220,11 @@ class Dashboard extends \WP_REST_Controller {
             if ( $last_month_same > $month_start ) {
                 $last_month_same = $month_start;
             }
-            $paid_between = static function ( \DateTimeImmutable $from, \DateTimeImmutable $to ) use ( $wpdb, $orders_table, $utc ): float {
+            $paid_between = static function ( \DateTimeImmutable $from, \DateTimeImmutable $to ) use ( $wpdb, $orders_table, $utc, $kept ): float {
                 return (float) $wpdb->get_var(
                     $wpdb->prepare(
-                        "SELECT COALESCE( SUM( total - COALESCE( refunded_amount, 0 ) ), 0 ) FROM `{$orders_table}`
-                        WHERE status <> 'draft' AND payment_status = 'paid' AND created_at >= %s AND created_at < %s",
+                        "SELECT COALESCE( SUM( {$kept} ), 0 ) FROM `{$orders_table}`
+                        WHERE status <> 'draft' AND created_at >= %s AND created_at < %s",
                         $from->setTimezone( $utc )->format( 'Y-m-d H:i:s' ),
                         $to->setTimezone( $utc )->format( 'Y-m-d H:i:s' )
                     )

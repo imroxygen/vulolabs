@@ -10,9 +10,11 @@ namespace VuloCart\Order\Application;
 use VuloCart\Application\ProductService;
 use VuloCart\Cart\Application\CartService;
 use VuloCart\Events\EventDispatcher;
+use VuloCart\Infrastructure\Lock;
 use VuloCart\Order\Domain\FulfillmentStatus;
 use VuloCart\Order\Domain\Order;
 use VuloCart\Order\Domain\OrderItem;
+use VuloCart\Order\Domain\OrderRefused;
 use VuloCart\Order\Domain\OrderRepositoryInterface;
 use VuloCart\Order\Domain\PaymentStatus;
 
@@ -177,9 +179,92 @@ class OrderService {
      * @param string|null                $payment_intent_id A payment intent id from `POST /payment/intent`, when the chosen gateway needed one (Payment\Application\PaymentService's own docblock explains the two charge paths).
      * @return Order
      * @throws \InvalidArgumentException If the cart doesn't exist or has no items.
-     * @throws \VuloCart\Cart\Domain\CartItemRejected If a line can no longer be bought, or the shipping method is missing or not offered.
+     * @throws \VuloCart\Cart\Domain\CartItemRejected If a line can no longer be bought, the shipping method is missing or not offered, or the payment fails. The cart is kept and no order remains.
      */
     public function create_from_cart(
+        $cart_token,
+        $customer_email = null,
+        $customer_name = null,
+        $customer_phone = null,
+        $customer_user_id = null,
+        $billing_address = null,
+        $shipping_address = null,
+        $shipping_method = null,
+        $payment_method = null,
+        $payment_intent_id = null
+    ) {
+        $lock = 'checkout_' . $cart_token;
+
+        // One order at a time per cart: a second click must neither pay twice nor return the first order's payment.
+        if ( ! Lock::acquire( $lock ) ) {
+            throw new \VuloCart\Cart\Domain\CartItemRejected( esc_html__( 'Your order is already being placed. Please wait a moment.', 'vulocart' ) );
+        }
+
+        try {
+            return $this->write_order_from_cart( $cart_token, $customer_email, $customer_name, $customer_phone, $customer_user_id, $billing_address, $shipping_address, $shipping_method, $payment_method, $payment_intent_id );
+        } catch ( \InvalidArgumentException $refusal ) {
+            throw $this->with_payment_returned( $refusal, (string) $payment_intent_id, (string) $cart_token ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped where it is built.
+        } finally {
+            Lock::release( $lock );
+        }
+    }
+
+    /**
+     * Gives the shopper's money back when their order was refused after they paid, and says so.
+     *
+     * @param \InvalidArgumentException $refusal    Why the order was refused.
+     * @param string                    $payment_id The payment the order was to be placed with; empty for none.
+     * @param string                    $cart_token The cart.
+     * @return \InvalidArgumentException What to throw instead.
+     */
+    private function with_payment_returned( \InvalidArgumentException $refusal, string $payment_id, string $cart_token ): \InvalidArgumentException {
+        $payment_service = '' !== $payment_id ? $this->resolve_optional_service( 'payment_service' ) : null;
+
+        if ( ! $payment_service ) {
+            return $refusal;
+        }
+
+        $outcome = $payment_service->return_unused_payment( $payment_id, $cart_token );
+        $shown   = $refusal instanceof \VuloCart\Cart\Domain\CartItemRejected;
+
+        if ( 'none' === $outcome ) {
+            return $shown ? new OrderRefused( $refusal->getMessage(), true, $refusal ) : $refusal;
+        }
+
+        $messages = array(
+            'refunded' => __( 'Your payment has been returned; it can take a few days to show in your account. Please check your order and pay again.', 'vulocart' ),
+            'released' => __( 'Your payment was cancelled and you have not been charged. Please check your order and pay again.', 'vulocart' ),
+            /* translators: %s: payment reference. */
+            'pending'  => sprintf( __( 'Your payment is still being processed. If it goes through without an order, it will be returned to you. Payment reference: %s', 'vulocart' ), $payment_id ),
+            /* translators: %s: payment reference. */
+            'kept'     => sprintf( __( 'We could not return your payment automatically and have told the store. Payment reference: %s', 'vulocart' ), $payment_id ),
+        );
+
+        return new OrderRefused(
+            ( $shown ? $refusal->getMessage() : esc_html__( 'Your cart is empty.', 'vulocart' ) ) . ' ' . esc_html( $messages[ $outcome ] ),
+            in_array( $outcome, array( 'refunded', 'released' ), true ),
+            $refusal
+        );
+    }
+
+    /**
+     * Prices the cart, writes the order and pays for it. See create_from_cart(), which has the same parameters.
+     *
+     * @param string                     $cart_token        The cart.
+     * @param string|null                $customer_email    Customer email.
+     * @param string|null                $customer_name     Customer name.
+     * @param string|null                $customer_phone    Customer phone.
+     * @param int|null                   $customer_user_id  WordPress user id.
+     * @param array<string, string>|null $billing_address   Billing address.
+     * @param array<string, string>|null $shipping_address  Shipping address.
+     * @param string|null                $shipping_method   Shipping method id.
+     * @param string|null                $payment_method    Payment method id.
+     * @param string|null                $payment_intent_id Payment made before the order.
+     * @return Order
+     * @throws \InvalidArgumentException If the cart doesn't exist or has no items.
+     * @throws \VuloCart\Cart\Domain\CartItemRejected If the order is refused.
+     */
+    private function write_order_from_cart(
         $cart_token,
         $customer_email = null,
         $customer_name = null,
@@ -362,8 +447,6 @@ class OrderService {
             );
         }
 
-        $this->cart_service->clear_cart( $cart_token );
-
         $order = $this->repository->find( $order->id );
 
         // Charge the gateway now that the order, its id and its total exist (see Payment\Application\PaymentService
@@ -377,6 +460,18 @@ class OrderService {
                     'customer_name'  => $customer_name,
                 ) );
 
+            $failed = $result
+                ? ! in_array( $result->to_order_payment_status(), array( PaymentStatus::PAID, PaymentStatus::PENDING ), true )
+                : (bool) $payment_intent_id;
+
+            // As when a card is declined before the order: nothing was sold, so no order remains, and the shopper
+            // still has the cart to try again. Nothing has been told about this order yet.
+            if ( $failed ) {
+                $this->repository->delete( (int) $order->id );
+
+                throw new \VuloCart\Cart\Domain\CartItemRejected( esc_html( $result && $result->error_message ? $result->error_message : __( 'The payment was not completed. Please pay again.', 'vulocart' ) ) );
+            }
+
             if ( $result ) {
                 $order->payment_status         = $result->to_order_payment_status();
                 $order->gateway_transaction_id = $result->gateway_transaction_id;
@@ -386,6 +481,7 @@ class OrderService {
             }
         }
 
+        $this->cart_service->clear_cart( $cart_token );
         $this->events->dispatch( 'order_created', array( 'order' => $order ) );
 
         return $order;
@@ -470,17 +566,72 @@ class OrderService {
      * calls; refund_order() itself stays the plain "just record these
      * numbers" primitive for orders with no gateway to call (pre-Payment-
      * Framework orders, or a merchant recording an out-of-band
-     * adjustment).
+     * adjustment). When the gateway refuses, nothing on the order changes.
      *
      * @param int   $id     Order id.
      * @param float $amount Amount to refund.
-     * @return Order|null Null if no order with this id exists.
+     * @return Order|\WP_Error|null Null if no order with this id exists; WP_Error with the reason when no money was returned.
      */
     public function refund_order_via_gateway( $id, $amount ) {
+        $lock = 'refund_' . (int) $id;
+
+        // A second click must see what the first one refunded.
+        if ( ! Lock::acquire( $lock ) ) {
+            return new \WP_Error( 'vulocart_refund_in_progress', __( 'A refund for this order is already in progress. Please wait a moment.', 'vulocart' ), array( 'status' => 409 ) );
+        }
+
+        try {
+            return $this->refund_through_gateway( (int) $id, (float) $amount );
+        } finally {
+            Lock::release( $lock );
+        }
+    }
+
+    /**
+     * What can still be refunded on an order: what its gateway took and still has or, when none did (paid by hand),
+     * the total less earlier refunds. 0 for an order that was never paid.
+     *
+     * @param Order $order The order.
+     * @return float
+     */
+    public function refundable_amount( Order $order ): float {
+        if ( $order->captured_amount > 0 ) {
+            $left = (float) $order->captured_amount;
+        } elseif ( in_array( $order->payment_status, array( PaymentStatus::PAID, PaymentStatus::REFUNDED ), true ) ) {
+            $left = (float) $order->total - (float) $order->refunded_amount;
+        } else {
+            $left = 0.0;
+        }
+
+        return max( 0.0, \VuloCart\Currency::round( $left, (string) $order->currency ) );
+    }
+
+    /**
+     * Sends the refund to the gateway and records it. See refund_order_via_gateway().
+     *
+     * @param int   $id     Order id.
+     * @param float $amount Amount to refund.
+     * @return Order|\WP_Error|null
+     */
+    private function refund_through_gateway( int $id, float $amount ) {
         $order = $this->repository->find( $id );
 
         if ( ! $order ) {
             return null;
+        }
+
+        $amount = \VuloCart\Currency::round( $amount, (string) $order->currency );
+        $left   = $this->refundable_amount( $order );
+
+        if ( $amount <= 0 || $amount > $left + 0.0001 ) {
+            return new \WP_Error(
+                'vulocart_refund_too_large',
+                $left > 0
+                    /* translators: 1: amount, 2: currency code. */
+                    ? sprintf( __( 'At most %1$s %2$s can still be refunded on this order.', 'vulocart' ), number_format_i18n( $left, 2 ), (string) $order->currency )
+                    : __( 'Nothing is left to refund on this order.', 'vulocart' ),
+                array( 'status' => 409 )
+            );
         }
 
         $payment_service = $this->resolve_optional_service( 'payment_service' );
@@ -488,7 +639,26 @@ class OrderService {
         if ( $payment_service && $order->payment_method ) {
             $result = $payment_service->refund_for_order( $order->payment_method, $order->gateway_transaction_id, $order->id, (float) $amount, (string) $order->currency );
 
-            if ( $result && $result->success ) {
+            // Paid online, but whatever took the payment (a module that was switched off) is not here to return it.
+            if ( ! $result && $order->gateway_transaction_id ) {
+                return new \WP_Error(
+                    'vulocart_refund_failed',
+                    /* translators: %s: payment method id. */
+                    sprintf( __( 'Nothing was refunded: the payment method that took this payment (%s) is switched off. Switch it on and try again.', 'vulocart' ), $order->payment_method ),
+                    array( 'status' => 409 )
+                );
+            }
+
+            if ( $result && ! $result->success ) {
+                return new \WP_Error(
+                    'vulocart_refund_failed',
+                    /* translators: %s: the payment gateway's reason. */
+                    sprintf( __( 'Nothing was refunded. The payment gateway answered: %s', 'vulocart' ), $result->error_message ? $result->error_message : __( 'no reason given', 'vulocart' ) ),
+                    array( 'status' => 409 )
+                );
+            }
+
+            if ( $result ) {
                 $order->captured_amount = max( 0.0, $order->captured_amount - (float) $amount );
             }
         }

@@ -151,10 +151,11 @@ export function StripeWidget( context: CheckoutStepContext ) {
 			) }
 
 			{ confirmed ? (
-				<p className="vulocart-payment-widget-confirmed">{ __( 'Card confirmed.', 'vulocart' ) }</p>
+				<p className="vulocart-payment-widget-confirmed">{ __( 'Card payment received.', 'vulocart' ) }</p>
 			) : (
-				<button type="button" className="is-primary wp-element-button" disabled={ ! isReady || isSubmitting } onClick={ pay }>
-					{ isSubmitting ? __( 'Confirming…', 'vulocart' ) : __( 'Confirm card', 'vulocart' ) }
+				<button type="button" className="is-primary wp-element-button" disabled={ ! isReady || isSubmitting || ( isLastStep && ! summary ) } onClick={ pay }>
+					{ isSubmitting && __( 'Paying…', 'vulocart' ) }
+					{ ! isSubmitting && ( summary ? `${ __( 'Pay', 'vulocart' ) } ${ formatMoney( summary.total, summary.currency ) }` : __( 'Pay', 'vulocart' ) ) }
 				</button>
 			) }
 		</div>

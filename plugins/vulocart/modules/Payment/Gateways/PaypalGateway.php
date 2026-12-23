@@ -374,7 +374,7 @@ class PaypalGateway implements PaymentGatewayInterface {
         $body   = null !== $amount ? array( 'amount' => $this->money( (float) $amount, $context->currency ) ) : null;
         $result = $this->request( 'POST', '/v2/payments/captures/' . rawurlencode( $capture_id ) . '/refund', $body );
 
-        if ( ! $result['success'] ) {
+        if ( ! $result['success'] || in_array( $result['data']['status'] ?? '', array( 'FAILED', 'CANCELLED' ), true ) ) {
             return PaymentResult::failed( isset( $result['data']['message'] ) ? (string) $result['data']['message'] : __( 'PayPal could not refund this payment.', 'vulocart' ), $result['data'] );
         }
 

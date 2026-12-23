@@ -34,6 +34,13 @@ class Test_Payments extends TestCase {
 	private $paypal_capture = 'COMPLETED';
 
 	/**
+	 * Whether the gateways refuse to give money back.
+	 *
+	 * @var bool
+	 */
+	private $refuse_refunds = false;
+
+	/**
 	 * Switches both gateways on and answers their API calls.
 	 *
 	 * @return void
@@ -69,11 +76,24 @@ class Test_Payments extends TestCase {
 		$path             = (string) wp_parse_url( $url, PHP_URL_PATH );
 		$this->requests[] = $args['method'] . ' ' . $path;
 
+		if ( '/v1/refunds' === $path || '/refund' === substr( $path, -7 ) ) {
+			return $this->refund( (array) $args['body'], $path );
+		}
+
 		if ( false !== strpos( $url, 'api.stripe.com' ) ) {
 			if ( '/v1/payment_intents' === $path ) {
 				parse_str( $args['body'], $body );
 				$id                    = 'pi_' . wp_generate_password( 12, false );
-				$this->payments[ $id ] = $this->stripe( $id, (int) $body['amount'], $body['currency'], 'pm_3ds' === ( $body['payment_method'] ?? '' ) ? 'requires_action' : 'succeeded' );
+				$status                = 'manual' === ( $body['capture_method'] ?? '' ) ? 'requires_capture' : 'succeeded';
+				$status                = 'pm_3ds' === ( $body['payment_method'] ?? '' ) ? 'requires_action' : $status;
+				$this->payments[ $id ] = $this->stripe( $id, (int) $body['amount'], $body['currency'], $status );
+			} elseif ( in_array( basename( $path ), array( 'cancel', 'capture' ), true ) ) {
+				if ( $this->refuse_refunds ) {
+					return $this->json( array( 'error' => array( 'message' => 'Not possible now.' ) ), 400 );
+				}
+
+				$id                              = basename( dirname( $path ) );
+				$this->payments[ $id ]['status'] = 'cancel' === basename( $path ) ? 'canceled' : 'succeeded';
 			} else {
 				$id = basename( $path );
 			}
@@ -112,6 +132,7 @@ class Test_Payments extends TestCase {
 						'payments' => array(
 							'captures' => array(
 								array(
+									'id'     => 'CAP' . $id,
 									'status' => $this->paypal_capture,
 									'amount' => $this->payments[ $id ],
 								),
@@ -119,6 +140,41 @@ class Test_Payments extends TestCase {
 						),
 					),
 				),
+			)
+		);
+	}
+
+	/**
+	 * Stripe's or PayPal's answer to a refund.
+	 *
+	 * @param array  $body Request body: parsed, or one JSON or form string.
+	 * @param string $path Request path.
+	 * @return array
+	 */
+	private function refund( array $body, string $path ): array {
+		if ( $this->refuse_refunds ) {
+			return $this->json(
+				array(
+					'error'   => array( 'message' => 'Insufficient funds.' ),
+					'message' => 'Insufficient funds.',
+				),
+				400
+			);
+		}
+
+		if ( '/v1/refunds' !== $path ) {
+			return $this->json( array( 'status' => 'COMPLETED' ) );
+		}
+
+		if ( isset( $body[0] ) ) {
+			parse_str( $body[0], $body );
+		}
+
+		return $this->json(
+			array(
+				'status'   => 'succeeded',
+				'amount'   => (int) ( $body['amount'] ?? $this->payments[ $body['payment_intent'] ]['amount'] ),
+				'currency' => 'usd',
 			)
 		);
 	}
@@ -144,18 +200,19 @@ class Test_Payments extends TestCase {
 	}
 
 	/**
-	 * A 200 JSON response.
+	 * A JSON response.
 	 *
 	 * @param array $data Body.
+	 * @param int   $code HTTP status.
 	 * @return array
 	 */
-	private function json( array $data ): array {
+	private function json( array $data, int $code = 200 ): array {
 		return array(
 			'headers'  => array(),
 			'body'     => wp_json_encode( $data ),
 			'response' => array(
-				'code'    => 200,
-				'message' => 'OK',
+				'code'    => $code,
+				'message' => '',
 			),
 			'cookies'  => array(),
 			'filename' => null,
@@ -398,19 +455,224 @@ class Test_Payments extends TestCase {
 	}
 
 	/**
-	 * Adding to the cart after paying: the smaller payment does not buy it. Taking it out again does.
+	 * Adding to the cart after paying: the smaller payment does not buy it and is given back. The cart is kept, and
+	 * the shopper pays again.
 	 */
-	public function test_payment_smaller_than_the_order_is_refused() {
+	public function test_payment_smaller_than_the_order_is_returned() {
 		list( $token, $payment ) = $this->paid_cart( 10 );
 		VuloCart()->cart_service->add_item( $token, (int) $this->product( 500 )->id, 1 );
 
 		list( $status, $data ) = $this->order( $token, $payment );
 		$this->assertSame( 409, $status, wp_json_encode( $data ) );
+		$this->assertTrue( $data['data']['pay_again'] );
+		$this->assertStringContainsString( 'returned', $data['message'] );
+		$this->assertSame( 1, $this->sent( 'POST /v1/refunds' ) );
+		$this->assertCount( 2, VuloCart()->cart_service->find_cart( $token )->items, 'The cart is kept.' );
+
+		$this->assertSame( 409, $this->order( $token, $payment )[0], 'Money that went back buys nothing.' );
+		$this->assertSame( 1, $this->sent( 'POST /v1/refunds' ), 'It goes back once.' );
+
+		$payment = $this->start( $token )[1]['gateway_transaction_id'];
+		$this->assertSame( 201, $this->order( $token, $payment )[0] );
+	}
+
+	/**
+	 * Sold out, or emptied in another tab, after paying: the money goes back, on Stripe and PayPal.
+	 */
+	public function test_payment_is_returned_when_the_order_cannot_be_placed() {
+		$product = $this->product( 20 );
+		$token   = $this->cart( array( array( $product, 1 ) ) );
+		$id      = $this->start( $token, array(), 'paypal' )[1]['gateway_transaction_id'];
+		$this->finish( $token, array( 'order_id' => $id ), 'paypal' );
+		VuloCart()->product_service->update_product( $product->id, array( 'status' => 'draft' ) );
+
+		$this->assertSame( 409, $this->order( $token, $id, 'paypal' )[0] );
+		$this->assertSame( 1, $this->sent( "POST /v2/payments/captures/CAP$id/refund" ) );
+
+		list( $token, $payment ) = $this->paid_cart( 10 );
+		VuloCart()->cart_service->clear_cart( $token );
+		list( $status, $data ) = $this->order( $token, $payment );
+		$this->assertSame( 409, $status );
+		$this->assertStringContainsString( 'returned', $data['message'] );
+		$this->assertSame( 1, $this->sent( 'POST /v1/refunds' ) );
+	}
+
+	/**
+	 * Money only held is released, not refunded.
+	 */
+	public function test_held_payment_is_released_when_the_order_cannot_be_placed() {
+		$this->settings( array( 'payment_capture_mode' => 'manual' ) );
+		$token  = $this->cart( array( array( $this->product( 10 ), 1 ) ) );
+		$intent = $this->start( $token )[1];
+		$this->assertSame( 'authorized', $intent['status'] );
+		VuloCart()->cart_service->add_item( $token, (int) $this->product( 500 )->id, 1 );
+
+		$this->assertSame( 409, $this->order( $token, $intent['gateway_transaction_id'] )[0] );
+		$this->assertSame( 1, $this->sent( 'POST /v1/payment_intents/' . $intent['gateway_transaction_id'] . '/cancel' ) );
+		$this->assertSame( 0, $this->sent( 'POST /v1/refunds' ) );
+	}
+
+	/**
+	 * The gateway will not give the money back: the shopper is told, the store is emailed once, and the payment still
+	 * buys the cart it was made for.
+	 */
+	public function test_payment_that_cannot_be_returned_is_reported() {
+		$this->refuse_refunds    = true;
+		list( $token, $payment ) = $this->paid_cart( 10 );
+		VuloCart()->cart_service->add_item( $token, (int) $this->product( 500 )->id, 1 );
+		reset_phpmailer_instance();
+
+		foreach ( array( 1, 2 ) as $try ) {
+			list( $status, $data ) = $this->order( $token, $payment );
+			$this->assertSame( 409, $status, "Try $try" );
+			$this->assertFalse( $data['data']['pay_again'] );
+			$this->assertStringContainsString( $payment, $data['message'] );
+		}
+
+		$mails = tests_retrieve_phpmailer_instance()->mock_sent;
+		$this->assertCount( 1, $mails );
+		$this->assertSame( get_option( 'admin_email' ), $mails[0]['to'][0][0] );
+		$this->assertStringContainsString( $payment, $mails[0]['body'] );
 
 		$items = VuloCart()->cart_service->find_cart( $token )->items;
-		$this->assertCount( 2, $items, 'The cart is kept.' );
 		VuloCart()->cart_service->remove_item( $token, (int) end( $items )->id );
 		$this->assertSame( 201, $this->order( $token, $payment )[0] );
+	}
+
+	/**
+	 * A PayPal payment still clearing cannot be returned yet; it is when it clears.
+	 */
+	public function test_payment_that_clears_after_the_order_was_refused_is_returned() {
+		$token                = $this->cart( array( array( $this->product( 20 ), 1 ) ) );
+		$id                   = $this->start( $token, array(), 'paypal' )[1]['gateway_transaction_id'];
+		$this->paypal_capture = 'PENDING';
+		$this->finish( $token, array( 'order_id' => $id ), 'paypal' );
+		VuloCart()->cart_service->add_item( $token, (int) $this->product( 500 )->id, 1 );
+		$this->assertSame( 409, $this->order( $token, $id, 'paypal' )[0] );
+		$this->assertSame( 0, $this->sent( "POST /v2/payments/captures/CAP$id/refund" ) );
+
+		$this->paypal_capture = 'COMPLETED';
+		$this->assertSame( 200, $this->paypal_event( $id ) );
+		$this->assertSame( 200, $this->paypal_event( $id ) );
+		$this->assertSame( 1, $this->sent( "POST /v2/payments/captures/CAP$id/refund" ) );
+	}
+
+	/**
+	 * Delivers a PayPal event about a payment.
+	 *
+	 * @param string $id PayPal order id.
+	 * @return int HTTP status.
+	 */
+	private function paypal_event( string $id ): int {
+		$request = new \WP_REST_Request( 'POST', '/' . VuloCart()->rest_namespace . '/payments/webhook/paypal' );
+		$request->set_body(
+			wp_json_encode(
+				array(
+					'event_type' => 'PAYMENT.CAPTURE.COMPLETED',
+					'resource'   => array( 'supplementary_data' => array( 'related_ids' => array( 'order_id' => $id ) ) ),
+				)
+			)
+		);
+
+		return rest_do_request( $request )->get_status();
+	}
+
+	/**
+	 * How many times a request was sent.
+	 *
+	 * @param string $request `METHOD path`.
+	 * @return int
+	 */
+	private function sent( string $request ): int {
+		return count( array_keys( $this->requests, $request, true ) );
+	}
+
+	/**
+	 * A refund the gateway refuses changes nothing on the order, and says why.
+	 *
+	 * @dataProvider gateways
+	 * @param string $gateway Gateway id.
+	 */
+	public function test_refused_refund_leaves_the_order_paid( string $gateway ) {
+		$token = $this->cart( array( array( $this->product( 20 ), 1 ) ) );
+		$id    = $this->start( $token, array( 'payment_method_id' => 'pm_ok' ), $gateway )[1]['gateway_transaction_id'];
+
+		if ( 'paypal' === $gateway ) {
+			$this->finish( $token, array( 'order_id' => $id ), $gateway );
+		}
+
+		$placed = $this->order( $token, $id, $gateway )[1];
+		$this->as_admin();
+		$this->refuse_refunds = true;
+		$events               = did_action( 'vulocart_order_refunded' );
+
+		list( $status, $data ) = $this->rest( 'POST', "/orders/{$placed['id']}/refund", array( 'amount' => 25 ) );
+		$this->assertSame( 409, $status, wp_json_encode( $data ) );
+		$this->assertStringContainsString( 'Insufficient funds.', $data['message'] );
+		$order = $this->stored( $placed );
+		$this->assertSame( array( 'paid', 0.0, 25.0 ), array( $order->payment_status, (float) $order->refunded_amount, (float) $order->captured_amount ) );
+		$this->assertSame( $events, did_action( 'vulocart_order_refunded' ) );
+
+		$this->refuse_refunds = false;
+		$this->assertSame( 200, $this->rest( 'POST', "/orders/{$placed['id']}/refund", array( 'amount' => 10 ) )[0] );
+		$this->assertSame( 409, $this->rest( 'POST', "/orders/{$placed['id']}/refund", array( 'amount' => 20 ) )[0], 'Only 15 is left.' );
+		$this->assertSame( 200, $this->rest( 'POST', "/orders/{$placed['id']}/refund", array( 'amount' => 15 ) )[0] );
+		$order = $this->stored( $placed );
+		$this->assertSame( array( 'refunded', 25.0, 0.0 ), array( $order->payment_status, (float) $order->refunded_amount, (float) $order->captured_amount ) );
+	}
+
+	/**
+	 * Both online gateways.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public function gateways(): array {
+		return array(
+			'stripe' => array( 'stripe' ),
+			'paypal' => array( 'paypal' ),
+		);
+	}
+
+	/**
+	 * An online payment whose gateway is gone is not marked refunded; one taken by hand is recorded.
+	 */
+	public function test_refund_without_a_gateway() {
+		$order                 = $this->place_order( $this->cart( array( array( $this->product( 10, array( 'type' => 'digital' ) ), 1 ) ) ) );
+		$order->payment_method = 'removed_gateway';
+		$order->payment_status = 'paid';
+		$order                 = VuloCart()->order_service->apply_payment_result( $order );
+		$this->as_admin();
+
+		$order->gateway_transaction_id = 'tx_1';
+		VuloCart()->order_service->apply_payment_result( $order );
+		$this->assertSame( 409, $this->rest( 'POST', "/orders/$order->id/refund", array( 'amount' => 10 ) )[0] );
+		$this->assertSame( 'paid', VuloCart()->order_service->get_order( $order->id )->payment_status );
+
+		$order->gateway_transaction_id = null;
+		VuloCart()->order_service->apply_payment_result( $order );
+		$this->assertSame( 200, $this->rest( 'POST', "/orders/$order->id/refund", array( 'amount' => 10 ) )[0] );
+		$this->assertSame( 'refunded', VuloCart()->order_service->get_order( $order->id )->payment_status );
+	}
+
+	/**
+	 * A held payment the gateway will not capture or release stays held.
+	 */
+	public function test_refused_capture_and_release_change_nothing() {
+		$this->settings( array( 'payment_capture_mode' => 'manual' ) );
+		$token  = $this->cart( array( array( $this->product( 10 ), 1 ) ) );
+		$placed = $this->order( $token, $this->start( $token )[1]['gateway_transaction_id'] )[1];
+		$before = $this->stored( $placed );
+		$this->assertSame( 15.0, (float) $before->authorized_amount );
+		$this->as_admin();
+		$this->refuse_refunds = true;
+
+		foreach ( array( 'capture', 'cancel' ) as $action ) {
+			list( $status, $data ) = $this->rest( 'POST', "/orders/{$placed['id']}/$action-payment" );
+			$this->assertSame( 409, $status, wp_json_encode( $data ) );
+			$this->assertStringContainsString( 'Not possible now.', $data['message'] );
+			$order = $this->stored( $placed );
+			$this->assertSame( array( $before->payment_status, 15.0 ), array( $order->payment_status, (float) $order->authorized_amount ) );
+		}
 	}
 
 	/**

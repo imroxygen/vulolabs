@@ -7,6 +7,7 @@
 
 namespace VuloCart\Payment\Application;
 
+use VuloCart\Infrastructure\Lock;
 use VuloCart\Payment\Domain\PaymentContext;
 use VuloCart\Payment\Domain\PaymentResult;
 use VuloCart\Payment\Infrastructure\WPDBTransactionLedger;
@@ -277,7 +278,7 @@ class PaymentService {
         if ( $total - (float) $state['amount'] > $rounding + 0.0001 ) {
             return new \WP_Error(
                 'vulocart_payment_too_small',
-                __( 'Your order changed after you paid, and the payment no longer covers it. Undo the change, or contact us.', 'vulocart' ),
+                __( 'Your order changed after you paid, and the payment no longer covers it.', 'vulocart' ),
                 array( 'status' => 409 )
             );
         }
@@ -309,6 +310,152 @@ class PaymentService {
 
         // Read again: a webhook may have been recorded just before the payment was claimed.
         return $this->row_to_result( $this->current_state( $this->ledger->list_by_gateway_transaction_id( $gateway_transaction_id ) ) );
+    }
+
+    /**
+     * Gives back a payment that will not get an order: refunds money that was taken, releases money that is held. Only
+     * a payment made for this cart that no order has used; the caller holds the cart's `checkout_` lock.
+     *
+     * @param string $gateway_transaction_id The payment id.
+     * @param string $cart_token             The cart it was made for.
+     * @param bool   $abandoned              The shopper is gone. A payment that looks unfinished may have gone through
+     *                                       without the store hearing of it, so one that cannot be cancelled is refunded.
+     * @return string 'none' (not this cart's, used, or nothing to give back), 'refunded', 'released', 'pending' (the
+     *                gateway is not done, so there is nothing to return yet) or 'kept' (the gateway refused; the store
+     *                is emailed).
+     */
+    public function return_unused_payment( string $gateway_transaction_id, string $cart_token, bool $abandoned = false ): string {
+        $rows = $this->ledger->list_by_gateway_transaction_id( $gateway_transaction_id );
+
+        if ( ! $rows || ! $this->belongs_to_cart( $rows, $cart_token ) ) {
+            return 'none';
+        }
+
+        $state = $this->current_state( $rows );
+
+        if ( in_array( $state['status'], array( PaymentResult::FAILED, PaymentResult::CANCELED, PaymentResult::REFUNDED ), true ) ) {
+            return 'none';
+        }
+
+        $taken    = PaymentResult::CAPTURED === $state['status'];
+        $type     = $taken ? 'refund' : 'cancel';
+        $gateway  = $this->registry->get( (string) $rows[0]['gateway'] );
+        $context  = $this->build_context( (float) $state['amount'], (string) $state['currency'], array( 'cart_token' => $cart_token ) );
+        $result   = PaymentResult::failed( 'The payment method is switched off.' );
+        $returned = false;
+
+        if ( $gateway ) {
+            $result   = $taken ? $gateway->refund( $gateway_transaction_id, null, $context ) : $gateway->cancel( $gateway_transaction_id, $context );
+            $returned = $result->success && ( $taken ? PaymentResult::REFUNDED : PaymentResult::CANCELED ) === $result->status;
+
+            if ( ! $returned && $abandoned && PaymentResult::REQUIRES_ACTION === $state['status'] ) {
+                $refund = $gateway->refund( $gateway_transaction_id, null, $context );
+
+                if ( $refund->success && PaymentResult::REFUNDED === $refund->status ) {
+                    $result   = $refund;
+                    $returned = true;
+                    $taken    = true;
+                    $type     = 'refund';
+                }
+            }
+        }
+
+        $this->ledger->record(
+            array(
+                'cart_token'             => $cart_token,
+                'gateway'                => $rows[0]['gateway'],
+                'type'                   => $type,
+                'gateway_transaction_id' => $gateway_transaction_id,
+                // Not returned: the payment is still where it was, and may pay for this cart after all.
+                'status'                 => $returned ? $result->status : $state['status'],
+                'amount'                 => (float) $state['amount'],
+                'currency'               => $state['currency'],
+                'raw_response'           => $result->raw,
+            )
+        );
+
+        if ( $returned ) {
+            return $taken ? 'refunded' : 'released';
+        }
+
+        if ( ! $taken ) {
+            return PaymentResult::AUTHORIZED === $state['status'] ? 'kept' : 'pending';
+        }
+
+        if ( ! in_array( 'refund', array_column( $rows, 'type' ), true ) ) {
+            $this->email_store_about_payment( $gateway_transaction_id, $state, (string) $result->error_message );
+        }
+
+        return 'kept';
+    }
+
+    /**
+     * Returns a payment that went through only after its order had been refused. For webhooks.
+     *
+     * @param string $gateway_transaction_id The payment id.
+     * @return void
+     */
+    public function return_late_payment( string $gateway_transaction_id ): void {
+        $rows = $this->ledger->list_by_gateway_transaction_id( $gateway_transaction_id );
+
+        // Returned once already, or tried to: the order was refused. Otherwise checkout may still be placing it.
+        if ( ! array_intersect( array( 'refund', 'cancel' ), array_column( $rows, 'type' ) ) ) {
+            return;
+        }
+
+        $cart_token = (string) current( array_filter( array_column( $rows, 'cart_token' ) ) );
+
+        if ( Lock::acquire( 'checkout_' . $cart_token ) ) {
+            try {
+                $this->return_unused_payment( $gateway_transaction_id, $cart_token );
+            } finally {
+                Lock::release( 'checkout_' . $cart_token );
+            }
+        }
+    }
+
+    /**
+     * Returns a payment whose checkout was left before the order was placed. For the hourly job.
+     *
+     * @param string $gateway_transaction_id The payment id.
+     * @param string $cart_token             The cart it was made for.
+     * @return void
+     */
+    public function return_abandoned_payment( string $gateway_transaction_id, string $cart_token ): void {
+        // Checkout is using the cart right now: leave it for the next run.
+        if ( ! Lock::acquire( 'checkout_' . $cart_token, 0 ) ) {
+            return;
+        }
+
+        try {
+            $this->return_unused_payment( $gateway_transaction_id, $cart_token, true );
+        } finally {
+            Lock::release( 'checkout_' . $cart_token );
+        }
+    }
+
+    /**
+     * Tells the store that a shopper paid, got no order, and has to be refunded by hand.
+     *
+     * @param string               $gateway_transaction_id The payment id.
+     * @param array<string, mixed> $state                  Its ledger row.
+     * @param string               $reason                 Why the gateway did not refund it.
+     * @return void
+     */
+    private function email_store_about_payment( string $gateway_transaction_id, array $state, string $reason ): void {
+        wp_mail(
+            get_option( 'admin_email' ),
+            __( 'A payment needs to be refunded by hand', 'vulocart' ),
+            sprintf(
+                /* translators: 1: amount, 2: currency code, 3: payment gateway id, 4: payment reference, 5: the gateway's reason. */
+                __( "A customer paid, but their order could not be placed, and the payment could not be returned automatically.\n\nAmount: %1\$s %2\$s\nPaid with: %3\$s\nPayment reference: %4\$s\nReason: %5\$s\n\nPlease refund it in your payment provider's dashboard, unless the customer has placed the order since.", 'vulocart' ),
+                number_format_i18n( (float) $state['amount'], 2 ),
+                $state['currency'],
+                $state['gateway'],
+                $gateway_transaction_id,
+                $reason
+            )
+        );
     }
 
     /**

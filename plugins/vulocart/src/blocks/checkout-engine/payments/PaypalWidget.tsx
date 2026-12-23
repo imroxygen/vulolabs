@@ -135,7 +135,10 @@ export function PaypalWidget( context: CheckoutStepContext ) {
 				</p>
 			) }
 
-			{ confirmed ? <p className="vulocart-payment-widget-confirmed">{ __( 'PayPal payment approved.', 'vulocart' ) }</p> : <div ref={ container } /> }
+			{ confirmed && <p className="vulocart-payment-widget-confirmed">{ __( 'PayPal payment approved.', 'vulocart' ) }</p> }
+
+			{ /* Hidden, not removed: PayPal draws its button once, and a returned payment has to be made again. */ }
+			<div ref={ container } hidden={ confirmed } />
 		</div>
 	);
 }

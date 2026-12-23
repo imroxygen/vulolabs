@@ -294,7 +294,7 @@ class StripeGateway implements PaymentGatewayInterface {
 
         $result = $this->request( 'POST', 'refunds', $body );
 
-        if ( ! $result['success'] ) {
+        if ( ! $result['success'] || in_array( $result['data']['status'] ?? '', array( 'failed', 'canceled' ), true ) ) {
             $message = isset( $result['data']['error']['message'] ) ? (string) $result['data']['error']['message'] : __( 'The refund could not be completed.', 'vulocart' );
 
             return PaymentResult::failed( $message, $result['data'] );

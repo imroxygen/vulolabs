@@ -46,10 +46,11 @@ interface CheckoutEngineProps {
  * Nothing here depends on a WordPress page. The Gutenberg checkout block (Checkout.tsx) is one caller; the Popup,
  * Embedded and Hosted checkout modes of vulocart-pro mount this same component.
  */
-export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }: CheckoutEngineProps ) {
+export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCart, options }: CheckoutEngineProps ) {
 	// Before any step renders: the steps and address fields read these.
 	setCheckoutOptions( options );
 
+	const [ cart, setCart ] = useState( initialCart );
 	const [ steps, setSteps ] = useState< StepDescriptor[] >( [] );
 	const [ isLoading, setIsLoading ] = useState( true );
 	const [ activeIndex, setActiveIndex ] = useState( 0 );
@@ -70,6 +71,8 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 			.finally( () => setIsLoading( false ) );
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- cartToken/mode are fixed for this component's lifetime.
 	}, [] );
+
+	useEffect( () => setCart( initialCart ), [ initialCart ] );
 
 	// Something that changes the price without touching the fields below (the coupon field, vulocart-pro's gift card box)
 	// asks for a fresh breakdown with `window.dispatchEvent( new Event( 'vulocart:checkout-refresh' ) )`.
@@ -199,7 +202,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 	};
 
 	const placeOrder = () => {
-		if ( ! cart || 0 === cart.items.length ) {
+		if ( isPlacingOrder || ! cart || 0 === cart.items.length ) {
 			return;
 		}
 
@@ -245,9 +248,39 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				// The cart link and any open cart page now show an empty cart.
 				window.dispatchEvent( new CustomEvent( 'vulocart:cart-updated', { detail: { item_count: 0, items: [] } } ) );
 			} )
-			.catch( ( failure ) => setError( failureMessage( failure, __( 'Could not place order. Your cart may be empty.', 'vulocart' ) ) ) )
+			.catch( ( failure ) => {
+				setError( failureMessage( failure, __( 'Could not place order. Your cart may be empty.', 'vulocart' ) ) );
+
+				// The cart may have changed in another tab. Show it and its new total first, then the payment form
+				// again if the payment was returned or never went through: nobody pays a total they have not seen.
+				return client
+					.get< CartResponse >( '/cart', { headers: { 'X-Cart-Token': cartToken } } )
+					.then( ( response ) => {
+						setCart( response.data );
+						setSummary( null );
+						setRefreshTick( ( tick ) => tick + 1 );
+					} )
+					.catch( () => undefined )
+					.then( () => {
+						if ( failure?.response?.data?.data?.pay_again ) {
+							update( { paymentIntentId: undefined } );
+						}
+					} );
+			} )
 			.finally( () => setIsPlacingOrder( false ) );
 	};
+
+	// Paying online is the last thing the shopper does: the order follows by itself, so nobody pays and leaves without
+	// one. If it cannot be placed, the message and the "Place order" button stay for another try. Not when a step an
+	// extension added after Payment still has to be filled in.
+	const paymentIsLast = 'payment' === interactiveSteps[ interactiveSteps.length - 1 ]?.id;
+
+	useEffect( () => {
+		if ( data.paymentIntentId && paymentIsLast ) {
+			placeOrder();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- once per payment.
+	}, [ data.paymentIntentId ] );
 
 	if ( isLoading ) {
 		return <p>{ __( 'Loading checkout…', 'vulocart' ) }</p>;
@@ -321,6 +354,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 					goNext,
 					goBack,
 					onPlaceOrder: placeOrder,
+					isPlacingOrder,
 					isFirstStep: 0 === index,
 					isLastStep: index === interactiveSteps.length - 1,
 				} ) }

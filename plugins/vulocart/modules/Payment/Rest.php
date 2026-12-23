@@ -327,6 +327,10 @@ class Rest extends \WP_REST_Controller {
         $order_id = VuloCart()->payment_service->get_order_id_for_payment( (string) $result->gateway_transaction_id );
         $order    = $order_id ? VuloCart()->order_service->get_order( $order_id ) : null;
 
+        if ( ! $order_id && 'paid' === $status ) {
+            VuloCart()->payment_service->return_late_payment( (string) $result->gateway_transaction_id );
+        }
+
         if ( ! $order ) {
             return true;
         }
@@ -370,6 +374,15 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_no_payment_gateway', __( 'This order has no linked payment gateway to capture from.', 'vulocart' ), array( 'status' => 400 ) );
         }
 
+        if ( ! $result->success ) {
+            return new \WP_Error(
+                'vulocart_capture_failed',
+                /* translators: %s: the payment gateway's reason. */
+                sprintf( __( 'Nothing was captured. The payment gateway answered: %s', 'vulocart' ), $result->error_message ? $result->error_message : __( 'no reason given', 'vulocart' ) ),
+                array( 'status' => 409 )
+            );
+        }
+
         $order->payment_status    = $result->to_order_payment_status();
         $order->authorized_amount = $result->authorized_amount;
         $order->captured_amount   = $result->captured_amount;
@@ -406,6 +419,15 @@ class Rest extends \WP_REST_Controller {
 
         if ( ! $result ) {
             return new \WP_Error( 'vulocart_no_payment_gateway', __( 'This order has no linked payment gateway to cancel.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        if ( ! $result->success ) {
+            return new \WP_Error(
+                'vulocart_cancel_failed',
+                /* translators: %s: the payment gateway's reason. */
+                sprintf( __( 'The payment was not cancelled. The payment gateway answered: %s', 'vulocart' ), $result->error_message ? $result->error_message : __( 'no reason given', 'vulocart' ) ),
+                array( 'status' => 409 )
+            );
         }
 
         $order->payment_status = $result->to_order_payment_status();

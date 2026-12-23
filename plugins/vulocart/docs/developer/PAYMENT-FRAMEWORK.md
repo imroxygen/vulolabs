@@ -53,7 +53,7 @@ A gateway never sees a cart or an order object. This keeps the payment layer reu
 
 ## The two charge paths
 
-**Inline** (`PaymentService::authorize_for_order()`). For gateways with nothing to confirm in the browser (the offline ones). The order exists; the charge happens in the same request that created it.
+**Inline** (`PaymentService::authorize_for_order()`). For gateways with nothing to confirm in the browser (the offline ones). The order exists; the charge happens in the same request that created it. If it fails, the order is removed again, `POST /orders` answers 409 with the gateway's `error_message`, and the cart is kept; `vulocart_order_created` does not run.
 
 **Intent first** (`create_intent()` then `finalize_intent_for_order()`). For online gateways:
 
@@ -61,6 +61,8 @@ A gateway never sees a cart or an order object. This keeps the payment layer reu
 2. The gateway's JavaScript widget finishes the payment in the browser. The widget is the one registered with `registerPaymentMethodRenderer()` ([CHECKOUT-ENGINE](CHECKOUT-ENGINE.md)); until it has confirmed, "Place order" stays disabled.
 3. The storefront places the order with the intent's `gateway_transaction_id`. `check_intent_for_order()` refuses the order (409) unless the payment was made for this cart, is unused, was not failed or returned, is in the order's currency and covers its total. The order takes the gateway from the ledger, not from the request. `finalize_intent_for_order()` then claims the payment for the new order id and reports its current state. A webhook may already have moved it past what the synchronous call returned.
 4. Later changes arrive through `POST /payments/webhook/{gateway}`; `PaymentService::handle_webhook()` records each as a new ledger row. An order still waiting for its payment then becomes paid or failed (`Rest::settle_order()`); orders already settled do not change.
+
+**A refused order gives the money back.** When `POST /orders` is refused after the payment was made (sold out, the cart grew, a slot was taken), `return_unused_payment()` refunds what was captured or voids what was only authorized, in the same request. The 409 says so, and its `data.pay_again` is `true` when the payment can no longer be used, so the storefront shows the payment form again. If the gateway will not return the money, `pay_again` is `false`, the payment can still pay for that cart, and the store's admin email gets the payment reference. A payment that was still clearing is returned when its webhook reports it went through (`return_late_payment()`). A payment whose order was never sent at all (the shopper paid and closed the page) is **not** returned automatically. Orders for one cart are placed one at a time (`Infrastructure\Lock`), so a double click cannot return the payment of an order that went through.
 
 `charge_off_session()` charges a saved payment method with no cart or order (used by subscription renewals).
 
@@ -74,8 +76,10 @@ All admin only (`manage_options`):
 
 - `POST /orders/{id}/capture-payment` - capture an authorization, in full or in part
 - `POST /orders/{id}/cancel-payment` - void an authorization
-- `POST /orders/{id}/refund` - refund (goes through `OrderService::refund_order_via_gateway()`)
+- `POST /orders/{id}/refund` - refund (goes through `OrderService::refund_order_via_gateway()`, at most `refundable_amount()`)
 - `GET /orders/{id}/payment-transactions` - the ledger of the order
+
+When the gateway refuses a capture, void or refund, the order does not change and the route answers 409 with the gateway's reason. `refund_order_via_gateway()` returns that as a `WP_Error`; an order paid online whose gateway is switched off is refused the same way. Orders with no gateway are only recorded as refunded.
 
 ## Writing a gateway
 

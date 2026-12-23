@@ -24,7 +24,7 @@ type Props = CheckoutStepContext;
  * Payment step: lists the enabled payment methods and, for online gateways, renders the gateway's own payment widget.
  */
 function PaymentStepView( props: Props ) {
-	const { data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder } = props;
+	const { data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder, isPlacingOrder } = props;
 	const [ methods, setMethods ] = useState< PaymentMethod[] >( [] );
 	const [ isLoading, setIsLoading ] = useState( true );
 
@@ -80,20 +80,21 @@ function PaymentStepView( props: Props ) {
 				</label>
 			) ) }
 
-			{ selectedRenderer && (
-				<div className="vulocart-checkout-payment-widget">
-					{ selectedRenderer( props ) }
-				</div>
-			) }
-
 			{ /* Payment is the last step, where the order is placed. The extras of the 'review' step extension point (order
-			     notes, coupon and gift card from vulocart-pro) are shown here. */ }
+			     notes, coupon and gift card from vulocart-pro) are shown here, above the online
+			     payment form: paying there also places the order. */ }
 			{ isLastStep &&
 				getCheckoutStepExtensions( 'review' ).map( ( extension, index ) => (
 					<div key={ index } className="vulocart-checkout-step-extension">
 						{ extension( props ) }
 					</div>
 				) ) }
+
+			{ selectedRenderer && (
+				<div className="vulocart-checkout-payment-widget">
+					{ selectedRenderer( props ) }
+				</div>
+			) }
 
 			{ ( 'multi_step' === mode || isLastStep ) && (
 				<div className="vulocart-checkout-step-actions">
@@ -106,7 +107,7 @@ function PaymentStepView( props: Props ) {
 						<button
 							type="button"
 							className="is-primary wp-element-button"
-							disabled={ isLastStep ? ! summary || ( ! isFree && ! selected ) : ! isFree && methods.length > 0 && ! selected }
+							disabled={ isLastStep ? isPlacingOrder || ! summary || ( ! isFree && ! selected ) : ! isFree && methods.length > 0 && ! selected }
 							onClick={ isLastStep ? onPlaceOrder : goNext }
 						>
 							{ isLastStep

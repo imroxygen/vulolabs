@@ -51,6 +51,8 @@ export interface CheckoutStepContext {
 	goBack: () => void;
 	/** Only meaningful for the Review step's own render() - triggers order placement. */
 	onPlaceOrder: () => void;
+	/** Whether the order is being placed right now. */
+	isPlacingOrder?: boolean;
 	isFirstStep: boolean;
 	isLastStep: boolean;
 }

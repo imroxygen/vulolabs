@@ -187,7 +187,7 @@ Placing, tracking and managing orders.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/orders` | Admin | Lists orders, paginated - admin only |
-| POST | `/orders` | Public | Creates an order from a cart. When nothing in the cart ships, the billing address needs only a country (for tax) |
+| POST | `/orders` | Public | Creates an order from a cart. When nothing in the cart ships, the billing address needs only a country (for tax). 409 when the order is refused or its payment fails: the cart is kept, a payment already made is returned, and `data.pay_again` says whether to pay again |
 | POST | `/orders/manual` | Admin | Creates a draft order directly from a merchant-picked item list - admin only |
 | GET | `/orders/track` | Public | The guest order-tracking lookup: order number + access token, both required |
 | PUT / PATCH | `/orders/bulk-fulfillment-status` | Admin | Transitions many orders to the same fulfillment status in one request: backs the admin grid's bulk-action dropdown |
@@ -198,7 +198,7 @@ Placing, tracking and managing orders.
 | DELETE | `/orders/{id}` | Admin | Permanently deletes one order |
 | POST | `/orders/{id}/request-payment` | Admin | Emails the customer a request to pay - admin only |
 | GET | `/orders/{id}/timeline` | Admin | Everything that has happened to an order, oldest first: it was placed, each payment-ledger event, and whatever other modules add through `vulocart_order_timeline` (shipments, for one) |
-| POST | `/orders/{id}/refund` | Admin | Issues a refund on an order - admin only |
+| POST | `/orders/{id}/refund` | Admin | Refunds an order through its gateway, at most what is still refundable. 409 with the reason, and no change, when nothing was refunded |
 
 ## Payment module
 
@@ -211,8 +211,8 @@ Payment methods, payment intents, webhooks and order payment actions.
 | POST | `/payments/webhook/{gateway}` | Public | Dispatches an inbound gateway webhook - public, see class docblock for why |
 | GET | `/payments/stripe/config` | Public | `{ publishable_key }` for Stripe.js; empty unless Stripe is configured |
 | GET | `/payments/paypal/config` | Public | `{ client_id, currency, intent }` for the PayPal SDK; `intent` is `capture` or `authorize` from the capture mode |
-| POST | `/orders/{id}/capture-payment` | Admin | Captures an order's authorized payment - admin only |
-| POST | `/orders/{id}/cancel-payment` | Admin | Voids an order's authorized (not yet captured) payment - admin only |
+| POST | `/orders/{id}/capture-payment` | Admin | Captures an order's authorized payment. 409 with the reason, and no change, when the gateway refuses |
+| POST | `/orders/{id}/cancel-payment` | Admin | Voids an order's authorized (not yet captured) payment. 409 with the reason, and no change, when the gateway refuses |
 | GET | `/orders/{id}/payment-transactions` | Admin | Returns an order's own payment transaction history - admin only |
 
 ## Shipping module
