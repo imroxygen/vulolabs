@@ -49,6 +49,7 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_currency_decimals` | filter | `$decimals`, `$currency` | Decimals a currency's amounts have (`Currency::decimals()`): 0 for JPY and the other zero-decimal currencies, 3 for BHD, KWD and others, else 2. Totals are rounded to it |
 | `vulocart_payment_gateways` | filter | `array<id, PaymentGatewayInterface>` | Register a payment gateway |
 | `vulocart_checkout_payment_methods` | filter | `[{id, label, supports_recurring}]` | Leave out a payment method this shopper cannot use (an empty wallet). The gateway must still refuse it |
+| `vulocart_order_payment_offer` | filter | `$offer`, `$order` | Change how an unpaid order can be paid online, or add a `note` for the customer (Pro: the card is kept for renewals) |
 | `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address`, `cart_weight`, `cart_subtotal` |
 | `vulocart_tax_calculation` | filter | `null`, `$context` | A tax provider returns the whole result array (with `amount`), or null to use the built-in rates |
 | `vulocart_tax_exempt` | filter | `false`, `$context` | Return true to make an order tax-free |

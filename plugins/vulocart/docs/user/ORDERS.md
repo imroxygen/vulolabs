@@ -55,7 +55,7 @@ The order page shows:
 Things to know:
 
 - If an order is Completed or Shipped but unpaid, a notice reminds you ("This order is shipped but payment is still pending") with a **Go to payment** link.
-- **Waiting for payment**: press **Ask your customer to pay** (or **Ask again**) to email the customer the amount due and how to pay. The page shows when you last asked.
+- **Waiting for payment**: press **Ask your customer to pay** (or **Ask again**) to email the customer the amount due and how to pay. With an online payment method and a page that has the customer account block, the email has a **Pay online** link; the order is marked paid as soon as the payment goes through. Signed-in customers can also pay an unpaid order from their account. The page shows when you last asked.
 - A manually settled order shows "Marked as paid manually - no gateway events were recorded".
 - An address you left out can be added with **Add address**; **Copy billing address** / **Copy shipping address** saves typing.
 - The page tells you when you have **Unsaved changes**. Press **Update** to save.

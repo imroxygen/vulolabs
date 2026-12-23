@@ -66,6 +66,15 @@ A gateway never sees a cart or an order object. This keeps the payment layer reu
 
 `charge_off_session()` charges a saved payment method with no cart or order (used by subscription renewals).
 
+## Paying an existing order
+
+`Application\OrderPayments` (`VuloCart()->order_payments`) lets a customer pay an order that was placed without a payment: a payment request, or a renewal in Pro.
+
+- `offer( $order )` says how it can be paid: a pay token, the amount, the online methods, the bank details. It is null when there is nothing to pay. It is the `payment` field of `GET /customer/me/orders/{order_number}` and `GET /orders/track`. A draft can be paid once the store has asked for the payment.
+- The account page shows it as a form (`src/blocks/account/PayOrder.tsx`) made of the checkout's own payment widgets. The pay token takes the cart token's place in `X-Cart-Token`, so a gateway's widget needs no change.
+- `POST /payment/intent` hands a pay token to `pay()`, which charges the order's total and attaches the payment to the order in the same request, one at a time per order. A payment that cannot be used is returned. One that clears later is settled by its webhook (`settle()`).
+- `link( $order )` is the address in the payment request email.
+
 ## Capture mode
 
 Settings → Payments → Charge the card (`payment_capture_mode`): **At checkout** (`immediate`) charges at checkout; **Later, when I capture it** (`manual`) only authorizes, so the merchant captures later from the order screen (`POST /orders/{id}/capture-payment`). Offline gateways are not affected.

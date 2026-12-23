@@ -189,7 +189,7 @@ Placing, tracking and managing orders.
 | GET | `/orders` | Admin | Lists orders, paginated - admin only |
 | POST | `/orders` | Public | Creates an order from a cart. When nothing in the cart ships, the billing address needs only a country (for tax). 409 when the order is refused or its payment fails: the cart is kept, a payment already made is returned, and `data.pay_again` says whether to pay again |
 | POST | `/orders/manual` | Admin | Creates a draft order directly from a merchant-picked item list - admin only |
-| GET | `/orders/track` | Public | The guest order-tracking lookup: order number + access token, both required |
+| GET | `/orders/track` | Public | The guest order-tracking lookup: order number + access token, both required. An unpaid order has `payment`: how to pay it online |
 | PUT / PATCH | `/orders/bulk-fulfillment-status` | Admin | Transitions many orders to the same fulfillment status in one request: backs the admin grid's bulk-action dropdown |
 | DELETE | `/orders/bulk-delete` | Admin | Permanently deletes several orders |
 | PUT / PATCH | `/orders/bulk-payment-status` | Admin | Transitions many orders to the same payment status in one request: same reasoning as bulk_update_fulfillment_status() |
@@ -207,7 +207,7 @@ Payment methods, payment intents, webhooks and order payment actions.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/payment/methods` | Public | Returns every currently-available payment method |
-| POST | `/payment/intent` | Public | Creates a payment intent against a cart. A second request whose `payment_data` names a started payment (`payment_intent_id`, `order_id` or `razorpay_order_id`) finishes it for its original amount and needs no address or shipping method; 409 `vulocart_unknown_payment` when it was not started for this cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment |
+| POST | `/payment/intent` | Public | Creates a payment intent against a cart. A second request whose `payment_data` names a started payment (`payment_intent_id`, `order_id` or `razorpay_order_id`) finishes it for its original amount and needs no address or shipping method; 409 `vulocart_unknown_payment` when it was not started for this cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment. With an order's pay token (`payment.token`) as `X-Cart-Token` it pays that order |
 | POST | `/payments/webhook/{gateway}` | Public | Dispatches an inbound gateway webhook - public, see class docblock for why |
 | GET | `/payments/stripe/config` | Public | `{ publishable_key }` for Stripe.js; empty unless Stripe is configured |
 | GET | `/payments/paypal/config` | Public | `{ client_id, currency, intent }` for the PayPal SDK; `intent` is `capture` or `authorize` from the capture mode |
