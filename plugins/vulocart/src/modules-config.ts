@@ -282,6 +282,26 @@ const MODULES_CATALOG: {
 				__( 'Customer cancellation within your cancellation window', 'vulocart' ),
 			],
 		},
+		{
+			id: 'donations',
+			settingsLink: '?page=orders&view=donations',
+			icon: 'price',
+			name: __( 'Donations', 'vulocart' ),
+			desc: __(
+				'Makes Donation products work: donors pick an amount or enter their own, campaigns show progress toward a goal, and every paid donation gets a receipt.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Suggested amounts and the donor’s own amount, with limits', 'vulocart' ),
+				__( 'Goal, progress bar and recent donors', 'vulocart' ),
+				__( 'Donors can cover the processing fee', 'vulocart' ),
+				__( 'Anonymous gifts and gifts in someone’s name', 'vulocart' ),
+				__( 'Receipts by email and PDF', 'vulocart' ),
+			],
+		},
 
 		// Customers: Reviews and keeping customers coming back
 		{

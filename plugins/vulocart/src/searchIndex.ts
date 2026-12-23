@@ -46,6 +46,7 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'orders', name: __( 'Orders', 'vulocart' ), desc: __( 'Every order.', 'vulocart' ), link: 'admin.php?page=orders', icon: 'storefront' },
 	{ id: 'orders-add', name: __( 'Add order', 'vulocart' ), desc: __( 'Create an order by hand.', 'vulocart' ), link: 'admin.php?page=orders&action=add', icon: 'plus' },
 	{ id: 'subscriptions', name: __( 'Subscriptions', 'vulocart' ), desc: __( 'Recurring billing.', 'vulocart' ), link: 'admin.php?page=orders&view=subscriptions', icon: 'subscription' },
+	{ id: 'donations', name: __( 'Donations', 'vulocart' ), desc: __( 'What people gave, and their receipts.', 'vulocart' ), link: 'admin.php?page=orders&view=donations', icon: 'price' },
 	{ id: 'products', name: __( 'Products', 'vulocart' ), desc: __( 'Everything you sell.', 'vulocart' ), link: 'admin.php?page=products', icon: 'catalog' },
 	{ id: 'products-add', name: __( 'Add product', 'vulocart' ), desc: __( 'Create a new product.', 'vulocart' ), link: 'admin.php?page=products&action=add', icon: 'plus' },
 	{ id: 'categories', name: __( 'Categories', 'vulocart' ), desc: __( 'Group products into categories.', 'vulocart' ), link: 'admin.php?page=products&view=categories', icon: 'category' },

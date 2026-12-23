@@ -155,6 +155,18 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		verbs: [ __( 'Confirm', 'vulocart' ) ],
 		icons: [ [ 'eye', __( 'Customer page', 'vulocart' ) ], [ 'close-delete', __( 'Cancel', 'vulocart' ) ] ],
 	},
+	donations: {
+		tabs: [ [ all, 3 ], [ __( 'Paid', 'vulocart' ), 2 ], [ __( 'Refunded', 'vulocart' ), 1 ] ],
+		search: __( 'Search donations…', 'vulocart' ),
+		columns: { donor: __( 'Donor', 'vulocart' ), campaign: __( 'Campaign', 'vulocart' ), amount: __( 'Amount', 'vulocart' ) },
+		numeric: [ 'amount' ],
+		rows: [
+			{ donor: { title: 'Grace Hopper', badges: [ [ __( 'Paid', 'vulocart' ), 'active' ] ] }, campaign: 'New library roof', amount: '$100.00' },
+			{ donor: { title: 'Alan Turing', badges: [ [ __( 'Paid', 'vulocart' ), 'active' ] ] }, campaign: 'New library roof', amount: '$25.00' },
+			{ donor: { title: 'Ada Lovelace', badges: [ [ __( 'Refunded', 'vulocart' ), 'refunded' ] ] }, campaign: 'General fund', amount: '$0.00' },
+		],
+		icons: [ [ 'eye', __( 'View order', 'vulocart' ) ], [ 'mail', __( 'Email receipt', 'vulocart' ) ] ],
+	},
 	groups: {
 		search: __( 'Search customer groups…', 'vulocart' ),
 		columns: { group: __( 'Group', 'vulocart' ), members: __( 'Members', 'vulocart' ) },

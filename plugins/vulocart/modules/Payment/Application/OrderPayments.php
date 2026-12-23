@@ -335,12 +335,12 @@ class OrderPayments {
      */
     public function settle( string $payment_id ): ?bool {
         $token = (string) current( array_filter( array_column( $this->ledger->list_by_gateway_transaction_id( $payment_id ), 'cart_token' ) ) );
-        $order = $this->order_for( $token );
 
-        if ( ! $order ) {
+        if ( ! $this->is_pay_token( $token ) ) {
             return null;
         }
 
+        // The order is read only once the lock is held: orders are cached for the request.
         if ( ! Lock::acquire( 'checkout_' . $token, 5 ) ) {
             return false;
         }

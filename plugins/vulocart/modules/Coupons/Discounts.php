@@ -137,7 +137,8 @@ class Discounts {
     }
 
     /**
-     * Which lines a coupon applies to: all of them, or those of its products and categories.
+     * Which lines a coupon applies to: all of them, or those of its products and categories. Never a line that
+     * `vulocart_coupon_line_eligible` refuses.
      *
      * @param array<string, mixed>                    $coupon Coupon row.
      * @param array<int|string, array<string, mixed>> $lines  Lines with `product_id`.
@@ -146,6 +147,20 @@ class Discounts {
     public function eligible_keys( array $coupon, array $lines ): array {
         $products   = CouponRepository::list_field( $coupon['product_ids'] ?? null );
         $categories = CouponRepository::list_field( $coupon['categories'] ?? null );
+
+        $lines = array_filter(
+            $lines,
+            static function ( $line ) {
+                /**
+                 * `vulocart_coupon_line_eligible` - whether coupons may lower a line at all. Return false for something
+                 * that has no price to discount (vulocart-pro's donations).
+                 *
+                 * @param bool                 $eligible True.
+                 * @param array<string, mixed> $line     The line, with `product_id` and `amount`.
+                 */
+                return (bool) apply_filters( 'vulocart_coupon_line_eligible', true, $line );
+            }
+        );
 
         if ( ! $products && ! $categories ) {
             return array_keys( $lines );

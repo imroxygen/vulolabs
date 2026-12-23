@@ -130,8 +130,8 @@ class ProductTypes extends \WP_REST_Controller {
         'donation'     => array(
             'module' => 'donations',
             'label'  => 'Donations',
-            'page'   => null,
-            'view'   => null,
+            'page'   => 'orders',
+            'view'   => 'donations',
         ),
         'license'      => array(
             'module' => 'licensing',

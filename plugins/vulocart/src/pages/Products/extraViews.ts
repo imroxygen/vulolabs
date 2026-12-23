@@ -77,6 +77,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'bookings',
 		pro: true,
 	},
+	donations: {
+		title: __( 'Donations', 'vulocart' ),
+		description: __( 'What people gave, to which campaign, and their receipts.', 'vulocart' ),
+		icon: 'price',
+		module: 'donations',
+		pro: true,
+	},
 };
 
 export const customersExtraViews: Record< string, EngineView > = {

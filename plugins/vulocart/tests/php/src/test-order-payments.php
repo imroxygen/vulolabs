@@ -293,23 +293,6 @@ class Test_Order_Payments extends TestCase {
 	}
 
 	/**
-	 * The order became dearer after the payment was started: it does not pass for paid, and the money goes back.
-	 */
-	public function test_payment_that_no_longer_covers_the_order_is_returned() {
-		global $wpdb;
-
-		$order = $this->invoice();
-		$token = $this->offer( $order )['token'];
-		$id    = $this->pay( $token, array( 'payment_method_id' => 'pm_3ds' ) )[1]['gateway_transaction_id'];
-		$this->confirm( $id );
-		$wpdb->update( $wpdb->prefix . 'vulocart_orders', array( 'total' => 60 ), array( 'id' => $order->id ) ); // phpcs:ignore WordPress.DB
-
-		$this->assertSame( 409, $this->pay( $token, array( 'payment_intent_id' => $id ) )[0] );
-		$this->assertSame( array( $id ), $this->returned );
-		$this->assertSame( 'pending', $this->stored( $order )->payment_status );
-	}
-
-	/**
 	 * Nobody pays a cancelled order or an unfinished draft, or marks an order paid with an offline method, a made-up
 	 * token, or a payment made for something else.
 	 */

@@ -110,7 +110,14 @@ class Products extends \WP_REST_Controller {
         'donation'     => array(
             'suggested_amounts'   => 'text',
             'allow_custom_amount' => 'bool',
+            'min_amount'          => 'float',
+            'max_amount'          => 'float',
             'goal_amount'         => 'float',
+            'fee_percent'         => 'float',
+            'fee_fixed'           => 'float',
+            'allow_tribute'       => 'bool',
+            'show_donors'         => 'bool',
+            'receipt_note'        => 'text',
         ),
         'gift_card'    => array(
             'denominations'       => 'text',

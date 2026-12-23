@@ -342,6 +342,11 @@ class ProductView {
 					continue;
 				}
 
+				// A donation's page shows its goal and choices itself (vulocart-pro's Donations module).
+				if ( 'donation' === $product->type ) {
+					continue;
+				}
+
 				if ( is_scalar( $value ) && '' !== (string) $value ) {
 					$details[] = array(
 						'key'   => ucfirst( str_replace( '_', ' ', (string) $key ) ),

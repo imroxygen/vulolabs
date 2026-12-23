@@ -318,7 +318,17 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'general', label: __( 'General', 'vulocart' ), hint: __( 'An open, ongoing cause.', 'vulocart' ) },
 			{ value: 'campaign', label: __( 'Campaign', 'vulocart' ), hint: __( 'A fundraiser with a goal.', 'vulocart' ) },
 		],
-		fields: [{ key: 'goal_amount', label: __( 'Fundraising goal', 'vulocart' ), kind: 'number', subtypes: [ 'campaign' ] }],
+		fields: [
+			{ key: 'goal_amount', label: __( 'Fundraising goal', 'vulocart' ), kind: 'number', subtypes: [ 'campaign' ] },
+			{ key: 'allow_custom_amount', label: __( 'Let donors choose the amount', 'vulocart' ), kind: 'checkbox', hint: __( 'Shown next to the prices you set.', 'vulocart' ) },
+			{ key: 'min_amount', label: __( 'Lowest amount', 'vulocart' ), kind: 'number', hint: __( 'For an amount the donor chooses.', 'vulocart' ) },
+			{ key: 'max_amount', label: __( 'Highest amount', 'vulocart' ), kind: 'number', hint: __( 'Leave blank for no limit.', 'vulocart' ) },
+			{ key: 'fee_percent', label: __( 'Processing fee (%)', 'vulocart' ), kind: 'number', hint: __( 'What your payment gateway charges. Donors can choose to cover it. Leave both fees blank to not ask.', 'vulocart' ) },
+			{ key: 'fee_fixed', label: __( 'Processing fee (fixed)', 'vulocart' ), kind: 'number', hint: __( 'The fixed part of the fee, such as 0.30.', 'vulocart' ) },
+			{ key: 'allow_tribute', label: __( 'Allow gifts in someone’s name', 'vulocart' ), kind: 'checkbox', hint: __( 'In honour or in memory of a person, with an email to tell someone.', 'vulocart' ) },
+			{ key: 'show_donors', label: __( 'Show recent donors', 'vulocart' ), kind: 'checkbox', hint: __( 'First name, initial and amount. Donors can choose not to be named.', 'vulocart' ) },
+			{ key: 'receipt_note', label: __( 'Text on the receipt', 'vulocart' ), kind: 'text', hint: __( 'For example your charity number.', 'vulocart' ) },
+		],
 	},
 	{
 		value: 'gift_card',

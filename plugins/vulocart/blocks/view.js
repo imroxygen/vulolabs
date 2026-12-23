@@ -66,6 +66,11 @@
 			var missing = null;
 
 			Array.prototype.forEach.call( purchase.querySelectorAll( '[data-vulocart-item-field]' ), function ( field ) {
+				// A box or option has its value whether or not it is ticked.
+				if ( ( 'checkbox' === field.type || 'radio' === field.type ) && ! field.checked ) {
+					return;
+				}
+
 				if ( ! field.value && field.hasAttribute( 'data-vulocart-item-required' ) ) {
 					missing = missing || field;
 				}
