@@ -245,6 +245,17 @@ final class VuloCart {
     }
 
     /**
+     * Whether the container holds a key, so `isset( VuloCart()->product_service )` works. Without this, isset() on
+     * a container key was always false (TaxService then taxed every product at the standard class).
+     *
+     * @param string $class_name Container key.
+     * @return bool
+     */
+    public function __isset( $class_name ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.classFound
+        return isset( $this->container[ $class_name ] );
+    }
+
+    /**
      * Magic setter for the container.
      *
      * @param string $class_name Container key to store under.

@@ -4,7 +4,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { formatMoney } from '../shared/money';
-import { countryName } from '../shared/geo';
+import { countryName, getCountries, getStates } from '../shared/geo';
 import { OrderSections, type OrderSection } from '../shared/OrderSections';
 import './account.scss';
 
@@ -71,6 +71,7 @@ interface Address {
 	id: number;
 	label?: string | null;
 	full_name?: string | null;
+	phone?: string | null;
 	address_1?: string | null;
 	address_2?: string | null;
 	city?: string | null;
@@ -327,41 +328,214 @@ function DownloadsTab() {
 	);
 }
 
-/** The customer's saved addresses (they are added and chosen at checkout). */
+type AddressForm = Record< 'label' | 'full_name' | 'phone' | 'address_1' | 'address_2' | 'city' | 'state' | 'postcode' | 'country', string > & {
+	is_default_billing: boolean;
+	is_default_shipping: boolean;
+};
+
+const EMPTY_FORM: AddressForm = {
+	label: '',
+	full_name: '',
+	phone: '',
+	address_1: '',
+	address_2: '',
+	city: '',
+	state: '',
+	postcode: '',
+	country: '',
+	is_default_billing: false,
+	is_default_shipping: false,
+};
+
+// The same fields the checkout and AddressService::REQUIRED_FIELDS require.
+const REQUIRED_FIELDS: ( keyof AddressForm )[] = [ 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ];
+
+const toForm = ( address: Address ): AddressForm => ( {
+	label: address.label || '',
+	full_name: address.full_name || '',
+	phone: address.phone || '',
+	address_1: address.address_1 || '',
+	address_2: address.address_2 || '',
+	city: address.city || '',
+	state: address.state || '',
+	postcode: address.postcode || '',
+	country: address.country || '',
+	is_default_billing: !! Number( address.is_default_billing ),
+	is_default_shipping: !! Number( address.is_default_shipping ),
+} );
+
+const errorMessage = ( error: unknown, fallback: string ) =>
+	( axios.isAxiosError( error ) && ( error.response?.data as { message?: string } | undefined )?.message ) || fallback;
+
+/** Adding or editing one saved address. */
+function AddressEditor( { initial, onSave, onCancel }: { initial: AddressForm; onSave: ( form: AddressForm ) => Promise< void >; onCancel: () => void } ) {
+	const [ form, setForm ] = useState< AddressForm >( initial );
+	const [ busy, setBusy ] = useState( false );
+	const [ error, setError ] = useState< string | null >( null );
+	const states = getStates( form.country );
+	const set = ( patch: Partial< AddressForm > ) => setForm( ( prev ) => ( { ...prev, ...patch } ) );
+	const text = ( key: keyof AddressForm, label: string, autoComplete?: string ) => (
+		<label>
+			<span>{ label }</span>
+			<input type="text" autoComplete={ autoComplete } value={ form[ key ] as string } onChange={ ( event ) => set( { [ key ]: event.target.value } ) } />
+		</label>
+	);
+
+	const submit = ( event: { preventDefault: () => void } ) => {
+		event.preventDefault();
+
+		if ( REQUIRED_FIELDS.some( ( key ) => ! String( form[ key ] ).trim() ) ) {
+			setError( __( 'Fill in the name, address, city, region, postcode and country.', 'vulocart' ) );
+			return;
+		}
+
+		setBusy( true );
+		setError( null );
+		onSave( form )
+			.catch( ( caught ) => setError( errorMessage( caught, __( 'The address could not be saved.', 'vulocart' ) ) ) )
+			.finally( () => setBusy( false ) );
+	};
+
+	return (
+		<form className="vulocart-account-address-form" onSubmit={ submit }>
+			{ text( 'label', __( 'Label (optional, e.g. Home)', 'vulocart' ) ) }
+			{ text( 'full_name', __( 'Full name', 'vulocart' ), 'name' ) }
+			{ text( 'phone', __( 'Phone (optional)', 'vulocart' ), 'tel' ) }
+			{ text( 'address_1', __( 'Address', 'vulocart' ), 'address-line1' ) }
+			{ text( 'address_2', __( 'Apartment, suite, etc. (optional)', 'vulocart' ), 'address-line2' ) }
+			{ text( 'city', __( 'City', 'vulocart' ), 'address-level2' ) }
+			<label>
+				<span>{ __( 'Country / region', 'vulocart' ) }</span>
+				<select autoComplete="country" value={ form.country } onChange={ ( event ) => set( { country: event.target.value, state: '' } ) }>
+					<option value="">{ __( 'Select a country…', 'vulocart' ) }</option>
+					{ getCountries().map( ( country ) => (
+						<option key={ country.value } value={ country.value }>
+							{ country.label }
+						</option>
+					) ) }
+				</select>
+			</label>
+			{ states ? (
+				<label>
+					<span>{ __( 'State / region', 'vulocart' ) }</span>
+					<select autoComplete="address-level1" value={ form.state } onChange={ ( event ) => set( { state: event.target.value } ) }>
+						<option value="" />
+						{ states.map( ( state ) => (
+							<option key={ state.value } value={ state.value }>
+								{ state.label }
+							</option>
+						) ) }
+					</select>
+				</label>
+			) : (
+				text( 'state', __( 'State / region', 'vulocart' ), 'address-level1' )
+			) }
+			{ text( 'postcode', __( 'Postcode', 'vulocart' ), 'postal-code' ) }
+			<label className="is-check">
+				<input type="checkbox" checked={ form.is_default_billing } onChange={ ( event ) => set( { is_default_billing: event.target.checked } ) } />
+				<span>{ __( 'Default billing address', 'vulocart' ) }</span>
+			</label>
+			<label className="is-check">
+				<input type="checkbox" checked={ form.is_default_shipping } onChange={ ( event ) => set( { is_default_shipping: event.target.checked } ) } />
+				<span>{ __( 'Default shipping address', 'vulocart' ) }</span>
+			</label>
+			{ error && <p className="vulocart-account-error">{ error }</p> }
+			<div className="vulocart-account-form-actions">
+				<button type="submit" className="vulocart-account-action" disabled={ busy }>
+					{ busy ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
+				</button>
+				<button type="button" className="vulocart-account-link" onClick={ onCancel } disabled={ busy }>
+					{ __( 'Cancel', 'vulocart' ) }
+				</button>
+			</div>
+		</form>
+	);
+}
+
+/** The customer's saved addresses: add, edit, delete and choose the defaults. */
 function AddressesTab() {
 	const [ addresses, setAddresses ] = useState< Address[] | null >( null );
+	// `new`, an address id being edited, or null when only the list shows.
+	const [ editing, setEditing ] = useState< 'new' | number | null >( null );
+	const [ error, setError ] = useState< string | null >( null );
 
-	useEffect( () => {
+	const load = () =>
 		client
 			.get< Address[] >( '/customer/me/addresses' )
 			.then( ( response ) => setAddresses( response.data ) )
 			.catch( () => setAddresses( [] ) );
+
+	useEffect( () => {
+		load();
 	}, [] );
+
+	const save = ( form: AddressForm ) => {
+		const request = 'new' === editing ? client.post( '/customer/me/addresses', form ) : client.patch( `/customer/me/addresses/${ editing }`, form );
+
+		return request.then( () => {
+			setEditing( null );
+			return load();
+		} );
+	};
+
+	const remove = ( address: Address ) => {
+		if ( ! window.confirm( __( 'Delete this address?', 'vulocart' ) ) ) {
+			return;
+		}
+
+		setError( null );
+		client
+			.delete( `/customer/me/addresses/${ address.id }` )
+			.then( load )
+			.catch( ( caught ) => setError( errorMessage( caught, __( 'The address could not be deleted.', 'vulocart' ) ) ) );
+	};
 
 	if ( ! addresses ) {
 		return <p>{ __( 'Loading your addresses…', 'vulocart' ) }</p>;
 	}
 
-	if ( 0 === addresses.length ) {
-		return <p className="vulocart-account-empty">{ __( 'Addresses you use at checkout are saved here.', 'vulocart' ) }</p>;
+	if ( null !== editing ) {
+		const current = 'new' === editing ? undefined : addresses.find( ( address ) => address.id === editing );
+
+		return <AddressEditor initial={ current ? toForm( current ) : EMPTY_FORM } onSave={ save } onCancel={ () => setEditing( null ) } />;
 	}
 
 	return (
-		<ul className="vulocart-account-addresses">
-			{ addresses.map( ( address ) => (
-				<li key={ address.id }>
-					{ address.label && <strong>{ address.label }</strong> }
-					<span>{ addressText( address as unknown as Record< string, string | null | undefined > ) }</span>
-					{ ( !! Number( address.is_default_billing ) || !! Number( address.is_default_shipping ) ) && (
-						<small>
-							{ [ Number( address.is_default_billing ) ? __( 'Default billing', 'vulocart' ) : '', Number( address.is_default_shipping ) ? __( 'Default shipping', 'vulocart' ) : '' ]
-								.filter( Boolean )
-								.join( ' · ' ) }
-						</small>
-					) }
-				</li>
-			) ) }
-		</ul>
+		<div className="vulocart-account-address-book">
+			{ 0 === addresses.length ? (
+				<p className="vulocart-account-empty">{ __( 'You have no saved addresses yet.', 'vulocart' ) }</p>
+			) : (
+				<ul className="vulocart-account-addresses">
+					{ addresses.map( ( address ) => (
+						<li key={ address.id }>
+							{ address.label && <strong>{ address.label }</strong> }
+							<span>{ addressText( address as unknown as Record< string, string | null | undefined > ) }</span>
+							{ ( !! Number( address.is_default_billing ) || !! Number( address.is_default_shipping ) ) && (
+								<small>
+									{ [ Number( address.is_default_billing ) ? __( 'Default billing', 'vulocart' ) : '', Number( address.is_default_shipping ) ? __( 'Default shipping', 'vulocart' ) : '' ]
+										.filter( Boolean )
+										.join( ' · ' ) }
+								</small>
+							) }
+							<span className="vulocart-account-address-actions">
+								<button type="button" className="vulocart-account-link" onClick={ () => setEditing( address.id ) }>
+									{ __( 'Edit', 'vulocart' ) }
+								</button>
+								<button type="button" className="vulocart-account-link" onClick={ () => remove( address ) }>
+									{ __( 'Delete', 'vulocart' ) }
+								</button>
+							</span>
+						</li>
+					) ) }
+				</ul>
+			) }
+			{ error && <p className="vulocart-account-error">{ error }</p> }
+			<p>
+				<button type="button" className="vulocart-account-action" onClick={ () => setEditing( 'new' ) }>
+					{ __( 'Add address', 'vulocart' ) }
+				</button>
+			</p>
+		</div>
 	);
 }
 

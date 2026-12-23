@@ -12,6 +12,12 @@ type Filter = NonNullable< ZyraProps[ 'filters' ] >[ number ];
 type FilterValues = NonNullable< QueryProps[ 'filter' ] >;
 type RowId = number;
 
+/** A button in an empty state: a link when it has `href`, otherwise it runs `onClick`. */
+export type EmptyAction = { label: string; href?: string; onClick?: () => void; primary?: boolean; icon?: string };
+
+/** What a list shows when it has nothing at all yet (not when a search or filter hides everything). */
+export type EmptyState = { title: string; description?: string; icon?: string; actions?: EmptyAction[] };
+
 /** Wording for every list: short, sentence case, translatable (zyra's defaults are "2 Rows selected", "CSV"). */
 const LABELS: TableLabels = {
 	rowsSelected: ( count ) => sprintf( /* translators: %d: number of selected rows. */ _n( '%d selected', '%d selected', count, 'vulocart' ), count ),
@@ -104,6 +110,57 @@ function FilterRow( {
 	);
 }
 
+/** One empty state: an icon, a title, a line of help and its buttons. Drawn inside zyra's empty-table cell. */
+function EmptyPanel( { icon = 'info', title, description, actions = [] }: EmptyState ) {
+	return (
+		<div className="vc-table-empty">
+			<span className="vc-table-empty-icon" aria-hidden="true">
+				<i className={ `adminfont-${ icon }` } />
+			</span>
+			<p className="vc-table-empty-title">{ title }</p>
+			{ description && <p className="vc-table-empty-desc">{ description }</p> }
+			{ actions.length > 0 && (
+				<div className="vc-table-empty-actions">
+					{ actions.map( ( action ) => {
+						const className = `vc-table-empty-button${ action.primary ? ' is-primary' : '' }`;
+						const content = (
+							<>
+								{ action.icon && <i className={ `adminfont-${ action.icon }` } aria-hidden="true" /> }
+								{ action.label }
+							</>
+						);
+
+						return action.href ? (
+							<a key={ action.label } className={ className } href={ action.href }>
+								{ content }
+							</a>
+						) : (
+							<button key={ action.label } type="button" className={ className } onClick={ action.onClick }>
+								{ content }
+							</button>
+						);
+					} ) }
+				</div>
+			) }
+		</div>
+	);
+}
+
+/** How a set filter reads in a sentence: "Type: Physical". A date range just names the filter. */
+const describeFilter = ( filter: Filter, value: FilterValues[ string ] ) => {
+	if ( 'date' === filter.type ) {
+		return filter.label;
+	}
+
+	const picked = ( Array.isArray( value ) ? value : [ value ] ).map( ( item ) => {
+		const option = ( filter.options || [] ).find( ( candidate ) => String( candidate.value ) === String( item ) );
+
+		return option ? option.label : String( item );
+	} );
+
+	return `${ filter.label }: ${ picked.join( ', ' ) }`;
+};
+
 /**
  * Every `type: 'action'` column is drawn by RowActions (up to four icon actions inline, more than four: two plus a
  * "more" menu) instead of zyra's own cell, which always keeps only two inline. zyra calls a column's `render` before its
@@ -145,12 +202,37 @@ const typing = ( target: EventTarget | null ) => {
  * Bulk actions: zyra keeps the ticked rows to itself and offers the actions in a dropdown. This reads the ticks from
  * the checkboxes (zyra renders one per row, in `ids` order) and shows BulkBar instead: the actions as buttons, on a
  * dark bar that floats at the bottom of the screen. zyra's own bar stays in the DOM, hidden, for its clear button.
+ *
+ * Empty states (drawn into zyra's empty-table cell, which only takes a plain string): while a search or a filter is
+ * on, "No products match …" names what is on and offers Clear search / Clear all filters; otherwise `emptyState`
+ * (when given) is the first-run panel with its buttons, and `emptyMessage` the plain fallback.
  */
-export function TableCard( { filters = [], onQueryUpdate, labels, rows = [], ids = [], format, headers, emptyMessage, bulkActions = [], onBulkActionApply, onSelectCsvDownloadApply, ...props }: ZyraProps ) {
+export function TableCard( {
+	filters = [],
+	onQueryUpdate,
+	labels,
+	rows = [],
+	ids = [],
+	format,
+	headers,
+	emptyMessage,
+	emptyState,
+	noun,
+	bulkActions = [],
+	onBulkActionApply,
+	onSelectCsvDownloadApply,
+	...props
+}: ZyraProps & {
+	/** The first-run panel, for a list that has nothing at all yet. */
+	emptyState?: EmptyState;
+	/** What the rows are, plural and lower case ("products"), for "No products match …". */
+	noun?: string;
+} ) {
 	const host = useRef< HTMLDivElement >( null );
 	const [ slot, setSlot ] = useState< HTMLElement | null >( null );
 	const [ values, setValues ] = useState< FilterValues >( {} );
-	const [ searching, setSearching ] = useState( false );
+	const [ searchText, setSearchText ] = useState( '' );
+	const [ emptyCell, setEmptyCell ] = useState< HTMLElement | null >( null );
 	const [ selected, setSelected ] = useState< RowId[] >( [] );
 	const valuesRef = useRef< FilterValues >( {} );
 	const lastQuery = useRef< QueryProps >( {} );
@@ -175,6 +257,27 @@ export function TableCard( { filters = [], onQueryUpdate, labels, rows = [], ids
 			setSlot( null );
 		};
 	}, [ hasFilters ] );
+
+	// zyra draws its empty-table cell itself, and redraws it at will; keep hold of whichever one is on screen.
+	useLayoutEffect( () => {
+		const element = host.current;
+
+		if ( ! element ) {
+			return undefined;
+		}
+
+		const find = () => {
+			const cell = element.querySelector< HTMLElement >( '.admin-table-body .admin-column.empty-table' );
+
+			setEmptyCell( ( current ) => ( current === cell ? current : cell ) );
+		};
+
+		find();
+		const observer = new MutationObserver( find );
+		observer.observe( element, { childList: true, subtree: true } );
+
+		return () => observer.disconnect();
+	}, [] );
 
 	// The ticked rows, read from zyra's checkboxes after each change (zyra re-renders them from its own state).
 	const readSelection = () => {
@@ -272,7 +375,68 @@ export function TableCard( { filters = [], onQueryUpdate, labels, rows = [], ids
 		applyFilters( next );
 	};
 
-	const narrowed = searching || Object.values( values ).some( isSet );
+	/** Empties zyra's search box as if the merchant had, so zyra reports the query again. */
+	const clearSearch = () => {
+		const input = host.current?.querySelector< HTMLInputElement >( '.search-field input' );
+
+		if ( ! input ) {
+			return;
+		}
+
+		Object.getOwnPropertyDescriptor( HTMLInputElement.prototype, 'value' )?.set?.call( input, '' );
+		input.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+		input.focus();
+	};
+
+	const clearEverything = () => {
+		if ( ! searchText ) {
+			applyFilters( {} );
+			return;
+		}
+
+		// One refetch, not two: the filters go first without a report, then emptying the search makes zyra report
+		// the query, which picks up the (now empty) filters.
+		valuesRef.current = {};
+		setValues( {} );
+		clearSelection();
+		clearSearch();
+	};
+
+	const setFilters = filters.filter( ( filter ) => isSet( values[ filter.key ] ) );
+	const narrowed = !! searchText || setFilters.length > 0;
+
+	let emptyPanel: EmptyState | null = null;
+
+	if ( narrowed ) {
+		const what = setFilters.map( ( filter ) => describeFilter( filter, values[ filter.key ] ) ).join( ' · ' );
+		let title = noun
+			? sprintf( /* translators: %s: what the list holds, plural, e.g. "products". */ __( 'No %s match these filters', 'vulocart' ), noun )
+			: __( 'Nothing matches these filters', 'vulocart' );
+		let description = __( 'Try removing a filter.', 'vulocart' );
+
+		if ( searchText ) {
+			title = noun
+				? sprintf( /* translators: 1: what the list holds, plural, e.g. "products"; 2: the search text. */ __( 'No %1$s match “%2$s”', 'vulocart' ), noun, searchText )
+				: sprintf( /* translators: %s: the search text. */ __( 'Nothing matches “%s”', 'vulocart' ), searchText );
+			description = what
+				? sprintf( /* translators: %s: the filters that are on, e.g. "Type: Physical". */ _n( '%s is also on. Check the spelling, or remove the filter.', '%s are also on. Check the spelling, or remove a filter.', setFilters.length, 'vulocart' ), what )
+				: __( 'Check the spelling, or try a shorter search.', 'vulocart' );
+		} else if ( what ) {
+			description = sprintf( /* translators: %s: the filters that are on, e.g. "Type: Physical". */ __( 'On now: %s.', 'vulocart' ), what );
+		}
+
+		emptyPanel = {
+			icon: 'search',
+			title,
+			description,
+			actions: [
+				...( searchText ? [ { label: __( 'Clear search', 'vulocart' ), onClick: clearSearch } ] : [] ),
+				...( setFilters.length ? [ { label: searchText ? __( 'Clear all', 'vulocart' ) : __( 'Clear all filters', 'vulocart' ), onClick: clearEverything, primary: true } ] : [] ),
+			],
+		};
+	} else if ( emptyState ) {
+		emptyPanel = emptyState;
+	}
 
 	// zyra hides its filter row on an empty table; here the row stays while a search or filter is on, so a filter
 	// that matches nothing can still be changed.
@@ -281,7 +445,7 @@ export function TableCard( { filters = [], onQueryUpdate, labels, rows = [], ids
 	return (
 		<div
 			ref={ host }
-			className={ `vc-table-card${ hasFilters ? ' has-filters' : '' }${ selected.length ? ' has-selection' : '' }` }
+			className={ `vc-table-card${ hasFilters ? ' has-filters' : '' }${ selected.length ? ' has-selection' : '' }${ emptyPanel ? ' has-empty-panel' : '' }` }
 			style={ { '--vc-rows-label': JSON.stringify( __( 'Rows per page', 'vulocart' ) ) } as CSSProperties }
 		>
 			<ZyraTableCard
@@ -298,7 +462,7 @@ export function TableCard( { filters = [], onQueryUpdate, labels, rows = [], ids
 				emptyMessage={ narrowed ? __( 'Nothing matches. Try another search, or remove a filter.', 'vulocart' ) : emptyMessage }
 				onQueryUpdate={ ( query: QueryProps ) => {
 					lastQuery.current = query;
-					setSearching( !! query.searchValue );
+					setSearchText( String( query.searchValue ?? '' ).trim() );
 					report( query );
 				} }
 			/>
@@ -316,6 +480,7 @@ export function TableCard( { filters = [], onQueryUpdate, labels, rows = [], ids
 					/>,
 					slot
 				) }
+			{ emptyCell && emptyPanel && createPortal( <EmptyPanel { ...emptyPanel } />, emptyCell ) }
 			{ canSelect && selected.length > 0 && (
 				<BulkBar
 					anchor={ host }

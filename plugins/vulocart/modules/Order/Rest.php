@@ -419,10 +419,14 @@ class Rest extends \WP_REST_Controller {
         $billing_address  = null;
         $shipping_address = null;
 
+        // Nothing to ship (downloads, online access): the billing address needs only a country.
+        $cart  = VuloCart()->cart_service->find_cart( $cart_token );
+        $ships = ! $cart || VuloCart()->cart_service->needs_shipping( $cart );
+
         if ( $address_service && is_array( $billing_address_param ) && ! empty( $billing_address_param ) ) {
             $billing_address = $address_service->sanitize( $billing_address_param );
 
-            if ( ! $address_service->validate( $billing_address ) ) {
+            if ( ! $address_service->validate( $billing_address, $ships ? null : \VuloCart\Address\Application\AddressService::BILLING_ONLY_REQUIRED_FIELDS ) ) {
                 return new \WP_Error( 'vulocart_invalid_billing_address', esc_html__( 'Billing address is missing required fields.', 'vulocart' ), array( 'status' => 400 ) );
             }
         }

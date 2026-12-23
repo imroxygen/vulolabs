@@ -75,7 +75,7 @@ This page is generated from the class docblocks. If a description looks stale, f
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\Address\Application\AddressService` | `modules/Address/Application/AddressService.php` | Where Address business logic lives - Rest calls only this class, same as every other module's own Application service |
+| `VuloCart\Address\Application\AddressService` | `modules/Address/Application/AddressService.php` | Where Address business logic lives - Rest calls only this class, same as every other module's own Application service. `validate()` takes the fields to require: `REQUIRED_FIELDS` for an address that ships, `BILLING_ONLY_REQUIRED_FIELDS` (country) for the billing details of a cart with nothing to ship |
 | `VuloCart\Address\Module` | `modules/Address/Module.php` | Address module: sanitizes and validates the billing and shipping address of an order |
 | `VuloCart\Address\Rest` | `modules/Address/Rest.php` | Address REST controller |
 
@@ -131,6 +131,17 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\Customer\Module` | `modules/Customer/Module.php` | Every order dispatches `vulocart_order_created`; this module then finds or creates the customer and updates their order count and lifetime spend |
 | `VuloCart\Customer\Rest` | `modules/Customer/Rest.php` | `GET /customer/me` is public (it prefills the checkout) |
 
+## `modules/Downloads`
+
+| Class | File | Purpose |
+|---|---|---|
+| `VuloCart\Downloads\Application\AccessPages` | `modules/Downloads/Application/AccessPages.php` | Locks the pages of this site that Online access products lead to: only a buyer who came through a working access link (a signed cookie, checked against the grant on every view) or an editor sees the content. Locked pages are noindex and never cached. A URL on another site cannot be locked |
+| `VuloCart\Downloads\Application\DownloadService` | `modules/Downloads/Application/DownloadService.php` | Delivers digital products: once an order is paid, each digital line gets a grant (the buyer's own link, with the product's download limit and expiry). A refund or failed payment revokes the grants |
+| `VuloCart\Downloads\Application\PrivateFiles` | `modules/Downloads/Application/PrivateFiles.php` | Where digital products' files live (`uploads/vulocart-downloads/`, closed to direct requests) and how a stored file reference becomes something to send |
+| `VuloCart\Downloads\Install` | `modules/Downloads/Install.php` | Creates `vulocart_download_grants` |
+| `VuloCart\Downloads\Module` | `modules/Downloads/Module.php` | Downloads module: delivers digital products (File download and Online access) in the free plugin |
+| `VuloCart\Downloads\Rest` | `modules/Downloads/Rest.php` | Uploads a digital product's file (admin), lists the buyer's downloads and resends their links |
+
 ## `modules/Mcp`
 
 | Class | File | Purpose |
@@ -141,7 +152,7 @@ This page is generated from the class docblocks. If a description looks stale, f
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\Order\Application\OrderService` | `modules/Order/Application/OrderService.php` | Where order business logic lives; the REST controller calls only this class |
+| `VuloCart\Order\Application\OrderService` | `modules/Order/Application/OrderService.php` | Where order business logic lives; the REST controller calls only this class. `anonymise()` clears an order's personal data (Tools → Erase Personal Data) |
 | `VuloCart\Order\Domain\FulfillmentStatus` | `modules/Order/Domain/FulfillmentStatus.php` | Fulfillment status of an order: the other of the two independent statuses an order tracks (see PaymentStatus). `DRAFT` is an order an admin created manually (OrderService::create_manual_order()) that has not been placed with… |
 | `VuloCart\Order\Domain\Order` | `modules/Order/Domain/Order.php` | Plain domain object. `order_number` is the human-facing identifier shown to the buyer; `access_token` is the order's equivalent of a cart's `token`: an opaque value only the buyer (or whoever the order was emailed to) holds,… |
 | `VuloCart\Order\Domain\OrderItem` | `modules/Order/Domain/OrderItem.php` | Plain domain object, same shape/rules as VuloCart\Cart\Domain\CartItem - but `title` is snapshotted here too (CartItem doesn't store one; its Rest layer resolves it live from the Product on every read), because an Order is a… |

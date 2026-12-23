@@ -75,7 +75,8 @@ const PERIODS = [
 export const TYPE_PROFILES: TypeProfile[] = [
 	{
 		value: 'physical',
-		icon: 'product',
+		// A parcel: the "product" glyph is a lettered disc that reads as a "P" badge.
+		icon: 'delivery',
 		nameLabel: __( 'Product name', 'vulocart' ),
 		label: __( 'Physical', 'vulocart' ),
 		hint: __( 'A product you ship to the buyer.', 'vulocart' ),

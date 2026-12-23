@@ -7,6 +7,7 @@ import { CardComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComp
 import '../Products/products-page.scss';
 import './product-types-page.scss';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
+import { TYPE_PROFILES } from '../Products/typeProfiles';
 
 interface ProLink {
 	module: string;
@@ -33,11 +34,7 @@ interface ProductTypeInfo {
 	settings: { label: string; subtab: string } | null;
 }
 
-const TYPE_ICONS: Record< string, string > = {
-	physical: 'product',
-	subscription: 'subscription',
-	gift_card: 'gift-card',
-};
+const TYPE_ICONS: Record< string, string > = Object.fromEntries( TYPE_PROFILES.map( ( profile ) => [ profile.value, profile.icon ] ) );
 
 /** Turns a type id such as `gift_card` into a readable label ("Gift Card"). */
 const humanize = ( type: string ): string =>

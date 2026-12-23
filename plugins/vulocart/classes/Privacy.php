@@ -367,11 +367,10 @@ class Privacy {
 				continue;
 			}
 
+			// Through the order service, so its cache of the order is refreshed too; the account link is not part of it.
+			VuloCart()->order_service->anonymise( (int) $order['id'] );
 			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
-				$wpdb->prepare(
-					"UPDATE {$wpdb->prefix}vulocart_orders SET customer_email = NULL, customer_name = NULL, customer_phone = NULL, customer_user_id = NULL, billing_address = NULL, shipping_address = NULL WHERE id = %d",
-					(int) $order['id']
-				)
+				$wpdb->prepare( "UPDATE {$wpdb->prefix}vulocart_orders SET customer_user_id = NULL WHERE id = %d", (int) $order['id'] )
 			);
 
 			if ( $this->has_table( 'vulocart_download_grants' ) ) {

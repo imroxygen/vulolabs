@@ -38,7 +38,7 @@ The checkout is a sequence of steps. By default it shows them one at a time:
 | Step | What the shopper does |
 |---|---|
 | **Customer** | Gives an email (and optionally name and phone). A signed-in shopper is prefilled |
-| **Address** | Enters billing and shipping addresses. The checkout warns about missing fields |
+| **Address** | Enters billing and shipping addresses. The checkout warns about missing fields. When nothing in the cart is shipped (downloads, online access) it asks only for country, region and postcode, which tax needs |
 | **Shipping** | Chooses a shipping method |
 | **Payment** | Chooses how to pay |
 | **Review** | Sees the final total with shipping and tax, then presses **Place order** |

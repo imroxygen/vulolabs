@@ -18,6 +18,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 | Storefront | [STOREFRONT-BLOCKS](STOREFRONT-BLOCKS.md) | Server-rendered blocks, React blocks, patterns, permalinks |
 | Settings | [SETTINGS-SYSTEM](SETTINGS-SYSTEM.md) | Storage, keys, how screens are described and saved |
 | AI | [AI-ARCHITECTURE](AI-ARCHITECTURE.md) | VuloCloud connection, `AiClient`, usage log |
+| Tests | [TESTING](TESTING.md) | What the PHP tests cover, how to run them safely, writing one |
 | Reference | [REST-API](REST-API.md), [DATABASE](DATABASE.md), [CLASS-REFERENCE](CLASS-REFERENCE.md) | Generated from the code |
 
 ## Conventions

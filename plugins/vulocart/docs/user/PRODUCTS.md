@@ -85,6 +85,22 @@ A product can have up to 250 variants. The product's own price becomes the lowes
 
 Switching the module off keeps everything: existing Variable products stay as they are but cannot be bought until it is back on.
 
+## Digital products
+
+A **Digital** product is delivered once the order is paid. The buyer gets their own link on the thank-you page, in the order email and under **Downloads** in their account. A refund or failed payment takes the link away.
+
+| Kind | What you enter | What the buyer gets |
+|---|---|---|
+| **File download** | Upload the file (it is kept in a private folder, not reachable by its address) or give a URL. Optionally a download limit and a number of days the link lasts | A link that sends the file |
+| **Online access** | The address of the page they get access to | A link that opens that page |
+| **Software & keys** | - | Not available yet: shown as coming soon until a licensing module exists |
+
+**Online access to a page of your own site.** If the address is a page or post of this site, VuloCart locks it: only buyers who came through their access link (and you, or anyone who can edit the page) see its content. Anyone else, including someone given the page's address, sees a notice instead. The page is kept out of search engines and out of page caches. Access ends when the buyer's link stops working, for example after a refund.
+
+**Online access to another site** (a course platform, a community, a video host) cannot be locked by VuloCart: the buyer is sent to that address and can see it. Protect it on that site, for example with a login.
+
+A cart with only digital products skips shipping, and the checkout asks only for the country, region and postcode it needs for tax.
+
 ## Product types you can turn off
 
 Under **Products → Product Types** you can switch off types you never sell, so they are not offered when adding a product. Existing products keep working. At least one type must stay on. See [ORGANIZING-PRODUCTS](ORGANIZING-PRODUCTS.md).

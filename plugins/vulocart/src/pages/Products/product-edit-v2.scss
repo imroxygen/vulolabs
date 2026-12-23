@@ -12,7 +12,10 @@
 	--v2-lav: #f0ebfe;
 
 	// ---- Header band ----
+	// Above everything in the page body: its menus (status, type, Setup progress, ⋮) drop over the cards and over the
+	// pinned preview, which is sticky too.
 	.vulocart-product-edit-topbar {
+		z-index: 30;
 		border-bottom-color: var(--v2-line);
 		background:
 			radial-gradient(36rem 8rem at 88% -40%, rgba(80, 7, 170, 0.07), transparent 70%),
@@ -231,8 +234,14 @@
 		}
 	}
 
-	.vulocart-collapsible .card-content {
-		overflow: hidden;
+	// No overflow clipping here: a select inside an opened section (Tax class, policies) must be able to drop past
+	// the card's edge. The header rounds its own corners instead, so its hover tint stays inside the card.
+	.vulocart-collapsible .card-content > .card-header {
+		border-radius: 13px;
+
+		&[aria-expanded="true"] {
+			border-radius: 13px 13px 0 0;
+		}
 	}
 
 	// Inputs: the dashboard's 9px corners and a lavender focus ring.
@@ -276,8 +285,15 @@
 	@media (min-width: 1101px) {
 		.is-preview-pinned .vulocart-preview-panel {
 			position: sticky;
-			z-index: 5;
-			top: 46px;
+			z-index: 4;
+			// Below the admin bar (32px) and the sticky header (about 92px), with a little air.
+			top: calc(32px + var(--vulocart-topbar-height, 5.75rem) + 1rem);
+			// Opaque, in the page colour: the cards below slide under it rather than showing through its gaps.
+			margin: -0.5rem -0.5rem 0;
+			padding: 0.5rem 0.5rem 0.75rem;
+			border-radius: 0 0 16px 16px;
+			background: #f6f6f9;
+			box-shadow: 0 12px 16px -12px rgba(22, 21, 29, 0.12);
 
 			.vulocart-preview {
 				position: static;

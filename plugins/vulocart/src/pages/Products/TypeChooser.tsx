@@ -40,9 +40,6 @@ const SHORT_HINTS: Record< string, string > = {
 	gift_card: __( 'A balance to spend', 'vulocart' ),
 };
 
-/** The chooser's own glyphs where the editor's would read oddly at this size. */
-const ICONS: Record< string, string > = { physical: 'delivery' };
-
 /** What people sell as each of the two everyday types, so the choice is obvious. */
 const EXAMPLES: Record< string, string > = {
 	physical: __( 'e.g. candles, T-shirts, books', 'vulocart' ),
@@ -259,7 +256,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 						<li key={ key }>
 							<button type="button" className="vc-type-card" onClick={ () => onChoose( profile.value, startKind ) }>
 								<span className="vc-type-card-icon" aria-hidden="true">
-									<i className={ `adminfont-${ ICONS[ key ] ?? profile.icon }` } />
+									<i className={ `adminfont-${ profile.icon }` } />
 								</span>
 								<span className="vc-type-card-text">
 									<strong>

@@ -356,14 +356,21 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 				}
 
 				const quantity = row.stock_quantity as number | null;
+				const status = String( row.stock_status );
+				// One badge: "Low stock" says more than "In stock" when both are true.
+				const badge = row.low_stock
+					? { text: __( 'Low stock', 'vulocart' ), className: 'badge-pending' }
+					: { text: statusLabel( status ), className: STATUS_BADGE[ status ] ?? 'badge-info' };
+
+				// An untracked product's stored count means nothing (sales do not take from it), so it is not shown.
+				if ( ! row.stock_management ) {
+					return <InformationItemComponent title={ __( 'Not tracked', 'vulocart' ) } badges={ [ badge ] } />;
+				}
 
 				return (
 					<InformationItemComponent
 						title={ null === quantity ? '—' : sprintf( /* translators: %s: number of units. */ _n( '%s unit', '%s units', quantity, 'vulocart' ), quantity ) }
-						badges={ [
-							{ text: statusLabel( String( row.stock_status ) ), className: STATUS_BADGE[ String( row.stock_status ) ] ?? 'badge-info' },
-							...( row.low_stock ? [ { text: __( 'Low stock', 'vulocart' ), className: 'badge-pending' } ] : [] ),
-						] }
+						badges={ [ badge ] }
 					/>
 				);
 			},

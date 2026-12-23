@@ -62,6 +62,9 @@ class Module {
         add_filter( 'vulocart_order_sections', array( $service, 'order_section' ), 10, 3 );
         add_action( 'template_redirect', array( $service, 'maybe_serve' ), 0 );
 
+        // Online access to a page of this site: only buyers with working access see its content.
+        VuloCart()->access_pages = new Application\AccessPages( $service );
+
         new Rest();
     }
 }

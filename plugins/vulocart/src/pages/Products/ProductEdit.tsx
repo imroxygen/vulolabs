@@ -437,6 +437,23 @@ export function ProductEdit( { id }: ProductEditProps ) {
 		},
 	} );
 
+	// The sticky header's height, as a CSS variable on the page, so the pinned preview sits just under it however
+	// many lines the title and pills take.
+	const topbarRef = useRef< HTMLDivElement >( null );
+
+	useEffect( () => {
+		const bar = topbarRef.current;
+
+		if ( ! bar || ! window.ResizeObserver ) {
+			return undefined;
+		}
+
+		const observer = new window.ResizeObserver( () => bar.parentElement?.style.setProperty( '--vulocart-topbar-height', `${ bar.offsetHeight }px` ) );
+		observer.observe( bar );
+
+		return () => observer.disconnect();
+	}, [ typeChosen ] );
+
 	const [ showTypeMenu, setShowTypeMenu ] = useState( false );
 	const typeRef = useRef< HTMLDivElement >( null );
 
@@ -948,7 +965,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	useEffect( () => {
 		const node = variantsCardRef.current;
 
-		if ( ! node || ! cards.variants || 'undefined' === typeof IntersectionObserver ) {
+		// Without Product Variants the card is only a notice to turn it on: nothing changes live, so nothing to pin.
+		if ( ! node || ! cards.variants || ! variantsOn || 'undefined' === typeof IntersectionObserver ) {
 			setPinPreview( false );
 			return undefined;
 		}
@@ -957,7 +975,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 		observer.observe( node );
 
 		return () => observer.disconnect();
-	}, [ cards.variants, typeChosen, isLoadingInitial ] );
+	}, [ cards.variants, variantsOn, typeChosen, isLoadingInitial ] );
 
 	// A kind whose module is off (Variable needs Product Variants) is hidden, except on a product already saved that way.
 	const kindOptions = profile.subtypes.filter(
@@ -1345,7 +1363,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 
 	return (
 		<div className="vulocart-product-edit-page">
-			<div className="vulocart-product-edit-topbar">
+			<div className="vulocart-product-edit-topbar" ref={ topbarRef }>
 				<div>
 					<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
 						<a href="admin.php?page=products">{ __( 'Products', 'vulocart' ) }</a>
@@ -1373,8 +1391,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							onClick={ () => setShowTypeMenu( ! showTypeMenu ) }
 						>
 							<span className="vulocart-type-chip-icon" aria-hidden="true">
-								{ /* The "product" glyph is a lettered disc; at chip size a parcel reads better for Physical. */ }
-								<i className={ `adminfont-${ 'product' === profile.icon ? 'delivery' : profile.icon }` } />
+								<i className={ `adminfont-${ profile.icon }` } />
 							</span>
 							<span className="vulocart-type-chip-label">
 								{ profile.label }

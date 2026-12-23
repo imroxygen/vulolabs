@@ -645,6 +645,29 @@ class OrderService {
     }
 
     /**
+     * Removes the buyer's personal data from an order (a personal data erasure request, Privacy): email, name, phone
+     * and both addresses. The amounts, lines and statuses stay, as the store's sales record.
+     *
+     * @param int $id Order id.
+     * @return Order|null Null when there is no such order.
+     */
+    public function anonymise( $id ) {
+        $order = $this->repository->find( (int) $id );
+
+        if ( ! $order ) {
+            return null;
+        }
+
+        $order->customer_email   = null;
+        $order->customer_name    = null;
+        $order->customer_phone   = null;
+        $order->billing_address  = null;
+        $order->shipping_address = null;
+
+        return $this->repository->update( $order );
+    }
+
+    /**
      * Emails the customer a payment request and remembers when (in the order's `meta`, newest last).
      *
      * @param int $id Order id.

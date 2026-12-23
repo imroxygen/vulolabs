@@ -34,7 +34,7 @@ Click a customer to open their page.
 - **Orders**, **Total spent**, **Lifetime value**, **Average order** and **Last order** at the top.
 - **Order history** - every order with its payment and fulfillment status.
 - **Profile** - email, name and phone.
-- **Addresses** - saved billing and shipping addresses. Add, edit or delete them; mark one as **Default billing** or **Default shipping**. A signed-in customer can also manage their own address book.
+- **Addresses** - saved billing and shipping addresses. Add, edit or delete them; mark one as **Default billing** or **Default shipping**. A signed-in customer can also add, edit and delete their own addresses, and choose their defaults, on the **Addresses** tab of their account page.
 - **Notes** - internal only. Customers never see them.
 
 Press **Update** to save changes; the page warns you when you have unsaved changes.

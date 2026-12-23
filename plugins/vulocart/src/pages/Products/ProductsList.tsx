@@ -8,9 +8,10 @@ import { getApiLink } from '@zyra/core';
 import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps } from '@zyra/table';
-import { TableCard } from '../../components/TableCard/TableCard';
+import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
+import { useUndoableDelete } from '../../components/TableCard/UndoToast';
+import { showErrorToast } from '../../lib/rest-errors';
 import { downloadCSV } from '../../lib/utils';
-import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 import { formatMoney } from '../../blocks/shared/money';
 import './products-page.scss';
 import './products-list.scss';
@@ -697,10 +698,8 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 	const [totalRows, setTotalRows] = useState(0);
 	const [counts, setCounts] = useState<Record<string, number>>({});
 	const [categoryFilterOptions, setCategoryFilterOptions] = useState<{ label: string; value: string }[]>([]);
-	const [deleteTarget, setDeleteTarget] = useState<QuickEditRow | null>(null);
 	const [quickEditRow, setQuickEditRow] = useState<QuickEditRow | null>(null);
 	const [bulkEditIds, setBulkEditIds] = useState<number[]>([]);
-	const [bulkDeleteIds, setBulkDeleteIds] = useState<number[]>([]);
 	const [isNamingView, setIsNamingView] = useState(false);
 	const [savedViews, setSavedViews] = useState<SavedView[]>(loadSavedViews());
 	const [activeView, setActiveView] = useState<string>(initialView);
@@ -900,6 +899,42 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 		);
 	};
 
+	// Delete with Undo: the rows leave the list at once, and the delete is only sent once the Undo toast has gone (or
+	// the merchant leaves the page). `fetch`, not axios, so a delete sent while the page unloads still arrives.
+	const {
+		hidden: deletedIds,
+		schedule: deleteLater,
+		toast: undoToast,
+	} = useUndoableDelete({
+		commit: (ids, keepalive) =>
+			fetch(getApiLink(vulocartLocalizer, 'products/bulk-delete'), {
+				method: 'DELETE',
+				keepalive,
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': vulocartLocalizer.nonce },
+				body: JSON.stringify({ ids }),
+			}).then(
+				(response) => {
+					if (!response.ok) {
+						showErrorToast(__('The products could not be deleted.', 'vulocart'));
+						throw new Error(String(response.status));
+					}
+
+					if (!keepalive) {
+						reload();
+					}
+				},
+				(error) => {
+					showErrorToast(__('The products could not be deleted.', 'vulocart'));
+					throw error;
+				}
+			),
+		message: (count) => sprintf(/* translators: %d: number of products. */ _n('%d product deleted', '%d products deleted', count, 'vulocart'), count),
+	});
+
+	const visibleRows = deletedIds.length ? rows.filter((row) => !deletedIds.includes(Number(row.id))) : rows;
+	const visibleIds = deletedIds.length ? rowIds.filter((id) => !deletedIds.includes(id)) : rowIds;
+
 	const handleBulkAction = (action: string, selectedIds: number[]) => {
 		if (!action || !selectedIds.length) {
 			return;
@@ -913,20 +948,8 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 		}
 
 		if ('delete' === field) {
-			setBulkDeleteIds(selectedIds);
+			deleteLater(selectedIds);
 		}
-	};
-
-	const confirmBulkDelete = () => {
-		const ids = bulkDeleteIds;
-		setBulkDeleteIds([]);
-
-		axios
-			.delete(getApiLink(vulocartLocalizer, 'products/bulk-delete'), {
-				headers: { 'X-WP-Nonce': vulocartLocalizer.nonce },
-				data: { ids },
-			})
-			.then(reload);
 	};
 
 	const STATUS_LABELS: Record<string, string> = {
@@ -981,7 +1004,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 		{
 			label: __('Delete', 'vulocart'),
 			icon: 'delete',
-			onClick: (row: Record<string, unknown>) => setDeleteTarget(row as unknown as QuickEditRow),
+			onClick: (row: Record<string, unknown>) => deleteLater([Number(row.id)]),
 		},
 	];
 
@@ -1058,21 +1081,6 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 
 	const duplicateProduct = (id: number) => axios.post(getApiLink(vulocartLocalizer, `products/${id}/duplicate`), {}, { headers: { 'X-WP-Nonce': vulocartLocalizer.nonce } }).then(reload);
 
-	const confirmDelete = () => {
-		if (!deleteTarget) {
-			return;
-		}
-
-		const row = deleteTarget;
-		setDeleteTarget(null);
-
-		axios
-			.delete(getApiLink(vulocartLocalizer, `products/${row.id}`), {
-				headers: { 'X-WP-Nonce': vulocartLocalizer.nonce },
-			})
-			.then(reload);
-	};
-
 	const downloadSelectedCSV = (selectedIds: number[]) => {
 		const selectedRows = rows.filter((row) => selectedIds.includes(Number(row.id)));
 		downloadCSV(csvHeaders, selectedRows, `vulocart-products-selected-${new Date().toISOString().slice(0, 10)}.csv`);
@@ -1113,7 +1121,31 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 		}
 	};
 
+	// Buttons other modules add to the header (Pro's CSV import): `{ label, icon?, color?, onClick() }` each.
+	const listButtons = applyFilters('vulocart_product_list_buttons', []) as {
+		label: string;
+		icon?: string;
+		color?: string;
+		onClick: () => void;
+	}[];
+
 	const total = counts.all;
+
+	// No products at all yet: the table says what to do first, with the same buttons as the header.
+	const firstRun =
+		0 === total
+			? {
+					icon: 'product',
+					title: __('Add your first product', 'vulocart'),
+					description: listButtons.length
+						? __('Start from scratch, or bring the products you already sell over in one go.', 'vulocart')
+						: __('Pick what you sell, then give it a name, a price and a photo.', 'vulocart'),
+					actions: [
+						{ label: __('Add product', 'vulocart'), icon: 'plus', href: 'admin.php?page=products&action=add', primary: true },
+						...listButtons.map((button): EmptyAction => ({ label: button.label, icon: button.icon, onClick: button.onClick })),
+					],
+			  }
+			: undefined;
 	const attention = (counts['builtin:no_price'] ?? 0) + (counts['builtin:out_of_stock'] ?? 0);
 	let summary = __('Physical, digital and service products.', 'vulocart');
 
@@ -1134,14 +1166,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 						<>
 							<ButtonInput
 								buttons={[
-									...(
-										applyFilters('vulocart_product_list_buttons', []) as {
-											label: string;
-											icon?: string;
-											color?: string;
-											onClick: () => void;
-										}[]
-									).map((button) => ({
+									...listButtons.map((button) => ({
 										text: button.label,
 										icon: button.icon,
 										color: button.color,
@@ -1224,11 +1249,11 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 				{'list' === layout ? (
 					<TableCard
 						headers={headers}
-						rows={rows}
-						totalRows={totalRows}
+						rows={visibleRows}
+						totalRows={totalRows - (rows.length - visibleRows.length)}
 						isLoading={isLoading}
 						onQueryUpdate={doRefreshTableData}
-						ids={rowIds}
+						ids={visibleIds}
 						search={{
 							placeholder: __('Search name or SKU', 'vulocart'),
 						}}
@@ -1261,6 +1286,8 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 						onBulkActionApply={(action: string, selectedIds: number[]) => handleBulkAction(action, selectedIds)}
 						onSelectCsvDownloadApply={downloadSelectedCSV}
 						emptyMessage={__('No products here yet.', 'vulocart')}
+						emptyState={firstRun}
+						noun={__('products', 'vulocart')}
 					/>
 				) : (
 					<>
@@ -1274,9 +1301,9 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 								onChange={(event) => searchGrid(event.target.value)}
 							/>
 						</label>
-						{!isLoading && !rows.length && gridSearch && <p className="vc-prod-grid-more">{__('Nothing matches. Try another search.', 'vulocart')}</p>}
+						{!isLoading && !visibleRows.length && gridSearch && <p className="vc-prod-grid-more">{__('Nothing matches. Try another search.', 'vulocart')}</p>}
 						<ul className={`vc-prod-grid${isLoading ? ' is-loading' : ''}`}>
-							{rows.map((row) => (
+							{visibleRows.map((row) => (
 								<li key={String(row.id)} className="vc-prod-card">
 									<a className="vc-prod-card-link" href={editLink(row)}>
 										<Thumb row={row} large />
@@ -1323,25 +1350,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 				)}
 			</ColumnComponent>
 
-			<ConfirmPopup
-				open={!!deleteTarget}
-				title={__('Delete product', 'vulocart')}
-				message={__('Delete this product? This cannot be undone.', 'vulocart')}
-				onConfirm={confirmDelete}
-				onCancel={() => setDeleteTarget(null)}
-			/>
-
-			<ConfirmPopup
-				open={bulkDeleteIds.length > 0}
-				title={__('Delete products', 'vulocart')}
-				message={sprintf(
-					/* translators: %d: number of products. */
-					_n('Delete %d selected product? This cannot be undone.', 'Delete %d selected products? This cannot be undone.', bulkDeleteIds.length, 'vulocart'),
-					bulkDeleteIds.length
-				)}
-				onConfirm={confirmBulkDelete}
-				onCancel={() => setBulkDeleteIds([])}
-			/>
+			{undoToast}
 
 			{isNamingView && <SavedViewName onClose={() => setIsNamingView(false)} onSave={saveCurrentView} />}
 

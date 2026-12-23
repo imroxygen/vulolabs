@@ -175,7 +175,7 @@ Placing, tracking and managing orders.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/orders` | Admin | Lists orders, paginated - admin only |
-| POST | `/orders` | Public | Creates an order from a cart |
+| POST | `/orders` | Public | Creates an order from a cart. When nothing in the cart ships, the billing address needs only a country (for tax) |
 | POST | `/orders/manual` | Admin | Creates a draft order directly from a merchant-picked item list - admin only |
 | GET | `/orders/track` | Public | The guest order-tracking lookup: order number + access token, both required |
 | PUT / PATCH | `/orders/bulk-fulfillment-status` | Admin | Transitions many orders to the same fulfillment status in one request: backs the admin grid's bulk-action dropdown |
@@ -274,6 +274,8 @@ Customer records, address book and notes.
 | GET | `/customers/{id}/notes` | Admin | Lists a customer's own internal notes - admin only |
 | POST | `/customers/{id}/notes` | Admin | Adds an internal note about a customer - admin only |
 | DELETE | `/customers/{id}/notes/{note_id}` | Admin | Deletes a note - admin only |
+
+A saved address needs a name, address line, city, region, postcode and country: adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`. An address id that is not the requester's own returns 404.
 
 ## Address module
 
