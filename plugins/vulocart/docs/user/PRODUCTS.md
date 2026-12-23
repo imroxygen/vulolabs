@@ -19,6 +19,7 @@ What you can do:
 - **Search** by title or SKU, and filter by **Status**, **Type** and **Category**.
 - **Save view** keeps your current status, type, category and search as a tab you can open again. **Delete saved view** removes it.
 - **Quick edit** changes name, status, SKU, catalog visibility, regular and sale price, availability, units in stock and "Featured" without leaving the list. **Open full editor** goes to the full page.
+- **Stock is enforced** for products that track it: shoppers cannot buy more than you have, and a product marked out of stock cannot be bought at all. Units come off when the order is **paid**, not when it is placed, and are not put back on a refund. Set availability to **backorder** to keep selling at zero. Drafts and archived products cannot be bought.
 - **Duplicate** copies a product into a new draft ending in "(Copy)". The copy has no SKU, because a SKU belongs to one product.
 - **Select several products** to change status, price, sale price or stock for all of them in one go ("Fill in only what you want to change"), or to delete them.
 - **Export** downloads the list as CSV.

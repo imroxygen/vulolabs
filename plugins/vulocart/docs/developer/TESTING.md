@@ -11,6 +11,7 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 | `test-tax.php` | Flat rates, rates by country and state, stacked rates, prices that include tax, untaxed products and taxed shipping |
 | `test-shipping-zones.php` | Zones by country and region, priority, weight bands, the free-shipping threshold, carts with nothing to ship, validation and admin access |
 | `test-product-variants.php` | Variant prices, weights and stock; a variant is required; sold-out and too-many are refused; stock is taken once |
+| `test-product-stock.php` | Sold-out, too-many and unpublished products are refused in the cart and at checkout; stock is taken once, when paid; the update of the orders table; an order needs a shipping method offered for its address |
 | `test-sales-reports.php` | Gross, discounts, shipping, tax, refunds and net for a period, buckets, breakdowns, the previous period, admin access |
 | `test-digital-delivery.php` | Billing-only checkout when nothing ships; Online access pages locked to buyers with a working link |
 | `test-account.php` | A customer's own address book (and that another customer cannot touch it); privacy export and erase; the page URL cache |

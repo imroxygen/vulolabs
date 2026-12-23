@@ -168,6 +168,7 @@ One row per order, with its payment and fulfillment status, addresses and totals
 | `billing_address` | `longtext DEFAULT NULL` |
 | `shipping_address` | `longtext DEFAULT NULL` |
 | `meta` | `longtext DEFAULT NULL` |
+| `stock_taken` | `tinyint(1) NOT NULL DEFAULT 0` |
 | `created_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 | `updated_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` |
 

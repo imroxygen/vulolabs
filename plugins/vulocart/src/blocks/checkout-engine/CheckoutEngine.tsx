@@ -81,9 +81,15 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 		return () => window.removeEventListener( 'vulocart:checkout-refresh', refresh );
 	}, [] );
 
+	const shipTo = ( ( false !== data.shippingSameAsBilling ? data.billingAddress : data.shippingAddress || data.billingAddress ) || {} ) as Record< string, string | undefined >;
+	const shipCountry = shipTo.country || '';
+	const shipState = shipTo.state || '';
+	// Until the shopper says where it goes, the summary shows shipping as still to come and leaves it out of the total.
+	const destinationKnown = Boolean( shipCountry ) || ! steps.some( ( step ) => 'address' === step.id );
+
 	// Keeps the order summary's numbers authoritative: shipping, tax and any discount come from the same endpoint
 	// the order is priced with. Debounced, because address fields change on every keystroke.
-	const priceInputs = JSON.stringify( [ data.billingAddress, data.shippingAddress, data.shippingSameAsBilling, data.selectedShippingMethod, data.selectedPaymentMethod, refreshTick ] );
+	const priceInputs = JSON.stringify( [ data.billingAddress, data.shippingAddress, data.shippingSameAsBilling, data.selectedShippingMethod, data.selectedPaymentMethod, destinationKnown, refreshTick ] );
 
 	useEffect( () => {
 		if ( ! cart || 0 === cart.items.length || data.confirmation ) {
@@ -100,7 +106,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 					{
 						billing_address: billing,
 						shipping_address: ships ? shipping : undefined,
-						shipping_method: ships ? data.selectedShippingMethod : undefined,
+						shipping_method: ships && destinationKnown ? data.selectedShippingMethod : undefined,
 						payment_method: data.selectedPaymentMethod,
 					},
 					{ headers: { 'X-Cart-Token': cartToken } }
@@ -116,9 +122,6 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 	// The shipping methods for this cart and where it goes. The country and state decide the zone, so they are fetched
 	// again when either changes; a choice that is no longer offered moves to the first one that is. This runs here, not
 	// in the Shipping step, so a checkout that hides that step still sends a method the server accepts.
-	const shipTo = ( ( false !== data.shippingSameAsBilling ? data.billingAddress : data.shippingAddress || data.billingAddress ) || {} ) as Record< string, string | undefined >;
-	const shipCountry = shipTo.country || '';
-	const shipState = shipTo.state || '';
 	const shippable = Boolean( cart && cart.items.length > 0 && cartNeedsShipping( cart ) );
 
 	useEffect( () => {
@@ -361,7 +364,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				{ 'single_page' === mode ? interactiveSteps.map( renderStep ) : renderStep( interactiveSteps[ activeIndex ], activeIndex ) }
 			</div>
 
-				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && Boolean( data.selectedShippingMethod ) && ( Boolean( shipCountry ) || ! steps.some( ( step ) => 'address' === step.id ) ) } cartToken={ cartToken } />
+				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && destinationKnown && Boolean( data.selectedShippingMethod ) } cartToken={ cartToken } />
 			</div>
 		</div>
 	);

@@ -238,24 +238,41 @@ class Test_Product_Stock extends TestCase {
 	}
 
 	/**
-	 * Updating the orders table from 1.0.0: orders that were already paid are settled, unpaid ones still take stock.
+	 * Updating the orders table from 1.0.0 adds the column; orders that were already paid are settled, unpaid ones
+	 * still take stock.
 	 */
 	public function test_upgrade_settles_paid_orders() {
 		global $wpdb;
 
+		$orders = $wpdb->prefix . 'vulocart_orders';
+		$wpdb->query( "ALTER TABLE $orders DROP COLUMN stock_taken" ); // phpcs:ignore WordPress.DB -- fixed name, test database.
+
 		$product = $this->stocked( 9 );
 		$paid    = $this->place_order( $this->cart( array( array( $product, 1 ) ) ) );
 		$unpaid  = $this->place_order( $this->cart( array( array( $product, 2 ) ) ) );
-		$wpdb->update( $wpdb->prefix . 'vulocart_orders', array( 'payment_status' => 'paid' ), array( 'id' => $paid->id ) );
+		$wpdb->update( $orders, array( 'payment_status' => 'paid' ), array( 'id' => $paid->id ) );
 
 		update_option( \VuloCart\Order\Install::TABLE_SCHEMA_VERSION_OPTION, '1.0.0' );
 		( new \VuloCart\Order\Install() )->maybe_create_tables();
 
-		VuloCart()->order_service->update_payment_status( $paid->id, 'paid' );
-		$this->assertSame( 9, $this->stock( $product->id )[0] );
+		try {
+			$this->assertSame( '', $wpdb->last_error );
 
-		VuloCart()->order_service->update_payment_status( $unpaid->id, 'paid' );
-		$this->assertSame( 7, $this->stock( $product->id )[0] );
+			VuloCart()->order_service->update_payment_status( $paid->id, 'paid' );
+			$this->assertSame( 9, $this->stock( $product->id )[0] );
+
+			VuloCart()->order_service->update_payment_status( $unpaid->id, 'paid' );
+			$this->assertSame( 7, $this->stock( $product->id )[0] );
+		} finally {
+			// Changing a table commits what the test wrote, so the usual rollback would leave these rows for the next run.
+			foreach ( array( $paid->id, $unpaid->id ) as $id ) {
+				$wpdb->delete( $orders, array( 'id' => $id ) );
+				$wpdb->delete( $wpdb->prefix . 'vulocart_order_items', array( 'order_id' => $id ) );
+			}
+
+			$wpdb->delete( $wpdb->prefix . 'vulocart_products', array( 'id' => $product->id ) );
+			$wpdb->query( 'COMMIT' );
+		}
 	}
 
 	/**
@@ -383,7 +400,7 @@ class Test_Product_Stock extends TestCase {
 		);
 		wp_set_current_user( 0 );
 
-		$token              = $this->cart( array( array( $this->product( 20 ), 1 ) ) );
+		$token             = $this->cart( array( array( $this->product( 20 ), 1 ) ) );
 		list( , $methods ) = $this->rest(
 			'GET',
 			'/shipping/methods',

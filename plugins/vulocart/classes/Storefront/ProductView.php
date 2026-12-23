@@ -337,6 +337,11 @@ class ProductView {
 		$details = array();
 		if ( ! empty( $meta['type_details'] ) && is_array( $meta['type_details'] ) ) {
 			foreach ( $meta['type_details'] as $key => $value ) {
+				// How a gift card is sold; its form on the page says what the shopper needs to know.
+				if ( 'gift_card' === $product->type && 'expiry_days' !== $key ) {
+					continue;
+				}
+
 				if ( is_scalar( $value ) && '' !== (string) $value ) {
 					$details[] = array(
 						'key'   => ucfirst( str_replace( '_', ' ', (string) $key ) ),
