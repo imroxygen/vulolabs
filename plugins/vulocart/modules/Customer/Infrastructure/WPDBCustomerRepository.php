@@ -304,7 +304,7 @@ class WPDBCustomerRepository {
     public function refresh_totals( ?string $email = null ): void {
         global $wpdb;
 
-        // `%i` (an identifier) needs WordPress 6.2; the plugin requires 6.4. A null email updates every customer.
+        // `%i` (an identifier) needs WordPress 6.2; the plugin requires 6.6. A null email updates every customer.
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $wpdb->query(
             $wpdb->prepare(
