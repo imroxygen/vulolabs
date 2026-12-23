@@ -108,17 +108,45 @@ class WPDBTransactionLedger {
     }
 
     /**
-     * Attaches an order id to a row created while still cart-scoped
-     * (`order_id` was null at intent-creation time) - called once, right
-     * after the order that consumed a payment intent is inserted.
+     * Every row about one payment, oldest first.
      *
-     * @param int $id       Ledger row id.
-     * @param int $order_id Order id to attach.
-     * @return void
+     * @param string $gateway_transaction_id The gateway's own id.
+     * @return array<int, array<string, mixed>>
      */
-    public function link_order( int $id, int $order_id ): void {
+    public function list_by_gateway_transaction_id( string $gateway_transaction_id ): array {
         global $wpdb;
 
-        $wpdb->update( $this->get_table(), array( 'order_id' => $order_id ), array( 'id' => $id ) );
+        $rows = $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT * FROM {$this->get_table()} WHERE gateway_transaction_id = %s ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                $gateway_transaction_id
+            ),
+            ARRAY_A
+        );
+
+        return $rows ? $rows : array();
+    }
+
+    /**
+     * Gives a payment to an order. The first row is claimed in one statement, so when two orders are placed with the
+     * same payment at once only one gets it; the payment's other rows follow.
+     *
+     * @param int    $first_id               The payment's oldest row.
+     * @param string $gateway_transaction_id The gateway's own id.
+     * @param int    $order_id               The order.
+     * @return bool False when another order already has it.
+     */
+    public function claim_for_order( int $first_id, string $gateway_transaction_id, int $order_id ): bool {
+        global $wpdb;
+
+        $claimed = $wpdb->query( $wpdb->prepare( "UPDATE {$this->get_table()} SET order_id = %d WHERE id = %d AND order_id IS NULL", $order_id, $first_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+        if ( ! $claimed ) {
+            return false;
+        }
+
+        $wpdb->query( $wpdb->prepare( "UPDATE {$this->get_table()} SET order_id = %d WHERE gateway_transaction_id = %s AND order_id IS NULL", $order_id, $gateway_transaction_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+        return true;
     }
 }

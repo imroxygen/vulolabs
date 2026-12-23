@@ -36,16 +36,22 @@ defined( 'ABSPATH' ) || exit;
  *   the cart *before* placing the order, gets back a `client_secret`
  *   (or equivalent) to finish confirming directly with the gateway's own
  *   JS SDK, then places the order referencing that intent's
- *   `gateway_transaction_id` - `finalize_intent_for_order()` just links
- *   the already-recorded ledger row to the new order id and reports back
- *   whatever state that row is currently in (a webhook may have already
- *   advanced it past what the synchronous intent call itself returned).
+ *   `gateway_transaction_id` - `check_intent_for_order()` first makes sure
+ *   the payment is this cart's, unused and large enough, and
+ *   `finalize_intent_for_order()` then gives it to the new order.
  *
  * @class       PaymentService class
  * @version     1.0.0
  * @author      VuloLabs
  */
 class PaymentService {
+
+    /**
+     * The `payment_data` fields that name a payment already started: Stripe's, PayPal's and Razorpay's.
+     *
+     * @var string[]
+     */
+    const STARTED_INTENT_KEYS = array( 'payment_intent_id', 'order_id', 'razorpay_order_id' );
 
     /**
      * Resolves which gateway a payment method id refers to.
@@ -195,7 +201,8 @@ class PaymentService {
                 'type'                   => 'intent',
                 'gateway_transaction_id' => $result->gateway_transaction_id,
                 'status'                 => $result->status,
-                'amount'                 => $amount,
+                // What the gateway took or holds, once it did: an order is checked against this.
+                'amount'                 => $result->captured_amount ? $result->captured_amount : ( $result->authorized_amount ? $result->authorized_amount : $amount ),
                 'currency'               => $currency,
                 'raw_response'           => $result->raw,
             )
@@ -205,28 +212,165 @@ class PaymentService {
     }
 
     /**
-     * Links an already-created intent's ledger row to a just-placed
-     * order, and reports back that row's current state - a webhook may
-     * have already advanced it past whatever `create_intent()` itself
-     * returned synchronously, which is why this re-reads the ledger
-     * instead of trusting a value the caller might be holding onto.
+     * The payment a checkout is finishing (after 3-D Secure, or PayPal's window), when `payment_data` names one. Only a
+     * payment this store started for the same cart, and no order has used, may be finished: anything else could be a
+     * smaller payment, or one made elsewhere on the same gateway account.
+     *
+     * @param string               $gateway_id   A registered gateway's own id.
+     * @param string               $cart_token   The cart being paid.
+     * @param array<string, mixed> $payment_data What the storefront sent for the gateway.
+     * @return array<string, mixed>|\WP_Error|null The payment's first ledger row; null when this starts a new payment.
+     */
+    public function find_started_intent( string $gateway_id, string $cart_token, array $payment_data ) {
+        $row = null;
+
+        foreach ( self::STARTED_INTENT_KEYS as $key ) {
+            if ( empty( $payment_data[ $key ] ) ) {
+                continue;
+            }
+
+            $rows = is_scalar( $payment_data[ $key ] ) ? $this->ledger->list_by_gateway_transaction_id( (string) $payment_data[ $key ] ) : array();
+
+            if ( ! $rows || $gateway_id !== $rows[0]['gateway'] || ! $this->belongs_to_cart( $rows, $cart_token ) ) {
+                return $this->unknown_payment();
+            }
+
+            $row = $this->first_request( $rows );
+        }
+
+        return $row;
+    }
+
+    /**
+     * Checks that a payment may pay for the order about to be placed: made for this cart, not used by another order,
+     * not failed or returned, in the same currency, and not smaller than the order. The cart, the address or a coupon
+     * may have changed since it was made. A larger payment is accepted: the amount taken is kept on the order.
+     *
+     * @param string $gateway_transaction_id The payment id the storefront places the order with.
+     * @param string $cart_token             The cart being ordered.
+     * @param float  $total                  The order's total.
+     * @param string $currency               The order's currency; empty when the cart has none.
+     * @return array{gateway: string, settled: bool}|\WP_Error `settled` is false while the gateway or the bank is not done.
+     */
+    public function check_intent_for_order( string $gateway_transaction_id, string $cart_token, float $total, string $currency ) {
+        $rows = $this->ledger->list_by_gateway_transaction_id( $gateway_transaction_id );
+
+        if ( ! $rows || ! $this->belongs_to_cart( $rows, $cart_token ) ) {
+            return $this->unknown_payment();
+        }
+
+        $state = $this->current_state( $rows );
+
+        if ( in_array( $state['status'], array( PaymentResult::FAILED, PaymentResult::CANCELED, PaymentResult::REFUNDED ), true ) ) {
+            return new \WP_Error( 'vulocart_payment_not_completed', __( 'The payment was not completed. Please pay again.', 'vulocart' ), array( 'status' => 409 ) );
+        }
+
+        $paid_currency = strtoupper( (string) $state['currency'] );
+
+        if ( '' !== $currency && '' !== $paid_currency && strtoupper( $currency ) !== $paid_currency ) {
+            return $this->unknown_payment();
+        }
+
+        // Gateways round some currencies: PayPal takes whole forints and Taiwan dollars, Stripe hundredths of a dinar.
+        $rounding = in_array( $paid_currency, array( 'HUF', 'TWD' ), true ) ? 0.5 : 0.005;
+
+        if ( $total - (float) $state['amount'] > $rounding + 0.0001 ) {
+            return new \WP_Error(
+                'vulocart_payment_too_small',
+                __( 'Your order changed after you paid, and the payment no longer covers it. Undo the change, or contact us.', 'vulocart' ),
+                array( 'status' => 409 )
+            );
+        }
+
+        return array(
+            'gateway' => (string) $rows[0]['gateway'],
+            'settled' => in_array( $state['status'], array( PaymentResult::CAPTURED, PaymentResult::AUTHORIZED ), true ),
+        );
+    }
+
+    /**
+     * Gives a payment to a just-placed order and reports the payment's state from the ledger, which a webhook may have
+     * advanced past what `create_intent()` returned. Checkout runs check_intent_for_order() first.
      *
      * @param int    $order_id                Newly-inserted order id.
-     * @param string $gateway_transaction_id  The intent id the storefront placed the order with.
-     * @return PaymentResult|null Null if no ledger row matches this id (a forged/stale value).
+     * @param string $gateway_transaction_id  The payment id.
+     * @return PaymentResult|null Null if the payment is unknown or another order already has it.
      */
     public function finalize_intent_for_order( int $order_id, string $gateway_transaction_id ) {
-        $row = $this->ledger->find_by_gateway_transaction_id( $gateway_transaction_id );
+        $rows = $this->ledger->list_by_gateway_transaction_id( $gateway_transaction_id );
 
-        if ( ! $row ) {
+        if ( ! $rows ) {
             return null;
         }
 
-        if ( empty( $row['order_id'] ) ) {
-            $this->ledger->link_order( (int) $row['id'], $order_id );
+        if ( (int) $rows[0]['order_id'] !== $order_id && ! $this->ledger->claim_for_order( (int) $rows[0]['id'], $gateway_transaction_id, $order_id ) ) {
+            return null;
         }
 
-        return $this->row_to_result( $row );
+        return $this->row_to_result( $this->current_state( $rows ) );
+    }
+
+    /**
+     * Whether a payment was made for this cart and no order has used it.
+     *
+     * @param array<int, array<string, mixed>> $rows       The payment's ledger rows.
+     * @param string                           $cart_token The cart.
+     * @return bool
+     */
+    private function belongs_to_cart( array $rows, string $cart_token ): bool {
+        $tokens = array_unique( array_filter( array_column( $rows, 'cart_token' ) ) );
+
+        return ! array_filter( array_column( $rows, 'order_id' ) ) && array( $cart_token ) === array_values( $tokens );
+    }
+
+    /**
+     * Where a payment stands. Webhooks can arrive late or out of order, so the row furthest along counts, not the last
+     * one written. Until money is taken or held, the amount is the one asked for.
+     *
+     * @param array<int, array<string, mixed>> $rows The payment's ledger rows, oldest first.
+     * @return array<string, mixed> A row.
+     */
+    private function current_state( array $rows ): array {
+        $state = end( $rows );
+
+        foreach ( array( PaymentResult::REFUNDED, PaymentResult::CANCELED, PaymentResult::CAPTURED, PaymentResult::AUTHORIZED ) as $status ) {
+            $matches = array_filter( $rows, static fn( $row ) => $status === $row['status'] );
+
+            if ( $matches ) {
+                $state = end( $matches );
+                break;
+            }
+        }
+
+        if ( ! in_array( $state['status'], array( PaymentResult::CAPTURED, PaymentResult::AUTHORIZED ), true ) ) {
+            $state['amount'] = $this->first_request( $rows )['amount'];
+        }
+
+        // A webhook that beat our own record has no currency.
+        $state['currency'] = $state['currency'] ? $state['currency'] : (string) current( array_filter( array_column( $rows, 'currency' ) ) );
+
+        return $state;
+    }
+
+    /**
+     * The row written when the payment was started, which holds the amount asked for. A webhook can be recorded before it.
+     *
+     * @param array<int, array<string, mixed>> $rows The payment's ledger rows, oldest first.
+     * @return array<string, mixed>
+     */
+    private function first_request( array $rows ): array {
+        $requests = array_filter( $rows, static fn( $row ) => 'webhook' !== $row['type'] );
+
+        return $requests ? reset( $requests ) : $rows[0];
+    }
+
+    /**
+     * The refusal for a payment that is not this cart's. It does not say why.
+     *
+     * @return \WP_Error
+     */
+    private function unknown_payment(): \WP_Error {
+        return new \WP_Error( 'vulocart_unknown_payment', __( 'This payment does not belong to this order. Please pay again.', 'vulocart' ), array( 'status' => 409 ) );
     }
 
     /**
@@ -449,6 +593,12 @@ class PaymentService {
         }
 
         $existing = $this->ledger->find_by_gateway_transaction_id( $result->gateway_transaction_id );
+        $amount   = max( $result->captured_amount, $result->authorized_amount );
+
+        // An event about a payment that took nothing yet: keep the amount asked for.
+        if ( $amount <= 0 && $existing ) {
+            $amount = (float) $existing['amount'];
+        }
 
         $this->ledger->record(
             array(
@@ -458,7 +608,7 @@ class PaymentService {
                 'type'                   => 'webhook',
                 'gateway_transaction_id' => $result->gateway_transaction_id,
                 'status'                 => $result->status,
-                'amount'                 => $result->captured_amount ?: $result->authorized_amount,
+                'amount'                 => $amount,
                 'currency'               => $existing ? $existing['currency'] : null,
                 'raw_response'           => $result->raw,
             )

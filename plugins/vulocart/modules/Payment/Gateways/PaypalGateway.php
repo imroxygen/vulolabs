@@ -217,8 +217,15 @@ class PaypalGateway implements PaymentGatewayInterface {
         // Second call: the buyer approved the order in PayPal's window.
         if ( ! empty( $context->payment_data['order_id'] ) ) {
             $action = $context->capture_immediately ? 'capture' : 'authorize';
+            $path   = '/v2/checkout/orders/' . rawurlencode( (string) $context->payment_data['order_id'] );
+            $result = $this->order_response_to_result( $this->request( 'POST', $path . '/' . $action ) );
 
-            return $this->order_response_to_result( $this->request( 'POST', '/v2/checkout/orders/' . rawurlencode( (string) $context->payment_data['order_id'] ) . '/' . $action ) );
+            // PayPal may answer without the amount taken, which the order is checked against: read it back.
+            if ( PaymentResult::CAPTURED === $result->status && $result->captured_amount <= 0 ) {
+                $result = $this->order_response_to_result( $this->request( 'GET', $path ) );
+            }
+
+            return $result;
         }
 
         $result = $this->request(

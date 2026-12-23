@@ -289,6 +289,25 @@ class OrderService {
         // Nothing to pay (a 100% coupon, a gift card covering it all): the order is paid as placed and no gateway is
         // asked to charge 0, which Stripe and PayPal refuse.
         $is_free = $total <= 0.0;
+        $payment = null;
+
+        if ( $payment_service && $payment_intent_id ) {
+            $payment = $payment_service->check_intent_for_order( (string) $payment_intent_id, (string) $cart_token, max( 0.0, $total ), (string) $cart->currency );
+
+            if ( is_wp_error( $payment ) ) {
+                throw new \VuloCart\Cart\Domain\CartItemRejected( esc_html( $payment->get_error_message() ) );
+            }
+
+            // The gateway that took the payment is the one to refund it, and only that payment makes the order paid.
+            $payment_method         = $payment['gateway'];
+            $initial_payment_status = PaymentStatus::PENDING;
+
+            // Made free after it was paid (a coupon added last): keep the payment on the order, so it can be refunded.
+            if ( $is_free && $payment['settled'] ) {
+                $is_free = false;
+                $total   = 0.0;
+            }
+        }
 
         if ( $is_free ) {
             $total                  = 0.0;

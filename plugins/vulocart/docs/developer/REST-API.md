@@ -207,7 +207,7 @@ Payment methods, payment intents, webhooks and order payment actions.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/payment/methods` | Public | Returns every currently-available payment method |
-| POST | `/payment/intent` | Public | Creates a payment intent against a cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment |
+| POST | `/payment/intent` | Public | Creates a payment intent against a cart. A second request whose `payment_data` names a started payment (`payment_intent_id`, `order_id` or `razorpay_order_id`) finishes it for its original amount and needs no address or shipping method; 409 `vulocart_unknown_payment` when it was not started for this cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment |
 | POST | `/payments/webhook/{gateway}` | Public | Dispatches an inbound gateway webhook - public, see class docblock for why |
 | GET | `/payments/stripe/config` | Public | `{ publishable_key }` for Stripe.js; empty unless Stripe is configured |
 | GET | `/payments/paypal/config` | Public | `{ client_id, currency, intent }` for the PayPal SDK; `intent` is `capture` or `authorize` from the capture mode |

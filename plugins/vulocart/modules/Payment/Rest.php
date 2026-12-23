@@ -178,6 +178,21 @@ class Rest extends \WP_REST_Controller {
         $shipping_address = $this->clean_address( $request->get_param( 'shipping_address' ) );
         $shipping_method  = $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null;
 
+        $payment_data = $request->get_param( 'payment_data' );
+        $payment_data = is_array( $payment_data ) ? $payment_data : array();
+
+        // The second request, after 3-D Secure or PayPal's window, names the payment the first one started and carries
+        // nothing to price the cart with: it is finished for the amount it was started with.
+        $started = VuloCart()->payment_service->find_started_intent( $gateway_id, $cart_token, $payment_data );
+
+        if ( is_wp_error( $started ) ) {
+            return $started;
+        }
+
+        if ( $started ) {
+            return $this->intent_response( $gateway_id, $cart_token, (float) $started['amount'], (string) $started['currency'], $customer_email, $payment_data );
+        }
+
         // Also as create_from_cart() does: never charge for a shipping choice the order would then refuse.
         if ( isset( VuloCart()->shipping_service ) && VuloCart()->cart_service->needs_shipping( $cart ) ) {
             $totals  = VuloCart()->cart_service->get_totals( $cart );
@@ -213,16 +228,36 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_nothing_to_pay', esc_html__( 'There is nothing to pay for this order. Place the order without a payment.', 'vulocart' ), array( 'status' => 400 ) );
         }
 
-        $payment_data = $request->get_param( 'payment_data' );
-
-        $result = VuloCart()->payment_service->create_intent(
+        return $this->intent_response(
             $gateway_id,
             $cart_token,
             $amount,
             $cart->currency ? $cart->currency : (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['default_currency'],
+            $customer_email,
+            $payment_data
+        );
+    }
+
+    /**
+     * Asks the gateway to start or finish a payment, and answers the storefront.
+     *
+     * @param string               $gateway_id     Gateway id.
+     * @param string               $cart_token     Cart token.
+     * @param float                $amount         Amount to charge.
+     * @param string               $currency       ISO 4217 code.
+     * @param string|null          $customer_email Customer email.
+     * @param array<string, mixed> $payment_data   What the storefront sent for the gateway.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    private function intent_response( string $gateway_id, string $cart_token, float $amount, string $currency, $customer_email, array $payment_data ) {
+        $result = VuloCart()->payment_service->create_intent(
+            $gateway_id,
+            $cart_token,
+            $amount,
+            $currency,
             array(
                 'customer_email' => $customer_email,
-                'payment_data'   => is_array( $payment_data ) ? $payment_data : array(),
+                'payment_data'   => $payment_data,
             )
         );
 
