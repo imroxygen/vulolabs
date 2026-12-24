@@ -144,9 +144,9 @@ The `vulocart/account` block. Routes are in `modules/Customer/AccountRest.php`.
 
 | Hook | Type | Arguments | Purpose |
 |---|---|---|---|
-| `vulocart_account_tabs` | filter | `[{id, label}]`, `$user` | Add a tab to the account (Subscriptions, Bookings, Licenses...). Free has `orders`, `downloads` and `addresses` |
+| `vulocart_account_tabs` | filter | `[{id, label, icon?}]`, `$user` | Add a tab to the account (Subscriptions, Bookings, Licenses...). Free has `orders`, `downloads` and `addresses`. `icon` is a name from `src/blocks/account/Icon.tsx` (`calendar`, `gift`, `key`, `repeat`...); a tab without one gets a folder |
 | `vulocart_account_tab_{id}` | filter | `$sections`, `$user` | A tab's content, as sections (same shape as an order's), served by `GET /customer/me/account/{id}` |
-| `window.vulocartAccountTabs[id]` | browser | `( { tab, client, customer } ) => ReactNode` | A richer screen for a tab instead of its sections. `client` is axios with the shopper's REST nonce. Set it before or after the account script loads: `( window.vulocartAccountTabs = window.vulocartAccountTabs \|\| {} ).subscriptions = render` |
+| `window.vulocartAccountTabs[id]` | browser | `( { tab, client, customer } ) => ReactNode` | A richer screen for a tab instead of its sections. The page already shows the tab's label as a heading. To match the page use its classes: `vulocart-account-card`, `-list`, `-status is-good\|is-waiting\|is-bad\|is-off`, `-action`, `-primary wp-element-button`, `-empty`, `-error`. `client` is axios with the shopper's REST nonce. Set it before or after the account script loads: `( window.vulocartAccountTabs = window.vulocartAccountTabs \|\| {} ).subscriptions = render` |
 
 ## vulocart-pro hooks
 

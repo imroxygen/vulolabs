@@ -45,12 +45,14 @@ export function AccountPreview( { asGuest }: { asGuest: boolean } ) {
 	return (
 		<AccountBox>
 			<AccountShell customer={ { name: __( 'Sample customer', 'vulocart' ), email: 'customer@example.com' } } tabs={ tabs } active={ tabs[ 0 ].id } hrefOf={ () => '#' } signOutUrl="#">
-				<PanelHead title={ tabs[ 0 ].label } />
-				<ul className="vulocart-account-list">
-					{ orders.map( ( row ) => (
-						<OrderRow key={ row.order_number } order={ row } href="#" />
-					) ) }
-				</ul>
+				<div className="vulocart-account-content">
+					<PanelHead title={ tabs[ 0 ].label } />
+					<ul className="vulocart-account-list">
+						{ orders.map( ( row ) => (
+							<OrderRow key={ row.order_number } order={ row } href="#" />
+						) ) }
+					</ul>
+				</div>
 			</AccountShell>
 		</AccountBox>
 	);

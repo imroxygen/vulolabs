@@ -319,7 +319,7 @@ Customer records, address book and notes.
 | POST | `/customer/me/addresses` | Logged in | Adds a saved address for the logged-in requester |
 | PUT / PATCH | `/customer/me/addresses/{address_id}` | Logged in | Updates one of the logged-in requester's own saved addresses |
 | DELETE | `/customer/me/addresses/{address_id}` | Logged in | Deletes one of the logged-in requester's own saved addresses |
-| GET | `/customer/me/account` | Logged in | The account's tabs (filter `vulocart_account_tabs`) |
+| GET | `/customer/me/account` | Logged in | The customer's name and email, and the account's tabs with their icons (filter `vulocart_account_tabs`) |
 | GET | `/customer/me/account/{tab}` | Logged in | One module tab's content, as sections (filter `vulocart_account_tab_{tab}`) |
 | GET | `/customer/me/orders` | Logged in | The customer's orders, newest first, including guest orders with the account's email |
 | GET | `/customer/me/orders/{order_number}` | Logged in | One of those orders with its sections and, while it is unpaid, `payment` |
