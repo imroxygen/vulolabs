@@ -299,6 +299,20 @@ class DownloadService {
     }
 
     /**
+     * Stops the links of single order lines, for one that was refunded while the rest of the order was not.
+     *
+     * @param int[] $order_item_ids Order line ids.
+     * @return void
+     */
+    public function revoke_lines( array $order_item_ids ): void {
+        global $wpdb;
+
+        foreach ( $order_item_ids as $id ) {
+            $wpdb->update( $this->table(), array( 'revoked' => 1 ), array( 'order_item_id' => (int) $id ), array( '%d' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        }
+    }
+
+    /**
      * One grant by id.
      *
      * @param int $id Grant id.

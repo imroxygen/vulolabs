@@ -89,7 +89,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - `TaxService::calculate_cart()` works out tax by destination (country, state, postcode), tax class, priority (stacked taxes such as CGST + SGST), tax on shipping and tax-inclusive prices. Settings are described in [the user guide](../user/SHIPPING-AND-TAX.md).
 - The result also has `country`, `state`, `items` (`net`, `tax`, `rates` per cart line) and `shipping`. The order keeps them in `meta.tax`, so later changes of the rates do not touch it. A provider that leaves `items` out still works; invoices then estimate the split.
 - Every refund is noted in `meta.refunds` (`amount`, and `at` in UTC).
-- `OrderService::create_manual_order()` takes the same result as `tax` in its details. `charges` adds amounts such as a deposit (`OrderCharges`) to the total.
+- `OrderService::create_manual_order()` takes the same result as `tax` in its details. A line can have a `title` of its own instead of the product's name. `charges` adds amounts such as a deposit (`OrderCharges`) to the total.
 - Where the tax address comes from is `tax_based_on`: the shipping address, billing address or the store address (`store_country`, `store_state` in Settings → General).
 - If no rates exist yet, one flat rate (`default_tax_rate_percent`) applies to everything, so upgrading changes nothing until rates are entered.
 - `Presets` offers ready-made rate sets (EU VAT, UK VAT, India GST and more) that an admin can apply.

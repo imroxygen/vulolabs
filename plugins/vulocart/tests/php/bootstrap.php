@@ -53,6 +53,26 @@ if ( $vulocart_woocommerce ) {
 	);
 }
 
+// Easy Digital Downloads, the same way (test-edd-migration.php), with VULOCART_TESTS_EDD.
+$vulocart_edd = (string) getenv( 'VULOCART_TESTS_EDD' );
+
+if ( '' !== $vulocart_edd && file_exists( $vulocart_edd ) ) {
+	tests_add_filter(
+		'muplugins_loaded',
+		static function () use ( $vulocart_edd ) {
+			require $vulocart_edd;
+		}
+	);
+
+	tests_add_filter(
+		'init',
+		static function () {
+			edd_run_install();
+		},
+		20
+	);
+}
+
 tests_add_filter(
 	'muplugins_loaded',
 	static function () use ( $vulocart_root ) {

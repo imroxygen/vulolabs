@@ -808,8 +808,8 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						<span>{ sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ) }</span>
 						<span>{ money( order.total, order.currency ) }</span>
 						{ ( order.customer_name || order.customer_email ) && <span>{ order.customer_name || order.customer_email }</span> }
-						{ 'woocommerce' === order.migrated_from?.source && order.migrated_from.order_number && (
-							<span>{ sprintf( /* translators: %s: the order's number in WooCommerce. */ __( 'WooCommerce order #%s', 'vulocart' ), order.migrated_from.order_number ) }</span>
+						{ order.migrated_from?.order_number && (
+							<span>{ sprintf( /* translators: 1: the plugin the order was copied from, e.g. WooCommerce, 2: its number there. */ __( '%1$s order #%2$s', 'vulocart' ), MIGRATED_FROM[ order.migrated_from.source ] || order.migrated_from.source, order.migrated_from.order_number ) }</span>
 						) }
 					</div>
 				</div>

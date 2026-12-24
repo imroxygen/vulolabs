@@ -434,6 +434,8 @@ const MODULES_CATALOG: {
 				__( 'Your own questions, answered after checkout', 'vulocart' ),
 				__( 'A private page per order with messages, files and deliveries', 'vulocart' ),
 				__( 'Customers approve the work or ask for changes, up to the number you include', 'vulocart' ),
+				__( 'Take a part of the price at checkout and the rest when the work is ready', 'vulocart' ),
+				__( 'Send a price when somebody asks for one, or ask for more along the way', 'vulocart' ),
 				__( 'See what is due, overdue and waiting for the customer', 'vulocart' ),
 			],
 		},

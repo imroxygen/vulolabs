@@ -50,7 +50,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Bundles** | - | Fixed sets and mix & match boxes, stock taken from the products inside, options, downloads inside a bundle |
 | **Pre-orders** | - | Pre-order products with a release date and limit, released on the date or by hand, emails to customers; production time for products made to order |
 | **Rentals** | - | Rent out equipment or a room by the day or hour: a calendar on the product page, prices for longer rentals and seasons, a refundable deposit, late fees, a store calendar of what is out, due back and late, reminders to customers |
-| **Services** | - | Sell work you do: your questions answered after checkout, messages and files on a private page, delivery, approval and rounds of changes |
+| **Services** | - | Sell work you do: your questions answered after checkout, messages and files on a private page, delivery, approval and rounds of changes, a part of the price first, and prices on request |
 | **Courses** | - | Sell courses: lessons with text, video and files, live sessions, a limit on students, and a page where students learn and see their progress |
 | **Digital Files** | - | Several files in one Digital product, files for certain prices, a download log on every order |
 | **Software Licensing** | - | License keys for plugins and apps, a limit on sites, licenses that end or follow a subscription, updates for WordPress plugins |

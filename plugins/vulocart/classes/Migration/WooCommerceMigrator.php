@@ -91,11 +91,13 @@ class WooCommerceMigrator extends AbstractMigrator {
 	);
 
 	/**
-	 * VuloCart slug of each migrated term, by VuloCart term id, for this request.
+	 * {@inheritDoc}
 	 *
-	 * @var array<int, string>
+	 * @return array<string, array{0: string, 1: string}>
 	 */
-	private array $term_slugs = array();
+	protected function term_steps(): array {
+		return self::TERM_STEPS;
+	}
 
 	/**
 	 * {@inheritDoc}
@@ -180,27 +182,12 @@ class WooCommerceMigrator extends AbstractMigrator {
 			return array();
 		}
 
-		$notices  = array();
-		$currency = function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : '';
+		$charges_tax = function_exists( 'wc_prices_include_tax' ) && function_exists( 'wc_tax_enabled' ) && wc_tax_enabled();
 
-		if ( '' !== $currency && \VuloCart\Currency::code() !== strtoupper( $currency ) ) {
-			$notices[] = sprintf(
-				/* translators: 1: WooCommerce's currency, 2: VuloCart's currency. */
-				__( 'WooCommerce sells in %1$s and VuloCart in %2$s. Products are migrated with their %1$s prices, so set VuloCart\'s currency to %1$s in Settings first.', 'vulocart' ),
-				strtoupper( $currency ),
-				\VuloCart\Currency::code()
-			);
-		}
-
-		$tax_service = VuloCart()->modules->is_active( 'taxes' ) ? VuloCart()->tax_service : null;
-
-		if ( function_exists( 'wc_prices_include_tax' ) && function_exists( 'wc_tax_enabled' ) && wc_tax_enabled() && $tax_service && wc_prices_include_tax() !== $tax_service->prices_include_tax() ) {
-			$notices[] = wc_prices_include_tax()
-				? __( 'WooCommerce prices include tax, but VuloCart adds tax on top of prices. Turn on "Prices include tax" in VuloCart\'s tax settings first, or tax will be charged twice.', 'vulocart' )
-				: __( 'WooCommerce adds tax on top of prices, but VuloCart prices include tax. Turn off "Prices include tax" in VuloCart\'s tax settings first.', 'vulocart' );
-		}
-
-		return $notices;
+		return $this->price_notices(
+			function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : '',
+			$charges_tax ? wc_prices_include_tax() : null
+		);
 	}
 
 	/**
@@ -431,95 +418,6 @@ class WooCommerceMigrator extends AbstractMigrator {
 
 	/*
 	|--------------------------------------------------------------------------
-	| Terms
-	|--------------------------------------------------------------------------
-	*/
-
-	/**
-	 * Copies one category, tag or brand; a category's parent is copied first. A VuloCart term with the same slug is
-	 * reused, so a store that already set up its categories does not get them twice.
-	 *
-	 * @param string $step      'categories', 'tags' or 'brands'.
-	 * @param int    $source_id WooCommerce term id.
-	 * @return int VuloCart term id.
-	 * @throws \RuntimeException When the term cannot be read.
-	 */
-	private function migrate_term( string $step, int $source_id ): int {
-		list( $wc_taxonomy, $taxonomy ) = self::TERM_STEPS[ $step ];
-
-		$term = get_term( $source_id, $wc_taxonomy );
-
-		if ( ! $term instanceof \WP_Term ) {
-			/* translators: %d: WooCommerce term id. */
-			throw new \RuntimeException( sprintf( esc_html__( 'WooCommerce term #%d could not be read.', 'vulocart' ), (int) $source_id ) );
-		}
-
-		foreach ( VuloCart()->term_service->list_terms( $taxonomy ) as $existing ) {
-			if ( $existing->slug === $term->slug ) {
-				return (int) $existing->id;
-			}
-		}
-
-		$parent_id = null;
-
-		if ( $term->parent && 'categories' === $step ) {
-			$parent_id = self::map_get( $this->get_id(), $step, $term->parent );
-
-			if ( null === $parent_id ) {
-				$parent_id = $this->migrate_term( $step, (int) $term->parent );
-				self::map_record( $this->get_id(), $step, (int) $term->parent, $parent_id );
-			}
-		}
-
-		$data = array(
-			'taxonomy' => $taxonomy,
-			'name'     => wp_specialchars_decode( $term->name, ENT_QUOTES ),
-			'slug'     => $term->slug,
-		);
-
-		if ( $parent_id ) {
-			$data['parent_id'] = $parent_id;
-		}
-
-		if ( '' !== trim( (string) $term->description ) ) {
-			$data['description'] = self::text( (string) $term->description );
-		}
-
-		return (int) VuloCart()->term_service->create_term( $data )->id;
-	}
-
-	/**
-	 * VuloCart slugs of the WooCommerce terms given, for those already migrated.
-	 *
-	 * @param string $step 'categories', 'tags' or 'brands'.
-	 * @param int[]  $ids  WooCommerce term ids.
-	 * @return string[]
-	 */
-	private function term_slugs( string $step, array $ids ): array {
-		$slugs = array();
-
-		foreach ( $ids as $id ) {
-			$target = self::map_get( $this->get_id(), $step, (int) $id );
-
-			if ( ! $target ) {
-				continue;
-			}
-
-			if ( ! isset( $this->term_slugs[ $target ] ) ) {
-				$term                        = VuloCart()->term_service->get_term( $target );
-				$this->term_slugs[ $target ] = $term ? (string) $term->slug : '';
-			}
-
-			if ( '' !== $this->term_slugs[ $target ] ) {
-				$slugs[] = $this->term_slugs[ $target ];
-			}
-		}
-
-		return array_values( array_unique( $slugs ) );
-	}
-
-	/*
-	|--------------------------------------------------------------------------
 	| Products
 	|--------------------------------------------------------------------------
 	*/
@@ -542,7 +440,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 			throw new \RuntimeException( sprintf( esc_html__( 'WooCommerce product #%d could not be read.', 'vulocart' ), (int) $source_id ) );
 		}
 
-		$label = self::label( __( 'Product', 'vulocart' ), $product->get_name(), $source_id );
+		$label = $this->label( __( 'Product', 'vulocart' ), $product->get_name(), $source_id );
 		$type  = $product->get_type();
 
 		if ( ! in_array( $type, array( 'simple', 'variable' ), true ) ) {
@@ -1063,19 +961,6 @@ class WooCommerceMigrator extends AbstractMigrator {
 		$this->rest( 'PUT', '/products/' . $product_id . '/variant-setup', array( 'variants_config' => $config ) );
 	}
 
-	/**
-	 * Whether a VuloCart product or variant already uses a SKU.
-	 *
-	 * @param string $sku SKU.
-	 * @return bool
-	 */
-	private function sku_taken( string $sku ): bool {
-		global $wpdb;
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE sku = %s', $wpdb->prefix . \VuloCart\Utill::TABLES['product'], $sku ) );
-	}
-
 	/*
 	|--------------------------------------------------------------------------
 	| Coupons
@@ -1093,7 +978,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 	private function migrate_coupon( int $source_id, array &$warnings ): int {
 		$coupon     = new \WC_Coupon( $source_id );
 		$code       = (string) $coupon->get_code( 'edit' );
-		$label      = self::label( __( 'Coupon', 'vulocart' ), strtoupper( $code ), $source_id );
+		$label      = $this->label( __( 'Coupon', 'vulocart' ), strtoupper( $code ), $source_id );
 		$repository = new \VuloCart\Coupons\CouponRepository();
 		$existing   = $repository->find_by_code( $code );
 
@@ -1259,8 +1144,6 @@ class WooCommerceMigrator extends AbstractMigrator {
 	 * @throws \RuntimeException When the order cannot be read.
 	 */
 	private function migrate_order( int $source_id, array &$warnings ): int {
-		global $wpdb;
-
 		$wc_order = wc_get_order( $source_id );
 
 		if ( ! $wc_order instanceof \WC_Order ) {
@@ -1268,7 +1151,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 			throw new \RuntimeException( sprintf( esc_html__( 'WooCommerce order #%d could not be read.', 'vulocart' ), (int) $source_id ) );
 		}
 
-		$label  = self::label( __( 'Order', 'vulocart' ), '#' . $wc_order->get_order_number(), $source_id );
+		$label  = $this->label( __( 'Order', 'vulocart' ), '#' . $wc_order->get_order_number(), $source_id );
 		$status = $wc_order->get_status();
 
 		if ( isset( self::ORDER_STATUSES[ $status ] ) ) {
@@ -1306,13 +1189,25 @@ class WooCommerceMigrator extends AbstractMigrator {
 				$meta['variant_sku'] = (string) $line->get_product()->get_sku();
 			}
 
-			$items[]   = array( (int) $target, wp_specialchars_decode( $line->get_name(), ENT_QUOTES ), $quantity, $amount / $quantity, $meta );
+			$items[]   = array(
+				'product_id' => (int) $target,
+				'title'      => wp_specialchars_decode( $line->get_name(), ENT_QUOTES ),
+				'quantity'   => $quantity,
+				'unit_price' => $amount / $quantity,
+				'meta'       => $meta,
+			);
 			$subtotal += $amount;
 		}
 
 		foreach ( $wc_order->get_items( 'fee' ) as $fee ) {
 			$amount    = (float) $fee->get_total();
-			$items[]   = array( 0, wp_specialchars_decode( $fee->get_name(), ENT_QUOTES ), 1, $amount, array( 'fee' => true ) );
+			$items[]   = array(
+				'product_id' => 0,
+				'title'      => wp_specialchars_decode( $fee->get_name(), ENT_QUOTES ),
+				'quantity'   => 1,
+				'unit_price' => $amount,
+				'meta'       => array( 'fee' => true ),
+			);
 			$subtotal += $amount;
 		}
 
@@ -1325,16 +1220,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 			);
 		}
 
-		$email = (string) $wc_order->get_billing_email();
-		$name  = trim( $wc_order->get_billing_first_name() . ' ' . $wc_order->get_billing_last_name() );
-		$phone = (string) $wc_order->get_billing_phone();
-		$total = (float) $wc_order->get_total();
-		$paid  = in_array( $payment_status, array( 'paid', 'refunded' ), true );
-		$meta  = array(
-			'migrated_from'            => 'woocommerce',
-			'woocommerce_order_id'     => $source_id,
-			'woocommerce_order_number' => (string) $wc_order->get_order_number(),
-		);
+		$meta = array();
 
 		if ( $coupons ) {
 			$meta['coupons'] = $coupons;
@@ -1344,84 +1230,39 @@ class WooCommerceMigrator extends AbstractMigrator {
 			$meta['customer_note'] = sanitize_textarea_field( (string) $wc_order->get_customer_note() );
 		}
 
-		$method  = (string) $wc_order->get_payment_method();
-		$billing = self::address( $wc_order, 'billing' );
-
-		$order = new \VuloCart\Order\Domain\Order(
-			null,
-			null,
-			wp_generate_uuid4(),
-			'woocommerce-' . $source_id,
-			$email,
-			'' !== $name ? $name : null,
-			$payment_status,
-			$fulfillment_status,
-			$currency,
-			\VuloCart\Currency::round( $subtotal, $currency ),
-			$total,
-			null,
-			array(),
-			$meta,
-			null,
-			null,
-			'' !== $phone ? $phone : null,
-			$wc_order->get_customer_id() ? (int) $wc_order->get_customer_id() : null,
-			$billing,
-			$wc_order->has_shipping_address() ? self::address( $wc_order, 'shipping' ) : null,
-			'' !== $wc_order->get_shipping_method() ? (string) $wc_order->get_shipping_method() : null,
-			(float) $wc_order->get_shipping_total(),
-			(float) $wc_order->get_total_tax(),
-			'' !== $method ? ( self::PAYMENT_METHODS[ $method ] ?? sanitize_key( $method ) ) : null,
-			'' !== (string) $wc_order->get_transaction_id() ? (string) $wc_order->get_transaction_id() : null,
-			$paid ? $total : null,
-			$paid ? $total : null
-		);
-
-		$repository = VuloCart()->service_container->make( \VuloCart\Order\Domain\OrderRepositoryInterface::class );
-		$order      = $repository->insert( $order );
-
-		foreach ( $items as $item ) {
-			list( $product_id, $title, $quantity, $unit_price, $item_meta ) = $item;
-
-			$repository->insert_item( new \VuloCart\Order\Domain\OrderItem( null, $order->id, $product_id, $title, $quantity, $unit_price, $currency, $item_meta ) );
-		}
-
-		// insert() leaves out the date and the refunds; set them as WooCommerce has them.
+		$method   = (string) $wc_order->get_payment_method();
 		$created  = $wc_order->get_date_created();
 		$modified = $wc_order->get_date_modified();
-		$changes  = array( 'refunded_amount' => (float) $wc_order->get_total_refunded() > 0 ? (float) $wc_order->get_total_refunded() : null );
 
-		if ( $created ) {
-			$changes['created_at'] = gmdate( 'Y-m-d H:i:s', $created->getTimestamp() );
-			$changes['updated_at'] = gmdate( 'Y-m-d H:i:s', $modified ? $modified->getTimestamp() : $created->getTimestamp() );
-		}
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->update( $wpdb->prefix . 'vulocart_orders', $changes, array( 'id' => (int) $order->id ) );
-
-		$order = $repository->find( (int) $order->id );
-
-		if ( '' !== $email && VuloCart()->modules->is_active( 'customer' ) ) {
-			VuloCart()->customer_service->record_order( $order );
-		}
-
-		if ( $paid && VuloCart()->modules->is_active( 'downloads' ) ) {
-			VuloCart()->download_service->grant_order( $order );
-		}
-
-		if ( '' === $email ) {
-			/* translators: %s: order. */
-			$warnings[] = sprintf( __( '%s has no email address, so it is not linked to a customer.', 'vulocart' ), $label );
-		}
-
-		foreach ( $items as $item ) {
-			if ( ! $item[0] && empty( $item[4]['fee'] ) ) {
-				/* translators: 1: order, 2: line title. */
-				$warnings[] = sprintf( __( '%1$s: "%2$s" is not a VuloCart product (it was deleted or left out), so the line keeps only its title and price.', 'vulocart' ), $label, $item[1] );
-			}
-		}
-
-		return (int) $order->id;
+		return (int) $this->write_order(
+			array(
+				'label'              => $label,
+				'source_id'          => $source_id,
+				'number'             => $wc_order->get_order_number(),
+				'email'              => (string) $wc_order->get_billing_email(),
+				'name'               => trim( $wc_order->get_billing_first_name() . ' ' . $wc_order->get_billing_last_name() ),
+				'phone'              => (string) $wc_order->get_billing_phone(),
+				'user_id'            => (int) $wc_order->get_customer_id(),
+				'payment_status'     => $payment_status,
+				'fulfillment_status' => $fulfillment_status,
+				'currency'           => $currency,
+				'subtotal'           => $subtotal,
+				'shipping_method'    => (string) $wc_order->get_shipping_method(),
+				'shipping_cost'      => (float) $wc_order->get_shipping_total(),
+				'tax'                => (float) $wc_order->get_total_tax(),
+				'total'              => (float) $wc_order->get_total(),
+				'refunded'           => (float) $wc_order->get_total_refunded(),
+				'payment_method'     => self::PAYMENT_METHODS[ $method ] ?? sanitize_key( $method ),
+				'transaction_id'     => (string) $wc_order->get_transaction_id(),
+				'billing'            => self::address( $wc_order, 'billing' ),
+				'shipping'           => $wc_order->has_shipping_address() ? self::address( $wc_order, 'shipping' ) : null,
+				'meta'               => $meta,
+				'created'            => $created ? gmdate( 'Y-m-d H:i:s', $created->getTimestamp() ) : '',
+				'modified'           => $modified ? gmdate( 'Y-m-d H:i:s', $modified->getTimestamp() ) : '',
+			),
+			$items,
+			$warnings
+		)->id;
 	}
 
 	/*
@@ -1429,61 +1270,6 @@ class WooCommerceMigrator extends AbstractMigrator {
 	| Helpers
 	|--------------------------------------------------------------------------
 	*/
-
-	/**
-	 * Calls one of VuloCart's own REST routes as the current user.
-	 *
-	 * @param string               $method HTTP method.
-	 * @param string               $route  Route after the namespace, e.g. '/products'.
-	 * @param array<string, mixed> $body   Body parameters.
-	 * @return array<string, mixed> Response data.
-	 * @throws \RuntimeException With the route's error message when it refuses.
-	 */
-	private function rest( string $method, string $route, array $body = array() ): array {
-		$request = new \WP_REST_Request( $method, '/' . VuloCart()->rest_namespace . $route );
-
-		if ( $body ) {
-			$request->set_body_params( $body );
-		}
-
-		$response = rest_do_request( $request );
-
-		if ( $response->is_error() ) {
-			throw new \RuntimeException( esc_html( wp_specialchars_decode( $response->as_error()->get_error_message(), ENT_QUOTES ) ) );
-		}
-
-		$data = $response->get_data();
-
-		return is_array( $data ) ? $data : array();
-	}
-
-	/**
-	 * "Product “Hoodie” (WooCommerce #12)": how a warning names a record.
-	 *
-	 * @param string     $kind Translated record kind, e.g. "Product".
-	 * @param string     $name Its name.
-	 * @param int|string $id   WooCommerce id.
-	 * @return string
-	 */
-	private static function label( string $kind, string $name, $id ): string {
-		/* translators: 1: record kind, e.g. "Product", 2: its name, 3: its WooCommerce id. */
-		return sprintf( __( '%1$s "%2$s" (WooCommerce #%3$s)', 'vulocart' ), $kind, wp_specialchars_decode( $name, ENT_QUOTES ), $id );
-	}
-
-	/**
-	 * A media library image as VuloCart stores it.
-	 *
-	 * @param int $attachment_id Attachment id.
-	 * @return array{id: int, url: string}|null
-	 */
-	private static function media( int $attachment_id ): ?array {
-		$url = $attachment_id ? wp_get_attachment_url( $attachment_id ) : false;
-
-		return $url ? array(
-			'id'  => $attachment_id,
-			'url' => $url,
-		) : null;
-	}
 
 	/**
 	 * A WooCommerce customer's or order's billing or shipping address in VuloCart's shape.
@@ -1516,41 +1302,5 @@ class WooCommerceMigrator extends AbstractMigrator {
 		}
 
 		return $address;
-	}
-
-	/**
-	 * Whether two addresses are the same place for the same person.
-	 *
-	 * @param array<string, string> $first  Address.
-	 * @param array<string, string> $second Address.
-	 * @return bool
-	 */
-	private static function same_address( array $first, array $second ): bool {
-		foreach ( array( 'full_name', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country' ) as $field ) {
-			if ( strtolower( $first[ $field ] ) !== strtolower( $second[ $field ] ) ) {
-				return false;
-			}
-		}
-
-		return true;
-	}
-
-	/**
-	 * WooCommerce's HTML descriptions as the plain text VuloCart keeps, with paragraphs, line breaks and list items
-	 * kept as lines. Shortcodes are removed.
-	 *
-	 * @param string $html HTML.
-	 * @return string
-	 */
-	private static function text( string $html ): string {
-		$html = strip_shortcodes( $html );
-		$html = preg_replace( '#<br\s*/?>#i', "\n", $html );
-		$html = preg_replace( '#<li[^>]*>#i', '- ', $html );
-		$html = preg_replace( '#</(p|div|li|h[1-6]|ul|ol|blockquote)>#i', "\n\n", $html );
-		$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
-		$text = preg_replace( "/[ \t]+\n/", "\n", $text );
-		$text = preg_replace( "/\n{3,}/", "\n\n", $text );
-
-		return trim( (string) $text );
 	}
 }

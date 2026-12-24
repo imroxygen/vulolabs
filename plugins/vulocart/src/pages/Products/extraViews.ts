@@ -112,6 +112,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'services',
 		pro: true,
 	},
+	'service-quotes': {
+		title: __( 'Price requests', 'vulocart' ),
+		description: __( 'What people asked a price for, and what you answered.', 'vulocart' ),
+		icon: 'feature',
+		module: 'services',
+		pro: true,
+	},
 	'pre-orders': {
 		title: __( 'Pre-orders', 'vulocart' ),
 		description: __( 'Units sold before release, and releasing them when they arrive.', 'vulocart' ),

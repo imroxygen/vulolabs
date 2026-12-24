@@ -208,9 +208,11 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'session', label: __( 'Session', 'vulocart' ), hint: __( 'Time with you: consulting, coaching, repair.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'brief_questions', label: __( 'Questions for the customer', 'vulocart' ), kind: 'lines', hint: __( 'One per line, asked after they pay. Leave blank to ask what they need in one open question.', 'vulocart' ) },
+			{ key: 'brief_questions', label: __( 'Questions for the customer', 'vulocart' ), kind: 'lines', hint: __( 'Asked after they pay, or with their request when the price is on request. Leave blank to ask what they need in one open question.', 'vulocart' ) },
 			{ key: 'delivery_days', label: __( 'Delivered within (days)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Counted from the day you get their answers. Leave blank for no date.', 'vulocart' ) },
 			{ key: 'revisions', label: __( 'Revisions included', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Leave blank for no limit; 0 for none.', 'vulocart' ) },
+			{ key: 'approval_days', label: __( 'Approved without an answer after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Delivered work counts as approved when the customer says nothing for this long. They are told so, and reminded the day before. Leave blank to always wait for them.', 'vulocart' ) },
+			{ key: 'deposit_percent', label: __( 'Paid at checkout (%)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'For example 30: the customer pays 30% now and the rest before they can open the finished work. Leave blank to be paid in full at checkout. Only for one-time prices.', 'vulocart' ) },
 			{ key: 'duration_minutes', label: __( 'Session length (minutes)', 'vulocart' ), kind: 'number', subtypes: [ 'session' ] },
 			{
 				key: 'location_type',
@@ -222,7 +224,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 					{ label: __( 'Either', 'vulocart' ), value: 'either' },
 				],
 			},
-			{ key: 'service_extras', label: __( 'Paid extras', 'vulocart' ), kind: 'lines', hint: __( 'Shoppers can add these on the product page, each for its own price.', 'vulocart' ) },
+			{ key: 'service_extras', label: __( 'Paid extras', 'vulocart' ), kind: 'lines', hint: __( 'Shoppers can add these on the product page, and later while you work on it, each for its own price.', 'vulocart' ) },
+			{ key: 'price_on_request', label: __( 'Price on request', 'vulocart' ), kind: 'checkbox', hint: __( 'Shoppers cannot buy it right away: they tell you what they need, you send a price, and they pay once they accept it. The price above is not shown.', 'vulocart' ) },
 		],
 	},
 	{

@@ -1122,7 +1122,9 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			problems.title = { message: __( 'Give this product a name.', 'vulocart' ), target: 'vulocart-product-title' };
 		}
 
-		if ( ! variantMode && 'published' === formData.status && '' === String( formData.price ).trim() ) {
+		const onRequest = 'service' === formData.type && !! formData.typeDetails.price_on_request;
+
+		if ( ! variantMode && ! onRequest && 'published' === formData.status && '' === String( formData.price ).trim() ) {
 			problems.price = {
 				message: __( 'Add a price before publishing - enter 0 if it is free.', 'vulocart' ),
 				target: 'vulocart-pricing-card',
