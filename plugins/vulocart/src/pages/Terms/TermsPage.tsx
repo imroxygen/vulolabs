@@ -408,6 +408,33 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 									__( 'No %s yet', 'vulocart' ),
 									headerTitle.toLowerCase()
 								) }
+								noun={ headerTitle.toLowerCase() }
+								emptyState={
+									terms.length
+										? undefined
+										: {
+												icon: 'category',
+												title: sprintf(
+													/* translators: %s: plural title, e.g. Categories. */
+													__( 'No %s yet', 'vulocart' ),
+													headerTitle.toLowerCase()
+												),
+												description: sprintf(
+													/* translators: %s: item label, e.g. category. */
+													__( 'Add the first %s with the form. It is then ready to pick on any product.', 'vulocart' ),
+													itemLabel.toLowerCase()
+												),
+												actions: [
+													{
+														/* translators: %s: item label, e.g. category. */
+														label: sprintf( __( 'Add a %s', 'vulocart' ), itemLabel.toLowerCase() ),
+														icon: 'plus',
+														primary: true,
+														onClick: () => document.getElementById( 'vulocart-term-name' )?.focus(),
+													},
+												],
+										  }
+								}
 							/>
 						</CardComponent>
 					</div>

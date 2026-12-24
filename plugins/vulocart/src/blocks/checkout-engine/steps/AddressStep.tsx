@@ -6,6 +6,7 @@ import type { CheckoutStepContext } from '../registry';
 import { getCountries, getStates } from '../../shared/geo';
 import { SelectField, TextField } from '../Field';
 import { hasCheckoutField } from '../options';
+import { cartNeedsShipping } from '../../shared/cart';
 
 export interface AddressFields {
 	full_name: string;
@@ -31,47 +32,72 @@ export const EMPTY_ADDRESS: AddressFields = {
 
 const REQUIRED_ADDRESS_FIELDS: ( keyof AddressFields )[] = [ 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ];
 
+// Nothing to ship (downloads, online access): only the country is needed, for tax (AddressService::BILLING_ONLY_REQUIRED_FIELDS).
+const BILLING_ONLY_REQUIRED_FIELDS: ( keyof AddressFields )[] = [ 'country' ];
+
+/** The country select both address layouts start with. */
+function countryField( value: AddressFields, onChange: ( next: AddressFields ) => void ) {
+	return (
+		<SelectField
+			label={ __( 'Country / region', 'vulocart' ) }
+			autoComplete="country"
+			value={ value.country }
+			// Changing country invalidates the region, so clear it.
+			onChange={ ( country ) => onChange( { ...value, country, state: '' } ) }
+		>
+			<option value="">{ __( 'Select a country…', 'vulocart' ) }</option>
+			{ getCountries().map( ( country ) => (
+				<option key={ country.value } value={ country.value }>
+					{ country.label }
+				</option>
+			) ) }
+		</SelectField>
+	);
+}
+
 /**
  * Renders the shared address form fields (country, state, city, postal code and so on) for either the billing or the
- * shipping address.
+ * shipping address. `billingOnly` (nothing in the cart is shipped) asks only for what tax needs: country, region and
+ * postcode.
  */
-export function renderAddressFields( value: AddressFields, onChange: ( next: AddressFields ) => void ) {
+export function renderAddressFields( value: AddressFields, onChange: ( next: AddressFields ) => void, billingOnly = false ) {
 	const states = getStates( value.country );
+	const regionField = states ? (
+		<SelectField label={ __( 'State / region', 'vulocart' ) } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) }>
+			<option value="" />
+			{ states.map( ( state ) => (
+				<option key={ state.value } value={ state.value }>
+					{ state.label }
+				</option>
+			) ) }
+		</SelectField>
+	) : (
+		<TextField label={ __( 'State / region', 'vulocart' ) } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) } />
+	);
+	const postcodeField = <TextField label={ __( 'Postcode', 'vulocart' ) } autoComplete="postal-code" value={ value.postcode } onChange={ ( postcode ) => onChange( { ...value, postcode } ) } />;
+
+	if ( billingOnly ) {
+		return (
+			<div className="vulocart-checkout-field-group">
+				{ countryField( value, onChange ) }
+				<div className="vulocart-checkout-field-row">
+					{ regionField }
+					{ postcodeField }
+				</div>
+			</div>
+		);
+	}
 
 	return (
 		<div className="vulocart-checkout-field-group">
-			<SelectField
-				label={ __( 'Country / region', 'vulocart' ) }
-				autoComplete="country"
-				value={ value.country }
-				// Changing country invalidates the region, so clear it.
-				onChange={ ( country ) => onChange( { ...value, country, state: '' } ) }
-			>
-				<option value="">{ __( 'Select a country…', 'vulocart' ) }</option>
-				{ getCountries().map( ( country ) => (
-					<option key={ country.value } value={ country.value }>
-						{ country.label }
-					</option>
-				) ) }
-			</SelectField>
+			{ countryField( value, onChange ) }
 			<TextField label={ __( 'Full name', 'vulocart' ) } autoComplete="name" value={ value.full_name } onChange={ ( full_name ) => onChange( { ...value, full_name } ) } />
 			<TextField label={ __( 'Address', 'vulocart' ) } autoComplete="address-line1" value={ value.address_1 } onChange={ ( address_1 ) => onChange( { ...value, address_1 } ) } />
 			{ hasCheckoutField( 'address_2' ) && <TextField label={ __( 'Apartment, suite, etc. (optional)', 'vulocart' ) } autoComplete="address-line2" value={ value.address_2 } onChange={ ( address_2 ) => onChange( { ...value, address_2 } ) } /> }
 			<div className="vulocart-checkout-field-row is-thirds">
 				<TextField label={ __( 'City', 'vulocart' ) } autoComplete="address-level2" value={ value.city } onChange={ ( city ) => onChange( { ...value, city } ) } />
-				{ states ? (
-					<SelectField label={ __( 'State / region', 'vulocart' ) } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) }>
-						<option value="" />
-						{ states.map( ( state ) => (
-							<option key={ state.value } value={ state.value }>
-								{ state.label }
-							</option>
-						) ) }
-					</SelectField>
-				) : (
-					<TextField label={ __( 'State / region', 'vulocart' ) } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) } />
-				) }
-				<TextField label={ __( 'Postcode', 'vulocart' ) } autoComplete="postal-code" value={ value.postcode } onChange={ ( postcode ) => onChange( { ...value, postcode } ) } />
+				{ regionField }
+				{ postcodeField }
 			</div>
 		</div>
 	);
@@ -97,18 +123,20 @@ type Props = CheckoutStepContext;
  * continuing.
  */
 function AddressStepView( props: Props ) {
-	const { data, update, mode, goNext, goBack, isFirstStep } = props;
+	const { data, update, mode, goNext, goBack, isFirstStep, cart } = props;
+	// Nothing in the cart is shipped: only the billing address is asked for.
+	const ships = cartNeedsShipping( cart );
 	const [ error, setError ] = useState< string | null >( null );
 
 	const billing = ( data.billingAddress as AddressFields ) || EMPTY_ADDRESS;
-	const shippingSameAsBilling = false !== data.shippingSameAsBilling;
+	const shippingSameAsBilling = ! ships || false !== data.shippingSameAsBilling;
 	const shipping = ( data.shippingAddress as AddressFields ) || EMPTY_ADDRESS;
 	const termsAccepted = Boolean( data.termsAccepted );
 
 	const continueToNext = () => {
-		for ( const field of REQUIRED_ADDRESS_FIELDS ) {
+		for ( const field of ships ? REQUIRED_ADDRESS_FIELDS : BILLING_ONLY_REQUIRED_FIELDS ) {
 			if ( ! billing[ field ] ) {
-				setError( __( 'Please complete your billing address.', 'vulocart' ) );
+				setError( ships ? __( 'Please complete your billing address.', 'vulocart' ) : __( 'Please choose your country.', 'vulocart' ) );
 				return;
 			}
 		}
@@ -133,23 +161,25 @@ function AddressStepView( props: Props ) {
 
 	return (
 		<div className="vulocart-checkout-step vulocart-checkout-step-address">
-			<h4>{ __( 'Billing address', 'vulocart' ) }</h4>
+			<h4>{ ships ? __( 'Billing address', 'vulocart' ) : __( 'Billing details', 'vulocart' ) }</h4>
 			{ /* Address Autocomplete (vulocart-pro) injects a lookup field here - registerCheckoutStepExtension()'s own docblock in registry.ts. */ }
 			{ getCheckoutStepExtensions( 'address' ).map( ( extension, index ) => (
 				<div key={ index } className="vulocart-checkout-step-extension">
 					{ extension( props ) }
 				</div>
 			) ) }
-			{ renderAddressFields( billing, ( next ) => update( { billingAddress: next } ) ) }
+			{ renderAddressFields( billing, ( next ) => update( { billingAddress: next } ), ! ships ) }
 
-			<label className="vulocart-checkout-checkbox-row">
-				<input
-					type="checkbox"
-					checked={ shippingSameAsBilling }
-					onChange={ ( event ) => update( { shippingSameAsBilling: event.target.checked } ) }
-				/>
-				{ __( 'Shipping address is the same as billing', 'vulocart' ) }
-			</label>
+			{ ships && (
+				<label className="vulocart-checkout-checkbox-row">
+					<input
+						type="checkbox"
+						checked={ shippingSameAsBilling }
+						onChange={ ( event ) => update( { shippingSameAsBilling: event.target.checked } ) }
+					/>
+					{ __( 'Shipping address is the same as billing', 'vulocart' ) }
+				</label>
+			) }
 
 			{ ! shippingSameAsBilling && (
 				<>

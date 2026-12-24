@@ -285,13 +285,38 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
+     * Refuses an address without the fields the checkout requires (AddressService::REQUIRED_FIELDS): all of them
+     * for a new address, and none cleared on an edit.
+     *
+     * @param array<string, mixed> $data     Sanitized fields.
+     * @param bool                 $creating Whether the address is new.
+     * @return \WP_Error|null
+     */
+    private function missing_address_fields( array $data, bool $creating ): ?\WP_Error {
+        foreach ( array( 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ) as $field ) {
+            if ( ( $creating || array_key_exists( $field, $data ) ) && '' === trim( (string) ( $data[ $field ] ?? '' ) ) ) {
+                return new \WP_Error( 'vulocart_invalid_address', esc_html__( 'Fill in the name, address, city, region, postcode and country.', 'vulocart' ), array( 'status' => 400 ) );
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Adds a saved address for the logged-in requester.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response
      */
     public function add_my_address( $request ) {
-        $address = VuloCart()->customer_service->add_address( $this->resolve_my_customer()->id, $this->sanitize_address_params( $request ) );
+        $data    = $this->sanitize_address_params( $request );
+        $missing = $this->missing_address_fields( $data, true );
+
+        if ( $missing ) {
+            return $missing;
+        }
+
+        $address = VuloCart()->customer_service->add_address( $this->resolve_my_customer()->id, $data );
 
         $response = rest_ensure_response( $address );
         $response->set_status( 201 );
@@ -306,10 +331,17 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function update_my_address( $request ) {
+        $data    = $this->sanitize_address_params( $request );
+        $missing = $this->missing_address_fields( $data, false );
+
+        if ( $missing ) {
+            return $missing;
+        }
+
         $address = VuloCart()->customer_service->update_address(
             absint( $request->get_param( 'address_id' ) ),
             $this->resolve_my_customer()->id,
-            $this->sanitize_address_params( $request )
+            $data
         );
 
         if ( ! $address ) {

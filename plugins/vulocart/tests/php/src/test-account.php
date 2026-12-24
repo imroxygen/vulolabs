@@ -1,0 +1,154 @@
+<?php
+/**
+ * The customer account: saved addresses, personal data export and erasure, and the cached page links.
+ *
+ * @package VuloCart
+ */
+
+namespace VuloCart\Tests;
+
+/**
+ * Customer module routes, Privacy and the block page cache.
+ */
+class Test_Account extends TestCase {
+
+	/**
+	 * A full address for the account routes.
+	 *
+	 * @param array<string, string> $patch Changes.
+	 * @return array<string, string>
+	 */
+	private function saved( array $patch = array() ): array {
+		return $patch + $this->address() + array( 'label' => 'Home' );
+	}
+
+	/**
+	 * Signs in as a new customer.
+	 *
+	 * @return int User id.
+	 */
+	private function as_customer(): int {
+		$id = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		wp_set_current_user( $id );
+
+		return $id;
+	}
+
+	/**
+	 * A customer adds, edits, defaults and deletes their own addresses.
+	 */
+	public function test_customer_manages_addresses() {
+		list( $status ) = $this->rest( 'GET', '/customer/me/addresses' );
+		$this->assertSame( 401, $status );
+
+		$this->as_customer();
+
+		list( $status, $home ) = $this->rest( 'POST', '/customer/me/addresses', $this->saved( array( 'is_default_shipping' => true ) ) );
+		$this->assertSame( 201, $status, wp_json_encode( $home ) );
+
+		list( , $work ) = $this->rest(
+			'POST',
+			'/customer/me/addresses',
+			$this->saved(
+				array(
+					'label'               => 'Work',
+					'is_default_shipping' => true,
+				)
+			)
+		);
+
+		list( , $list ) = $this->rest( 'GET', '/customer/me/addresses' );
+		$defaults       = array_column( $list, 'is_default_shipping', 'label' );
+		$this->assertSame( 1, (int) $defaults['Work'] );
+		$this->assertSame( 0, (int) $defaults['Home'], 'Only one default shipping address.' );
+
+		list( $status, $edited ) = $this->rest( 'PATCH', '/customer/me/addresses/' . $home['id'], array( 'city' => 'Shelbyville' ) );
+		$this->assertSame( 200, $status );
+		$this->assertSame( 'Shelbyville', $edited['city'] );
+
+		list( $status ) = $this->rest( 'DELETE', '/customer/me/addresses/' . $work['id'] );
+		$this->assertSame( 200, $status );
+		list( , $list ) = $this->rest( 'GET', '/customer/me/addresses' );
+		$this->assertSame( array( 'Home' ), array_column( $list, 'label' ) );
+	}
+
+	/**
+	 * An address missing a required field, or an edit clearing one, is refused.
+	 */
+	public function test_incomplete_addresses_refused() {
+		$this->as_customer();
+
+		list( $status, $data ) = $this->rest( 'POST', '/customer/me/addresses', $this->saved( array( 'city' => '' ) ) );
+		$this->assertSame( 400, $status );
+		$this->assertSame( 'vulocart_invalid_address', $data['code'] );
+
+		list( , $home ) = $this->rest( 'POST', '/customer/me/addresses', $this->saved() );
+		list( $status ) = $this->rest( 'PATCH', '/customer/me/addresses/' . $home['id'], array( 'postcode' => ' ' ) );
+		$this->assertSame( 400, $status );
+	}
+
+	/**
+	 * Nobody can edit or delete someone else's address.
+	 */
+	public function test_other_customers_addresses_untouchable() {
+		$owner          = $this->as_customer();
+		list( , $mine ) = $this->rest( 'POST', '/customer/me/addresses', $this->saved() );
+
+		$this->as_customer();
+		list( $status ) = $this->rest( 'PATCH', '/customer/me/addresses/' . $mine['id'], array( 'city' => 'Hacked' ) );
+		$this->assertSame( 404, $status );
+
+		$this->rest( 'DELETE', '/customer/me/addresses/' . $mine['id'] );
+
+		wp_set_current_user( $owner );
+		list( , $list ) = $this->rest( 'GET', '/customer/me/addresses' );
+		$this->assertSame( array( (int) $mine['id'] ), array_map( 'intval', array_column( $list, 'id' ) ), 'Still there, unchanged.' );
+		$this->assertSame( 'Springfield', $list[0]['city'] );
+	}
+
+	/**
+	 * The export holds the customer's orders; erasure removes their record and keeps their orders.
+	 */
+	public function test_personal_data_export_and_erase() {
+		$email = 'buyer@example.test';
+		$order = $this->place_order( $this->cart( array( array( $this->product( 12 ), 2 ) ) ) );
+		VuloCart()->order_service->update_payment_status( $order->id, 'paid' );
+
+		$exporters = apply_filters( 'wp_privacy_personal_data_exporters', array() );
+		$export    = call_user_func( $exporters['vulocart-orders']['callback'], $email, 1 );
+		$this->assertCount( 1, $export['data'] );
+		$values = array_column( $export['data'][0]['data'], 'value', 'name' );
+		$this->assertSame( $order->order_number, $values['Order number'] );
+
+		$erasers = apply_filters( 'wp_privacy_personal_data_erasers', array() );
+		$result  = call_user_func( $erasers['vulocart']['callback'], $email, 1 );
+		$this->assertTrue( $result['items_retained'] );
+		$this->assertSame( $email, VuloCart()->order_service->get_order( $order->id )->customer_email, 'Orders are kept by default.' );
+
+		add_filter( 'vulocart_privacy_erase_order_data', '__return_true' );
+		VuloCart()->order_service->update_fulfillment_status( $order->id, 'completed' );
+		call_user_func( $erasers['vulocart']['callback'], $email, 1 );
+		remove_filter( 'vulocart_privacy_erase_order_data', '__return_true' );
+
+		$erased = VuloCart()->order_service->get_order( $order->id );
+		$this->assertEmpty( $erased->customer_email );
+		$this->assertSame( 24.0, (float) $erased->total, 'The sale itself stays.' );
+	}
+
+	/**
+	 * Saving or deleting a page drops every cached block page URL.
+	 */
+	public function test_page_url_cache_cleared() {
+		$page = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => '<!-- wp:vulocart/product-compare /-->',
+			)
+		);
+
+		$this->assertSame( get_permalink( $page ), VuloCart()->storefront->url_for_block( 'vulocart/product-compare' ) );
+
+		wp_delete_post( $page, true );
+		$this->assertSame( '', VuloCart()->storefront->url_for_block( 'vulocart/product-compare' ) );
+	}
+}

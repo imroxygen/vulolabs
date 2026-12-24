@@ -14,6 +14,10 @@ Every route of the free plugin. All routes are in the namespace **`vulocart/v1`*
 
 This page is generated from the controllers. If a description looks stale, fix the docblock of the controller method and regenerate.
 
+## Error messages
+
+An error response is `{ code, message, data: { status } }`, and `message` is plain text, safe to show as text and never to insert as HTML. In PHP, write every message escaped where it is made (`esc_html__()`, and `esc_html()` around the message of an exception you throw), as the WordPress.org review requires. `RestAPI\Rest::plain_error_messages()` (on `rest_post_dispatch`) undoes that escaping for error responses of `vulocart/v1` routes only, so a client sees "Ada's mug", not "Ada&#039;s mug". A message that leaves PHP another way (an MCP tool result, a log row, a field other than `message`) needs `wp_specialchars_decode( $message, ENT_QUOTES )` where it is written.
+
 ## Products
 
 Catalog products. Reading is public; changing is admin only.
@@ -21,8 +25,8 @@ Catalog products. Reading is public; changing is admin only.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/products` | Public | Lists products, paginated |
-| POST | `/products` | Admin | Creates a new product |
-| GET | `/products/{id}` | Public | Fetches one product by id |
+| POST | `/products` | Admin | Creates a new product. Optional `slug` (default: made from the title; a taken slug gets `-2`, `-3`...) |
+| GET | `/products/{id}` | Public | Fetches one product by id. For visitors, here and in the list, `meta` leaves out the file and access links of digital products and the AI suggestions |
 | PUT / PATCH | `/products/{id}` | Admin | Updates an existing product |
 | DELETE | `/products/{id}` | Admin | Deletes a single product - the Products list screen's per-row delete action |
 | PUT / PATCH | `/products/bulk-status` | Admin | Bulk-updates status |
@@ -94,6 +98,28 @@ Numbers for the admin dashboard.
 |---|---|---|---|
 | GET | `/dashboard` | Admin | Builds the dashboard summary |
 
+## Reports
+
+The sales report behind VuloCart → Reports (`RestAPI\Controllers\Reports`).
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `series`, `products` (top 50), `payment_methods` and `coupons` |
+
+A sale is an order with `payment_status` paid or refunded that is not a draft or cancelled, counted on the day it was placed. Refunds count against their order.
+
+## Migration
+
+Copying another store plugin's data into VuloCart (`Migration\Rest`, `classes/Migration/`). Admin only. The Dashboard's migration card drives it.
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/migration/sources` | Admin | The store plugins found active, each with `id`, `label`, `steps` (`[{id, label, total, migrated}]`, in the order they must run), `count` (records not migrated yet), `migrated`, `notices` (settings to change first, such as a different currency) and `plugin_file` (its basename while active) |
+| POST | `/migration/run` | Admin | Migrates one batch: `source` (e.g. `woocommerce`), `step` (e.g. `products`), `page` (from 1). Returns `{migrated, skipped, warnings, errors, done, next_page}`. Call it with `next_page` until `done`, step after step. A record migrated before is skipped, so any batch can be run again |
+| POST | `/migration/deactivate-source` | Admin, `activate_plugins` | Deactivates the source plugin (`source`) |
+
+Order responses carry `migrated_from` (`{source, order_number}`) for an order copied from WooCommerce, else `null`.
+
 ## Settings
 
 Reads and saves the plugin settings.
@@ -102,6 +128,16 @@ Reads and saves the plugin settings.
 |---|---|---|---|
 | GET | `/settings` | Admin | Returns the stored settings, merged over the defaults |
 | PUT / PATCH | `/settings` | Admin | Merges the posted field subset into the stored settings |
+
+## Setup
+
+The setup wizard (`RestAPI\Controllers\Setup`). It saves its settings through `/settings`.
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/setup` | Admin | `done` (whether the wizard was finished) and `pages` (Shop, Cart, Checkout, My account: `id`, `title`, `description`, `url`; `url` is empty while no published page holds that block) |
+| POST | `/setup/pages` | Admin | Creates and publishes the missing pages named in `pages` (`shop`, `cart`, `checkout`, `account`); one that exists is left alone. Returns the same as `GET /setup` |
+| POST | `/setup/done` | Admin | Marks setup finished, so the Dashboard stops offering the wizard. Returns the same as `GET /setup` |
 
 ## Modules
 
@@ -161,9 +197,9 @@ Placing, tracking and managing orders.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/orders` | Admin | Lists orders, paginated - admin only |
-| POST | `/orders` | Public | Creates an order from a cart |
+| POST | `/orders` | Public | Creates an order from a cart. When nothing in the cart ships, the billing address needs only a country (for tax). 409 when the order is refused or its payment fails: the cart is kept, a payment already made is returned, and `data.pay_again` says whether to pay again |
 | POST | `/orders/manual` | Admin | Creates a draft order directly from a merchant-picked item list - admin only |
-| GET | `/orders/track` | Public | The guest order-tracking lookup: order number + access token, both required |
+| GET | `/orders/track` | Public | The guest order-tracking lookup: order number + access token, both required. An unpaid order has `payment`: how to pay it online |
 | PUT / PATCH | `/orders/bulk-fulfillment-status` | Admin | Transitions many orders to the same fulfillment status in one request: backs the admin grid's bulk-action dropdown |
 | DELETE | `/orders/bulk-delete` | Admin | Permanently deletes several orders |
 | PUT / PATCH | `/orders/bulk-payment-status` | Admin | Transitions many orders to the same payment status in one request: same reasoning as bulk_update_fulfillment_status() |
@@ -172,7 +208,7 @@ Placing, tracking and managing orders.
 | DELETE | `/orders/{id}` | Admin | Permanently deletes one order |
 | POST | `/orders/{id}/request-payment` | Admin | Emails the customer a request to pay - admin only |
 | GET | `/orders/{id}/timeline` | Admin | Everything that has happened to an order, oldest first: it was placed, each payment-ledger event, and whatever other modules add through `vulocart_order_timeline` (shipments, for one) |
-| POST | `/orders/{id}/refund` | Admin | Issues a refund on an order - admin only |
+| POST | `/orders/{id}/refund` | Admin | Refunds an order through its gateway, at most what is still refundable. 409 with the reason, and no change, when nothing was refunded |
 
 ## Payment module
 
@@ -181,10 +217,12 @@ Payment methods, payment intents, webhooks and order payment actions.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/payment/methods` | Public | Returns every currently-available payment method |
-| POST | `/payment/intent` | Public | Creates a payment intent against a cart |
+| POST | `/payment/intent` | Public | Creates a payment intent against a cart. A second request whose `payment_data` names a started payment (`payment_intent_id`, `order_id` or `razorpay_order_id`) finishes it for its original amount and needs no address or shipping method; 409 `vulocart_unknown_payment` when it was not started for this cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment. With an order's pay token (`payment.token`) as `X-Cart-Token` it pays that order |
 | POST | `/payments/webhook/{gateway}` | Public | Dispatches an inbound gateway webhook - public, see class docblock for why |
-| POST | `/orders/{id}/capture-payment` | Admin | Captures an order's authorized payment - admin only |
-| POST | `/orders/{id}/cancel-payment` | Admin | Voids an order's authorized (not yet captured) payment - admin only |
+| GET | `/payments/stripe/config` | Public | `{ publishable_key }` for Stripe.js; empty unless Stripe is configured |
+| GET | `/payments/paypal/config` | Public | `{ client_id, currency, intent }` for the PayPal SDK; `intent` is `capture` or `authorize` from the capture mode |
+| POST | `/orders/{id}/capture-payment` | Admin | Captures an order's authorized payment. 409 with the reason, and no change, when the gateway refuses |
+| POST | `/orders/{id}/cancel-payment` | Admin | Voids an order's authorized (not yet captured) payment. 409 with the reason, and no change, when the gateway refuses |
 | GET | `/orders/{id}/payment-transactions` | Admin | Returns an order's own payment transaction history - admin only |
 
 ## Shipping module
@@ -194,6 +232,31 @@ Shipping methods offered at checkout.
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/shipping/methods` | Public | Returns every currently-available shipping method |
+| GET, POST | `/shipping/zones` | Admin | Lists zones, highest priority first; creates one (`name`, `countries`, optional `regions`, `priority`) |
+| PATCH, DELETE | `/shipping/zones/{id}` | Admin | Updates a zone; deletes it with its rates |
+| GET, POST | `/shipping/zones/{id}/rates` | Admin | Lists one zone's rates; creates a rate in it |
+| GET, POST | `/shipping/rates` | Admin | Lists every rate; creates one (`zone_id`, `label`, `base_cost`, `min_weight`, `max_weight`, `cost_per_weight_unit`, `free_shipping_threshold`) |
+| PATCH, DELETE | `/shipping/rates/{id}` | Admin | Updates or deletes a rate |
+
+## Coupons module
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`, `individual_use`, `product_ids` (up to 500 product ids) and `categories` (up to 200 category slugs; subcategories count)) |
+| PATCH, DELETE | `/coupons/{id}` | Admin | Updates or deletes a coupon |
+| GET | `/coupons/applied` | Public | The codes on the cart's checkout session: `{codes: [{code, discount}], discount}` |
+| POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and adds it to the checkout session's codes, up to 5. Returns the applied codes as above plus `code` and `code_discount`, or 400 with the reason (`vulocart_coupon_already_applied`, `vulocart_too_many_coupons`, `vulocart_coupon_not_combinable`, or why the code cannot be used); 429 after 10 codes that do not exist from one IP address in 15 minutes |
+| POST | `/coupons/remove` | Public | Takes `code` off the checkout session, or every code when `code` is left out. Returns `removed` and the codes still applied |
+
+An order keeps its codes in `meta.coupons` (`[{code, discount}]`); the order response has `coupons`, and `coupon` (the first) for older clients. Orders placed before several codes were possible have `meta.coupon` instead, read the same way (`Coupons\Discounts::order_coupons()`).
+
+## Product Variants module
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET, PUT | `/products/{id}/variant-setup` | Admin | Reads or replaces a Variable product's `variants_config` (options, variants, default variant, swatch shape) |
+| GET | `/products/{id}/product-variants` | Admin | The product's variant rows |
+| PATCH, DELETE | `/product-variants/{id}` | Admin | Updates or deletes one variant |
 
 ## Taxes module
 
@@ -236,6 +299,8 @@ Customer records, address book and notes.
 | GET | `/customers/{id}/notes` | Admin | Lists a customer's own internal notes - admin only |
 | POST | `/customers/{id}/notes` | Admin | Adds an internal note about a customer - admin only |
 | DELETE | `/customers/{id}/notes/{note_id}` | Admin | Deletes a note - admin only |
+
+A saved address needs a name, address line, city, region, postcode and country: adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`. An address id that is not the requester's own returns 404.
 
 ## Address module
 

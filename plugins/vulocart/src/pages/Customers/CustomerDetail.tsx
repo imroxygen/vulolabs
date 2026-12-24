@@ -5,7 +5,7 @@ import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
+import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
 import { TextInput, TextAreaInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../lib/rest-errors';
 import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
@@ -264,16 +264,21 @@ export function CustomerDetail( { id }: { id: number } ) {
 						<i className="adminfont-pagination-next-arrow" aria-hidden="true" />
 						<span aria-current="page">{ __( 'Customer', 'vulocart' ) }</span>
 					</nav>
-					<h1 className="vulocart-edit-page-title">{ title }</h1>
-					<div className="vulocart-title-meta">
-						{ customer.name && <span className="vulocart-pill is-kind">{ customer.email }</span> }
-						<span className="vulocart-pill is-type">
-							{ customer.wp_user_id ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) }
-						</span>
-						<span className="vulocart-pill is-sku">
-							<small>{ __( 'Since', 'vulocart' ) }</small>
-							{ formatWpDate( customer.created_at ) }
-						</span>
+					{ /* The dashboard's pastel initials beside the name, as in the Customers list. */ }
+					<div className="vulocart-cust-hero">
+						<AvatarComponent name={ title } size="lg" className="vulocart-cust-avatar" />
+						<div>
+							<h1 className="vulocart-edit-page-title">{ title }</h1>
+							<div className="vulocart-title-meta">
+								{ customer.name && <span className="vulocart-pill is-kind">{ customer.email }</span> }
+								<span className="vulocart-pill is-type">
+									{ customer.wp_user_id ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) }
+								</span>
+								<span className="vulocart-cust-since">
+									{ sprintf( /* translators: %s: date the customer was first seen. */ __( 'Customer since %s', 'vulocart' ), formatWpDate( customer.created_at ) ) }
+								</span>
+							</div>
+						</div>
 					</div>
 				</div>
 
@@ -326,7 +331,13 @@ export function CustomerDetail( { id }: { id: number } ) {
 						desc={ sprintf( /* translators: %d: number of orders. */ __( '%d orders placed.', 'vulocart' ), orders.length ) }
 					>
 						{ 0 === orders.length ? (
-							<p className="vulocart-field-hint">{ __( 'No orders yet.', 'vulocart' ) }</p>
+							<div className="vc-table-empty is-compact">
+								<span className="vc-table-empty-icon" aria-hidden="true">
+									<i className="adminfont-cart" />
+								</span>
+								<p className="vc-table-empty-title">{ __( 'No orders yet', 'vulocart' ) }</p>
+								<p className="vc-table-empty-desc">{ __( 'Their orders show up here, newest first.', 'vulocart' ) }</p>
+							</div>
 						) : (
 							<table className="vulocart-customer-orders-table">
 								<thead>
@@ -341,7 +352,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 								<tbody>
 									{ orders.map( ( order ) => (
 										<tr key={ order.id }>
-											<td><a href={ `admin.php?page=orders&action=edit&id=${ order.id }` }>#{ order.order_number }</a></td>
+											<td><a className="vulocart-cust-order-link" href={ `admin.php?page=orders&action=edit&id=${ order.id }` }>#{ order.order_number }</a></td>
 											<td><strong>{ money( order.total, order.currency ) }</strong></td>
 											<td><span className={ `admin-badge ${ PAYMENT_BADGE[ order.payment_status ] ?? 'badge-info' }` }>{ capitalize( order.payment_status ) }</span></td>
 											<td><span className={ `admin-badge ${ FULFILLMENT_BADGE[ order.fulfillment_status ] ?? 'badge-info' }` }>{ capitalize( order.fulfillment_status ) }</span></td>

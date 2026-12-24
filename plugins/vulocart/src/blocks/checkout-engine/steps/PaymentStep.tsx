@@ -24,7 +24,7 @@ type Props = CheckoutStepContext;
  * Payment step: lists the enabled payment methods and, for online gateways, renders the gateway's own payment widget.
  */
 function PaymentStepView( props: Props ) {
-	const { data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder } = props;
+	const { data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder, isPlacingOrder } = props;
 	const [ methods, setMethods ] = useState< PaymentMethod[] >( [] );
 	const [ isLoading, setIsLoading ] = useState( true );
 
@@ -49,7 +49,9 @@ function PaymentStepView( props: Props ) {
 	// picked, that widget takes over confirming payment, in place of this
 	// step's own generic "Continue" button. Switching away from that
 	// method clears any half-confirmed intent from a previous selection.
-	const selectedRenderer = selected ? getPaymentMethodRenderer( selected ) : undefined;
+	// Nothing to pay (a 100% coupon): no payment method is asked for and the order is placed as paid.
+	const isFree = !! summary && Number( summary.total ) <= 0;
+	const selectedRenderer = selected && ! isFree ? getPaymentMethodRenderer( selected ) : undefined;
 	const ready = selected ? isPaymentMethodReady( selected, data ) : false;
 
 	const onSelect = ( methodId: string ) => {
@@ -60,11 +62,13 @@ function PaymentStepView( props: Props ) {
 
 	return (
 		<div className="vulocart-checkout-step vulocart-checkout-step-payment">
-			{ isLoading && <p>{ __( 'Loading payment methods…', 'vulocart' ) }</p> }
+			{ isFree && <p>{ __( 'There is nothing to pay for this order.', 'vulocart' ) }</p> }
 
-			{ ! isLoading && 0 === methods.length && <p>{ __( 'No payment methods are currently available.', 'vulocart' ) }</p> }
+			{ ! isFree && isLoading && <p>{ __( 'Loading payment methods…', 'vulocart' ) }</p> }
 
-			{ methods.map( ( method ) => (
+			{ ! isFree && ! isLoading && 0 === methods.length && <p>{ __( 'No payment methods are currently available.', 'vulocart' ) }</p> }
+
+			{ ! isFree && methods.map( ( method ) => (
 				<label key={ method.id } className="vulocart-checkout-option-row vulocart-checkout-option-row-block">
 					<input
 						type="radio"
@@ -76,20 +80,21 @@ function PaymentStepView( props: Props ) {
 				</label>
 			) ) }
 
-			{ selectedRenderer && (
-				<div className="vulocart-checkout-payment-widget">
-					{ selectedRenderer( props ) }
-				</div>
-			) }
-
 			{ /* Payment is the last step, where the order is placed. The extras of the 'review' step extension point (order
-			     notes, coupon and gift card from vulocart-pro) are shown here. */ }
+			     notes, coupon and gift card from vulocart-pro) are shown here, above the online
+			     payment form: paying there also places the order. */ }
 			{ isLastStep &&
 				getCheckoutStepExtensions( 'review' ).map( ( extension, index ) => (
 					<div key={ index } className="vulocart-checkout-step-extension">
 						{ extension( props ) }
 					</div>
 				) ) }
+
+			{ selectedRenderer && (
+				<div className="vulocart-checkout-payment-widget">
+					{ selectedRenderer( props ) }
+				</div>
+			) }
 
 			{ ( 'multi_step' === mode || isLastStep ) && (
 				<div className="vulocart-checkout-step-actions">
@@ -102,7 +107,7 @@ function PaymentStepView( props: Props ) {
 						<button
 							type="button"
 							className="is-primary wp-element-button"
-							disabled={ isLastStep ? ! summary || ! selected : methods.length > 0 && ! selected }
+							disabled={ isLastStep ? isPlacingOrder || ! summary || ( ! isFree && ! selected ) : ! isFree && methods.length > 0 && ! selected }
 							onClick={ isLastStep ? onPlaceOrder : goNext }
 						>
 							{ isLastStep

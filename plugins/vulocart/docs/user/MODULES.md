@@ -23,29 +23,38 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Shipping** | Flat-rate shipping at checkout | Zone and weight rates, packaging, tracked shipments, carriers and labels, returns, local pickup |
+| **Shipping** | Shipping zones by country and region, zone rates by weight with free shipping above an order total, a flat rate everywhere else | Live carrier rates and labels, packaging, tracked shipments, returns, local pickup |
 | **Taxes** | Rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices, presets | Automatic rates with Stripe Tax, EU VAT reverse charge and GSTIN capture |
 
 ### Catalog
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Product Variants** | - | Attribute-combination generator, per-variant SKU, price and stock |
+| **Product Variants** | Variable products: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image; option picker on the product page; "From" prices on cards | - |
 | **Product tools** | - | Bulk edit, CSV import, product templates |
 | **Digital Product Passport** | - | EU Digital Product Passport per product, public page with a QR code |
 | **Inventory** | - | Warehouses, purchase orders, transfers, reservations, batch/serial tracking, history, forecasting, suppliers, back-in-stock alerts |
 
 ### Sales & Marketing
 
-| Card | What it adds (Pro) |
-|---|---|
-| **Marketing** | Coupons, gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, upsells |
-| **Recurring Billing** | Recurring prices, renewal charges, retries, customer self-service |
+| Card | Free | With Pro |
+|---|---|---|
+| **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, upsells |
+| **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
+| **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |
+| **Bundles** | - | Fixed sets and mix & match boxes, stock taken from the products inside, options, downloads inside a bundle |
+| **Pre-orders** | - | Pre-order products with a release date and limit, released on the date or by hand, emails to customers; production time for products made to order |
+| **Rentals** | - | Rent out equipment or a room by the day: a calendar on the product page, a refundable deposit, a list of what is out, due back and late, reminders to customers |
+| **Services** | - | Sell work you do: your questions answered after checkout, messages and files on a private page, delivery, approval and rounds of changes |
+| **Courses** | - | Sell courses: lessons with text, video and files, live sessions, a limit on students, and a page where students learn and see their progress |
+| **Digital Files** | - | Several files in one Digital product, files for certain prices, a download log on every order |
+| **Software Licensing** | - | License keys for plugins and apps, a limit on sites, licenses that end or follow a subscription, updates for WordPress plugins |
 
 ### Customers
 
 | Card | Free | With Pro |
 |---|---|---|
+| **Memberships** | - | Members-only pages, posts and products, a member discount, fixed-term, recurring and lifetime plans, a list of members |
 | **Product Reviews** | Approve, reject or delete customer reviews; filter and export; a "to moderate" count on the Dashboard | - |
 | **Customer Growth** | - | Wishlists, saved carts, groups, segments, loyalty and wallet, communication history |
 
@@ -53,7 +62,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | What it adds |
 |---|---|
-| **Analytics** | Sales, revenue, customers, funnels, lifetime value, retention and forecasts |
+| **Analytics** | Customer and product insights, funnels, conversion, lifetime value, retention and forecasts on the Dashboard. Sales reports are free under **VuloCart → Reports** ([REPORTS](REPORTS.md)) |
 | **PDF Invoices & Packing Slips** | Invoice, packing slip and credit note for every order |
 
 ### Automation & AI

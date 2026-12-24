@@ -15,7 +15,6 @@ use VuloCart\Cart\Domain\CartItemRejected;
 use VuloCart\Cart\Domain\CartRepositoryInterface;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Events\EventDispatcher;
-use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -93,7 +92,8 @@ class CartService {
             return $cart;
         }
 
-        $cart = new Cart( null, $token, Utill::SETTINGS_DEFAULTS['default_currency'] );
+        // The store's currency (Settings → General), not the built-in default: a cart is charged in its currency.
+        $cart = new Cart( null, $token, \VuloCart\Currency::code() );
 
         return $this->repository->insert( $cart );
     }
@@ -111,21 +111,22 @@ class CartService {
      * @param array       $item_data   Shopper choices for this line (a booking's slot, ...). Free reads none of it;
      *                                 listeners of the filters below validate and store what they own.
      * @return Cart
-     * @throws \InvalidArgumentException If no product with $product_id exists, or $price_id is not one of its
+     * @throws \InvalidArgumentException If no published product with $product_id exists, or $price_id is not one of its
      *                                   prices, or that price cannot be bought (inactive, or its type's plugin is off).
      * @throws CartItemRejected If a `vulocart_add_to_cart_validation` listener refuses the line.
      */
     public function add_item( $token, $product_id, $quantity, $price_id = null, array $item_data = array() ) {
         $product = $this->product_service->get_product( $product_id );
 
-        if ( ! $product ) {
+        // A draft or archived product answers like one that does not exist, so its name is not given away.
+        if ( ! $product || 'published' !== $product->status ) {
             throw new \InvalidArgumentException( 'Unknown product.' );
         }
 
         $blocked = \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product );
 
         if ( null !== $blocked ) {
-            throw new CartItemRejected( $blocked );
+            throw new CartItemRejected( esc_html( $blocked ) );
         }
 
         $price = $product->find_price( $price_id );
@@ -149,12 +150,13 @@ class CartService {
         $error = apply_filters( 'vulocart_add_to_cart_validation', null, $product, $price, $quantity, $item_data, $token );
 
         if ( is_wp_error( $error ) ) {
-            throw CartItemRejected::from_error( $error );
+            throw new CartItemRejected( esc_html( $error->get_error_message() ) );
         }
 
         /**
          * `vulocart_cart_item_meta` - extra, already-sanitized meta for the new line. Setting `item_key` makes the
          * line distinct from other lines of the same product and price (two booking slots stay two lines).
+         * `price_label` replaces the price's own label, for an amount that is not that price (a donor's own).
          *
          * @param array<string, mixed> $extra     Meta to merge in.
          * @param Product              $product   The product being added.
@@ -208,7 +210,7 @@ class CartService {
                 $extra_meta,
                 array(
                     'price_id'       => (string) $price['id'],
-                    'price_label'    => (string) $price['label'],
+                    'price_label'    => (string) ( $extra_meta['price_label'] ?? $price['label'] ),
                     'price_type'     => (string) $price['type'],
                     'interval'       => (string) $price['interval'],
                     'interval_count' => (int) $price['interval_count'],
@@ -258,7 +260,15 @@ class CartService {
     public function blocked_line_reason( Cart $cart ) {
         foreach ( $cart->items as $item ) {
             $product = $this->product_service->get_product( $item->product_id );
-            $reason  = $product ? \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product ) : null;
+
+            if ( ! $product ) {
+                return __( 'A product in your cart is no longer sold. Remove it from your cart to continue.', 'vulocart' );
+            }
+
+            $reason = 'published' === $product->status
+                ? \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product )
+                /* translators: %s: product name. */
+                : sprintf( __( '%s is not available to buy right now.', 'vulocart' ), $product->title );
 
             if ( null !== $reason ) {
                 return $reason . ' ' . __( 'Remove it from your cart to continue.', 'vulocart' );
@@ -298,7 +308,7 @@ class CartService {
                     $error = apply_filters( 'vulocart_cart_item_quantity_validation', null, $item, $quantity, $token );
 
                     if ( is_wp_error( $error ) ) {
-                        throw CartItemRejected::from_error( $error );
+                        throw new CartItemRejected( esc_html( $error->get_error_message() ) );
                     }
 
                     $item->quantity = $quantity;
@@ -358,6 +368,64 @@ class CartService {
      */
     public function delete_expired_carts( int $days ): int {
         return $this->repository->delete_expired( $days );
+    }
+
+    /**
+     * Product kinds that are shipped to the buyer: type => the subtypes that ship, or true for every subtype. Anything
+     * else (a download, a donation, a gift card sent by email, a booking) is delivered without a parcel.
+     *
+     * @var array<string, true|string[]>
+     */
+    const SHIPPED_KINDS = array(
+        'physical'     => true,
+        'rental'       => true,
+        'bundle'       => true,
+        'subscription' => array( 'box' ),
+        'gift_card'    => array( 'physical' ),
+    );
+
+    /**
+     * Whether one line has to be shipped. Filter `vulocart_cart_item_needs_shipping` lets a module decide for the
+     * kinds it owns (a rental collected in store, a bundle made only of downloads).
+     *
+     * @param Product|null         $product The line's product; null when it was deleted.
+     * @param array<string, mixed> $meta    The line's meta.
+     * @return bool
+     */
+    public function item_needs_shipping( $product, $meta = array() ): bool {
+        $needs = false;
+
+        if ( $product ) {
+            $kinds   = self::SHIPPED_KINDS[ (string) $product->type ] ?? false;
+            $subtype = is_array( $product->meta ) && isset( $product->meta['subtype'] ) ? (string) $product->meta['subtype'] : '';
+            $needs   = true === $kinds || ( is_array( $kinds ) && in_array( $subtype, $kinds, true ) );
+        }
+
+        /**
+         * `vulocart_cart_item_needs_shipping` - whether a cart or order line has to be shipped.
+         *
+         * @param bool                 $needs   Free's answer from the product's type and subtype.
+         * @param Product|null         $product The line's product.
+         * @param array<string, mixed> $meta    The line's meta.
+         */
+        return (bool) apply_filters( 'vulocart_cart_item_needs_shipping', $needs, $product, is_array( $meta ) ? $meta : array() );
+    }
+
+    /**
+     * Whether anything in a cart has to be shipped. When nothing does, the checkout skips the shipping address and
+     * shipping method, and the order is priced without shipping.
+     *
+     * @param Cart $cart The cart.
+     * @return bool
+     */
+    public function needs_shipping( Cart $cart ): bool {
+        foreach ( $cart->items as $item ) {
+            if ( $this->item_needs_shipping( $this->product_service->get_product( $item->product_id ), $item->meta ) ) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

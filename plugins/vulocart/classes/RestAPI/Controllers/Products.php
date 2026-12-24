@@ -36,7 +36,7 @@ class Products extends \WP_REST_Controller {
      * has (title, price, description and so on).
      *
      * Keyed by ProductType constant. Each value maps a field name to how it is sanitized: 'text'
-     * (sanitize_text_field), 'int' (absint-able, nullable), 'float' (nullable), 'bool' or 'key' (sanitize_key, for a
+     * (sanitize_text_field), 'lines' (text with line breaks), 'int' (absint-able, nullable), 'float' (nullable), 'bool' or 'key' (sanitize_key, for a
      * small fixed set of options). Types with no entry (physical, license) have no type-specific fields; physical
      * products use the Stock and Shipping sections.
      *
@@ -49,12 +49,15 @@ class Products extends \WP_REST_Controller {
             'lead_time_days' => 'int',
         ),
         'digital'      => array(
-            'download_url'         => 'text',
+            'download_url'         => 'link',
+            'download_files'       => 'link_lines',
             'download_limit'       => 'int',
             'download_expiry_days' => 'int',
             'activations_limit'    => 'int',
             'validity_days'        => 'int',
-            'access_url'           => 'text',
+            'software_version'     => 'text',
+            'software_changelog'   => 'lines',
+            'access_url'           => 'link',
         ),
         'subscription' => array(
             'billing_interval'           => 'key',
@@ -65,6 +68,8 @@ class Products extends \WP_REST_Controller {
             'sync_renewal_day'           => 'int',
             'one_time_shipping'          => 'bool',
             'allow_gifting'              => 'bool',
+            'allow_switching'            => 'bool',
+            'switch_products'            => 'text',
         ),
         'course'       => array(
             'lesson_count'     => 'int',
@@ -75,6 +80,8 @@ class Products extends \WP_REST_Controller {
             'live_sessions'    => 'int',
         ),
         'service'      => array(
+            'brief_questions'  => 'lines',
+            'service_extras'   => 'lines',
             'duration_minutes' => 'int',
             'location_type'    => 'key',
             'delivery_days'    => 'int',
@@ -83,6 +90,8 @@ class Products extends \WP_REST_Controller {
         'membership'   => array(
             'membership_duration_days' => 'int',
             'renewal_type'             => 'key',
+            'member_discount_percent'  => 'float',
+            'member_only_products'     => 'text',
         ),
         'booking'      => array(
             'slot_duration_minutes'      => 'int',
@@ -98,10 +107,14 @@ class Products extends \WP_REST_Controller {
             'cancellation_window_hours'  => 'int',
         ),
         'rental'       => array(
-            'rental_period'    => 'key',
-            'deposit_amount'   => 'float',
-            'late_fee_per_day' => 'float',
-            'capacity'         => 'int',
+            'rental_period'      => 'key',
+            'rental_min_days'    => 'int',
+            'rental_max_days'    => 'int',
+            'rental_notice_days' => 'int',
+            'rental_prep_days'   => 'int',
+            'deposit_amount'     => 'float',
+            'late_fee_per_day'   => 'float',
+            'capacity'           => 'int',
         ),
         'bundle'       => array(
             'bundle_items' => 'text',
@@ -110,11 +123,23 @@ class Products extends \WP_REST_Controller {
         'donation'     => array(
             'suggested_amounts'   => 'text',
             'allow_custom_amount' => 'bool',
+            'min_amount'          => 'float',
+            'max_amount'          => 'float',
             'goal_amount'         => 'float',
+            'fee_percent'         => 'float',
+            'fee_fixed'           => 'float',
+            'allow_tribute'       => 'bool',
+            'show_donors'         => 'bool',
+            'receipt_note'        => 'text',
         ),
         'gift_card'    => array(
-            'denominations' => 'text',
-            'expiry_days'   => 'int',
+            'denominations'       => 'text',
+            'expiry_days'         => 'int',
+            'allow_custom_amount' => 'bool',
+            'min_amount'          => 'float',
+            'max_amount'          => 'float',
+            'bonus_min_spend'     => 'float',
+            'bonus_amount'        => 'float',
         ),
     );
 
@@ -482,6 +507,25 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
+     * What a visitor may see of a product's meta: not the links that a digital product sells, nor the advice AI gave
+     * the store.
+     *
+     * @param mixed $meta Product meta.
+     * @return mixed
+     */
+    private static function public_meta( $meta ) {
+        if ( is_array( $meta ) ) {
+            unset( $meta['pricing_suggestion'], $meta['inventory_prediction'] );
+
+            if ( isset( $meta['type_details'] ) && is_array( $meta['type_details'] ) ) {
+                unset( $meta['type_details']['download_url'], $meta['type_details']['download_files'], $meta['type_details']['access_url'] );
+            }
+        }
+
+        return $meta;
+    }
+
+    /**
      * Converts a domain Product into the REST response shape.
      *
      * @param Product $product Product to convert to a REST response shape.
@@ -498,7 +542,7 @@ class Products extends \WP_REST_Controller {
             'status'     => $product->status,
             'price'      => $product->price,
             'currency'   => $product->currency,
-            'meta'       => $product->meta,
+            'meta'       => current_user_can( 'manage_options' ) ? $product->meta : self::public_meta( $product->meta ),
             'prices'     => $this->prepare_prices_for_response( $product ),
             'created_at' => $product->created_at,
             'updated_at' => $product->updated_at,
@@ -523,6 +567,9 @@ class Products extends \WP_REST_Controller {
         $search   = sanitize_text_field( (string) $request->get_param( 'search' ) );
         $category = sanitize_key( (string) $request->get_param( 'category' ) );
         $view     = sanitize_key( (string) $request->get_param( 'view' ) );
+        // The repository whitelists these (newest, oldest, title, title_desc, price_asc, price_desc); anything else
+        // falls back to newest first.
+        $orderby = sanitize_key( (string) $request->get_param( 'orderby' ) );
 
         // Anyone without manage_options is a public storefront request
         // (see get_items_permissions_check()'s docblock) - force
@@ -542,6 +589,7 @@ class Products extends \WP_REST_Controller {
                 'search'   => $search,
                 'category' => $category,
                 'view'     => current_user_can( 'manage_options' ) ? $view : '',
+                'orderby'  => $orderby,
             )
         );
 
@@ -621,6 +669,11 @@ class Products extends \WP_REST_Controller {
 
         if ( null !== $request->get_param( 'sku' ) ) {
             $data['sku'] = sanitize_text_field( (string) $request->get_param( 'sku' ) );
+        }
+
+        // Optional: the product's URL slug. Made from the title when left out (a migration keeps the old store's).
+        if ( null !== $request->get_param( 'slug' ) ) {
+            $data['slug'] = sanitize_title( (string) $request->get_param( 'slug' ) );
         }
 
         $invalid = $this->validate_sku_and_price( $request, 0 );
@@ -1014,6 +1067,16 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
+     * Cleans one line that holds a link. `sanitize_text_field()` would remove the `%20` of a file called "My guide.pdf".
+     *
+     * @param string $value Raw value.
+     * @return string
+     */
+    private static function sanitize_link( string $value ): string {
+        return trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', wp_strip_all_tags( wp_check_invalid_utf8( $value ) ) ) );
+    }
+
+    /**
      * Sanitizes `meta.type_details` against TYPE_DETAIL_FIELDS' whitelist
      * for this specific product type - a field the current type doesn't
      * declare (e.g. `download_url` submitted for a `service` product,
@@ -1054,6 +1117,18 @@ class Products extends \WP_REST_Controller {
 
                 case 'key':
                     $sanitized[ $key ] = sanitize_key( (string) $value );
+                    break;
+
+                case 'lines':
+                    $sanitized[ $key ] = sanitize_textarea_field( (string) $value );
+                    break;
+
+                case 'link':
+                    $sanitized[ $key ] = self::sanitize_link( (string) $value );
+                    break;
+
+                case 'link_lines':
+                    $sanitized[ $key ] = implode( "\n", array_filter( array_map( array( self::class, 'sanitize_link' ), preg_split( '/\R/', (string) $value ) ), 'strlen' ) );
                     break;
 
                 default:

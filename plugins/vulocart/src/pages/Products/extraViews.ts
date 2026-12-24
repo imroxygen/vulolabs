@@ -17,8 +17,9 @@ export const productsExtraViews: Record< string, EngineView > = {
 };
 
 /**
- * Pro pages that aren't about products - promotions, cart recovery and checkout setup. They live in the
- * Marketing menu (MarketingEngine.tsx), one submenu each, filled in by vulocart-pro through `vulocart_marketing_view`.
+ * Pages that aren't about products - promotions, cart recovery and checkout setup. They live in the Marketing menu
+ * (MarketingEngine.tsx), one submenu each, filled in through `vulocart_marketing_view`: Coupons by this plugin
+ * (src/features), the rest by vulocart-pro.
  */
 export const storeExtraViews: Record< string, EngineView > = {
 	coupons: {
@@ -26,7 +27,6 @@ export const storeExtraViews: Record< string, EngineView > = {
 		description: __( 'Discount codes a shopper can enter at checkout.', 'vulocart' ),
 		icon: 'coupon',
 		module: 'coupons',
-		pro: true,
 	},
 	'pricing-rules': {
 		title: __( 'Pricing Rules', 'vulocart' ),
@@ -77,9 +77,58 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'bookings',
 		pro: true,
 	},
+	donations: {
+		title: __( 'Donations', 'vulocart' ),
+		description: __( 'What people gave, to which campaign, and their receipts.', 'vulocart' ),
+		icon: 'price',
+		module: 'donations',
+		pro: true,
+	},
+	rentals: {
+		title: __( 'Rentals', 'vulocart' ),
+		description: __( 'What is out, when it is due back, and what is late.', 'vulocart' ),
+		icon: 'calendar',
+		module: 'rentals',
+		pro: true,
+	},
+	services: {
+		title: __( 'Services', 'vulocart' ),
+		description: __( 'What customers ordered you to do: their details, messages, deliveries and approvals.', 'vulocart' ),
+		icon: 'feature',
+		module: 'services',
+		pro: true,
+	},
+	'pre-orders': {
+		title: __( 'Pre-orders', 'vulocart' ),
+		description: __( 'Units sold before release, and releasing them when they arrive.', 'vulocart' ),
+		icon: 'calendar',
+		module: 'pre-orders',
+		pro: true,
+	},
+	licenses: {
+		title: __( 'Licenses', 'vulocart' ),
+		description: __( 'License keys customers bought, and the sites that use them.', 'vulocart' ),
+		icon: 'identity-verification',
+		module: 'licensing',
+		pro: true,
+	},
 };
 
 export const customersExtraViews: Record< string, EngineView > = {
+	memberships: {
+		title: __( 'Memberships', 'vulocart' ),
+		description: __( 'Who is a member, of which plan and until when.', 'vulocart' ),
+		icon: 'membership',
+		module: 'memberships',
+		pro: true,
+	},
+	students: {
+		title: __( 'Students', 'vulocart' ),
+		description: __( 'Who is enrolled in your courses, and how far they are.', 'vulocart' ),
+		icon: 'cohort',
+		module: 'courses',
+		pro: true,
+	},
 	groups: {
 		title: __( 'Customer Groups', 'vulocart' ),
 		description: __( 'Labels you give customers, such as VIP or Wholesale.', 'vulocart' ),

@@ -34,7 +34,7 @@ Click a customer to open their page.
 - **Orders**, **Total spent**, **Lifetime value**, **Average order** and **Last order** at the top.
 - **Order history** - every order with its payment and fulfillment status.
 - **Profile** - email, name and phone.
-- **Addresses** - saved billing and shipping addresses. Add, edit or delete them; mark one as **Default billing** or **Default shipping**. A signed-in customer can also manage their own address book.
+- **Addresses** - saved billing and shipping addresses. Add, edit or delete them; mark one as **Default billing** or **Default shipping**. A signed-in customer can also add, edit and delete their own addresses, and choose their defaults, on the **Addresses** tab of their account page.
 - **Notes** - internal only. Customers never see them.
 
 Press **Update** to save changes; the page warns you when you have unsaved changes.
@@ -42,6 +42,15 @@ Press **Update** to save changes; the page warns you when you have unsaved chang
 ## Deleting a customer
 
 Deleting a customer removes their profile, saved addresses and notes. **Their orders are kept**, because they are your sales records and carry the customer's name and email.
+
+## Personal data requests
+
+When a customer asks for their data, or asks you to erase it, use WordPress's own tools with their email address:
+
+- **Tools → Export Personal Data** includes their customer record, saved addresses, orders (items, totals, addresses), product reviews and downloads.
+- **Tools → Erase Personal Data** deletes their customer record, saved addresses, your notes about them and any unfinished checkout, and changes their reviews to *Anonymous*. **Orders are kept**, because a store usually has to keep its sales records; the result says how many. A developer can have finished orders anonymised as well (the `vulocart_privacy_erase_order_data` filter).
+
+**Settings → Privacy** offers suggested text about what VuloCart collects, to copy into your privacy policy.
 
 ## Pro
 

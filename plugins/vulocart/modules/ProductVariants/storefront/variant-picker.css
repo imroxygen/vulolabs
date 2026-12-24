@@ -1,0 +1,35 @@
+.vulocart-variant-picker {
+	display: grid;
+	gap: 0.75rem;
+	margin-bottom: 1rem;
+}
+
+.vulocart-variant-picker__field {
+	display: grid;
+	gap: 0.25rem;
+	font-size: 0.875rem;
+}
+
+.vulocart-variant-picker__field span {
+	font-weight: 600;
+}
+
+.vulocart-variant-picker__field select {
+	min-height: 2.5rem;
+	padding: 0 0.75rem;
+	border: 1px solid currentColor;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+.vulocart-variant-picker__status {
+	min-height: 1.5em;
+	margin: 0;
+	font-weight: 600;
+}
+
+.vulocart-variant-picker__status:empty {
+	display: none;
+}

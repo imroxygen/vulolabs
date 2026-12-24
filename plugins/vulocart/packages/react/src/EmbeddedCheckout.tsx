@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getCart, request } from '@vulocart/sdk';
+import { getCart, request, shippingMethodsPath } from '@vulocart/sdk';
 import type { AddressFields, Cart, Order, ShippingMethod } from '@vulocart/sdk';
 
 interface PaymentMethod {
@@ -56,17 +56,36 @@ export function EmbeddedCheckout( { cartToken, onOrderPlaced, onBack }: Embedded
 	useEffect( () => {
 		Promise.all( [
 			getCart( cartToken ),
-			request< ShippingMethod[] >( 'GET', '/shipping/methods' ),
 			request< PaymentMethod[] >( 'GET', '/payment/methods' ),
 		] )
-			.then( ( [ cartResponse, shippingResponse, paymentResponse ] ) => {
+			.then( ( [ cartResponse, paymentResponse ] ) => {
 				setCart( cartResponse );
-				setShippingMethods( shippingResponse );
 				setPaymentMethods( paymentResponse );
 			} )
 			.catch( ( err ) => setError( err instanceof Error ? err.message : 'Could not load checkout.' ) );
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only ever needs to run once per cartToken.
 	}, [ cartToken ] );
+
+	// The country and state decide the shipping zone, so the methods are fetched again when either changes.
+	useEffect( () => {
+		let stale = false;
+		const timer = setTimeout( () => {
+			request< ShippingMethod[] >( 'GET', shippingMethodsPath( cartToken, billing ) )
+				.then( ( methods ) => {
+					if ( ! stale ) {
+						setShippingMethods( methods );
+						setShippingMethod( ( current ) => ( methods.some( ( method ) => method.id === current ) ? current : '' ) );
+					}
+				} )
+				.catch( ( err ) => ! stale && setError( err instanceof Error ? err.message : 'Could not load shipping methods.' ) );
+		}, 300 );
+
+		return () => {
+			stale = true;
+			clearTimeout( timer );
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- only what changes the methods on offer.
+	}, [ cartToken, billing.country, billing.state ] );
 
 	useEffect( () => {
 		if ( ! shippingMethod || ! paymentMethod ) {
@@ -83,7 +102,7 @@ export function EmbeddedCheckout( { cartToken, onOrderPlaced, onBack }: Embedded
 			.then( setSummary )
 			.catch( () => undefined );
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- re-fetch only on the fields that change the total, same as ReviewStep.tsx's own equivalent effect (checkout-engine).
-	}, [ shippingMethod, paymentMethod ] );
+	}, [ shippingMethod, paymentMethod, billing.country, billing.state ] );
 
 	async function placeOrder() {
 		for ( const field of [ 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ] as const ) {

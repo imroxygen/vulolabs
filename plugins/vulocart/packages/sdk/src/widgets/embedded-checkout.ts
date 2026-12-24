@@ -1,6 +1,6 @@
 import { request } from '../client';
 import { clear, formatMoney, h } from '../dom';
-import { clearStoredCartToken } from '../cart';
+import { clearStoredCartToken, shippingMethodsPath } from '../cart';
 import type { AddressFields, Cart, Order, ShippingMethod } from '../types';
 
 interface PaymentMethod {
@@ -62,6 +62,7 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 	let summary: ReviewSummary | null = null;
 
 	const billing: AddressFields = { ...EMPTY_ADDRESS };
+	let email = '';
 	let selectedShipping = '';
 	let selectedPayment = '';
 	let error: string | null = null;
@@ -94,6 +95,20 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 			.catch( () => undefined );
 	}
 
+	function refreshShippingMethods() {
+		request< ShippingMethod[] >( 'GET', shippingMethodsPath( cartToken, billing ) )
+			.then( ( methods ) => {
+				shippingMethods = methods;
+
+				if ( ! methods.some( ( method ) => method.id === selectedShipping ) ) {
+					selectedShipping = '';
+				}
+
+				refreshSummary();
+			} )
+			.catch( () => undefined );
+	}
+
 	async function placeOrder() {
 		for ( const field of [ 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ] as const ) {
 			if ( ! billing[ field ] ) {
@@ -116,7 +131,7 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 		try {
 			const order = await request< Order >( 'POST', '/orders', {
 				cart_token: cartToken,
-				customer_email: ( container.querySelector( '[data-field="email"]' ) as HTMLInputElement )?.value ?? '',
+				customer_email: email,
 				customer_name: billing.full_name,
 				billing_address: billing,
 				shipping_address: billing,
@@ -169,10 +184,17 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 			input.addEventListener( 'input', () => {
 				billing[ field ] = ( input as HTMLInputElement ).value;
 			} );
+			// The country and state decide the shipping zone.
+			if ( 'country' === field || 'state' === field ) {
+				input.addEventListener( 'change', refreshShippingMethods );
+			}
 			return input;
 		} );
 
-		const emailInput = h( 'input', { type: 'email', placeholder: 'Email', 'data-field': 'email' } );
+		const emailInput = h( 'input', { type: 'email', placeholder: 'Email', 'data-field': 'email', value: email } );
+		emailInput.addEventListener( 'input', () => {
+			email = ( emailInput as HTMLInputElement ).value;
+		} );
 
 		const shippingSelect = h( 'select', {} );
 		shippingSelect.append( h( 'option', { value: '' }, [ 'Select shipping…' ] ) );
@@ -183,6 +205,7 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 			selectedShipping = ( shippingSelect as HTMLSelectElement ).value;
 			refreshSummary();
 		} );
+		( shippingSelect as HTMLSelectElement ).value = selectedShipping;
 
 		const paymentSelect = h( 'select', {} );
 		paymentSelect.append( h( 'option', { value: '' }, [ 'Select payment…' ] ) );
@@ -193,6 +216,7 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 			selectedPayment = ( paymentSelect as HTMLSelectElement ).value;
 			refreshSummary();
 		} );
+		( paymentSelect as HTMLSelectElement ).value = selectedPayment;
 
 		const placeOrderButton = h( 'button', { type: 'button', class: 'vulocart-sdk-place-order' }, [ placing ? 'Placing order…' : 'Place order' ] );
 		( placeOrderButton as HTMLButtonElement ).disabled = placing;
@@ -237,7 +261,7 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 
 	Promise.all( [
 		request< Cart >( 'GET', '/cart', undefined, { 'X-Cart-Token': cartToken } ),
-		request< ShippingMethod[] >( 'GET', '/shipping/methods' ),
+		request< ShippingMethod[] >( 'GET', shippingMethodsPath( cartToken, billing ) ),
 		request< PaymentMethod[] >( 'GET', '/payment/methods' ),
 	] )
 		.then( ( [ cartResponse, shippingResponse, paymentResponse ] ) => {

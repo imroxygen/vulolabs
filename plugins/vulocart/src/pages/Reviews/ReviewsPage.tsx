@@ -239,6 +239,12 @@ function ReviewsQueue() {
 					activeCategory="all"
 					search={ { placeholder: __( 'Search reviews…', 'vulocart' ) } }
 					emptyMessage={ __( 'No reviews yet', 'vulocart' ) }
+					noun={ __( 'reviews', 'vulocart' ) }
+					emptyState={ {
+						icon: 'star-o',
+						title: __( 'No reviews yet', 'vulocart' ),
+						description: __( 'When buyers review a product, the review waits here for your approval before it shows in your store.', 'vulocart' ),
+					} }
 					filters={ [ { key: 'product_id', label: __( 'Product', 'vulocart' ), type: 'select', size: 4, options: productOptions } ] }
 					bulkActions={ [
 						...STATUS_OPTIONS.filter( ( option ) => 'pending' !== option.value ).map( ( option ) => ( {

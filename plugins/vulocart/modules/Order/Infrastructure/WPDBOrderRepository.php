@@ -239,6 +239,15 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
             $where_values[]  = gmdate( 'Y-m-d 23:59:59', strtotime( (string) $args['date_to'] ) );
         }
 
+        // One customer's own orders (the customer account): theirs by account, or placed with their email as a guest.
+        // Exact matches, unlike `search` below, so one customer never sees another's orders.
+        if ( ! empty( $args['customer_user_id'] ) || ! empty( $args['customer_email'] ) ) {
+            $where_clauses[] = '(customer_user_id = %d OR (customer_email = %s AND %s <> \'\'))';
+            $where_values[]  = (int) ( $args['customer_user_id'] ?? 0 );
+            $where_values[]  = (string) ( $args['customer_email'] ?? '' );
+            $where_values[]  = (string) ( $args['customer_email'] ?? '' );
+        }
+
         // Matches order number, customer email, and customer name - the
         // three fields the admin grid's search box is realistically used
         // to look someone/something up by (Orders.tsx's search prop).
@@ -323,7 +332,9 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
         $wpdb->insert(
             $this->get_orders_table(),
             array(
-                'order_number'       => '',
+                // The number needs the row's id. Until then a value of its own: the column is unique, so two orders
+                // placed at the same moment must not both start out blank.
+                'order_number'       => 'new-' . wp_generate_password( 28, false ),
                 'access_token'       => $order->access_token,
                 'cart_token'         => $order->cart_token,
                 'customer_email'     => $order->customer_email,
@@ -391,6 +402,19 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
         unset( $this->cache[ $order->id ] );
 
         return $this->find( $order->id );
+    }
+
+    /**
+     * Marks an order's units as taken off stock. Atomic, and kept outside `Order`, so saving an older copy of the order
+     * can never clear it.
+     *
+     * @param int $id Order id.
+     * @return bool True for the one caller that may take the stock, false when it was already taken.
+     */
+    public function claim_stock( int $id ): bool {
+        global $wpdb;
+
+        return 1 === (int) $wpdb->query( $wpdb->prepare( "UPDATE {$this->get_orders_table()} SET stock_taken = 1 WHERE id = %d AND stock_taken = 0", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
     }
 
     /**

@@ -36,7 +36,6 @@
 	}
 
 	function addToCart( button, afterAdd ) {
-		var data = config();
 		var label = button.textContent;
 
 		button.classList.add( 'is-loading' );
@@ -66,6 +65,11 @@
 			var missing = null;
 
 			Array.prototype.forEach.call( purchase.querySelectorAll( '[data-vulocart-item-field]' ), function ( field ) {
+				// A box or option has its value whether or not it is ticked.
+				if ( ( 'checkbox' === field.type || 'radio' === field.type ) && ! field.checked ) {
+					return;
+				}
+
 				if ( ! field.value && field.hasAttribute( 'data-vulocart-item-required' ) ) {
 					missing = missing || field;
 				}
@@ -87,7 +91,7 @@
 			showPurchaseMessage( purchase, '' );
 		}
 
-		fetch( data.apiUrl + '/' + data.restUrl + '/cart/items', {
+		window.vulocartRequest( '/cart/items', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json', 'X-Cart-Token': cartToken() },
 			body: JSON.stringify( body ),
@@ -349,7 +353,7 @@
 	var COMPARE = 'vulocart_compare';
 
 	function api( path, options ) {
-		return fetch( data.apiUrl + '/' + data.restUrl + path, options ).then( function ( response ) {
+		return window.vulocartRequest( path, options ).then( function ( response ) {
 			if ( ! response.ok ) {
 				return response.json().then( function ( error ) {
 					throw new Error( error && error.message ? error.message : '' );

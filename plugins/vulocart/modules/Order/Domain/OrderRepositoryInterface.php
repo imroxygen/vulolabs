@@ -55,7 +55,7 @@ interface OrderRepositoryInterface {
     /**
      * Returns a page of orders, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, payment_status?: string, fulfillment_status?: string, search?: string, date_from?: string, date_to?: string} $args Pagination/filter args.
+     * @param array{page?: int, per_page?: int, payment_status?: string, fulfillment_status?: string, search?: string, date_from?: string, date_to?: string, customer_user_id?: int, customer_email?: string} $args Pagination/filter args.
      * @return array{data: Order[], total: int}
      */
     public function paginate( array $args = array() ): array;
@@ -66,6 +66,15 @@ interface OrderRepositoryInterface {
      * @return array<string, int> Status value => count.
      */
     public function count_by_fulfillment_status(): array;
+
+    /**
+     * Marks an order's units as taken off stock. Atomic, and kept outside `Order`, so saving an older copy of the order
+     * can never clear it.
+     *
+     * @param int $id Order id.
+     * @return bool True for the one caller that may take the stock, false when it was already taken.
+     */
+    public function claim_stock( int $id ): bool;
 
     /**
      * Persists a new order (without items - see insert_item()).

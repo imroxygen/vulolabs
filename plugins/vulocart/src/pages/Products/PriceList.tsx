@@ -11,6 +11,8 @@ interface PriceListProps {
 	/** The currency symbol shown in front of amount inputs. */
 	symbol: string;
 	money: ( amount: number ) => string;
+	/** Ask for a number of sites per price, for products sold with a license key. */
+	withActivations?: boolean;
 }
 
 /**
@@ -18,7 +20,7 @@ interface PriceListProps {
  * marker, a menu), and "Add another price". One-time ships in Free; a plugin adds the other types and their inputs
  * through `getPriceTypes()`'s filter, and this list renders whatever it is given - it never names a type.
  */
-export function PriceList( { prices, onChange, symbol, money }: PriceListProps ) {
+export function PriceList( { prices, onChange, symbol, money, withActivations = false }: PriceListProps ) {
 	const types = getPriceTypes();
 	const typeOf = ( value: string ): PriceTypeDef | undefined => types.find( ( type ) => type.value === value );
 
@@ -255,6 +257,19 @@ export function PriceList( { prices, onChange, symbol, money }: PriceListProps )
 							{ field.hint && <p className="vulocart-field-hint">{ field.hint }</p> }
 						</div>
 					) ) }
+
+					{ withActivations && withName && (
+						<div className="vulocart-price-field">
+							<label htmlFor={ `${ price.id }-activations` }>{ __( 'Sites / devices per key', 'vulocart' ) }</label>
+							<TextInput
+								type="number"
+								name={ `${ price.id }-activations` }
+								value={ price.activations }
+								onChange={ ( value ) => patch( price.id, { activations: String( value ) } ) }
+							/>
+							<p className="vulocart-field-hint">{ __( 'Blank uses the number under Digital Delivery.', 'vulocart' ) }</p>
+						</div>
+					) }
 				</div>
 
 				{ problem && <p className="vulocart-price-problem">{ problem }</p> }

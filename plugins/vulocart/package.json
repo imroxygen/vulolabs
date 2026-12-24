@@ -24,6 +24,7 @@
 		"build": "pnpm run build:project",
 		"build:project": "pnpm --if-present \"/^build:project:.*$/\"",
 		"build:project:bundle": "wireit",
+		"build:sdk": "pnpm --filter @vulocart/sdk run build",
 		"build:release": "pnpm run version && pnpm run build:zip",
 		"build:zip": "pnpm install && pnpm run readme && pnpm run build:project && pnpm run makepot && pnpm run makejson && pnpm run release",
 		"watch": "pnpm run watch:build",
@@ -40,7 +41,8 @@
 		"fix:php": "composer run-script phpfix",
 		"test": "pnpm test:unit",
 		"test:unit": "pnpm test:php",
-		"test:php": "./vendor/bin/phpunit -c ./phpunit.xml.dist",
+		"test:php": "node ../../tools/scripts/wp-env.mjs run tests-cli --env-cwd=wp-content/plugins/vulocart vendor/bin/phpunit -c phpunit.xml.dist",
+		"test:php:direct": "./vendor/bin/phpunit -c ./phpunit.xml.dist",
 		"env:create": "node ../../tools/scripts/wp-env.mjs start && pnpm run env:start:database",
 		"env:start": "node ../../tools/scripts/wp-env.mjs start && pnpm run env:start:database",
 		"env:start:database": "node ../../tools/scripts/docker-compose.mjs && docker compose up -d",
@@ -64,13 +66,14 @@
 	},
 	"wireit": {
 		"build:project:bundle": {
-			"command": "wp-scripts build --progress && pnpm run minify && pnpm run move && pnpm run clean",
+			"command": "pnpm run build:sdk && wp-scripts build --progress && pnpm run minify && pnpm run move && pnpm run clean",
 			"files": [
 				"src/**/*.{js,jsx,ts,tsx,scss,png,jpg,jpeg,gif,svg,webp}",
 				"modules/**/*.{js,jsx,ts,tsx,scss,png,jpg,jpeg,gif,svg,webp}",
 				"webpack.config.js",
+				"../../tools/webpack/**",
 				"tsconfig.json",
-				"packages/sdk/dist/vulocart-sdk.js"
+				"packages/sdk/{src/**/*.ts,build.mjs,package.json}"
 			],
 			"output": [
 				"assets/**"

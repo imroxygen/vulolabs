@@ -13,15 +13,18 @@ interface ProModuleHintProps {
 }
 
 /**
- * A compact line inside a product card where a Pro module's block would be, shown while that block isn't
- * there: it says what's missing and offers the one fix - the Pro popup (Pro not installed or not licensed) or
- * switching the module on in place. Same decision `EngineScreen`'s `ModuleRequired` makes for whole pages.
+ * A compact line inside a product card where a module's block would be, shown while that block isn't
+ * there: it says what's missing and offers the one fix - the Pro popup (a Pro module, with Pro not installed or not
+ * licensed) or switching the module on in place. Same decision `EngineScreen`'s `ModuleRequired` makes for whole pages.
  */
 export function ProModuleHint( { module, title, description }: ProModuleHintProps ) {
 	const [ busy, setBusy ] = useState( false );
 	const [ failed, setFailed ] = useState( false );
 
-	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( entry ) => entry.id === moduleCardId( module ) )?.name;
+	const card = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( entry ) => entry.id === moduleCardId( module ) );
+	const moduleName = card?.name;
+	// A module that ships in VuloCart itself (Product Variants) only needs switching on; a Pro one needs Pro first.
+	const needsPro = card?.proModule ?? true;
 	const hasPro = !! vulocartLocalizer.pro_version;
 	const licensed = !! vulocartLocalizer.is_data_populated;
 
@@ -44,7 +47,7 @@ export function ProModuleHint( { module, title, description }: ProModuleHintProp
 
 	let action;
 
-	if ( ! hasPro || ! licensed ) {
+	if ( needsPro && ( ! hasPro || ! licensed ) ) {
 		action = <UpgradeToPro className="vulocart-pro-hint-button" feature={ { title, description } } />;
 	} else {
 		action = (

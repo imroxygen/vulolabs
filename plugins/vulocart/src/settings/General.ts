@@ -82,7 +82,7 @@ export default {
 		{
 			key: 'general-section-products',
 			type: 'section',
-			icon: 'product',
+			icon: 'add-product',
 			title: __( 'Adding products', 'vulocart' ),
 			desc: __( 'How the Add Product screen starts.', 'vulocart' ),
 		},

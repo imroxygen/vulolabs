@@ -60,8 +60,10 @@ const isOn = ( value: unknown ) => Array.isArray( value ) ? value.length > 0 : !
  * Settings → Commerce → Payments, laid out like VuloMail's Connections: a section on the left, and
  * on the right a list of payment methods with Enable/Configure buttons. Each method's own fields open
  * in a popup. Writes go straight to the Settings REST endpoint, so there is no Save button.
+ *
+ * With `methodsOnly` only that list is shown, for the setup wizard's Payments step.
  */
-const PaymentsPanel = () => {
+const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => {
 	const [ values, setValues ] = useState< Values | null >( null );
 	const [ editing, setEditing ] = useState< Group | null >( null );
 	const [ draft, setDraft ] = useState< Values >( {} );
@@ -206,7 +208,7 @@ const PaymentsPanel = () => {
 
 	return (
 		<>
-			{ generalGroups.map( ( group ) => (
+			{ ! methodsOnly && generalGroups.map( ( group ) => (
 				<div className="settings-section-group" key={ group.key }>
 					<div className="settings-left-section">
 						<SectionComponent icon={ group.icon } title={ group.title } desc={ group.desc } />
@@ -221,15 +223,15 @@ const PaymentsPanel = () => {
 				</div>
 			) ) }
 
-			<div className="settings-section-group">
-				<div className="settings-left-section">
+			<div className={ methodsOnly ? undefined : 'settings-section-group' }>
+				{ ! methodsOnly && <div className="settings-left-section">
 					<SectionComponent
 						icon="payment"
 						title={ __( 'Payment methods', 'vulocart' ) }
 						desc={ __( 'Turn on the ways buyers can pay. Card gateways from Pro appear here once their module is active.', 'vulocart' ) }
 					/>
-				</div>
-				<div className="settings-right-section">
+				</div> }
+				<div className={ methodsOnly ? undefined : 'settings-right-section' }>
 					<FormGroupWrapperComponent>
 						<FormGroupComponent>
 							<SettingRowComponent rows={ rows } />

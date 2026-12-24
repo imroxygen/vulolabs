@@ -1,6 +1,6 @@
 /* global vulocartLocalizer */
 import { useEffect, useRef, useState } from '@wordpress/element';
-import type { JSX } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { useLocation, Link } from 'react-router-dom';
@@ -37,6 +37,10 @@ function resolveRegionFields( modal: Field[], values: Record< string, unknown > 
  * Settings screen. Settings are one flat option (`Utill::SETTINGS_KEY`). `getTemplateData()`
  * (services/templateService.ts) scans `src/settings/*.ts` for the tabs.
  */
+// Tabs with no autosaved fields (Licensing has its own Activate button, Logs only reads), where "Changes save
+// automatically" in the header would be untrue.
+const NO_AUTOSAVE_TABS = [ 'licensing', 'debug-log' ];
+
 const Settings = () => {
 	const [ isLoading, setIsLoading ] = useState( true );
 	const [ error, setError ] = useState< string | null >( null );
@@ -182,6 +186,8 @@ const Settings = () => {
 					      drawn after the declarative ones. */ }
 					{ settingModal?.AfterComponent && <settingModal.AfterComponent /> }
 					{ settingModal?.PanelComponent && <settingModal.PanelComponent /> }
+					{ /* `vulocart_settings_after`: a module's own card at the end of a tab. */ }
+					{ applyFilters( 'vulocart_settings_after', null, { settingId: currentTab } ) as ReactNode }
 					</>
 				) : (
 					<>{ __( 'Loading…', 'vulocart' ) }</>
@@ -218,7 +224,11 @@ const Settings = () => {
 				// rows). Without it the fields sit flush against their labels and the row edges.
 				className="admin-settings vulocart-settings"
 				menuIcon
-				saveStatus={ saveStatus }
+				saveStatus={
+					NO_AUTOSAVE_TABS.includes( location.get( 'subtab' ) ?? '' )
+						? undefined
+						: saveStatus
+				}
 			/>
 		</SettingProvider>
 	);

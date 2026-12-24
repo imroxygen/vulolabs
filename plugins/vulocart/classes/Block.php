@@ -34,27 +34,24 @@ class Block {
      */
     public function __construct() {
         add_action( 'init', array( $this, 'register_blocks' ) );
-        add_action( 'wp_head', array( $this, 'print_frontend_config' ) );
+        add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_config' ), 1 );
+        add_action( 'wp_head', array( $this, 'announce_frontend_config' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_shared_vendors_chunk' ), 20 );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_storefront_bootstrap' ), 21 );
         add_action( 'save_post', array( $this, 'clear_block_page_url_cache' ) );
+        add_action( 'deleted_post', array( $this, 'clear_block_page_url_cache' ) );
     }
 
     /**
-     * Prints a tiny inline `vulocartFrontendData` global on every frontend
-     * page load - deliberately not `wp_localize_script()` against a
-     * specific block's auto-generated view-script handle (fragile to
-     * depend on WordPress's exact handle-naming convention); `wp_head`
-     * always runs before any `viewScript` (typically footer-enqueued), so
-     * this is guaranteed to exist by the time a block's view.js runs.
-     * Cheap and harmless to print unconditionally even on pages with no
-     * VuloCart block - same tradeoff Cart/Order's public REST routes
-     * already accept (no nonce needed since these routes don't require
-     * one, see RestAPI/Controllers/Cart.php's own docblock).
+     * Adds the small `vulocartFrontendData` global to every frontend page, as an inline script on its own source-less
+     * handle (`vulocart-frontend-data`) - deliberately not `wp_localize_script()` against a specific block's
+     * auto-generated view-script handle (fragile to depend on WordPress's exact handle-naming convention). The handle
+     * prints in the head, so the global exists before any block's `viewScript` (footer) runs. Cheap and harmless on
+     * pages with no VuloCart block - same tradeoff Cart/Order's public REST routes already accept.
      *
      * @return void
      */
-    public function print_frontend_config(): void {
+    public function enqueue_frontend_config(): void {
         $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
 
         $config = array(
@@ -84,6 +81,8 @@ class Block {
             // What the checkout shows by default (Settings → Checkout); a checkout block can override both for its page.
             'checkoutExtras'        => $this->checkout_list( $settings['checkout_extras'], array( 'order_notes', 'address_autocomplete' ), array() ),
             'checkoutSteps'           => $this->checkout_list( $settings['checkout_steps'], array( 'customer', 'address', 'shipping', 'payment', 'review' ), array( 'customer', 'payment' ) ),
+            // The order summary's coupon field, while the Coupons module ("Marketing" card) is on.
+            'couponsEnabled'          => VuloCart()->modules->is_active( 'coupons' ),
             'checkoutFields'          => $this->checkout_list( array_merge( (array) $settings['checkout_fields'], 'hidden' === $settings['checkout_phone'] ? array() : array( 'phone' ) ), array( 'name', 'phone', 'address_2' ), array() ),
             'homeUrl'                 => esc_url_raw( home_url( '/' ) ),
             // Only the signed-in shopper's own address, so one-click checkout can offer it as the default.
@@ -100,11 +99,23 @@ class Block {
             // has to fill in by hand.
             'checkoutPageUrl'         => $this->find_page_url_with_block( 'vulocart/checkout' ),
             'cartPageUrl'            => $this->find_page_url_with_block( 'vulocart/cart' ),
+            'accountPageUrl'         => $this->find_page_url_with_block( 'vulocart/account' ),
+            // The signed-in shopper's own REST calls (the account page) need a nonce for WordPress to see the session.
+            'restNonce'              => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
             'shopPageUrl'            => $this->find_page_url_with_block( 'vulocart/product-collection' ),
         );
 
-        echo '<script id="vulocart-frontend-data">window.vulocartFrontendData = ' . wp_json_encode( $config ) . ';</script>' . "\n"; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- a ~2-property inline config object, not a real script asset; every other frontend block's view.js depends on this existing before it runs (see docblock).
+        wp_register_script( 'vulocart-frontend-data', false, array(), VULOCART_PLUGIN_VERSION, false );
+        wp_enqueue_script( 'vulocart-frontend-data' );
+        wp_add_inline_script( 'vulocart-frontend-data', 'window.vulocartFrontendData = ' . wp_json_encode( $config ) . ';' );
+    }
 
+    /**
+     * Fires `vulocart_frontend_config_printed` on `wp_head`, once the config above is on the page.
+     *
+     * @return void
+     */
+    public function announce_frontend_config(): void {
         /**
          * Fires unconditionally on every `wp_head`, same "cheap and
          * harmless" posture this whole method already has - lets
@@ -220,14 +231,14 @@ class Block {
      * `checkoutPageUrl` and `shopPageUrl` in `vulocartFrontendData`, so storefront blocks can link to each other
      * (for example the "Go to checkout" link) without the merchant entering a page URL in Settings.
      *
-     * The result is cached in a transient and cleared on every `save_post` (clear_block_page_url_cache()). It only
+     * The result is cached in a transient and cleared on every `save_post` and `deleted_post` (clear_block_page_url_cache()). It only
      * needs to be roughly fresh: a page's blocks rarely change, and a stale URL for one save is harmless.
      *
      * @param string $block_name Registered block name, e.g. 'vulocart/checkout'.
      * @return string|null Permalink, or null if no published page/post has this block.
      */
     private function find_page_url_with_block( string $block_name ): ?string {
-        $cache_key = 'vulocart_page_url_' . str_replace( '/', '_', $block_name );
+        $cache_key = self::page_url_cache_key( $block_name );
         $cached    = get_transient( $cache_key );
 
         if ( false !== $cached ) {
@@ -251,18 +262,30 @@ class Block {
     }
 
     /**
-     * Clears find_page_url_with_block()'s cache whenever any post/page is
-     * saved - cheap and broad rather than trying to detect exactly which
-     * save could have added/removed a `vulocart/checkout`/
-     * `vulocart/product-collection` block, since `save_post` isn't hot enough
-     * (admin-only, infrequent) to make that precision worth the
-     * complexity.
+     * The transient key a block's page URL is cached under. Shared with `Storefront::page_url_with()`, which caches
+     * the same lookup.
+     *
+     * The key carries a version number (the `vulocart_page_url_cache_version` option) so that
+     * clear_block_page_url_cache() can drop every cached URL at once, whatever block it was for: the Storefront caches
+     * any block a page asks about (a Compare page, for example), so there is no fixed list of keys to delete. Keys of
+     * an older version are never read again and expire within the hour.
+     *
+     * @param string $block_name Registered block name, e.g. 'vulocart/checkout'.
+     * @return string
+     */
+    public static function page_url_cache_key( string $block_name ): string {
+        return 'vulocart_page_url_' . (int) get_option( 'vulocart_page_url_cache_version', 0 ) . '_' . str_replace( '/', '_', $block_name );
+    }
+
+    /**
+     * Drops every cached block page URL whenever a post or page is saved (which includes trashing and restoring) or
+     * deleted. Cheap and broad rather than working out which save could have added or removed a block: saves are
+     * admin-only and infrequent.
      *
      * @return void
      */
     public function clear_block_page_url_cache(): void {
-        delete_transient( 'vulocart_page_url_vulocart_checkout' );
-        delete_transient( 'vulocart_page_url_vulocart_products' );
+        update_option( 'vulocart_page_url_cache_version', (int) get_option( 'vulocart_page_url_cache_version', 0 ) + 1, true );
     }
 
     /**
@@ -367,6 +390,13 @@ class Block {
 
         if ( file_exists( $engine_css ) ) {
             wp_enqueue_style( 'vulocart-checkout-engine', VuloCart()->plugin_url . 'assets/styles/block/checkout/view.css', array(), (string) filemtime( $engine_css ) );
+        }
+
+        // The customer account block's stylesheet, only where that block is.
+        $account_css = VuloCart()->plugin_path . 'assets/styles/block/account/view.css';
+
+        if ( file_exists( $account_css ) && is_singular() && has_block( 'vulocart/account', get_post() ) ) {
+            wp_enqueue_style( 'vulocart-account', VuloCart()->plugin_url . 'assets/styles/block/account/view.css', array(), (string) filemtime( $account_css ) );
         }
 
         $asset_file = VuloCart()->plugin_path . 'assets/js/storefront.asset.php';
