@@ -189,4 +189,11 @@ export const inventoryExtraViews: Record< string, EngineView > = {
 		module: 'suppliers',
 		pro: true,
 	},
+	waitlists: {
+		title: __( 'Waitlists', 'vulocart' ),
+		description: __( 'Who wants to know when something is back in stock or released, and what is pre-ordered.', 'vulocart' ),
+		icon: 'mail',
+		module: 'stock-alerts',
+		pro: true,
+	},
 };

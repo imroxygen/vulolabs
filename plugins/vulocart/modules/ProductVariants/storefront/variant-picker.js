@@ -93,6 +93,10 @@
 			} else {
 				status.textContent = variant.price;
 			}
+
+			// For scripts that follow the choice: null while nothing complete is chosen.
+			root.vulocartVariant = variant || null;
+			root.dispatchEvent( new CustomEvent( 'vulocart:variant', { bubbles: true, detail: root.vulocartVariant } ) );
 		}
 
 		selects.forEach( function ( select ) {
