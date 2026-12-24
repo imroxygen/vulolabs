@@ -6,11 +6,11 @@
  */
 
 /**
- * Covers Util::is_available() (role/user exclusion) and
- * Util::is_available_for_product() (product/category/tag/brand exclusion) -
+ * Covers Util::is_user_eligible_for_enquiry() (role/user exclusion) and
+ * Util::is_product_eligible_for_enquiry() (product/category/tag/brand exclusion) -
  * the gate every enquiry button/form on the frontend is built on.
  */
-class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
+class CatalogX_Enquiry_Util_Eligibility_Test extends WP_UnitTestCase {
 
     /**
      * The settings option key the exclusion settings live under.
@@ -46,12 +46,12 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_with_no_exclusions_returns_true() {
+    public function test_is_product_eligible_for_enquiry_with_no_exclusions_returns_true() {
         $product = new WC_Product_Simple();
         $product->set_name( 'Enquiry Available Product' );
         $product->save();
 
-        $this->assertTrue( \CatalogX\Enquiry\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertTrue( \CatalogX\Enquiry\Util::is_product_eligible_for_enquiry( $product->get_id() ) );
     }
 
     /**
@@ -60,7 +60,7 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_excludes_a_listed_product() {
+    public function test_is_product_eligible_for_enquiry_excludes_a_listed_product() {
         $product = new WC_Product_Simple();
         $product->set_name( 'Enquiry Excluded Product' );
         $product->save();
@@ -71,7 +71,7 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertFalse( \CatalogX\Enquiry\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertFalse( \CatalogX\Enquiry\Util::is_product_eligible_for_enquiry( $product->get_id() ) );
     }
 
     /**
@@ -81,7 +81,7 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_ignores_unrelated_category_exclusion() {
+    public function test_is_product_eligible_for_enquiry_ignores_unrelated_category_exclusion() {
         $other_category = wp_insert_term( 'Excluded Category', 'product_cat' );
 
         $product = new WC_Product_Simple();
@@ -94,7 +94,7 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertTrue( \CatalogX\Enquiry\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertTrue( \CatalogX\Enquiry\Util::is_product_eligible_for_enquiry( $product->get_id() ) );
     }
 
     /**
@@ -102,7 +102,7 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_excludes_a_product_in_an_excluded_category() {
+    public function test_is_product_eligible_for_enquiry_excludes_a_product_in_an_excluded_category() {
         $category = wp_insert_term( 'Excluded Category', 'product_cat' );
 
         $product = new WC_Product_Simple();
@@ -116,7 +116,7 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertFalse( \CatalogX\Enquiry\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertFalse( \CatalogX\Enquiry\Util::is_product_eligible_for_enquiry( $product->get_id() ) );
     }
 
     /**
@@ -135,7 +135,7 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertFalse( \CatalogX\Enquiry\Util::is_available() );
+        $this->assertFalse( \CatalogX\Enquiry\Util::is_user_eligible_for_enquiry() );
     }
 
     /**
@@ -148,6 +148,6 @@ class CatalogX_Enquiry_Util_Is_Available_Test extends WP_UnitTestCase {
         $user_id = self::factory()->user->create( array( 'role' => 'customer' ) );
         wp_set_current_user( $user_id );
 
-        $this->assertTrue( \CatalogX\Enquiry\Util::is_available() );
+        $this->assertTrue( \CatalogX\Enquiry\Util::is_user_eligible_for_enquiry() );
     }
 }

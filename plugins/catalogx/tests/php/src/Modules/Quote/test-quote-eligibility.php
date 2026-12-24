@@ -6,14 +6,14 @@
  */
 
 /**
- * Covers Util::is_available() (role/user exclusion) and
- * Util::is_available_for_product() (product/category/tag/brand exclusion) -
+ * Covers Util::is_user_eligible_for_quote() (role/user exclusion) and
+ * Util::is_product_eligible_for_quote() (product/category/tag/brand exclusion) -
  * the gate the "Request a Quote" button is built on. Mirrors the sibling
  * Enquiry\Util test, since both modules share the same
  * catalogx_enquiry_quote_exclusion_settings option, just different keys
  * inside it (quote_exclusion_value_* vs enquiry_exclusion_value_*).
  */
-class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
+class CatalogX_Quote_Util_Eligibility_Test extends WP_UnitTestCase {
 
     /**
      * The settings option key the exclusion settings live under.
@@ -49,12 +49,12 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_with_no_exclusions_returns_true() {
+    public function test_is_product_eligible_for_quote_with_no_exclusions_returns_true() {
         $product = new WC_Product_Simple();
         $product->set_name( 'Quote Available Product' );
         $product->save();
 
-        $this->assertTrue( \CatalogX\Quote\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertTrue( \CatalogX\Quote\Util::is_product_eligible_for_quote( $product->get_id() ) );
     }
 
     /**
@@ -63,7 +63,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_excludes_a_listed_product() {
+    public function test_is_product_eligible_for_quote_excludes_a_listed_product() {
         $product = new WC_Product_Simple();
         $product->set_name( 'Quote Excluded Product' );
         $product->save();
@@ -74,7 +74,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertFalse( \CatalogX\Quote\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertFalse( \CatalogX\Quote\Util::is_product_eligible_for_quote( $product->get_id() ) );
     }
 
     /**
@@ -82,7 +82,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_excludes_a_product_with_an_excluded_tag() {
+    public function test_is_product_eligible_for_quote_excludes_a_product_with_an_excluded_tag() {
         $tag = wp_insert_term( 'Excluded Quote Tag', 'product_tag' );
 
         $product = new WC_Product_Simple();
@@ -96,7 +96,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertFalse( \CatalogX\Quote\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertFalse( \CatalogX\Quote\Util::is_product_eligible_for_quote( $product->get_id() ) );
     }
 
     /**
@@ -105,7 +105,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
      *
      * @return void
      */
-    public function test_is_available_for_product_ignores_unrelated_tag_exclusion() {
+    public function test_is_product_eligible_for_quote_ignores_unrelated_tag_exclusion() {
         $other_tag = wp_insert_term( 'Excluded Quote Tag', 'product_tag' );
 
         $product = new WC_Product_Simple();
@@ -118,7 +118,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertTrue( \CatalogX\Quote\Util::is_available_for_product( $product->get_id() ) );
+        $this->assertTrue( \CatalogX\Quote\Util::is_product_eligible_for_quote( $product->get_id() ) );
     }
 
     /**
@@ -137,7 +137,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertFalse( \CatalogX\Quote\Util::is_available() );
+        $this->assertFalse( \CatalogX\Quote\Util::is_user_eligible_for_quote() );
     }
 
     /**
@@ -156,7 +156,7 @@ class CatalogX_Quote_Util_Is_Available_Test extends WP_UnitTestCase {
             $this->option_key
         );
 
-        $this->assertFalse( \CatalogX\Quote\Util::is_available() );
+        $this->assertFalse( \CatalogX\Quote\Util::is_user_eligible_for_quote() );
     }
 
     /**

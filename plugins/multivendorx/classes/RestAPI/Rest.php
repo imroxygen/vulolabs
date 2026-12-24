@@ -394,7 +394,7 @@ class Rest {
     }
 
     /**
-     * Get the current user's active store, if they belong to it.
+     * Get the current user's active store, if they belong to it and it is approved.
      *
      * @return int Store ID, or 0.
      */
@@ -409,7 +409,13 @@ class Rest {
             return 0;
         }
 
-        return StoreUtil::current_user_can_manage_store( $store_id ) ? $store_id : 0;
+        if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
+            return 0;
+        }
+
+        $store = new Store( $store_id );
+
+        return 'active' === $store->get( Utill::STORE_SETTINGS_KEYS['status'] ) ? $store_id : 0;
     }
 
     /**
@@ -435,11 +441,15 @@ class Rest {
             return 'shop_coupon' !== $post_type;
         }
 
+        if ( 'shop_coupon' === $post_type ) {
+            return false;
+        }
+
         if ( 'publish' !== get_post_status( $object_id ) ) {
             return false;
         }
 
-        return 'shop_coupon' !== $post_type || $this->get_object_store_id( $post_type, $object_id ) > 0;
+        return true;
     }
 
     /**
