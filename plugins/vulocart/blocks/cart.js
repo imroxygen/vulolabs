@@ -45,12 +45,11 @@
 	}
 
 	function api( path, options ) {
-		var data = config();
 		var init = options || {};
 
 		init.headers = Object.assign( { 'Content-Type': 'application/json', 'X-Cart-Token': token() }, init.headers || {} );
 
-		return fetch( data.apiUrl + '/' + data.restUrl + path, init ).then( function ( response ) {
+		return window.vulocartRequest( path, init ).then( function ( response ) {
 			if ( ! response.ok ) {
 				throw new Error( 'HTTP ' + response.status );
 			}

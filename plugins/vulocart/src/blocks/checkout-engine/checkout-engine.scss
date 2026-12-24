@@ -775,6 +775,105 @@
 	}
 }
 
+// The order summary's coupon field (CouponField.tsx): a link-style toggle, then a field with its Apply button.
+.vulocart-checkout-coupon {
+	margin: 0 0 1.125rem;
+	font-size: 0.9375rem;
+
+	button {
+		cursor: pointer;
+		font: inherit;
+	}
+
+}
+
+// Each applied code, with what it takes off and its own Remove.
+.vulocart-checkout-coupon-codes {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0 0 0.75rem;
+	padding: 0;
+	list-style: none;
+}
+
+.vulocart-checkout-coupon-code {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.625rem 0.875rem;
+	border: 1px dashed var(--vc-line-strong);
+	border-radius: var(--vc-radius-input);
+
+	strong {
+		color: #15803d;
+	}
+}
+
+.vulocart-checkout-coupon-toggle,
+.vulocart-checkout-coupon-remove {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+
+	&:hover {
+		color: var(--vc-accent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+.vulocart-checkout-coupon-remove {
+	color: var(--vc-muted);
+	font-size: 0.875rem;
+}
+
+.vulocart-checkout-coupon-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.5rem;
+
+	button {
+		min-height: 3rem;
+		padding: 0 1.125rem;
+		border: 1px solid var(--vc-line-strong);
+		border-radius: var(--vc-radius-btn);
+		background: transparent;
+		color: inherit;
+		font-weight: 600;
+
+		&:hover:not(:disabled) {
+			background: var(--vc-soft);
+		}
+
+		&:disabled {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+	}
+}
+
+.vulocart-checkout-coupon .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.vulocart-checkout-coupon-error {
+	margin: 0.5rem 0 0;
+	color: var(--vc-danger);
+	font-size: 0.875rem;
+}
+
 .vulocart-checkout-summary-rows {
 	display: grid;
 	gap: 0.625rem;
@@ -969,4 +1068,96 @@
 	&.is-bad {
 		color: var(--vc-danger);
 	}
+}
+
+// ------------------------------------------------------------ Order sections (downloads, codes, bookings)
+
+.vulocart-checkout-confirmation .vulocart-order-sections {
+	width: 100%;
+	text-align: start;
+}
+
+.vulocart-order-sections {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+}
+
+.vulocart-order-section {
+	padding: 0.875rem 1rem;
+	border: 1px solid var(--vc-line, #e5e7eb);
+	border-radius: 0.75rem;
+
+	h4 {
+		margin: 0 0 0.5rem;
+		font-size: 0.9375rem;
+	}
+
+	ul {
+		display: grid;
+		gap: 0.375rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 0.75rem;
+	}
+
+	a {
+		font-weight: 600;
+	}
+}
+
+.vulocart-order-section-value {
+	color: var(--vc-muted, #6b7280);
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+.vulocart-order-account-link {
+	margin-top: 0.5rem;
+	font-weight: 600;
+}
+
+// Online payment forms (payments/StripeWidget.tsx, payments/PaypalWidget.tsx).
+.vulocart-stripe-widget,
+.vulocart-paypal-widget {
+	display: grid;
+	gap: 0.75rem;
+	max-width: 28rem;
+	margin-top: 0.75rem;
+}
+
+.vulocart-stripe-card {
+	padding: 0.75rem 0.875rem;
+	border: 1px solid var(--vc-line-strong);
+	border-radius: var(--vc-radius-input);
+	background: var(--wp--preset--color--base, Canvas);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.vulocart-payment-widget-note {
+	margin: 0;
+	color: var(--vc-muted);
+	font-size: 0.875rem;
+}
+
+.vulocart-payment-widget-error {
+	margin: 0;
+	color: var(--vc-danger);
+	font-size: 0.875rem;
+}
+
+.vulocart-payment-widget-confirmed {
+	margin: 0;
+	font-weight: 600;
+	font-size: 0.875rem;
 }

@@ -120,6 +120,18 @@ class WPDBProductRepository implements ProductRepositoryInterface {
     }
 
     /**
+     * Finds one product by id, reading the database even when this request already loaded it.
+     *
+     * @param int $id Product id.
+     * @return Product|null
+     */
+    public function refresh( int $id ): ?Product {
+        unset( $this->cache[ $id ] );
+
+        return $this->find( $id );
+    }
+
+    /**
      * Returns a page of products, optionally filtered.
      *
      * @param array{page?: int, per_page?: int, type?: string, status?: string, search?: string, category?: string} $args Pagination/filter args.
@@ -177,7 +189,9 @@ class WPDBProductRepository implements ProductRepositoryInterface {
             'featured'     => array( 'meta LIKE %s', '%"featured":true%' ),
             'out_of_stock' => array( 'meta LIKE %s', '%"stock_status":"out_of_stock"%' ),
             'hidden'       => array( 'meta LIKE %s', '%"catalog_visibility":"hidden"%' ),
-            'no_price'     => array( 'price IS NULL', null ),
+            // The column is only a cache: a product whose prices live in `meta.prices` can leave it NULL and still
+            // sell, so "no price" also means no stored amount there.
+            'no_price'     => array( '( price IS NULL AND meta NOT REGEXP %s )', '"amount":[0-9]' ),
         );
 
         if ( ! empty( $args['view'] ) && isset( $views[ $args['view'] ] ) ) {

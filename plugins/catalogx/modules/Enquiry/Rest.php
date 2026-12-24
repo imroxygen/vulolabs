@@ -106,28 +106,28 @@ class Rest {
             // (the enquiry cart's own form), so it must never override an explicitly submitted
             // product. Checking it first and falling back to the submission would let a stale
             // Pro enquiry-cart session hijack an unrelated single-product submission.
-            $product_info  = array();
-            $cart_products = json_decode( (string) $product_id_param, true );
+            $product_quantities = array();
+            $cart_products      = json_decode( (string) $product_id_param, true );
 
             if ( $product_id ) {
-                $product_info[ $product_id ] = $quantity;
+                $product_quantities[ $product_id ] = $quantity;
             } elseif ( is_array( $cart_products ) ) {
                 foreach ( $cart_products as $cart_product_id => $cart_quantity ) {
-                    $product_info[ absint( $cart_product_id ) ] = absint( $cart_quantity );
+                    $product_quantities[ absint( $cart_product_id ) ] = absint( $cart_quantity );
                 }
             } else {
-                $product_info = apply_filters( 'catalogx_set_enquiry_product_info', array() );
+                $product_quantities = apply_filters( 'catalogx_set_enquiry_product_info', array() );
             }
 
             // catalogx_create_item_permissions_check() only checks the user's capability, not the
             // per-user/role and per-product/category/store exclusion rules - enforce those here too,
             // so a direct REST call can't bypass them the way submitting through the UI never could.
-            if ( ! Util::is_available() ) {
+            if ( ! Util::is_user_eligible_for_enquiry() ) {
                 return new \WP_Error( 'catalogx_enquiry_not_available', __( 'Enquiries are not available for your account.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
             }
 
-            foreach ( array_keys( $product_info ) as $enquiry_product_id ) {
-                if ( ! Util::is_available_for_product( (int) $enquiry_product_id ) ) {
+            foreach ( array_keys( $product_quantities ) as $enquiry_product_id ) {
+                if ( ! Util::is_product_eligible_for_enquiry( (int) $enquiry_product_id ) ) {
                     return new \WP_Error( 'catalogx_enquiry_not_available', __( 'Enquiries are not available for one or more of these products.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
                 }
             }
@@ -176,7 +176,7 @@ class Rest {
 
             // Prepare enquiry_record for insertion.
             $enquiry_record = array(
-                'product_info'           => serialize( $product_info ),
+                'product_info'           => serialize( $product_quantities ),
                 'user_id'                => $user->ID,
                 'user_name'              => $customer_name ?? $user_name,
                 'user_email'             => $customer_email ?? $user_email,
@@ -216,7 +216,7 @@ class Rest {
                         'to_user_id'   => $to_user_id,
                         'from_user_id' => $user->ID,
                         'chat_message' => $chat_message,
-                        'product_id'   => wp_json_encode( $product_info ),
+                        'product_id'   => wp_json_encode( $product_quantities ),
                         'enquiry_id'   => $enquiry_id,
                         'status'       => 'unread',
                         'is_read'      => 0,
@@ -239,7 +239,7 @@ class Rest {
                         'enquiry_id'          => $enquiry_id,
                         'user_name'           => $customer_name ?? $user_name,
                         'user_email'          => $customer_email ?? $user_email,
-                        'product_id'          => $product_info,
+                        'product_id'          => $product_quantities,
                         'variations'          => $product_variations,
                         'user_enquiry_fields' => $additional_fields,
                     )
@@ -250,7 +250,7 @@ class Rest {
 
                 // Store emails, same as the old EnquiryEmail::add_store_emails().
                 if ( Utill::is_active_plugin( 'multivendorx' ) ) {
-                    foreach ( $product_info as $enquired_product_id => $quantity ) {
+                    foreach ( $product_quantities as $enquired_product_id => $quantity ) {
                         $store_id = get_post_meta( $enquired_product_id, 'multivendorx_store_id', true );
                         $store    = new \MultiVendorX\Store\Store( $store_id );
 
@@ -262,7 +262,7 @@ class Rest {
 
                 $enquired_product_names = array();
 
-                foreach ( $product_info as $enquired_product_id => $quantity ) {
+                foreach ( $product_quantities as $enquired_product_id => $quantity ) {
                     $enquired_product = wc_get_product( $enquired_product_id );
 
                     if ( $enquired_product ) {

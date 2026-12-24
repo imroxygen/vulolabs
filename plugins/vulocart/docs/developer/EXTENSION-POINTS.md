@@ -16,6 +16,7 @@ Every hook, filter and JavaScript slot that vulocart-pro and third parties use t
 | `vulocart_update_pro_data` | filter | `array` | Pro reports its version and account link here |
 | `vulocart_is_data_populated` | filter | `false` | Pro answers `true` while installed, active and licensed. Read it through `Utill::vulocart_is_populated()` |
 | `vulocart_rest_controllers` | filter | `array<string, WP_REST_Controller>` | Add a controller to the central dispatcher. Anything that is not a `WP_REST_Controller` is ignored |
+| `vulocart_migrator_classes` | filter | `string[]` class names | Add a store migrator to the Dashboard's migration card: a class implementing `VuloCart\Migration\MigratorInterface` (extend `AbstractMigrator` for the mapping and batching) |
 
 ## Events
 
@@ -45,26 +46,64 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_checkout_steps` | filter | `array<{id, label, order, rest_base}>` | Add a checkout step descriptor |
 | `vulocart_checkout_mode` | filter | `'single_page'\|'multi_step'` | Change the checkout layout |
 | `vulocart_checkout_delivery` | filter | `'page'\|'popup'\|'drawer'\|'hosted'\|'one_click'` | Change where "Proceed to checkout" leads |
+| `vulocart_currency_decimals` | filter | `$decimals`, `$currency` | Decimals a currency's amounts have (`Currency::decimals()`): 0 for JPY and the other zero-decimal currencies, 3 for BHD, KWD and others, else 2. Totals are rounded to it |
 | `vulocart_payment_gateways` | filter | `array<id, PaymentGatewayInterface>` | Register a payment gateway |
+| `vulocart_checkout_payment_methods` | filter | `[{id, label, supports_recurring}]` | Leave out a payment method this shopper cannot use (an empty wallet). The gateway must still refuse it |
+| `vulocart_order_payment_offer` | filter | `$offer`, `$order` | Change how an unpaid order can be paid online, or add a `note` for the customer (Pro: the card is kept for renewals) |
 | `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address`, `cart_weight`, `cart_subtotal` |
 | `vulocart_tax_calculation` | filter | `null`, `$context` | A tax provider returns the whole result array (with `amount`), or null to use the built-in rates |
 | `vulocart_tax_exempt` | filter | `false`, `$context` | Return true to make an order tax-free |
-| `vulocart_order_total` | filter | `$total`, `$context` | Change an order's total (coupons and gift cards). Used by order creation and the Review summary alike |
+| `vulocart_tax_items` | filter | `$items`, `$extra` | The lines tax is worked out on (`product_id`, `amount` = price × quantity, `taxable`, `tax_class`, `tax_code`), before any provider sees them. The Coupons module lowers each `amount` by its share of the discount. `$extra` has `cart_token` and `customer_email` |
+| `vulocart_coupon_line_eligible` | filter | `true`, `$line` | Return false to keep coupons off a cart line (donations with Pro) |
+| `vulocart_order_total` | filter | `$total`, `$context` | Change an order's total (the Coupons module; gift cards with Pro). Used by order creation, the Review summary and the payment intent alike, so all three agree. A total of 0 or less places the order as paid with payment method `free` and no gateway call; `POST /payment/intent` refuses it (`vulocart_nothing_to_pay`) |
+| `vulocart_privacy_erase_order_data` | filter | `false` | Whether Tools → Erase Personal Data also anonymises the person's finished orders (completed, cancelled, refunded or failed): name, email, phone, account link, addresses, and the email on their download links. Off by default, so orders stay for the store's records |
 | `vulocart_order_timeline` | filter | `$events`, `$order_id` | Add entries to an order's timeline |
 | `vulocart_product_effective_price` | filter | `$price`, `$product` | Change the price a product is added to the cart at |
 | `vulocart_add_to_cart_validation` | filter | `null`, `$product`, `$price`, `$quantity`, `$item_data`, `$cart_token` | Return a `WP_Error` to refuse a line; its message is shown to the shopper (409). `$item_data` is the request's `item_data` (a booking's chosen slot) |
-| `vulocart_cart_item_meta` | filter | `[]`, `$product`, `$price`, `$quantity`, `$item_data`, `$cart_token` | Extra meta for a new line. `item_key` keeps it apart from other lines of the same product and price; `details` (`{label, value}[]`) is shown under the line in the cart, checkout and order |
+| `vulocart_cart_item_meta` | filter | `[]`, `$product`, `$price`, `$quantity`, `$item_data`, `$cart_token` | Extra meta for a new line. `item_key` keeps it apart from other lines of the same product and price; `details` (`{label, value}[]`) is shown under the line in the cart, checkout and order; `price_label` replaces the price's own name (empty hides it) |
 | `vulocart_cart_item_unit_price` | filter | `$unit_price`, `$product`, `$price`, `$meta` | Final unit price of a new line, after `vulocart_product_effective_price`, with the line's meta in view |
+| `vulocart_order_charges` | filter | `$charges`, `$cart` | Add amounts on top of an order (`id`, `label`, `amount`), such as a refundable deposit. Neither taxed nor discounted. The Review step and the order both ask; the order keeps them in `meta.charges` (read with `OrderCharges::of_order()`) |
 | `vulocart_cart_item_quantity_validation` | filter | `null`, `$cart_item`, `$quantity`, `$cart_token` | Return a `WP_Error` to refuse a quantity change |
+| `vulocart_cart_item_stock_lines` | filter | `$lines`, `$cart_item`, `$quantity` | Which products a cart line uses (`{product_id, quantity, variant_id}[]`, by default its own). Stock checks count every line this way (a bundle, with Pro). Answer `vulocart_order_item_stock_lines` the same |
+| `vulocart_product_units_left` | filter | `$left`, `$product` | How many units of a product can still be sold; null for no limit. By default its stock count. Pro's Pre-orders answers with what is left of the pre-order limit |
+| `vulocart_variant_stock_problem` | filter | `null`, `$variants` | Return a `WP_Error` when variants (id => units) cannot be sold; the Product Variants module answers |
 | `vulocart_validate_cart_for_order` | filter | `null`, `$cart`, `{stage, customer_email, customer_user_id}` | Last check before payment (`stage` `payment`) and before the order is written (`order`); return a `WP_Error` to refuse checkout (409) |
 | `vulocart_payment_context_extra` | filter | `$extra`, `$amount`, `$currency` | Adjust what a gateway is told before it charges (e.g. `save_payment_method` for a subscription). `$extra` has `cart_token` or `order_id` |
 | `vulocart_price_types` | filter | `array<id, {label}>` | Declare more price types |
 | `vulocart_purchasable_price_types` | filter | `string[]` | Say which price types the cart will sell |
 | `vulocart_customer_high_value_threshold` | filter | `500` | Amount above which a customer counts as high value |
-| `item_data` / `data-vulocart-item-field` | markup | inputs inside `.vulocart-purchase` | `blocks/view.js` sends every `[data-vulocart-item-field]` input in the purchase block as `item_data[name]`; one with `data-vulocart-item-required="message"` must be filled first. A 409 refusal is shown under the button and fires `vulocart:add-refused` |
-| `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current`, `from`, `quick_add`, `sold_out`) |
+| `item_data` / `data-vulocart-item-field` | markup | inputs inside `.vulocart-purchase` | `blocks/view.js` sends every `[data-vulocart-item-field]` input in the purchase block as `item_data[name]`, leaving out checkboxes and radios that are not ticked; one with `data-vulocart-item-required="message"` must be filled first. A 409 refusal is shown under the button and fires `vulocart:add-refused` |
+| `window.vulocartRequest( path, options )` | JS function | REST path, `fetch()` options | Sends a store request as the signed-in shopper (REST nonce, and again as a guest if it has expired). Use it for cart requests, or member prices and products are lost. Script handle `vulocart-storefront-launch` |
+| `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current`, `from`, `quick_add`, `sold_out`, `cta`). `availability` is said instead of "In stock" ("Pre-order"); `stock_qty` replaces the count behind "Only 3 left" |
 | `vulocart_storefront_product_sections` | filter | `string[]`, `$product` | Extra HTML sections on the product page (the "Product Extras" block) |
-| `vulocart_frontend_config_printed` | action | none | Fires after `vulocartFrontendData` is printed; print your own storefront config here |
+| `vulocart_frontend_config_printed` | action | none | Fires on `wp_head`, after `vulocartFrontendData` is enqueued; enqueue your own storefront script and its data here (with `wp_add_inline_script()`, not a printed tag) |
+| `vulocart_cart_item_needs_shipping` | filter | `$needs`, `$product`, `$meta` | Whether a cart or order line is shipped. Free says yes for physical, rental and bundle products, subscription boxes and physical gift cards. When no line ships, the checkout drops the Shipping step and the shipping address, and the order is priced without shipping |
+| `vulocart_order_item_stock_lines` | filter | `[{product_id, quantity, variant_id}]`, `$order_item`, `$order` | Which products' stock an order line uses (a bundle answers with its contents). Read it through `VuloCart()->order_service->stock_lines()` wherever stock is taken |
+| `vulocart_take_product_stock` | filter | `false`, `$product_id`, `$quantity`, `$order` | Return true when your module took the units of a paid order from its own stock (vulocart-pro's warehouses); Free then leaves the product's count alone. Runs once per product and order. To take units later than payment, call `ProductStock::take_units()`, which asks this filter too |
+
+## What the buyer receives with an order
+
+Every place a buyer sees an order (the order emails, the checkout's confirmation step, `GET /confirmation/{number}`, order tracking and the customer account) reads the same list of sections from `Notifications\OrderSections`. A section is `{ id, title, items: [ { label, value?, url? } ] }`: an item with a `url` is a link (a download), one with a `value` is a fact (a code, a date).
+
+| Hook | Type | Arguments | Purpose |
+|---|---|---|---|
+| `vulocart_order_sections` | filter | `$sections`, `$order`, `$context` | Add what a buyer receives: download links, gift card codes, booking details, license keys. `$context` is `confirmation` (thank-you page and order email), `tracking`, `account`, `payment_status`, `fulfillment_status` (status emails) or `downloads` (the resend email) |
+| `vulocart_order_email_item_lines` | filter | `string[]`, `$order_item`, `$order`, `$context` | Plain-text lines printed under one line item in the order emails. Starts with the line's own `details` |
+| `vulocart_download_served` | action | `$grant`, `$target` | A buyer's download is starting (Free's Downloads module) |
+| `vulocart_digital_files` | filter | `$files`, `$product`, `$kind`, `$item` | The files a digital product delivers, each `{ key, name, ref }` with its own link for the buyer. The product's own file has the key `''`; other keys (40 characters at most) must never change. `$item` is the order line, or null for every file. Pro's Digital Files adds the others |
+| `vulocart_resolve_download_file` | filter | `null`, `$ref` | Where a file reference that is neither a private file nor a URL leads: `{ type: 'url', url }` or `{ type: 'file', path, name }` (Pro's file storage) |
+| `vulocart_delivered_digital_kinds` | filter | `string[]` | Which kinds of digital products Downloads delivers. Pro's Software Licensing adds `software` |
+| `vulocart_download_file_ref` | filter | `$ref`, `$grant` | The file or URL a download link gives; the one from the time of purchase by default. An empty string stops it |
+
+## Customer account
+
+The `vulocart/account` block. Routes are in `modules/Customer/AccountRest.php`.
+
+| Hook | Type | Arguments | Purpose |
+|---|---|---|---|
+| `vulocart_account_tabs` | filter | `[{id, label}]`, `$user` | Add a tab to the account (Subscriptions, Bookings, Licenses...). Free has `orders`, `downloads` and `addresses` |
+| `vulocart_account_tab_{id}` | filter | `$sections`, `$user` | A tab's content, as sections (same shape as an order's), served by `GET /customer/me/account/{id}` |
+| `window.vulocartAccountTabs[id]` | browser | `( { tab, client, customer } ) => ReactNode` | A richer screen for a tab instead of its sections. `client` is axios with the shopper's REST nonce. Set it before or after the account script loads: `( window.vulocartAccountTabs = window.vulocartAccountTabs \|\| {} ).subscriptions = render` |
 
 ## vulocart-pro hooks
 
@@ -110,8 +149,9 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_product_preview` | Parts of the editor's live preview a module supplies: `{ media?, badge?, body? }`. Receives `{ id, type, subtype, currency, images }` |
 | `vulocart_product_checklist` | Setup progress items (`{key, label, desc, done}`); a module may adjust them. Receives `{ id, type, subtype }` |
 | `vulocart_product_type_details_after` | Cards placed directly under the type's own details card (Booking Details), for settings that belong with it. Receives `{ id, type, subtype }`; `id` is null on a new product |
+| `vulocart_product_type_detail_field` | A module's own input for one field of the type's details card, or null for the plain one. Receives `{ field, type, subtype, value, prices, onChange }` (Pro's product list of a bundle, and its files of a digital product) |
 | `vulocart_product_pending_sections` | Descriptors of "coming" sections shown as notices |
-| `vulocart_product_variants_section` | Replaces the "Attributes & Variations" notice (single winner) |
+| `vulocart_product_variants_section` | The Variants card's body (single winner). The Product Variants module's editor (`src/features/product-variants/`) answers it while the module is on |
 | `vulocart_product_pricing_section`, `vulocart_product_inventory_section` | Content inside the pricing and inventory cards |
 | `vulocart_product_organization_fields` | Extra fields in the Organization card |
 | `vulocart_product_price_types` | Price types the editor offers |
@@ -127,9 +167,11 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_order_edit_main_sections`, `vulocart_order_edit_sections` | Cards in the main and side columns of the order screen. Receives `{ id }` |
 | `vulocart_customer_detail_sections` | Cards on the customer page. Receives `{ id, customer }` |
 | `vulocart_settings_context` | Add settings tabs (a `require.context`) |
+| `vulocart_settings_after` | A module's own card at the end of a settings tab. Receives `{ settingId }` (Pro's file storage) |
+| `vulocart_download_file_sources` | More places the file of a digital product can come from, beside Upload file. Receives `{ value, onChange }` |
 | `vulocart_settings_fields` | Add fields to a settings panel (the Payments tab applies it) |
 | `vulocart_settings_panel_licensing`, `vulocart_settings_panel_shipping-zones`, `vulocart_settings_panel_shipping-packaging` | Replace the content of those tabs with a component |
-| `vulocart_shipping_rates` | Extra content on the shipping rates tab |
+| `vulocart_shipping_rates` | The zone rates under the flat rate on the Shipping rates tab. The Shipping module's `RatesPage` answers it while the module is on |
 | `vulocart_checkout_states` | Add states or regions for a country in the checkout address form |
 
 ## The checkout registry

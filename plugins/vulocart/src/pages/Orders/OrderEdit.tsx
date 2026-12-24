@@ -1,6 +1,6 @@
 /* global vulocartLocalizer */
 import { billingText } from '../../lib/priceText';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { Fragment, useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
@@ -15,6 +15,7 @@ import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
 import { formatMoney } from '../../blocks/shared/money';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 import { countryName, getCountries, getStates } from '../../blocks/shared/geo';
+import { OrderDownloads } from './OrderDownloads';
 
 /**
  * Order\Domain\FulfillmentStatus::all() (modules/Order/Domain/FulfillmentStatus.php).
@@ -89,6 +90,13 @@ interface OrderDetail {
 	item_count: number;
 	items: OrderItem[];
 	discount_total: number;
+	/** Charged besides products, shipping and tax, e.g. a refundable deposit. */
+	charges?: { id: string; label: string; amount: number }[];
+	/** The coupon codes the order used, and what each took off. `coupon` is the first. */
+	coupons?: { code: string; discount: number }[];
+	/** Set on an order copied from WooCommerce (classes/Migration/WooCommerceMigrator.php). */
+	migrated_from?: { source: string; order_number: string } | null;
+	coupon: { code: string; discount: number } | null;
 	tags: string[];
 	payment_requests: string[];
 	customer_user_id: number | null;
@@ -748,7 +756,10 @@ export function OrderEdit( { id }: OrderEditProps ) {
 		!! order.shipping_address &&
 		!! order.billing_address &&
 		JSON.stringify( order.shipping_address ) === JSON.stringify( order.billing_address );
-	const methodLabel = order.payment_method ? methodLabels[ order.payment_method ] || order.payment_method : '';
+	// 'free': nothing was left to pay (a 100% coupon), so no gateway was used.
+	const methodLabel = order.payment_method
+		? methodLabels[ order.payment_method ] || ( 'free' === order.payment_method ? __( 'No payment needed', 'vulocart' ) : order.payment_method )
+		: '';
 	const shipTo = order.shipping_address ? [ order.shipping_address.city, order.shipping_address.state, order.shipping_address.country ].filter( Boolean ).join( ', ' ) : '';
 
 	// The next fulfilment step, offered as one button under the items (Shopify-style), and what it says.
@@ -793,6 +804,9 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						<span>{ sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ) }</span>
 						<span>{ money( order.total, order.currency ) }</span>
 						{ ( order.customer_name || order.customer_email ) && <span>{ order.customer_name || order.customer_email }</span> }
+						{ 'woocommerce' === order.migrated_from?.source && order.migrated_from.order_number && (
+							<span>{ sprintf( /* translators: %s: the order's number in WooCommerce. */ __( 'WooCommerce order #%s', 'vulocart' ), order.migrated_from.order_number ) }</span>
+						) }
 					</div>
 				</div>
 
@@ -938,9 +952,12 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						>
 							<div className="vc-order-sum">
 								{ summaryRow( __( 'Subtotal', 'vulocart' ), formatMoney( Number( order.subtotal ), order.currency ) ) }
-								{ order.discount_total > 0 && summaryRow( __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
+								{ order.discount_total > 0 && summaryRow( order.coupons?.length || order.coupon ? sprintf( /* translators: %s: coupon codes, comma-separated. */ __( 'Discount · %s', 'vulocart' ), ( order.coupons?.length ? order.coupons : [ order.coupon! ] ).map( ( used ) => used.code ).join( ', ' ) ) : __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
 								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
 								{ order.tax_amount > 0 && summaryRow( __( 'Tax', 'vulocart' ), formatMoney( Number( order.tax_amount ), order.currency ) ) }
+								{ ( order.charges ?? [] ).map( ( charge ) => (
+									<Fragment key={ charge.id }>{ summaryRow( charge.label, formatMoney( charge.amount, order.currency ) ) }</Fragment>
+								) ) }
 								{ summaryRow( __( 'Total', 'vulocart' ), formatMoney( Number( order.total ), order.currency ), 'is-total' ) }
 							</div>
 							<div className="vc-order-sum is-settlement">
@@ -1223,6 +1240,8 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							) }
 						</CardComponent>
 					) }
+
+					<OrderDownloads orderId={ order.id } />
 
 					{ applyFilters( 'vulocart_order_edit_sections', null, { id: order.id } ) as ReactNode }
 				</div>

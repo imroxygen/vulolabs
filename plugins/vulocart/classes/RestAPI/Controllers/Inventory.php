@@ -94,16 +94,19 @@ class Inventory extends \WP_REST_Controller {
      */
     private function prepare_inventory_item_for_response( Product $product, int $threshold ): array {
         $quantity = $product->meta['stock_quantity'] ?? null;
+        $tracked  = ! empty( $product->meta['stock_management'] );
 
         return array(
             'id'               => $product->id,
             'title'            => $product->title,
             'type'             => $product->type,
             'sku'              => $product->sku,
-            'stock_management' => ! empty( $product->meta['stock_management'] ),
+            'stock_management' => $tracked,
             'stock_status'     => $product->meta['stock_status'] ?? 'in_stock',
             'stock_quantity'   => $quantity,
-            'low_stock'        => null !== $quantity && $quantity <= $threshold,
+            // Low means a counted product with a few left: none left is out of stock, and an untracked product's
+            // stored count is not used, so it is never low.
+            'low_stock'        => $tracked && null !== $quantity && $quantity > 0 && $quantity <= $threshold,
         );
     }
 

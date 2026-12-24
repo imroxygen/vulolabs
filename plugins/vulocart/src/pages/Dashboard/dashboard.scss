@@ -1,478 +1,1041 @@
-// VuloCart → Dashboard (Dashboard.tsx). Compact by design: one screen shows what needs doing, the headline
-// numbers, the sales trend and the latest orders. The vulocart-pro Analytics module renders its insights card with
-// the `vulocart-dash-*` classes at the bottom of this file.
+// VuloCart → Dashboard (Dashboard.tsx). A lavender band with the greeting and today's takings; the cards lift over
+// its bottom edge. Colour lives in surfaces (the band, the overdue tint, avatars, product tiles, sparklines), not in
+// buttons: one filled button in the band, one on the first To do row, every other action shows on hover.
+// The vulocart-pro Analytics module renders its insights card with the `vi-*` classes at the bottom of this file.
 
-$dash-primary: #5007aa;
-$dash-border: #e6e8f0;
-$dash-text: #1f2937;
-$dash-muted: #6b7280;
+.vcd {
+	--vcd-ink: #16151d;
+	--vcd-muted: #75747f;
+	--vcd-faint: #8e8d98;
+	--vcd-ghost: #a3a2ad;
+	--vcd-line: #ebebef;
+	--vcd-hair: #f0f0f3;
+	--vcd-accent: #5007aa;
+	--vcd-accent-dark: #440691;
+	--vcd-quiet: #f1f1f4;
+	--vcd-good: #12804a;
+	--vcd-warn: #b45309;
+	--vcd-bad: #c62f2f;
+	--vcd-info: #1d6fd6;
 
-.vulocart-dash-header-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.75rem;
-}
-
-// Segmented control: date range in the header, Revenue/Orders on the chart.
-.vulocart-dash-range {
-	display: inline-flex;
-	align-items: center;
-	padding: 0.1875rem;
-	border: 1px solid $dash-border;
-	border-radius: 0.5rem;
-	background: #f7f7fb;
-
-	button {
-		min-height: 0;
-		margin: 0;
-		padding: 0.375rem 0.75rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: transparent;
-		font-size: 0.9375rem;
-		font-weight: 600;
-		color: $dash-muted;
-		cursor: pointer;
-
-		&:hover {
-			color: $dash-text;
-		}
-
-		&.is-active {
-			background: #fff;
-			color: $dash-primary;
-			box-shadow: 0 1px 3px rgba(20, 20, 43, 0.12);
-		}
-	}
-
-	&:not(.is-small) button {
-		min-height: 2rem;
-	}
-
-	&.is-small button {
-		padding: 0.1875rem 0.5rem;
-		font-size: 0.875rem;
-	}
-}
-
-.vulocart-dash {
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-	width: 100%;
+	color: var(--vcd-ink);
+	font-size: 0.9375rem;
+	line-height: 1.5;
 	transition: opacity 0.15s ease;
 
-	&.is-loading {
+	&.is-loading .vcd-body {
 		opacity: 0.6;
 	}
 
 	a {
+		color: var(--vcd-accent);
 		text-decoration: none;
 	}
+
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--vcd-accent);
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+
+	h1,
+	h2 {
+		color: var(--vcd-ink);
+	}
 }
 
-// ---- Needs attention: one flat row; a dot, a bold count and a label per item, no boxes ----
-.vulocart-dash-todo-bar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.375rem 1.25rem;
-	padding: 0.75rem 1.25rem;
-	border: 1px solid $dash-border;
-	border-radius: 0.75rem;
-	background: #fff;
+.vcd-num {
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.02em;
 }
 
-.vulocart-dash-todo-label {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: 0.9375rem;
+.vcd-muted {
+	color: var(--vcd-muted);
+}
+
+.is-up {
+	color: var(--vcd-good);
 	font-weight: 600;
-	color: $dash-text;
-
-	i {
-		color: $dash-primary;
-	}
 }
 
-.vulocart-dash-todo-list {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	li {
-		margin: 0;
-		padding: 0 1rem;
-		border-left: 1px solid $dash-border;
-
-		&:last-child {
-			padding-right: 0;
-		}
-	}
-
-	// Narrow screens: one item per line, no dividers to orphan.
-	@media (max-width: 782px) {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.375rem;
-		width: 100%;
-
-		li {
-			padding: 0;
-			border-left: 0;
-		}
-	}
+.is-down {
+	color: var(--vcd-bad);
+	font-weight: 600;
 }
 
-.vulocart-dash .vulocart-dash-todo-item {
+// ---- Buttons: one primary, quiet grey for the rest ----
+.vcd-btn {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 0.375rem;
-	font-size: 0.9375rem;
-	color: #4b5563;
-
-	// The coloured dot says how urgent it is.
-	&::before {
-		content: '';
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: 50%;
-		background: #f59e0b;
-	}
-
-	&.is-bad::before {
-		background: #dc2626;
-	}
-
-	&.is-info::before {
-		background: #3b82f6;
-	}
-
-	strong {
-		font-weight: 700;
-		color: $dash-text;
-	}
-
-	i {
-		font-size: 0.75rem;
-		color: #9ca3af;
-		transition: transform 0.12s ease, color 0.12s ease;
-	}
-
-	&:hover {
-		color: $dash-primary;
-
-		strong {
-			color: $dash-primary;
-		}
-
-		i {
-			color: $dash-primary;
-			transform: translateX(2px);
-		}
-	}
-}
-
-.vulocart-dash-todo-clear {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	font-size: 0.9375rem;
-	font-weight: 500;
-	color: #047857;
-}
-
-// ---- First-order checklist: a single line ----
-.vulocart-dash-setup {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.5rem 1.5rem;
-	padding: 0.625rem 1rem;
-	border: 1px solid #e6e1f5;
-	border-radius: 0.625rem;
-	background: linear-gradient(135deg, #faf7ff 0%, #ffffff 70%);
-
-	> strong {
-		font-size: 0.9375rem;
-		color: $dash-text;
-	}
-}
-
-.vulocart-dash-steps {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem 1.25rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	li {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-
-		> i {
-			display: grid;
-			place-items: center;
-			width: 1.5rem;
-			height: 1.5rem;
-			border-radius: 50%;
-			background: #f3ecff;
-			color: $dash-primary;
-			font-size: 0.9375rem;
-		}
-
-		a {
-			font-size: 0.9375rem;
-			font-weight: 600;
-			color: $dash-text;
-
-			&:hover {
-				color: $dash-primary;
-			}
-		}
-
-		&.is-done {
-			> i {
-				background: #dcfce7;
-				color: #15803d;
-			}
-
-			a {
-				color: $dash-muted;
-				text-decoration: line-through;
-			}
-		}
-	}
-}
-
-// ---- KPI strip: four numbers in one card ----
-.vulocart-dash-kpis {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	border: 1px solid $dash-border;
-	border-radius: 0.75rem;
-	background: #fff;
-	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-
-	@media (max-width: 960px) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	@media (max-width: 480px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-.vulocart-dash-kpi {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-	min-width: 0;
-	padding: 0.875rem 1.25rem;
-	border-left: 1px solid #eef0f6;
-
-	&:first-child {
-		border-left: 0;
-	}
-
-	@media (max-width: 960px) {
-		&:nth-child(odd) {
-			border-left: 0;
-		}
-
-		&:nth-child(n + 3) {
-			border-top: 1px solid #eef0f6;
-		}
-	}
-
-	@media (max-width: 480px) {
-		border-left: 0;
-
-		&:not(:first-child) {
-			border-top: 1px solid #eef0f6;
-		}
-	}
-}
-
-.vulocart-dash-kpi-label {
+	height: 2.25rem;
+	padding: 0 0.875rem;
+	border: 0;
+	border-radius: 0.5625rem;
 	font-size: 0.875rem;
 	font-weight: 600;
-	color: $dash-muted;
+	white-space: nowrap;
+	cursor: pointer;
+
+	i {
+		font-size: 0.875rem;
+	}
+
+	&.is-primary,
+	.vcd &.is-primary {
+		background: var(--vcd-accent);
+		color: #fff;
+
+		&:hover {
+			background: var(--vcd-accent-dark);
+			color: #fff;
+		}
+	}
+
+	&.is-quiet {
+		background: var(--vcd-quiet);
+		color: var(--vcd-ink);
+	}
+
+	&.is-small {
+		height: 1.875rem;
+		min-width: 6rem;
+		padding: 0 0.75rem;
+		border-radius: 0.5rem;
+		font-size: 0.8125rem;
+	}
 }
 
-.vulocart-dash-kpi-line {
+// ---- The band ----
+.vcd-band {
+	position: relative;
+	overflow: hidden;
+	padding: 2.25rem 1.25rem 6rem;
+	background: #f0ebfe;
+
+	h1 {
+		margin: 0.25rem 0 0;
+		font-size: 1.875rem;
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+
+	.vcd-btn {
+		margin-top: 1rem;
+	}
+}
+
+.vcd-band-in {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	max-width: 76rem;
+	margin: 0 auto;
+}
+
+.vcd-deco {
+	position: absolute;
+	top: -10rem;
+	right: -7.5rem;
+	pointer-events: none;
+
+	circle {
+		fill: none;
+		stroke: #e1d6fd;
+		stroke-width: 1.5;
+	}
+
+	.is-fill {
+		fill: #e9e1fe;
+		stroke: none;
+	}
+}
+
+.vcd-date {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--vcd-accent);
+}
+
+.vcd-lede {
+	max-width: 40rem;
+	margin: 0.375rem 0 0;
+	font-size: 0.9375rem;
+	color: #5c5b66;
+
+	b {
+		font-weight: 600;
+		color: var(--vcd-ink);
+	}
+}
+
+// The white "Today" card on the band.
+.vcd-today {
+	width: 23.75rem;
+	max-width: 100%;
+	padding: 1.25rem;
+	border-radius: 0.875rem;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(80, 7, 170, 0.1);
+}
+
+.vcd-today-head {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	min-width: 0;
-}
-
-.vulocart-dash-kpi-value {
-	overflow: hidden;
-	font-size: 1.625rem;
-	font-weight: 700;
-	line-height: 1.3;
-	color: $dash-text;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.vulocart-dash-kpi-hint {
-	overflow: hidden;
 	font-size: 0.8125rem;
-	color: #9ca3af;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	font-weight: 500;
+	color: var(--vcd-muted);
+
+	span {
+		margin-left: auto;
+	}
 }
 
-.vulocart-dash-trend {
-	display: inline-flex;
+.vcd-today-value {
+	margin-top: 0.625rem;
+	font-size: 2.5rem;
+	font-weight: 600;
+	line-height: 1.1;
+}
+
+.vcd-today-note {
+	margin-top: 0.125rem;
+	font-size: 0.8125rem;
+}
+
+.vcd-month {
+	margin-top: 1.125rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--vcd-hair);
+	font-size: 0.8125rem;
+
+	.vcd-track {
+		margin: 0.625rem 0 0.5rem;
+	}
+}
+
+.vcd-month-head {
+	display: flex;
+	gap: 0.5rem;
+
+	> b {
+		font-weight: 600;
+	}
+
+	span {
+		margin-left: auto;
+		color: var(--vcd-muted);
+
+		b {
+			font-weight: 600;
+			color: var(--vcd-ink);
+		}
+	}
+}
+
+// Status dots: payment state in Latest orders, and Today's live dot.
+.vcd-status {
+	display: inline-block;
 	flex: none;
-	align-items: center;
-	gap: 0.125rem;
-	padding: 0.0625rem 0.375rem;
-	border-radius: 999px;
-	font-size: 0.8125rem;
-	font-weight: 700;
+	width: 0.375rem;
+	height: 0.375rem;
+	border-radius: 50%;
+	background: #c9c8d2;
 
-	i {
-		font-size: 0.75rem;
+	&.is-good {
+		background: var(--vcd-good);
 	}
 
-	&.is-up {
-		background: #ecfdf5;
-		color: #047857;
+	&.is-warn {
+		background: var(--vcd-warn);
 	}
 
-	&.is-down {
-		background: #fef2f2;
-		color: #b91c1c;
+	&.is-bad {
+		background: var(--vcd-bad);
 	}
 
-	&.is-new {
-		background: #eff6ff;
-		color: #1d4ed8;
+	&.is-info {
+		background: var(--vcd-info);
 	}
 }
 
 // ---- Layout ----
-.vulocart-dash-grid {
+.vcd-body {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	max-width: 76rem;
+	margin: 0 auto;
+	padding: 0 1.25rem 2.5rem;
+	transition: opacity 0.15s ease;
+}
+
+.vcd-grid {
 	display: grid;
-	grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
-	align-items: stretch;
-	gap: 1rem;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: start;
+
+	&.is-lifted {
+		position: relative;
+		z-index: 1;
+		margin-top: -4.5rem;
+	}
 
 	@media (max-width: 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
-.vulocart-dash-main,
-.vulocart-dash-side {
+.vcd-side {
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
-	min-width: 0;
+	gap: 1.25rem;
 }
 
-// The last card of each column takes the leftover height, so both columns end on the same line.
-.vulocart-dash-main > :last-child,
-.vulocart-dash-side > :last-child {
-	flex: 1;
-}
-
-// ---- Card ----
-.vulocart-dash-card {
-	display: flex;
-	flex-direction: column;
-	border: 1px solid $dash-border;
-	border-radius: 0.75rem;
+.vcd-card {
+	border: 1px solid var(--vcd-line);
+	border-radius: 0.875rem;
 	background: #fff;
-	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 }
 
-.vulocart-dash-card-head {
+.vcd-head {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	min-height: 2.75rem;
-	padding: 0.5rem 1.25rem;
-	border-bottom: 1px solid #eef0f6;
+	gap: 0.625rem;
+	padding: 1.125rem 1.25rem 0;
+
+	h2 {
+		margin: 0;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	&.is-large {
+		padding-top: 1.25rem;
+
+		h2 {
+			font-size: 1.125rem;
+		}
+
+		span {
+			font-size: 0.8125rem;
+		}
+	}
 }
 
-.vulocart-dash-card-title {
-	display: inline-flex;
+.vcd-head-link,
+.vcd-head-note {
+	margin-left: auto;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.vcd-head-note {
+	font-weight: 500;
+}
+
+.vcd-pad {
+	padding: 0.875rem 1.25rem 1.25rem;
+}
+
+.vcd-foot {
+	margin-top: 0.375rem;
+	padding: 0.75rem 1.25rem 0.875rem;
+	border-top: 1px solid var(--vcd-hair);
+	font-size: 0.8125rem;
+	color: var(--vcd-muted);
+}
+
+.vcd-none {
+	margin: 0;
+	padding: 1rem 1.25rem 1.25rem;
+	font-size: 0.875rem;
+	color: var(--vcd-muted);
+}
+
+// ---- To do ----
+.vcd-todo {
+	padding-top: 0.25rem;
+	padding-bottom: 0.375rem;
+}
+
+.vcd-group-label {
+	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	font-size: 1rem;
+	padding: 1rem 1.25rem 0.375rem;
+	font-size: 0.8125rem;
 	font-weight: 600;
-	color: $dash-text;
 
 	i {
-		color: $dash-primary;
+		width: 0.375rem;
+		height: 0.375rem;
+		border-radius: 50%;
+		background: var(--vcd-ink);
 	}
 
-	small {
-		font-size: 0.875rem;
-		font-weight: 400;
-		color: $dash-muted;
+	span {
+		font-weight: 500;
+		color: var(--vcd-ghost);
+	}
+
+	.is-overdue & i {
+		background: var(--vcd-bad);
+	}
+
+	.is-start & i {
+		background: var(--vcd-accent);
+	}
+
+	.is-later & i {
+		background: #c9c8d2;
 	}
 }
 
-.vulocart-dash .vulocart-dash-card-link {
-	display: inline-flex;
+.vcd .vcd-item {
+	position: relative;
+	display: flex;
 	align-items: center;
-	gap: 0.25rem;
-	font-size: 0.875rem;
-	font-weight: 600;
-	color: $dash-primary;
+	gap: 0.875rem;
+	padding: 0.6875rem 1.25rem;
+	color: var(--vcd-ink);
 
-	i {
-		font-size: 0.8125rem;
+	& + .vcd-item::before {
+		position: absolute;
+		top: 0;
+		right: 1.25rem;
+		left: 3.5rem;
+		border-top: 1px solid var(--vcd-hair);
+		content: "";
 	}
 
 	&:hover {
-		text-decoration: underline;
+		background: #fafafb;
+		color: var(--vcd-ink);
+	}
+
+	&.is-late {
+		background: #fff7f7;
+
+		&:hover {
+			background: #fff0f0;
+		}
+
+		.vcd-item-icon {
+			color: var(--vcd-bad);
+		}
+
+		.vcd-item-age {
+			font-weight: 600;
+			color: var(--vcd-bad);
+		}
+
+		& + .is-late::before {
+			border-color: #fbe3e3;
+		}
+	}
+
+	// The action shows on hover (and keyboard focus); the first row keeps its filled button.
+	.vcd-item-action {
+		display: none;
+	}
+
+	.vcd-item-action.is-kept,
+	&:hover .vcd-item-action,
+	&:focus-visible .vcd-item-action {
+		display: inline-flex;
+	}
+
+	&:hover .vcd-item-chevron,
+	&:focus-visible .vcd-item-chevron {
+		display: none;
 	}
 }
 
-.vulocart-dash-card-body {
+.vcd-item-icon {
+	display: flex;
+	flex: none;
+	justify-content: center;
+	width: 1.375rem;
+	font-size: 1.125rem;
+	color: var(--vcd-faint);
+}
+
+.vcd-item-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	padding: 0.625rem 1.25rem 0.875rem;
+	min-width: 0;
+}
 
-	> * {
-		width: 100%;
+.vcd-item-title,
+.vcd-item-meta,
+.vcd-row-title,
+.vcd-row-meta {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.vcd-item-title {
+	font-size: 0.875rem;
+	font-weight: 500;
+
+	b {
+		font-weight: 600;
 	}
 }
 
-.vulocart-dash-empty {
+.vcd-item-meta {
+	font-size: 0.8125rem;
+	color: var(--vcd-faint);
+}
+
+.vcd-item-age {
+	flex: none;
+	width: 4rem;
+	font-size: 0.8125rem;
+	color: var(--vcd-ghost);
+	text-align: right;
+	white-space: nowrap;
+}
+
+.vcd-item-chevron {
 	display: flex;
-	flex: 1;
+	flex: none;
+	font-size: 0.75rem;
+	color: #c9c8d2;
+}
+
+.vcd-clear {
+	display: flex;
+	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	gap: 0.5rem;
-	padding: 0.75rem 0.5rem;
-	font-size: 0.9375rem;
-	color: $dash-muted;
+	gap: 0.25rem;
+	padding: 2rem 1.25rem 2.25rem;
 	text-align: center;
 
 	i {
-		font-size: 1.25rem;
-		color: #c4b5fd;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-bottom: 0.5rem;
+		border-radius: 50%;
+		background: #e3f4ea;
+		color: var(--vcd-good);
+		font-size: 1.125rem;
+	}
+
+	span {
+		font-size: 0.875rem;
+		color: var(--vcd-muted);
+	}
+
+	&.is-error i {
+		background: #fdecec;
+		color: var(--vcd-bad);
 	}
 }
 
+// ---- Latest orders, best sellers ----
+.vcd-rows {
+	margin: 0;
+	padding: 0.375rem 0 0.5rem;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	li + li a {
+		border-top: 1px solid var(--vcd-hair);
+	}
+
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.625rem 1.25rem;
+		color: var(--vcd-ink);
+
+		&:hover {
+			background: #fafafb;
+			color: var(--vcd-ink);
+		}
+	}
+}
+
+.vcd-avatar,
+.vcd-thumb {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 1.875rem;
+	height: 1.875rem;
+	border-radius: 50%;
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.vcd-thumb {
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 0.5625rem;
+	font-size: 0.875rem;
+}
+
+.vcd-row-text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.vcd-row-title {
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.vcd-row-meta {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	font-size: 0.8125rem;
+	color: var(--vcd-muted);
+}
+
+.vcd-row-value {
+	flex: none;
+	margin-left: auto;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.vcd-track {
+	display: block;
+	flex: 1;
+	height: 0.25rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--vcd-quiet);
+
+	i {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: var(--vcd-ink);
+	}
+
+	&.is-thick {
+		height: 0.375rem;
+
+		i {
+			background: var(--vcd-accent);
+		}
+	}
+}
+
+.vcd-best {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin: 0;
+	padding: 0.5rem 0 0.625rem;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.625rem 1.25rem;
+		color: var(--vcd-ink);
+
+		&:hover {
+			background: #fafafb;
+			color: var(--vcd-ink);
+		}
+	}
+
+	@media (max-width: 900px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.vcd-rank {
+	flex: none;
+	width: 0.875rem;
+	font-size: 0.8125rem;
+	color: var(--vcd-muted);
+}
+
+.vcd-best-main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.375rem;
+	min-width: 0;
+}
+
+.vcd-best-line {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	min-width: 0;
+}
+
+.vcd-warn {
+	flex: none;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--vcd-warn);
+	white-space: nowrap;
+
+	&.is-bad {
+		color: var(--vcd-bad);
+	}
+}
+
+.vcd-sold {
+	flex: none;
+	width: 3.75rem;
+	font-size: 0.75rem;
+	text-align: right;
+}
+
+// ---- Customers ----
+.vcd-big {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+
+	.vcd-num {
+		font-size: 2rem;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+}
+
+.vcd-split {
+	display: flex;
+	gap: 3px;
+	height: 0.625rem;
+	margin: 0.875rem 0 0.625rem;
+	overflow: hidden;
+	border-radius: 999px;
+
+	span:first-child {
+		background: var(--vcd-accent);
+	}
+
+	span:last-child {
+		flex: 1;
+		background: #e6e6eb;
+	}
+}
+
+.vcd-split-legend {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.8125rem;
+
+	i {
+		display: inline-block;
+		width: 0.375rem;
+		height: 0.375rem;
+		margin-right: 0.375rem;
+		border-radius: 50%;
+		background: #d4d4db;
+		vertical-align: 1px;
+
+		&.is-accent {
+			background: var(--vcd-accent);
+		}
+	}
+}
+
+.vcd-pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+	margin-top: 1.125rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--vcd-hair);
+
+	div {
+		display: flex;
+		flex-direction: column;
+	}
+
+	span {
+		font-size: 0.8125rem;
+	}
+
+	strong {
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+}
+
+// ---- Performance ----
+.vcd-perf {
+	overflow: hidden;
+
+	.vcd-head {
+		padding-bottom: 0.25rem;
+	}
+}
+
+.vcd-seg {
+	display: inline-flex;
+	gap: 2px;
+	margin-left: auto;
+	padding: 3px;
+	border-radius: 0.625rem;
+	background: #ededf0;
+
+	button {
+		padding: 0.375rem 0.75rem;
+		border: 0;
+		border-radius: 0.5rem;
+		background: transparent;
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--vcd-muted);
+		cursor: pointer;
+
+		&.is-on {
+			background: #fff;
+			color: var(--vcd-ink);
+			box-shadow: 0 1px 2px rgba(22, 21, 29, 0.08);
+		}
+	}
+}
+
+.vcd-kpis {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	border-bottom: 1px solid var(--vcd-hair);
+
+	@media (max-width: 900px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.vcd-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding: 1.125rem 1.25rem 1rem;
+
+	& + & {
+		border-left: 1px solid var(--vcd-hair);
+	}
+}
+
+.vcd-kpi-label {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--vcd-muted);
+}
+
+.vcd-kpi-value {
+	font-size: 1.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.vcd-kpi-note {
+	font-size: 0.8125rem;
+	color: var(--vcd-muted);
+}
+
+.vcd-spark {
+	display: block;
+	width: 100%;
+	height: 1.75rem;
+	margin-top: 0.625rem;
+
+	polyline {
+		fill: none;
+		stroke: var(--vcd-accent);
+		stroke-width: 1.6;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.is-flat {
+		stroke: #d9d9e0;
+		stroke-width: 1.5;
+		stroke-dasharray: 3 3;
+	}
+}
+
+.vcd-caption {
+	margin: 0;
+	padding: 0.875rem 1.25rem 0;
+	font-size: 0.75rem;
+	color: var(--vcd-muted);
+}
+
+.vcd-trend {
+	position: relative;
+	padding: 0 0.25rem 0.5rem;
+
+	svg {
+		display: block;
+		max-width: 100%;
+	}
+
+	.vcd-grid {
+		display: initial;
+		stroke: var(--vcd-hair);
+	}
+
+	.vcd-base {
+		stroke: #e3e3e8;
+	}
+
+	.vcd-before {
+		fill: none;
+		stroke: #c9c8d2;
+		stroke-width: 1.5;
+		stroke-dasharray: 4 4;
+	}
+
+	.vcd-line {
+		fill: none;
+		stroke: var(--vcd-accent);
+		stroke-width: 2;
+	}
+
+	.vcd-cursor {
+		stroke: #d9d9e0;
+	}
+
+	.vcd-dot {
+		fill: #fff;
+		stroke: var(--vcd-accent);
+		stroke-width: 2;
+	}
+
+	.vcd-tick {
+		font-size: 12px;
+		fill: var(--vcd-ghost);
+	}
+}
+
+.vcd-tip {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	width: 8.75rem;
+	padding: 0.5rem 0.625rem;
+	border: 1px solid var(--vcd-line);
+	border-radius: 0.625rem;
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(22, 21, 29, 0.1);
+	font-size: 0.75rem;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.5;
+	color: var(--vcd-muted);
+	pointer-events: none;
+
+	strong {
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--vcd-ink);
+	}
+}
+
+.vcd-trend-empty {
+	position: absolute;
+	top: 44%;
+	left: 50%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 0.625rem 1.125rem;
+	border-radius: 0.625rem;
+	background: rgba(255, 255, 255, 0.92);
+	text-align: center;
+	transform: translate(-50%, -50%);
+
+	strong {
+		font-weight: 600;
+	}
+
+	span {
+		font-size: 0.8125rem;
+		color: var(--vcd-muted);
+	}
+}
+
+// ---- Pro line ----
+.vcd-pro {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: var(--vcd-muted);
+	text-align: center;
+
+	button {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		font-weight: 600;
+		color: var(--vcd-accent);
+		cursor: pointer;
+
+		&:hover {
+			color: var(--vcd-accent-dark);
+		}
+	}
+}
+
+// ---- Loading ----
+.vcd-skeleton {
+	min-height: 26rem;
+	border-color: transparent;
+	background: linear-gradient(90deg, #fff 25%, #f7f7f9 37%, #fff 63%);
+	background-size: 400% 100%;
+	animation: vulocart-dash-shimmer 1.4s ease infinite;
+
+	&.vcd-card:not(.vcd-todo) {
+		min-height: 16rem;
+	}
+
+	&.is-short {
+		min-height: 9rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.vcd-today {
+		width: 100%;
+	}
+
+	.vcd .vcd-item {
+		flex-wrap: wrap;
+	}
+}
+
+
+// ---- Shimmer for loading placeholders (also used by vulocart-pro's Analytics card) ----
 .vulocart-dash-skeleton {
 	height: 5rem;
 	border-radius: 0.5rem;
@@ -495,1167 +1058,6 @@ $dash-muted: #6b7280;
 	}
 }
 
-// ---- Status pills ----
-.vulocart-dash-pill {
-	display: inline-flex;
-	align-items: center;
-	padding: 0.0625rem 0.5rem;
-	border-radius: 999px;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	white-space: nowrap;
-
-	&.is-good {
-		background: #ecfdf5;
-		color: #047857;
-	}
-
-	&.is-warn {
-		background: #fffbeb;
-		color: #b45309;
-	}
-
-	&.is-bad {
-		background: #fef2f2;
-		color: #b91c1c;
-	}
-
-	&.is-info {
-		background: #eff6ff;
-		color: #1d4ed8;
-	}
-
-	&.is-muted {
-		background: #f3f4f6;
-		color: #4b5563;
-	}
-}
-
-// ---- Sales chart ----
-.vulocart-dash-chart {
-	display: flex;
-	flex-direction: column;
-	gap: 0.375rem;
-}
-
-.vulocart-dash-chart-readout {
-	display: flex;
-	align-items: baseline;
-	gap: 0.5rem;
-	min-height: 1.5rem;
-
-	strong {
-		font-size: 1.1875rem;
-		color: $dash-text;
-	}
-
-	span {
-		font-size: 0.875rem;
-		color: $dash-muted;
-	}
-}
-
-.vulocart-dash-bars {
-	display: flex;
-	align-items: stretch;
-	gap: 2px;
-	height: 7.5rem;
-	padding-bottom: 1px;
-	border-bottom: 1px solid #e5e7eb;
-	background-image: linear-gradient(#f1f2f6 1px, transparent 1px);
-	background-size: 100% 33.34%;
-}
-
-.vulocart-dash-bar {
-	display: flex;
-	flex: 1;
-	align-items: flex-end;
-	min-width: 0;
-	cursor: default;
-
-	i {
-		display: block;
-		width: 100%;
-		border-radius: 3px 3px 0 0;
-		background: #b794f4;
-		transition: background 0.1s ease;
-	}
-
-	&.is-zero i {
-		background: #e5e7eb;
-	}
-
-	&.is-hover i {
-		background: $dash-primary;
-	}
-}
-
-.vulocart-dash-axis {
-	display: flex;
-	justify-content: space-between;
-	font-size: 0.8125rem;
-	color: #9ca3af;
-}
-
-// ---- Lists ----
-.vulocart-dash-orders,
-.vulocart-dash-rank,
-.vulocart-dash-stock {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	> li {
-		margin: 0;
-		border-top: 1px solid #f1f2f6;
-
-		&:first-child {
-			border-top: 0;
-		}
-	}
-}
-
-.vulocart-dash-orders > li {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto 5.5rem;
-	align-items: center;
-	gap: 0.75rem;
-	padding: 0.5rem 0;
-
-	@media (max-width: 600px) {
-		grid-template-columns: minmax(0, 1fr) auto;
-
-		.vulocart-dash-order-badges {
-			grid-column: 1 / -1;
-			grid-row: 2;
-		}
-	}
-}
-
-.vulocart-dash-order-main,
-.vulocart-dash-rank-main,
-.vulocart-dash-stock a {
-	display: flex;
-	flex-direction: column;
-	min-width: 0;
-
-	strong {
-		overflow: hidden;
-		font-size: 0.9375rem;
-		color: $dash-text;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	span {
-		overflow: hidden;
-		font-size: 0.8125rem;
-		color: $dash-muted;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	&:hover strong {
-		color: $dash-primary;
-	}
-}
-
-.vulocart-dash-order-badges {
-	display: flex;
-	gap: 0.25rem;
-}
-
-.vulocart-dash-order-total {
-	font-size: 0.9375rem;
-	color: $dash-text;
-	text-align: right;
-}
-
-.vulocart-dash-rank > li {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-	padding: 0.5rem 0;
-}
-
-.vulocart-dash-rank-no {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 1.25rem;
-	height: 1.25rem;
-	border-radius: 50%;
-	background: #f3f4f8;
-	font-size: 0.8125rem;
-	font-weight: 700;
-	color: $dash-muted;
-}
-
-.vulocart-dash-rank > li:first-child .vulocart-dash-rank-no {
-	background: #f3ecff;
-	color: $dash-primary;
-}
-
-.vulocart-dash-rank-main {
-	flex: 1;
-}
-
-.vulocart-dash-rank-value {
-	font-size: 0.9375rem;
-	font-weight: 700;
-	color: $dash-text;
-}
-
-.vulocart-dash-stock > li {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	padding: 0.5rem 0;
-}
-
-// ---- Insights card (rendered by vulocart-pro's Analytics module) ----
-.vulocart-dash-mini {
-	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
-	gap: 0.5rem;
-
-	@media (max-width: 1100px) {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	@media (max-width: 600px) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-.vulocart-dash-mini-item {
-	display: flex;
-	flex-direction: column;
-	gap: 0.0625rem;
-	min-width: 0;
-	padding: 0.625rem 0.875rem;
-	border-radius: 0.5rem;
-	background: #f8f9fc;
-
-	span {
-		overflow: hidden;
-		font-size: 0.8125rem;
-		color: $dash-muted;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	strong {
-		font-size: 1.125rem;
-		line-height: 1.3;
-		color: $dash-text;
-	}
-
-	&.is-bad strong {
-		color: #b91c1c;
-	}
-}
-
-.vulocart-dash-cols {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0;
-	margin-top: 1rem;
-	padding-top: 1rem;
-	border-top: 1px solid #eef0f6;
-
-	> div {
-		padding: 0 1.25rem;
-		border-left: 1px solid #eef0f6;
-
-		&:first-child {
-			padding-left: 0;
-			border-left: 0;
-		}
-
-		&:last-child {
-			padding-right: 0;
-		}
-
-		@media (max-width: 960px) {
-			padding: 0.75rem 0 0;
-			border-left: 0;
-		}
-	}
-
-	@media (max-width: 960px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-.vulocart-dash-col-title {
-	margin: 0 0 0.5rem;
-	font-size: 0.8125rem;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: $dash-muted;
-}
-
-// Funnel: carts → checkouts → orders, bar widths relative to carts.
-.vulocart-dash-funnel {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	li {
-		display: grid;
-		grid-template-columns: 7.5rem minmax(0, 1fr) 2.25rem;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-		font-size: 0.875rem;
-		color: #4b5563;
-	}
-
-	strong {
-		text-align: right;
-		color: $dash-text;
-	}
-}
-
-.vulocart-dash-funnel-bar {
-	display: block;
-	height: 0.5rem;
-	overflow: hidden;
-	border-radius: 999px;
-	background: #eef0f6;
-
-	i {
-		display: block;
-		height: 100%;
-		border-radius: inherit;
-		background: #8b5cf6;
-	}
-}
-
-.vulocart-dash-lines {
-	display: flex;
-	flex-direction: column;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	li {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0.3125rem 0;
-		border-top: 1px solid #f1f2f6;
-		font-size: 0.875rem;
-		color: #4b5563;
-
-		&:first-child {
-			border-top: 0;
-		}
-
-		span {
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-
-		strong {
-			flex: none;
-			color: $dash-text;
-		}
-	}
-}
-
-.vulocart-dash-ai {
-	margin: 0.75rem 0 0;
-	padding: 0.625rem 0.75rem;
-	border-radius: 0.5rem;
-	background: #faf7ff;
-	font-size: 0.9375rem;
-	line-height: 1.5;
-	color: #374151;
-}
-
-.vulocart-dash-card-head .vulocart-dash-button {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	min-height: 0;
-	margin: 0;
-	padding: 0.25rem 0.625rem;
-	border: 1px solid #dcdfea;
-	border-radius: 0.375rem;
-	background: #fff;
-	font-size: 0.875rem;
-	font-weight: 600;
-	color: $dash-primary;
-	cursor: pointer;
-
-	&:hover:not(:disabled) {
-		border-color: $dash-primary;
-	}
-
-	&:disabled {
-		opacity: 0.55;
-		cursor: not-allowed;
-	}
-}
-
-.vulocart-dash-note {
-	margin: 0.5rem 0 0;
-	font-size: 0.875rem;
-	color: $dash-muted;
-}
-
-// ---- Dashboard (`vd-*`): one KPI strip, then two aligned columns of identical cards ----
-// A single card style (flat white, hairline border, one radius, one padding) and a small type scale:
-// 12px labels, 13px body, 15px card titles, 26px figures. The Pro insights card shares the surface.
-.vd {
-	--vd-border: #eceef4;
-	--vd-ink: #1c1b33;
-	--vd-text: #3c4257;
-	--vd-muted: #8a8fa3;
-	--vd-accent: #5007aa;
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-	width: 100%;
-	transition: opacity 0.2s ease;
-
-	&.is-loading {
-		opacity: 0.6;
-	}
-}
-
-.vd-kpis,
-.vd-card,
-.vd-setup,
-.vd .vulocart-dash-card {
-	border: 1px solid var(--vd-border);
-	border-radius: 0.75rem;
-	background: #fff;
-	box-shadow: 0 1px 2px rgba(28, 27, 51, 0.03);
-}
-
-// ---- KPI strip ----
-.vd-kpis {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-
-	@media (max-width: 900px) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	@media (max-width: 480px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-.vd-kpi {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-	min-width: 0;
-	padding: 1.25rem 1.5rem;
-	border-left: 1px solid var(--vd-border);
-
-	&:first-child {
-		border-left: 0;
-	}
-
-	@media (max-width: 900px) {
-		&:nth-child(odd) {
-			border-left: 0;
-		}
-
-		&:nth-child(n + 3) {
-			border-top: 1px solid var(--vd-border);
-		}
-	}
-}
-
-.vd-kpi-label {
-	font-size: 0.8125rem;
-	font-weight: 500;
-	color: var(--vd-muted);
-}
-
-.vd-kpi-value {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-	font-size: 1.75rem;
-	font-weight: 700;
-	line-height: 1.2;
-	letter-spacing: -0.02em;
-	color: var(--vd-ink);
-}
-
-.vd-kpi-hint {
-	overflow: hidden;
-	font-size: 0.75rem;
-	color: var(--vd-muted);
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.vd-delta {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.125rem;
-	padding: 0.125rem 0.5rem;
-	border-radius: 999px;
-	font-size: 0.75rem;
-	font-weight: 600;
-	letter-spacing: 0;
-
-	i {
-		font-size: 0.625rem;
-	}
-
-	&.is-good {
-		background: #e8f8ee;
-		color: #12803d;
-	}
-
-	&.is-bad {
-		background: #fdecec;
-		color: #b42323;
-	}
-}
-
-// ---- Two aligned columns ----
-.vd-layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 22rem;
-	gap: 1.25rem;
-	align-items: start;
-
-	@media (max-width: 1100px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-.vd-col {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-	min-width: 0;
-}
-
-// ---- Card ----
-.vd-card {
-	display: flex;
-	flex-direction: column;
-	min-width: 0;
-}
-
-.vd-card-head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	padding: 1.125rem 1.5rem 0.5rem;
-
-	h2 {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-		font-size: 0.9375rem;
-		font-weight: 600;
-		color: var(--vd-ink);
-
-		> i {
-			font-size: 1rem;
-			color: var(--vd-muted);
-		}
-	}
-
-	p {
-		margin: 0.125rem 0 0 1.5rem;
-		font-size: 0.75rem;
-		color: var(--vd-muted);
-	}
-
-	> a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: var(--vd-muted);
-		text-decoration: none;
-		transition: color 0.15s;
-
-		&:hover {
-			color: var(--vd-accent);
-		}
-
-		i {
-			font-size: 0.625rem;
-		}
-	}
-}
-
-.vd-card-body {
-	display: flex;
-	flex-direction: column;
-	gap: 0.75rem;
-	padding: 0.5rem 1.5rem 1.25rem;
-}
-
-.vd-badge {
-	display: inline-grid;
-	place-items: center;
-	min-width: 1.25rem;
-	height: 1.25rem;
-	padding: 0 0.375rem;
-	border-radius: 999px;
-	background: #f3ecff;
-	font-size: 0.6875rem;
-	font-weight: 700;
-	color: var(--vd-accent);
-}
-
-.vd-fine {
-	margin: 0;
-	font-size: 0.8125rem;
-	color: var(--vd-muted);
-}
-
-.vd-empty {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 1.5rem 0.5rem;
-	font-size: 0.8125rem;
-	color: var(--vd-muted);
-	text-align: center;
-
-	i {
-		font-size: 1.5rem;
-		color: #d9cdf2;
-	}
-}
-
-.vd-note {
-	margin: 0;
-	padding: 0.5rem 0.75rem;
-	border-radius: 0.5rem;
-	background: #faf7ff;
-	font-size: 0.8125rem;
-	color: #5b3b9a;
-}
-
-// ---- Chart ----
-.vd-chart {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	grid-template-rows: 9.5rem auto;
-	column-gap: 0.75rem;
-}
-
-.vd-chart-grid {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	padding: 0.25rem 0;
-	font-size: 0.6875rem;
-	color: #a9aec0;
-	text-align: right;
-}
-
-.vd-chart-plot {
-	position: relative;
-	border-bottom: 1px solid var(--vd-border);
-	background: repeating-linear-gradient(to bottom, #f1f2f7 0, #f1f2f7 1px, transparent 1px, transparent 50%);
-
-	svg {
-		display: block;
-		width: 100%;
-		height: 100%;
-	}
-
-	.vd-chart-line {
-		fill: none;
-		stroke: var(--vd-accent);
-		stroke-width: 2;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		vector-effect: non-scaling-stroke;
-	}
-}
-
-.vd-chart-hit {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-
-	&.is-hover {
-		background: linear-gradient(to right, transparent calc(50% - 0.5px), rgba(80, 7, 170, 0.25) calc(50% - 0.5px), rgba(80, 7, 170, 0.25) calc(50% + 0.5px), transparent calc(50% + 0.5px));
-	}
-
-	i {
-		position: absolute;
-		left: 50%;
-		width: 0.625rem;
-		height: 0.625rem;
-		border: 2px solid #fff;
-		border-radius: 50%;
-		background: var(--vd-accent);
-		box-shadow: 0 1px 4px rgba(80, 7, 170, 0.45);
-		transform: translate(-50%, -50%);
-	}
-}
-
-.vd-chart-tip {
-	position: absolute;
-	top: 0.25rem;
-	display: flex;
-	flex-direction: column;
-	padding: 0.375rem 0.625rem;
-	border-radius: 0.5rem;
-	background: var(--vd-ink);
-	color: #fff;
-	font-size: 0.75rem;
-	white-space: nowrap;
-	pointer-events: none;
-	transform: translateX(-50%);
-
-	strong {
-		font-size: 0.8125rem;
-	}
-
-	span {
-		opacity: 0.7;
-	}
-}
-
-.vd-chart-axis {
-	grid-column: 2;
-	display: flex;
-	justify-content: space-between;
-	padding-top: 0.375rem;
-	font-size: 0.6875rem;
-	color: #a9aec0;
-}
-
-// ---- Lists ----
-.vd-list,
-.vd-rank,
-.vd-queue {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	> li {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0.75rem 0;
-		border-top: 1px solid #f2f3f8;
-
-		&:first-child {
-			border-top: 0;
-			padding-top: 0.25rem;
-		}
-	}
-}
-
-.vd-list-main {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: 0.125rem;
-	min-width: 0;
-	text-decoration: none;
-
-	strong {
-		overflow: hidden;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: var(--vd-ink);
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	span {
-		overflow: hidden;
-		font-size: 0.75rem;
-		color: var(--vd-muted);
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	&:hover strong {
-		color: var(--vd-accent);
-	}
-}
-
-.vd-list-badges {
-	display: flex;
-	flex: none;
-	gap: 0.25rem;
-
-	@media (max-width: 720px) {
-		display: none;
-	}
-}
-
-.vd-list-value {
-	flex: none;
-	min-width: 4.5rem;
-	font-size: 0.875rem;
-	font-weight: 600;
-	text-align: right;
-	color: var(--vd-ink);
-}
-
-.vd-chip-cta {
-	flex: none;
-	padding: 0.1875rem 0.625rem;
-	border: 1px solid var(--vd-accent);
-	border-radius: 999px;
-	background: var(--vd-accent);
-	font-size: 0.75rem;
-	font-weight: 600;
-	color: #fff;
-	text-decoration: none;
-	transition: background 0.15s, color 0.15s;
-
-	&:hover {
-		background: #3b0580;
-		color: #fff;
-	}
-}
-
-.vd-list.is-compact .vd-chip-cta {
-	border-color: var(--vd-border);
-	background: #fff;
-	color: var(--vd-accent);
-
-	&:hover {
-		border-color: var(--vd-accent);
-		background: #f3ecff;
-	}
-}
-
-// ---- Today's focus ----
-.vd-queue {
-	a {
-		--tone: #b45309;
-		--tone-bg: #fef3c7;
-		display: flex;
-		flex: 1;
-		align-items: center;
-		gap: 0.75rem;
-		min-width: 0;
-		color: var(--vd-text);
-		font-size: 0.8125rem;
-		text-decoration: none;
-
-		&.is-bad {
-			--tone: #b42323;
-			--tone-bg: #fdecec;
-		}
-
-		&.is-info {
-			--tone: #1d4ed8;
-			--tone-bg: #e5edff;
-		}
-	}
-}
-
-.vd-queue-icon {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 0.5rem;
-	background: var(--tone-bg);
-	color: var(--tone);
-}
-
-.vd-queue-text {
-	flex: 1;
-	min-width: 0;
-	line-height: 1.35;
-
-	strong {
-		font-weight: 700;
-		color: var(--vd-ink);
-	}
-}
-
-.vd-queue-cta {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	gap: 0.25rem;
-	font-size: 0.75rem;
-	font-weight: 600;
-	color: var(--tone);
-	transition: transform 0.2s ease;
-
-	i {
-		font-size: 0.625rem;
-	}
-}
-
-.vd-queue a:hover .vd-queue-cta {
-	transform: translateX(2px);
-}
-
-.vd-clear {
-	display: grid;
-	grid-template-columns: auto 1fr;
-	gap: 0.25rem 0.75rem;
-	align-items: center;
-	padding: 0.25rem 0 0.5rem;
-
-	> i {
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: 50%;
-		background: #e8f8ee;
-		color: #12803d;
-	}
-
-	strong {
-		display: block;
-		font-size: 0.875rem;
-		color: var(--vd-ink);
-	}
-
-	span {
-		font-size: 0.75rem;
-		color: var(--vd-muted);
-	}
-
-	> a {
-		grid-column: 2;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--vd-accent);
-	}
-}
-
-.vd-shortcuts {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	padding-top: 0.875rem;
-	border-top: 1px solid #f2f3f8;
-
-	a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		padding: 0.375rem 0.75rem;
-		border: 1px solid var(--vd-border);
-		border-radius: 999px;
-		font-size: 0.75rem;
-		font-weight: 500;
-		color: var(--vd-text);
-		text-decoration: none;
-		transition: border-color 0.15s, background 0.15s, color 0.15s;
-
-		i {
-			font-size: 0.875rem;
-			color: var(--vd-accent);
-		}
-
-		&:hover {
-			border-color: var(--vd-accent);
-			background: #faf7ff;
-			color: var(--vd-accent);
-		}
-	}
-}
-
-// ---- Top products ----
-.vd-rank-no {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 1.5rem;
-	height: 1.5rem;
-	border-radius: 50%;
-	background: #f4f5f9;
-	font-size: 0.75rem;
-	font-weight: 700;
-	color: var(--vd-muted);
-}
-
-.vd-rank > li:first-child .vd-rank-no {
-	background: var(--vd-accent);
-	color: #fff;
-}
-
-.vd-rank-bar {
-	display: block;
-	height: 4px;
-	margin-top: 0.25rem;
-	border-radius: 2px;
-	background: #f4f5f9;
-
-	i {
-		display: block;
-		height: 100%;
-		border-radius: 2px;
-		background: linear-gradient(90deg, #cdb8ee, var(--vd-accent));
-	}
-}
-
-// ---- Stock ----
-.vd-stock-bar {
-	display: flex;
-	height: 0.5rem;
-	overflow: hidden;
-	border-radius: 999px;
-	background: #f4f5f9;
-
-	i {
-		display: block;
-		height: 100%;
-
-		&.is-good {
-			background: #34c46b;
-		}
-
-		&.is-warn {
-			background: #f5a524;
-		}
-
-		&.is-bad {
-			background: #ee5555;
-		}
-	}
-}
-
-.vd-stock-legend {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.875rem;
-	margin: 0.5rem 0 0;
-	padding: 0;
-	list-style: none;
-	font-size: 0.75rem;
-	color: var(--vd-muted);
-
-	li {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		margin: 0;
-
-		&::before {
-			content: '';
-			width: 0.5rem;
-			height: 0.5rem;
-			border-radius: 50%;
-			background: #34c46b;
-		}
-
-		&.is-warn::before {
-			background: #f5a524;
-		}
-
-		&.is-bad::before {
-			background: #ee5555;
-		}
-	}
-}
-
-// ---- First-order setup ----
-.vd-setup {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	padding: 1rem 1.5rem;
-	background: #faf7ff;
-
-	> div {
-		display: flex;
-		flex-direction: column;
-		gap: 0.125rem;
-	}
-
-	strong {
-		font-size: 0.9375rem;
-		color: var(--vd-ink);
-	}
-
-	span {
-		font-size: 0.8125rem;
-		color: var(--vd-muted);
-	}
-
-	ol {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	li {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0.375rem 0.875rem;
-		border: 1px solid var(--vd-border);
-		border-radius: 999px;
-		background: #fff;
-		font-size: 0.8125rem;
-		font-weight: 500;
-
-		i {
-			color: var(--vd-accent);
-		}
-
-		a {
-			color: var(--vd-text);
-			text-decoration: none;
-		}
-
-		&.is-done {
-			border-color: #bde8cd;
-			background: #f0fbf4;
-
-			i {
-				color: #12803d;
-			}
-		}
-	}
-}
-
-// The Pro insights card shares the same surface and rhythm.
-.vd .vulocart-dash-card-head {
-	padding: 1.125rem 1.5rem 0.5rem;
-	border-bottom: 0;
-}
-
-.vd .vulocart-dash-card-body {
-	padding: 0.5rem 1.5rem 1.25rem;
-}
 
 
 // ---- Store insights (`vi-*`, rendered by vulocart-pro's Analytics module): groups of coloured tiles, then three cards ----
@@ -2076,445 +1478,9 @@ $dash-muted: #6b7280;
 }
 
 
-// ---- Icon tiles and colour across the dashboard ----
-.vd-card,
-.vd-kpi-label {
-	--tone: #7c3aed;
-	--tone-bg: #f1e9ff;
-
-	&.is-blue {
-		--tone: #2563eb;
-		--tone-bg: #e5edff;
-	}
-
-	&.is-green {
-		--tone: #12803d;
-		--tone-bg: #e3f7ea;
-	}
-
-	&.is-amber {
-		--tone: #b45309;
-		--tone-bg: #fef0d4;
-	}
-
-	&.is-red {
-		--tone: #dc2626;
-		--tone-bg: #fdecec;
-	}
-}
-
-.vd-icon {
-	display: inline-grid;
-	flex: none;
-	place-items: center;
-	width: 1.75rem;
-	height: 1.75rem;
-	border-radius: 0.5rem;
-	background: var(--tone-bg);
-	color: var(--tone);
-
-	i {
-		font-size: 0.9375rem;
-		color: inherit;
-	}
-}
-
-// Card titles are plain text; the tinted icon tile stays for list items and empty states only.
-.vd-card-head h2 {
-	gap: 0.625rem;
-
-	> i,
-	> .vd-icon {
-		display: none;
-	}
-}
-
-// KPI labels: a small plain icon in the label's own colour, not a tinted tile.
-.vd-kpi-label {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin-bottom: 0.25rem;
-
-	.vd-icon {
-		width: auto;
-		height: auto;
-		border-radius: 0;
-		background: transparent;
-		color: var(--vd-muted, #6b7280);
-	}
-}
-
-.vd-badge {
-	background: var(--tone-bg);
-	color: var(--tone);
-}
-
-// ---- Action-first layout: "Needs you" and "Grow your store" above the numbers ----
-.vd-act {
-	display: grid;
-	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-	gap: 1.25rem;
-	align-items: start;
-
-	@media (max-width: 1100px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-// Card notes sit under the title; the title has no icon any more, so no indent.
-.vd-card-head p {
-	margin-left: 0;
-}
-
-// Work queue tabs: one per kind of work, with its count.
-.vd-work-tabs {
-	display: flex;
-	gap: 0.25rem;
-	overflow-x: auto;
-	margin: 0 0 0.25rem;
-	border-bottom: 1px solid var(--vd-border);
-	scrollbar-width: none;
-
-	button {
-		display: inline-flex;
-		flex: none;
-		align-items: center;
-		gap: 0.375rem;
-		margin: 0 0 -1px;
-		padding: 0.5rem 0.625rem 0.625rem;
-		border: 0;
-		background: transparent;
-		font-size: 0.875rem;
-		font-weight: 500;
-		color: #4b4a57;
-		cursor: pointer;
-
-		span {
-			padding: 0 0.375rem;
-			border-radius: 999px;
-			background: #f0f0f4;
-			font-size: 0.75rem;
-			font-weight: 600;
-			line-height: 1.25rem;
-			color: #4b4a57;
-		}
-
-		&:hover {
-			color: var(--vd-ink);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--vd-accent);
-			outline-offset: -2px;
-		}
-
-		&.is-active {
-			box-shadow: inset 0 -2px 0 var(--vd-accent);
-			font-weight: 600;
-			color: var(--vd-accent);
-
-			span {
-				background: color-mix(in srgb, var(--vd-accent) 12%, #fff);
-				color: var(--vd-accent);
-			}
-		}
-	}
-}
-
-.vd-work-list {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	> li {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin: 0 -0.625rem;
-		padding: 0.75rem 0.625rem;
-		border-bottom: 1px solid var(--vd-border);
-		transition: background 0.15s;
-
-		&:last-child {
-			border-bottom: 0;
-		}
-
-		&:hover {
-			background: #faf9fe;
-		}
-	}
-}
-
-// The row's task: a compact outlined button, 32px, accent text with an icon; it fills with a tint on hover. Fixed
-// minimum width so the buttons line up down the list whatever their label.
-.vd-work-action {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	gap: 0.375rem;
-	box-sizing: border-box;
-	min-width: 6.75rem;
-	height: 2rem;
-	padding: 0 0.75rem;
-	border: 1px solid #dcdfea;
-	border-radius: 0.375rem;
-	background: #fff;
-	color: var(--vd-accent);
-	font-size: 0.8125rem;
-	font-weight: 600;
-	text-decoration: none;
-	white-space: nowrap;
-	transition: background 0.15s, border-color 0.15s, color 0.15s;
-
-	i {
-		font-size: 0.875rem;
-	}
-
-	&:hover,
-	&:focus-visible {
-		border-color: var(--vd-accent);
-		background: color-mix(in srgb, var(--vd-accent) 7%, #fff);
-		color: var(--vd-accent);
-		outline: 0;
-	}
-
-	&:focus-visible {
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--vd-accent) 18%, transparent);
-	}
-}
-
-.vd-work-main {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: 0.125rem;
-	min-width: 0;
-	color: inherit;
-	text-decoration: none;
-
-	strong {
-		overflow: hidden;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: var(--vd-ink);
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	span {
-		overflow: hidden;
-		font-size: 0.8125rem;
-		color: var(--vd-muted);
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	&:hover strong {
-		color: var(--vd-accent);
-	}
-}
-
-.vd-work-note .vd-work-main span {
-	white-space: normal;
-}
-
-.vd-work-thumb {
-	display: inline-grid;
-	flex: none;
-	place-items: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 0.5rem;
-	background: #f0f0f4;
-	color: var(--vd-muted);
-
-	i {
-		font-size: 1rem;
-	}
-}
-
-// How long it has waited: grey, red once it is late. A fixed, right-aligned column so the actions line up.
-.vd-work-age {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: flex-end;
-	min-width: 3.5rem;
-	gap: 0.25rem;
-	font-size: 0.8125rem;
-	color: var(--vd-muted);
-	white-space: nowrap;
-
-	i {
-		font-size: 0.75rem;
-	}
-
-	&.is-late {
-		font-weight: 600;
-		color: #b42323;
-	}
-}
-
-.vd-work-more {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.25rem;
-	align-self: flex-start;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: var(--vd-accent);
-	text-decoration: none;
-
-	i {
-		font-size: 0.625rem;
-	}
-}
-
-// Recommendations: finding on the left, its one action on the right.
-.vd-recs {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	> li {
-		--rec: #4b4a57;
-		--rec-bg: #f0f0f4;
-
-		display: flex;
-		align-items: flex-start;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0.875rem 0;
-		border-bottom: 1px solid var(--vd-border);
-
-		&:first-child {
-			padding-top: 0.25rem;
-		}
-
-		&:last-child {
-			border-bottom: 0;
-		}
-
-		&.is-bad {
-			--rec: #b42323;
-			--rec-bg: #fdecec;
-		}
-
-		&.is-warn {
-			--rec: #b45309;
-			--rec-bg: #fef3dc;
-		}
-
-		&.is-info {
-			--rec: var(--vd-accent);
-			--rec-bg: color-mix(in srgb, var(--vd-accent) 10%, #fff);
-		}
-	}
-
-	.admin-btn {
-		flex: none;
-		align-self: center;
-		text-decoration: none;
-	}
-}
-
-.vd-recs-icon {
-	display: inline-grid;
-	flex: none;
-	place-items: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 0.5rem;
-	background: var(--rec-bg);
-	color: var(--rec);
-
-	i {
-		font-size: 1rem;
-	}
-}
-
-.vd-recs-text {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: 0.125rem;
-	min-width: 0;
-
-	strong {
-		font-size: 0.875rem;
-		font-weight: 600;
-		line-height: 1.4;
-		color: var(--vd-ink);
-	}
-
-	span {
-		font-size: 0.8125rem;
-		line-height: 1.45;
-		color: var(--vd-muted);
-	}
-}
-
-// "Performance" heading with the date range beside it: the range only changes what is below.
-.vd-section-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	margin-top: 0.75rem;
-
-	h2 {
-		margin: 0;
-		font-size: 1.125rem;
-		font-weight: 700;
-		color: var(--vd-ink);
-	}
-}
-
-// KPI tiles are links to the list behind each number.
-a.vd-kpi {
-	color: inherit;
-	text-decoration: none;
-	transition: background 0.15s;
-
-	&:hover {
-		background: #fafafc;
-
-		.vd-kpi-label {
-			color: var(--vd-accent);
-		}
-	}
-
-	&:focus-visible {
-		outline: 2px solid var(--vd-accent);
-		outline-offset: -2px;
-	}
-}
-
-// Best sellers: revenue, and a warning when stock runs out within two weeks at the current pace.
-.vd-rank-side {
-	display: flex;
-	flex: none;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 0.125rem;
-}
-
-.vd-rank-warn {
-	font-size: 0.75rem;
-	font-weight: 600;
-	color: #b42323;
-	text-decoration: none;
-
-	&:hover {
-		text-decoration: underline;
-	}
-}
 
 // The Pro insights prompt, as one row instead of a full-page locked card.
-.vd .vulocart-engine-required.is-compact {
+.vcd .vulocart-engine-required.is-compact {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
 	column-gap: 1rem;
@@ -2522,7 +1488,7 @@ a.vd-kpi {
 	min-height: 0;
 	margin: 0;
 	padding: 1rem 1.5rem;
-	border: 1px solid var(--vd-border);
+	border: 1px solid #ebebef;
 	border-radius: 0.75rem;
 	background: #fff;
 	text-align: left;
@@ -2568,8 +1534,8 @@ a.vd-kpi {
 		cursor: pointer;
 
 		&:hover {
-			border-color: var(--vd-accent);
-			color: var(--vd-accent);
+			border-color: #5007aa;
+			color: #5007aa;
 		}
 	}
 
@@ -2583,150 +1549,5 @@ a.vd-kpi {
 			margin-top: 0.75rem;
 			justify-self: start;
 		}
-	}
-}
-
-@media (max-width: 600px) {
-	.vd-work-list > li {
-		flex-wrap: wrap;
-	}
-
-	.vd-work-age {
-		order: 3;
-	}
-}
-
-// ---- Finish: clean, quiet surfaces ----
-// One accent colour, neutral icon tiles, white cards with a hairline and a barely-there shadow. Colour is kept
-// for meaning only (deltas, late orders, warnings), so the numbers and actions are what stand out.
-.vd {
-	.vd-card,
-	.vd-kpi {
-		--tone: var(--vd-text);
-		--tone-bg: #f3f4f8;
-	}
-
-	.vd-card {
-		box-shadow:
-			0 1px 2px rgba(28, 27, 51, 0.04),
-			0 1px 3px rgba(28, 27, 51, 0.03);
-	}
-
-	// Card titles: a small neutral icon tile, then the title.
-	.vd-card-head h2 {
-		align-items: center;
-
-		> .vd-icon {
-			display: inline-grid;
-			width: 1.875rem;
-			height: 1.875rem;
-			border: 1px solid var(--vd-border);
-			border-radius: 0.5rem;
-			background: #fff;
-			color: var(--vd-text);
-
-			i {
-				font-size: 0.9375rem;
-			}
-		}
-	}
-
-	.vd-badge {
-		background: #f1f2f6;
-		color: var(--vd-text);
-	}
-
-	// KPI tiles: four separate white tiles, each with a neutral icon tile; the delta carries the colour.
-	.vd-kpis {
-		gap: 1rem;
-		overflow: visible;
-		border: 0;
-		background: transparent;
-		box-shadow: none;
-	}
-
-	.vd-kpi {
-		border: 1px solid var(--vd-border);
-		border-radius: 0.75rem;
-		background: #fff;
-		box-shadow:
-			0 1px 2px rgba(28, 27, 51, 0.04),
-			0 1px 3px rgba(28, 27, 51, 0.03);
-		transition:
-			border-color 0.15s ease,
-			box-shadow 0.15s ease;
-
-		&:hover {
-			border-color: #d9dbe5;
-			background: #fff;
-			box-shadow: 0 4px 12px -6px rgba(28, 27, 51, 0.12);
-
-			.vd-kpi-label {
-				color: var(--vd-ink);
-			}
-		}
-
-		@media (max-width: 900px) {
-			&:nth-child(n) {
-				border: 1px solid var(--vd-border);
-			}
-		}
-	}
-
-	// An earlier rule gives the label its own default --tone; take the tile's instead.
-	.vd-kpi-label {
-		--tone: inherit;
-		--tone-bg: inherit;
-
-		gap: 0.625rem;
-		margin-bottom: 0.5rem;
-		font-weight: 500;
-		color: var(--vd-muted);
-	}
-
-	.vd-kpi-icon {
-		display: inline-grid;
-		flex: none;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: 0.5rem;
-		background: var(--kpi-bg, #f3f4f8);
-		color: var(--kpi, var(--vd-text));
-
-		i {
-			font-size: 1rem;
-		}
-	}
-
-	// A light accent on the four icons only, in tile order: revenue, orders, average order, new customers.
-	.vd-kpi:nth-child(4n + 1) {
-		--kpi: #15803d;
-		--kpi-bg: #ecf7f0;
-	}
-
-	.vd-kpi:nth-child(4n + 2) {
-		--kpi: #2563eb;
-		--kpi-bg: #eef3fe;
-	}
-
-	.vd-kpi:nth-child(4n + 3) {
-		--kpi: #6d28d9;
-		--kpi-bg: #f3effd;
-	}
-
-	.vd-kpi:nth-child(4n + 4) {
-		--kpi: #b45309;
-		--kpi-bg: #fdf4e6;
-	}
-
-	// Best sellers: one accent for the bars, the leader's number filled.
-	.vd-rank-bar i {
-		background: var(--vd-accent);
-		opacity: 0.85;
-	}
-
-	.vd-chart-plot .vd-chart-line {
-		stroke: var(--vd-accent);
 	}
 }

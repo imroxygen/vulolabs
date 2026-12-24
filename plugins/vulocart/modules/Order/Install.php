@@ -37,7 +37,7 @@ class Install {
      *
      * @var string
      */
-    const TABLE_SCHEMA_VERSION = '1.0.0';
+    const TABLE_SCHEMA_VERSION = '1.1.0';
 
     /**
      * Install constructor.
@@ -53,7 +53,9 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        $installed = (string) get_option( self::TABLE_SCHEMA_VERSION_OPTION, '' );
+
+        if ( self::TABLE_SCHEMA_VERSION === $installed ) {
             return;
         }
 
@@ -97,6 +99,7 @@ class Install {
             `billing_address`    longtext DEFAULT NULL,
             `shipping_address`   longtext DEFAULT NULL,
             `meta`               longtext DEFAULT NULL,
+            `stock_taken`        tinyint(1) NOT NULL DEFAULT 0,
             `created_at`         timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
             `updated_at`         timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`),
@@ -110,6 +113,11 @@ class Install {
         ) $collate;";
 
         dbDelta( $sql_orders );
+
+        // 1.1.0 added `stock_taken`. Orders paid before it are settled: a later payment event must not take their units.
+        if ( '' !== $installed && version_compare( $installed, '1.1.0', '<' ) ) {
+            $wpdb->query( "UPDATE {$wpdb->prefix}vulocart_orders SET stock_taken = 1 WHERE payment_status IN ( 'paid', 'refunded' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
 
         $sql_order_items = "CREATE TABLE `{$wpdb->prefix}vulocart_order_items` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,

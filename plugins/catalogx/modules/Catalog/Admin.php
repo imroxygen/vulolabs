@@ -22,7 +22,7 @@ class Admin {
      */
     public function __construct() {
         // Check the exclusion.
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_catalog() ) {
 			return;
         }
 

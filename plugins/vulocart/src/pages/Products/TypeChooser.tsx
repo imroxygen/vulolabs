@@ -1,12 +1,15 @@
 /* global vulocartLocalizer */
 import { useEffect, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { showToast } from '../../lib/rest-errors';
 import { TYPE_PROFILES, lockedSubtypeModule, type TypeProfile } from './typeProfiles';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
+import Popup from '../../components/Popup/Popup';
+import { PopupComponent } from '@zyra/components';
+import './type-chooser.scss';
 
 interface StoreType {
 	type: string;
@@ -15,7 +18,33 @@ interface StoreType {
 	pro_only?: boolean;
 	/** Set when the type only works with a vulocart-pro module. */
 	pro: { module: string; label: string } | null;
+	/** The module the type needs is not built yet, so nothing can turn it on. */
+	coming_soon?: boolean;
 }
+
+const COMING_SOON = () => __( 'Coming soon', 'vulocart' );
+
+/** A few words per type for the tiles, where the editor's full sentence would wrap. */
+const SHORT_HINTS: Record< string, string > = {
+	physical: __( 'Something you ship or hand over', 'vulocart' ),
+	digital: __( 'A file or link they download', 'vulocart' ),
+	'physical-variable': __( 'Sizes or colours', 'vulocart' ),
+	subscription: __( 'Billed every month', 'vulocart' ),
+	course: __( 'Lessons to work through', 'vulocart' ),
+	service: __( 'Work you do', 'vulocart' ),
+	membership: __( 'Members-only access', 'vulocart' ),
+	booking: __( 'A slot, seat or ticket', 'vulocart' ),
+	rental: __( 'Used, then returned', 'vulocart' ),
+	bundle: __( 'Products sold together', 'vulocart' ),
+	donation: __( 'Any amount', 'vulocart' ),
+	gift_card: __( 'A balance to spend', 'vulocart' ),
+};
+
+/** What people sell as each of the two everyday types, so the choice is obvious. */
+const EXAMPLES: Record< string, string > = {
+	physical: __( 'e.g. candles, T-shirts, books', 'vulocart' ),
+	digital: __( 'e.g. eBooks, music, templates', 'vulocart' ),
+};
 
 /** Why a type cannot be picked right now, or null when it can. */
 /** Only a type switched off in Product Types can be enabled from there. */
@@ -30,8 +59,6 @@ interface ChooserCard {
 	needs: { module: string; name: string } | null;
 }
 
-/** Physical's Variable kind has its own card, so the Physical card does not list it again. */
-const kindsShown = ( profile: TypeProfile ) => ( 'physical' === profile.value ? profile.subtypes.filter( ( kind ) => 'variable' !== kind.value ) : profile.subtypes );
 
 const canEnable = ( reason: string ) => reason === __( 'Turned off for this store', 'vulocart' );
 
@@ -43,6 +70,10 @@ const reasonOff = ( row: StoreType | undefined ): string | null => {
 
 	if ( row.pro_only && ! vulocartLocalizer.is_data_populated ) {
 		return __( 'Needs VuloCart Pro', 'vulocart' );
+	}
+
+	if ( row.coming_soon ) {
+		return COMING_SOON();
 	}
 
 	if ( ! row.enabled ) {
@@ -106,7 +137,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 		const row = rows?.find( ( item ) => item.type === profile.value );
 		// A licensed store whose type only waits on a Pro module gets a one-click switch instead of a reason.
 		const moduleOff =
-			!! row?.pro && row.enabled && !! vulocartLocalizer.is_data_populated && ! vulocartLocalizer.active_modules.includes( row.pro.module );
+			!! row?.pro && ! row.coming_soon && row.enabled && !! vulocartLocalizer.is_data_populated && ! vulocartLocalizer.active_modules.includes( row.pro.module );
 		const off = moduleOff ? null : reasonOff( row );
 
 		all.push( { key: profile.value, profile, off, needs: moduleOff && row?.pro ? { module: row.pro.module, name: row.pro.label } : null } );
@@ -129,9 +160,9 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 						hint: __( 'One product in several options, like size or colour, each with its own price and stock.', 'vulocart' ),
 						subtypes: [],
 					},
-					off: off ?? ( needs && ! vulocartLocalizer.is_data_populated ? __( 'Needs VuloCart Pro', 'vulocart' ) : null ),
-					// Offered as a one-click switch only when Pro is there to provide the module.
-					needs: off || ! vulocartLocalizer.is_data_populated ? null : needs,
+					off,
+					// Product Variants is part of VuloCart, so while it is off the card offers to turn it on.
+					needs: off ? null : needs,
 				} );
 			}
 		}
@@ -158,127 +189,154 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 	// Unavailable types are grouped by what it takes to use them, so each group needs only one way forward.
 	const needsPro = unavailable.filter( ( card ) => card.off === __( 'Needs VuloCart Pro', 'vulocart' ) );
 	const turnedOff = unavailable.filter( ( card ) => card.off && canEnable( card.off ) );
-	const needsModule = unavailable.filter( ( card ) => ! needsPro.includes( card ) && ! turnedOff.includes( card ) );
+	const comingSoon = unavailable.filter( ( card ) => card.off === COMING_SOON() );
+	const needsModule = unavailable.filter( ( card ) => ! needsPro.includes( card ) && ! turnedOff.includes( card ) && ! comingSoon.includes( card ) );
 
-	const tile = ( { key, profile, off, needs }: ChooserCard, action?: ReactNode ) => (
-		<li key={ key } className="vulocart-type-tile" title={ profile.hint }>
-			<span className="vulocart-type-tile-icon">
-				<i className={ `adminfont-${ profile.icon }` } aria-hidden="true" />
-			</span>
-			<span className="vulocart-type-tile-text">
+	// The Pro type whose popup is open (what Pro adds, with the buy button).
+	const [ proType, setProType ] = useState< TypeProfile | null >( null );
+
+	const tile = ( { key, profile, off, needs }: ChooserCard, action?: ReactNode ) => {
+		const isPro = needsPro.some( ( card ) => card.key === key );
+		const body = (
+			<>
+				<span className="vc-type-tile-icon" aria-hidden="true">
+					<i className={ `adminfont-${ profile.icon }` } />
+				</span>
+				{ ( isPro || off ) && ! needs && <i className="adminfont-lock vc-type-tile-lock" aria-hidden="true" /> }
 				<strong>{ profile.label }</strong>
-				{ action ?? ( off && ! needs && needsModule.some( ( card ) => card.key === key ) ? <small>{ off }</small> : null ) }
-			</span>
-		</li>
-	);
+				<small>
+					{ needs
+						? sprintf( /* translators: %s: module name, e.g. Product Variants. */ __( 'Needs %s', 'vulocart' ), needs.name )
+						: SHORT_HINTS[ key ] ?? profile.hint }
+				</small>
+				{ action }
+				{ ! action && off && ! isPro && needsModule.some( ( card ) => card.key === key ) && <small className="vc-type-tile-why">{ off }</small> }
+			</>
+		);
+
+		return (
+			<li key={ key }>
+				{ isPro ? (
+					<button
+						type="button"
+						className="vc-type-tile"
+						aria-label={ sprintf( /* translators: 1: product type, 2: what it is. */ __( '%1$s is in VuloCart Pro. %2$s', 'vulocart' ), profile.label, profile.hint ) }
+						onClick={ () => setProType( profile ) }
+					>
+						{ body }
+						<span className="vc-type-tip" role="tooltip">
+							<b>{ sprintf( /* translators: %s: product type. */ __( '%s is in Pro.', 'vulocart' ), profile.label ) }</b> { profile.hint } <em>{ __( 'See plans →', 'vulocart' ) }</em>
+						</span>
+					</button>
+				) : (
+					<div className="vc-type-tile is-static" title={ profile.hint }>
+						{ body }
+					</div>
+				) }
+			</li>
+		);
+	};
 
 	return (
-		<div className="vulocart-product-edit-page vulocart-type-chooser">
-			<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
-				<a href="admin.php?page=products">{ __( 'Products', 'vulocart' ) }</a>
-				<i className="adminfont-pagination-next-arrow" aria-hidden="true" />
-				<span aria-current="page">{ __( 'Add Product', 'vulocart' ) }</span>
-			</nav>
+		<div className="vulocart-product-edit-page vc-chooser-page">
+			<section className="vc-chooser" aria-labelledby="vc-chooser-title">
+				<header className="vc-chooser-head">
+					<div>
+						<h1 id="vc-chooser-title">{ __( 'What are you selling?', 'vulocart' ) }</h1>
+						<p>{ __( 'Pick the closest match. You can change it later from the editor.', 'vulocart' ) }</p>
+					</div>
+					<a className="vc-chooser-close" href="admin.php?page=products" aria-label={ __( 'Back to products', 'vulocart' ) }>
+						<i className="adminfont-close" aria-hidden="true" />
+					</a>
+				</header>
 
-			<header className="vulocart-type-head">
-				<h1 className="vulocart-edit-page-title">{ __( 'What are you selling?', 'vulocart' ) }</h1>
-				<p className="vulocart-product-edit-subtitle">{ __( 'It sets up the right fields. You can change it later.', 'vulocart' ) }</p>
-			</header>
+				{ /* Types that can be started now: one big tile each; the kind (Simple, Pre-order…) is picked in the editor. */ }
+				<ul className={ `vc-type-big${ available.length > 2 ? ' is-many' : '' }` }>
+					{ available.map( ( { key, kind: startKind, profile } ) => (
+						<li key={ key }>
+							<button type="button" className="vc-type-card" onClick={ () => onChoose( profile.value, startKind ) }>
+								<span className="vc-type-card-icon" aria-hidden="true">
+									<i className={ `adminfont-${ profile.icon }` } />
+								</span>
+								<span className="vc-type-card-text">
+									<strong>
+										{ profile.label }
+										{ 'physical' === key && <span className="vc-type-badge">{ __( 'Most common', 'vulocart' ) }</span> }
+									</strong>
+									<span>{ SHORT_HINTS[ key ] ?? profile.hint }</span>
+									{ EXAMPLES[ key ] && <small>{ EXAMPLES[ key ] }</small> }
+								</span>
+								<span className="vc-type-card-go" aria-hidden="true">
+									<i className="adminfont-arrow-right" />
+								</span>
+							</button>
+						</li>
+					) ) }
+				</ul>
 
-			{ /* Types that can be started now: the whole card starts the type; the chips start a specific kind of it. */ }
-			<ul className="vulocart-type-grid">
-				{ available.map( ( { key, kind: startKind, profile } ) => (
-					<li key={ key } className="vulocart-type-card">
-						<button type="button" className="vulocart-type-card-main" onClick={ () => onChoose( profile.value, startKind ) }>
-							<span className="vulocart-type-icon">
-								<i className={ `adminfont-${ profile.icon }` } aria-hidden="true" />
-							</span>
-							<span className="vulocart-type-card-text">
-								<strong>{ profile.label }</strong>
-								<small>{ profile.hint }</small>
-							</span>
-							<i className="adminfont-pagination-next-arrow vulocart-type-go" aria-hidden="true" />
-						</button>
-						{ kindsShown( profile ).length > 1 && (
-							<div
-								className="vulocart-type-kinds"
-								role="group"
-								aria-label={ sprintf( /* translators: %s: product type, e.g. "Physical". */ __( 'Start a %s product as', 'vulocart' ), profile.label ) }
-							>
-								{ kindsShown( profile ).map( ( kind ) => {
-									const locked = lockedSubtypeModule( profile.value, kind.value, vulocartLocalizer.active_modules );
-									const lockedText = locked
-										? sprintf( /* translators: %s: module name. */ __( 'Turn on %s in Modules to use this.', 'vulocart' ), locked.name )
-										: '';
+				{ needsPro.length > 0 && (
+					<div className="vc-type-group">
+						<h2>
+							{ __( 'More product types', 'vulocart' ) }
+							<span className="vc-type-pro">{ __( 'Pro', 'vulocart' ) }</span>
+							<UpgradeToPro className="vc-type-group-link" label={ __( "See what's in Pro", 'vulocart' ) } />
+						</h2>
+						<ul className="vc-type-tiles">{ needsPro.map( ( card ) => tile( card ) ) }</ul>
+					</div>
+				) }
 
-									return (
-										<button
-											key={ kind.value }
-											type="button"
-											className={ `vulocart-type-kind${ locked ? ' is-locked' : '' }` }
-											disabled={ !! locked }
-											title={ locked ? lockedText : kind.hint }
-											aria-label={ locked ? `${ kind.label }: ${ lockedText }` : `${ kind.label }: ${ kind.hint }` }
-											onClick={ () => onChoose( profile.value, kind.value ) }
-										>
-											{ locked && <i className="adminfont-lock" aria-hidden="true" /> }
-											{ kind.label }
+				{ needsModule.length > 0 && (
+					<div className="vc-type-group">
+						<h2>{ __( 'Needs a module', 'vulocart' ) }</h2>
+						<ul className="vc-type-tiles">
+							{ needsModule.map( ( card ) =>
+								tile(
+									card,
+									card.needs ? (
+										<button type="button" className="vc-type-enable" disabled={ null !== activating } onClick={ () => activate( card.needs!.module ) }>
+											{ activating === card.needs.module
+												? __( 'Turning on…', 'vulocart' )
+												: __( 'Turn on', 'vulocart' ) }
 										</button>
-									);
-								} ) }
-							</div>
-						) }
-					</li>
-				) ) }
-			</ul>
+									) : undefined
+								)
+							) }
+						</ul>
+					</div>
+				) }
 
-			{ needsModule.length > 0 && (
-				<section className="vulocart-type-more">
-					<h2>{ __( 'Needs a module', 'vulocart' ) }</h2>
-					<ul className="vulocart-type-tiles">
-						{ needsModule.map( ( card ) =>
-							tile(
-								card,
-								card.needs ? (
-									<button type="button" className="vulocart-type-enable" disabled={ null !== activating } onClick={ () => activate( card.needs!.module ) }>
-										{ activating === card.needs.module
-											? __( 'Turning on…', 'vulocart' )
-											: sprintf( /* translators: %s: module name, e.g. Product Variants. */ __( 'Turn on %s', 'vulocart' ), card.needs.name ) }
-									</button>
-								) : undefined
-							)
-						) }
-					</ul>
-				</section>
+				{ comingSoon.length > 0 && (
+					<div className="vc-type-group">
+						<h2>{ __( 'Coming soon', 'vulocart' ) }</h2>
+						<ul className="vc-type-tiles">{ comingSoon.map( ( card ) => tile( card ) ) }</ul>
+					</div>
+				) }
+
+				{ turnedOff.length > 0 && (
+					<div className="vc-type-group">
+						<h2>
+							{ __( 'Turned off for this store', 'vulocart' ) }
+							<a className="vc-type-group-link" href="admin.php?page=products&view=product-types">
+								{ __( 'Manage product types', 'vulocart' ) }
+							</a>
+						</h2>
+						<ul className="vc-type-tiles">{ turnedOff.map( ( card ) => tile( card ) ) }</ul>
+					</div>
+				) }
+
+				<footer className="vc-chooser-foot">
+					<label>
+						<input type="checkbox" checked={ skipNext } onChange={ ( event ) => rememberChoice( event.target.checked ) } />
+						{ __( 'Remember my choice and skip this step', 'vulocart' ) }
+					</label>
+				</footer>
+			</section>
+
+			{ proType && (
+				<PopupComponent position="lightbox" open onClose={ () => setProType( null ) } width={ 46 } height="auto">
+					<Popup feature={ { title: proType.label, description: proType.hint, icon: proType.icon } } />
+				</PopupComponent>
 			) }
-
-			{ turnedOff.length > 0 && (
-				<section className="vulocart-type-more">
-					<h2>
-						{ __( 'Turned off for this store', 'vulocart' ) }
-						<a href="admin.php?page=products&view=product-types">{ __( 'Manage product types', 'vulocart' ) }</a>
-					</h2>
-					<ul className="vulocart-type-tiles">{ turnedOff.map( ( card ) => tile( card ) ) }</ul>
-				</section>
-			) }
-
-			{ needsPro.length > 0 && (
-				<section className="vulocart-type-more is-pro">
-					<h2>
-						<span>
-							<i className="adminfont-pro-tag" aria-hidden="true" />
-							{ sprintf( /* translators: %d: number of product types. */ _n( '%d more type with VuloCart Pro', '%d more types with VuloCart Pro', needsPro.length, 'vulocart' ), needsPro.length ) }
-						</span>
-						<UpgradeToPro className="" />
-					</h2>
-					<ul className="vulocart-type-tiles">{ needsPro.map( ( card ) => tile( card ) ) }</ul>
-				</section>
-			) }
-
-			<label className="vulocart-type-remember">
-				<input type="checkbox" checked={ skipNext } onChange={ ( event ) => rememberChoice( event.target.checked ) } />
-				{ __( 'Skip this step next time', 'vulocart' ) }
-			</label>
 		</div>
 	);
 }

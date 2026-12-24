@@ -43,6 +43,14 @@ class AddressService {
     const REQUIRED_FIELDS = array( 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' );
 
     /**
+     * Fields required of a billing address when nothing in the order is shipped (downloads, online access): only
+     * the country, which tax is worked out from. The checkout then asks for country, region and postcode only.
+     *
+     * @var string[]
+     */
+    const BILLING_ONLY_REQUIRED_FIELDS = array( 'country' );
+
+    /**
      * Sanitizes a raw address bag into the full, stable FIELDS shape.
      *
      * @param array<string, mixed> $data Raw posted address fields.
@@ -61,11 +69,12 @@ class AddressService {
     /**
      * Checks whether every required field is present and non-empty.
      *
-     * @param array<string, string> $address A sanitize()d address bag.
+     * @param array<string, string> $address  A sanitize()d address bag.
+     * @param string[]|null         $required Fields that must be filled; REQUIRED_FIELDS when null.
      * @return bool
      */
-    public function validate( array $address ): bool {
-        foreach ( self::REQUIRED_FIELDS as $field ) {
+    public function validate( array $address, ?array $required = null ): bool {
+        foreach ( null === $required ? self::REQUIRED_FIELDS : $required as $field ) {
             if ( empty( $address[ $field ] ) ) {
                 return false;
             }

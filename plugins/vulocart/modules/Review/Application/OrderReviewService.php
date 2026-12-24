@@ -55,6 +55,7 @@ class OrderReviewService {
      * @param array<string, mixed>|null $shipping_address Sanitized shipping address, if given.
      * @param string|null               $shipping_method  Chosen shipping method id.
      * @param string|null               $payment_method   Chosen payment method id.
+     * @param string|null               $customer_email   The buyer's email, when known (a tax exemption can depend on it).
      * @return array<string, mixed>
      * @throws \InvalidArgumentException If the Cart module isn't active, or the cart doesn't exist/is empty.
      */
@@ -63,7 +64,8 @@ class OrderReviewService {
         $billing_address = null,
         $shipping_address = null,
         $shipping_method = null,
-        $payment_method = null
+        $payment_method = null,
+        $customer_email = null
     ): array {
         $cart_service = $this->resolve_optional_service( 'cart_service' );
 
@@ -79,8 +81,14 @@ class OrderReviewService {
 
         $totals = $cart_service->get_totals( $cart );
 
+        // Same rule as OrderService::create_from_cart(): a cart with nothing to ship is priced without shipping.
+        if ( ! $cart_service->needs_shipping( $cart ) ) {
+            $shipping_method  = null;
+            $shipping_address = null;
+        }
+
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
-        $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method ) : 0.0;
+        $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method, $shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] ) ) : 0.0;
 
         $tax_service = $this->resolve_optional_service( 'tax_service' );
         $tax         = $tax_service
@@ -89,7 +97,10 @@ class OrderReviewService {
                 $shipping_address,
                 $billing_address,
                 (float) $shipping_cost,
-                array( 'cart_token' => $cart_token )
+                array(
+                    'cart_token'     => $cart_token,
+                    'customer_email' => $customer_email,
+                )
             )
             : array(
                 'amount'    => 0.0,
@@ -119,7 +130,8 @@ class OrderReviewService {
             );
         }
 
-        $total = round( $totals['subtotal'] + $shipping_cost + $tax_amount, 2 );
+        $charges = \VuloCart\Order\Domain\OrderCharges::for_cart( $cart );
+        $total   = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount + \VuloCart\Order\Domain\OrderCharges::total( $charges ), $cart->currency );
 
         /**
          * `vulocart_order_total` - the one place a cart's final total gets
@@ -136,7 +148,7 @@ class OrderReviewService {
          * `$coupon_code` parameter Free itself has no concept of.
          *
          * @param float                                                                            $total   Pre-discount total.
-         * @param array{cart_token: string, subtotal: float, shipping_cost: float, tax_amount: float} $context
+         * @param array{cart_token: string, subtotal: float, shipping_cost: float, tax_amount: float, charges: array} $context
          */
         $total = (float) apply_filters(
             'vulocart_order_total',
@@ -146,6 +158,7 @@ class OrderReviewService {
                 'subtotal'      => $totals['subtotal'],
                 'shipping_cost' => $shipping_cost,
                 'tax_amount'    => $tax_amount,
+                'charges'       => $charges,
             )
         );
 
@@ -164,6 +177,8 @@ class OrderReviewService {
             'tax_lines'              => $tax['lines'],
             'tax_included'           => (float) $tax['included'],
             'prices_include_tax'     => (bool) $tax['inclusive'],
+            // Added besides products, shipping and tax, e.g. a refundable deposit.
+            'charges'                => $charges,
             'total'                  => $total,
         );
     }

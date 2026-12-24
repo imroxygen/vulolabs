@@ -198,7 +198,7 @@ class QuoteCart {
 
         $product_id = absint( $add_to_quote );
 
-        if ( ! Util::is_available() || ! Util::is_available_for_product( $product_id ) ) {
+        if ( ! Util::is_user_eligible_for_quote() || ! Util::is_product_eligible_for_quote( $product_id ) ) {
             return;
         }
         $variation_id = filter_input( INPUT_GET, 'variation_id', FILTER_SANITIZE_NUMBER_INT );

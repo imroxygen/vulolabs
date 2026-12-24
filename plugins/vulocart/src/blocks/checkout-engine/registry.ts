@@ -25,6 +25,8 @@ export interface CheckoutSummary {
 	/** With tax-inclusive prices: the part of the total that is tax. */
 	tax_included?: number;
 	prices_include_tax?: boolean;
+	/** Charged besides products, shipping and tax, e.g. a refundable deposit. */
+	charges?: { id: string; label: string; amount: number }[];
 	total: number;
 }
 
@@ -51,6 +53,8 @@ export interface CheckoutStepContext {
 	goBack: () => void;
 	/** Only meaningful for the Review step's own render() - triggers order placement. */
 	onPlaceOrder: () => void;
+	/** Whether the order is being placed right now. */
+	isPlacingOrder?: boolean;
 	isFirstStep: boolean;
 	isLastStep: boolean;
 }
@@ -103,10 +107,34 @@ export type OrderPlacedHandler = (
  */
 export type PaymentMethodRenderer = ( context: CheckoutStepContext ) => ReactNode;
 
-const paymentMethodRenderers = new Map< string, PaymentMethodRenderer >();
+/** Everything registered with the Checkout Engine. */
+interface CheckoutEngineStores {
+	steps: Map< string, CheckoutStepDefinition >;
+	extensions: Map< string, CheckoutStepExtension[] >;
+	orderPlacedHandlers: OrderPlacedHandler[];
+	paymentMethodRenderers: Map< string, PaymentMethodRenderer >;
+}
+
+/**
+ * This file is bundled twice: into `storefront.js` and into the checkout block's `view.js`. A checkout page loads both,
+ * and vulocart-pro registers its fields between the two, so the copy that runs second uses the first one's stores.
+ */
+const existingStores = window.vulocartCheckoutEngine?.stores;
+const stores: CheckoutEngineStores = existingStores || {
+	steps: new Map(),
+	extensions: new Map(),
+	orderPlacedHandlers: [],
+	paymentMethodRenderers: new Map(),
+};
+const { steps: registry, extensions, orderPlacedHandlers, paymentMethodRenderers } = stores;
 
 /** Registers the storefront widget for an online payment method id. */
 export function registerPaymentMethodRenderer( methodId: string, renderer: PaymentMethodRenderer ): void {
+	// The second copy only repeats Free's own widgets: keep what is there, which may be a replacement.
+	if ( existingStores && paymentMethodRenderers.has( methodId ) ) {
+		return;
+	}
+
 	paymentMethodRenderers.set( methodId, renderer );
 }
 
@@ -125,6 +153,41 @@ export function isPaymentMethodReady( methodId: string, data: CheckoutRunData ):
 	const renderer = getPaymentMethodRenderer( methodId );
 
 	return ! renderer || Boolean( data.paymentIntentId );
+}
+
+/** Registers the component that renders a checkout step id. */
+export function registerCheckoutStep( definition: CheckoutStepDefinition ): void {
+	// The second copy only repeats Free's own steps: keep what is there, which may be a replacement.
+	if ( existingStores && registry.has( definition.id ) ) {
+		return;
+	}
+
+	registry.set( definition.id, definition );
+}
+
+/** Returns the definition registered for a step id, if any. */
+export function getCheckoutStep( id: string ): CheckoutStepDefinition | undefined {
+	return registry.get( id );
+}
+
+/** Adds extra content (for example an order note field) to an existing checkout step. */
+export function registerCheckoutStepExtension( stepId: string, extension: CheckoutStepExtension ): void {
+	extensions.set( stepId, [ ...( extensions.get( stepId ) || [] ), extension ] );
+}
+
+/** Returns the extensions registered for a checkout step. */
+export function getCheckoutStepExtensions( stepId: string ): CheckoutStepExtension[] {
+	return extensions.get( stepId ) || [];
+}
+
+/** Registers a callback that runs after an order is placed successfully. */
+export function registerOrderPlacedHandler( handler: OrderPlacedHandler ): void {
+	orderPlacedHandlers.push( handler );
+}
+
+/** Returns every registered order-placed callback. */
+export function getOrderPlacedHandlers(): OrderPlacedHandler[] {
+	return orderPlacedHandlers;
 }
 
 /**
@@ -156,43 +219,11 @@ export function isPaymentMethodReady( methodId: string, data: CheckoutRunData ):
  * `vulocartFrontendData` already bridge config across the same plugin
  * boundary.
  */
-const registry = new Map< string, CheckoutStepDefinition >();
-const extensions = new Map< string, CheckoutStepExtension[] >();
-const orderPlacedHandlers: OrderPlacedHandler[] = [];
-
-/** Registers the component that renders a checkout step id. */
-export function registerCheckoutStep( definition: CheckoutStepDefinition ): void {
-	registry.set( definition.id, definition );
-}
-
-/** Returns the definition registered for a step id, if any. */
-export function getCheckoutStep( id: string ): CheckoutStepDefinition | undefined {
-	return registry.get( id );
-}
-
-/** Adds extra content (for example an order note field) to an existing checkout step. */
-export function registerCheckoutStepExtension( stepId: string, extension: CheckoutStepExtension ): void {
-	extensions.set( stepId, [ ...( extensions.get( stepId ) || [] ), extension ] );
-}
-
-/** Returns the extensions registered for a checkout step. */
-export function getCheckoutStepExtensions( stepId: string ): CheckoutStepExtension[] {
-	return extensions.get( stepId ) || [];
-}
-
-/** Registers a callback that runs after an order is placed successfully. */
-export function registerOrderPlacedHandler( handler: OrderPlacedHandler ): void {
-	orderPlacedHandlers.push( handler );
-}
-
-/** Returns every registered order-placed callback. */
-export function getOrderPlacedHandlers(): OrderPlacedHandler[] {
-	return orderPlacedHandlers;
-}
-
 declare global {
 	interface Window {
 		vulocartCheckoutEngine?: {
+			/** Shared by both copies of this file. Use the register functions instead of changing it. */
+			stores: CheckoutEngineStores;
 			registerCheckoutStep: typeof registerCheckoutStep;
 			registerCheckoutStepExtension: typeof registerCheckoutStepExtension;
 			registerOrderPlacedHandler: typeof registerOrderPlacedHandler;
@@ -204,7 +235,9 @@ declare global {
 	}
 }
 
-window.vulocartCheckoutEngine = {
+// The first copy's functions stay in place: they still let a later caller replace a step or a payment widget.
+window.vulocartCheckoutEngine = window.vulocartCheckoutEngine || {
+	stores,
 	registerCheckoutStep,
 	registerCheckoutStepExtension,
 	registerOrderPlacedHandler,

@@ -87,8 +87,8 @@ class QuoteAdd extends \WP_REST_Controller {
                 : true;
 
             $is_valid = $product_id && $is_valid_variation
-                && Util::is_available()
-                && Util::is_available_for_product( $product_id );
+                && Util::is_user_eligible_for_quote()
+                && Util::is_product_eligible_for_quote( $product_id );
 
             if ( ! $is_valid ) {
                 $errors[] = __(

@@ -25,6 +25,13 @@
             "options": {
                 "symlink": false
             }
+        },
+        {
+            "type": "path",
+            "url": "../../packages/php/plugin-lifecycle",
+            "options": {
+                "symlink": false
+            }
         }
     ],
     "autoload": {
@@ -38,7 +45,8 @@
     "require": {
         "php": ">=8.0",
         "vulolabs/engagement": "*",
-        "vulolabs/logging": "*"
+        "vulolabs/logging": "*",
+        "vulolabs/plugin-lifecycle": "*"
     },
     "config": {
         "platform": {

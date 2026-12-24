@@ -563,6 +563,17 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 					bulkActions={ [ { label: __( 'Delete', 'vulocart' ), value: 'delete' } ] }
 					onBulkActionApply={ ( action: string, selectedIds: number[] ) => 'delete' === action && selectedIds.length && setDeleteIds( selectedIds ) }
 					onSelectCsvDownloadApply={ downloadSelectedCSV }
+					noun={ __( 'customers', 'vulocart' ) }
+					emptyState={
+						0 === categoryCounts.find( ( count ) => 'all' === count.value )?.count
+							? {
+									icon: 'customer-service',
+									title: __( 'No customers yet', 'vulocart' ),
+									description: __( 'Everyone who buys from you gets a profile here, with their orders and addresses.', 'vulocart' ),
+									actions: [ { label: __( 'Add customer', 'vulocart' ), icon: 'plus', onClick: () => setIsAdding( true ), primary: true } ],
+							  }
+							: undefined
+					}
 				/>
 			</ColumnComponent>
 

@@ -159,6 +159,16 @@ interface OrdersListProps {
 }
 
 /**
+ * The calendar day the merchant picked, as `Y-m-d`. The picker gives local midnight, so `toISOString()` (UTC) would
+ * send the day before for anyone east of UTC: "Dec 1 – Dec 31" went out as 2026-11-30 to 2026-12-30.
+ */
+const pickedDay = ( value: Date | string ): string => {
+	const date = new Date( value );
+
+	return `${ date.getFullYear() }-${ String( date.getMonth() + 1 ).padStart( 2, '0' ) }-${ String( date.getDate() ).padStart( 2, '0' ) }`;
+};
+
+/**
  * Admin order list: `GET /orders` (admin only) shown in a `NavigatorHeaderComponent` and `TableCard`. "View" is a
  * plain link to `admin.php?page=orders&action=edit&id={id}` (a full page load). Orders.tsx routes between this
  * component and OrderEdit.tsx / OrderAdd.tsx from the URL's `action`, `id` and `filter`.
@@ -190,12 +200,8 @@ export function OrdersList( { filter }: OrdersListProps ) {
 			payment_status:
 				'refunded' === category ? 'refunded' : query.filter?.payment_status || '',
 			search: query.searchValue || '',
-			date_from: query.filter?.created_at?.startDate
-				? new Date( query.filter.created_at.startDate ).toISOString().slice( 0, 10 )
-				: '',
-			date_to: query.filter?.created_at?.endDate
-				? new Date( query.filter.created_at.endDate ).toISOString().slice( 0, 10 )
-				: '',
+			date_from: query.filter?.created_at?.startDate ? pickedDay( query.filter.created_at.startDate ) : '',
+			date_to: query.filter?.created_at?.endDate ? pickedDay( query.filter.created_at.endDate ) : '',
 		};
 
 		if ( includePagination ) {
@@ -465,6 +471,17 @@ export function OrdersList( { filter }: OrdersListProps ) {
 						handleBulkAction( action, selectedIds )
 					}
 					onSelectCsvDownloadApply={ downloadSelectedCSV }
+					noun={ __( 'orders', 'vulocart' ) }
+					emptyState={
+						0 === categoryCounts.find( ( count ) => 'all' === count.value )?.count
+							? {
+									icon: 'order',
+									title: __( 'No orders yet', 'vulocart' ),
+									description: __( 'Orders show up here the moment a buyer checks out. You can also add one by hand, e.g. for a phone order.', 'vulocart' ),
+									actions: [ { label: __( 'Add order', 'vulocart' ), icon: 'plus', href: 'admin.php?page=orders&action=add', primary: true } ],
+							  }
+							: undefined
+					}
 				/>
 			</ColumnComponent>
 

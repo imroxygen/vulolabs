@@ -63,3 +63,21 @@ export function updateItem( cartToken: string, itemId: number, quantity: number 
 export function removeItem( cartToken: string, itemId: number ): Promise< Cart > {
 	return request< Cart >( 'DELETE', `/cart/items/${ itemId }`, undefined, { 'X-Cart-Token': cartToken } );
 }
+
+/**
+ * The `GET /shipping/methods` path for a cart and where it goes: zone rates depend on the country, state and weight.
+ * An order naming a method that is not offered for its address is refused.
+ */
+export function shippingMethodsPath( cartToken: string, address: { country?: string; state?: string } ): string {
+	const query = [ `cart_token=${ encodeURIComponent( cartToken ) }` ];
+
+	if ( address.country ) {
+		query.push( `country=${ encodeURIComponent( address.country ) }` );
+	}
+
+	if ( address.state ) {
+		query.push( `state=${ encodeURIComponent( address.state ) }` );
+	}
+
+	return `/shipping/methods?${ query.join( '&' ) }`;
+}

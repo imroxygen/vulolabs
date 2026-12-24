@@ -24,7 +24,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class VuloCloudConnection {
 
-	const OPTION_KEY = 'vulocart_vulocloud_connection';
+	/** Not `vulocart_vulocloud_connection`: the shared VuloCloudTracker keeps the usage-diagnostics credential there. */
+	const OPTION_KEY = 'vulocart_ai_connection';
 
 	const NONCE_ACTION = 'vulocart_connect_broker';
 

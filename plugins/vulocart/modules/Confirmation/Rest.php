@@ -90,6 +90,9 @@ class Rest extends \WP_REST_Controller {
                 'tax_amount'         => $order->tax_amount,
                 'total'              => $order->total,
                 'created_at'         => $order->created_at,
+                // What the buyer receives beyond the items: downloads, codes, bookings (Notifications\OrderSections).
+                'sections'           => \VuloCart\Notifications\OrderSections::for_order( $order, 'confirmation' ),
+                'account_url'        => \VuloCart\Notifications\OrderEmails::account_link( $order ),
             )
         );
     }

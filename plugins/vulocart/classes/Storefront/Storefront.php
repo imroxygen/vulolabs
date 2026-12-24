@@ -514,6 +514,8 @@ class Storefront {
 			} elseif ( $product['on_sale'] && $product['discount'] > 0 ) {
 				/* translators: %d: discount percentage. */
 				$badges .= '<span class="vulocart-badge is-sale">' . esc_html( sprintf( __( '-%d%%', 'vulocart' ), $product['discount'] ) ) . '</span>';
+			} elseif ( ! empty( $product['availability'] ) ) {
+				$badges .= '<span class="vulocart-badge is-featured">' . esc_html( $product['availability'] ) . '</span>';
 			} elseif ( $product['featured'] ) {
 				$badges .= '<span class="vulocart-badge is-featured">' . esc_html__( 'Featured', 'vulocart' ) . '</span>';
 			}
@@ -658,6 +660,7 @@ class Storefront {
 		}
 
 		$label = in_array( $product['type'], array( 'physical', 'digital' ), true ) ? __( 'Select options', 'vulocart' ) : $product['cta'];
+		$label = 'bundle' === $product['type'] ? __( 'View bundle', 'vulocart' ) : $label;
 
 		return sprintf( '<div %s><a class="wp-element-button vulocart-add__button" href="%s">%s</a></div>', $wrapper, esc_url( $product['url'] ), esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
@@ -1283,13 +1286,13 @@ class Storefront {
 
 		if ( $product['sold_out'] ) {
 			$out .= '<p class="vulocart-stock is-out">' . esc_html__( 'Sold out', 'vulocart' ) . '</p>';
+		} elseif ( null !== $product['stock_qty'] && $product['stock_qty'] > 0 && $product['stock_qty'] <= 5 ) {
+			/* translators: %d: units left. */
+			$out .= '<p class="vulocart-stock is-low">' . esc_html( sprintf( __( 'Only %d left', 'vulocart' ), $product['stock_qty'] ) ) . '</p>';
+		} elseif ( ! empty( $product['availability'] ) ) {
+			$out .= '<p class="vulocart-stock is-in">' . esc_html( $product['availability'] ) . '</p>';
 		} elseif ( null !== $product['stock_qty'] ) {
-			if ( $product['stock_qty'] > 0 && $product['stock_qty'] <= 5 ) {
-				/* translators: %d: units left. */
-				$out .= '<p class="vulocart-stock is-low">' . esc_html( sprintf( __( 'Only %d left', 'vulocart' ), $product['stock_qty'] ) ) . '</p>';
-			} else {
-				$out .= '<p class="vulocart-stock is-in">' . esc_html__( 'In stock', 'vulocart' ) . '</p>';
-			}
+			$out .= '<p class="vulocart-stock is-in">' . esc_html__( 'In stock', 'vulocart' ) . '</p>';
 		}
 
 		return '' === $out ? '' : sprintf( '<div %s>%s</div>', get_block_wrapper_attributes( array( 'class' => 'vulocart-stock-block' ) ), $out ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
@@ -1594,7 +1597,7 @@ class Storefront {
 		global $wpdb;
 
 		foreach ( $block_names as $name ) {
-			$key = 'vulocart_page_url_' . str_replace( '/', '_', $name );
+			$key = \VuloCart\Block::page_url_cache_key( $name );
 			$url = get_transient( $key );
 
 			if ( false === $url ) {
@@ -1631,8 +1634,7 @@ class Storefront {
 
 ' : '';
 
-		return $title . <<<MARKUP
-<!-- wp:vulocart/product-collection {"align":"wide","perPage":12} -->
+		return $title . '<!-- wp:vulocart/product-collection {"align":"wide","perPage":12} -->
 <!-- wp:vulocart/product-filters /-->
 
 <!-- wp:vulocart/product-template -->
@@ -1651,7 +1653,7 @@ class Storefront {
 
 <!-- wp:vulocart/product-no-results -->
 <!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">{$empty}</p>
+<p class="has-text-align-center">' . $empty . '</p>
 <!-- /wp:paragraph -->
 <!-- /wp:vulocart/product-no-results -->
 <!-- /wp:vulocart/product-collection -->
@@ -1706,8 +1708,7 @@ class Storefront {
 <!-- wp:vulocart/product-reviews /-->
 
 <!-- wp:vulocart/product-related /-->
-<!-- /wp:vulocart/product-details -->
-MARKUP;
+<!-- /wp:vulocart/product-details -->';
 	}
 
 	/**
@@ -1772,6 +1773,15 @@ MARKUP;
 	 */
 	public static function checkout_markup( $with_title = false ) {
 		return self::title_markup( $with_title ) . '<!-- wp:group {"align":"wide","className":"vulocart-checkout-wrap"} --><div class="wp-block-group alignwide vulocart-checkout-wrap"><!-- wp:vulocart/checkout --><div class="wp-block-vulocart-checkout"><div class="vulocart-checkout-block"></div></div><!-- /wp:vulocart/checkout --></div><!-- /wp:group -->';
+	}
+
+	/**
+	 * The customer account page, as block markup.
+	 *
+	 * @return string
+	 */
+	public static function account_markup() {
+		return '<!-- wp:vulocart/account --><div class="wp-block-vulocart-account"><div class="vulocart-account-block"></div></div><!-- /wp:vulocart/account -->';
 	}
 
 	/**

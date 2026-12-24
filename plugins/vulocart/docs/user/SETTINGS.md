@@ -13,7 +13,7 @@ You can also find any setting from the **search box** in the header: it searches
 | **General** | Store currency, "Start with What are you selling?", low stock threshold, product listing layout | below |
 | **Checkout** | How checkout opens, steps and fields, phone number, guest checkout, terms, carts | [CHECKOUT](CHECKOUT.md) |
 | **Payments** | Manual payment, bank transfer, cash on delivery, capture mode | [PAYMENTS](PAYMENTS.md) |
-| **Shipping & Tax** | Flat rate shipping, tax rates, tax classes, tax settings (Pro adds Zones and Packaging) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
+| **Shipping & Tax** | Shipping rates (flat rate and zone rates), zones, tax rates, tax classes, tax settings (Pro adds Packaging) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
 | **Integrations** | Order emails, MCP, VuloCloud AI | below |
 | **Advanced** | Logging switch and the Debug log | below |
 | **Modules** | Switch features on and off | [MODULES](MODULES.md) |
@@ -63,7 +63,7 @@ Connect your site to VuloCloud to use AI features. See [AI](AI.md).
 
 ## Advanced
 
-Two sub-tabs.
+Three sub-tabs.
 
 **Logging**
 
@@ -72,6 +72,12 @@ Two sub-tabs.
 | **Enable debug logging** | Records problems, such as a module that failed to load, in a log file. Leave it off unless you are fixing a problem |
 
 **Debug log** shows the last entries across the full width of the page, with **Download**, **Copy** and **Clear** buttons. The file is kept in `wp-content/uploads/vulocart-logs/` and is not reachable from the web.
+
+**Uninstall**
+
+| Setting | What it does |
+|---|---|
+| **When VuloCart is deleted** | **Keep data** (the default) leaves everything in place, so reinstalling picks up where you left off. **Delete everything** removes products, orders, customers, coupons, settings and private download files for good. The pages VuloCart created, and VuloCart Pro's own data, stay either way |
 
 ## Related
 

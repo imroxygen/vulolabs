@@ -60,7 +60,7 @@ class Modules {
      * Checkout → Steps shown), not a module. Shipping and Taxes are real options - a store may not need them - so
      * they keep a card.
      */
-    const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review' );
+    const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review', 'downloads' );
 
     /**
      * Modules constructor.

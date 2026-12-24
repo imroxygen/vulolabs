@@ -55,7 +55,7 @@ Events: `term_created`, `term_updated`, `term_deleted`.
 
 ## Attributes
 
-`vulocart_attributes` (for example Color) and `vulocart_attribute_values` (Red, Blue). `Application\AttributeService` manages them; the `/attributes` routes expose them. vulocart-pro's Variants module uses them to generate variants.
+`vulocart_attributes` (for example Color) and `vulocart_attribute_values` (Red, Blue). `Application\AttributeService` manages them; the `/attributes` routes expose them. The Product Variants module can start a Variable product's options from them.
 
 Events: `attribute_created`, `attribute_updated`, `attribute_deleted`.
 

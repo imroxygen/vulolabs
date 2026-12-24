@@ -214,6 +214,7 @@ class Permalinks {
 	public function permalink_screen() {
 		add_settings_section( 'vulocart-permalinks', __( 'VuloCart product page', 'vulocart' ), '__return_false', 'permalink' );
 		add_settings_field( 'vulocart_product_permalink', __( 'Product permalink', 'vulocart' ), array( $this, 'render_field' ), 'permalink', 'vulocart-permalinks' );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_screen_assets' ) );
 
 		$posted_structure = filter_input( INPUT_POST, 'vulocart_permalink_structure', FILTER_UNSAFE_RAW );
 
@@ -232,6 +233,24 @@ class Permalinks {
 	}
 
 	/**
+	 * Settings → Permalinks: the field's styles and the "typing a base picks Own base" behaviour, enqueued rather than
+	 * printed with the field.
+	 *
+	 * @return void
+	 */
+	public function enqueue_screen_assets() {
+		// The same look as WordPress's own choices (core scopes that CSS to its own table).
+		wp_add_inline_style( 'wp-admin', '.vulocart-structure .row{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:1rem}.vulocart-structure .row input[type=radio]{margin-top:.2rem}.vulocart-structure .row label{font-weight:600}.vulocart-structure .row p{margin:.25rem 0 0}' );
+
+		wp_register_script( 'vulocart-permalinks', false, array(), VULOCART_PLUGIN_VERSION, array( 'in_footer' => true ) );
+		wp_enqueue_script( 'vulocart-permalinks' );
+		wp_add_inline_script(
+			'vulocart-permalinks',
+			"(function(){var t=document.getElementById('vulocart_permalink_base_text'),r=document.getElementById('vulocart_permalink_base');if(t&&r){t.addEventListener('focus',function(){r.checked=true;});}})();"
+		);
+	}
+
+	/**
 	 * The field, in the same markup as WordPress's own permalink choices.
 	 *
 	 * @return void
@@ -246,8 +265,6 @@ class Permalinks {
 			'shop'  => array( __( 'On the shop page', 'vulocart' ), $home . '/' . $shop . '/product-name/' ),
 		);
 
-		// The same look as WordPress's own choices (core scopes that CSS to its own table).
-		echo '<style>.vulocart-structure .row{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:1rem}.vulocart-structure .row input[type=radio]{margin-top:.2rem}.vulocart-structure .row label{font-weight:600}.vulocart-structure .row p{margin:.25rem 0 0}</style>';
 		echo '<fieldset class="structure-selection vulocart-structure"><legend class="screen-reader-text">' . esc_html__( 'Product permalink', 'vulocart' ) . '</legend>';
 
 		foreach ( $rows as $value => $row ) {
@@ -261,7 +278,7 @@ class Permalinks {
 		}
 
 		printf(
-			'<div class="row"><input id="vulocart_permalink_base" name="vulocart_permalink_structure" type="radio" value="base"%1$s /><div><label for="vulocart_permalink_base_text">%2$s</label><p><code>%3$s</code> <input name="vulocart_permalink_base" id="vulocart_permalink_base_text" type="text" value="%4$s" class="regular-text code" onfocus="document.getElementById(\'vulocart_permalink_base\').checked=true" /> <code>product-name/</code></p></div></div>',
+			'<div class="row"><input id="vulocart_permalink_base" name="vulocart_permalink_structure" type="radio" value="base"%1$s /><div><label for="vulocart_permalink_base_text">%2$s</label><p><code>%3$s</code> <input name="vulocart_permalink_base" id="vulocart_permalink_base_text" type="text" value="%4$s" class="regular-text code" /> <code>product-name/</code></p></div></div>',
 			checked( $settings['structure'], 'base', false ),
 			esc_html__( 'Own base', 'vulocart' ),
 			esc_html( $home ),
