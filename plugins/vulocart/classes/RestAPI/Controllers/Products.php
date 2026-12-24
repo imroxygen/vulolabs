@@ -66,6 +66,8 @@ class Products extends \WP_REST_Controller {
             'software_changelog'   => 'lines',
             'renewal_discount'     => 'int',
             'own_keys'             => 'bool',
+            'stamp_pdf'            => 'bool',
+            'stream_media'         => 'bool',
             'access_url'           => 'link',
         ),
         'subscription' => array(

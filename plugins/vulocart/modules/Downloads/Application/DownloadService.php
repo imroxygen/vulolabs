@@ -166,7 +166,7 @@ class DownloadService {
         }
 
         $limit = 'access' !== $kind ? absint( $details['download_limit'] ?? 0 ) : 0;
-        $days  = 'access' !== $kind ? absint( $details['download_expiry_days'] ?? 0 ) : 0;
+        $days  = absint( $details[ 'access' === $kind ? 'validity_days' : 'download_expiry_days' ] ?? 0 );
 
         return array(
             'kind'  => $kind,
@@ -415,7 +415,7 @@ class DownloadService {
         }
 
         if ( ! empty( $grant['expires_at'] ) && strtotime( $grant['expires_at'] . ' UTC' ) < time() ) {
-            return __( 'This download link has expired.', 'vulocart' );
+            return 'access' === $grant['kind'] ? __( 'Your access has ended.', 'vulocart' ) : __( 'This download link has expired.', 'vulocart' );
         }
 
         if ( null !== $grant['download_limit'] && (int) $grant['download_count'] >= (int) $grant['download_limit'] ) {
@@ -480,8 +480,12 @@ class DownloadService {
         }
 
         if ( ! empty( $grant['expires_at'] ) ) {
-            /* translators: %s: date the link expires. */
-            $parts[] = sprintf( __( 'expires %s', 'vulocart' ), wp_date( get_option( 'date_format' ), strtotime( $grant['expires_at'] . ' UTC' ) ) );
+            $date    = wp_date( get_option( 'date_format' ), strtotime( $grant['expires_at'] . ' UTC' ) );
+            $parts[] = 'access' === $grant['kind']
+                /* translators: %s: date the access ends. */
+                ? sprintf( __( 'until %s', 'vulocart' ), $date )
+                /* translators: %s: date the link expires. */
+                : sprintf( __( 'expires %s', 'vulocart' ), $date );
         }
 
         return implode( ' · ', $parts );

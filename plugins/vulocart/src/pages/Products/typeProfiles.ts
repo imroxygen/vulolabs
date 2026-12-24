@@ -120,6 +120,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'download_files', label: __( 'More files', 'vulocart' ), kind: 'lines', subtypes: [ 'download', 'software' ], module: 'digital-files', hint: __( 'Each file gets its own link, with the download limit and expiry below. New buyers get files you add later; after saving, you can also give them to earlier buyers.', 'vulocart' ) },
 			{ key: 'download_limit', label: __( 'Download limit', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank for unlimited downloads.', 'vulocart' ) },
 			{ key: 'download_expiry_days', label: __( 'Link expires after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank to never expire.', 'vulocart' ) },
+			{ key: 'stamp_pdf', label: __( 'Write the buyer’s name on PDF files', 'vulocart' ), kind: 'checkbox', subtypes: [ 'download' ], module: 'digital-files', hint: __( 'Name, email address and order number, in small letters at the foot of every page.', 'vulocart' ) },
+			{ key: 'stream_media', label: __( 'Play audio and video instead of downloading', 'vulocart' ), kind: 'checkbox', subtypes: [ 'download' ], module: 'digital-files', hint: __( 'The buyer’s link opens a page with a player. Other files are downloaded as usual.', 'vulocart' ) },
 			{ key: 'activations_limit', label: __( 'Sites / devices per key', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for no limit. With several prices, each can have its own number.', 'vulocart' ) },
 			{ key: 'validity_days', label: __( 'License valid for (days)', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for a lifetime license. One bought as a subscription lasts as long as the subscription.', 'vulocart' ) },
 			{ key: 'renewal_discount', label: __( 'Renewal discount (%)', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Off today’s price when a customer renews a license that ends. They keep their key. Leave blank for the full price.', 'vulocart' ) },
@@ -127,6 +129,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'software_version', label: __( 'Current version', 'vulocart' ), kind: 'text', subtypes: [ 'software' ], hint: __( 'Such as 1.4.0. After uploading a new file, raise it so that customers’ sites offer the update.', 'vulocart' ) },
 			{ key: 'software_changelog', label: __( 'What is new', 'vulocart' ), kind: 'lines', subtypes: [ 'software' ], hint: __( 'Shown to customers with the update.', 'vulocart' ) },
 			{ key: 'access_url', label: __( 'Access link', 'vulocart' ), kind: 'text', subtypes: [ 'access' ], hint: __( 'Where the customer goes after paying. They reach it through their own link, which you can reset from the order.', 'vulocart' ) },
+			{ key: 'validity_days', label: __( 'Access lasts (days)', 'vulocart' ), kind: 'number', subtypes: [ 'access' ], module: 'digital-files', hint: __( 'Counted from the payment. Leave blank for access without an end. A page of this site is locked again then; a link to another site stops opening from the customer’s account.', 'vulocart' ) },
 		],
 	},
 	{
