@@ -91,6 +91,7 @@ class Products extends \WP_REST_Controller {
         'service'      => array(
             'brief_questions'  => 'lines',
             'service_extras'   => 'lines',
+            'service_tasks'    => 'lines',
             'duration_minutes' => 'int',
             'location_type'    => 'key',
             'delivery_days'    => 'int',
@@ -534,7 +535,7 @@ class Products extends \WP_REST_Controller {
             unset( $meta['pricing_suggestion'], $meta['inventory_prediction'] );
 
             if ( isset( $meta['type_details'] ) && is_array( $meta['type_details'] ) ) {
-                unset( $meta['type_details']['download_url'], $meta['type_details']['download_files'], $meta['type_details']['access_url'] );
+                unset( $meta['type_details']['download_url'], $meta['type_details']['download_files'], $meta['type_details']['access_url'], $meta['type_details']['service_tasks'] );
             }
         }
 

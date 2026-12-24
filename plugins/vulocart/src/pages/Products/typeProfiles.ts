@@ -232,6 +232,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 				],
 			},
 			{ key: 'service_extras', label: __( 'Paid extras', 'vulocart' ), kind: 'lines', hint: __( 'Shoppers can add these on the product page, and later while you work on it, each for its own price.', 'vulocart' ) },
+			{ key: 'service_tasks', label: __( 'Your task list', 'vulocart' ), kind: 'lines', hint: __( 'Your usual steps, one per line. Each new project starts with this list to tick off. Customers do not see it.', 'vulocart' ) },
 			{ key: 'price_on_request', label: __( 'Price on request', 'vulocart' ), kind: 'checkbox', hint: __( 'Shoppers cannot buy it right away: they tell you what they need, you send a price, and they pay once they accept it. The price above is not shown.', 'vulocart' ) },
 		],
 	},
