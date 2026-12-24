@@ -607,6 +607,24 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
+			id: 'email-templates',
+			settingsLink: '?page=workflows&view=emails',
+			icon: 'mail',
+			name: __( 'Email Templates', 'vulocart' ),
+			desc: __(
+				'Give every email to your customers your logo and colours, and change the words of each one. Without it they are plain text.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'automation-ai',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'One design for all emails: logo, colours, footer', 'vulocart' ),
+				__( 'Your own subject and text, with a live preview', 'vulocart' ),
+				__( 'Switch single emails off', 'vulocart' ),
+			],
+		},
+		{
 			id: 'ai',
 			settingsLink: '?page=ai',
 			icon: 'ai',

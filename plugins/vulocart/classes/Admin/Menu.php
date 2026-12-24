@@ -124,6 +124,7 @@ class Menu {
             'ai',
             'workflows',
             'workflows&view=webhooks',
+            'workflows&view=emails',
             'inventory',
             'shipping',
             'vulocart#&tab=reviews',
@@ -392,6 +393,16 @@ class Menu {
             __( 'Webhooks', 'vulocart' ),
             'manage_options',
             'workflows&view=webhooks',
+            array( $this, 'render_workflows_admin_page' )
+        );
+
+        // vulocart-pro's Email Templates module, on the same page.
+        add_submenu_page(
+            'vulocart',
+            __( 'VuloCart Emails', 'vulocart' ),
+            __( 'Emails', 'vulocart' ),
+            'manage_options',
+            'workflows&view=emails',
             array( $this, 'render_workflows_admin_page' )
         );
     }

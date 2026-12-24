@@ -35,7 +35,8 @@ class Mailer {
      * @param string               $text    The email as plain text, paragraphs separated by an empty line.
      * @param array<string, mixed> $args    Optional. `html`: the same as HTML, without a frame around it; `order`: the order it is
      *                                      about; `name`: who gets it, when that is not the order's customer; `product`: a product's
-     *                                      name; `attachments`: file paths.
+     *                                      name; `link`: where the customer goes next, when that is not the last link in
+     *                                      the text; `attachments`: file paths.
      * @return bool Whether it was handed over. Also true when it is switched off, so nobody tries again.
      */
     public static function send( string $id, string $to, string $subject, string $text, array $args = array() ): bool {
@@ -48,7 +49,7 @@ class Mailer {
          * @param array{to: string, subject: string, text: string, html: string, from_name: string, from_email: string, attachments: string[]}|null $email
          *        The email; return null to not send it. With `html` empty it is sent as plain text.
          * @param string               $id   Which email.
-         * @param array<string, mixed> $args What the email is about: `order`, `name`, `product`.
+         * @param array<string, mixed> $args What the email is about: `order`, `name`, `product`, `link`.
          */
         $email = apply_filters(
             'vulocart_email',
