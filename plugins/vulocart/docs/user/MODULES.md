@@ -46,6 +46,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
 | **Bookings** | - | Opening hours, a date and time picker, seats per slot, staff and rooms, customer cancellation |
 | **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |
+| **Auctions** | - | Sell an item to whoever bids most: reserve and buy now prices, automatic bidding, extra time after late bids, emails, and the next bidder when a winner does not pay |
 | **Memberships** | - | Members-only pages, files and products, member discounts and free shipping, content that opens later, fixed-term, recurring and lifetime plans, switching plans, sharing a membership, importing members |
 | **Bundles** | - | Fixed sets and mix & match boxes, your own price or a percentage off, optional products, bundles that repeat, stock taken from the products inside, options, downloads inside a bundle, a report |
 | **Pre-orders** | - | Pre-order products with a release date, limit and fee, paid when ordering or on release, a countdown, emails to customers, who can cancel themselves; production time for products made to order |
