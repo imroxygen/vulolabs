@@ -438,11 +438,11 @@ class OrderService {
 
         $order->exchange_rate = self::exchange_rate( $cart->currency );
 
-        // The rates can change later; reports and invoices need those of the day.
         if ( '' !== $shipping_name ) {
             $order->meta['shipping_label'] = $shipping_name;
         }
 
+        // The rates can change later; reports and invoices need those of the day.
         if ( isset( $tax['country'] ) ) {
             $order->meta['tax'] = $this->tax_details( $tax, $cart->items );
         }
@@ -926,6 +926,11 @@ class OrderService {
                 $value        = sanitize_text_field( (string) $fields[ $key ] );
                 $order->$key = '' === $value ? null : $value;
             }
+        }
+
+        // The name the shopper chose belongs to the method they chose.
+        if ( array_key_exists( 'shipping_method', $fields ) && is_array( $order->meta ) ) {
+            unset( $order->meta['shipping_label'] );
         }
 
         foreach ( array( 'shipping_address', 'billing_address' ) as $key ) {

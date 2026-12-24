@@ -354,4 +354,15 @@ class Order {
     public function in_store_currency( float $amount ): float {
         return $this->exchange_rate > 0 && 1.0 !== (float) $this->exchange_rate ? \VuloCart\Currency::round( $amount / $this->exchange_rate ) : $amount;
     }
+
+    /**
+     * How the shipping method is called: what the shopper read when they chose it, else its id or what the store typed.
+     *
+     * @return string
+     */
+    public function shipping_label(): string {
+        $label = is_array( $this->meta ) ? (string) ( $this->meta['shipping_label'] ?? '' ) : '';
+
+        return '' === $label ? (string) $this->shipping_method : $label;
+    }
 }
