@@ -82,12 +82,18 @@ class GatewayConfigRest extends \WP_REST_Controller {
         $gateway  = new PaypalGateway();
         $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
 
-        return rest_ensure_response(
-            array(
-                'client_id' => $gateway->is_configured() ? PaypalGateway::settings()['client_id'] : '',
-                'currency'  => strtoupper( (string) $settings['default_currency'] ),
-                'intent'    => 'manual' === $settings['payment_capture_mode'] ? 'authorize' : 'capture',
-            )
+        $config = array(
+            'client_id' => $gateway->is_configured() ? PaypalGateway::settings()['client_id'] : '',
+            'currency'  => strtoupper( (string) $settings['default_currency'] ),
+            'intent'    => 'manual' === $settings['payment_capture_mode'] ? 'authorize' : 'capture',
         );
+
+        /**
+         * `vulocart_paypal_config` - what the checkout's PayPal button is loaded with. `user_id_token` lets PayPal keep
+         * the buyer's account for later payments.
+         *
+         * @param array<string, string> $config `client_id`, `currency` (the store's), `intent`.
+         */
+        return rest_ensure_response( apply_filters( 'vulocart_paypal_config', $config ) );
     }
 }

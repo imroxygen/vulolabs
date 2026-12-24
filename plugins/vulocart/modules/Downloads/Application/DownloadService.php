@@ -179,6 +179,7 @@ class DownloadService {
 
     /**
      * Every file in an order: those of the lines that are downloads, and of the downloads inside a line (a bundle's).
+     * A line's `meta.delivers` names products whose files go with it: a migrated order keeps what its buyer got there.
      *
      * @param object $order Order\Domain\Order.
      * @return array<int, array{item: object, product_id: int, title: string, file: array{key: string, name: string, ref: string}, delivery: array<string, mixed>}>
@@ -187,7 +188,10 @@ class DownloadService {
         $found = array();
 
         foreach ( (array) $order->items as $item ) {
-            foreach ( array_unique( array_column( VuloCart()->order_service->stock_lines( $item, $order ), 'product_id' ) ) as $product_id ) {
+            $inside      = is_array( $item->meta ) ? array_map( 'absint', (array) ( $item->meta['delivers'] ?? array() ) ) : array();
+            $product_ids = array_merge( array_column( VuloCart()->order_service->stock_lines( $item, $order ), 'product_id' ), $inside );
+
+            foreach ( array_unique( $product_ids ) as $product_id ) {
                 $product  = VuloCart()->product_service->get_product( $product_id );
                 $delivery = $this->delivery_for( $product, $item );
 
@@ -296,6 +300,20 @@ class DownloadService {
         global $wpdb;
 
         $wpdb->update( $this->table(), array( 'revoked' => $revoked ? 1 : 0 ), array( 'order_id' => $order_id ), array( '%d' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    }
+
+    /**
+     * Stops the links of single order lines, for one that was refunded while the rest of the order was not.
+     *
+     * @param int[] $order_item_ids Order line ids.
+     * @return void
+     */
+    public function revoke_lines( array $order_item_ids ): void {
+        global $wpdb;
+
+        foreach ( $order_item_ids as $id ) {
+            $wpdb->update( $this->table(), array( 'revoked' => 1 ), array( 'order_item_id' => (int) $id ), array( '%d' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        }
     }
 
     /**

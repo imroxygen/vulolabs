@@ -65,7 +65,7 @@ class Rest extends \WP_REST_Controller {
         $missing = array();
 
         if ( ! $valid ) {
-            foreach ( \VuloCart\Address\Application\AddressService::REQUIRED_FIELDS as $field ) {
+            foreach ( \VuloCart\Address\Application\AddressService::required_fields( $address['country'] ) as $field ) {
                 if ( empty( $address[ $field ] ) ) {
                     $missing[] = $field;
                 }

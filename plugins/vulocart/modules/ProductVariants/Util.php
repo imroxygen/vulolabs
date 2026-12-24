@@ -67,6 +67,7 @@ class Util {
     public function __construct() {
         add_action( 'vulocart_activated_module_product-variants', array( $this, 'maybe_create_table' ) );
         add_action( 'init', array( $this, 'maybe_create_table' ), 5 );
+        add_filter( 'vulocart_return_variant_stock', array( $this, 'return_units' ), 10, 3 );
     }
 
     /**
@@ -413,6 +414,27 @@ class Util {
     }
 
     /**
+     * What a variant costs in the currency this product object is in.
+     *
+     * @param array<string, mixed>             $row     Variant row.
+     * @param \VuloCart\Domain\Product\Product $product Its product, converted or not.
+     * @return float
+     */
+    public static function price_for( array $row, $product ): float {
+        $price = \VuloCart\Currency::for_product( (float) self::effective_price( $row ), $product, true );
+
+        /**
+         * `vulocart_variant_price` - what a variant costs, for a module that keeps prices of the store's own for a
+         * shopper's currency.
+         *
+         * @param float                            $price   Price in the product's currency.
+         * @param array<string, mixed>             $row     Variant row.
+         * @param \VuloCart\Domain\Product\Product $product Its product, converted or not.
+         */
+        return (float) apply_filters( 'vulocart_variant_price', $price, $row, $product );
+    }
+
+    /**
      * Whether a shopper can buy a variant at all: on, priced, not sold out.
      *
      * @param array<string, mixed> $row Variant row.
@@ -425,17 +447,16 @@ class Util {
     /**
      * Lowest and highest price customers pay across the product's variants that are on.
      *
-     * @param int $product_id Product id.
+     * @param int                                   $product_id Product id.
+     * @param \VuloCart\Domain\Product\Product|null $product    The product in a shopper's currency; null for the stored prices.
      * @return array{min: float, max: float}|null
      */
-    public function price_range( int $product_id ): ?array {
+    public function price_range( int $product_id, $product = null ): ?array {
         $prices = array();
 
         foreach ( $this->list_for_product( $product_id ) as $row ) {
-            $price = self::effective_price( $row );
-
-            if ( null !== $price && ! empty( $row['enabled'] ) ) {
-                $prices[] = $price;
+            if ( null !== $row['price'] && ! empty( $row['enabled'] ) ) {
+                $prices[] = $product ? self::price_for( $row, $product ) : self::effective_price( $row );
             }
         }
 
@@ -563,5 +584,31 @@ class Util {
         }
 
         return true;
+    }
+
+    /**
+     * `vulocart_return_variant_stock`: puts units that came back into variant stock. A variant that was sold out can be
+     * bought again.
+     *
+     * @param bool $returned   Whether something put them back already.
+     * @param int  $variant_id Variant id.
+     * @param int  $units      Units that came back.
+     * @return bool Whether the stock changed; false when it is not counted.
+     */
+    public function return_units( $returned, $variant_id, $units ) {
+        global $wpdb;
+
+        if ( $returned || (int) $units <= 0 ) {
+            return $returned;
+        }
+
+        // MySQL sets the columns from left to right, so the status still sees the old quantity.
+        return (bool) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->prepare(
+                "UPDATE {$this->get_table()} SET stock_status = IF(stock_quantity <= 0 AND stock_status = 'out_of_stock', 'in_stock', stock_status), stock_quantity = stock_quantity + %d WHERE id = %d AND stock_quantity IS NOT NULL", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                (int) $units,
+                (int) $variant_id
+            )
+        );
     }
 }

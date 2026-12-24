@@ -44,9 +44,14 @@ class Products extends \WP_REST_Controller {
      */
     const TYPE_DETAIL_FIELDS = array(
         'physical'     => array(
-            'release_date'   => 'text',
-            'preorder_limit' => 'int',
-            'lead_time_days' => 'int',
+            'release_date'      => 'text',
+            'preorder_limit'    => 'int',
+            'preorder_fee'      => 'float',
+            'charge_on_release' => 'bool',
+            'show_countdown'    => 'bool',
+            'allow_cancel'      => 'bool',
+            'lead_time_days'    => 'int',
+            'no_returns'        => 'bool',
         ),
         'digital'      => array(
             'download_url'         => 'link',
@@ -122,8 +127,12 @@ class Products extends \WP_REST_Controller {
             'capacity'           => 'int',
         ),
         'bundle'       => array(
-            'bundle_items' => 'text',
-            'pick_count'   => 'int',
+            'bundle_items'    => 'text',
+            'pick_count'      => 'int',
+            'bundle_pricing'  => 'key',
+            'bundle_discount' => 'float',
+            'ship_separately' => 'bool',
+            'tax_per_item'    => 'bool',
         ),
         'donation'     => array(
             'suggested_amounts'   => 'text',
@@ -649,7 +658,10 @@ class Products extends \WP_REST_Controller {
             );
         }
 
-        if ( in_array( $type, \VuloCart\RestAPI\Controllers\ProductTypes::locked_types(), true ) ) {
+        // A migration may copy one in as a draft, which nobody can buy.
+        $migrated_draft = 'draft' === $request->get_param( 'status' ) && \VuloCart\Migration\AbstractMigrator::is_writing();
+
+        if ( ! $migrated_draft && in_array( $type, \VuloCart\RestAPI\Controllers\ProductTypes::locked_types(), true ) ) {
             return new \WP_Error(
                 'vulocart_product_type_needs_pro',
                 esc_html__( 'This product type needs VuloCart Pro.', 'vulocart' ),

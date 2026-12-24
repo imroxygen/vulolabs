@@ -92,7 +92,12 @@ export const TYPE_PROFILES: TypeProfile[] = [
 		fields: [
 			{ key: 'release_date', label: __( 'Release date', 'vulocart' ), kind: 'date', subtypes: [ 'preorder' ], hint: __( 'Customers see this date. On that day pre-orders are released and the product sells from stock. Leave blank if you do not know it yet.', 'vulocart' ) },
 			{ key: 'preorder_limit', label: __( 'Pre-order limit', 'vulocart' ), kind: 'number', subtypes: [ 'preorder' ], hint: __( 'The most units you will take before release. Leave blank for no limit.', 'vulocart' ) },
+			{ key: 'preorder_fee', label: __( 'Pre-order fee', 'vulocart' ), kind: 'number', subtypes: [ 'preorder' ], hint: __( 'Added to the price of each unit before release. Leave blank for none.', 'vulocart' ) },
+			{ key: 'charge_on_release', label: __( 'Charge on release', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Customers pay nothing when they order. On release we charge the card they saved, or email them a link to pay. Such a product is ordered by itself.', 'vulocart' ) },
+			{ key: 'show_countdown', label: __( 'Countdown', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Shows the time left until the release date on the product page.', 'vulocart' ) },
+			{ key: 'allow_cancel', label: __( 'Customers can cancel', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Until release, from their order. What they paid is refunded.', 'vulocart' ) },
 			{ key: 'lead_time_days', label: __( 'Production time (days)', 'vulocart' ), kind: 'number', subtypes: [ 'made_to_order' ], hint: __( 'Shown to the customer as the wait before shipping.', 'vulocart' ) },
+			{ key: 'no_returns', label: __( 'Cannot be returned', 'vulocart' ), kind: 'checkbox', module: 'fulfillment', hint: __( 'Customers cannot ask to return it, for example because it is made for them or cannot be resold for hygiene reasons.', 'vulocart' ) },
 		],
 	},
 	{
@@ -208,9 +213,11 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'session', label: __( 'Session', 'vulocart' ), hint: __( 'Time with you: consulting, coaching, repair.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'brief_questions', label: __( 'Questions for the customer', 'vulocart' ), kind: 'lines', hint: __( 'One per line, asked after they pay. Leave blank to ask what they need in one open question.', 'vulocart' ) },
+			{ key: 'brief_questions', label: __( 'Questions for the customer', 'vulocart' ), kind: 'lines', hint: __( 'Asked after they pay, or with their request when the price is on request. Leave blank to ask what they need in one open question.', 'vulocart' ) },
 			{ key: 'delivery_days', label: __( 'Delivered within (days)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Counted from the day you get their answers. Leave blank for no date.', 'vulocart' ) },
 			{ key: 'revisions', label: __( 'Revisions included', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Leave blank for no limit; 0 for none.', 'vulocart' ) },
+			{ key: 'approval_days', label: __( 'Approved without an answer after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Delivered work counts as approved when the customer says nothing for this long. They are told so, and reminded the day before. Leave blank to always wait for them.', 'vulocart' ) },
+			{ key: 'deposit_percent', label: __( 'Paid at checkout (%)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'For example 30: the customer pays 30% now and the rest before they can open the finished work. Leave blank to be paid in full at checkout. Only for one-time prices.', 'vulocart' ) },
 			{ key: 'duration_minutes', label: __( 'Session length (minutes)', 'vulocart' ), kind: 'number', subtypes: [ 'session' ] },
 			{
 				key: 'location_type',
@@ -222,7 +229,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 					{ label: __( 'Either', 'vulocart' ), value: 'either' },
 				],
 			},
-			{ key: 'service_extras', label: __( 'Paid extras', 'vulocart' ), kind: 'lines', hint: __( 'Shoppers can add these on the product page, each for its own price.', 'vulocart' ) },
+			{ key: 'service_extras', label: __( 'Paid extras', 'vulocart' ), kind: 'lines', hint: __( 'Shoppers can add these on the product page, and later while you work on it, each for its own price.', 'vulocart' ) },
+			{ key: 'price_on_request', label: __( 'Price on request', 'vulocart' ), kind: 'checkbox', hint: __( 'Shoppers cannot buy it right away: they tell you what they need, you send a price, and they pay once they accept it. The price above is not shown.', 'vulocart' ) },
 		],
 	},
 	{
@@ -310,8 +318,21 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'mix_and_match', label: __( 'Mix & match', 'vulocart' ), hint: __( 'Customer picks some from a list.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'bundle_items', label: __( 'Bundle items', 'vulocart' ), kind: 'text', hint: __( 'Physical and digital products. The price above is for the whole bundle.', 'vulocart' ) },
+			{ key: 'bundle_items', label: __( 'Bundle items', 'vulocart' ), kind: 'text', hint: __( 'Physical and digital products.', 'vulocart' ) },
 			{ key: 'pick_count', label: __( 'Items the customer picks', 'vulocart' ), kind: 'number', hint: __( 'How many items make one bundle, for example 6.', 'vulocart' ), subtypes: [ 'mix_and_match' ] },
+			{
+				key: 'bundle_pricing',
+				label: __( 'What the bundle costs', 'vulocart' ),
+				kind: 'select',
+				options: [
+					{ label: __( 'The price above', 'vulocart' ), value: 'fixed' },
+					{ label: __( 'What the products in it cost', 'vulocart' ), value: 'items' },
+				],
+				hint: __( 'With the second, the price follows your products and what the customer chooses, and the amount above is not used.', 'vulocart' ),
+			},
+			{ key: 'bundle_discount', label: __( 'Discount (%)', 'vulocart' ), kind: 'number', hint: __( 'Taken off what the products cost on their own. With a price of its own, only off optional products. Leave blank for none.', 'vulocart' ) },
+			{ key: 'ship_separately', label: __( 'Ship the products separately', 'vulocart' ), kind: 'checkbox', hint: __( 'Shipping counts each product’s own weight, even if the bundle has one, and the packing slip lists them one by one.', 'vulocart' ) },
+			{ key: 'tax_per_item', label: __( 'Tax each product on its own', 'vulocart' ), kind: 'checkbox', hint: __( 'For products with different tax rates: the price is shared by what they cost on their own, and each share is taxed with that product’s tax settings.', 'vulocart' ) },
 		],
 	},
 	{

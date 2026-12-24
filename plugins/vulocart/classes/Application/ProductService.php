@@ -359,6 +359,29 @@ class ProductService {
      * @return bool Whether the stock changed.
      */
     public function reduce_stock( int $id, int $units ): bool {
+        return $this->change_stock( $id, -$units );
+    }
+
+    /**
+     * Puts units back into a product's own stock. A product that was sold out can be bought again. Does nothing when its
+     * stock is not counted.
+     *
+     * @param int $id    Product id.
+     * @param int $units Units that came back.
+     * @return bool Whether the stock changed.
+     */
+    public function add_stock( int $id, int $units ): bool {
+        return $units > 0 && $this->change_stock( $id, $units );
+    }
+
+    /**
+     * Changes a product's own stock count, never below 0, and the status that follows from it.
+     *
+     * @param int $id    Product id.
+     * @param int $delta Units added, or taken when negative.
+     * @return bool Whether the stock is counted.
+     */
+    private function change_stock( int $id, int $delta ): bool {
         global $wpdb;
 
         // Stock is part of the product's JSON meta, so two orders paid at the same moment take turns here; otherwise
@@ -374,11 +397,15 @@ class ProductService {
                 return false;
             }
 
-            $left                             = max( 0, (int) $quantity - $units );
+            $left                            = max( 0, (int) $quantity + $delta );
             $product->meta['stock_quantity'] = $left;
+            $status                          = $product->meta['stock_status'] ?? '';
 
-            if ( 0 === $left && 'backorder' !== ( $product->meta['stock_status'] ?? '' ) ) {
+            if ( 0 === $left && 'backorder' !== $status ) {
                 $product->meta['stock_status'] = 'out_of_stock';
+            } elseif ( $delta > 0 && (int) $quantity <= 0 && 'out_of_stock' === $status ) {
+                // Not when units were left: then the store itself took it out of sale.
+                $product->meta['stock_status'] = 'in_stock';
             }
 
             $product = $this->repository->update( $product );

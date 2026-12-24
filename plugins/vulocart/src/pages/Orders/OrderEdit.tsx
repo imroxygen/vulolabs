@@ -98,7 +98,7 @@ interface OrderDetail {
 	charges?: { id: string; label: string; amount: number }[];
 	/** The coupon codes the order used, and what each took off. `coupon` is the first. */
 	coupons?: { code: string; discount: number }[];
-	/** Set on an order copied from WooCommerce (classes/Migration/WooCommerceMigrator.php). */
+	/** Set on an order copied from another plugin (classes/Migration/). */
 	migrated_from?: { source: string; order_number: string } | null;
 	coupon: { code: string; discount: number } | null;
 	tags: string[];
@@ -107,6 +107,9 @@ interface OrderDetail {
 	customer: { id: number; is_registered: boolean; total_orders: number; total_spent: number; last_order_at: string | null; since: string } | null;
 	created_at: string;
 }
+
+/** The plugins orders can be copied from. */
+const MIGRATED_FROM: Record< string, string > = { woocommerce: 'WooCommerce', edd: 'Easy Digital Downloads', surecart: 'SureCart' };
 
 interface TimelineEvent {
 	type: string;
@@ -808,8 +811,8 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						<span>{ sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ) }</span>
 						<span>{ money( order.total, order.currency ) }</span>
 						{ ( order.customer_name || order.customer_email ) && <span>{ order.customer_name || order.customer_email }</span> }
-						{ 'woocommerce' === order.migrated_from?.source && order.migrated_from.order_number && (
-							<span>{ sprintf( /* translators: %s: the order's number in WooCommerce. */ __( 'WooCommerce order #%s', 'vulocart' ), order.migrated_from.order_number ) }</span>
+						{ order.migrated_from?.order_number && (
+							<span>{ sprintf( /* translators: 1: the plugin the order was copied from, e.g. WooCommerce, 2: its number there. */ __( '%1$s order #%2$s', 'vulocart' ), MIGRATED_FROM[ order.migrated_from.source ] || order.migrated_from.source, order.migrated_from.order_number ) }</span>
 						) }
 					</div>
 				</div>

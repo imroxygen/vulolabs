@@ -19,6 +19,8 @@ interface PaypalConfig {
 	client_id: string;
 	currency: string;
 	intent: 'capture' | 'authorize';
+	/** Only when the buyer's account may be kept for later payments (VuloCart Pro). */
+	user_id_token?: string;
 }
 
 const sdkLoads = new Map< string, Promise< void > >();
@@ -40,6 +42,11 @@ function loadPaypalSdk( config: PaypalConfig ): Promise< void > {
 		const script = document.createElement( 'script' );
 		script.src = src;
 		script.async = true;
+
+		if ( config.user_id_token ) {
+			script.setAttribute( 'data-user-id-token', config.user_id_token );
+		}
+
 		script.onload = () => resolve();
 		script.onerror = () => {
 			sdkLoads.delete( src );
@@ -81,7 +88,10 @@ export function PaypalWidget( context: CheckoutStepContext ) {
 					throw new Error( __( 'PayPal is not set up yet.', 'vulocart' ) );
 				}
 
-				return loadPaypalSdk( response.data );
+				// PayPal refuses an order in another currency than its script was loaded for.
+				const { cart, summary } = latest.current;
+
+				return loadPaypalSdk( { ...response.data, currency: summary?.currency || cart?.currency || response.data.currency } );
 			} )
 			.then( () => {
 				if ( cancelled || rendered.current || ! window.paypal || ! container.current ) {

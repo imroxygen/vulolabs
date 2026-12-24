@@ -142,7 +142,12 @@ class Rest extends \WP_REST_Controller {
 			return new \WP_Error( 'vulocart_unknown_migration_step', esc_html__( 'Unknown migration step.', 'vulocart' ), array( 'status' => 400 ) );
 		}
 
-		return rest_ensure_response( $migrator->migrate_batch( $step, max( 1, (int) $request->get_param( 'page' ) ) ) );
+		try {
+			return rest_ensure_response( $migrator->migrate_batch( $step, max( 1, (int) $request->get_param( 'page' ) ) ) );
+		} catch ( \RuntimeException $e ) {
+			// The list itself could not be read: stop here, so the next steps do not miss what this one should have brought.
+			return new \WP_Error( 'vulocart_migration_source_unreachable', $e->getMessage(), array( 'status' => 502 ) );
+		}
 	}
 
 	/**

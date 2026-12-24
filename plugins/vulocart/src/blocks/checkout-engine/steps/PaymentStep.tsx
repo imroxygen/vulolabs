@@ -24,7 +24,7 @@ type Props = CheckoutStepContext;
  * Payment step: lists the enabled payment methods and, for online gateways, renders the gateway's own payment widget.
  */
 function PaymentStepView( props: Props ) {
-	const { data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder, isPlacingOrder } = props;
+	const { cartToken, data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder, isPlacingOrder } = props;
 	const [ methods, setMethods ] = useState< PaymentMethod[] >( [] );
 	const [ isLoading, setIsLoading ] = useState( true );
 
@@ -32,7 +32,7 @@ function PaymentStepView( props: Props ) {
 
 	useEffect( () => {
 		client
-			.get< PaymentMethod[] >( '/payment/methods' )
+			.get< PaymentMethod[] >( '/payment/methods', { headers: { 'X-Cart-Token': cartToken } } )
 			.then( ( response ) => {
 				setMethods( response.data );
 

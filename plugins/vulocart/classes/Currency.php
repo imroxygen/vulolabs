@@ -43,7 +43,7 @@ class Currency {
 	/**
 	 * A product's own amounts besides its prices, all in `meta.type_details`.
 	 */
-	const PRODUCT_AMOUNTS = array( 'sign_up_fee', 'deposit_amount', 'goal_amount', 'min_amount', 'max_amount', 'fee_fixed', 'bonus_amount', 'bonus_min_spend' );
+	const PRODUCT_AMOUNTS = array( 'sign_up_fee', 'deposit_amount', 'goal_amount', 'min_amount', 'max_amount', 'fee_fixed', 'bonus_amount', 'bonus_min_spend', 'preorder_fee' );
 
 	/**
 	 * Marks the meta of a converted product, so that it can never be saved as the product's own.
@@ -308,7 +308,16 @@ class Currency {
 		 */
 		$copy->meta = (array) apply_filters( 'vulocart_product_in_currency', $meta, $own, $from, $to );
 
-		return $copy;
+		/**
+		 * `vulocart_product_localized` - a product with its amounts in a shopper's currency, for a module that keeps
+		 * prices of the store's own for that currency. Change the copy, never the original.
+		 *
+		 * @param Product $copy The converted copy (`original` is the product itself).
+		 * @param string  $to   Its currency.
+		 */
+		$localized = apply_filters( 'vulocart_product_localized', $copy, $to );
+
+		return $localized instanceof Product ? $localized : $copy;
 	}
 
 	/**

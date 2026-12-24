@@ -88,6 +88,44 @@ class Test_Account extends TestCase {
 	}
 
 	/**
+	 * The state and the postcode are only required in the countries that use them.
+	 */
+	public function test_state_and_postcode_follow_the_country() {
+		$this->as_customer();
+
+		$cases = array(
+			array( 'DE', '', '10115', 201 ),
+			array( 'NL', '', '', 400 ),
+			array( 'HK', '', '', 201 ),
+			array( 'AE', 'DU', '', 201 ),
+			array( 'AE', '', '', 400 ),
+			array( 'US', '', '10001', 400 ),
+		);
+
+		foreach ( $cases as list( $country, $state, $postcode, $expected ) ) {
+			$address = array(
+				'country'  => $country,
+				'state'    => $state,
+				'postcode' => $postcode,
+			);
+
+			list( $status, $saved ) = $this->rest( 'POST', '/customer/me/addresses', $this->saved( $address ) );
+			$this->assertSame( $expected, $status, $country );
+
+			$service = VuloCart()->address_service;
+			$this->assertSame( 201 === $expected, $service->validate( $service->sanitize( $this->saved( $address ) ) ), $country );
+
+			// An edit is judged by the country of the saved address.
+			if ( 'DE' === $country ) {
+				list( $status ) = $this->rest( 'PATCH', '/customer/me/addresses/' . $saved['id'], array( 'state' => '' ) );
+				$this->assertSame( 200, $status );
+				list( $status ) = $this->rest( 'PATCH', '/customer/me/addresses/' . $saved['id'], array( 'postcode' => '' ) );
+				$this->assertSame( 400, $status );
+			}
+		}
+	}
+
+	/**
 	 * Nobody can edit or delete someone else's address.
 	 */
 	public function test_other_customers_addresses_untouchable() {

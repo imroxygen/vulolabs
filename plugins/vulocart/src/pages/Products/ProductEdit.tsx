@@ -864,7 +864,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 				key: 'price',
 				label: __( 'Price', 'vulocart' ),
 				desc: __( 'Set competitive prices including any sale or discount options', 'vulocart' ),
-				done: !! formData.price,
+				done: !! formData.price || ( 'bundle' === formData.type && 'items' === formData.typeDetails.bundle_pricing ),
 			},
 		];
 
@@ -1064,6 +1064,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 				type: formData.type,
 				categories: formData.categories,
 				currency: formData.currency,
+				onDirty: markExtrasDirty,
 			} ) : null;
 	const inventorySection =
 		null !== id ? applyFilters( 'vulocart_product_inventory_section', null, { id, type: formData.type } ) : null;
@@ -1122,7 +1123,12 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			problems.title = { message: __( 'Give this product a name.', 'vulocart' ), target: 'vulocart-product-title' };
 		}
 
-		if ( ! variantMode && 'published' === formData.status && '' === String( formData.price ).trim() ) {
+		const onRequest = 'service' === formData.type && !! formData.typeDetails.price_on_request;
+
+		// Its products give it a price (vulocart-pro's Bundles).
+		const byItems = 'bundle' === formData.type && 'items' === formData.typeDetails.bundle_pricing;
+
+		if ( ! variantMode && ! onRequest && ! byItems && 'published' === formData.status && '' === String( formData.price ).trim() ) {
 			problems.price = {
 				message: __( 'Add a price before publishing - enter 0 if it is free.', 'vulocart' ),
 				target: 'vulocart-pricing-card',

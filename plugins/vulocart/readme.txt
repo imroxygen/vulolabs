@@ -23,6 +23,8 @@ VuloCart is a commerce engine built around its own REST API (`vulocart/v1`): pro
 * **Payments**: Stripe and PayPal card payments, bank transfer, cash on delivery and manual payment.
 * **Coupons**: percentage or fixed codes with a minimum order, usage limit and expiry date, limited to some products or categories if you like; up to five codes per order.
 * **Move from WooCommerce**: copy categories, products with their variations, coupons, customers and past orders from WooCommerce on the same site in one click.
+* **Move from Easy Digital Downloads**: copy products with their files and price options, discount codes, customers and past orders. Past buyers get their download links in VuloCart.
+* **Move from SureCart**: copy products with their images and files, discount codes, customers and past orders from SureCart's servers to your own site.
 * **Shipping zones**: rates by country and region, by weight, with free shipping above an order total, and a flat rate everywhere else.
 * **Taxes**: rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices and ready-made sets.
 * **Orders and customers**: payment and fulfillment status, refunds, manual orders, customer records and notes.
@@ -45,6 +47,10 @@ No. VuloCart is its own commerce engine with its own database tables and REST AP
 = Can I move my WooCommerce store to VuloCart? =
 
 Yes. With WooCommerce still active, the VuloCart Dashboard offers to copy your categories, tags, brands, products (with variations), coupons, customers with their addresses, and orders. WooCommerce's data is only read, never changed, and running it again skips what was already copied. Anything that does not carry over exactly, such as grouped products or coupon rules VuloCart does not have, is listed for you to check. Once you are happy, the same card can deactivate WooCommerce.
+
+= Can I move my Easy Digital Downloads store to VuloCart? =
+
+Yes, from Easy Digital Downloads 3.0. The same card copies your categories, tags, products with their files and price options, discount codes, customers and orders, and gives past buyers download links in VuloCart. Running subscriptions and license keys belong to that plugin's paid extensions and cannot be moved; the card tells you if you have any, so you can keep the plugin active for them.
 
 = Can I use VuloCart headless? =
 

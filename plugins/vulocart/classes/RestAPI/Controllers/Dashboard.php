@@ -466,6 +466,9 @@ class Dashboard extends \WP_REST_Controller {
         // The Payment module registers the service; the container throws for a service nobody registered.
         try {
             $payment_methods = wp_list_pluck( VuloCart()->payment_service->get_available_methods(), 'id' );
+            // A module's own offline method is for special carts (a pre-order paid on release); it does not sell the rest.
+            $special         = array_diff( \VuloCart\Payment\Application\OrderPayments::offline_ids(), \VuloCart\Payment\Application\OrderPayments::OFFLINE );
+            $payment_methods = array_values( array_diff( $payment_methods, $special ) );
         } catch ( \Exception $e ) {
             $payment_methods = array();
         }

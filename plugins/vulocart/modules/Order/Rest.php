@@ -246,7 +246,7 @@ class Rest extends \WP_REST_Controller {
             // An order copied from another store (classes/Migration/): where from, and its number there.
             'migrated_from'      => isset( $order->meta['migrated_from'] ) ? array(
                 'source'       => (string) $order->meta['migrated_from'],
-                'order_number' => (string) ( $order->meta['woocommerce_order_number'] ?? '' ),
+                'order_number' => (string) ( $order->meta[ $order->meta['migrated_from'] . '_order_number' ] ?? '' ),
             ) : null,
             'customer'           => $this->customer_summary( $order ),
             'created_at'         => $order->created_at,

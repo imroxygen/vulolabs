@@ -4,7 +4,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { formatMoney } from '../shared/money';
-import { countryName, getCountries, getStates } from '../shared/geo';
+import { countryName, getCountries, getStates, postcodeLabel, regionLabel, requiredAddressFields } from '../shared/geo';
 import { OrderSections, type OrderSection } from '../shared/OrderSections';
 import { PayOrder, type OrderPayment } from './PayOrder';
 import './account.scss';
@@ -390,9 +390,6 @@ const EMPTY_FORM: AddressForm = {
 	is_default_shipping: false,
 };
 
-// The same fields the checkout and AddressService::REQUIRED_FIELDS require.
-const REQUIRED_FIELDS: ( keyof AddressForm )[] = [ 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ];
-
 const toForm = ( address: Address ): AddressForm => ( {
 	label: address.label || '',
 	full_name: address.full_name || '',
@@ -427,8 +424,8 @@ function AddressEditor( { initial, onSave, onCancel }: { initial: AddressForm; o
 	const submit = ( event: { preventDefault: () => void } ) => {
 		event.preventDefault();
 
-		if ( REQUIRED_FIELDS.some( ( key ) => ! String( form[ key ] ).trim() ) ) {
-			setError( __( 'Fill in the name, address, city, region, postcode and country.', 'vulocart' ) );
+		if ( requiredAddressFields( form.country ).some( ( key ) => ! String( form[ key ] ).trim() ) ) {
+			setError( __( 'Fill in the name, address, city and country, and the region and postcode where your country uses them.', 'vulocart' ) );
 			return;
 		}
 
@@ -460,7 +457,7 @@ function AddressEditor( { initial, onSave, onCancel }: { initial: AddressForm; o
 			</label>
 			{ states ? (
 				<label>
-					<span>{ __( 'State / region', 'vulocart' ) }</span>
+					<span>{ regionLabel( form.country ) }</span>
 					<select autoComplete="address-level1" value={ form.state } onChange={ ( event ) => set( { state: event.target.value } ) }>
 						<option value="" />
 						{ states.map( ( state ) => (
@@ -471,9 +468,9 @@ function AddressEditor( { initial, onSave, onCancel }: { initial: AddressForm; o
 					</select>
 				</label>
 			) : (
-				text( 'state', __( 'State / region', 'vulocart' ), 'address-level1' )
+				text( 'state', regionLabel( form.country ), 'address-level1' )
 			) }
-			{ text( 'postcode', __( 'Postcode', 'vulocart' ), 'postal-code' ) }
+			{ text( 'postcode', postcodeLabel( form.country ), 'postal-code' ) }
 			<label className="is-check">
 				<input type="checkbox" checked={ form.is_default_billing } onChange={ ( event ) => set( { is_default_billing: event.target.checked } ) } />
 				<span>{ __( 'Default billing address', 'vulocart' ) }</span>

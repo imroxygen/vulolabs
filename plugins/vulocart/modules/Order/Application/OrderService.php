@@ -762,8 +762,21 @@ class OrderService {
                 continue;
             }
 
-            $quantity   = max( 1, absint( $item['quantity'] ) );
-            $unit_price = isset( $item['unit_price'] ) ? max( 0.0, (float) $item['unit_price'] ) : ( null === $product->price ? 0.0 : $product->price );
+            $quantity = max( 1, absint( $item['quantity'] ) );
+
+            if ( isset( $item['unit_price'] ) ) {
+                $unit_price = max( 0.0, (float) $item['unit_price'] );
+            } else {
+                /**
+                 * `vulocart_manual_order_unit_price` - what a product costs on an order made by hand without a price
+                 * given. A module that works the price out (vulocart-pro's Bundles) answers here.
+                 *
+                 * @param float                            $price   The product's own price.
+                 * @param \VuloCart\Domain\Product\Product $product The product, in the order's currency.
+                 */
+                $unit_price = max( 0.0, (float) apply_filters( 'vulocart_manual_order_unit_price', null === $product->price ? 0.0 : (float) $product->price, $product ) );
+            }
+
             $currency   = $currency ?? $product->currency;
 
             $snapshots[] = array(

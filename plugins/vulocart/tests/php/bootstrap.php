@@ -53,6 +53,41 @@ if ( $vulocart_woocommerce ) {
 	);
 }
 
+// Easy Digital Downloads, the same way (test-edd-migration.php), with VULOCART_TESTS_EDD.
+$vulocart_edd = (string) getenv( 'VULOCART_TESTS_EDD' );
+
+if ( '' !== $vulocart_edd && file_exists( $vulocart_edd ) ) {
+	tests_add_filter(
+		'muplugins_loaded',
+		static function () use ( $vulocart_edd ) {
+			require $vulocart_edd;
+		}
+	);
+
+	tests_add_filter(
+		'init',
+		static function () {
+			// EDD makes its tables on `admin_init`, which tests never reach.
+			edd_install_component_database_tables();
+			edd_run_install();
+		},
+		20
+	);
+}
+
+// SureCart (test-surecart-migration.php), with VULOCART_TESTS_SURECART. Its data is on SureCart's servers: the tests
+// answer the plugin's requests themselves, and nothing leaves this machine.
+$vulocart_surecart = (string) getenv( 'VULOCART_TESTS_SURECART' );
+
+if ( '' !== $vulocart_surecart && file_exists( $vulocart_surecart ) ) {
+	tests_add_filter(
+		'muplugins_loaded',
+		static function () use ( $vulocart_surecart ) {
+			require $vulocart_surecart;
+		}
+	);
+}
+
 tests_add_filter(
 	'muplugins_loaded',
 	static function () use ( $vulocart_root ) {

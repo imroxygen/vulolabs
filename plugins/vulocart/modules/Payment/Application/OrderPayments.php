@@ -135,13 +135,30 @@ class OrderPayments {
     }
 
     /**
+     * Every payment method that takes no money online, also those of modules.
+     *
+     * @return string[]
+     */
+    public static function offline_ids(): array {
+        /**
+         * `vulocart_offline_payment_methods` - the payment methods that take no money online, so an order that already
+         * exists cannot be paid with them. A module adds its own.
+         *
+         * @param string[] $ids Payment method ids.
+         */
+        return (array) apply_filters( 'vulocart_offline_payment_methods', self::OFFLINE );
+    }
+
+    /**
      * The payment methods that take money online.
      *
      * @param Order $order The order to pay.
      * @return array<int, array{id: string, label: string, supports_recurring: bool}>
      */
     private function online_methods( Order $order ): array {
-        return array_values( array_filter( $this->payments->get_available_methods( $order->currency ), static fn( $method ) => ! in_array( $method['id'], self::OFFLINE, true ) ) );
+        $offline = self::offline_ids();
+
+        return array_values( array_filter( $this->payments->get_available_methods( $order->currency ), static fn( $method ) => ! in_array( $method['id'], $offline, true ) ) );
     }
 
     /**
@@ -159,7 +176,7 @@ class OrderPayments {
         $instructions = ! empty( $settings['enable_bank_transfer'] ) ? trim( (string) $settings['bank_transfer_instructions'] ) : '';
 
         /** This filter is documented in modules/Payment/Rest.php */
-        $methods = array_values( (array) apply_filters( 'vulocart_checkout_payment_methods', $this->online_methods( $order ) ) );
+        $methods = array_values( (array) apply_filters( 'vulocart_checkout_payment_methods', $this->online_methods( $order ), null ) );
 
         if ( ! $methods && '' === $instructions ) {
             return null;
