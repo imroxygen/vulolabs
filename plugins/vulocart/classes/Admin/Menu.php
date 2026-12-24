@@ -425,6 +425,7 @@ class Menu {
             'marketing&view=gift-cards'          => __( 'Gift Cards', 'vulocart' ),
             'marketing&view=abandoned-checkouts' => __( 'Cart Abandoned', 'vulocart' ),
             'marketing&view=checkout-links'      => __( 'Payment Links', 'vulocart' ),
+            'marketing&view=affiliates'          => __( 'Affiliates', 'vulocart' ),
         );
 
         foreach ( $items as $slug => $label ) {
@@ -559,6 +560,11 @@ class Menu {
         $candidates = array();
 
         $view = sanitize_key( (string) filter_input( INPUT_GET, 'view', FILTER_UNSAFE_RAW ) );
+
+        // The messages of one webhook are a page inside Webhooks.
+        if ( 'webhook-deliveries' === $view ) {
+            $view = 'webhooks';
+        }
 
         if ( '' !== $view ) {
             $candidates[] = $page . '&view=' . $view;

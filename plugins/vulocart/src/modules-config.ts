@@ -248,6 +248,25 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
+			id: 'affiliates',
+			settingsLink: '?page=marketing&view=affiliates',
+			icon: 'cohort',
+			name: __( 'Affiliates', 'vulocart' ),
+			desc: __(
+				'Let bloggers, partners and happy customers earn a commission on the orders they bring in through their own link or coupon.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'A link and a coupon for each affiliate', 'vulocart' ),
+				__( 'Rates for the store, a person or a product', 'vulocart' ),
+				__( 'Refunds taken off by themselves', 'vulocart' ),
+				__( 'Their own page in the customer account', 'vulocart' ),
+			],
+		},
+		{
 			id: 'recurring-billing',
 			settingsLink: '?page=orders&view=subscriptions',
 			icon: 'subscription',

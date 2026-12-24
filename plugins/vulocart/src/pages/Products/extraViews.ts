@@ -63,6 +63,13 @@ export const storeExtraViews: Record< string, EngineView > = {
 		module: 'checkout-links',
 		pro: true,
 	},
+	affiliates: {
+		title: __( 'Affiliates', 'vulocart' ),
+		description: __( 'People who share a link to your store and earn a commission on what is bought through it.', 'vulocart' ),
+		icon: 'cohort',
+		module: 'affiliates',
+		pro: true,
+	},
 };
 
 /**

@@ -106,6 +106,18 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: EDIT_DELETE,
 	},
+	affiliates: {
+		tabs: [ [ all, 4 ], [ active, 3 ], [ __( 'Wants to join', 'vulocart' ), 1 ] ],
+		search: __( 'Search affiliates…', 'vulocart' ),
+		columns: { person: __( 'Affiliate', 'vulocart' ), rate: __( 'Commission', 'vulocart' ), visits: __( 'Visits', 'vulocart' ), orders: __( 'Orders', 'vulocart' ), due: __( 'To pay', 'vulocart' ) },
+		rows: [
+			{ person: { title: 'Ada Lovelace', badges: [ [ active, 'active' ] ], details: [ [ 'mail', 'ada@example.com' ] ] }, rate: '10% of each order', visits: '1,204', orders: '38', due: '$212.40' },
+			{ person: { title: 'Home & Mugs Blog', badges: [ [ active, 'active' ] ], details: [ [ 'mail', 'hello@example.com' ] ] }, rate: '15% of each order', visits: '862', orders: '21', due: '$148.95' },
+			{ person: { title: 'Grace Hopper', badges: [ [ active, 'active' ] ], details: [ [ 'mail', 'grace@example.com' ] ] }, rate: '10% of each order', visits: '93', orders: '2', due: '$9.80' },
+			{ person: { title: 'Alan Turing', badges: [ [ __( 'Wants to join', 'vulocart' ), 'pending' ] ], details: [ [ 'mail', 'alan@example.com' ] ] }, rate: '10% of each order', visits: '0', orders: '0', due: '-' },
+		],
+		icons: EDIT_DELETE,
+	},
 	'abandoned-checkouts': {
 		stats: [
 			{ icon: 'cart', label: __( 'Abandoned carts', 'vulocart' ), value: '42', hint: __( 'last 7 days', 'vulocart' ) },
