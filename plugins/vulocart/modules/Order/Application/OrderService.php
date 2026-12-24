@@ -434,6 +434,11 @@ class OrderService {
             $order->meta['charges'] = $charges;
         }
 
+        // The rates can change later; reports and invoices need those of the day.
+        if ( isset( $tax['country'] ) ) {
+            $order->meta['tax'] = $this->tax_details( $tax, $cart->items );
+        }
+
         $order = $this->repository->insert( $order );
 
         foreach ( $cart->items as $cart_item ) {
@@ -654,12 +659,55 @@ class OrderService {
 
         $order->payment_status  = PaymentStatus::REFUNDED;
         $order->refunded_amount = ( $order->refunded_amount ? $order->refunded_amount : 0.0 ) + (float) $amount;
-        $order                  = $this->repository->update( $order );
+        $this->note_refund( $order, (float) $amount );
+        $order = $this->repository->update( $order );
 
         $this->events->dispatch( 'order_payment_status_changed', array( 'order' => $order ) );
         $this->events->dispatch( 'order_refunded', array( 'order' => $order ) );
 
         return $order;
+    }
+
+    /**
+     * Notes on an order when money went back (`meta.refunds`): a tax report counts it in the period of the refund.
+     *
+     * @param Order $order  The order; the caller saves it.
+     * @param float $amount What was refunded now.
+     * @return void
+     */
+    private function note_refund( Order $order, float $amount ): void {
+        $amount = round( $amount, 4 );
+
+        if ( $amount <= 0 ) {
+            return;
+        }
+
+        $order->meta              = is_array( $order->meta ) ? $order->meta : array();
+        $order->meta['refunds']   = array_values( (array) ( $order->meta['refunds'] ?? array() ) );
+        $order->meta['refunds'][] = array(
+            'amount' => $amount,
+            'at'     => gmdate( 'Y-m-d H:i:s' ),
+        );
+    }
+
+    /**
+     * What an order keeps about its tax (`meta.tax`): the country, and the net and tax of every line and of shipping.
+     *
+     * @param array<string, mixed> $tax   What TaxService::calculate_cart() answered.
+     * @param array<int, object>   $items The lines, each with `product_id` and `meta`, in the same order.
+     * @return array<string, mixed>
+     */
+    private function tax_details( array $tax, array $items ): array {
+        $details = array_intersect_key( $tax, array_flip( array( 'country', 'state', 'inclusive', 'included', 'source', 'lines', 'items', 'shipping' ) ) );
+
+        foreach ( array_values( $items ) as $at => $item ) {
+            if ( isset( $details['items'][ $at ] ) ) {
+                // Goods and services have different places in a tax return.
+                $details['items'][ $at ]['ships'] = $this->cart_service->item_needs_shipping( $this->product_service->get_product( $item->product_id ), $item->meta );
+            }
+        }
+
+        return $details;
     }
 
     /**
@@ -675,7 +723,7 @@ class OrderService {
      * @param string|null                              $customer_email Buyer's email, if given.
      * @param string|null                              $customer_name  Buyer's display name, if given.
      * @param string|null                              $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
-     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total.
+     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered.
      * @return Order
      * @throws \InvalidArgumentException If $items is empty or references no valid product.
      */
@@ -744,6 +792,10 @@ class OrderService {
             $tax_amount,
             $payment_method
         );
+
+        if ( isset( $details['tax'] ) && is_array( $details['tax'] ) ) {
+            $order->meta['tax'] = $this->tax_details( $details['tax'], array_map( static fn( $snapshot ) => (object) $snapshot, $snapshots ) );
+        }
 
         $order = $this->repository->insert( $order );
 
@@ -980,6 +1032,11 @@ class OrderService {
             return null;
         }
 
+        // Marked as refunded by hand, without an amount: all of it.
+        if ( PaymentStatus::REFUNDED === $status && PaymentStatus::REFUNDED !== $order->payment_status && null === $order->refunded_amount ) {
+            $this->note_refund( $order, (float) $order->total );
+        }
+
         $order->payment_status = $status;
         $order                 = $this->repository->update( $order );
 
@@ -1009,6 +1066,8 @@ class OrderService {
         if ( ! $order ) {
             return null;
         }
+
+        $this->note_refund( $order, (float) $amount - (float) $order->refunded_amount );
 
         $order->payment_status  = PaymentStatus::REFUNDED;
         $order->refunded_amount = (float) $amount;

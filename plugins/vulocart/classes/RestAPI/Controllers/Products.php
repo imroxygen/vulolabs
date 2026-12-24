@@ -70,6 +70,8 @@ class Products extends \WP_REST_Controller {
             'allow_gifting'              => 'bool',
             'allow_switching'            => 'bool',
             'switch_products'            => 'text',
+            'allow_skip'                 => 'bool',
+            'allow_early_renewal'        => 'bool',
         ),
         'course'       => array(
             'lesson_count'     => 'int',

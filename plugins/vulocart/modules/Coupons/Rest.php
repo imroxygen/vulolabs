@@ -165,6 +165,7 @@ class Rest extends \WP_REST_Controller {
             'product_ids'    => array_map( 'intval', CouponRepository::list_field( $row['product_ids'] ?? null ) ),
             'categories'     => array_map( 'strval', CouponRepository::list_field( $row['categories'] ?? null ) ),
             'individual_use' => ! empty( $row['individual_use'] ),
+            'payments'       => (int) ( $row['payments'] ?? 1 ),
             'created_at'     => $row['created_at'],
             'updated_at'     => $row['updated_at'],
         );
@@ -233,6 +234,10 @@ class Rest extends \WP_REST_Controller {
 
         if ( array_key_exists( 'individual_use', $params ) ) {
             $data['individual_use'] = rest_sanitize_boolean( $params['individual_use'] ) ? 1 : 0;
+        }
+
+        if ( array_key_exists( 'payments', $params ) ) {
+            $data['payments'] = min( 1000, absint( $params['payments'] ) );
         }
 
         // Empty means no limit, stored as NULL.
@@ -379,7 +384,7 @@ class Rest extends \WP_REST_Controller {
      * The codes applied to a cart and what each takes off.
      *
      * @param \VuloCart\Cart\Domain\Cart $cart Cart.
-     * @return array{codes: array<int, array{code: string, discount: float}>, discount: float}
+     * @return array{codes: array<int, array{code: string, discount: float, payments: int}>, discount: float}
      */
     private function applied_response( $cart ): array {
         $result = $this->discounts->calculate( $cart->token, $this->discounts->cart_lines( $cart ), $cart->currency );
@@ -389,6 +394,7 @@ class Rest extends \WP_REST_Controller {
             $codes[] = array(
                 'code'     => (string) $entry['coupon']['code'],
                 'discount' => (float) $entry['discount'],
+                'payments' => (int) ( $entry['coupon']['payments'] ?? 1 ),
             );
         }
 

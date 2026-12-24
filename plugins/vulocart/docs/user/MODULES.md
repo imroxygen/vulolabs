@@ -41,6 +41,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 |---|---|---|
 | **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, order bumps, upsells |
 | **Affiliates** | - | Partners earn a commission on orders from their own link or coupon; refunds are taken off; their own page in the account |
+| **Email Design** | - | Your logo, colours, footer and sender name on every email to a customer. The words of the emails are changed in the free plugin VuloMail |
 | **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
 | **Bookings** | - | Opening hours, a date and time picker, seats per slot, staff and rooms, customer cancellation |
 | **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |

@@ -14,7 +14,7 @@ You can also find any setting from the **search box** in the header: it searches
 | **Checkout** | How checkout opens, steps and fields, phone number, guest checkout, terms, carts | [CHECKOUT](CHECKOUT.md) |
 | **Payments** | Stripe, PayPal, manual payment, bank transfer, cash on delivery, when the card is charged | [PAYMENTS](PAYMENTS.md) |
 | **Shipping & Tax** | Shipping rates (flat rate and zone rates), zones, tax rates, tax classes, tax settings (Pro adds Packages) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
-| **Integrations** | Order emails, MCP, VuloCloud AI | below |
+| **Integrations** | Order emails, VuloMail, MCP, VuloCloud AI | below |
 | **Advanced** | Logs, and what happens to your data when VuloCart is deleted | below |
 | **Modules** | Switch features on and off | [MODULES](MODULES.md) |
 | **Licensing** | Activate VuloCart Pro (only when Pro is installed) | Pro guide |
@@ -58,7 +58,15 @@ Your **Address**, **City**, **Postcode / ZIP**, **Country** and **State / region
 |---|---|
 | **Order confirmation email** | Emails the buyer right after they place an order |
 | **Order status update email** | Emails the buyer whenever you change their order's status |
-| **From address** | The address order emails come from. Leave blank to use your site's default mail sender. With VuloCart Pro you give all emails your own look and words under **VuloCart → Emails** |
+| **From address** | The address order emails come from. Leave blank to use your site's default mail sender. With VuloCart Pro you give all emails your own look under **VuloCart → Emails** |
+
+### VuloMail
+
+VuloMail is our free email plugin. With it you change the words of each email to your customers, switch emails off, and see in a log whether they were sent. The button here installs or activates it. Once it is active, the button opens the list of your emails.
+
+- `{text}` in an email stands for VuloCart's own text with the details. Write what you like before and after it.
+- An email you did not change keeps VuloCart's words, in the language of your site.
+- Without VuloMail your store sends the same emails in VuloCart's own words.
 
 ### MCP
 

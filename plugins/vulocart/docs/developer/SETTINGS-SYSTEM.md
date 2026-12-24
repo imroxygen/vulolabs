@@ -71,7 +71,7 @@ A tab that is not a plain field list sets `PanelComponent` (Payments, Modules, T
 | 3 | Checkout | `Checkout.ts` |
 | 4 | Payments | `Payments.ts` |
 | 5 | Shipping & Tax (Shipping rates, Zones, Packages, Tax) | `Shipping_and_Tax/` |
-| 7 | Integrations (Email, MCP, VuloCloud AI) | `Integrations.ts` |
+| 7 | Integrations (Email, VuloMail, MCP, VuloCloud AI) | `Integrations.ts` |
 | 8 | Advanced (Logs, Uninstall) | `Advanced/` |
 | 9 | Modules | `Modules.ts` |
 | 90 | Licensing (Pro) | `Licensing.ts` |

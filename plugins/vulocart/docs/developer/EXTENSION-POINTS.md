@@ -83,11 +83,14 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 
 ## Emails to customers
 
-Send an email to a customer with `VuloCart\Notifications\Mailer::send( $id, $to, $subject, $text, $args )`, not with `wp_mail()`. It then uses the store's sender address, and gets the look and words the merchant chose in vulocart-pro's Email Templates. `$text` is plain text with an empty line between paragraphs. Optional `$args`: `html` (the same as HTML, without a frame), `order`, `name` (the recipient, when not the order's customer), `product` (a name), `link` (the next step, when it is not the last link in the text), `attachments`. `Mailer::button( $label, $url )` makes a button for `html`.
+Send an email to a customer with `VuloCart\Notifications\Mailer::send( $id, $to, $subject, $text, $args )`, not with `wp_mail()`. It then uses the store's sender address, the words the merchant wrote in the VuloMail plugin, and the look from vulocart-pro's Email Design. `$text` is plain text with an empty line between paragraphs. Optional `$args`: `html` (the same as HTML, without a frame), `order`, `name` (the recipient, when not the order's customer), `product` (a name), `link` (the next step, when it is not the last link in the text), `attachments`. `Mailer::button( $label, $url )` makes a button for `html`. For an email to the store itself, use `Mailer::to_store( $subject, $text )`.
+
+Add your email to `vulocart_email_templates` under the same `$id`, and the merchant can change and switch it in VuloMail. In a template, `{text}` is the text you send. An email nobody changed is sent as you wrote it, so it stays translated.
 
 | Hook | Type | Arguments | Purpose |
 |---|---|---|---|
-| `vulocart_email` | filter | `$email`, `$id`, `$args` | Change an email before it is sent (`to`, `subject`, `text`, `html`, `from_name`, `from_email`, `attachments`), or return null to not send it |
+| `vulocart_email_templates` | filter | `$emails` | The emails a merchant can change in VuloMail, by id: `title`, `when`, `group`, `about` (`name`, `order`, `product`, `link`: which tags work), `keep` (`text` or `link`: added again when the merchant deleted it), `required` (cannot be switched off), `setting` (the VuloCart setting that switches it) |
+| `vulocart_email` | filter | `$email`, `$id`, `$args` | Change an email before it is sent (`to`, `subject`, `text`, `html`, `from_name`, `from_email`, `attachments`), or return null to not send it. Runs after the merchant's words are filled in. An `html` that is not a whole page gets a simple frame |
 
 ## What the buyer receives with an order
 

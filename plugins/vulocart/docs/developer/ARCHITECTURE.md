@@ -26,7 +26,8 @@ vulocart/
 │   ├── Events/             EventDispatcher
 │   ├── RestAPI/            Rest dispatcher, Cors, Controllers/
 │   ├── Storefront/         Server-rendered product blocks, permalinks, product view
-│   ├── Notifications/      OrderEmails, OrderSections, Mailer (every email to a customer)
+│   ├── Notifications/      OrderEmails, OrderSections, Mailer (every email to a customer), Html
+│   ├── Integrations/       VuloMail: the merchant's words and the delivery of emails
 │   └── AI/                 VuloCloud connection and AI client
 ├── modules/                Toggleable modules (Cart, Order, Payment, ...)
 ├── blocks/                 Server-rendered storefront blocks (block.json + editor/view JS)
@@ -56,7 +57,7 @@ Activation only sets a flag (`vulocart_run_installer`) and flushes rewrite rules
 | `product_service`, `term_service`, `attribute_service`, `checkout_service` | core | Application services |
 | `modules` | core | `Modules` loader |
 | `product_stock` | core | `Application\ProductStock`: what can still be sold, and taking units of a paid order |
-| `admin`, `setup`, `rest`, `cors`, `block`, `storefront`, `permalinks`, `discovery`, `order_emails`, `privacy`, `engagement` | core | Hook-registering classes |
+| `admin`, `setup`, `rest`, `cors`, `block`, `storefront`, `permalinks`, `discovery`, `order_emails`, `privacy`, `engagement`, `vulomail` | core | Hook-registering classes |
 | `cart_service` | Cart module | Carts |
 | `order_service` | Order module | Orders |
 | `customer_service` | Customer module | Customers, addresses, notes |

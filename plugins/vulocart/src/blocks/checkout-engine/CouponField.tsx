@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { client } from '../shared/cart';
 import { formatMoney } from '../shared/money';
 
@@ -13,6 +13,17 @@ interface CouponFieldProps {
 interface AppliedCode {
 	code: string;
 	discount: number;
+	/** How many payments of a subscription it lowers, the first included; 0 is every one. */
+	payments: number;
+}
+
+/** What a code does after today, for a cart with a subscription. */
+function laterPayments( payments: number ): string {
+	if ( 0 === payments ) {
+		return __( 'Subscriptions: off every payment', 'vulocart' );
+	}
+
+	return payments > 1 ? sprintf( /* translators: %d: number of payments. */ _n( 'Subscriptions: off the first %d payment', 'Subscriptions: off the first %d payments', payments, 'vulocart' ), payments ) : '';
 }
 
 interface AppliedResponse {
@@ -87,6 +98,7 @@ export function CouponField( { cartToken, discount, currency }: CouponFieldProps
 					<span>
 						{ sprintf( /* translators: %s: coupon code. */ __( 'Coupon %s', 'vulocart' ), entry.code ) }
 						{ entry.discount > 0 && <strong>{ ` −${ formatMoney( entry.discount, currency ) }` }</strong> }
+						{ laterPayments( entry.payments ) && <small>{ ` ${ laterPayments( entry.payments ) }` }</small> }
 					</span>
 					<button
 						type="button"

@@ -34,7 +34,7 @@ class Install {
      *
      * @var string
      */
-    const TABLE_SCHEMA_VERSION = '1.1.0';
+    const TABLE_SCHEMA_VERSION = '1.2.0';
 
     /**
      * Install constructor.
@@ -75,7 +75,8 @@ class Install {
 
         // `code` is stored upper-case. `min_subtotal` and `usage_limit` are optional (NULL = no limit). `product_ids` and
         // `categories` (category slugs) are JSON lists limiting what the coupon applies to (NULL = everything).
-        // `individual_use` codes cannot be combined with another code.
+        // `individual_use` codes cannot be combined with another code. `payments` is how many payments of a subscription
+        // the coupon lowers, the first included (0 = every one).
         dbDelta(
             "CREATE TABLE `{$table}` (
             `id`           bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -90,6 +91,7 @@ class Install {
             `product_ids`  text DEFAULT NULL,
             `categories`   text DEFAULT NULL,
             `individual_use` tinyint(1) NOT NULL DEFAULT 0,
+            `payments`     int(11) unsigned NOT NULL DEFAULT 1,
             `created_at`   timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
             `updated_at`   timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY  (`id`),
