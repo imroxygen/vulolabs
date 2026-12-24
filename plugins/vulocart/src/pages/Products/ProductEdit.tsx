@@ -1064,6 +1064,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 				type: formData.type,
 				categories: formData.categories,
 				currency: formData.currency,
+				onDirty: markExtrasDirty,
 			} ) : null;
 	const inventorySection =
 		null !== id ? applyFilters( 'vulocart_product_inventory_section', null, { id, type: formData.type } ) : null;

@@ -7,7 +7,6 @@
 
 namespace VuloCart\ProductVariants;
 
-use VuloCart\Currency;
 use VuloCart\Storefront\ProductView;
 
 defined( 'ABSPATH' ) || exit;
@@ -67,13 +66,11 @@ class Storefront {
             return $view;
         }
 
-        $range = $this->util->price_range( (int) $product->id );
+        $range = $this->util->price_range( (int) $product->id, $product );
 
         $view['quick_add'] = false;
 
         if ( $range ) {
-            $range['min']    = Currency::for_product( (float) $range['min'], $product, true );
-            $range['max']    = Currency::for_product( (float) $range['max'], $product, true );
             $currency        = $product->currency ? $product->currency : ProductView::default_currency();
             $view['current'] = ProductView::money( $range['min'], $currency );
             $view['amount']  = (float) $range['min'];
@@ -137,7 +134,7 @@ class Storefront {
             $variants[] = array(
                 'id'        => (int) $row['id'],
                 'values'    => (array) json_decode( (string) $row['attribute_values'], true ),
-                'price'     => ProductView::money( Currency::for_product( (float) Util::effective_price( $row ), $product, true ), $currency ),
+                'price'     => ProductView::money( Util::price_for( $row, $product ), $currency ),
                 'available' => Util::is_sellable( $row ),
                 'left'      => null === $row['stock_quantity'] ? null : (int) $row['stock_quantity'],
             );

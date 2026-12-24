@@ -209,7 +209,7 @@ class Checkout {
         }
 
         $extra['variant_id']    = (int) $variant['id'];
-        $extra['variant_price'] = Currency::for_product( (float) Util::effective_price( $variant ), $product, true );
+        $extra['variant_price'] = Util::price_for( $variant, $product );
         $extra['item_key']      = 'variant-' . (int) $variant['id'];
         $extra['details']       = $details;
 
@@ -238,9 +238,8 @@ class Checkout {
     public function change_currency( $meta, $product, $price, $from, $to ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed
         if ( isset( $meta['variant_price'] ) ) {
             $variant = $product ? $this->util->find( (int) ( $meta['variant_id'] ?? 0 ) ) : null;
-            $amount  = $variant ? Util::effective_price( $variant ) : null;
 
-            $meta['variant_price'] = null === $amount ? Currency::convert_price( (float) $meta['variant_price'], $from, $to ) : Currency::for_product( $amount, $product, true );
+            $meta['variant_price'] = $variant && null !== $variant['price'] ? Util::price_for( $variant, $product ) : Currency::convert_price( (float) $meta['variant_price'], $from, $to );
         }
 
         return $meta;

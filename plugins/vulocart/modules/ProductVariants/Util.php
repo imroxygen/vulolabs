@@ -413,6 +413,27 @@ class Util {
     }
 
     /**
+     * What a variant costs in the currency this product object is in.
+     *
+     * @param array<string, mixed>             $row     Variant row.
+     * @param \VuloCart\Domain\Product\Product $product Its product, converted or not.
+     * @return float
+     */
+    public static function price_for( array $row, $product ): float {
+        $price = \VuloCart\Currency::for_product( (float) self::effective_price( $row ), $product, true );
+
+        /**
+         * `vulocart_variant_price` - what a variant costs, for a module that keeps prices of the store's own for a
+         * shopper's currency.
+         *
+         * @param float                            $price   Price in the product's currency.
+         * @param array<string, mixed>             $row     Variant row.
+         * @param \VuloCart\Domain\Product\Product $product Its product, converted or not.
+         */
+        return (float) apply_filters( 'vulocart_variant_price', $price, $row, $product );
+    }
+
+    /**
      * Whether a shopper can buy a variant at all: on, priced, not sold out.
      *
      * @param array<string, mixed> $row Variant row.
@@ -426,16 +447,15 @@ class Util {
      * Lowest and highest price customers pay across the product's variants that are on.
      *
      * @param int $product_id Product id.
+     * @param \VuloCart\Domain\Product\Product|null $product    The product in a shopper's currency; null for the stored prices.
      * @return array{min: float, max: float}|null
      */
-    public function price_range( int $product_id ): ?array {
+    public function price_range( int $product_id, $product = null ): ?array {
         $prices = array();
 
         foreach ( $this->list_for_product( $product_id ) as $row ) {
-            $price = self::effective_price( $row );
-
-            if ( null !== $price && ! empty( $row['enabled'] ) ) {
-                $prices[] = $price;
+            if ( null !== $row['price'] && ! empty( $row['enabled'] ) ) {
+                $prices[] = $product ? self::price_for( $row, $product ) : self::effective_price( $row );
             }
         }
 
