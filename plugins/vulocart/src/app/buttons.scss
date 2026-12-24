@@ -1,23 +1,22 @@
-// Every button in the admin. There are four looks and one text link; nothing else is a button:
-// - `vc-btn is-primary`: solid accent, the one main action of a screen, card or popup.
-// - `vc-btn`: white with a hairline, every other action.
-// - `vc-btn is-danger`: soft red, for what cannot be undone.
-// - `is-small` on any of them: inside a row or beside a field.
-// - `vc-link`: "+ Add …", "Show all", "Remove": an action that is only words.
-// zyra's `admin-btn` colours are mapped to the same looks, so a page can use either. VuloCart Pro's modules use these
-// classes too: a module's stylesheet may place a button, not restyle it.
+// Every button in the admin is zyra's: `ButtonInput`, or an element with its classes where the component cannot do the
+// job (a link, a form's submit button, a menu toggle). This file is the only place that says how they look:
+// - `btn-purple-bg` (ButtonInput's default colour): solid accent, the one main action of a screen, card or popup.
+// - `btn-purple`: white with a hairline, every other action.
+// - `btn-red`: soft red, for what cannot be undone.
+// - `btn-text-purple` / `btn-text-red`: only words - "+ Add …", "Show all", "Remove".
+// - `is-small` (our one modifier): inside a row or beside a field.
+// VuloCart Pro's modules use these too: a module's stylesheet may place a button, not restyle it.
 //
 // `:not(#_)` matches everything and only adds weight: cards, popups and the frame around a module's page each have
 // rules for a bare `button`, and none of them may win here.
 
-@mixin vc-btn {
+@mixin button {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
 	justify-content: center;
 	gap: 0.375rem;
 	box-sizing: border-box;
-	width: auto;
 	height: 2.25rem;
 	min-height: 0;
 	margin: 0;
@@ -64,7 +63,7 @@
 	}
 }
 
-@mixin vc-btn-primary {
+@mixin button-primary {
 	border-color: transparent;
 	background: var(--color-primary, #5007aa);
 	color: #fff;
@@ -82,7 +81,7 @@
 	}
 }
 
-@mixin vc-btn-danger {
+@mixin button-danger {
 	border-color: transparent;
 	background: #fcefef;
 	color: #c62f2f;
@@ -100,7 +99,7 @@
 	}
 }
 
-@mixin vc-btn-small {
+@mixin button-small {
 	height: 2rem;
 	padding: 0 0.75rem;
 	border-radius: 0.5rem;
@@ -112,7 +111,7 @@
 	}
 }
 
-@mixin vc-link {
+@mixin text-link {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -157,72 +156,42 @@
 		cursor: default;
 	}
 
-	&.is-danger,
-	&.button-link-delete {
-		&,
-		&:hover:not(:disabled) {
-			color: #c62f2f;
-		}
-	}
 }
 
-body:not(#_) .vc-btn {
-	@include vc-btn;
+// The size and place of these few is their container's: a table row's actions and the page numbers (app.scss,
+// table-card.scss) and the dark bar for ticked rows (design-system.scss).
+$elsewhere: '.table-action *, .admin-pagination *, .pagination *, .table-filter.bulk *';
 
-	&.is-primary {
-		@include vc-btn-primary;
+body:not(#_) .admin-btn:not(#{$elsewhere}) {
+	&:is(.btn-purple, .btn-border-gray) {
+		@include button;
 	}
 
-	&.is-danger {
-		@include vc-btn-danger;
+	&.btn-purple-bg {
+		@include button;
+		@include button-primary;
+	}
+
+	&:is(.btn-red, .btn-border-red) {
+		@include button;
+		@include button-danger;
 	}
 
 	&.is-small {
-		@include vc-btn-small;
-	}
-}
-
-body:not(#_) .vc-link {
-	@include vc-link;
-}
-
-// zyra's own buttons outside a table's rows and page numbers, which keep their sizes (app.scss).
-body:not(#_) .admin-btn:is(.btn-purple, .btn-purple-bg, .btn-red, .btn-border-gray, .btn-border-red):not(.admin-pagination *, .table-action *) {
-	box-sizing: border-box;
-	height: 2.25rem;
-	min-height: 0;
-	padding: 0 0.875rem;
-	border-radius: 9px;
-	font-size: 0.875rem;
-
-	&:is(.btn-border-gray) {
-		border: 1px solid #e2e2e7;
-		background: #fff;
-		color: #3d3c47;
-		font-weight: 500;
+		@include button-small;
 	}
 
-	&:is(.btn-border-red) {
-		border: 1px solid transparent;
-		background: #fcefef;
+	&:is(.btn-text-purple, .btn-text-red) {
+		@include text-link;
+	}
+
+	&.btn-text-red,
+	&.btn-text-red:hover:not(:disabled) {
 		color: #c62f2f;
-		font-weight: 600;
 	}
 }
 
-// WordPress's own button classes, which module forms use for list editors ("Add question", "Remove").
-.admin-main-wrapper,
-.popup-wrapper {
-	&:not(#_) .button {
-		@include vc-btn;
-		@include vc-btn-small;
-
-		&.button-primary {
-			@include vc-btn-primary;
-		}
-	}
-
-	&:not(#_) .button-link {
-		@include vc-link;
-	}
+// A single `ButtonInput` in the middle of a row or a form: laid out as if its wrapper were not there.
+.buttons-wrapper.is-inline {
+	display: contents;
 }

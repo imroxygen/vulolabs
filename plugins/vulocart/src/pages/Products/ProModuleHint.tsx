@@ -2,6 +2,7 @@
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
+import { ButtonInput } from '@zyra/inputs';
 import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../modules-config';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 
@@ -48,12 +49,10 @@ export function ProModuleHint( { module, title, description }: ProModuleHintProp
 	let action;
 
 	if ( needsPro && ( ! hasPro || ! licensed ) ) {
-		action = <UpgradeToPro className="vc-btn" feature={ { title, description } } />;
+		action = <UpgradeToPro className="admin-btn btn-purple" feature={ { title, description } } />;
 	} else {
 		action = (
-			<button type="button" className="vc-btn" disabled={ busy } onClick={ activate }>
-				{ busy ? __( 'Turning on…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName ) : __( 'Turn on', 'vulocart' ) }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: busy ? __( 'Turning on…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName ) : __( 'Turn on', 'vulocart' ), color: 'purple', onClick: activate, disabled: busy } } />
 		);
 	}
 

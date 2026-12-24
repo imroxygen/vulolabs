@@ -4,6 +4,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import type { ReactNode } from 'react';
 import { FilterComponent, NoticeManager } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../lib/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
 import './tax-rates-panel.scss';
@@ -223,9 +224,7 @@ function TaxRatesEditor() {
 								</select>
 							</>
 						) }
-						<button type="button" className="admin-btn btn-purple" disabled={ ! preset } onClick={ applyPreset }>
-							{ __( 'Apply', 'vulocart' ) }
-						</button>
+						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply', 'vulocart' ), color: 'purple', onClick: applyPreset, disabled: ! preset } } />
 					</div>
 				) }
 
@@ -233,18 +232,12 @@ function TaxRatesEditor() {
 					showClasses ? sprintf( /* translators: %s: tax class name. */ __( 'Rates: %s', 'vulocart' ), currentName ) : __( 'Rates', 'vulocart' ),
 					__( 'Add a rate for each place you charge tax: a country, optionally a state or postcode. Where rates overlap, the most specific one wins.', 'vulocart' ),
 					<div className="vulocart-taxrates-actions">
-						<button type="button" className="admin-btn btn-purple" onClick={ addRate }>
-							{ __( '+ Add rate', 'vulocart' ) }
-						</button>
+						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( '+ Add rate', 'vulocart' ), color: 'purple', onClick: addRate } } />
 						{ 'standard' !== current && (
-							<button type="button" className="admin-btn btn-text-red" onClick={ () => removeClass( current ) }>
-								{ __( 'Delete class', 'vulocart' ) }
-							</button>
+							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Delete class', 'vulocart' ), color: 'text-red', onClick: () => removeClass( current ) } } />
 						) }
 						{ ! showClasses && (
-							<button type="button" className="vc-link" onClick={ () => setShowClasses( true ) }>
-								{ __( 'Some products taxed differently?', 'vulocart' ) }
-							</button>
+							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Some products taxed differently?', 'vulocart' ), color: 'text-purple', onClick: () => setShowClasses( true ) } } />
 						) }
 					</div>
 				) }
@@ -262,9 +255,7 @@ function TaxRatesEditor() {
 						/>
 						<div className="vulocart-taxrates-newclass">
 							<input type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
-							<button type="button" className="admin-btn btn-purple" onClick={ addClass } disabled={ '' === newClass.trim() }>
-								{ __( 'Add class', 'vulocart' ) }
-							</button>
+							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Add class', 'vulocart' ), color: 'purple', onClick: addClass, disabled: '' === newClass.trim() } } />
 						</div>
 					</div>
 				) }

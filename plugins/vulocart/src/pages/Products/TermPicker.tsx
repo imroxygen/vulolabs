@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
+import { ButtonInput } from '@zyra/inputs';
 
 export interface TermOption {
 	value: string;
@@ -118,10 +119,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 			<div className="vulocart-term-head">
 				<h4>{ label }</h4>
 				{ ! isOpen && (
-					<button type="button" className="vulocart-term-add vc-link" onClick={ () => setIsOpen( true ) }>
-						<i className="adminfont-plus" aria-hidden="true" />
-						{ sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ) }
-					</button>
+					<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ), color: 'text-purple', className: 'vulocart-term-add', onClick: () => setIsOpen( true ) } } />
 				) }
 			</div>
 
@@ -171,9 +169,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 								}
 							} }
 						/>
-						<button type="button" className="vc-link" onClick={ close }>
-							{ __( 'Done', 'vulocart' ) }
-						</button>
+						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Done', 'vulocart' ), color: 'text-purple', onClick: close } } />
 					</div>
 
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>

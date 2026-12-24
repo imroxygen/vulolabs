@@ -2720,36 +2720,6 @@
 		}
 	}
 
-	// A quiet text button at the right of the label, not a box in the flow of the chips.
-	.vulocart-term-add,
-	.vulocart-add-link {
-		display: inline-flex !important;
-		flex-direction: row !important;
-		width: auto !important;
-		height: auto !important;
-		min-height: 0;
-		align-items: center;
-		gap: 0.25rem;
-		padding: 0.1875rem 0.625rem;
-		border: 0;
-		border-radius: 0.25rem;
-		background: transparent;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		white-space: nowrap;
-		color: var(--vc-primary);
-		cursor: pointer;
-		transition: background 0.15s;
-
-		i {
-			font-size: 0.5625rem;
-		}
-
-		&:hover {
-			background: var(--vc-primary-soft);
-		}
-	}
-
 	.vulocart-term-hint {
 		margin: 0;
 		font-size: 0.8125rem;
@@ -3265,20 +3235,6 @@
 	.vulocart-term-tree-empty {
 		font-size: 0.8125rem;
 		color: var(--vc-muted);
-	}
-
-	.vulocart-term-add {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		margin-top: 0.625rem;
-
-		input[type='text'],
-		select {
-			width: 100%;
-			max-width: 100%;
-			margin: 0;
-		}
 	}
 
 	.vulocart-term-add-actions {
@@ -4851,10 +4807,6 @@
 
 		.vulocart-price-add {
 			margin-top: 0.75rem;
-
-			.vulocart-add-link {
-				padding-left: 0;
-			}
 		}
 	}
 

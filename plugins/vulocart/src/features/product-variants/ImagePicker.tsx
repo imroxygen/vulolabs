@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
+import { ButtonInput } from '@zyra/inputs';
 
 export interface MediaItem {
 	id: number;
@@ -95,16 +96,12 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<button type="button" className="vc-btn is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
+						<button type="button" className="admin-btn btn-purple is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
 							{ __( 'Remove image', 'vulocart' ) }
 						</button>
 					) }
-					<button type="button" className="vc-btn is-small" onClick={ onClose }>
-						{ __( 'Cancel', 'vulocart' ) }
-					</button>
-					<button type="button" className="vc-btn is-primary is-small" disabled={ null === chosen } onClick={ () => onPick( chosen, !! extra && all ) }>
-						{ __( 'Use image', 'vulocart' ) }
-					</button>
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'purple', className: 'is-small', onClick: onClose } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Use image', 'vulocart' ), className: 'is-small', onClick: () => onPick( chosen, !! extra && all ), disabled: null === chosen } } />
 				</div>
 			</div>
 		</div>

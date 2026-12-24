@@ -48,7 +48,7 @@ const VuloMailPanel = () => {
 							</p>
 						</div>
 						<div className="vc-connect-action">
-							<a className="vc-btn" href={ installed ? templatesUrl : pluginUrl }>
+							<a className="admin-btn btn-purple" href={ installed ? templatesUrl : pluginUrl }>
 								{ action }
 							</a>
 						</div>
