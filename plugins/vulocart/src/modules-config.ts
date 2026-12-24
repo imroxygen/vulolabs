@@ -607,12 +607,12 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
-			id: 'email-templates',
+			id: 'email-design',
 			settingsLink: '?page=workflows&view=emails',
 			icon: 'mail',
-			name: __( 'Email Templates', 'vulocart' ),
+			name: __( 'Email Design', 'vulocart' ),
 			desc: __(
-				'Give every email to your customers your logo and colours, and change the words of each one. Without it they are plain text.',
+				'Give every email to your customers your logo and colours. Without it they are plain text.',
 				'vulocart'
 			),
 			proModule: true,
@@ -620,8 +620,8 @@ const MODULES_CATALOG: {
 			freeFeatures: [],
 			proFeatures: [
 				__( 'One design for all emails: logo, colours, footer', 'vulocart' ),
-				__( 'Your own subject and text, with a live preview', 'vulocart' ),
-				__( 'Switch single emails off', 'vulocart' ),
+				__( 'Your own sender name', 'vulocart' ),
+				__( 'A live preview, and a test email to yourself', 'vulocart' ),
 			],
 		},
 		{

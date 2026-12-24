@@ -4,7 +4,7 @@ import { renderEngineView, type EngineView } from '../../components/EngineScreen
 interface WorkflowsEngineProps {
 	/**
 	 * `list`|`edit`|`runs` (vulocart-pro's Workflow Builder module), `webhooks`|`webhook-deliveries` (its Webhooks
-	 * module), `emails` (its Email Templates module) - anything else shows `list`.
+	 * module), `emails` (its Email Design module) - anything else shows `list`.
 	 */
 	view: string | null;
 }
@@ -33,9 +33,9 @@ const webhooks: EngineView = {
 
 const emails: EngineView = {
 	title: __( 'Emails', 'vulocart' ),
-	description: __( 'Give the emails to your customers your own look and words.', 'vulocart' ),
+	description: __( 'Give the emails to your customers the look of your store.', 'vulocart' ),
 	icon: 'mail',
-	module: 'email-templates',
+	module: 'email-design',
 	pro: true,
 };
 
@@ -48,7 +48,7 @@ const views: Record< string, EngineView > = {
 	emails,
 };
 
-/** Free owns the frame; the Workflow Builder, Webhooks and Email Templates modules (vulocart-pro) register their views into `vulocart_workflows_view`. */
+/** Free owns the frame; the Workflow Builder, Webhooks and Email Design modules (vulocart-pro) register their views into `vulocart_workflows_view`. */
 export function WorkflowsEngine( { view }: WorkflowsEngineProps ) {
 	const resolvedView = view && views[ view ] ? view : 'list';
 	const id = new URLSearchParams( window.location.search ).get( 'id' );

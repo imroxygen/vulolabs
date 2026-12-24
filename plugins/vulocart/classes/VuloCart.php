@@ -223,6 +223,7 @@ final class VuloCart {
         $this->container['permalinks']   = new Storefront\Permalinks();
         $this->container['discovery']    = new Storefront\Discovery();
         $this->container['order_emails'] = new Notifications\OrderEmails();
+        $this->container['vulomail']     = new Integrations\VuloMail\Integration();
         $this->container['product_stock'] = new Application\ProductStock();
         $this->container['privacy']      = new Privacy();
         $this->container['engagement']   = new EngagementProvider();

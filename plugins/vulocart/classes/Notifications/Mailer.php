@@ -7,13 +7,14 @@
 
 namespace VuloCart\Notifications;
 
+use VuloCart\Integrations\VuloMail\Integration;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Sends every email to a customer, so they share one sender address and one place to change them: the
- * `vulocart_email` filter. Emails to the store itself go straight to `wp_mail()`.
+ * Sends VuloCart's emails. Those to a customer can be changed in two places: the merchant's words come from VuloMail
+ * when that is active (Integrations\VuloMail\Integration), and the `vulocart_email` filter can change anything.
  *
  * @class       Mailer class
  * @version     1.0.0
@@ -40,31 +41,34 @@ class Mailer {
      * @return bool Whether it was handed over. Also true when it is switched off, so nobody tries again.
      */
     public static function send( string $id, string $to, string $subject, string $text, array $args = array() ): bool {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-        $html     = (string) ( $args['html'] ?? '' );
-
-        /**
-         * `vulocart_email` - an email to a customer, before it is sent.
-         *
-         * @param array{to: string, subject: string, text: string, html: string, from_name: string, from_email: string, attachments: string[]}|null $email
-         *        The email; return null to not send it. With `html` empty it is sent as plain text.
-         * @param string               $id   Which email.
-         * @param array<string, mixed> $args What the email is about: `order`, `name`, `product`, `link`.
-         */
-        $email = apply_filters(
-            'vulocart_email',
+        $email = Integration::change(
             array(
                 'to'          => $to,
                 'subject'     => $subject,
                 'text'        => $text,
-                'html'        => '' === $html ? '' : '<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111827;max-width:480px;">' . $html . '</div>',
+                'html'        => (string) ( $args['html'] ?? '' ),
                 'from_name'   => '',
-                'from_email'  => sanitize_email( (string) $settings['notification_from_email'] ),
+                'from_email'  => self::from_email(),
                 'attachments' => (array) ( $args['attachments'] ?? array() ),
             ),
             $id,
             $args
         );
+
+        if ( null === $email ) {
+            return true;
+        }
+
+        /**
+         * `vulocart_email` - an email to a customer, before it is sent.
+         *
+         * @param array{to: string, subject: string, text: string, html: string, from_name: string, from_email: string, attachments: string[]}|null $email
+         *        The email; return null to not send it. With `html` empty it is sent as plain text. An `html` that
+         *        is not a whole page gets a simple frame.
+         * @param string               $id   Which email.
+         * @param array<string, mixed> $args What the email is about: `order`, `name`, `product`, `link`.
+         */
+        $email = apply_filters( 'vulocart_email', $email, $id, $args );
 
         return is_array( $email ) ? self::hand_over( $email ) : true;
     }
@@ -81,7 +85,39 @@ class Mailer {
     }
 
     /**
-     * Gives a finished email to `wp_mail()`.
+     * Sends an email to the store itself, always in VuloCart's own words.
+     *
+     * @param string $subject Subject.
+     * @param string $text    Plain text, paragraphs separated by an empty line.
+     * @return bool Whether it was handed over.
+     */
+    public static function to_store( string $subject, string $text ): bool {
+        return self::hand_over(
+            array(
+                'to'          => (string) get_option( 'admin_email' ),
+                'subject'     => $subject,
+                'text'        => $text,
+                'html'        => '',
+                'from_name'   => '',
+                'from_email'  => self::from_email(),
+                'attachments' => array(),
+            )
+        );
+    }
+
+    /**
+     * The sender's address from Settings → Integrations, or '' for WordPress's own.
+     *
+     * @return string
+     */
+    public static function from_email(): string {
+        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+
+        return sanitize_email( (string) $settings['notification_from_email'] );
+    }
+
+    /**
+     * Gives a finished email to VuloMail, or to `wp_mail()` without it.
      *
      * @param array<string, mixed> $email See the `vulocart_email` filter.
      * @return bool
@@ -111,7 +147,13 @@ class Mailer {
             add_action( 'phpmailer_init', $plain );
         }
 
-        $sent = (bool) wp_mail( $email['to'], $email['subject'], $is_html ? $email['html'] : $email['text'], $headers, $email['attachments'] );
+        $body = $is_html ? $email['html'] : $email['text'];
+
+        if ( $is_html && false === stripos( $body, '<html' ) ) {
+            $body = '<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111827;max-width:480px;">' . $body . '</div>';
+        }
+
+        $sent = Integration::deliver( (string) $email['to'], (string) $email['subject'], $body, $headers, $email['attachments'] );
 
         remove_filter( 'wp_mail_from_name', $from_name );
         remove_action( 'phpmailer_init', $plain );

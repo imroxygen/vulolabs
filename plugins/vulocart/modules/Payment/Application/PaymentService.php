@@ -443,8 +443,7 @@ class PaymentService {
      * @return void
      */
     private function email_store_about_payment( string $gateway_transaction_id, array $state, string $reason ): void {
-        wp_mail(
-            get_option( 'admin_email' ),
+        \VuloCart\Notifications\Mailer::to_store(
             __( 'A payment needs to be refunded by hand', 'vulocart' ),
             sprintf(
                 /* translators: 1: amount, 2: currency code, 3: payment gateway id, 4: payment reference, 5: the gateway's reason. */

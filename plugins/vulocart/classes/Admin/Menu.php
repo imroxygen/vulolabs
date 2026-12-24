@@ -396,7 +396,7 @@ class Menu {
             array( $this, 'render_workflows_admin_page' )
         );
 
-        // vulocart-pro's Email Templates module, on the same page.
+        // vulocart-pro's Email Design module, on the same page.
         add_submenu_page(
             'vulocart',
             __( 'VuloCart Emails', 'vulocart' ),
@@ -686,6 +686,7 @@ class Menu {
                 // The store's own country: address forms in the admin start from it.
                 'store_country'  => (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['store_country'],
                 'active_plugins' => get_option( 'active_plugins', array() ),
+                'vulomail'       => \VuloCart\Integrations\VuloMail\Integration::get_admin_localize_data(),
                 'shop_url'       => defined( 'VULOCART_PRO_SHOP_URL' ) ? VULOCART_PRO_SHOP_URL : '',
                 'site_url'       => esc_url_raw( site_url() ),
                 'user_display_name' => wp_get_current_user()->display_name,

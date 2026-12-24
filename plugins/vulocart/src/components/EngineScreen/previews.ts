@@ -443,17 +443,6 @@ export const PREVIEWS_BY_MODULE: Record< string, PagePreview > = {
 			{ webhook: { title: 'Warehouse', badges: [ [ active, 'active' ] ], details: [ [ 'link', 'https://wms.example.com/orders' ] ] }, events: 'Order placed', last: 'Waiting to be sent' },
 		],
 		icons: EDIT_DELETE,
-	},	'email-templates': {
-		tabs: [ [ all, 24 ], [ __( 'On', 'vulocart' ), 14 ], [ __( 'Always sent', 'vulocart' ), 10 ] ],
-		search: __( 'Search emails…', 'vulocart' ),
-		columns: { email: __( 'Email', 'vulocart' ), about: __( 'About', 'vulocart' ) },
-		rows: [
-			{ email: { title: 'Order confirmation', badges: [ [ __( 'On', 'vulocart' ), 'active' ] ], details: [ [ 'mail', 'Right after an order is placed' ] ] }, about: 'Orders' },
-			{ email: { title: 'Back in stock', badges: [ [ __( 'On', 'vulocart' ), 'active' ] ], details: [ [ 'mail', 'When a product somebody waits for is available again' ] ] }, about: 'Orders' },
-			{ email: { title: 'Booking reminder', badges: [ [ __( 'On', 'vulocart' ), 'active' ] ], details: [ [ 'mail', 'Before a booking' ] ] }, about: 'Bookings' },
-			{ email: { title: 'Gift card', badges: [ [ __( 'Always sent', 'vulocart' ), 'active' ] ], details: [ [ 'mail', 'To the person who gets a gift card' ] ] }, about: 'Gift cards' },
-		],
-		icons: [ [ 'edit', __( 'Edit', 'vulocart' ) ] ],
 	},
 };
 
