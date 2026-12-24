@@ -24,6 +24,7 @@ VuloCart is a commerce engine built around its own REST API (`vulocart/v1`): pro
 * **Coupons**: percentage or fixed codes with a minimum order, usage limit and expiry date, limited to some products or categories if you like; up to five codes per order.
 * **Move from WooCommerce**: copy categories, products with their variations, coupons, customers and past orders from WooCommerce on the same site in one click.
 * **Move from Easy Digital Downloads**: copy products with their files and price options, discount codes, customers and past orders. Past buyers get their download links in VuloCart.
+* **Move from SureCart**: copy products with their images and files, discount codes, customers and past orders from SureCart's servers to your own site.
 * **Shipping zones**: rates by country and region, by weight, with free shipping above an order total, and a flat rate everywhere else.
 * **Taxes**: rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices and ready-made sets.
 * **Orders and customers**: payment and fulfillment status, refunds, manual orders, customer records and notes.

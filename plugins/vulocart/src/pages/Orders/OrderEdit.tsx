@@ -109,7 +109,7 @@ interface OrderDetail {
 }
 
 /** The plugins orders can be copied from. */
-const MIGRATED_FROM: Record< string, string > = { woocommerce: 'WooCommerce', edd: 'Easy Digital Downloads' };
+const MIGRATED_FROM: Record< string, string > = { woocommerce: 'WooCommerce', edd: 'Easy Digital Downloads', surecart: 'SureCart' };
 
 interface TimelineEvent {
 	type: string;

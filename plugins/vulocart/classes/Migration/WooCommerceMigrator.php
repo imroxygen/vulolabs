@@ -600,8 +600,9 @@ class WooCommerceMigrator extends AbstractMigrator {
 		foreach ( array( 'weight', 'length', 'width', 'height' ) as $field ) {
 			$value = (string) $product->{'get_' . $field}( 'edit' );
 
+			// VuloCart's product editor asks for kilograms and inches.
 			if ( '' !== $value ) {
-				$meta[ $field ] = $value;
+				$meta[ $field ] = (string) round( 'weight' === $field ? wc_get_weight( $value, 'kg' ) : wc_get_dimension( $value, 'in' ), 4 );
 			}
 		}
 
@@ -878,7 +879,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 				'sale_price' => $sale,
 				'stock'      => $stock,
 				'sku'        => (string) $match->get_sku( 'edit' ),
-				'weight'     => '' === (string) $match->get_weight( 'edit' ) ? null : (float) $match->get_weight( 'edit' ),
+				'weight'     => '' === (string) $match->get_weight( 'edit' ) ? null : round( wc_get_weight( $match->get_weight( 'edit' ), 'kg' ), 4 ),
 			);
 
 			if ( $match->get_image_id( 'edit' ) ) {

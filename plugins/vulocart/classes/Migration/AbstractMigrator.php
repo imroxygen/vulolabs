@@ -130,8 +130,8 @@ abstract class AbstractMigrator implements MigratorInterface {
 		}
 
 		// A big batch writes many rows; give it the time a slow host needs.
-		if ( function_exists( 'wc_set_time_limit' ) ) {
-			wc_set_time_limit( 120 );
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 600 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- some hosts refuse it with a warning.
 		}
 
 		$page     = max( 1, $page );

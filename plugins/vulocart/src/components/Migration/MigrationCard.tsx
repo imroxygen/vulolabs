@@ -53,7 +53,7 @@ const messageOf = ( error: unknown ) =>
 	( axios.isAxiosError( error ) && ( error.response?.data as { message?: string } | undefined )?.message ) || __( 'The request failed. Check your connection and try again.', 'vulocart' );
 
 /**
- * VuloCart → Dashboard: offers to copy another store plugin's data (WooCommerce, Easy Digital Downloads) into VuloCart, then to deactivate
+ * VuloCart → Dashboard: offers to copy another store plugin's data (WooCommerce, Easy Digital Downloads, SureCart) into VuloCart, then to deactivate
  * that plugin. The same flow as VuloForm's "Bring your forms into VuloForm" banner, except that a store is migrated
  * step by step (categories, products, coupons, customers, orders) and each step in batches, so this card drives
  * `POST /migration/run` until every step is done and shows how far it got.

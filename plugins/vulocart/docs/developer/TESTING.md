@@ -27,6 +27,7 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 | `test-vulomail.php` | Emails through the VuloMail plugin (`vulomail-double.php` stands in for it): the merchant's words, tags, buttons and pictures of its editor, parts that customers need, switching off, plain text, emails to the store |
 | `test-woocommerce-migration.php` | Moving a WooCommerce store: categories with parents, products with prices, stock, slugs and text, downloads, a variable product with an *Any* variation, a coupon with its limits, a customer's address, a completed order with a refund; external products left out with a warning; running it again creates nothing twice; the REST routes. **Needs WooCommerce** (below), skipped otherwise |
 | `test-edd-migration.php` | Moving an Easy Digital Downloads store: products with files and price options, a bundle and a subscription as drafts, discount codes, a customer, orders with fees, refunds and another currency, a bundle order that delivers its files, revoked and refunded orders without links; running it again creates nothing twice; the reasons to keep EDD. **Needs EDD** (below), skipped otherwise |
+| `test-surecart-migration.php` | Moving a SureCart store: a bundle listed before its contents, files, an image, variants of physical and digital products, drafts for what cannot be sold, discount codes, orders with revoked and refunded purchases, a file that arrives in part and is fetched again, servers that do not answer. SureCart's servers are **simulated** from the plugin's own type definitions; it was never run against a real account. **Needs SureCart** (below), skipped otherwise |
 
 `tests/php/src/TestCase.php` is the base class. It resets the settings each test changes (USD, no tax, free flat shipping) and has helpers: `product()`, `cart()`, `address()`, `summary()`, `place_order()`, `coupon()`, `as_admin()` and `rest()`, which dispatches a REST request and returns `[ status, data ]`.
 
@@ -62,7 +63,9 @@ Add `--filter test_name` or a file path to run part of the suite.
 
 `test-woocommerce-migration.php` needs WooCommerce, which VuloCart does not depend on. Point `VULOCART_TESTS_WOOCOMMERCE` at a WooCommerce copy's main file anywhere on the machine that runs PHPUnit (it does not have to be in the site's plugins folder); the bootstrap loads it and runs `WC_Install::install()` in the test database. Without the variable these tests are skipped.
 
-`test-edd-migration.php` works the same way with Easy Digital Downloads 3 and `VULOCART_TESTS_EDD`. Run the two in separate runs, each with only its own variable set.
+`test-edd-migration.php` works the same way with Easy Digital Downloads 3 and `VULOCART_TESTS_EDD`. `test-surecart-migration.php` does too, with SureCart 5 and `VULOCART_TESTS_SURECART`; it needs no account and sends nothing to SureCart. Run the three in separate runs, each with only its own variable set.
+
+Tests share `wp-content/uploads` with the site they run in. A test that stores files gives itself its own uploads folder through the `upload_dir` filter, as this one does; never call `PrivateFiles::delete_all()` in a test.
 
 ```
 # Once, in the container that runs the tests:

@@ -32,6 +32,7 @@ class MigrationManager {
 	const MIGRATOR_CLASSES = array(
 		WooCommerceMigrator::class,
 		EddMigrator::class,
+		SureCartMigrator::class,
 	);
 
 	/**

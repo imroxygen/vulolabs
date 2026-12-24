@@ -75,6 +75,19 @@ if ( '' !== $vulocart_edd && file_exists( $vulocart_edd ) ) {
 	);
 }
 
+// SureCart (test-surecart-migration.php), with VULOCART_TESTS_SURECART. Its data is on SureCart's servers: the tests
+// answer the plugin's requests themselves, and nothing leaves this machine.
+$vulocart_surecart = (string) getenv( 'VULOCART_TESTS_SURECART' );
+
+if ( '' !== $vulocart_surecart && file_exists( $vulocart_surecart ) ) {
+	tests_add_filter(
+		'muplugins_loaded',
+		static function () use ( $vulocart_surecart ) {
+			require $vulocart_surecart;
+		}
+	);
+}
+
 tests_add_filter(
 	'muplugins_loaded',
 	static function () use ( $vulocart_root ) {

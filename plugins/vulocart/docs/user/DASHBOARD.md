@@ -40,7 +40,7 @@ For any dates, a breakdown by week or month, and a CSV export, use **VuloCart â†
 
 ### Moving from another plugin
 
-While WooCommerce or Easy Digital Downloads is active and holds products, coupons, customers or orders VuloCart has not copied yet, a **Bring your store into VuloCart** card offers to migrate them, then to deactivate the old plugin. With both active, it takes one after the other. See [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md) and [MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS](MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS.md).
+While WooCommerce, Easy Digital Downloads or SureCart is active and holds products, coupons, customers or orders VuloCart has not copied yet, a **Bring your store into VuloCart** card offers to migrate them, then to deactivate the old plugin. With several active, it takes one after the other. See [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md), [MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS](MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS.md) and [MIGRATE-FROM-SURECART](MIGRATE-FROM-SURECART.md).
 
 ### Store insights (Pro)
 
