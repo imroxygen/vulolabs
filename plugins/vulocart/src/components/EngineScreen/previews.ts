@@ -178,6 +178,17 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: [ [ 'check', __( 'Returned', 'vulocart' ) ] ],
 	},
+	services: {
+		tabs: [ [ all, 3 ], [ __( 'In progress', 'vulocart' ), 1 ], [ __( 'Waiting for approval', 'vulocart' ), 1 ] ],
+		search: __( 'Search services…', 'vulocart' ),
+		columns: { customer: __( 'Customer', 'vulocart' ), service: __( 'Service', 'vulocart' ), due: __( 'Due', 'vulocart' ) },
+		rows: [
+			{ customer: { title: 'Grace Hopper', badges: [ [ __( 'In progress', 'vulocart' ), 'active' ] ] }, service: 'Logo design', due: '12 May' },
+			{ customer: { title: 'Alan Turing', badges: [ [ __( 'Waiting for approval', 'vulocart' ), 'pending' ] ] }, service: 'Website copy', due: '9 May' },
+			{ customer: { title: 'Ada Lovelace', badges: [ [ __( 'Waiting for details', 'vulocart' ), 'pending' ] ] }, service: 'Logo design', due: '-' },
+		],
+		icons: [ [ 'eye', __( 'Open', 'vulocart' ) ] ],
+	},
 	'pre-orders': {
 		tabs: [ [ all, 3 ], [ __( 'Waiting for release', 'vulocart' ), 2 ], [ __( 'Released', 'vulocart' ), 1 ] ],
 		search: __( 'Search pre-orders…', 'vulocart' ),

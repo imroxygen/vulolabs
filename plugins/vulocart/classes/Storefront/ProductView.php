@@ -365,6 +365,11 @@ class ProductView {
 					continue;
 				}
 
+				// vulocart-pro's Services tells the shopper in words, above the button.
+				if ( 'service' === $product->type ) {
+					continue;
+				}
+
 				// Pre-orders tells the shopper the release date or production time itself, and the limit is the store's.
 				if ( 'physical' === $product->type ) {
 					continue;

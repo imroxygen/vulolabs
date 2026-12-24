@@ -201,8 +201,9 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'session', label: __( 'Session', 'vulocart' ), hint: __( 'Time with you: consulting, coaching, repair.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'delivery_days', label: __( 'Delivered within (days)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ] },
-			{ key: 'revisions', label: __( 'Revisions included', 'vulocart' ), kind: 'number', subtypes: [ 'project' ] },
+			{ key: 'brief_questions', label: __( 'Questions for the customer', 'vulocart' ), kind: 'lines', hint: __( 'One per line, asked after they pay. Leave blank to ask what they need in one open question.', 'vulocart' ) },
+			{ key: 'delivery_days', label: __( 'Delivered within (days)', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Counted from the day you get their answers. Leave blank for no date.', 'vulocart' ) },
+			{ key: 'revisions', label: __( 'Revisions included', 'vulocart' ), kind: 'number', subtypes: [ 'project' ], hint: __( 'Leave blank for no limit; 0 for none.', 'vulocart' ) },
 			{ key: 'duration_minutes', label: __( 'Session length (minutes)', 'vulocart' ), kind: 'number', subtypes: [ 'session' ] },
 			{
 				key: 'location_type',

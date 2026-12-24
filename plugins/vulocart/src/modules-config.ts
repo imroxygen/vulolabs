@@ -361,6 +361,23 @@ const MODULES_CATALOG: {
 		},
 
 		{
+			id: 'services',
+			settingsLink: '?page=orders&view=services',
+			icon: 'feature',
+			name: __( 'Services', 'vulocart' ),
+			desc: __( 'Unlocks Service products: customers send their details after they pay, and you deliver the work in one place.', 'vulocart' ),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Your own questions, answered after checkout', 'vulocart' ),
+				__( 'A private page per order with messages, files and deliveries', 'vulocart' ),
+				__( 'Customers approve the work or ask for changes, up to the number you include', 'vulocart' ),
+				__( 'See what is due, overdue and waiting for the customer', 'vulocart' ),
+			],
+		},
+
+		{
 			id: 'pre-orders',
 			settingsLink: '?page=orders&view=pre-orders',
 			icon: 'calendar',

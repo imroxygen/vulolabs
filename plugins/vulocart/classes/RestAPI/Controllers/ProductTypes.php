@@ -46,7 +46,7 @@ class ProductTypes extends \WP_REST_Controller {
         'digital'      => 'A downloadable file or licensed digital good - no shipping.',
         'subscription' => 'A recurring charge on a billing interval (e.g. monthly, yearly).',
         'course'       => 'Structured lessons a buyer enrolls in.',
-        'service'      => 'A time-based service booked or scheduled with the buyer.',
+        'service'      => 'Work done for the buyer, from their brief to the delivery.',
         'membership'   => 'Ongoing access to gated content or benefits.',
         'booking'      => 'A reservable time slot (e.g. an appointment or table).',
         'rental'       => 'A physical item rented for a period, then returned.',
@@ -73,8 +73,8 @@ class ProductTypes extends \WP_REST_Controller {
      * Types that cannot be sold without a vulocart-pro module: type => the module and the page that manages it.
      *
      * A product of one of these types cannot be added to a cart while its module is off (see `type_block_reason()`),
-     * so a store never sells something nothing will deliver. Some modules are not built yet (Courses, Services,
-     * ...): their types stay blocked until a module with that id exists, and have no page to link to (`page` null).
+     * so a store never sells something nothing will deliver. Some modules are not built yet (Courses):
+     * their types stay blocked until a module with that id exists, and have no page to link to (`page` null).
      *
      * @var array<string, array{module: string, label: string, page: string|null, view: string|null}>
      */
@@ -106,8 +106,8 @@ class ProductTypes extends \WP_REST_Controller {
         'service'      => array(
             'module' => 'services',
             'label'  => 'Services',
-            'page'   => null,
-            'view'   => null,
+            'page'   => 'orders',
+            'view'   => 'services',
         ),
         'membership'   => array(
             'module' => 'memberships',

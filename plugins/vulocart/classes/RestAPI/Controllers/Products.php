@@ -77,6 +77,7 @@ class Products extends \WP_REST_Controller {
             'live_sessions'    => 'int',
         ),
         'service'      => array(
+            'brief_questions'  => 'lines',
             'duration_minutes' => 'int',
             'location_type'    => 'key',
             'delivery_days'    => 'int',

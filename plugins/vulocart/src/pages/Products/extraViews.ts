@@ -91,6 +91,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'rentals',
 		pro: true,
 	},
+	services: {
+		title: __( 'Services', 'vulocart' ),
+		description: __( 'What customers ordered you to do: their details, messages, deliveries and approvals.', 'vulocart' ),
+		icon: 'feature',
+		module: 'services',
+		pro: true,
+	},
 	'pre-orders': {
 		title: __( 'Pre-orders', 'vulocart' ),
 		description: __( 'Units sold before release, and releasing them when they arrive.', 'vulocart' ),

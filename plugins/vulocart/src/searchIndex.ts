@@ -48,6 +48,7 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'subscriptions', name: __( 'Subscriptions', 'vulocart' ), desc: __( 'Recurring billing.', 'vulocart' ), link: 'admin.php?page=orders&view=subscriptions', icon: 'subscription' },
 	{ id: 'donations', name: __( 'Donations', 'vulocart' ), desc: __( 'What people gave, and their receipts.', 'vulocart' ), link: 'admin.php?page=orders&view=donations', icon: 'price' },
 	{ id: 'rentals', name: __( 'Rentals', 'vulocart' ), desc: __( 'What is out and when it is due back.', 'vulocart' ), link: 'admin.php?page=orders&view=rentals', icon: 'calendar' },
+	{ id: 'services', name: __( 'Services', 'vulocart' ), desc: __( 'Work ordered by customers, and what is due.', 'vulocart' ), link: 'admin.php?page=orders&view=services', icon: 'feature' },
 	{ id: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ), desc: __( 'Units sold before release.', 'vulocart' ), link: 'admin.php?page=orders&view=pre-orders', icon: 'calendar' },
 	{ id: 'licenses', name: __( 'Licenses', 'vulocart' ), desc: __( 'License keys and the sites that use them.', 'vulocart' ), link: 'admin.php?page=orders&view=licenses', icon: 'identity-verification' },
 	{ id: 'products', name: __( 'Products', 'vulocart' ), desc: __( 'Everything you sell.', 'vulocart' ), link: 'admin.php?page=products', icon: 'catalog' },
