@@ -87,6 +87,13 @@ class Rest extends \WP_REST_Controller {
                 'country' => sanitize_text_field( (string) $country ),
                 'state'   => $request->get_param( 'state' ) ? sanitize_text_field( (string) $request->get_param( 'state' ) ) : null,
             );
+
+            // A carrier's live rates (vulocart-pro) need these too.
+            foreach ( array( 'city', 'postcode' ) as $key ) {
+                if ( $request->get_param( $key ) && is_scalar( $request->get_param( $key ) ) ) {
+                    $context['shipping_address'][ $key ] = sanitize_text_field( (string) $request->get_param( $key ) );
+                }
+            }
         }
 
         $cart_token = $request->get_param( 'cart_token' );

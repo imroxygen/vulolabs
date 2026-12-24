@@ -97,6 +97,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'show_countdown', label: __( 'Countdown', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Shows the time left until the release date on the product page.', 'vulocart' ) },
 			{ key: 'allow_cancel', label: __( 'Customers can cancel', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Until release, from their order. What they paid is refunded.', 'vulocart' ) },
 			{ key: 'lead_time_days', label: __( 'Production time (days)', 'vulocart' ), kind: 'number', subtypes: [ 'made_to_order' ], hint: __( 'Shown to the customer as the wait before shipping.', 'vulocart' ) },
+			{ key: 'hs_code', label: __( 'Customs code (HS)', 'vulocart' ), kind: 'text', module: 'fulfillment', hint: __( 'For parcels to other countries: the number customs uses for this kind of product, such as 6912.00. Printed on the customs papers of labels you buy.', 'vulocart' ) },
+			{ key: 'made_in', label: __( 'Made in', 'vulocart' ), kind: 'text', module: 'fulfillment', hint: __( 'The two-letter code of the country, such as DE or US. Leave blank if it is your own.', 'vulocart' ) },
 			{ key: 'no_returns', label: __( 'Cannot be returned', 'vulocart' ), kind: 'checkbox', module: 'fulfillment', hint: __( 'Customers cannot ask to return it, for example because it is made for them or cannot be resold for hygiene reasons.', 'vulocart' ) },
 		],
 	},

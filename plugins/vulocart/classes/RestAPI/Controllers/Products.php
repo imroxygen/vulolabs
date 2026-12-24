@@ -51,6 +51,8 @@ class Products extends \WP_REST_Controller {
             'show_countdown'    => 'bool',
             'allow_cancel'      => 'bool',
             'lead_time_days'    => 'int',
+            'hs_code'           => 'text',
+            'made_in'           => 'text',
             'no_returns'        => 'bool',
         ),
         'digital'      => array(

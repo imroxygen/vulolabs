@@ -84,6 +84,8 @@ interface OrderDetail {
 	store_total: number;
 	subtotal: number;
 	shipping_method: string | null;
+	/** What the shopper read when they chose it. */
+	shipping_label?: string;
 	shipping_cost: number;
 	tax_amount: number;
 	payment_method: string | null;
@@ -912,7 +914,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						<div className="vc-order-fulfil">
 							<div>
 								<small>{ __( 'Shipping method', 'vulocart' ) }</small>
-								{ order.shipping_method ? <span>{ order.shipping_method }</span> : <InlineAdd label={ __( 'Add shipping method', 'vulocart' ) } placeholder={ __( 'e.g. Standard delivery', 'vulocart' ) } onSave={ ( value ) => saveDetails( { shipping_method: value } ) } /> }
+								{ order.shipping_method ? <span>{ order.shipping_label || order.shipping_method }</span> : <InlineAdd label={ __( 'Add shipping method', 'vulocart' ) } placeholder={ __( 'e.g. Standard delivery', 'vulocart' ) } onSave={ ( value ) => saveDetails( { shipping_method: value } ) } /> }
 							</div>
 							<div>
 								<small>{ __( 'Shipping cost', 'vulocart' ) }</small>
@@ -960,7 +962,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							<div className="vc-order-sum">
 								{ summaryRow( __( 'Subtotal', 'vulocart' ), formatMoney( Number( order.subtotal ), order.currency ) ) }
 								{ order.discount_total > 0 && summaryRow( order.coupons?.length || order.coupon ? sprintf( /* translators: %s: coupon codes, comma-separated. */ __( 'Discount · %s', 'vulocart' ), ( order.coupons?.length ? order.coupons : [ order.coupon! ] ).map( ( used ) => used.code ).join( ', ' ) ) : __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
-								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
+								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_label || order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
 								{ order.tax_amount > 0 && summaryRow( __( 'Tax', 'vulocart' ), formatMoney( Number( order.tax_amount ), order.currency ) ) }
 								{ ( order.charges ?? [] ).map( ( charge ) => (
 									<Fragment key={ charge.id }>{ summaryRow( charge.label, formatMoney( charge.amount, order.currency ) ) }</Fragment>

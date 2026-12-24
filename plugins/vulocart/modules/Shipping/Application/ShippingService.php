@@ -221,6 +221,17 @@ class ShippingService {
     }
 
     /**
+     * What a shopper read when they chose a method, to keep with their order: its id says nothing to people.
+     *
+     * @param string               $method_id A `get_available_methods()` id.
+     * @param array<string, mixed> $context   See context_for_cart().
+     * @return string Empty when it is not offered.
+     */
+    public function method_label( string $method_id, array $context = array() ): string {
+        return (string) ( array_column( $this->get_available_methods( $context ), 'label', 'id' )[ $method_id ] ?? '' );
+    }
+
+    /**
      * Resolves a chosen method id to its cost - 0.0 for an unrecognized
      * id. Only the Review preview can meet one: the order and the payment
      * intent check the choice with selection_problem() first.

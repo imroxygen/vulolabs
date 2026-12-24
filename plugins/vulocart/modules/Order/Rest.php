@@ -224,6 +224,8 @@ class Rest extends \WP_REST_Controller {
             'store_total'        => $order->in_store_currency( (float) $order->total ),
             'subtotal'           => $order->subtotal,
             'shipping_method'    => $order->shipping_method,
+            // Its name, to show to people.
+            'shipping_label'     => $order->shipping_label(),
             'shipping_cost'      => $order->shipping_cost,
             'tax_amount'         => $order->tax_amount,
             'payment_method'     => $order->payment_method,

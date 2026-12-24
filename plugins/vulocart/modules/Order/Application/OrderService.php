@@ -323,6 +323,7 @@ class OrderService {
 
         $shipping_service = $this->resolve_optional_service( 'shipping_service' );
         $shipping_cost    = 0.0;
+        $shipping_name    = '';
 
         if ( $shipping_service && $this->cart_service->needs_shipping( $cart ) ) {
             $shipping_context = $shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] );
@@ -333,6 +334,7 @@ class OrderService {
             }
 
             $shipping_cost = $shipping_method ? $shipping_service->calculate_cost( $shipping_method, $shipping_context ) : 0.0;
+            $shipping_name = $shipping_method ? $shipping_service->method_label( $shipping_method, $shipping_context ) : '';
         }
 
         $tax_service = $this->resolve_optional_service( 'tax_service' );
@@ -437,6 +439,10 @@ class OrderService {
         $order->exchange_rate = self::exchange_rate( $cart->currency );
 
         // The rates can change later; reports and invoices need those of the day.
+        if ( '' !== $shipping_name ) {
+            $order->meta['shipping_label'] = $shipping_name;
+        }
+
         if ( isset( $tax['country'] ) ) {
             $order->meta['tax'] = $this->tax_details( $tax, $cart->items );
         }

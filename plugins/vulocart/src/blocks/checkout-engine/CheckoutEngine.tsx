@@ -109,6 +109,9 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 	const shipTo = ( ( false !== data.shippingSameAsBilling ? data.billingAddress : data.shippingAddress || data.billingAddress ) || {} ) as Record< string, string | undefined >;
 	const shipCountry = shipTo.country || '';
 	const shipState = shipTo.state || '';
+	// The zone rates need only the country and state, a carrier's live rates also the city and postcode.
+	const shipCity = shipTo.city || '';
+	const shipPostcode = shipTo.postcode || '';
 	// Until the shopper says where it goes, the summary shows shipping as still to come and leaves it out of the total.
 	const destinationKnown = Boolean( shipCountry ) || ! steps.some( ( step ) => 'address' === step.id );
 
@@ -172,7 +175,7 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 		const timer = window.setTimeout( () => {
 			client
 				.get< ShippingMethod[] >( '/shipping/methods', {
-					params: { cart_token: cartToken, country: shipCountry || undefined, state: shipState || undefined },
+					params: { cart_token: cartToken, country: shipCountry || undefined, state: shipState || undefined, city: shipCity || undefined, postcode: shipPostcode || undefined },
 				} )
 				.then( ( response ) => response.data )
 				.catch( (): ShippingMethod[] => [] ) // The Shipping module is off: orders are priced without shipping.
@@ -189,14 +192,14 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 							: methods[ 0 ]?.id,
 					} ) );
 				} );
-		}, 250 );
+		}, 500 );
 
 		return () => {
 			stale = true;
 			window.clearTimeout( timer );
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only what changes the methods on offer.
-	}, [ shippable, shipCountry, shipState, cart?.totals.subtotal, Boolean( data.confirmation ) ] );
+	}, [ shippable, shipCountry, shipState, shipCity, shipPostcode, cart?.totals.subtotal, Boolean( data.confirmation ) ] );
 
 	const update = ( patch: CheckoutRunData ) => setData( ( prev ) => ( { ...prev, ...patch } ) );
 
