@@ -191,6 +191,19 @@ class PrivateFiles {
             return self::local_file( self::base_path(), substr( $ref, strlen( self::SCHEME ) ) );
         }
 
+        /**
+         * `vulocart_resolve_download_file` - where a reference that is neither a private file nor a URL leads (a file
+         * storage). Answer `{ type: 'url', url }` or `{ type: 'file', path, name }`.
+         *
+         * @param array<string, string>|null $target The answer so far.
+         * @param string                     $ref    The reference.
+         */
+        $target = apply_filters( 'vulocart_resolve_download_file', null, $ref );
+
+        if ( $target ) {
+            return $target;
+        }
+
         if ( ! wp_http_validate_url( $ref ) ) {
             return null;
         }

@@ -1,13 +1,28 @@
 /* global vulocartLocalizer */
 import { useRef, useState } from '@wordpress/element';
+import { applyFilters } from '@wordpress/hooks';
 import { __, sprintf } from '@wordpress/i18n';
+import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { TextInput } from '@zyra/inputs';
 import { errorMessageOf, showErrorToast, showToast } from '../../lib/rest-errors';
 
-/** Scheme of a file stored in the private downloads folder (modules/Downloads/Application/PrivateFiles.php). */
-const PRIVATE_SCHEME = 'vulocart-private://';
+/**
+ * A file stored in the private downloads folder (`vulocart-private://`, modules/Downloads/Application/PrivateFiles.php)
+ * or in a storage that a module added, not a pasted link.
+ */
+const STORED = /^vulocart-[a-z]+:\/\//;
+
+const storedName = ( value: string ) => {
+	const name = value.split( '/' ).pop() ?? '';
+
+	try {
+		return decodeURIComponent( name );
+	} catch {
+		return name;
+	}
+};
 
 /**
  * A digital product's file: upload it (kept in a folder closed to direct requests, `POST /downloads/upload`) or paste
@@ -16,8 +31,8 @@ const PRIVATE_SCHEME = 'vulocart-private://';
 export function DownloadFileField( { value, onChange }: { value: string; onChange: ( value: string ) => void } ) {
 	const input = useRef< HTMLInputElement >( null );
 	const [ uploading, setUploading ] = useState( false );
-	const isPrivate = value.startsWith( PRIVATE_SCHEME );
-	const fileName = isPrivate ? value.split( '/' ).pop() ?? '' : '';
+	const isPrivate = STORED.test( value );
+	const fileName = isPrivate ? storedName( value ) : '';
 
 	const upload = ( file: File ) => {
 		const body = new FormData();
@@ -76,6 +91,8 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 			<button type="button" className="admin-btn btn-purple" disabled={ uploading } onClick={ () => input.current?.click() }>
 				{ uploading ? __( 'Uploading…', 'vulocart' ) : isPrivate ? __( 'Replace file', 'vulocart' ) : __( 'Upload file', 'vulocart' ) }
 			</button>
+			{ /* `vulocart_download_file_sources`: more places a file can come from (Pro's file storage). */ }
+			{ applyFilters( 'vulocart_download_file_sources', null, { value, onChange } ) as ReactNode }
 		</div>
 	);
 }

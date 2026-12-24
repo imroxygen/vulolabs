@@ -1,6 +1,6 @@
 /* global vulocartLocalizer */
 import { useEffect, useRef, useState } from '@wordpress/element';
-import type { JSX } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { useLocation, Link } from 'react-router-dom';
@@ -186,6 +186,8 @@ const Settings = () => {
 					      drawn after the declarative ones. */ }
 					{ settingModal?.AfterComponent && <settingModal.AfterComponent /> }
 					{ settingModal?.PanelComponent && <settingModal.PanelComponent /> }
+					{ /* `vulocart_settings_after`: a module's own card at the end of a tab. */ }
+					{ applyFilters( 'vulocart_settings_after', null, { settingId: currentTab } ) as ReactNode }
 					</>
 				) : (
 					<>{ __( 'Loading…', 'vulocart' ) }</>

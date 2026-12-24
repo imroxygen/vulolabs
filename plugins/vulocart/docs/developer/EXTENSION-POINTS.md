@@ -91,6 +91,7 @@ Every place a buyer sees an order (the order emails, the checkout's confirmation
 | `vulocart_order_email_item_lines` | filter | `string[]`, `$order_item`, `$order`, `$context` | Plain-text lines printed under one line item in the order emails. Starts with the line's own `details` |
 | `vulocart_download_served` | action | `$grant`, `$target` | A buyer's download is starting (Free's Downloads module) |
 | `vulocart_digital_files` | filter | `$files`, `$product`, `$kind`, `$item` | The files a digital product delivers, each `{ key, name, ref }` with its own link for the buyer. The product's own file has the key `''`; other keys (40 characters at most) must never change. `$item` is the order line, or null for every file. Pro's Digital Files adds the others |
+| `vulocart_resolve_download_file` | filter | `null`, `$ref` | Where a file reference that is neither a private file nor a URL leads: `{ type: 'url', url }` or `{ type: 'file', path, name }` (Pro's file storage) |
 | `vulocart_delivered_digital_kinds` | filter | `string[]` | Which kinds of digital products Downloads delivers. Pro's Software Licensing adds `software` |
 | `vulocart_download_file_ref` | filter | `$ref`, `$grant` | The file or URL a download link gives; the one from the time of purchase by default. An empty string stops it |
 
@@ -166,6 +167,8 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_order_edit_main_sections`, `vulocart_order_edit_sections` | Cards in the main and side columns of the order screen. Receives `{ id }` |
 | `vulocart_customer_detail_sections` | Cards on the customer page. Receives `{ id, customer }` |
 | `vulocart_settings_context` | Add settings tabs (a `require.context`) |
+| `vulocart_settings_after` | A module's own card at the end of a settings tab. Receives `{ settingId }` (Pro's file storage) |
+| `vulocart_download_file_sources` | More places the file of a digital product can come from, beside Upload file. Receives `{ value, onChange }` |
 | `vulocart_settings_fields` | Add fields to a settings panel (the Payments tab applies it) |
 | `vulocart_settings_panel_licensing`, `vulocart_settings_panel_shipping-zones`, `vulocart_settings_panel_shipping-packaging` | Replace the content of those tabs with a component |
 | `vulocart_shipping_rates` | The zone rates under the flat rate on the Shipping rates tab. The Shipping module's `RatesPage` answers it while the module is on |
