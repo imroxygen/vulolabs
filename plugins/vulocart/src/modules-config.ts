@@ -420,6 +420,22 @@ const MODULES_CATALOG: {
 		},
 
 		{
+			id: 'digital-files',
+			settingsLink: '?page=products',
+			icon: 'download',
+			name: __( 'Digital Files', 'vulocart' ),
+			desc: __( 'Sell several files in one Digital product, and see every download of an order.', 'vulocart' ),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'As many files as you need, each with its own link', 'vulocart' ),
+				__( 'Give a file only to buyers of certain prices', 'vulocart' ),
+				__( 'A download log on every order: when, which file, IP address and device', 'vulocart' ),
+			],
+		},
+
+		{
 			id: 'licensing',
 			settingsLink: '?page=orders&view=licenses',
 			icon: 'identity-verification',

@@ -90,6 +90,7 @@ Every place a buyer sees an order (the order emails, the checkout's confirmation
 | `vulocart_order_sections` | filter | `$sections`, `$order`, `$context` | Add what a buyer receives: download links, gift card codes, booking details, license keys. `$context` is `confirmation` (thank-you page and order email), `tracking`, `account`, `payment_status`, `fulfillment_status` (status emails) or `downloads` (the resend email) |
 | `vulocart_order_email_item_lines` | filter | `string[]`, `$order_item`, `$order`, `$context` | Plain-text lines printed under one line item in the order emails. Starts with the line's own `details` |
 | `vulocart_download_served` | action | `$grant`, `$target` | A buyer's download is starting (Free's Downloads module) |
+| `vulocart_digital_files` | filter | `$files`, `$product`, `$kind`, `$item` | The files a digital product delivers, each `{ key, name, ref }` with its own link for the buyer. The product's own file has the key `''`; other keys (40 characters at most) must never change. `$item` is the order line, or null for every file. Pro's Digital Files adds the others |
 | `vulocart_delivered_digital_kinds` | filter | `string[]` | Which kinds of digital products Downloads delivers. Pro's Software Licensing adds `software` |
 | `vulocart_download_file_ref` | filter | `$ref`, `$grant` | The file or URL a download link gives; the one from the time of purchase by default. An empty string stops it |
 
@@ -147,7 +148,7 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_product_preview` | Parts of the editor's live preview a module supplies: `{ media?, badge?, body? }`. Receives `{ id, type, subtype, currency, images }` |
 | `vulocart_product_checklist` | Setup progress items (`{key, label, desc, done}`); a module may adjust them. Receives `{ id, type, subtype }` |
 | `vulocart_product_type_details_after` | Cards placed directly under the type's own details card (Booking Details), for settings that belong with it. Receives `{ id, type, subtype }`; `id` is null on a new product |
-| `vulocart_product_type_detail_field` | A module's own input for one field of the type's details card, or null for the plain one. Receives `{ field, type, subtype, value, onChange }` (Pro's product list of a bundle) |
+| `vulocart_product_type_detail_field` | A module's own input for one field of the type's details card, or null for the plain one. Receives `{ field, type, subtype, value, prices, onChange }` (Pro's product list of a bundle, and its files of a digital product) |
 | `vulocart_product_pending_sections` | Descriptors of "coming" sections shown as notices |
 | `vulocart_product_variants_section` | The Variants card's body (single winner). The Product Variants module's editor (`src/features/product-variants/`) answers it while the module is on |
 | `vulocart_product_pricing_section`, `vulocart_product_inventory_section` | Content inside the pricing and inventory cards |

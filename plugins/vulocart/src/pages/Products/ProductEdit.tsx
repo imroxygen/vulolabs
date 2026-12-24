@@ -1289,6 +1289,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			type: formData.type,
 			subtype: subtype.value,
 			value: String( rawValue ?? '' ),
+			prices: formData.prices,
 			onChange: ( value: string ) => updateTypeDetail( field.key, value ),
 		} ) as ReactNode;
 

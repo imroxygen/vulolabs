@@ -365,8 +365,8 @@ class ProductView {
 					continue;
 				}
 
-				// vulocart-pro's Services tells the shopper in words, above the button.
-				if ( 'service' === $product->type ) {
+				// vulocart-pro's Services and Subscriptions tell the shopper in words, above the button.
+				if ( in_array( $product->type, array( 'service', 'subscription' ), true ) ) {
 					continue;
 				}
 

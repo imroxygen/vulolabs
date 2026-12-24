@@ -117,9 +117,10 @@ class DownloadService {
      * The delivery a product line gets, or null when it is not a product Free delivers.
      *
      * @param object|null $product Domain\Product\Product.
-     * @return array{kind: string, ref: string, limit: int|null, days: int|null}|null
+     * @param object|null $item    The order line it was bought in; null for everything the product holds.
+     * @return array{kind: string, ref: string, files: array<int, array{key: string, name: string, ref: string}>, limit: int|null, days: int|null}|null
      */
-    public function delivery_for( $product ) {
+    public function delivery_for( $product, $item = null ) {
         if ( ! $product || 'digital' !== $product->type ) {
             return null;
         }
@@ -138,9 +139,29 @@ class DownloadService {
             return null;
         }
 
-        $ref = 'access' === $kind ? (string) ( $details['access_url'] ?? '' ) : (string) ( $details['download_url'] ?? '' );
+        $ref   = trim( 'access' === $kind ? (string) ( $details['access_url'] ?? '' ) : (string) ( $details['download_url'] ?? '' ) );
+        $files = '' === $ref ? array() : array(
+            array(
+                'key'  => '',
+                'name' => '',
+                'ref'  => $ref,
+            ),
+        );
 
-        if ( '' === trim( $ref ) ) {
+        /**
+         * `vulocart_digital_files` - what a digital product delivers. Each file gets its own link for the buyer, with
+         * the product's download limit and expiry.
+         *
+         * @param array<int, array{key: string, name: string, ref: string}> $files   Files. The product's own file has
+         *                                                                           the key ''; a key (40 characters at
+         *                                                                           most) stays the same for good.
+         * @param object                                                    $product Domain\Product\Product.
+         * @param string                                                    $kind    `download`, `access`, `software`...
+         * @param object|null                                               $item    The order line, or null for every file.
+         */
+        $files = array_values( (array) apply_filters( 'vulocart_digital_files', $files, $product, $kind, $item ) );
+
+        if ( ! $files ) {
             return null;
         }
 
@@ -149,17 +170,18 @@ class DownloadService {
 
         return array(
             'kind'  => $kind,
-            'ref'   => trim( $ref ),
+            'ref'   => $files[0]['ref'],
+            'files' => $files,
             'limit' => $limit > 0 ? $limit : null,
             'days'  => $days > 0 ? $days : null,
         );
     }
 
     /**
-     * Everything digital in an order: the lines that are downloads, and the downloads inside a line (a bundle's).
+     * Every file in an order: those of the lines that are downloads, and of the downloads inside a line (a bundle's).
      *
      * @param object $order Order\Domain\Order.
-     * @return array<int, array{item: object, product_id: int, title: string, delivery: array<string, mixed>}>
+     * @return array<int, array{item: object, product_id: int, title: string, file: array{key: string, name: string, ref: string}, delivery: array<string, mixed>}>
      */
     private function digital_lines( $order ): array {
         $found = array();
@@ -167,13 +189,20 @@ class DownloadService {
         foreach ( (array) $order->items as $item ) {
             foreach ( array_unique( array_column( VuloCart()->order_service->stock_lines( $item, $order ), 'product_id' ) ) as $product_id ) {
                 $product  = VuloCart()->product_service->get_product( $product_id );
-                $delivery = $this->delivery_for( $product );
+                $delivery = $this->delivery_for( $product, $item );
 
-                if ( $delivery ) {
+                if ( ! $delivery ) {
+                    continue;
+                }
+
+                $title = (string) ( (int) $item->product_id === $product_id ? $item->title : $product->title );
+
+                foreach ( $delivery['files'] as $file ) {
                     $found[] = array(
                         'item'       => $item,
                         'product_id' => $product_id,
-                        'title'      => (string) ( (int) $item->product_id === $product_id ? $item->title : $product->title ),
+                        'title'      => mb_substr( '' === $file['name'] ? $title : $title . ': ' . $file['name'], 0, 255 ),
+                        'file'       => $file,
                         'delivery'   => $delivery,
                     );
                 }
@@ -201,7 +230,7 @@ class DownloadService {
             $item     = $line['item'];
             $delivery = $line['delivery'];
 
-            if ( $this->find_by_item( (int) $item->id, $line['product_id'] ) ) {
+            if ( $this->find_by_item( (int) $item->id, $line['product_id'], $line['file']['key'] ) ) {
                 continue;
             }
 
@@ -216,7 +245,8 @@ class DownloadService {
                     'token'            => strtolower( wp_generate_password( 40, false ) ),
                     'kind'             => $delivery['kind'],
                     'title'            => $line['title'],
-                    'file_ref'         => $delivery['ref'],
+                    'file_key'         => $line['file']['key'],
+                    'file_ref'         => $line['file']['ref'],
                     'download_limit'   => $delivery['limit'],
                     'expires_at'       => $delivery['days'] ? gmdate( 'Y-m-d H:i:s', time() + $delivery['days'] * DAY_IN_SECONDS ) : null,
                     'created_at'       => current_time( 'mysql', true ),
@@ -257,16 +287,17 @@ class DownloadService {
     }
 
     /**
-     * The grant of one product of an order line.
+     * The grant of one file of an order line.
      *
-     * @param int $order_item_id Order line id.
-     * @param int $product_id    The line's product, or one inside it.
+     * @param int    $order_item_id Order line id.
+     * @param int    $product_id    The line's product, or one inside it.
+     * @param string $file_key      Which of the product's files; '' for its own.
      * @return array<string, mixed>|null
      */
-    private function find_by_item( int $order_item_id, int $product_id ) {
+    private function find_by_item( int $order_item_id, int $product_id, string $file_key ) {
         global $wpdb;
 
-        return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE order_item_id = %d AND product_id = %d", $order_item_id, $product_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE order_item_id = %d AND product_id = %d AND file_key = %s", $order_item_id, $product_id, $file_key ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     /**

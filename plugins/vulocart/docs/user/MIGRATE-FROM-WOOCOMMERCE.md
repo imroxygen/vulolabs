@@ -56,7 +56,7 @@ Each of these is listed under **Things to check** for the record it concerns.
 - **Virtual products** that are not downloadable come over as physical products, so the checkout asks for shipping; change their type in VuloCart.
 - **Descriptions** come over as plain text with their paragraphs and lines. Formatting, images, tables and embeds inside a description are dropped.
 - **Sales**: a sale that has not started yet is left out, and a sale with an end date keeps its price with no end date (VuloCart has no scheduled sales).
-- **Downloads**: VuloCart gives one file per product, so only the first file is copied.
+- **Downloads**: all files of a product are copied, but buyers get only the first one unless VuloCart Pro's **Digital Files** module is on.
 - **Variable products** with more than 3 attributes or 250 combinations, or while the Product Variants module is off, come over without their options, at the lowest variation price. Stock counted for all variations together (on the parent product) must be set per variant.
 - **Coupon rules** VuloCart does not have: excluded products or categories, maximum spend, free shipping, allowed emails, a limit per customer, a limit of items, excluding sale items. *Fixed product discount* coupons take their amount off once per order.
 - **Order numbers**: VuloCart gives each order its own number (`VC-000123`). The order screen shows the WooCommerce number next to it ("WooCommerce order #1234"), but order lists and searches use VuloCart's. Order notes, and the stock already taken by old orders, are not copied; VuloCart takes the stock from WooCommerce as it is now.

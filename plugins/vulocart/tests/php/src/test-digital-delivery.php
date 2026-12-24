@@ -189,6 +189,7 @@ class Test_Digital_Delivery extends TestCase {
 						'subtype'      => $kind,
 						'type_details' => array(
 							'download_url'   => 'https://files.test/secret-file.zip',
+							'download_files' => 'a | secret | | https://files.test/secret-more.zip',
 							'access_url'     => 'https://club.test/secret-door',
 							'download_limit' => 3,
 						),
@@ -203,5 +204,56 @@ class Test_Digital_Delivery extends TestCase {
 				$this->assertStringNotContainsString( 'secret', (string) wp_json_encode( $this->rest( 'GET', $route )[1] ), $kind . ' ' . $route );
 			}
 		}
+	}
+
+	/**
+	 * A module can add files to a product: each gets its own link and count, once. Saving keeps a link as it was typed.
+	 */
+	public function test_several_files() {
+		$this->as_admin();
+		list( , $data ) = $this->rest(
+			'POST',
+			'/products',
+			array(
+				'type'  => 'digital',
+				'title'  => 'Course pack',
+				'status' => 'published',
+				'price' => 10,
+				'meta'  => array(
+					'subtype'      => 'download',
+					'type_details' => array(
+						'download_url'   => 'https://files.test/My%20guide.pdf?sig=a%2Fb',
+						'download_files' => "a | Extra | | https://files.test/My%20extra.pdf\n\n<b>b</b> | x | | y",
+						'download_limit' => 2,
+					),
+				),
+			)
+		);
+		$details        = $data['meta']['type_details'];
+		$this->assertSame( 'https://files.test/My%20guide.pdf?sig=a%2Fb', $details['download_url'] );
+		$this->assertSame( "a | Extra | | https://files.test/My%20extra.pdf\nb | x | | y", $details['download_files'] );
+
+		$product = VuloCart()->product_service->get_product( (int) $data['id'] );
+		$add     = static function ( $files ) {
+			$files[] = array(
+				'key'  => 'a',
+				'name' => 'Extra',
+				'ref'  => 'https://files.test/extra.pdf',
+			);
+
+			return $files;
+		};
+		add_filter( 'vulocart_digital_files', $add );
+
+		$order = $this->place_order( $this->cart( array( array( $product, 1 ) ) ) );
+		VuloCart()->order_service->update_payment_status( $order->id, 'paid' );
+		VuloCart()->download_service->grant_order( VuloCart()->order_service->get_order( $order->id ) );
+		remove_filter( 'vulocart_digital_files', $add );
+
+		$grants = VuloCart()->download_service->for_order( (int) $order->id );
+		$this->assertSame( array( 'Course pack', 'Course pack: Extra' ), array_column( $grants, 'title' ) );
+		$this->assertSame( array( '', 'a' ), array_column( $grants, 'file_key' ) );
+		$this->assertSame( array( '2', '2' ), array_column( $grants, 'download_limit' ) );
+		$this->assertNotSame( $grants[0]['token'], $grants[1]['token'] );
 	}
 }

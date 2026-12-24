@@ -47,6 +47,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Rentals** | - | Rent out equipment or a room by the day: a calendar on the product page, a refundable deposit, a list of what is out, due back and late, reminders to customers |
 | **Services** | - | Sell work you do: your questions answered after checkout, messages and files on a private page, delivery, approval and rounds of changes |
 | **Courses** | - | Sell courses: lessons with text, video and files, live sessions, a limit on students, and a page where students learn and see their progress |
+| **Digital Files** | - | Several files in one Digital product, files for certain prices, a download log on every order |
 | **Software Licensing** | - | License keys for plugins and apps, a limit on sites, licenses that end or follow a subscription, updates for WordPress plugins |
 
 ### Customers

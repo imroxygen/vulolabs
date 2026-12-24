@@ -1,3 +1,4 @@
+/* global vulocartLocalizer */
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -22,6 +23,8 @@ export interface TypeDetailField {
 	hint?: string;
 	/** Show only for these subtypes; omitted = every subtype of the type. */
 	subtypes?: string[];
+	/** Show only while this module is active. What was saved is kept while it is off. */
+	module?: string;
 }
 
 export interface Subtype {
@@ -107,6 +110,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 		],
 		fields: [
 			{ key: 'download_url', label: __( 'File', 'vulocart' ), kind: 'file', subtypes: [ 'download', 'software' ], hint: __( 'Upload the file to keep it private, or paste a link. Buyers get their own link once they have paid.', 'vulocart' ) },
+			{ key: 'download_files', label: __( 'More files', 'vulocart' ), kind: 'lines', subtypes: [ 'download', 'software' ], module: 'digital-files', hint: __( 'Each file gets its own link, with the download limit and expiry below. Customers who already bought the product do not get files you add later.', 'vulocart' ) },
 			{ key: 'download_limit', label: __( 'Download limit', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank for unlimited downloads.', 'vulocart' ) },
 			{ key: 'download_expiry_days', label: __( 'Link expires after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank to never expire.', 'vulocart' ) },
 			{ key: 'activations_limit', label: __( 'Sites / devices per key', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for no limit. With several prices, each can have its own number.', 'vulocart' ) },
@@ -152,10 +156,12 @@ export const TYPE_PROFILES: TypeProfile[] = [
 				key: 'sync_renewal_day',
 				label: __( 'Align renewals to day of month', 'vulocart' ),
 				kind: 'number',
-				hint: __( 'E.g. 1 bills every renewal on the 1st, prorating the first payment. Leave blank to bill from the signup date.', 'vulocart' ),
+				hint: __( 'E.g. 1 bills monthly and yearly renewals on the 1st, and the first payment covers only the days until then. Leave blank to bill from the signup date.', 'vulocart' ),
 			},
 			{ key: 'one_time_shipping', label: __( 'Ship only with the first payment', 'vulocart' ), kind: 'checkbox', subtypes: [ 'box' ], hint: __( 'Later renewals bill the customer but nothing new is shipped - for an access add-on billed alongside a one-off physical item.', 'vulocart' ) },
 			{ key: 'allow_gifting', label: __( 'Allow gifting', 'vulocart' ), kind: 'checkbox', hint: __( 'Lets a customer buy this subscription for someone else.', 'vulocart' ) },
+			{ key: 'allow_switching', label: __( 'Let customers change plan', 'vulocart' ), kind: 'checkbox', hint: __( 'Subscribers can move to another subscription price of this product, or to the plans chosen below. A dearer plan starts at once and they pay the difference; a cheaper one starts at their next renewal.', 'vulocart' ) },
+			{ key: 'switch_products', label: __( 'Other plans they can change to', 'vulocart' ), kind: 'text', hint: __( 'Turn on changing plans on those products too, if customers may change back.', 'vulocart' ) },
 		],
 	},
 	{
@@ -391,7 +397,9 @@ export function cardsFor( type: string, subtype: string ): CardNeeds {
 export function fieldsFor( type: string, subtype: string ): TypeDetailField[] {
 	const active = subtypeFor( type, subtype ).value;
 
-	return profileFor( type ).fields.filter( ( field ) => ! field.subtypes || field.subtypes.includes( active ) );
+	return profileFor( type ).fields.filter(
+		( field ) => ( ! field.subtypes || field.subtypes.includes( active ) ) && ( ! field.module || vulocartLocalizer.active_modules.includes( field.module ) )
+	);
 }
 
 /**

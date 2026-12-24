@@ -96,6 +96,8 @@ A **Digital** product is delivered once the order is paid. The buyer gets their 
 | **Online access** | The address of the page they get access to | A link that opens that page |
 | **Software & keys** | The file, how many sites a key works on and for how long. Needs VuloCart Pro's **Software Licensing** module | A license key, and a link that sends the file |
 
+**Several files in one product** need VuloCart Pro's **Digital Files** module. Without it, a product has one file; to sell more, put them in a ZIP file.
+
 **Online access to a page of your own site.** If the address is a page or post of this site, VuloCart locks it: only buyers who came through their access link (and you, or anyone who can edit the page) see its content. Anyone else, including someone given the page's address, sees a notice instead. The page is kept out of search engines and out of page caches. Access ends when the buyer's link stops working, for example after a refund.
 
 **Online access to another site** (a course platform, a community, a video host) cannot be locked by VuloCart: the buyer is sent to that address and can see it. Protect it on that site, for example with a login.

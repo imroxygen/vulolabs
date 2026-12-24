@@ -783,7 +783,18 @@ class WooCommerceMigrator extends AbstractMigrator {
 
 		if ( count( $files ) > 1 ) {
 			/* translators: 1: product, 2: number of files. */
-			$warnings[] = sprintf( __( '%1$s has %2$d files; VuloCart gives one file per product, so only the first was migrated.', 'vulocart' ), $label, count( $files ) );
+			$warnings[] = sprintf( __( '%1$s has %2$d files. All were migrated, but buyers get only the first unless VuloCart Pro\'s Digital Files module is on.', 'vulocart' ), $label, count( $files ) );
+
+			// One per line: key | name | prices | file (vulocart-pro's modules/DigitalFiles/Files.php).
+			$details['download_files'] = implode(
+				"\n",
+				array_map(
+					static function ( $file ) {
+						return implode( ' | ', array( substr( sanitize_key( $file->get_id() ), 0, 40 ), trim( preg_replace( '/[|\s]+/', ' ', $file->get_name() ) ), '', $file->get_file() ) );
+					},
+					array_slice( $files, 1 )
+				)
+			);
 		}
 
 		if ( ! $files ) {

@@ -76,12 +76,17 @@ class Test_WooCommerce_Migration extends TestCase {
 		$download->set_name( 'Guide' );
 		$download->set_file( 'https://example.com/guide.pdf' );
 
+		$more = new \WC_Product_Download();
+		$more->set_id( 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' );
+		$more->set_name( 'Work | book' );
+		$more->set_file( 'https://example.com/work%20book.pdf' );
+
 		$guide = new \WC_Product_Simple();
 		$guide->set_name( 'Guide' );
 		$guide->set_regular_price( '5' );
 		$guide->set_virtual( true );
 		$guide->set_downloadable( true );
-		$guide->set_downloads( array( $download ) );
+		$guide->set_downloads( array( $download, $more ) );
 		$guide->set_download_limit( 3 );
 		$guide->set_status( 'publish' );
 		$guide->save();
@@ -278,6 +283,8 @@ class Test_WooCommerce_Migration extends TestCase {
 		$this->assertSame( 'download', $guide->meta['subtype'] );
 		$this->assertSame( 'https://example.com/guide.pdf', $guide->meta['type_details']['download_url'] );
 		$this->assertSame( 3, $guide->meta['type_details']['download_limit'] );
+		$this->assertSame( 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee | Work book |  | https://example.com/work%20book.pdf', $guide->meta['type_details']['download_files'] );
+		$this->assertNotEmpty( preg_grep( '/Guide.* has 2 files/', $result['warnings'] ) );
 
 		// External products have no VuloCart equivalent: left out, said so, and not offered again.
 		$this->assertSame( 0, self::target( 'products', $this->wc['external'] ) );

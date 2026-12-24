@@ -49,14 +49,15 @@ class Products extends \WP_REST_Controller {
             'lead_time_days' => 'int',
         ),
         'digital'      => array(
-            'download_url'         => 'text',
+            'download_url'         => 'link',
+            'download_files'       => 'link_lines',
             'download_limit'       => 'int',
             'download_expiry_days' => 'int',
             'activations_limit'    => 'int',
             'validity_days'        => 'int',
             'software_version'     => 'text',
             'software_changelog'   => 'lines',
-            'access_url'           => 'text',
+            'access_url'           => 'link',
         ),
         'subscription' => array(
             'billing_interval'           => 'key',
@@ -67,6 +68,8 @@ class Products extends \WP_REST_Controller {
             'sync_renewal_day'           => 'int',
             'one_time_shipping'          => 'bool',
             'allow_gifting'              => 'bool',
+            'allow_switching'            => 'bool',
+            'switch_products'            => 'text',
         ),
         'course'       => array(
             'lesson_count'     => 'int',
@@ -515,7 +518,7 @@ class Products extends \WP_REST_Controller {
             unset( $meta['pricing_suggestion'], $meta['inventory_prediction'] );
 
             if ( isset( $meta['type_details'] ) && is_array( $meta['type_details'] ) ) {
-                unset( $meta['type_details']['download_url'], $meta['type_details']['access_url'] );
+                unset( $meta['type_details']['download_url'], $meta['type_details']['download_files'], $meta['type_details']['access_url'] );
             }
         }
 
@@ -1064,6 +1067,16 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
+     * Cleans one line that holds a link. `sanitize_text_field()` would remove the `%20` of a file called "My guide.pdf".
+     *
+     * @param string $value Raw value.
+     * @return string
+     */
+    private static function sanitize_link( string $value ): string {
+        return trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', wp_strip_all_tags( wp_check_invalid_utf8( $value ) ) ) );
+    }
+
+    /**
      * Sanitizes `meta.type_details` against TYPE_DETAIL_FIELDS' whitelist
      * for this specific product type - a field the current type doesn't
      * declare (e.g. `download_url` submitted for a `service` product,
@@ -1108,6 +1121,14 @@ class Products extends \WP_REST_Controller {
 
                 case 'lines':
                     $sanitized[ $key ] = sanitize_textarea_field( (string) $value );
+                    break;
+
+                case 'link':
+                    $sanitized[ $key ] = self::sanitize_link( (string) $value );
+                    break;
+
+                case 'link_lines':
+                    $sanitized[ $key ] = implode( "\n", array_filter( array_map( array( self::class, 'sanitize_link' ), preg_split( '/\R/', (string) $value ) ), 'strlen' ) );
                     break;
 
                 default:
