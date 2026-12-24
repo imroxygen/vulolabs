@@ -187,13 +187,14 @@ class Templates {
     }
 
     /**
-     * What a template starts with: a greeting, and VuloCart's text under it. VuloMail's editor keeps only inline margins.
+     * What a template starts with: a greeting, and VuloCart's text under it. Written exactly as VuloMail's editor writes
+     * it, because that saves an email as soon as somebody clicks in it, and then it must still count as unchanged.
      *
      * @param array<string, mixed> $email The email.
      * @return string
      */
     private static function content( array $email ): string {
-        $paragraph = '<p style="margin-top:0px;margin-bottom:16px">%s</p>';
+        $paragraph = '<div style="margin-top:0px;margin-bottom:16px">%s</div>';
         $greeting  = in_array( 'name', $email['about'], true )
             /* translators: keep {customer_name} as it is. */
             ? sprintf( $paragraph, esc_html__( 'Hi {customer_name},', 'vulocart' ) )

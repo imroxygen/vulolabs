@@ -151,7 +151,7 @@ class Integration extends VuloMailIntegration {
         }
 
         // The text has paragraphs of its own, and those cannot stand inside one.
-        $content = preg_replace( '~<(p|h[1-6])\b[^>]*>\s*(\{text\})\s*</\1>~i', '$2', $content );
+        $content = preg_replace( '~<(p|h[1-6])\b[^>]*>\s*(\{text\})\s*</\1>~i', '<div>$2</div>', $content );
         $text    = Html::without_signature( Html::without_greeting( $email['text'] ) );
         $safe    = array_map( static fn( $value ) => nl2br( esc_html( $value ) ), $values );
 
