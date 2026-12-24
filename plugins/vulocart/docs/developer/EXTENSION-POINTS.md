@@ -104,6 +104,7 @@ Prices are kept once, in the product's own currency. While a shopper's request r
 | `vulocart_product_in_currency` | filter | `$meta`, `$product`, `$from`, `$to` | Convert more amounts a module keeps in a product's meta |
 | `vulocart_cart_line_in_currency` | filter | `$meta`, `$product`, `$price`, `$from`, `$to` | A cart line changes currency: convert the amounts in its meta, and the texts that show them with `CartItem::with_detail()`. The line is priced again afterwards |
 | `vulocart_paypal_currencies` | filter | `string[]` | The currencies PayPal is offered for |
+| `vulocart_paypal_config` | filter | `array $config` | What the checkout's PayPal button is loaded with: `client_id`, `currency`, `intent`, and optionally `user_id_token` |
 
 ## Emails to customers
 

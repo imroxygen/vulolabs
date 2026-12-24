@@ -446,7 +446,7 @@ class Util {
     /**
      * Lowest and highest price customers pay across the product's variants that are on.
      *
-     * @param int $product_id Product id.
+     * @param int                                   $product_id Product id.
      * @param \VuloCart\Domain\Product\Product|null $product    The product in a shopper's currency; null for the stored prices.
      * @return array{min: float, max: float}|null
      */
