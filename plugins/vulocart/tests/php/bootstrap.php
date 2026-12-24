@@ -67,6 +67,8 @@ if ( '' !== $vulocart_edd && file_exists( $vulocart_edd ) ) {
 	tests_add_filter(
 		'init',
 		static function () {
+			// EDD makes its tables on `admin_init`, which tests never reach.
+			edd_install_component_database_tables();
 			edd_run_install();
 		},
 		20

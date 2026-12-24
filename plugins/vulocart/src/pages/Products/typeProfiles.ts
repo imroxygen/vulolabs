@@ -313,8 +313,21 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'mix_and_match', label: __( 'Mix & match', 'vulocart' ), hint: __( 'Customer picks some from a list.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'bundle_items', label: __( 'Bundle items', 'vulocart' ), kind: 'text', hint: __( 'Physical and digital products. The price above is for the whole bundle.', 'vulocart' ) },
+			{ key: 'bundle_items', label: __( 'Bundle items', 'vulocart' ), kind: 'text', hint: __( 'Physical and digital products.', 'vulocart' ) },
 			{ key: 'pick_count', label: __( 'Items the customer picks', 'vulocart' ), kind: 'number', hint: __( 'How many items make one bundle, for example 6.', 'vulocart' ), subtypes: [ 'mix_and_match' ] },
+			{
+				key: 'bundle_pricing',
+				label: __( 'What the bundle costs', 'vulocart' ),
+				kind: 'select',
+				options: [
+					{ label: __( 'The price above', 'vulocart' ), value: 'fixed' },
+					{ label: __( 'What the products in it cost', 'vulocart' ), value: 'items' },
+				],
+				hint: __( 'With the second, the price follows your products and what the customer chooses, and the amount above is not used.', 'vulocart' ),
+			},
+			{ key: 'bundle_discount', label: __( 'Discount (%)', 'vulocart' ), kind: 'number', hint: __( 'Taken off what the products cost on their own. With a price of its own, only off optional products. Leave blank for none.', 'vulocart' ) },
+			{ key: 'ship_separately', label: __( 'Ship the products separately', 'vulocart' ), kind: 'checkbox', hint: __( 'Shipping counts each product’s own weight, even if the bundle has one, and the packing slip lists them one by one.', 'vulocart' ) },
+			{ key: 'tax_per_item', label: __( 'Tax each product on its own', 'vulocart' ), kind: 'checkbox', hint: __( 'For products with different tax rates: the price is shared by what they cost on their own, and each share is taxed with that product’s tax settings.', 'vulocart' ) },
 		],
 	},
 	{

@@ -170,8 +170,11 @@ export function MigrationCard() {
 							<h2 id="vcm-title">{ __( 'Migration complete', 'vulocart' ) }</h2>
 							<p className="vcm-text">
 								{ sprintf(
-									/* translators: %s: plugin name, e.g. WooCommerce. */
-									__( 'Your %s store is in VuloCart too. Check a few products and orders, then you can deactivate it.', 'vulocart' ),
+									source.keep.length > 0
+										? /* translators: %s: plugin name, e.g. WooCommerce. */
+										  __( 'Your %s store is in VuloCart too. Check a few products and orders.', 'vulocart' )
+										: /* translators: %s: plugin name, e.g. WooCommerce. */
+										  __( 'Your %s store is in VuloCart too. Check a few products and orders, then you can deactivate it.', 'vulocart' ),
 									source.label
 								) }
 							</p>

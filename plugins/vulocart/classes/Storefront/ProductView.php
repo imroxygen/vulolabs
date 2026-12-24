@@ -306,13 +306,15 @@ class ProductView {
 				'regular' => $current < $regular ? self::money( $regular, $currency ) : '',
 				'billing' => self::billing_text( $price ),
 				'default' => ! empty( $price['is_default'] ),
+				// `amount` as a number, for a module that takes something off it.
+				'value'   => $current,
 			);
 
 			/**
 			 * `vulocart_product_price_row` - one of the prices a shopper chooses from on the product page, e.g. to
 			 * show what a member pays.
 			 *
-			 * @param array<string, mixed> $row     `id`, `label`, `amount`, `regular` (crossed out, or ''), `billing`, `default`.
+			 * @param array<string, mixed> $row     `id`, `label`, `amount`, `regular` (crossed out, or ''), `billing`, `default`, `value` (`amount` as a number).
 			 * @param array<string, mixed> $price   The stored price.
 			 * @param Product              $product The product.
 			 */

@@ -30,6 +30,7 @@ Looking for code-level detail? See [../developer](../developer/README.md). Using
 | Feedback | [REVIEWS](REVIEWS.md) | Approve or reject product reviews |
 | Checkout | [SELL-ANYWHERE](SELL-ANYWHERE.md) | Put a Buy button, cart and checkout on any website with JavaScript |
 | Setup | [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md) | Copy a WooCommerce store's products, coupons, customers and orders into VuloCart |
+| Setup | [MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS](MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS.md) | Copy an Easy Digital Downloads store's products, files, discount codes, customers and orders into VuloCart |
 | Setup | [SETTINGS](SETTINGS.md) | Find any setting |
 | Setup | [MODULES](MODULES.md) | Switch features on and off |
 | AI | [AI](AI.md) | Connect VuloCloud and see your AI usage |

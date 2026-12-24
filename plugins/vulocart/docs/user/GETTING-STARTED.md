@@ -2,7 +2,7 @@
 
 ## What VuloCart does
 
-VuloCart turns your WordPress site into an online store. You add products, shoppers add them to a cart, check out and pay, and you manage the orders, customers and stock from the WordPress admin. VuloCart keeps its own data, so it does not need WooCommerce. Moving from WooCommerce? VuloCart copies your store over from the Dashboard: see [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md).
+VuloCart turns your WordPress site into an online store. You add products, shoppers add them to a cart, check out and pay, and you manage the orders, customers and stock from the WordPress admin. VuloCart keeps its own data, so it does not need WooCommerce. Moving from WooCommerce or Easy Digital Downloads? VuloCart copies your store over from the Dashboard: see [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md) or [MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS](MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS.md).
 
 ## Why use it
 

@@ -98,7 +98,7 @@ interface OrderDetail {
 	charges?: { id: string; label: string; amount: number }[];
 	/** The coupon codes the order used, and what each took off. `coupon` is the first. */
 	coupons?: { code: string; discount: number }[];
-	/** Set on an order copied from WooCommerce (classes/Migration/WooCommerceMigrator.php). */
+	/** Set on an order copied from another plugin (classes/Migration/). */
 	migrated_from?: { source: string; order_number: string } | null;
 	coupon: { code: string; discount: number } | null;
 	tags: string[];
@@ -107,6 +107,9 @@ interface OrderDetail {
 	customer: { id: number; is_registered: boolean; total_orders: number; total_spent: number; last_order_at: string | null; since: string } | null;
 	created_at: string;
 }
+
+/** The plugins orders can be copied from. */
+const MIGRATED_FROM: Record< string, string > = { woocommerce: 'WooCommerce', edd: 'Easy Digital Downloads' };
 
 interface TimelineEvent {
 	type: string;

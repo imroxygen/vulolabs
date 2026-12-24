@@ -93,7 +93,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - Where the tax address comes from is `tax_based_on`: the shipping address, billing address or the store address (`store_country`, `store_state` in Settings → General).
 - If no rates exist yet, one flat rate (`default_tax_rate_percent`) applies to everything, so upgrading changes nothing until rates are entered.
 - `Presets` offers ready-made rate sets (EU VAT, UK VAT, India GST and more) that an admin can apply.
-- Filters: `vulocart_tax_calculation` (a provider such as vulocart-pro's Stripe Tax can return the whole result) and `vulocart_tax_exempt` (a module such as Tax IDs can zero the tax for a buyer).
+- Filters: `vulocart_tax_calculation` (a provider such as vulocart-pro's Stripe Tax can return the whole result) and `vulocart_tax_exempt` (a module such as Tax IDs can zero the tax for a buyer). `vulocart_tax_item_split` lets a line be taxed as several products (Pro's bundles).
 - No checkout step: tax has nothing for the shopper to enter. The result shows in the Review step.
 - Routes: `/taxes/rate` (public), `/taxes/classes`, `/taxes/rates`, `/taxes/presets` (admin).
 

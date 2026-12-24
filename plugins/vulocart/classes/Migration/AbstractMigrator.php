@@ -42,6 +42,24 @@ abstract class AbstractMigrator implements MigratorInterface {
 	const BATCH_SIZE = 25;
 
 	/**
+	 * Whether a migrator is calling one of VuloCart's routes right now.
+	 *
+	 * @var bool
+	 */
+	private static bool $writing = false;
+
+	/**
+	 * Whether a migrator is calling one of VuloCart's routes right now. The products route then accepts a type that
+	 * needs VuloCart Pro as a draft: it cannot be sold without Pro (`ProductTypes::is_type_sellable()`), and is there
+	 * when Pro is.
+	 *
+	 * @return bool
+	 */
+	public static function is_writing(): bool {
+		return self::$writing;
+	}
+
+	/**
 	 * VuloCart slug of each migrated term, by VuloCart term id, for this request.
 	 *
 	 * @var array<int, string>
@@ -354,7 +372,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 			null,
 			array(),
 			array(
-				'migrated_from'            => $source,
+				'migrated_from'           => $source,
 				$source . '_order_id'     => $data['source_id'],
 				$source . '_order_number' => (string) $data['number'],
 			) + $data['meta'],
@@ -407,7 +425,8 @@ abstract class AbstractMigrator implements MigratorInterface {
 			VuloCart()->customer_service->record_order( $order );
 		}
 
-		if ( $paid && ! $data['no_downloads'] && VuloCart()->modules->is_active( 'downloads' ) ) {
+		// Not for a refunded order: a refund takes the links away.
+		if ( 'paid' === $data['payment_status'] && ! $data['no_downloads'] && VuloCart()->modules->is_active( 'downloads' ) ) {
 			VuloCart()->download_service->grant_order( $order );
 			VuloCart()->download_service->revoke_lines( $refunded );
 		}
@@ -443,7 +462,13 @@ abstract class AbstractMigrator implements MigratorInterface {
 			$request->set_body_params( $body );
 		}
 
-		$response = rest_do_request( $request );
+		self::$writing = true;
+
+		try {
+			$response = rest_do_request( $request );
+		} finally {
+			self::$writing = false;
+		}
 
 		if ( $response->is_error() ) {
 			throw new \RuntimeException( esc_html( wp_specialchars_decode( $response->as_error()->get_error_message(), ENT_QUOTES ) ) );

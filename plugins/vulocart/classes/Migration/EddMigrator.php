@@ -58,12 +58,12 @@ class EddMigrator extends AbstractMigrator {
 	 * EDD gateway id => VuloCart gateway id. Anything else keeps EDD's id.
 	 */
 	const PAYMENT_METHODS = array(
-		'stripe'          => 'stripe',
-		'paypal'          => 'paypal',
-		'paypal_commerce' => 'paypal',
-		'paypalexpress'   => 'paypal',
-		'paypalpro'       => 'paypal',
-		'manual'          => 'manual',
+		'stripe'           => 'stripe',
+		'paypal'           => 'paypal',
+		'paypal_commerce'  => 'paypal',
+		'paypalexpress'    => 'paypal',
+		'paypalpro'        => 'paypal',
+		'manual'           => 'manual',
 		'manual_purchases' => 'manual',
 	);
 
@@ -1034,6 +1034,31 @@ class EddMigrator extends AbstractMigrator {
 	*/
 
 	/**
+	 * What the buyer of a bundle got: products whose files go with the order line, whether or not VuloCart can sell
+	 * bundles.
+	 *
+	 * @param int      $source_id EDD product id.
+	 * @param int|null $price_id  Price option bought; an EDD bundle can hold different products for each.
+	 * @return int[] VuloCart product ids; empty when it was not a bundle.
+	 */
+	private function bought_in_bundle( int $source_id, ?int $price_id ): array {
+		$download = $source_id ? edd_get_download( $source_id ) : null;
+
+		if ( ! $download || ! $download->is_bundled_download() ) {
+			return array();
+		}
+
+		$ids = array();
+
+		foreach ( $download->get_variable_priced_bundled_downloads( $price_id ) as $entry ) {
+			// "12", or "12_1" for price option 1 of product 12.
+			$ids[] = (int) self::map_get( $this->get_id(), 'products', (int) $entry );
+		}
+
+		return array_values( array_unique( array_filter( $ids ) ) );
+	}
+
+	/**
 	 * Copies one order with its lines, fees, discounts and refunds, keeping its date and amounts as EDD charged them.
 	 *
 	 * @param int      $source_id EDD order id.
@@ -1063,20 +1088,25 @@ class EddMigrator extends AbstractMigrator {
 		$subtotal = 0.0;
 
 		foreach ( $source->get_items() as $line ) {
-			$quantity  = max( 1, (int) $line->quantity );
-			$amount    = (float) $line->subtotal;
-			$subtotal += $amount;
-			$items[]   = array(
+			$quantity   = max( 1, (int) $line->quantity );
+			$amount     = (float) $line->subtotal;
+			$has_option = null !== $line->price_id && '' !== $line->price_id;
+			$inside     = $this->bought_in_bundle( (int) $line->product_id, $has_option ? (int) $line->price_id : null );
+			$subtotal  += $amount;
+			$items[]    = array(
 				'product_id' => (int) self::map_get( $this->get_id(), 'products', (int) $line->product_id ),
 				'title'      => wp_specialchars_decode( wp_strip_all_tags( (string) $line->product_name ), ENT_QUOTES ),
 				'quantity'   => $quantity,
 				'unit_price' => $amount / $quantity,
 				'refunded'   => 'refunded' === $line->status,
-				'meta'       => array( 'edd_item_id' => (int) $line->id ) + ( null === $line->price_id || '' === $line->price_id ? array() : array( 'price_id' => self::price_id( $line->price_id ) ) ),
+				'meta'       => array( 'edd_item_id' => (int) $line->id ) + ( $has_option ? array( 'price_id' => self::price_id( $line->price_id ) ) : array() ) + ( $inside ? array( 'delivers' => $inside ) : array() ),
 			);
 		}
 
-		foreach ( array( 'fee' => $source->get_fees(), 'credit' => $source->get_credits() ) as $type => $adjustments ) {
+		foreach ( array(
+			'fee'    => $source->get_fees(),
+			'credit' => $source->get_credits(),
+		) as $type => $adjustments ) {
 			foreach ( $adjustments as $adjustment ) {
 				$amount    = 'credit' === $type ? -abs( (float) $adjustment->subtotal ) : (float) $adjustment->subtotal;
 				$subtotal += $amount;
@@ -1102,7 +1132,7 @@ class EddMigrator extends AbstractMigrator {
 		$refunded = array_sum( array_map( static fn( $refund ) => abs( (float) $refund->total ), (array) edd_get_order_refunds( $source_id ) ) );
 		$customer = $source->customer_id ? edd_get_customer( (int) $source->customer_id ) : null;
 		$address  = $source->get_address();
-		$name     = $address && '' !== trim( (string) $address->name ) ? trim( (string) $address->name ) : trim( (string) ( $customer->name ?? '' ) );
+		$name     = '' !== trim( (string) ( $address->name ?? '' ) ) ? trim( (string) $address->name ) : trim( (string) ( $customer->name ?? '' ) );
 		$gateway  = (string) $source->gateway;
 
 		return (int) $this->write_order(

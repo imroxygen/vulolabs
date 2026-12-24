@@ -398,6 +398,9 @@ const MODULES_CATALOG: {
 			freeFeatures: [],
 			proFeatures: [
 				__( 'Fixed sets, and mix & match boxes with a set number of items', 'vulocart' ),
+				__( 'Your own price, or a percentage off what the products cost', 'vulocart' ),
+				__( 'Optional products customers can add', 'vulocart' ),
+				__( 'Bundles that repeat every month, and tax per product', 'vulocart' ),
 				__( 'Sold out as soon as a product inside runs out', 'vulocart' ),
 				__( 'Customers choose size or colour of the products inside', 'vulocart' ),
 				__( 'Downloads inside a bundle are delivered too', 'vulocart' ),
