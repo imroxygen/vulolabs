@@ -96,7 +96,7 @@ function Figure( { label, value, before, effect, whole = false, currency }: { la
 		<div className="vcr-kpi">
 			<span className="vcr-kpi-label">{ label }</span>
 			<strong className="vcr-kpi-value vcr-num">{ value }</strong>
-			<span className="vcr-kpi-note">{ before }</span>
+			{ before && <span className="vcr-kpi-note">{ before }</span> }
 			{ undefined !== effect && Math.abs( effect ) >= 0.5 && (
 				<span className={ `vcr-kpi-effect ${ more ? 'is-up' : 'is-down' }` }>
 					{ whole
@@ -115,7 +115,7 @@ function Overview( { report, onInterval }: { report: Report; onInterval: ( inter
 	const compared = before.orders > 0;
 	const effects = effectsOf( report );
 	const verdict = verdictOf( report );
-	const was = ( value: string ) => ( compared ? sprintf( /* translators: %s: the figure in the period before. */ __( 'was %s', 'vulocart' ), value ) : __( 'Nothing before', 'vulocart' ) );
+	const was = ( value: string ) => ( compared ? sprintf( /* translators: %s: the figure in the period before. */ __( 'was %s', 'vulocart' ), value ) : null );
 
 	return (
 		<CardComponent className="vcr-flush">
@@ -553,6 +553,8 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 	};
 
 	const sold = !! report && report.totals.orders > 0;
+	// Orders made by hand have no payment method; a table of only those says nothing.
+	const paid = !! report && report.payment_methods.some( ( { method } ) => method );
 
 	return (
 		<ContainerComponent general>
@@ -618,10 +620,12 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 									<NetSales report={ report } />
 								</div>
 							</div>
-							<div className={ `vcr-grid${ report.coupons.length ? '' : ' is-single' }` }>
-								{ report.coupons.length > 0 && <Coupons report={ report } /> }
-								<Payments report={ report } />
-							</div>
+							{ ( report.coupons.length > 0 || paid ) && (
+								<div className={ `vcr-grid${ report.coupons.length && paid ? '' : ' is-single' }` }>
+									{ report.coupons.length > 0 && <Coupons report={ report } /> }
+									{ paid && <Payments report={ report } /> }
+								</div>
+							) }
 							<AllFigures report={ report } />
 						</>
 					) }

@@ -81,7 +81,9 @@ export const money = ( amount: number, currency: string, style: 'full' | 'whole'
 	}
 };
 
-export const shortDate = ( date: string ) => parse( date ).toLocaleDateString( undefined, { month: 'short', day: 'numeric' } );
+/** `Dec 24`, with the year when it is not this one. */
+export const shortDate = ( date: string ) =>
+	parse( date ).toLocaleDateString( undefined, { month: 'short', day: 'numeric', ...( parse( date ).getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' } ) } );
 
 /** The label of a series point: the day, the week it starts, or the month. */
 export const periodLabel = ( date: string, interval: Interval ) => {

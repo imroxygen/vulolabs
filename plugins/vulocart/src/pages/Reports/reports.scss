@@ -135,6 +135,10 @@
 		color: #4b4a57;
 	}
 
+	+ .vcr-kpis {
+		border-top: 1px solid var(--vcr-hair);
+	}
+
 	&.is-empty {
 		padding: 2rem 1.25rem;
 
@@ -222,7 +226,6 @@
 .vcr-kpis {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	border-top: 1px solid var(--vcr-hair);
 	border-bottom: 1px solid var(--vcr-hair);
 
 	@media (max-width: 900px) {
@@ -362,7 +365,7 @@
 	span {
 		position: relative;
 		width: 56%;
-		max-width: 0.875rem;
+		max-width: 1.25rem;
 		min-height: 2px;
 		border-radius: 4px 4px 0 0;
 		background: var(--vcr-accent);
@@ -374,7 +377,7 @@
 		bottom: 0;
 		left: 50%;
 		width: calc(100% - 4px);
-		max-width: 1.5rem;
+		max-width: 2rem;
 		min-height: 2px;
 		border-radius: 4px 4px 0 0;
 		background: var(--vcr-before);
