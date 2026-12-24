@@ -174,8 +174,8 @@ class Menu {
 
         add_submenu_page(
             'orders',
-            __( 'All Orders', 'vulocart' ),
-            __( 'All Orders', 'vulocart' ),
+            __( 'All orders', 'vulocart' ),
+            __( 'All orders', 'vulocart' ),
             'manage_options',
             'orders',
             array( $this, 'render_orders_admin_page' )
@@ -183,8 +183,8 @@ class Menu {
 
         add_submenu_page(
             'orders',
-            __( 'Add New', 'vulocart' ),
-            __( 'Add New', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
             'manage_options',
             'orders&action=add',
             array( $this, 'render_orders_admin_page' )
@@ -214,8 +214,8 @@ class Menu {
 
         add_submenu_page(
             'products',
-            __( 'All Products', 'vulocart' ),
-            __( 'All Products', 'vulocart' ),
+            __( 'All products', 'vulocart' ),
+            __( 'All products', 'vulocart' ),
             'manage_options',
             'products',
             array( $this, 'render_products_admin_page' )
@@ -223,8 +223,8 @@ class Menu {
 
         add_submenu_page(
             'products',
-            __( 'Add New', 'vulocart' ),
-            __( 'Add New', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
             'manage_options',
             'products&action=add',
             array( $this, 'render_products_admin_page' )
@@ -236,7 +236,7 @@ class Menu {
             'brands'         => __( 'Brands', 'vulocart' ),
             'tags'           => __( 'Tags', 'vulocart' ),
             'attributes'     => __( 'Attributes', 'vulocart' ),
-            'product-types' => __( 'Product Types', 'vulocart' ),
+            'product-types' => __( 'Product types', 'vulocart' ),
         );
 
         foreach ( $sub_views as $slug => $label ) {
@@ -274,8 +274,8 @@ class Menu {
 
         add_submenu_page(
             'customers',
-            __( 'All Customers', 'vulocart' ),
-            __( 'All Customers', 'vulocart' ),
+            __( 'All customers', 'vulocart' ),
+            __( 'All customers', 'vulocart' ),
             'manage_options',
             'customers',
             array( $this, 'render_customers_admin_page' )
@@ -283,8 +283,8 @@ class Menu {
 
         add_submenu_page(
             'customers',
-            __( 'Add New Customer', 'vulocart' ),
-            __( 'Add New', 'vulocart' ),
+            __( 'Add new customer', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
             'manage_options',
             'customers&action=add',
             array( $this, 'render_customers_admin_page' )
@@ -431,11 +431,11 @@ class Menu {
 
         $items = array(
             'marketing'                          => __( 'Coupons', 'vulocart' ),
-            'marketing&view=pricing-rules'       => __( 'Pricing Rules', 'vulocart' ),
-            'marketing&view=order-bumps'         => __( 'Order Bumps', 'vulocart' ),
-            'marketing&view=gift-cards'          => __( 'Gift Cards', 'vulocart' ),
-            'marketing&view=abandoned-checkouts' => __( 'Cart Abandoned', 'vulocart' ),
-            'marketing&view=checkout-links'      => __( 'Payment Links', 'vulocart' ),
+            'marketing&view=pricing-rules'       => __( 'Pricing rules', 'vulocart' ),
+            'marketing&view=order-bumps'         => __( 'Order bumps', 'vulocart' ),
+            'marketing&view=gift-cards'          => __( 'Gift cards', 'vulocart' ),
+            'marketing&view=abandoned-checkouts' => __( 'Cart abandoned', 'vulocart' ),
+            'marketing&view=checkout-links'      => __( 'Payment links', 'vulocart' ),
             'marketing&view=affiliates'          => __( 'Affiliates', 'vulocart' ),
         );
 

@@ -20,7 +20,7 @@ const views: Record< string, EngineView > = {
 		module: moduleId,
 	},
 	stock: {
-		title: __( 'Stock Levels', 'vulocart' ),
+		title: __( 'Stock levels', 'vulocart' ),
 		description: __( 'Stock for every physical, rental, bundle and gift card product.', 'vulocart' ),
 		icon: 'store-inventory',
 		module: moduleId,
@@ -41,7 +41,7 @@ const views: Record< string, EngineView > = {
 	},
 	...inventoryExtraViews,
 	'purchase-orders': {
-		title: __( 'Purchase Orders', 'vulocart' ),
+		title: __( 'Purchase orders', 'vulocart' ),
 		description: __( 'Order stock from suppliers and receive it into a warehouse.', 'vulocart' ),
 		icon: 'cart',
 		module: moduleId,
@@ -62,7 +62,7 @@ const views: Record< string, EngineView > = {
 		pro: true,
 	},
 	history: {
-		title: __( 'Inventory History', 'vulocart' ),
+		title: __( 'Inventory history', 'vulocart' ),
 		description: __( 'Every stock-affecting event across every product and warehouse, most recent first.', 'vulocart' ),
 		icon: 'store-inventory',
 		module: moduleId,

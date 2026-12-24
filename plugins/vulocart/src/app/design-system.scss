@@ -970,7 +970,8 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table:has(.vc-record) {
 	.admin-table-header .header-row .header-col:first-child:not(.select):not(.id):not(.drag):not(.expand),
 	.admin-table-header .header-row .header-col.select + .header-col:not(.select):not(.id):not(.drag):not(.expand),
-	.admin-table-body .admin-row .admin-column:has(> .vc-record):not(.select):not(.id):not(.drag):not(.expand) {
+	.admin-table-body .admin-row .admin-column:first-child:not(.select):not(.id):not(.drag):not(.expand),
+	.admin-table-body .admin-row .admin-column.select + .admin-column:not(.select):not(.id):not(.drag):not(.expand) {
 		flex: 1.75 1 0;
 	}
 }
@@ -1029,6 +1030,17 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	.vc-status.is-off,
 	.admin-badge.badge-inactive:not(.popup-icon) {
 		color: #75747f;
+	}
+
+	// zyra makes the badge of its InformationItemComponent a block, which would drop the dot.
+	.info-item .admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive):not(.popup-icon) {
+		display: inline-flex !important;
+	}
+
+	// The name of a row: ink, and purple only under the pointer.
+	:is(a, button).vc-record-title:not(:hover, :focus-visible),
+	.vc-record-title a:not(:hover, :focus-visible) {
+		color: #16151d;
 	}
 
 	// A plain tag (a type, a count): quiet grey.

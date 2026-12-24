@@ -415,7 +415,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 							title={ who }
 							href={ `admin.php?page=customers&action=view&id=${ row.id }` }
 							badges={
-								<span className={ `admin-badge ${ row.wp_user_id ? 'badge-active' : 'badge-pending' }` }>
+								<span className={ `admin-badge ${ row.wp_user_id ? 'badge-active' : 'badge-inactive' }` }>
 									{ row.wp_user_id ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) }
 								</span>
 							}
@@ -512,7 +512,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 										onClick: () => downloadAllCSV( lastQuery.current ),
 									},
 									{
-										text: __( 'Add Customer', 'vulocart' ),
+										text: __( 'Add customer', 'vulocart' ),
 										icon: 'plus',
 										onClick: () => setIsAdding( true ),
 									},

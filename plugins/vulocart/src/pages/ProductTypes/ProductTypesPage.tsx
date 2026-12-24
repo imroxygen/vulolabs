@@ -87,7 +87,7 @@ export function ProductTypesPage() {
 			<ColumnComponent>
 				<NavigatorHeaderComponent
 					headerIcon="variable"
-					headerTitle={ __( 'Product Types', 'vulocart' ) }
+					headerTitle={ __( 'Product types', 'vulocart' ) }
 					headerDescription={ __( 'The kinds of product you sell. A type that is off is not offered for new products.', 'vulocart' ) }
 				/>
 

@@ -803,7 +803,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 					<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
 						<a href="admin.php?page=orders">{ __( 'Orders', 'vulocart' ) }</a>
 						<i className="adminfont-pagination-next-arrow" aria-hidden="true" />
-						<span aria-current="page">{ __( 'Edit Order', 'vulocart' ) }</span>
+						<span aria-current="page">{ __( 'Edit order', 'vulocart' ) }</span>
 					</nav>
 					<h1 className="vulocart-edit-page-title">
 						{ __( 'Order', 'vulocart' ) } #{ order.order_number }

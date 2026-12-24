@@ -225,7 +225,7 @@ export function OrderAdd() {
 					<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
 						<a href="admin.php?page=orders">{ __( 'Orders', 'vulocart' ) }</a>
 						<i className="adminfont-pagination-next-arrow" aria-hidden="true" />
-						<span aria-current="page">{ __( 'Add Order', 'vulocart' ) }</span>
+						<span aria-current="page">{ __( 'Add order', 'vulocart' ) }</span>
 					</nav>
 					<h1 className="vulocart-edit-page-title">{ __( 'New order', 'vulocart' ) }</h1>
 				</div>

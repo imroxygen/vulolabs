@@ -1379,7 +1379,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 				<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
 					<a href="admin.php?page=products">{ __( 'Products', 'vulocart' ) }</a>
 					<i className="adminfont-pagination-next-arrow" aria-hidden="true" />
-					<span aria-current="page">{ __( 'Edit Product', 'vulocart' ) }</span>
+					<span aria-current="page">{ __( 'Edit product', 'vulocart' ) }</span>
 				</nav>
 				<p>{ __( 'No product exists with this id.', 'vulocart' ) }</p>
 			</div>
@@ -1393,7 +1393,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
 						<a href="admin.php?page=products">{ __( 'Products', 'vulocart' ) }</a>
 						<i className="adminfont-pagination-next-arrow" aria-hidden="true" />
-						<span aria-current="page">{ isEditMode ? formData.title || __( 'Edit Product', 'vulocart' ) : __( 'Add Product', 'vulocart' ) }</span>
+						<span aria-current="page">{ isEditMode ? formData.title || __( 'Edit product', 'vulocart' ) : __( 'Add product', 'vulocart' ) }</span>
 					</nav>
 					<h1 className="vulocart-edit-page-title">
 						{ variantMode

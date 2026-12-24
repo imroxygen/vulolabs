@@ -412,7 +412,7 @@ export function OrdersList( { filter }: OrdersListProps ) {
 							onClick: () => downloadAllCSV( lastQuery.current ),
 						},
 						{
-							label: __( 'Add Order', 'vulocart' ),
+							label: __( 'Add order', 'vulocart' ),
 							icon: 'plus',
 							color: '',
 							onClick: () => {
