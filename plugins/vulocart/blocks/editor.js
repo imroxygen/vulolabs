@@ -20,6 +20,18 @@
 	var SelectControl = wp.components.SelectControl;
 	var ToggleControl = wp.components.ToggleControl;
 	var TextControl = wp.components.TextControl;
+	var Disabled = wp.components.Disabled;
+
+	/** An amount in the store's currency (Block::enqueue_editor_config() says which). */
+	function money( amount ) {
+		var currency = ( window.vulocartEditorData || {} ).currency || 'USD';
+
+		try {
+			return new Intl.NumberFormat( document.documentElement.lang || undefined, { style: 'currency', currency: currency } ).format( amount );
+		} catch {
+			return amount + ' ' + currency;
+		}
+	}
 
 	var pictureIcon = el(
 		'svg',
@@ -706,32 +718,59 @@
 	} );
 
 	registerBlockType( 'vulocart/cart', {
+		// The cart as cart.js draws it, with sample products and nothing that can be used.
 		edit: function () {
 			var blockProps = useBlockProps( { className: 'vulocart-cart is-ready' } );
-			var row = function ( name, price ) {
+			var item = function ( name, price ) {
 				return el(
 					'li',
 					{ className: 'vulocart-cart-item', key: name },
 					el( 'span', { className: 'vulocart-cart-item__image' }, pictureIcon ),
-					el( 'div', { className: 'vulocart-cart-item__info' }, el( 'span', { className: 'vulocart-cart-item__title' }, name ), el( 'span', { className: 'vulocart-cart-item__unit' }, price + ' ' + __( 'each', 'vulocart' ) ) ),
-					el( 'div', { className: 'vulocart-qty' }, el( 'button', { type: 'button', tabIndex: -1 }, '−' ), el( 'input', { value: '1', readOnly: true } ), el( 'button', { type: 'button', tabIndex: -1 }, '+' ) ),
-					el( 'strong', { className: 'vulocart-cart-item__total' }, price )
+					el(
+						'div',
+						{ className: 'vulocart-cart-item__info' },
+						el( 'span', { className: 'vulocart-cart-item__title' }, name ),
+						el( 'span', { className: 'vulocart-cart-item__unit' }, wp.i18n.sprintf( /* translators: %s: price of one. */ __( '%s each', 'vulocart' ), money( price ) ) ),
+						el( 'button', { type: 'button', className: 'vulocart-cart-item__remove' }, __( 'Remove', 'vulocart' ) )
+					),
+					el( 'div', { className: 'vulocart-qty' }, el( 'button', { type: 'button' }, '−' ), el( 'input', { type: 'number', value: 1, readOnly: true } ), el( 'button', { type: 'button' }, '+' ) ),
+					el( 'strong', { className: 'vulocart-cart-item__total' }, money( price ) )
 				);
+			};
+			var total = function ( label, value, className ) {
+				return el( 'div', { className: className }, el( 'dt', null, label ), el( 'dd', null, value ) );
 			};
 
 			return el(
 				'div',
 				blockProps,
 				el(
-					'div',
-					{ className: 'vulocart-cart__layout' },
-					el( 'section', { className: 'vulocart-cart__items' }, el( 'p', { className: 'vulocart-cart__count' }, __( '2 items', 'vulocart' ) ), el( 'ul', { className: 'vulocart-cart__list' }, row( __( 'Product name', 'vulocart' ), '$32.00' ), row( __( 'Another product', 'vulocart' ), '$18.00' ) ) ),
+					Disabled,
+					null,
 					el(
-						'aside',
-						{ className: 'vulocart-cart-summary' },
-						el( 'h2', null, __( 'Order summary', 'vulocart' ) ),
-						el( 'dl', { className: 'vulocart-cart-summary__rows' }, el( 'div', null, el( 'dt', null, __( 'Subtotal', 'vulocart' ) ), el( 'dd', null, '$50.00' ) ), el( 'div', { className: 'is-total' }, el( 'dt', null, __( 'Total', 'vulocart' ) ), el( 'dd', null, '$50.00' ) ) ),
-						el( 'span', { className: 'wp-element-button vulocart-cart-summary__checkout' }, __( 'Proceed to checkout', 'vulocart' ) )
+						'div',
+						{ className: 'vulocart-cart__layout' },
+						el(
+							'section',
+							{ className: 'vulocart-cart__items' },
+							el( 'p', { className: 'vulocart-cart__count' }, __( '2 items', 'vulocart' ) ),
+							el( 'ul', { className: 'vulocart-cart__list' }, item( __( 'Sample product', 'vulocart' ), 32 ), item( __( 'Another product', 'vulocart' ), 18 ) )
+						),
+						el(
+							'aside',
+							{ className: 'vulocart-cart-summary' },
+							el( 'h2', null, __( 'Order summary', 'vulocart' ) ),
+							el(
+								'dl',
+								{ className: 'vulocart-cart-summary__rows' },
+								total( __( 'Subtotal', 'vulocart' ), money( 50 ) ),
+								total( __( 'Shipping', 'vulocart' ), __( 'Calculated at checkout', 'vulocart' ) ),
+								total( __( 'Total', 'vulocart' ), money( 50 ), 'is-total' )
+							),
+							el( 'p', { className: 'vulocart-cart-summary__note' }, __( 'Taxes and any discounts are applied at checkout.', 'vulocart' ) ),
+							el( 'span', { className: 'wp-element-button vulocart-cart-summary__checkout' }, __( 'Proceed to checkout', 'vulocart' ) ),
+							el( 'span', { className: 'vulocart-cart-summary__continue' }, __( 'Continue shopping', 'vulocart' ) )
+						)
 					)
 				)
 			);

@@ -351,6 +351,11 @@ class Rest extends \WP_REST_Controller {
         $response['sections'] = \VuloCart\Notifications\OrderSections::for_order( $order, 'tracking' );
         $response['payment']  = isset( VuloCart()->order_payments ) ? VuloCart()->order_payments->offer( $order ) : null;
 
+        // The buyer sees what they bought; the admin's order lists do without the lookups.
+        foreach ( $response['items'] as $index => $item ) {
+            $response['items'][ $index ]['image'] = \VuloCart\Cart\Rest::product_image_url( VuloCart()->product_service->get_product( (int) $item['product_id'] ) );
+        }
+
         return rest_ensure_response( $response );
     }
 

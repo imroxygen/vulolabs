@@ -1782,7 +1782,7 @@ class Storefront {
 	 * @return string
 	 */
 	public static function account_markup() {
-		return '<!-- wp:vulocart/account --><div class="wp-block-vulocart-account"><div class="vulocart-account-block"></div></div><!-- /wp:vulocart/account -->';
+		return '<!-- wp:vulocart/account {"align":"wide"} --><div class="wp-block-vulocart-account alignwide"><div class="vulocart-account-block"></div></div><!-- /wp:vulocart/account -->';
 	}
 
 	/**
@@ -1798,8 +1798,8 @@ class Storefront {
 	}
 
 	/**
-	 * Registers the Shop, Cart and Checkout page templates (block themes): the theme's header and footer around the
-	 * page's layout.
+	 * Registers the Shop, Cart, Checkout and My account page templates (block themes): the theme's header and footer
+	 * around the page's layout. WordPress picks each for the page with that slug.
 	 *
 	 * @return void
 	 */
@@ -1823,6 +1823,12 @@ class Storefront {
 				'title'       => __( 'Checkout', 'vulocart' ),
 				'description' => __( 'The theme header and footer around the checkout.', 'vulocart' ),
 				'markup'      => self::checkout_markup( true ),
+			),
+			// The page's own content, so what the owner added around the account stays; only given the wide measure.
+			'page-my-account' => array(
+				'title'       => __( 'My account', 'vulocart' ),
+				'description' => __( 'The theme header and footer around the customer account, at the theme\'s wide width.', 'vulocart' ),
+				'markup'      => self::title_markup( true ) . '<!-- wp:post-content {"align":"wide","layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size, 72rem)"}} /-->',
 			),
 		);
 

@@ -1,7 +1,10 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl, SelectControl, CheckboxControl, Button, Flex, FlexItem } from '@wordpress/components';
+import { useState } from '@wordpress/element';
+import { PanelBody, ToggleControl, SelectControl, CheckboxControl, Button, Disabled, Flex, FlexItem } from '@wordpress/components';
+import { editorData } from '../shared/editorData';
+import { CheckoutPreview, previewSteps } from './Preview';
 
 /** Every step the block can show, in natural order. Customer and Payment cannot be turned off. */
 const STEPS = [
@@ -27,15 +30,15 @@ const orderedSteps = ( chosen ) => [
 registerBlockType( 'vulocart/checkout', {
 	edit: ( { attributes, setAttributes } ) => {
 		const { customize, layout, steps, fields } = attributes;
-		const blockProps = useBlockProps( {
-			style: {
-				border: '1px dashed #8c8f94',
-				padding: '24px',
-				textAlign: 'center',
-				color: '#50575e',
-			},
-		} );
+		const blockProps = useBlockProps();
 		const rows = orderedSteps( steps );
+		const [ shownStep, setShownStep ] = useState( 'customer' );
+
+		// What the page will show: this block's own choices, or the site's Settings → Checkout.
+		const site = editorData();
+		const mode = 'single_page' === ( ( customize && layout ) || site.checkoutMode ) ? 'single_page' : 'multi_step';
+		const shownSteps = customize ? steps : site.checkoutSteps;
+		const shownFields = customize ? fields : site.checkoutFields;
 
 		const setRows = ( next ) => setAttributes( { steps: next.filter( ( step ) => step.on || step.required ).map( ( step ) => step.id ) } );
 		const move = ( index, delta ) => {
@@ -60,6 +63,15 @@ registerBlockType( 'vulocart/checkout', {
 							checked={ customize }
 							onChange={ ( value ) => setAttributes( { customize: value } ) }
 						/>
+						{ 'multi_step' === mode && (
+							<SelectControl
+								label={ __( 'Step to show in the editor', 'vulocart' ) }
+								help={ __( 'Only for looking around here. Shoppers always start at the first step.', 'vulocart' ) }
+								value={ shownStep }
+								options={ previewSteps( shownSteps, shownFields ).map( ( step ) => ( { label: step.label, value: step.id } ) ) }
+								onChange={ setShownStep }
+							/>
+						) }
 					</PanelBody>
 					{ customize && (
 						<>
@@ -107,15 +119,9 @@ registerBlockType( 'vulocart/checkout', {
 					) }
 				</InspectorControls>
 				<div { ...blockProps }>
-					{ __( 'VuloCart Checkout - renders the real cart/order flow on the published page.', 'vulocart' ) }
-					<div style={ { marginTop: 8, fontSize: 12 } }>
-						{ customize
-							? rows
-									.filter( ( step ) => step.on || step.required )
-									.map( ( step ) => step.label )
-									.join( ' → ' )
-							: __( 'Following Settings → Checkout', 'vulocart' ) }
-					</div>
+					<Disabled>
+						<CheckoutPreview mode={ mode } steps={ shownSteps } fields={ shownFields } shownStep={ shownStep } />
+					</Disabled>
 				</div>
 			</>
 		);

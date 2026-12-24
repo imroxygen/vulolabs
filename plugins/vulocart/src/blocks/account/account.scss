@@ -1,17 +1,62 @@
-// Customer account page (vulocart/account). Inherits the theme's fonts and colours; only spacing and structure here.
+// Customer account page (vulocart/account). Follows the active theme: text, font and background are inherited, tints are
+// mixed from the text colour, and themeTokens.ts copies the theme's button colours and corners into --vc-accent /
+// --vc-on-accent / --vc-ctl. Container queries, not media queries, switch the layout: the page can sit in a theme's
+// narrow column as well as at its wide width.
+//
+// Pro's tabs (Subscriptions, Affiliate) are built with the classes -list, -list-main, -list-total, -status, -action,
+// -primary, -card, -empty and -error, so keep those names.
 
 .vulocart-account {
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
+	--vc-line-strong: color-mix(in srgb, currentColor 30%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--vc-muted: color-mix(in srgb, currentColor 65%, transparent);
+	--vc-accent: var(--wp--preset--color--contrast, #111);
+	--vc-on-accent: var(--wp--preset--color--base, #fff);
+	--vc-good: #16a34a;
+	--vc-waiting: #d97706;
+	--vc-danger: color-mix(in srgb, #dc2626 85%, currentColor);
+	--vc-radius: min(calc(var(--vc-ctl, 0.625rem) * 1.5), 1rem);
+	--vc-radius-input: min(var(--vc-ctl, 0.625rem), 0.625rem);
 
-	display: grid;
-	gap: 1.25rem;
-	max-width: 56rem;
+	container-type: inline-size;
+	max-width: 80rem;
+	margin-inline: auto;
+	line-height: 1.5;
 
-	button {
-		font: inherit;
-		cursor: pointer;
+	h2,
+	h3,
+	h4,
+	p,
+	ul,
+	ol,
+	dl,
+	dd {
+		margin: 0;
+	}
+
+	h2 {
+		font-size: 1.375rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.25;
+	}
+
+	h3 {
+		font-size: 1.0625rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	h4 {
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	ul,
+	ol {
+		padding: 0;
+		list-style: none;
 	}
 
 	small {
@@ -19,75 +64,291 @@
 		color: var(--vc-muted);
 		font-size: 0.8125rem;
 	}
-}
 
-.vulocart-account-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.5rem 1rem;
+	button {
+		font: inherit;
+		cursor: pointer;
 
-	span {
-		color: var(--vc-muted);
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	}
+
+	:is(a, button, input, select, textarea):focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	:is(input[type="text"], input[type="email"], input[type="url"], input[type="tel"], select, textarea) {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--vc-line-strong);
+		border-radius: var(--vc-radius-input);
+		background-color: transparent;
+		color: inherit;
+		font: inherit;
+	}
+
+	// The browser draws the list of a select on its own background.
+	option {
+		background: Canvas;
+		color: CanvasText;
+	}
+
+	input[type="checkbox"],
+	input[type="radio"] {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin: 0;
+		accent-color: var(--vc-accent);
 	}
 }
 
-.vulocart-account-tabs {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem;
-	border-bottom: 1px solid var(--vc-line);
+.vulocart-account-icon {
+	flex: none;
 
-	button {
-		margin-bottom: -1px;
-		padding: 0.625rem 0.875rem;
-		border: 0;
-		border-bottom: 2px solid transparent;
-		background: none;
-		color: var(--vc-muted);
-
-		&.is-active {
-			border-bottom-color: currentColor;
-			color: inherit;
-			font-weight: 600;
+	&.is-back,
+	&.is-next {
+		&:dir(rtl) {
+			transform: scaleX(-1);
 		}
 	}
 }
 
-.vulocart-account-list {
+// Only for screen readers.
+.vulocart-account-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+// ---------------------------------------------------------------- The page: who, the menu, the chosen part
+
+.vulocart-account-shell {
 	display: grid;
-	margin: 0;
-	padding: 0;
-	list-style: none;
+	grid-template:
+		"head out" auto
+		"nav nav" auto
+		"panel panel" auto / minmax(0, 1fr) auto;
+	gap: 1.25rem 1rem;
+}
+
+.vulocart-account-head {
+	grid-area: head;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.vulocart-account-avatar {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.vulocart-account-who {
+	min-width: 0;
+	line-height: 1.35;
+
+	strong,
+	small {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	strong {
+		font-weight: 600;
+	}
+}
+
+.vulocart-account-nav {
+	grid-area: nav;
+	display: flex;
+	gap: 0.25rem;
+	min-width: 0;
+	padding-block: 0.25rem;
+	padding-inline-end: 2rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+	// The row fades out where there is more of it.
+	mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+
+	&:dir(rtl) {
+		mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
+	}
+}
+
+.vulocart-account-nav a,
+.vulocart-account-sign-out {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 0.625rem;
+	min-height: 2.75rem;
+	box-sizing: border-box;
+	padding: 0.5rem 0.875rem;
+	border-radius: var(--vc-radius-input);
+	color: var(--vc-muted);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	line-height: 1.3;
+	text-decoration: none;
+	transition: background-color 0.15s, color 0.15s;
+
+	&:hover {
+		background: var(--vc-soft);
+		color: inherit;
+	}
+
+	&:focus-visible {
+		outline-offset: -2px;
+	}
+
+	&[aria-current] {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		color: inherit;
+		font-weight: 600;
+	}
+}
+
+.vulocart-account-nav a {
+	white-space: nowrap;
+}
+
+.vulocart-account-sign-out {
+	grid-area: out;
+	align-self: center;
+}
+
+.vulocart-account-panel {
+	grid-area: panel;
+	min-width: 0;
+}
+
+.vulocart-account-content {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+	scroll-margin-top: 4rem;
+	outline: none;
+}
+
+@container (max-width: 30rem) {
+	.vulocart-account-sign-out {
+		padding-inline: 0.75rem;
+
+		span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+}
+
+@container (min-width: 50rem) {
+	.vulocart-account-shell {
+		grid-template:
+			"head panel" auto
+			"nav panel" auto
+			"out panel" auto
+			". panel" 1fr / 14.5rem minmax(0, 1fr);
+		gap: 0 clamp(2rem, 5cqi, 4rem);
+	}
+
+	.vulocart-account-head {
+		margin-bottom: 1.25rem;
+		padding-inline: 0.125rem;
+	}
+
+	.vulocart-account-nav {
+		flex-direction: column;
+		gap: 0.125rem;
+		padding: 0;
+		overflow: visible;
+		mask-image: none;
+
+		a {
+			white-space: normal;
+		}
+	}
+
+	.vulocart-account-sign-out {
+		align-self: start;
+		margin-top: 0.75rem;
+
+		// A line between the menu and the way out.
+		&::before {
+			content: "";
+			position: absolute;
+			inset-inline: 0;
+			top: -0.4375rem;
+			border-top: 1px solid var(--vc-line);
+		}
+
+		position: relative;
+	}
+}
+
+.vulocart-account-panel-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+}
+
+// ---------------------------------------------------------------- Shared pieces
+
+.vulocart-account-card {
+	padding: 1.25rem;
 	border: 1px solid var(--vc-line);
-	border-radius: 0.75rem;
+	border-radius: var(--vc-radius);
+}
+
+.vulocart-account-list {
+	border: 1px solid var(--vc-line);
+	border-radius: var(--vc-radius);
+	overflow: hidden;
+	transition: opacity 0.15s;
+
+	&[aria-busy="true"] {
+		opacity: 0.6;
+	}
 
 	> li {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		padding: 0.875rem 1rem;
+		gap: 1rem;
+		padding: 1rem 1.25rem;
 
 		& + li {
 			border-top: 1px solid var(--vc-line);
 		}
-	}
 
-	> li > button {
-		display: flex;
-		flex: 1;
-		align-items: center;
-		gap: 0.75rem;
-		margin: -0.875rem -1rem;
-		padding: 0.875rem 1rem;
-		border: 0;
-		background: none;
-		color: inherit;
-		text-align: start;
-
-		&:hover {
-			background: var(--vc-soft);
+		// An order: the whole row is its link.
+		&:has(> .vulocart-account-row) {
+			padding: 0;
 		}
 	}
 }
@@ -95,222 +356,249 @@
 .vulocart-account-list-main {
 	flex: 1;
 	min-width: 0;
+	line-height: 1.4;
+
+	strong {
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	small {
+		margin-top: 0.125rem;
+	}
 }
 
 .vulocart-account-list-total {
 	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+	white-space: nowrap;
 }
 
-.vulocart-account-status {
-	padding: 0.125rem 0.5rem;
-	border-radius: 999px;
+.vulocart-account-thumb {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: var(--vc-radius-input);
 	background: var(--vc-soft);
-	font-size: 0.75rem;
+	color: var(--vc-muted);
+	overflow: hidden;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.vulocart-account-row {
+	display: grid;
+	flex: 1;
+	grid-template: "thumb main total" auto "thumb status total" auto / auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.25rem 1rem;
+	padding: 1rem;
+	color: inherit;
+	text-decoration: none;
+	transition: background-color 0.15s;
+
+	&:hover {
+		background: var(--vc-soft);
+	}
+
+	&:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.vulocart-account-thumb {
+		grid-area: thumb;
+	}
+
+	.vulocart-account-list-main {
+		grid-area: main;
+	}
+
+	.vulocart-account-status {
+		grid-area: status;
+	}
+
+	.vulocart-account-list-total {
+		grid-area: total;
+	}
+
+	.is-next {
+		display: none;
+	}
+}
+
+@container (min-width: 40rem) {
+	.vulocart-account-row {
+		grid-template: "thumb main status total next" auto / auto minmax(0, 1fr) 9.5rem minmax(5.5rem, auto) auto;
+		padding-inline: 1.25rem;
+
+		.is-next {
+			display: block;
+			grid-area: next;
+			color: var(--vc-muted);
+			transition: transform 0.15s;
+		}
+
+		&:hover .is-next:not(:dir(rtl)) {
+			transform: translateX(2px);
+		}
+	}
+}
+
+// A dot and a word. The word keeps the text's colour, so it reads on any background.
+.vulocart-account-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.875rem;
 	white-space: nowrap;
 
-	&.is-paid,
-	&.is-completed,
-	&.is-shipped {
-		background: color-mix(in srgb, #16a34a 14%, transparent);
+	&::before {
+		content: "";
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--vc-line-strong);
 	}
 
-	&.is-failed,
-	&.is-refunded,
-	&.is-cancelled,
-	&.is-off {
-		background: color-mix(in srgb, #dc2626 12%, transparent);
+	&.is-good::before {
+		background: var(--vc-good);
 	}
+
+	&.is-waiting::before {
+		background: var(--vc-waiting);
+	}
+
+	&.is-bad::before {
+		background: #dc2626;
+	}
+}
+
+// The one button that matters most on a screen: the theme's own (`wp-element-button`). What a theme leaves open is
+// filled in at zero specificity, so any rule of the theme wins.
+.vulocart-account-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 2.75rem;
+	text-align: center;
+	text-decoration: none;
+}
+
+:where(.vulocart-account .vulocart-account-primary) {
+	padding: 0.5rem 1.25rem;
+	border: 0;
+	border-radius: var(--vc-ctl, 0.625rem);
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
+	font-weight: 600;
 }
 
 .vulocart-account-action {
-	display: inline-block;
-	padding: 0.5rem 0.875rem;
-	border: 1px solid currentColor;
-	border-radius: 0.5rem;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 2.5rem;
+	padding: 0.375rem 1rem;
+	border: 1px solid var(--vc-line-strong);
+	border-radius: var(--vc-ctl, 0.625rem);
 	background: none;
 	color: inherit;
+	font-size: 0.9375rem;
 	font-weight: 600;
 	text-decoration: none;
 	white-space: nowrap;
+	transition: background-color 0.15s, border-color 0.15s;
 
-	&:disabled {
-		opacity: 0.5;
-		cursor: default;
+	&:hover:not(:disabled) {
+		border-color: currentColor;
+		background: var(--vc-soft);
 	}
-}
-
-.vulocart-account-order {
-	display: grid;
-	gap: 0.875rem;
-}
-
-.vulocart-account-back {
-	justify-self: start;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: inherit;
-	text-decoration: underline;
-}
-
-.vulocart-account-order-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.5rem;
-
-	h3 {
-		margin: 0;
-	}
-
-	span {
-		color: var(--vc-muted);
-	}
-}
-
-.vulocart-account-statuses {
-	display: flex;
-	gap: 0.5rem;
-	margin: 0;
-}
-
-.vulocart-account-lines {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	li {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.5rem 0;
-		border-bottom: 1px solid var(--vc-line);
-	}
-}
-
-.vulocart-account-totals {
-	display: grid;
-	gap: 0.25rem;
-	margin: 0;
-
-	div {
-		display: flex;
-		justify-content: space-between;
-	}
-
-	dd {
-		margin: 0;
-	}
-
-	.is-total {
-		font-weight: 700;
-	}
-}
-
-.vulocart-account-addresses {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-	gap: 0.75rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	li {
-		display: grid;
-		gap: 0.25rem;
-		padding: 0.875rem 1rem;
-		border: 1px solid var(--vc-line);
-		border-radius: 0.75rem;
-	}
-}
-
-.vulocart-account-address-book {
-	display: grid;
-	gap: 0.75rem;
-
-	> p {
-		margin: 0;
-	}
-}
-
-.vulocart-account-address-actions {
-	display: flex;
-	gap: 1rem;
-	margin-top: 0.25rem;
 }
 
 .vulocart-account-link {
-	padding: 0;
+	padding: 0.25rem 0;
 	border: 0;
 	background: none;
 	color: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
 	text-decoration: underline;
+	text-decoration-color: var(--vc-line-strong);
+	text-underline-offset: 0.25em;
+
+	&:hover {
+		text-decoration-color: currentColor;
+	}
+
+	&.is-danger {
+		color: var(--vc-danger);
+	}
 }
 
-.vulocart-account-address-form {
+.vulocart-account-empty {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-	gap: 0.75rem 1rem;
-	max-width: 40rem;
+	justify-items: center;
+	gap: 0.25rem;
+	padding: 2.5rem 1.5rem;
+	border: 1px dashed var(--vc-line-strong);
+	border-radius: var(--vc-radius);
+	color: var(--vc-muted);
+	text-align: center;
 
-	label {
-		display: grid;
-		gap: 0.25rem;
-		font-size: 0.875rem;
+	strong {
+		margin-top: 0.5rem;
+		color: var(--wp--preset--color--contrast, inherit);
+		font-weight: 600;
 	}
 
-	input[type="text"],
-	select {
-		padding: 0.5rem 0.75rem;
-		font: inherit;
-	}
-
-	.is-check {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.vulocart-account-error,
-	.vulocart-account-form-actions {
-		grid-column: 1 / -1;
+	.vulocart-account-primary {
+		margin-top: 1rem;
 	}
 }
 
-.vulocart-account-form-actions {
+.vulocart-account-error {
+	color: var(--vc-danger);
+	font-size: 0.9375rem;
+}
+
+.vulocart-account-failed {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.75rem 1rem;
 }
 
-.vulocart-account-guest {
+.vulocart-account-skeleton {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-	gap: 1.5rem;
+	gap: 0.75rem;
+}
 
-	section {
-		display: grid;
-		align-content: start;
-		gap: 0.5rem;
-		padding: 1.25rem;
-		border: 1px solid var(--vc-line);
-		border-radius: 0.75rem;
-	}
+.vulocart-account-skeleton-row {
+	height: 4.75rem;
+	border-radius: var(--vc-radius);
+	background: var(--vc-soft);
+	animation: vulocart-account-pulse 1.4s ease-in-out infinite;
 
-	h3,
-	p {
-		margin: 0;
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
 	}
 }
 
-.vulocart-account-find {
-	display: grid;
-	gap: 0.5rem;
-
-	input {
-		padding: 0.5rem 0.75rem;
-		font: inherit;
+@keyframes vulocart-account-pulse {
+	50% {
+		opacity: 0.45;
 	}
 }
 
@@ -319,62 +607,257 @@
 	align-items: center;
 	justify-content: center;
 	gap: 1rem;
+	font-size: 0.875rem;
 }
 
-.vulocart-account-empty {
+// ---------------------------------------------------------------- One order
+
+.vulocart-account-order {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+}
+
+.vulocart-account-back {
+	display: inline-flex;
+	align-items: center;
+	justify-self: start;
+	gap: 0.25rem;
+	min-height: 2rem;
 	color: var(--vc-muted);
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-decoration: none;
+
+	&:hover {
+		color: inherit;
+		text-decoration: underline;
+	}
 }
 
-.vulocart-account-error {
-	color: #dc2626;
+.vulocart-account-order-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+
+	small {
+		margin-top: 0.25rem;
+		font-size: 0.875rem;
+	}
 }
 
-// Shared with the checkout confirmation (checkout-engine.scss), repeated so the account page needs no checkout styles.
+// Four dots on a line that is drawn as far as the order has come.
+.vulocart-account-progress {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	padding-block: 0.5rem;
+
+	li {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		gap: 0.5rem;
+		color: var(--vc-muted);
+		font-size: 0.8125rem;
+		text-align: center;
+
+		// The line to the dot before.
+		&:not(:first-child)::before {
+			content: "";
+			position: absolute;
+			inset-inline-end: calc(50% + 0.875rem);
+			top: 0.625rem;
+			width: calc(100% - 1.75rem);
+			height: 2px;
+			border-radius: 1px;
+			background: var(--vc-line);
+		}
+	}
+
+	i {
+		display: grid;
+		place-items: center;
+		box-sizing: border-box;
+		width: 1.375rem;
+		height: 1.375rem;
+		border: 2px solid var(--vc-line-strong);
+		border-radius: 50%;
+	}
+
+	.is-done {
+		color: inherit;
+		font-weight: 600;
+
+		&:not(:first-child)::before {
+			background: var(--vc-accent);
+		}
+
+		i {
+			border-color: var(--vc-accent);
+			background: var(--vc-accent);
+			color: var(--vc-on-accent);
+		}
+	}
+}
+
+.vulocart-account-lines li {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+
+	& + li {
+		margin-top: 1rem;
+	}
+}
+
+.vulocart-account .vulocart-account-totals {
+	display: grid;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--vc-line);
+	font-size: 0.9375rem;
+
+	div {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	dt {
+		color: var(--vc-muted);
+	}
+
+	dd {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.is-total {
+		font-size: 1.0625rem;
+		font-weight: 600;
+
+		dt {
+			color: inherit;
+		}
+	}
+}
+
+.vulocart-account-order-addresses {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: 1.25rem;
+
+	h3 {
+		margin-bottom: 0.5rem;
+		font-size: 0.9375rem;
+	}
+}
+
+.vulocart-account-address {
+	color: var(--vc-muted);
+	font-size: 0.9375rem;
+	font-style: normal;
+
+	span {
+		display: block;
+		overflow-wrap: anywhere;
+	}
+}
+
+.vulocart-account-paid {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--vc-radius);
+	background: color-mix(in srgb, var(--vc-good) 12%, transparent);
+	font-weight: 600;
+}
+
+// What came with an order, and the tabs of modules. Shared with the checkout confirmation (checkout-engine.scss),
+// repeated so the account page needs no checkout styles.
 .vulocart-account .vulocart-order-sections {
 	display: grid;
-	gap: 0.75rem;
+	gap: 1.25rem;
+	margin: 0;
 }
 
 .vulocart-account .vulocart-order-section {
-	padding: 0.875rem 1rem;
+	padding: 1.25rem;
 	border: 1px solid var(--vc-line);
-	border-radius: 0.75rem;
+	border-radius: var(--vc-radius);
 
 	h4 {
-		margin: 0 0 0.5rem;
+		margin: 0 0 0.75rem;
 	}
 
 	ul {
-		display: grid;
-		gap: 0.375rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+		display: block;
 	}
 
 	li {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: baseline;
 		justify-content: space-between;
-		gap: 0.25rem 0.75rem;
+		gap: 0.25rem 1.5rem;
+		padding-block: 0.75rem;
+
+		& + li {
+			border-top: 1px solid var(--vc-line);
+		}
+
+		&:first-child {
+			padding-top: 0;
+		}
+
+		&:last-child {
+			padding-bottom: 0;
+		}
+	}
+
+	a {
+		color: inherit;
+		font-weight: 600;
+		text-decoration-color: var(--vc-line-strong);
+		text-underline-offset: 0.25em;
+
+		&:hover {
+			text-decoration-color: currentColor;
+		}
 	}
 }
 
-// Paying an unpaid order. The payment forms are the checkout's, so they get the checkout's own variables here.
+.vulocart-account .vulocart-order-section-value {
+	color: var(--vc-muted);
+	font-size: 0.9375rem;
+	overflow-wrap: anywhere;
+}
+
+// ---------------------------------------------------------------- Paying an unpaid order
+
+// The payment forms are the checkout's, and use the checkout's own variables.
 .vulocart-account-pay {
-	--vc-line-strong: color-mix(in srgb, currentColor 32%, transparent);
-	--vc-radius-input: 0.5rem;
-	--vc-danger: #dc2626;
-
 	display: grid;
-	gap: 0.75rem;
-	padding: 1rem;
-	border: 1px solid var(--vc-line);
-	border-radius: 0.75rem;
+	gap: 1rem;
+	padding: 1.25rem;
+	border-radius: var(--vc-radius);
+	background: var(--vc-soft);
 
-	h4,
-	p {
-		margin: 0;
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+
+		strong {
+			font-size: 1.25rem;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+		}
 	}
 
 	.vulocart-stripe-card {
@@ -384,21 +867,186 @@
 
 .vulocart-account-pay-methods {
 	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
 	gap: 0.5rem;
 
 	label {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.625rem;
+		min-height: 3rem;
+		box-sizing: border-box;
+		padding: 0.5rem 0.875rem;
+		border: 1px solid var(--vc-line-strong);
+		border-radius: var(--vc-radius-input);
+		font-size: 0.9375rem;
+		cursor: pointer;
+
+		&:hover {
+			border-color: currentColor;
+		}
+
+		&.is-chosen {
+			border-color: currentColor;
+			box-shadow: inset 0 0 0 1px currentColor;
+			font-weight: 600;
+		}
+
+		&:focus-within:has(:focus-visible) {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+
+		input:focus-visible {
+			outline: none;
+		}
 	}
 }
 
-.vulocart-account-pay-bank p {
-	margin-top: 0.25rem;
-	white-space: pre-line;
+.vulocart-account-pay-bank {
+	padding-top: 1rem;
+	border-top: 1px solid var(--vc-line);
+
+	p {
+		margin-top: 0.25rem;
+		white-space: pre-line;
+	}
 }
 
-.vulocart-account-paid {
-	margin: 0;
-	font-weight: 600;
+// ---------------------------------------------------------------- Addresses
+
+.vulocart-account-addresses {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+	gap: 1.25rem;
+
+	> li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+	}
+
+	strong {
+		font-weight: 600;
+	}
+
+	.vulocart-account-address {
+		margin-top: 0.5rem;
+	}
+}
+
+.vulocart-account-phone {
+	color: var(--vc-muted);
+	font-size: 0.9375rem;
+}
+
+.vulocart-account-address-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1.25rem;
+	margin-top: auto;
+	padding-top: 1rem;
+	font-size: 0.875rem;
+}
+
+.vulocart-account-address-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	max-width: 40rem;
+
+	> .vulocart-account-panel-head,
+	> .is-wide,
+	> .is-check,
+	> .vulocart-account-error,
+	> .vulocart-account-form-actions {
+		grid-column: 1 / -1;
+	}
+}
+
+@container (max-width: 30rem) {
+	.vulocart-account-address-form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.vulocart-account-address-form,
+.vulocart-account-find {
+	label {
+		display: grid;
+		align-content: start;
+		gap: 0.375rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	input,
+	select {
+		font-size: 1rem;
+		font-weight: 400;
+	}
+
+	.is-check {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		font-weight: 400;
+	}
+}
+
+.vulocart-account-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+
+	.vulocart-account-action {
+		min-height: 2.75rem;
+	}
+}
+
+// ---------------------------------------------------------------- Not signed in
+
+.vulocart-account-guest {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+	align-items: start;
+	gap: 1.25rem;
+	max-width: 60rem;
+
+	section {
+		display: grid;
+		justify-items: start;
+		gap: 0.5rem;
+		padding: clamp(1.25rem, 4cqi, 2rem);
+		border: 1px solid var(--vc-line);
+		border-radius: var(--vc-radius);
+
+		> .vulocart-account-icon {
+			margin-bottom: 0.25rem;
+			color: var(--vc-muted);
+		}
+
+		> p {
+			color: var(--vc-muted);
+		}
+
+		> .vulocart-account-primary {
+			margin-top: 0.75rem;
+		}
+	}
+}
+
+.vulocart-account-find {
+	display: grid;
+	justify-items: start;
+	gap: 0.875rem;
+	width: 100%;
+	margin-top: 0.75rem;
+
+	label {
+		width: 100%;
+	}
 }

@@ -87,7 +87,15 @@ The plain form keeps working whichever is chosen and redirects to the pretty add
 
 `Block::enqueue_frontend_config()` adds `vulocartFrontendData` to every frontend page, as an inline script on the `vulocart-frontend-data` handle in the head: the REST root and namespace (`apiUrl`, `restUrl`), the checkout settings (`checkoutMode`, `checkoutDelivery`, `checkoutSteps`, `checkoutFields`, `checkoutExtras`, guest checkout, phone and terms requirements), the signed-in user, the listing template and columns, and the page URLs `checkoutPageUrl`, `cartPageUrl`, `productsPageUrl` and `shopPageUrl` (found by looking for the first published page that contains the block; cached in a transient that is cleared on every `save_post`). The action `vulocart_frontend_config_printed` fires on `wp_head` so Pro can enqueue its own storefront script.
 
-All block scripts depend on the shared `vendors.js` chunk (`enqueue_shared_vendors_chunk()`), otherwise a block that imports `axios` silently fails to mount.
+### Previews in the block editor
+
+The React blocks and `vulocart/cart` draw a preview with sample products inside `<Disabled>`, in the page's own markup and styles. `Preview.tsx` in the block's folder draws it; order tracking uses the page's own `TrackingForm.tsx`, and the cart is in `blocks/editor.js`.
+
+- `Block::enqueue_editor_config()` adds `window.vulocartEditorData` (type `EditorData` in `src/blocks/shared/editorData.ts`): the currency, the checkout settings, and the checkout steps, payment methods and account tabs, asked from our own REST routes with `rest_do_request()`. `vulocartFrontendData` does not exist in the editor.
+- `block.json` names the page's stylesheet as `editorStyle` (`vulocart-checkout-engine`, `vulocart-account`). `Block::register_block_styles()` registers those handles on `init`.
+- **A preview must not import `axios`** or anything that reads `vulocartFrontendData` while loading: the editor script does not get `vendors.js`, so the block would not register and WordPress would call it unsupported.
+
+All view scripts depend on the shared `vendors.js` chunk (`enqueue_shared_vendors_chunk()`), otherwise a block that imports `axios` silently fails to mount.
 
 ## Related
 

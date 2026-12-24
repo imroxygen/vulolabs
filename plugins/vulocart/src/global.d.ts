@@ -105,4 +105,6 @@ interface VuloCartFrontendData {
 declare global {
 	var vulocartLocalizer: VuloCartLocalizer;
 	var vulocartFrontendData: VuloCartFrontendData;
+	/** Only in the block editor, for the blocks' previews (Block::enqueue_editor_config()). */
+	var vulocartEditorData: Partial< import( './blocks/shared/editorData' ).EditorData > | undefined;
 }

@@ -1,22 +1,37 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
-import { useBlockProps } from '@wordpress/block-editor';
+import { useState } from '@wordpress/element';
+import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
+import { Disabled, PanelBody, SelectControl } from '@wordpress/components';
+import { AccountPreview } from './Preview';
 
 registerBlockType( 'vulocart/account', {
 	edit: () => {
-		const blockProps = useBlockProps( {
-			style: {
-				border: '1px dashed #8c8f94',
-				padding: '24px',
-				textAlign: 'center',
-				color: '#50575e',
-			},
-		} );
+		const blockProps = useBlockProps();
+		const [ shownTo, setShownTo ] = useState( 'customer' );
 
 		return (
-			<div { ...blockProps }>
-				{ __( 'VuloCart Customer Account - orders, downloads and addresses for the signed-in customer.', 'vulocart' ) }
-			</div>
+			<>
+				<InspectorControls>
+					<PanelBody title={ __( 'Preview', 'vulocart' ) } initialOpen>
+						<SelectControl
+							label={ __( 'Show the page as', 'vulocart' ) }
+							help={ __( 'Only for looking around here. Each customer sees their own orders on the page.', 'vulocart' ) }
+							value={ shownTo }
+							options={ [
+								{ label: __( 'A signed-in customer', 'vulocart' ), value: 'customer' },
+								{ label: __( 'A visitor who is not signed in', 'vulocart' ), value: 'guest' },
+							] }
+							onChange={ setShownTo }
+						/>
+					</PanelBody>
+				</InspectorControls>
+				<div { ...blockProps }>
+					<Disabled>
+						<AccountPreview asGuest={ 'guest' === shownTo } />
+					</Disabled>
+				</div>
+			</>
 		);
 	},
 

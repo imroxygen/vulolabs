@@ -124,13 +124,13 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * A small photo of a product for the cart, or null when it has none (or its file is gone).
+     * A small photo of a product for a cart or order line, or null when it has none (or its file is gone).
      *
-     * @param \VuloCart\Domain\Product\Product $product Product.
+     * @param \VuloCart\Domain\Product\Product|null $product Product, or null when it no longer exists.
      * @return string|null
      */
-    private function product_image_url( $product ): ?string {
-        $meta = is_array( $product->meta ) ? $product->meta : array();
+    public static function product_image_url( $product ): ?string {
+        $meta = $product && is_array( $product->meta ) ? $product->meta : array();
         $id   = isset( $meta['featured_image']['id'] ) ? (int) $meta['featured_image']['id'] : 0;
         $file = $id ? get_attached_file( $id ) : '';
 
@@ -160,7 +160,7 @@ class Rest extends \WP_REST_Controller {
             'product_id' => $item->product_id,
             'title'       => $product ? $product->title : null,
             'type'        => $product ? $product->type : null,
-            'image'       => $product ? $this->product_image_url( $product ) : null,
+            'image'       => self::product_image_url( $product ),
             'quantity'    => $item->quantity,
             'unit_price'  => $item->unit_price,
             'currency'    => $item->currency,

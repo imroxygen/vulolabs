@@ -3,6 +3,7 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import axios from 'axios';
 import { OrderSections, type OrderSection } from '../shared/OrderSections';
+import { TrackingForm } from './TrackingForm';
 
 interface OrderItem {
 	id: number;
@@ -61,30 +62,14 @@ export function OrderTracking() {
 
 	return (
 		<div style={ { maxWidth: '480px' } }>
-			<h3>{ __( 'Track Your Order', 'vulocart' ) }</h3>
-
-			<div style={ { display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' } }>
-				<input
-					type="text"
-					placeholder={ __( 'Order number (e.g. VC-000042)', 'vulocart' ) }
-					value={ orderNumber }
-					onChange={ ( event ) => setOrderNumber( event.target.value ) }
-				/>
-				<input
-					type="text"
-					placeholder={ __( 'Access token', 'vulocart' ) }
-					value={ accessToken }
-					onChange={ ( event ) => setAccessToken( event.target.value ) }
-				/>
-			</div>
-
-			<button
-				type="button"
-				disabled={ ! orderNumber || ! accessToken || isLoading }
-				onClick={ trackOrder }
-			>
-				{ isLoading ? __( 'Checking…', 'vulocart' ) : __( 'Track Order', 'vulocart' ) }
-			</button>
+			<TrackingForm
+				orderNumber={ orderNumber }
+				accessToken={ accessToken }
+				isLoading={ isLoading }
+				onOrderNumber={ setOrderNumber }
+				onAccessToken={ setAccessToken }
+				onSubmit={ trackOrder }
+			/>
 
 			{ error && <p style={ { color: '#dc2626' } }>{ error }</p> }
 

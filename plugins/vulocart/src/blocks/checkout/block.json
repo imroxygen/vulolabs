@@ -12,6 +12,7 @@
 		"fields": { "type": "array", "items": { "type": "string" }, "default": [ "name", "phone", "address_2" ] }
 	},
 	"editorScript": "file:./index.js",
+	"editorStyle": "vulocart-checkout-engine",
 	"viewScript": "file:./view.js",
 	"textdomain": "vulocart",
 	"supports": {

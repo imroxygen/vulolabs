@@ -17,6 +17,7 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 | `test-order-charges.php` | An amount a module adds to an order, such as a rental deposit: on top of the total, neither taxed nor discounted |
 | `test-sales-reports.php` | Gross, discounts, shipping, tax, refunds and net for a period, buckets, breakdowns, the previous period (also per product and per bucket), returning customers, dates without sales, deposits left out (also on the dashboard), admin access |
 | `test-setup.php` | The setup wizard: opens for a new store only (not on a bulk activation or a store that already runs), creates each page once with valid blocks, admin access, finishing is remembered |
+| `test-block-editor.php` | What the block editor gets for its previews: the store's currency, checkout choices, steps, payment methods and account tabs |
 | `test-dashboard.php` | Dashboard revenue after part refunds, full refunds and unpaid orders |
 | `test-digital-delivery.php` | Billing-only checkout when nothing ships; Online access pages locked to buyers with a working link |
 | `test-account.php` | A customer's own address book (and that another customer cannot touch it); privacy export and erase; the page URL cache |
