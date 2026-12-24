@@ -1,8 +1,7 @@
 /* global moowoodleAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { getApiLink } from '@zyra/core';
+import { getApiLink, getApiResponse } from '@zyra/core';
 import {
 	CardComponent,
 	ColumnComponent,
@@ -672,14 +671,24 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 		let cancelled = false;
 
 		setIsRefreshing(true);
-		axios
-			.get(getApiLink(moowoodleAppLocalizer, 'dashboard'), {
+		getApiResponse<NonNullable<typeof data>>(
+			getApiLink(moowoodleAppLocalizer, 'dashboard'),
+			{
 				headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
 				params: { days },
-			})
-			.then((response) => !cancelled && setData(response.data))
-			.catch(() => !cancelled && setFailed(true))
-			.finally(() => !cancelled && setIsRefreshing(false));
+			}
+		).then((response) => {
+			if (cancelled) {
+				return;
+			}
+
+			if (response) {
+				setData(response);
+			} else {
+				setFailed(true);
+			}
+			setIsRefreshing(false);
+		});
 
 		return () => {
 			cancelled = true;

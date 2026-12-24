@@ -100,7 +100,6 @@
         "@wordpress/element": "wp-6.6",
         "@wordpress/hooks": "^4.46.0",
         "@wordpress/i18n": "wp-6.6",
-        "axios": "^1.16.1",
         "react": "19.2.6",
         "react-dom": "19.2.6",
         "react-router-dom": "^7.15.1"

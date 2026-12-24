@@ -1,12 +1,11 @@
 /* global moowoodleAppLocalizer */
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import ShowProPopup from '../Popup/Popup';
 import LockedPreview from '../Popup/LockedPreview';
 import { sampleCourses } from './CourseUtil';
 import { applyFilters } from '@wordpress/hooks';
-import { getApiLink } from '@zyra/core';
+import { getApiLink, getApiResponse } from '@zyra/core';
 
 import {
 	InformationItemComponent,
@@ -49,18 +48,19 @@ const Course: React.FC = () => {
 
 	// Fetch categories on mount
 	useEffect(() => {
-		axios({
-			method: 'get',
-			url: getApiLink(moowoodleAppLocalizer, 'courses'),
-			headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
-			params: { options: true },
-		})
-			.then((response) => {
-				setCategory(response.data.category || []);
-			})
-			.catch(() => {
+		getApiResponse<{ category?: never[] }>(
+			getApiLink(moowoodleAppLocalizer, 'courses'),
+			{
+				headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
+				params: { options: true },
+			}
+		).then((response) => {
+			if (!response) {
 				setError(__('Failed to load categories', 'moowoodle'));
-			});
+				return;
+			}
+			setCategory(response.category || []);
+		});
 	}, []);
 
 	// Define table headers
@@ -187,45 +187,49 @@ const Course: React.FC = () => {
 	const doRefreshTableData = (query: QueryProps) => {
 		setIsLoading(true);
 
-		axios({
-			method: 'GET',
-			url: getApiLink(moowoodleAppLocalizer, 'courses'),
-			headers: {
-				'X-WP-Nonce': moowoodleAppLocalizer.nonce,
-				withCredentials: true,
-			},
-			params: {
-				page: query.paged || 1,
-				row: query.per_page || 10,
-				category: query.filter?.category || '',
-				searchaction: query.searchAction || 'course',
-				search: query.searchValue,
-			},
-		})
-			.then((response) => {
-				const items = response.data || [];
-				const ids = items
-					.filter((course: CourseRow) => course?.id != null)
-					.map((course: CourseRow) => course.id);
+		// zyra returns only the body, so read the total from the headers as the response is parsed.
+		let total = 0;
 
-				const isUnfiltered =
-					!query.searchValue &&
-					!query.filter?.category &&
-					(query.paged || 1) === 1;
-
-				setHasNoCourses(isUnfiltered && 0 === items.length);
-				setRowIds(ids);
-				setRows(items);
-				setTotalRows(response.headers['x-wp-total'] || 0);
-				setIsLoading(false);
-			})
-			.catch(() => {
-				console.error('Failed to fetch courses');
+		getApiResponse<CourseRow[]>(
+			getApiLink(moowoodleAppLocalizer, 'courses'),
+			{
+				headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
+				params: {
+					page: query.paged || 1,
+					row: query.per_page || 10,
+					category: query.filter?.category || '',
+					searchaction: query.searchAction || 'course',
+					search: query.searchValue,
+				},
+				transformResponse: (body, headers) => {
+					total = Number(headers['x-wp-total']) || 0;
+					return JSON.parse(body);
+				},
+			}
+		).then((items) => {
+			if (!items) {
 				setError(__('Failed to load courses', 'moowoodle'));
 				setRows([]);
 				setTotalRows(0);
 				setIsLoading(false);
-			});
+				return;
+			}
+
+			const ids = items
+				.filter((course: CourseRow) => course?.id != null)
+				.map((course: CourseRow) => course.id!);
+
+			const isUnfiltered =
+				!query.searchValue &&
+				!query.filter?.category &&
+				(query.paged || 1) === 1;
+
+			setHasNoCourses(isUnfiltered && 0 === items.length);
+			setRowIds(ids);
+			setRows(items);
+			setTotalRows(total);
+			setIsLoading(false);
+		});
 	};
 
 	const defaultTableProps = {

@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
-import axios from 'axios';
+import { getApiResponse } from '@zyra/core';
 import catalogx from '../../assets/images/catalogx.png';
 import notifima from '../../assets/images/notifima.png';
 import ShowProPopup from '../Popup/Popup';
@@ -232,28 +232,27 @@ const DashboardTab: React.FC<object> = () => {
 	const isPro = !!moowoodleAppLocalizer.is_data_populated;
 
 	useEffect(() => {
-		axios
-			.get(`${moowoodleAppLocalizer.apiUrl}/wp/v2/plugins`, {
-				headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce },
-			})
-			.then((response) => {
-				const pluginList: WPPlugin[] = response.data;
-				const statusMap: Record<string, boolean> = {};
+		getApiResponse<WPPlugin[]>(
+			`${moowoodleAppLocalizer.apiUrl}/wp/v2/plugins`,
+			{ headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce } }
+		).then((pluginList) => {
+			if (!pluginList) {
+				return;
+			}
 
-				COMPANION_PLUGINS.forEach(({ slug }) => {
-					statusMap[slug] = pluginList.some(
-						(plugin) =>
-							!!plugin.plugin?.includes(slug) &&
-							'active' === plugin.status
-					);
-				});
+			const statusMap: Record<string, boolean> = {};
 
-				setPlugins(pluginList);
-				setPluginStatus(statusMap);
-			})
-			.catch((error) => {
-				console.error('Failed to fetch plugins:', error);
+			COMPANION_PLUGINS.forEach(({ slug }) => {
+				statusMap[slug] = pluginList.some(
+					(plugin) =>
+						!!plugin.plugin?.includes(slug) &&
+						'active' === plugin.status
+				);
 			});
+
+			setPlugins(pluginList);
+			setPluginStatus(statusMap);
+		});
 	}, []);
 
 	const installOrActivatePlugin = (slug: string) => {
