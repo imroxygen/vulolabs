@@ -136,6 +136,45 @@ class Test_VuloMail extends TestCase {
 	}
 
 	/**
+	 * Buttons and pictures as VuloMail's editor saves them: a button gets its look back, one without an address is left out.
+	 */
+	public function test_buttons_of_the_editor() {
+		$button = '<p><a href="%s" style="font-size:16px;line-height:1.5;text-align:center;color:%s;font-weight:400">%s</a></p>';
+
+		Registry::save(
+			'vulocart/test_news',
+			array( 'content' => sprintf( $button, '{link}', '#000000', 'Plain' ) . sprintf( $button, 'https://example.org/a?b=1&amp;c=2', '#ffcc00', 'Yellow' ) . sprintf( $button, '', '#000000', 'Nowhere' ) . '<img src="https://example.org/a.png" alt="" /><img src="https://example.org/b.png" alt="" style="margin-top:4px" />' )
+		);
+		Mailer::send( 'test_news', 'ann@example.com', 'News', 'See: ' . home_url( '/x' ) );
+		list( , $plain, $html ) = $this->last();
+
+		// VuloCart's exact style, which the Email Design module of Pro gives the brand's colour.
+		$this->assertStringContainsString( '<p style="margin:24px 0;text-align:center;"><a href="' . home_url( '/x' ) . '" style="' . Mailer::BUTTON_STYLE . 'font-size:16px;font-weight:400">Plain</a></p>', $html );
+		$this->assertStringContainsString( 'background:#ffcc00;color:#111827;', $html );
+		$this->assertStringContainsString( 'href="https://example.org/a?b=1&amp;c=2"', $html );
+		$this->assertStringContainsString( 'Yellow: https://example.org/a?b=1&c=2', $plain );
+		$this->assertStringNotContainsString( 'Nowhere', $html . $plain );
+		$this->assertSame( 2, substr_count( $html, 'max-width:100%;height:auto;' ) );
+	}
+
+	/**
+	 * The tags of VuloMail's editor are filled in or left out, never sent as they are.
+	 */
+	public function test_tags_of_the_editor() {
+		Registry::save( 'vulocart/test_news', array( 'content' => '<div>[user_name], [user_email], [site_name], [store_name], [store_email], [date].</div><div>Sold: [total_orders][net_earnings]</div><div>[our own words] {text}</div>' ) );
+		Mailer::send( 'test_news', 'ann@example.com', 'News', 'Typed: [user_name]', array( 'name' => 'Ann <b>' ) );
+		list( , $plain, $html ) = $this->last();
+
+		$store = Html::store_name();
+		$this->assertStringContainsString( 'Ann &lt;b&gt;, ann@example.com, ' . esc_html( $store ) . ', ', $html );
+		$this->assertStringContainsString( "Ann <b>, ann@example.com, $store, $store, " . get_option( 'admin_email' ) . ', ' . wp_date( get_option( 'date_format' ) ) . ".\n\nSold:", $plain );
+		$this->assertStringNotContainsString( '[total_orders]', $html . $plain );
+		$this->assertStringNotContainsString( '[net_earnings]', $html . $plain );
+		$this->assertStringContainsString( '[our own words]', $html );
+		$this->assertStringContainsString( 'Typed: [user_name]', $plain );
+	}
+
+	/**
 	 * What the customer needs is added when the merchant deleted it.
 	 */
 	public function test_needed_parts_stay() {

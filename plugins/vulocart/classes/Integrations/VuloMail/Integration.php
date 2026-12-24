@@ -8,6 +8,7 @@
 namespace VuloCart\Integrations\VuloMail;
 
 use VuloCart\Notifications\Html;
+use VuloCart\Notifications\Mailer;
 use VuloCart\Notifications\OrderEmails;
 use VuloCart\Storefront\ProductView;
 use VuloLabs\Integrations\VuloMailIntegration;
@@ -26,6 +27,11 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Integration extends VuloMailIntegration {
+
+    /**
+     * Tags that VuloMail's editor offers in every email and that mean nothing in VuloCart's: they are left out.
+     */
+    const OTHER_TAGS = array( '[period_start]', '[period_end]', '[total_orders]', '[total_sales]', '[store_earnings]', '[commission_rate]', '[commission_amount]', '[total_refunds]', '[net_earnings]' );
 
     /**
      * Registers the templates.
@@ -150,6 +156,8 @@ class Integration extends VuloMailIntegration {
             }
         }
 
+        $content = self::restyle( $content );
+
         // The text has paragraphs of its own, and those cannot stand inside one.
         $content = preg_replace( '~<(p|h[1-6])\b[^>]*>\s*(\{text\})\s*</\1>~i', '<div>$2</div>', $content );
         $text    = Html::without_signature( Html::without_greeting( $email['text'] ) );
@@ -170,6 +178,47 @@ class Integration extends VuloMailIntegration {
     }
 
     /**
+     * Gives the buttons and pictures from VuloMail's editor a look. Of a button it saves the colour (as the colour of the
+     * text), the side and the size of the letters; the rest is VuloCart's.
+     *
+     * @param string $content The template.
+     * @return string
+     */
+    private static function restyle( string $content ): string {
+        $content = preg_replace_callback(
+            '~<p\b[^>]*>\s*<a\b([^>]*)>((?:(?!</?a\b).)*)</a>\s*</p>~is',
+            static function ( $button ) {
+                $url   = preg_match( '~\bhref=(["\'])(.*?)\1~is', $button[1], $found ) ? trim( $found[2] ) : '';
+                $style = preg_match( '~\bstyle=(["\'])(.*?)\1~is', $button[1], $found ) ? $found[2] : '';
+
+                if ( '' === $url ) {
+                    return '';
+                }
+
+                $look = Mailer::BUTTON_STYLE;
+
+                // Black is what a new button starts with: that one keeps the store's colour.
+                if ( preg_match( '~(?:^|;)\s*color:\s*(#[0-9a-f]{6})\b~i', $style, $colour ) && '#000000' !== $colour[1] ) {
+                    list( $red, $green, $blue ) = sscanf( $colour[1], '#%02x%02x%02x' );
+
+                    $text = $red * 0.299 + $green * 0.587 + $blue * 0.114 > 150 ? '#111827' : '#ffffff';
+                    $look = str_replace( array( 'background:#111827', 'color:#ffffff' ), array( 'background:' . $colour[1], 'color:' . $text ), $look );
+                }
+
+                preg_match_all( '~(?:^|;)\s*(font-(?:size|weight):\s*[0-9.]+(?:px)?)~i', $style, $fonts );
+
+                $side = preg_match( '~text-align:\s*(left|center|right)~i', $style, $found ) ? 'text-align:' . $found[1] . ';' : '';
+
+                return '<p style="margin:24px 0;' . $side . '"><a href="' . $url . '" style="' . $look . implode( ';', $fonts[1] ) . '">' . $button[2] . '</a></p>';
+            },
+            $content
+        );
+
+        // A large picture would be wider than the email.
+        return preg_replace( '~<img\b(?![^>]*\bstyle=)~i', '<img style="max-width:100%;height:auto;"', preg_replace( '~(<img\b[^>]*\bstyle=["\'])~i', '$1max-width:100%;height:auto;', $content ) );
+    }
+
+    /**
      * What the tags stand for in an email. What a customer typed comes last, see fill().
      *
      * @param array<string, mixed> $email The email.
@@ -180,8 +229,16 @@ class Integration extends VuloMailIntegration {
         $order = $args['order'] ?? null;
         $name  = (string) ( $args['name'] ?? ( $order ? $order->customer_name : '' ) );
 
-        return array(
-            '{store_name}'    => Html::store_name(),
+        $store = Html::store_name();
+        $name  = '' === $name ? __( 'there', 'vulocart' ) : $name;
+
+        // Those in square brackets are the ones VuloMail's editor offers.
+        return array_fill_keys( self::OTHER_TAGS, '' ) + array(
+            '{store_name}'    => $store,
+            '[store_name]'    => $store,
+            '[site_name]'     => $store,
+            '[store_email]'   => '' === $email['from_email'] ? (string) get_option( 'admin_email' ) : $email['from_email'],
+            '[date]'          => wp_date( (string) get_option( 'date_format' ) ),
             '{link}'          => (string) ( $args['link'] ?? self::last_link( $email['text'] ) ),
             '{order_number}'  => $order ? (string) $order->order_number : '',
             '{order_total}'   => $order ? html_entity_decode( ProductView::money( (float) $order->total, $order->currency ), ENT_QUOTES ) : '',
@@ -189,7 +246,9 @@ class Integration extends VuloMailIntegration {
             '{order_link}'    => $order ? OrderEmails::account_link( $order ) : '',
             '{product}'       => (string) ( $args['product'] ?? '' ),
             '{subject}'       => $email['subject'],
-            '{customer_name}' => '' === $name ? __( 'there', 'vulocart' ) : $name,
+            '[user_email]'    => $email['to'],
+            '{customer_name}' => $name,
+            '[user_name]'     => $name,
         );
     }
 
