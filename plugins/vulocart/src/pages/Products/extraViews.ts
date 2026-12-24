@@ -133,6 +133,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'licensing',
 		pro: true,
 	},
+	'download-log': {
+		title: __( 'Download log', 'vulocart' ),
+		description: __( 'Which files were downloaded or played, when, and by which customer.', 'vulocart' ),
+		icon: 'export',
+		module: 'digital-files',
+		pro: true,
+	},
 };
 
 export const customersExtraViews: Record< string, EngineView > = {
