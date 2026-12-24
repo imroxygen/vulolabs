@@ -73,6 +73,7 @@ class Storefront {
         if ( $range ) {
             $currency        = $product->currency ? $product->currency : ProductView::default_currency();
             $view['current'] = ProductView::money( $range['min'], $currency );
+            $view['amount']  = (float) $range['min'];
             $view['from']    = $range['min'] < $range['max'];
             $view['on_sale'] = false;
         }

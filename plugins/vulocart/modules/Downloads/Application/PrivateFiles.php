@@ -86,14 +86,22 @@ class PrivateFiles {
      * @return bool Whether the folder exists afterwards.
      */
     public static function ensure_folder(): bool {
-        $base = self::base_path();
+        return self::close_folder( self::base_path() );
+    }
 
+    /**
+     * Creates a folder, if needed, and closes it to direct requests.
+     *
+     * @param string $base Absolute path, with a trailing slash.
+     * @return bool Whether the folder exists afterwards.
+     */
+    public static function close_folder( string $base ): bool {
         if ( ! wp_mkdir_p( $base ) ) {
             return false;
         }
 
         $guards = array(
-            '.htaccess'  => "# VuloCart: files here are sent only through a buyer's download link.\n<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n",
+            '.htaccess'  => "# VuloCart: files here are sent only to people who may have them.\n<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n",
             'web.config' => "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration>\n\t<system.webServer>\n\t\t<authorization>\n\t\t\t<deny users=\"*\" />\n\t\t</authorization>\n\t</system.webServer>\n</configuration>\n",
             'index.php'  => "<?php\n// Silence is golden.\n",
         );
