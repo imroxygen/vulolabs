@@ -91,6 +91,24 @@ class Quotes extends \WP_REST_Controller {
             $customer    = is_user_logged_in() ? wp_get_current_user() : null;
             $customer_id = $customer ? $customer->ID : 0;
 
+            // catalogx_create_item_permissions_check() only checks the user's capability, not the
+            // per-user/role and per-product exclusion rules - enforce those here too, so a direct
+            // REST call can't bypass them (and no order is created for an excluded user/product).
+            if ( ! Util::is_available() ) {
+                return new \WP_Error( 'catalogx_quote_not_available', __( 'Quotes are not available for your account.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
+            }
+
+            // Get product data.
+            $product_data = $request->get_param( 'formData' ) ? CatalogX()->quotecart->get_cart_contents() : $form_data['product_info'];
+
+            foreach ( $product_data as $item ) {
+                $exclusion_product_id = isset( $item['product_id'] ) ? $item['product_id'] : ( isset( $item['id'] ) ? $item['id'] : null );
+
+                if ( $exclusion_product_id && ! Util::is_available_for_product( (int) $exclusion_product_id ) ) {
+                    return new \WP_Error( 'catalogx_quote_not_available', __( 'Quotes are not available for one or more of these products.', 'woocommerce-catalog-enquiry' ), array( 'status' => 403 ) );
+                }
+            }
+
             // Order arguments.
             $args = array(
                 'status'      => 'wc-quote-new',
@@ -109,8 +127,6 @@ class Quotes extends \WP_REST_Controller {
             $order->set_billing_email( empty( $customer_email ) && $customer ? $customer->user_email : $customer_email );
             $order->set_billing_phone( $customer_phone );
 
-            // Get product data.
-            $product_data = $request->get_param( 'formData' ) ? CatalogX()->quotecart->get_cart_contents() : $form_data['product_info'];
             $product_info = array();
             $product_ids  = array();
 

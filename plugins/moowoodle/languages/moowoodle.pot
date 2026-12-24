@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T08:45:35+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:52:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: moowoodle\n"
@@ -168,41 +168,47 @@ msgid "Learn more"
 msgstr ""
 
 #: classes/Discovery/Communications.php:65
-#: classes/Discovery/Communications.php:140
-#: classes/Discovery/Communications.php:214
+#: classes/Discovery/Communications.php:118
+#: classes/Discovery/Communications.php:232
 #: classes/EngagementProvider.php:110
 msgid "Dismiss"
 msgstr ""
 
+#: classes/Discovery/Communications.php:101
+msgid "MooWoodle Pro needs an update"
+msgstr ""
+
+#. translators: %s: Minimum required MooWoodle Pro version.
+#: classes/Discovery/Communications.php:104
+#, php-format
+msgid "This version of MooWoodle needs MooWoodle Pro %s or later. Update Pro to keep every feature working."
+msgstr ""
+
+#: classes/Discovery/Communications.php:112
+msgid "Update now"
+msgstr ""
+
 #. translators: %s: Plugin name.
-#: classes/Discovery/Communications.php:99
+#: classes/Discovery/Communications.php:151
 #, php-format
 msgid "Activate %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: classes/Discovery/Communications.php:108
+#: classes/Discovery/Communications.php:160
 #, php-format
 msgid "Install %s"
 msgstr ""
 
-#: classes/Discovery/Communications.php:133
-msgid "Important: Ensure MooWoodle Pro Is Up to Date!"
-msgstr ""
-
-#: classes/Discovery/Communications.php:134
-msgid "Please ensure that you are using the latest version of MooWoodle Pro. Using an outdated version may cause unexpected student unenrollment. Keeping MooWoodle Pro updated helps prevent such issues."
-msgstr ""
-
 #. translators: %s: Plugin names
-#: classes/Discovery/Communications.php:183
+#: classes/Discovery/Communications.php:201
 #, php-format
 msgid "%s is supported only in MooWoodle Pro."
 msgid_plural "%s are supported only in MooWoodle Pro."
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/Discovery/Communications.php:208
+#: classes/Discovery/Communications.php:226
 msgid "Upgrade to MooWoodle Pro"
 msgstr ""
 
@@ -402,7 +408,11 @@ msgstr ""
 msgid "Could not load the dashboard."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Settings.php:82
+#: classes/RestAPI/Controllers/Settings.php:79
+msgid "The SSO secret key must be at least 32 characters."
+msgstr ""
+
+#: classes/RestAPI/Controllers/Settings.php:97
 msgid "Settings saved."
 msgstr ""
 
@@ -910,7 +920,7 @@ msgstr ""
 #. translators: %s: URL to Moodle SSO settings page
 #: assets/js/index.js:1
 #, js-format
-msgid "Generate a unique SSO secret key (must be at least 8 characters) and copy it. Then, go to your Moodle site and paste the copied SSO key <a href=\"%s\" target=\"_blank\" rel=\"noreferrer\">there</a>."
+msgid "Generate a unique SSO secret key (must be at least 32 characters) and copy it. Then, go to your Moodle site and paste the copied SSO key <a href=\"%s\" target=\"_blank\" rel=\"noreferrer\">there</a>."
 msgstr ""
 
 #: assets/js/index.js:1

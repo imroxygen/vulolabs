@@ -132,9 +132,15 @@ export const tabUrl = (tab: string): string => `?page=vulomail#&tab=${tab}`;
 /** Admin address of one Settings sub-tab. */
 export const settingsUrl = (subtab: string): string => tabUrl(`settings&subtab=${subtab}`);
 
-/** Opens a VuloMail tab without reloading the page. */
+/**
+ * Opens a VuloMail tab without reloading the page. Assigning `location.hash` alone changes the
+ * address bar but not react-router's BrowserRouter state - it only listens for `popstate`, which a
+ * plain hash assignment does not fire - so the page stayed on the old tab until a manual refresh.
+ * Dispatching one ourselves makes BrowserRouter pick up the new location immediately.
+ */
 export const goToTab = (tab: string): void => {
 	window.location.hash = `&tab=${tab}`;
+	window.dispatchEvent(new PopStateEvent('popstate'));
 };
 
 /**

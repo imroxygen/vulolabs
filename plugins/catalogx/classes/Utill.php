@@ -65,7 +65,6 @@ class Utill {
         'run_installer'       => 'catalogx_run_installer',
         'installed'           => 'catalogx_installed',
         'plugin_activated'    => 'catalogx_plugin_activated',
-        'plugin_page_install' => 'dc_product_vendor_plugin_page_install',
         'tour_completed'      => 'catalogx_tour_completed',
         'plugin_db_version'   => 'catalogx_version',
         'log_file'            => 'catalogx_log_file',
