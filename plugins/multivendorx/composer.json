@@ -35,7 +35,7 @@
 		},
 		{
 			"type": "path",
-			"url": "../../packages/php/webhooks",
+			"url": "../../packages/php/plugin-lifecycle",
 			"options": {
 				"symlink": false
 			}
@@ -54,7 +54,7 @@
 		"vulolabs/engagement": "*",
 		"vulolabs/integrations": "*",
 		"vulolabs/logging": "*",
-		"vulolabs/webhooks": "*"
+		"vulolabs/plugin-lifecycle": "*"
 	},
 	"config": {
 		"platform": {

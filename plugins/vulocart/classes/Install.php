@@ -207,4 +207,86 @@ class Install {
 
         dbDelta( $sql_checkout_sessions );
     }
+
+    /**
+     * Every table VuloCart Free creates, core and modules, without the site prefix. VuloCart Pro's are not here.
+     *
+     * @var string[]
+     */
+    const ALL_TABLES = array(
+        'vulocart_products',
+        'vulocart_product_variants',
+        'vulocart_product_variant_options',
+        'vulocart_product_variant_stock_log',
+        'vulocart_terms',
+        'vulocart_attributes',
+        'vulocart_attribute_values',
+        'vulocart_reviews',
+        'vulocart_carts',
+        'vulocart_cart_items',
+        'vulocart_checkout_sessions',
+        'vulocart_orders',
+        'vulocart_order_items',
+        'vulocart_payment_transactions',
+        'vulocart_customers',
+        'vulocart_customer_addresses',
+        'vulocart_customer_notes',
+        'vulocart_coupons',
+        'vulocart_download_grants',
+        'vulocart_shipping_zones',
+        'vulocart_shipping_rates',
+        'vulocart_tax_rates',
+        'vulocart_ai_usage_log',
+        'vulocart_migration_map',
+    );
+
+    /**
+     * Uninstall routine (register_uninstall_hook). Keeps everything unless Settings → Advanced says "Delete
+     * everything", so deleting the plugin by accident never destroys a store. VuloCart Pro's own tables and options,
+     * and the Shop, Cart, Checkout and My account pages, are left alone.
+     *
+     * @return void
+     */
+    public static function uninstall() {
+        $settings = get_option( Utill::SETTINGS_KEY, array() );
+
+        if ( ! is_array( $settings ) || 'delete_everything' !== ( $settings['keep_data_uninstall'] ?? 'keep_data' ) ) {
+            return;
+        }
+
+        global $wpdb;
+
+        \VuloCart\Downloads\Application\PrivateFiles::delete_all();
+
+        foreach ( self::ALL_TABLES as $table ) {
+            // Table identifiers can't be prepared placeholders; the name is a constant from this class.
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->query( "DROP TABLE IF EXISTS `{$wpdb->prefix}{$table}`" );
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $options = $wpdb->get_col(
+            $wpdb->prepare(
+                "SELECT option_name FROM {$wpdb->options} WHERE ( option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s ) AND option_name NOT LIKE %s",
+                $wpdb->esc_like( 'vulocart_' ) . '%',
+                $wpdb->esc_like( '_transient_vulocart_' ) . '%',
+                $wpdb->esc_like( '_transient_timeout_vulocart_' ) . '%',
+                '%' . $wpdb->esc_like( 'vulocart_pro_' ) . '%'
+            )
+        );
+
+        foreach ( $options as $option ) {
+            delete_option( $option );
+        }
+
+        delete_metadata( 'user', 0, \VuloCart\Customer\Application\CustomerService::PHONE_USER_META_KEY, '', true );
+
+        foreach ( array( \VuloCart\Cart\Application\CartCleanupScheduler::CRON_HOOK, \VuloCart\Payment\Application\AbandonedPayments::CRON_HOOK ) as $hook ) {
+            wp_clear_scheduled_hook( $hook );
+        }
+
+        if ( class_exists( \VuloLabs\Engagement\Engagement::class ) ) {
+            \VuloLabs\Engagement\Engagement::uninstall_plugin_data( 'vulocart' );
+        }
+    }
 }

@@ -67,6 +67,21 @@ class Settings extends \WP_REST_Controller {
 			$option_name = $request->get_param( 'settingName' );
 			$option_name = str_replace( '-', '_', 'moowoodle_' . $option_name . '_settings' );
 
+			// The whole SSO trust rests on this secret (AES-GCM key and HMAC key are both
+			// derived from it) - a short one is brute-forceable offline from a captured
+			// passkey, so a weak value is rejected here rather than silently accepted.
+			if ( is_array( $settings ) && array_key_exists( 'moowoodle_sso_secret_key', $settings ) ) {
+				$sso_secret = (string) $settings['moowoodle_sso_secret_key'];
+
+				if ( '' !== $sso_secret && strlen( $sso_secret ) < 32 ) {
+					return new \WP_Error(
+						'moowoodle_weak_sso_secret',
+						__( 'The SSO secret key must be at least 32 characters.', 'moowoodle' ),
+						array( 'status' => 400 )
+					);
+				}
+			}
+
 			// save the settings in database.
 			MooWoodle()->setting->update_option( $option_name, $settings );
 

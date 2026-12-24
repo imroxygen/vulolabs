@@ -116,9 +116,10 @@ class Notifier {
 			return self::event( $notification, 'skipped', __( 'No valid recipient address.', 'vuloform' ) );
 		}
 
-		// A placeholder is filled with what a visitor typed; the cap keeps a form from being used to
-		// mail a long list of strangers.
-		$recipients = array_slice( array_values( array_unique( $recipients ) ), 0, self::MAX_RECIPIENTS );
+		// A field placeholder is filled with what a visitor typed, so only one such address is kept -
+		// otherwise a form could be used to mail a long, visitor-chosen list of strangers.
+		$cap        = self::has_field_placeholder( $notification['to'], $form ) ? 1 : self::MAX_RECIPIENTS;
+		$recipients = array_slice( array_values( array_unique( $recipients ) ), 0, $cap );
 
 		// A subject is a header: it must stay on one line.
 		$subject = trim( preg_replace( '/[\r\n]+/', ' ', Formatter::fill( ! empty( $notification['subject'] ) ? $notification['subject'] : __( 'New submission: {form_title}', 'vuloform' ), $form, $values ) ) );
@@ -184,8 +185,9 @@ class Notifier {
 		$sent    = 0;
 
 		$numbers = array_filter( array_map( 'trim', preg_split( '/[,;]+/', Formatter::fill( $notification['to'], $form, $values ) ) ), 'strlen' );
+		$cap     = self::has_field_placeholder( $notification['to'], $form ) ? 1 : self::MAX_RECIPIENTS;
 
-		foreach ( array_slice( array_values( array_unique( $numbers ) ), 0, self::MAX_RECIPIENTS ) as $number ) {
+		foreach ( array_slice( array_values( array_unique( $numbers ) ), 0, $cap ) as $number ) {
 			$result = vulomail_send_sms( $number, $message, array( 'source' => 'vuloform' ) );
 
 			if ( true === $result ) {
@@ -216,6 +218,24 @@ class Notifier {
 			'<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#1d2327;max-width:600px;">%s</div>',
 			nl2br( $filled )
 		);
+	}
+
+	/**
+	 * Whether a `to` template names one of the form's own fields, meaning the address or number it
+	 * resolves to at send time is whatever the visitor typed, not something the site owner fixed.
+	 *
+	 * @param string $to   The notification's `to` template, unfilled.
+	 * @param array  $form Form.
+	 * @return bool
+	 */
+	private static function has_field_placeholder( $to, array $form ) {
+		foreach ( $form['schema']['fields'] as $field ) {
+			if ( false !== strpos( (string) $to, '{' . $field['key'] . '}' ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

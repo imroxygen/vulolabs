@@ -110,6 +110,33 @@ class ConnectionRepository {
 	}
 
 	/**
+	 * Labels of secret fields that have a stored value but can no longer be decrypted (e.g. WordPress's salts were rotated). These show up as "missing" from missing_fields() too, but deserve their own message: re-entering the credential is the fix, the field was never actually empty.
+	 *
+	 * @param array $connection Stored record.
+	 * @return string[] Field labels.
+	 */
+	public function undecryptable_fields( array $connection ) {
+		$definition = $this->providers->definition( $connection['channel'], $connection['provider'] );
+
+		if ( ! $definition ) {
+			return array();
+		}
+
+		$raw      = $connection['settings'] ?? array();
+		$flagged = array();
+
+		foreach ( $definition['fields'] as $field ) {
+			$stored = (string) ( $raw[ $field['key'] ] ?? '' );
+
+			if ( ! empty( $field['secret'] ) && 0 === strpos( $stored, Secrets::PREFIX ) && '' === $this->secrets->decrypt( $stored ) ) {
+				$flagged[] = $field['label'];
+			}
+		}
+
+		return $flagged;
+	}
+
+	/**
 	 * A connection is usable when it is enabled and has every required field.
 	 *
 	 * @param array|null $connection Stored record.

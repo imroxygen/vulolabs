@@ -21,7 +21,21 @@
         },
         {
             "type": "path",
+            "url": "../../packages/php/integrations",
+            "options": {
+                "symlink": false
+            }
+        },
+        {
+            "type": "path",
             "url": "../../packages/php/logging",
+            "options": {
+                "symlink": false
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../packages/php/plugin-lifecycle",
             "options": {
                 "symlink": false
             }
@@ -38,7 +52,9 @@
     "require": {
         "php": ">=8.0",
         "vulolabs/engagement": "*",
-        "vulolabs/logging": "*"
+        "vulolabs/integrations": "*",
+        "vulolabs/logging": "*",
+        "vulolabs/plugin-lifecycle": "*"
     },
     "config": {
         "platform": {

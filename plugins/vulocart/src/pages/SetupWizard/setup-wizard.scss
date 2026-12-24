@@ -1,0 +1,41 @@
+// The frame, the step rail and the buttons are zyra's SetupWizardComponent; only the page list is drawn here.
+.vulocart-setup-pages {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid #e5e7eb;
+	border-radius: 0.5rem;
+
+	li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin: 0;
+		padding: 0.875rem 1rem;
+
+		& + li {
+			border-top: 1px solid #e5e7eb;
+		}
+	}
+
+	label {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	strong,
+	label span span {
+		display: block;
+	}
+
+	label span span {
+		color: #6b7280;
+	}
+
+	a {
+		white-space: nowrap;
+		text-decoration: underline;
+	}
+}

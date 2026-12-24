@@ -29,10 +29,14 @@ interface VuloCartLocalizer {
 	/** The store's own country code (Settings → General), the default for admin address forms. */
 	store_country?: string;
 	active_plugins: string[];
+	/** The VuloMail plugin: whether it is active, and where to get it or edit the emails (Integrations\VuloMail\Integration). */
+	vulomail: { installed: boolean; can_activate: boolean; plugin_url: string; templates_url: string };
 	shop_url: string;
 	site_url: string;
 	/** Display name of the signed-in user (Dashboard greeting). */
 	user_display_name?: string;
+	/** Settings → Inventory low-stock level (units). */
+	low_stock_threshold?: number;
 	/** Settings → General date format, PHP `date()` syntax (services/formatWpDate.ts). */
 	date_format: string;
 	/** Settings → General time format, PHP `date()` syntax. */
@@ -43,7 +47,7 @@ interface VuloCartLocalizer {
 
 /**
  * Printed unconditionally on every frontend page load (classes/Block.php's
- * `print_frontend_config()`) - a separate, much smaller global than
+ * `enqueue_frontend_config()`) - a separate, much smaller global than
  * `VuloCartLocalizer` above, since frontend blocks (src/blocks/*) have no
  * wp-admin context, no nonce (Cart/Order's REST routes are deliberately
  * public - see classes/RestAPI/Controllers/Cart.php's own docblock), and
@@ -75,6 +79,10 @@ interface VuloCartFrontendData {
 	cartPageUrl: string | null;
 	/** The shop page (the page holding the Product Collection block). */
 	shopPageUrl: string | null;
+	/** The customer account page (the page holding the Account block), when one exists. */
+	accountPageUrl?: string | null;
+	/** REST nonce for the signed-in shopper's own requests; empty for a guest. */
+	restNonce?: string;
 	/** `single_page`|`multi_step` - Domain\Checkout\CheckoutMode::free()'s own two values, read by Checkout.tsx to pick which mode it mounts CheckoutEngine in. */
 	checkoutMode: string;
 	/** `page` or a vulocart-pro style: popup, drawer, hosted, one_click. */
@@ -83,6 +91,8 @@ interface VuloCartFrontendData {
 	checkoutSteps: string[];
 	/** The optional checkout fields turned on: name, phone, address_2. */
 	checkoutFields: string[];
+	/** Whether the order summary offers a coupon field (the Coupons module is on). */
+	couponsEnabled?: boolean;
 	homeUrl: string;
 	userEmail: string;
 	/** The WordPress session: a signed-in user's details with a sign-out link, or just a login link for a guest. */

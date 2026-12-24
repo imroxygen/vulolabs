@@ -34,7 +34,6 @@ class Shortcode {
      * @return void
      */
     public function frontend_scripts() {
-        wp_deregister_style( 'wc-blocks-style' );
         if ( CatalogX()->modules->is_active( 'quote' ) ) {
             FrontendScripts::enqueue_frontend_assets();
             FrontendScripts::enqueue_script( 'catalogx-quote-cart-view-script' );

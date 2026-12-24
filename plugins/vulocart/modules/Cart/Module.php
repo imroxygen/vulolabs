@@ -44,6 +44,7 @@ class Module {
         VuloCart()->cart_service = $service;
 
         new Rest();
+        new Application\ShopperCurrency();
         new Application\CartCleanupScheduler( $service );
     }
 }

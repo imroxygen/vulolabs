@@ -62,7 +62,7 @@ class Utill {
      * Most values are read by Shipping\Application\ShippingService, Taxes\Application\TaxService,
      * Payment\Application\PaymentService and Order\Application\OrderService::create_from_cart(), which use them to
      * work out the shipping cost, tax amount and initial payment status on the server. Checkout options (guest
-     * checkout, terms, phone number) are sent to the checkout block by Block::print_frontend_config() and checked
+     * checkout, terms, phone number) are sent to the checkout block by Block::enqueue_frontend_config() and checked
      * again on the server by Order\Rest::create_item().
      *
      * There is no on/off key for MCP or AI: turning those on is done by activating their module on the Modules
@@ -122,6 +122,15 @@ class Utill {
         'enable_bank_transfer'          => array(),
         'bank_transfer_instructions'    => '',
         'enable_cash_on_delivery'       => array(),
+        'enable_stripe'                 => array(),
+        'stripe_publishable_key'        => '',
+        'stripe_secret_key'             => '',
+        'stripe_webhook_secret'         => '',
+        'enable_paypal'                 => array(),
+        'paypal_sandbox'                => array(),
+        'paypal_client_id'              => '',
+        'paypal_client_secret'          => '',
+        'paypal_webhook_id'             => '',
         'payment_capture_mode'          => 'immediate',
 
         // Shipping.
@@ -146,6 +155,8 @@ class Utill {
 
         // Advanced.
         'enable_debug_logging'          => array(),
+        // What deleting the plugin does with the store's data: keep_data or delete_everything (Install::uninstall()).
+        'keep_data_uninstall'           => 'keep_data',
     );
 
     /**

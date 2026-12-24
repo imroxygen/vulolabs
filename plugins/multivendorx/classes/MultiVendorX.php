@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use MultiVendorX\Utill;
 use MultiVendorX\Abilities\Abilities;
+use VuloLabs\PluginLifecycle\PluginLifecycle;
 
 /**
  * MultiVendorX Class.
@@ -194,7 +195,8 @@ final class MultiVendorX {
         $this->container['widgets']         = new Widgets();
         $this->container['pattern']         = new Pattern();
         $this->container['migration']       = new Migration\Cron();
-        $this->container['migration_notice'] = new Migration\LegacyPluginDeactivation();
+        // Own option/action/hooks, scoped to this plugin - see VuloLabs\PluginLifecycle\PluginLifecycle.
+        $this->container['migration_notice'] = PluginLifecycle::instance()->deactivation( 'multivendorx' );
         $this->container['vulomail']        = new Integrations\VuloMail\Integration();
         $this->container['vuloform']        = new Integrations\VuloForm\Integration();
         $this->container['abilities']       = new Abilities();
@@ -261,6 +263,30 @@ final class MultiVendorX {
         }
 
         return $links;
+    }
+
+    /**
+     * Queue a legacy marketplace plugin (Dokan/WC Vendors/WCFM) for admin-confirmed
+     * deactivation, once its order/commission data has already been migrated into
+     * MultiVendorX. Called by the Migration\* classes in place of deactivating it directly -
+     * see VuloLabs\PluginLifecycle\Deactivation. Keeps MultiVendorX's own notice copy in one
+     * place, since the shared package knows nothing about this migration.
+     *
+     * @param string $basename Plugin basename, e.g. 'dokan-lite/dokan.php'.
+     * @return void
+     */
+    public function request_legacy_plugin_deactivation( $basename ) {
+        $this->migration_notice->request(
+            $basename,
+            array(
+                'source'            => 'multivendorx',
+                'title'              => __( 'MultiVendorX migration complete', 'dc-woocommerce-multi-vendor' ),
+                'description'        => __( 'Your order and commission data has been migrated to MultiVendorX. The previous marketplace plugin is still active - deactivate it now?', 'dc-woocommerce-multi-vendor' ),
+                'deactivate_label'   => __( 'Deactivate now', 'dc-woocommerce-multi-vendor' ),
+                'dismiss_label'      => __( 'Not now', 'dc-woocommerce-multi-vendor' ),
+                'forbidden_message'  => __( 'You do not have permission to do this.', 'dc-woocommerce-multi-vendor' ),
+            )
+        );
     }
 
     /**

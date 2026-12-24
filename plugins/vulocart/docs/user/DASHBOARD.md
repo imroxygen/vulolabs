@@ -1,48 +1,57 @@
 # Dashboard
 
-**VuloCart → Dashboard** is the first screen you see. It shows how your store is doing and what needs your attention today.
+**VuloCart → Dashboard** is the first screen you see. It shows how your store is doing and what to do next.
 
 ## What it does
 
-The Dashboard reads your orders, customers and stock and turns them into figures, a chart and short to-do lists. Nothing here changes data; every item links to the screen where you can act.
+The Dashboard reads your orders, customers and stock and turns them into a to-do list, a chart and a few figures. Nothing here changes data; every item links to the screen where you can act.
 
 ## Why it matters
 
-You see problems early: unpaid orders, orders waiting to be fulfilled, products that are almost out of stock, reviews waiting for approval.
+You see problems early: paid orders that have not shipped, money still to collect, products that are almost sold out, reviews waiting for approval.
 
 ## How to use it
 
-1. Choose a **date range** at the top: **7 days**, **30 days** or **90 days**. The choice is remembered in your browser.
-2. Read the **Key figures**: Revenue, Orders, Average order and New customers. Each shows the change against the previous period of the same length ("vs previous 30 days").
-3. Look at the **Sales** chart. Use the **chart metric** switch to see revenue or orders per day. The chart also shows your average per day and your best day.
-4. Check **What needs your attention**. Each line has a button that takes you to the fix:
-   - **Restock** - products that are out of stock
-   - **Fulfil** - paid orders that are not yet fulfilled
-   - **Review** - orders that are still awaiting payment
-   - **Reorder** - products that are running low
-   - **Moderate** - product reviews waiting for approval
+1. Read the greeting at the top: how many things need you, what you took **today** and how the **month so far** compares.
+2. Work through **To do**. Click a row to act on it; finished items leave the list by themselves.
+3. Pick **7d**, **30d** or **90d** to choose the days the sales figures cover.
 
-   When there is nothing to do the panel says "You're all caught up" and offers **Create a coupon** (a Pro feature).
-5. **Recent orders** lists the latest orders with their payment and fulfillment status. Press **All orders** for the full list.
-6. **Top products** shows your best sellers and how much of your revenue they bring.
-7. **Stock health** shows how many products are healthy, low or out of stock, and lists the ones that need action.
+### To do
 
-The header buttons **Add product**, **Create order** and **View store** are shortcuts.
+| Group | What is in it |
+|---|---|
+| **Overdue**, **Today** | Paid orders to ship, unpaid orders to follow up, products that are out of stock or running low, reviews to approve |
+| **Get started** | On a new store: **Set up your store** (opens the setup wizard, see [GETTING-STARTED](GETTING-STARTED.md#3-set-up-your-store)), **Add your first product** and **Place a test order** |
+| **When you have a minute** | Ideas that fit your store, such as **Take card payments**, **Fix prices**, **Add photos**, finishing drafts, or a coupon to **Win back past customers** |
 
-### First-time checklist
+When there is nothing to do it says "You're all caught up".
 
-Before your first order the Dashboard shows "Get ready for your first order" with three steps: **Add products**, **Set up payments** and **Place a test order**.
+### Sales figures
+
+| Part | What it shows |
+|---|---|
+| **Revenue**, **Orders**, **Average order**, **New customers** | Each compared with the same number of days before. Revenue is what paid orders brought in, less refunds: a part refund takes off only the amount refunded |
+| Chart | Revenue per day. The dashed line is the days before |
+| **Latest orders** | The newest orders. **View all** opens the full list |
+| **Customers** | How many buyers ordered for the first time and how many came back |
+| **Best sellers** | Your top products, and roughly how long their stock will last |
+
+For any dates, a breakdown by week or month, and a CSV export, use **VuloCart → Reports** ([REPORTS](REPORTS.md)).
+
+### Moving from WooCommerce
+
+While WooCommerce is active and holds products, coupons, customers or orders VuloCart has not copied yet, a **Bring your WooCommerce store into VuloCart** card offers to migrate them, then to deactivate WooCommerce. See [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md).
 
 ### Store insights (Pro)
 
-With VuloCart Pro and the Analytics module switched on, a **Store insights** section appears with conversion, lifetime value, retention, the checkout funnel, abandoned carts, top customers, AI insights and stock forecasts. Without it the section is not shown.
+With VuloCart Pro and the Analytics module switched on, a **Store insights** section adds conversion, lifetime value, retention, the checkout funnel, abandoned carts, top customers, AI insights and stock forecasts.
 
 ## Settings that affect it
 
 | Setting | Where | Effect |
 |---|---|---|
 | Store currency | Settings → General | Currency used for the figures |
-| Low stock threshold | Settings → General | A product at or below it counts as "low" |
+| Low stock threshold | Settings → General | A product with this many units or fewer counts as running low |
 
 ## Related
 

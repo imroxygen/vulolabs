@@ -32,6 +32,14 @@ interface ProductRepositoryInterface {
     public function find( int $id ): ?Product;
 
     /**
+     * Finds one product by id, reading the database even when this request already loaded it.
+     *
+     * @param int $id Product id.
+     * @return Product|null
+     */
+    public function refresh( int $id ): ?Product;
+
+    /**
      * Returns a page of products, optionally filtered.
      *
      * @param array{page?: int, per_page?: int, type?: string, status?: string} $args Pagination/filter args.

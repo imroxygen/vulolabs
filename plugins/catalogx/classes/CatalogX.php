@@ -247,7 +247,6 @@ final class CatalogX {
      */
     public function deactivate() {
         delete_option( Utill::CATALOGX_OTHER_SETTINGS['installed'] );
-        delete_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_page_install'] );
         flush_rewrite_rules();
 
         $this->services['log_cleanup']->unschedule();

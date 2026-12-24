@@ -274,6 +274,10 @@ class Telemetry {
             'title'       => 'Help us improve VuloMail',
             'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, email delivery configuration, and server/theme details. This helps us improve email deliverability, troubleshoot sending issues, and provide better support. We never collect the content of your emails or your recipients\' personal information. Sharing this data is entirely optional, and VuloMail works the same either way.',
         ),
+        'vulocart'     => array(
+            'title'       => 'Help us improve VuloCart',
+            'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, and server/theme details. This helps us improve store functionality, troubleshoot compatibility issues, and provide better support. We never collect your customers\' personal information, orders or payment details. Sharing this data is entirely optional, and VuloCart works the same either way.',
+        ),
         'vulopilot'    => array(
             'title'       => 'Help us improve VuloPilot',
             'description' => 'With your permission, we\'d like to collect some non-sensitive diagnostic data - your site URL, your name and admin email, active plugins, website health and configuration details, and server/theme information. This helps us improve website monitoring, troubleshoot compatibility issues, and provide better support. We never collect your visitors\' personal information or private website content. Sharing this data is entirely optional, and VuloPilot works the same either way.',

@@ -51,3 +51,48 @@
 		}
 	};
 }() );
+
+/**
+ * A request to the store's REST API as the signed-in shopper: `vulocartRequest( '/cart/items', { method, headers, body } )`.
+ *
+ * Without the nonce WordPress takes the shopper for a guest: no member prices or products. A nonce expires while a page
+ * stays open or sits in a cache, and WordPress then refuses the request, so it is sent again as a guest.
+ */
+( function () {
+	'use strict';
+
+	window.vulocartRequest = function ( path, options ) {
+		var data = window.vulocartFrontendData || {};
+		var url = data.apiUrl + '/' + data.restUrl + path;
+
+		if ( ! data.restNonce ) {
+			return fetch( url, options );
+		}
+
+		var init = Object.assign( {}, options );
+
+		init.headers = Object.assign( {}, init.headers, { 'X-WP-Nonce': data.restNonce } );
+
+		return fetch( url, init ).then( function ( response ) {
+			if ( 403 !== response.status ) {
+				return response;
+			}
+
+			return response
+				.clone()
+				.json()
+				.catch( function () {
+					return {};
+				} )
+				.then( function ( error ) {
+					if ( ! error || 'rest_cookie_invalid_nonce' !== error.code ) {
+						return response;
+					}
+
+					data.restNonce = '';
+
+					return fetch( url, options );
+				} );
+		} );
+	};
+}() );

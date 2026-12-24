@@ -153,7 +153,7 @@ class Reviews extends \WP_REST_Controller {
         }
 
         // At most five reviews an hour from one address.
-        $address = filter_input( INPUT_SERVER, 'REMOTE_ADDR', FILTER_VALIDATE_IP );
+        $address = isset( $_SERVER['REMOTE_ADDR'] ) ? filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ), FILTER_VALIDATE_IP ) : false; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated as an IP address. filter_input( INPUT_SERVER ) returns nothing on some FastCGI hosts, which would put every visitor in one bucket.
         $key     = 'vulocart_review_' . md5( $address ? $address : 'unknown' );
         $sent    = (int) get_transient( $key );
 

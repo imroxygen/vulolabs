@@ -24,7 +24,7 @@ class Util {
      *
      * @return bool
      */
-    public static function is_available() {
+    public static function is_user_eligible_for_enquiry() {
         // Get the current user.
         $current_user = CatalogX()->current_user;
 
@@ -68,7 +68,7 @@ class Util {
      * @param int $product_id The product ID to check availability for.
      * @return bool True if enquiry is available, false otherwise.
      */
-    public static function is_available_for_product( $product_id ) {
+    public static function is_product_eligible_for_enquiry( $product_id ) {
         if ( Utill::is_product_excluded( $product_id, 'enquiry' ) ) {
             return false;
         }

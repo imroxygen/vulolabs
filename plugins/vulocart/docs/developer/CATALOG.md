@@ -33,6 +33,18 @@ One table, `vulocart_products`, holds every product of every type. The columns e
 
 The editor decides which cards a type needs from `src/pages/Products/typeProfiles.ts`: a card or field appears only if the merchant cannot sell that kind of product without it (a course never asks for a package weight). The REST controller keeps matching lists (`SUBTYPES`, `TYPE_DETAIL_FIELDS`) so nothing else is ever stored. Types the store has switched off under **Product Types** are not offered when adding a product.
 
+### What can be sold
+
+`Controllers\ProductTypes` decides whether a product can be bought right now:
+
+- Free sells `physical` and `digital` (`FREE_TYPES`). Every other type needs the vulocart-pro module in `PRO_REQUIRED` (a subscription needs `recurring-billing`, a booking `bookings`, and so on).
+- Some subtypes need a module too (`SUBTYPE_MODULES`): Variable needs `product-variants`, Pre-order and Made to order `pre-orders`, Software & keys `licensing`.
+- `purchase_block_reason( $product )` returns the reason a product cannot be bought, or null. The cart asks it when a line is added and checks every line again before payment and before the order is written, so a store never sells something nothing will deliver.
+- Creating a product of a locked type or subtype is refused (403). Existing ones stay as they are and can be edited, but not bought. Nothing is deleted.
+- `is_coming_soon( $type )` is true when Pro is licensed but no installed plugin has the module.
+
+Whether a line ships is a separate question: `CartService::item_needs_shipping()` (filter `vulocart_cart_item_needs_shipping`) and `needs_shipping( $cart )` for the whole cart.
+
 ### Prices
 
 A product can have several prices, stored in `meta['prices']` and normalised by `Product::prices()`. Each price has an id, a type, a label, an amount, an optional sale amount, a currency and an active flag; exactly one is the default.
@@ -55,7 +67,7 @@ Events: `term_created`, `term_updated`, `term_deleted`.
 
 ## Attributes
 
-`vulocart_attributes` (for example Color) and `vulocart_attribute_values` (Red, Blue). `Application\AttributeService` manages them; the `/attributes` routes expose them. vulocart-pro's Variants module uses them to generate variants.
+`vulocart_attributes` (for example Color) and `vulocart_attribute_values` (Red, Blue). `Application\AttributeService` manages them; the `/attributes` routes expose them. The Product Variants module can start a Variable product's options from them.
 
 Events: `attribute_created`, `attribute_updated`, `attribute_deleted`.
 

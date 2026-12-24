@@ -1,9 +1,9 @@
 import { __ } from '@wordpress/i18n';
-import VuloCloudAiPanel from '../components/Settings/VuloCloudAiPanel';
+import IntegrationPanels from '../components/Settings/IntegrationPanels';
 
 /**
- * Integrations: one flat page with one section per integration (Email, MCP, VuloCloud AI). The declarative sections
- * are drawn and autosaved by InputRenderer; the AI section is a connection panel, not a field list, so it is rendered
+ * Integrations: one flat page with one section per integration (Email, MCP, VuloMail, VuloCloud AI). The declarative sections
+ * are drawn and autosaved by InputRenderer; the last two are panels, not field lists, so they are rendered
  * after them through `AfterComponent` (Settings.tsx).
  *
  * Backed by the Email and MCP sections of `Utill::SETTINGS_DEFAULTS`:
@@ -20,7 +20,7 @@ export default {
 	groupBySections: true,
 	hideSettingHeader: true,
 	submitUrl: 'settings',
-	AfterComponent: VuloCloudAiPanel,
+	AfterComponent: IntegrationPanels,
 	modal: [
 		{
 			key: 'email-section-notifications',

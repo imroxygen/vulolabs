@@ -20,12 +20,13 @@ defined( 'ABSPATH' ) || exit;
 class CartItemRejected extends \InvalidArgumentException {
 
     /**
-     * Turns a listener's WP_Error into this exception.
+     * Turns a listener's WP_Error into this exception. The message is HTML-escaped, like every message this exception
+     * carries (it reaches REST responses as is; the storefront and admin decode it for display).
      *
      * @param \WP_Error $error The listener's error.
      * @return self
      */
     public static function from_error( \WP_Error $error ): self {
-        return new self( $error->get_error_message() );
+        return new self( esc_html( $error->get_error_message() ) );
     }
 }

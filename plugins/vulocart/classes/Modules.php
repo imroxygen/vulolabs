@@ -60,7 +60,7 @@ class Modules {
      * Checkout → Steps shown), not a module. Shipping and Taxes are real options - a store may not need them - so
      * they keep a card.
      */
-    const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review' );
+    const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review', 'downloads' );
 
     /**
      * Modules constructor.
@@ -317,7 +317,7 @@ class Modules {
                 'taxes'       => array( 'stripe-tax', 'tax-ids' ),
                 'bulk-editor' => array( 'csv-import', 'product-templates' ),
                 'mcp'         => array( 'mcp-server' ),
-                'coupons'     => array( 'gift-cards', 'pricing-rules', 'abandoned-checkout', 'checkout-links', 'upsells' ),
+                'coupons'     => array( 'gift-cards', 'pricing-rules', 'abandoned-checkout', 'checkout-links', 'upsells', 'order-bumps' ),
                 'inventory'   => array( 'suppliers', 'stock-alerts' ),
                 'ai'          => array( 'catalog-ai', 'checkout-ai', 'support-ai', 'vector-search' ),
             )

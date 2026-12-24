@@ -21,12 +21,15 @@ Looking for code-level detail? See [../developer](../developer/README.md). Using
 
 | Area | Guide | What you will do |
 |---|---|---|
-| Overview | [DASHBOARD](DASHBOARD.md) | See sales, what needs attention and your stock |
+| Overview | [DASHBOARD](DASHBOARD.md) | See today's takings, what to do next and how sales compare |
+| Overview | [REPORTS](REPORTS.md) | Sales for any dates, by product, payment method and coupon; CSV export |
 | Catalog | [ORGANIZING-PRODUCTS](ORGANIZING-PRODUCTS.md) | Categories, brands, collections, tags, attributes and product types |
 | Sales | [ORDERS](ORDERS.md) | Take, track, fulfil and refund orders |
+| Sales | [COUPONS](COUPONS.md) | Create discount codes shoppers enter at checkout |
 | People | [CUSTOMERS](CUSTOMERS.md) | See who buys, their addresses and your notes |
 | Feedback | [REVIEWS](REVIEWS.md) | Approve or reject product reviews |
 | Checkout | [SELL-ANYWHERE](SELL-ANYWHERE.md) | Put a Buy button, cart and checkout on any website with JavaScript |
+| Setup | [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md) | Copy a WooCommerce store's products, coupons, customers and orders into VuloCart |
 | Setup | [SETTINGS](SETTINGS.md) | Find any setting |
 | Setup | [MODULES](MODULES.md) | Switch features on and off |
 | AI | [AI](AI.md) | Connect VuloCloud and see your AI usage |

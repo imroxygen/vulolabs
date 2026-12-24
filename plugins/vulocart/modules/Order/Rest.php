@@ -218,6 +218,10 @@ class Rest extends \WP_REST_Controller {
             'fulfillment_status' => $order->fulfillment_status,
             'refunded_amount'    => $order->refunded_amount,
             'currency'           => $order->currency,
+            // One unit of the store currency in the order's; 1 when they are the same.
+            'exchange_rate'      => $order->exchange_rate,
+            'store_currency'     => \VuloCart\Currency::code(),
+            'store_total'        => $order->in_store_currency( (float) $order->total ),
             'subtotal'           => $order->subtotal,
             'shipping_method'    => $order->shipping_method,
             'shipping_cost'      => $order->shipping_cost,
@@ -231,9 +235,19 @@ class Rest extends \WP_REST_Controller {
             'shipping_address'   => $order->shipping_address,
             'item_count'         => array_sum( array_map( fn( $item ) => $item->quantity, $order->items ) ),
             'items'              => array_map( array( $this, 'format_order_item_for_response' ), $order->items ),
-            'discount_total'     => max( 0, round( (float) $order->subtotal + (float) $order->shipping_cost + (float) $order->tax_amount - (float) $order->total, 2 ) ),
+            'discount_total'     => \VuloCart\Order\Domain\OrderCharges::discount( $order ),
+            // Charged besides products, shipping and tax, e.g. a refundable deposit.
+            'charges'            => \VuloCart\Order\Domain\OrderCharges::of_order( $order ),
+            // The coupon codes the order used and what each took off (Coupons module). `coupon` is the first, or null.
+            'coupons'            => \VuloCart\Coupons\Discounts::order_coupons( $order->meta ),
+            'coupon'             => \VuloCart\Coupons\Discounts::order_coupons( $order->meta )[0] ?? null,
             'payment_requests'   => isset( $order->meta['payment_requests'] ) && is_array( $order->meta['payment_requests'] ) ? array_values( $order->meta['payment_requests'] ) : array(),
             'tags'               => isset( $order->meta['tags'] ) && is_array( $order->meta['tags'] ) ? array_values( $order->meta['tags'] ) : array(),
+            // An order copied from another store (classes/Migration/): where from, and its number there.
+            'migrated_from'      => isset( $order->meta['migrated_from'] ) ? array(
+                'source'       => (string) $order->meta['migrated_from'],
+                'order_number' => (string) ( $order->meta['woocommerce_order_number'] ?? '' ),
+            ) : null,
             'customer'           => $this->customer_summary( $order ),
             'created_at'         => $order->created_at,
             'updated_at'         => $order->updated_at,
@@ -241,6 +255,9 @@ class Rest extends \WP_REST_Controller {
 
         if ( $include_token ) {
             $response['access_token'] = $order->access_token;
+            // Only for the buyer who just placed it: download links and codes carry their own credentials.
+            $response['sections']    = \VuloCart\Notifications\OrderSections::for_order( $order, 'confirmation' );
+            $response['account_url'] = \VuloCart\Notifications\OrderEmails::account_link( $order );
         }
 
         return $response;
@@ -328,7 +345,11 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );
         }
 
-        return rest_ensure_response( $this->prepare_order_for_response( $order ) );
+        $response             = $this->prepare_order_for_response( $order );
+        $response['sections'] = \VuloCart\Notifications\OrderSections::for_order( $order, 'tracking' );
+        $response['payment']  = isset( VuloCart()->order_payments ) ? VuloCart()->order_payments->offer( $order ) : null;
+
+        return rest_ensure_response( $response );
     }
 
     /**
@@ -408,10 +429,14 @@ class Rest extends \WP_REST_Controller {
         $billing_address  = null;
         $shipping_address = null;
 
+        // Nothing to ship (downloads, online access): the billing address needs only a country.
+        $cart  = VuloCart()->cart_service->find_cart( $cart_token );
+        $ships = ! $cart || VuloCart()->cart_service->needs_shipping( $cart );
+
         if ( $address_service && is_array( $billing_address_param ) && ! empty( $billing_address_param ) ) {
             $billing_address = $address_service->sanitize( $billing_address_param );
 
-            if ( ! $address_service->validate( $billing_address ) ) {
+            if ( ! $address_service->validate( $billing_address, $ships ? null : \VuloCart\Address\Application\AddressService::BILLING_ONLY_REQUIRED_FIELDS ) ) {
                 return new \WP_Error( 'vulocart_invalid_billing_address', esc_html__( 'Billing address is missing required fields.', 'vulocart' ), array( 'status' => 400 ) );
             }
         }
@@ -440,6 +465,15 @@ class Rest extends \WP_REST_Controller {
                 $shipping_method,
                 $payment_method,
                 $payment_intent_id
+            );
+        } catch ( \VuloCart\Order\Domain\OrderRefused $exception ) {
+            return new \WP_Error(
+                'vulocart_cart_item_rejected',
+                $exception->getMessage(),
+                array(
+                    'status'    => 409,
+                    'pay_again' => $exception->pay_again,
+                )
             );
         } catch ( \VuloCart\Cart\Domain\CartItemRejected $exception ) {
             return new \WP_Error( 'vulocart_cart_item_rejected', $exception->getMessage(), array( 'status' => 409 ) );
@@ -702,6 +736,10 @@ class Rest extends \WP_REST_Controller {
         }
 
         $order = VuloCart()->order_service->refund_order_via_gateway( absint( $request->get_param( 'id' ) ), (float) $amount );
+
+        if ( is_wp_error( $order ) ) {
+            return $order;
+        }
 
         if ( ! $order ) {
             return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );

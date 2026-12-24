@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T08:49:23+00:00\n"
+"POT-Creation-Date: 2026-12-23T07:31:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-product-stock-alert\n"
@@ -88,9 +88,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: classes/Admin.php:279
-#: classes/Discovery/Communications.php:73
-#: classes/Discovery/Communications.php:116
-#: classes/Discovery/Communications.php:185
+#: classes/Discovery/Communications.php:74
+#: classes/Discovery/Communications.php:117
+#: classes/Discovery/Communications.php:170
+#: classes/Discovery/Communications.php:238
 #: classes/EngagementProvider.php:126
 msgid "Dismiss"
 msgstr ""
@@ -138,44 +139,58 @@ msgstr ""
 msgid "Quarterly"
 msgstr ""
 
-#: classes/Discovery/Communications.php:58
+#: classes/Discovery/Communications.php:59
 msgid "Customize Your Stock Subscription Forms with VuloForm!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:59
+#: classes/Discovery/Communications.php:60
 msgid "Want more control over the information customers provide when subscribing to product availability alerts? Install and activate VuloForm to access advanced form fields and customize your product stock subscription forms to suit your business needs."
 msgstr ""
 
-#: classes/Discovery/Communications.php:64
+#: classes/Discovery/Communications.php:65
 msgid "VuloForm"
 msgstr ""
 
-#: classes/Discovery/Communications.php:67
-#: classes/Discovery/Communications.php:110
+#: classes/Discovery/Communications.php:68
+#: classes/Discovery/Communications.php:111
 msgid "Learn more"
 msgstr ""
 
-#: classes/Discovery/Communications.php:101
+#: classes/Discovery/Communications.php:102
 msgid "Personalize Your Notification Emails with VuloMail!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:102
+#: classes/Discovery/Communications.php:103
 msgid "Give your product availability notifications a personal touch! Install and activate VuloMail to customize email templates and create branded, professional communication for your customers."
 msgstr ""
 
-#: classes/Discovery/Communications.php:107
+#: classes/Discovery/Communications.php:108
 #: assets/js/index.js:1
 msgid "VuloMail"
 msgstr ""
 
+#: classes/Discovery/Communications.php:153
+msgid "Notifima Pro needs an update"
+msgstr ""
+
+#. translators: %s: Minimum required Notifima Pro version.
+#: classes/Discovery/Communications.php:156
+#, php-format
+msgid "This version of Notifima needs Notifima Pro %s or later. Update Pro to keep every feature working."
+msgstr ""
+
+#: classes/Discovery/Communications.php:164
+msgid "Update now"
+msgstr ""
+
 #. translators: %s: Plugin name.
-#: classes/Discovery/Communications.php:150
+#: classes/Discovery/Communications.php:203
 #, php-format
 msgid "Activate %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: classes/Discovery/Communications.php:159
+#: classes/Discovery/Communications.php:212
 #, php-format
 msgid "Install %s"
 msgstr ""
@@ -429,15 +444,25 @@ msgid "You are not allowed to modify this subscription."
 msgstr ""
 
 #: classes/RestAPI/Controllers/Subscribers.php:261
-#: classes/RestAPI/Controllers/Subscribers.php:364
+#: classes/RestAPI/Controllers/Subscribers.php:272
+#: classes/RestAPI/Controllers/Subscribers.php:402
 msgid "Invalid product."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:355
+#: classes/RestAPI/Controllers/Subscribers.php:284
+msgid "Please wait a moment before trying again."
+msgstr ""
+
+#: classes/RestAPI/Controllers/Subscribers.php:299
+msgid "Please wait before requesting this again."
+msgstr ""
+
+#: classes/RestAPI/Controllers/Subscribers.php:393
 msgid "Customer email is required."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Subscribers.php:381
+#: classes/RestAPI/Controllers/Subscribers.php:413
+#: classes/RestAPI/Controllers/Subscribers.php:430
 #: assets/js/block/subscribe-form/index.js:1
 msgid "Something went wrong. Please try again."
 msgstr ""
@@ -481,7 +506,7 @@ msgid_plural "Unsubscribed <span class=\"count\">( %s )</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/Subscriber.php:606
+#: classes/Subscriber.php:610
 msgid "Notifima Retry Interval"
 msgstr ""
 
@@ -493,32 +518,32 @@ msgstr ""
 msgid "Invalid nonce."
 msgstr ""
 
-#: classes/Utill.php:347
+#: classes/Utill.php:374
 #: assets/js/index.js:1
 msgid "Notification Sent"
 msgstr ""
 
-#: classes/Utill.php:348
+#: classes/Utill.php:375
 #: assets/js/index.js:1
 msgid "Notification Failed"
 msgstr ""
 
-#: classes/Utill.php:349
+#: classes/Utill.php:376
 #: assets/js/index.js:1
 msgid "Subscribed"
 msgstr ""
 
-#: classes/Utill.php:350
+#: classes/Utill.php:377
 #: assets/js/index.js:1
 msgid "Unsubscribed"
 msgstr ""
 
-#: classes/Utill.php:378
+#: classes/Utill.php:405
 #: assets/js/index.js:1
 msgid "Yes"
 msgstr ""
 
-#: classes/Utill.php:378
+#: classes/Utill.php:405
 #: assets/js/index.js:1
 msgid "No"
 msgstr ""

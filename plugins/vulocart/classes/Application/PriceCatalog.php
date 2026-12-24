@@ -109,6 +109,8 @@ class PriceCatalog {
 				'interval_count' => isset( $price['interval_count'] ) ? max( 1, absint( $price['interval_count'] ) ) : 1,
 				'payments'       => isset( $price['payments'] ) && is_numeric( $price['payments'] ) && absint( $price['payments'] ) > 0 ? absint( $price['payments'] ) : null,
 				'trial_days'     => isset( $price['trial_days'] ) ? absint( $price['trial_days'] ) : 0,
+				// Sites a license bought at this price allows (VuloCart Pro's Software Licensing); null uses the product's.
+				'activations'    => isset( $price['activations'] ) && is_numeric( $price['activations'] ) && absint( $price['activations'] ) > 0 ? absint( $price['activations'] ) : null,
 				'is_default'     => ! empty( $price['is_default'] ),
 				'active'         => ! isset( $price['active'] ) || (bool) $price['active'],
 			);

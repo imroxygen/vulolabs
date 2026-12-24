@@ -118,7 +118,15 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_methods( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
-        return rest_ensure_response( VuloCart()->payment_service->get_available_methods() );
+        /**
+         * `vulocart_checkout_payment_methods` - the payment methods this shopper is offered. Leave out one they cannot
+         * use (a wallet with nothing in it). Hiding is not a check: the gateway must still refuse.
+         *
+         * @param array<int, array{id: string, label: string, supports_recurring: bool}> $methods Methods switched on.
+         */
+        $methods = (array) apply_filters( 'vulocart_checkout_payment_methods', VuloCart()->payment_service->get_available_methods() );
+
+        return rest_ensure_response( array_values( $methods ) );
     }
 
     /**
@@ -143,6 +151,13 @@ class Rest extends \WP_REST_Controller {
 
         if ( '' === $cart_token ) {
             return new \WP_Error( 'vulocart_missing_cart_token', __( 'A cart_token (or X-Cart-Token header) is required.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        // An order that already exists, paid from the account page.
+        if ( VuloCart()->order_payments->is_pay_token( $cart_token ) ) {
+            $payment_data = $request->get_param( 'payment_data' );
+
+            return rest_ensure_response( VuloCart()->order_payments->pay( $cart_token, $gateway_id, is_array( $payment_data ) ? $payment_data : array() ) );
         }
 
         $cart = VuloCart()->cart_service->find_cart( $cart_token );
@@ -174,47 +189,90 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_cart_item_rejected', $refusal->get_error_message(), array( 'status' => 409 ) );
         }
 
-        $totals = VuloCart()->cart_service->get_totals( $cart );
-
-        $shipping_method = $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null;
-
-        $shipping_cost = 0.0;
-        try {
-            $shipping_cost = ( $shipping_method ) ? VuloCart()->shipping_service->calculate_cost( $shipping_method ) : 0.0;
-        } catch ( \Exception $e ) {
-            unset( $e );
-        }
-
-        // Tax depends on where the order is going, so the checkout sends the addresses along with the intent request.
-        $tax_amount = 0.0;
-        try {
-            $tax        = VuloCart()->tax_service->calculate_cart(
-                $cart,
-                $this->clean_address( $request->get_param( 'shipping_address' ) ),
-                $this->clean_address( $request->get_param( 'billing_address' ) ),
-                (float) $shipping_cost,
-                array(
-                    'cart_token'     => $cart_token,
-                    'customer_email' => $request->get_param( 'customer_email' ) ? sanitize_email( (string) $request->get_param( 'customer_email' ) ) : null,
-                )
-            );
-            $tax_amount = (float) $tax['amount'];
-        } catch ( \Exception $e ) {
-            unset( $e );
-        }
-
-        $amount = round( $totals['subtotal'] + $shipping_cost + $tax_amount, 2 );
+        $billing_address  = $this->clean_address( $request->get_param( 'billing_address' ) );
+        $shipping_address = $this->clean_address( $request->get_param( 'shipping_address' ) );
+        $shipping_method  = $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null;
 
         $payment_data = $request->get_param( 'payment_data' );
+        $payment_data = is_array( $payment_data ) ? $payment_data : array();
 
-        $result = VuloCart()->payment_service->create_intent(
+        // The second request, after 3-D Secure or PayPal's window, names the payment the first one started and carries
+        // nothing to price the cart with: it is finished for the amount it was started with.
+        $started = VuloCart()->payment_service->find_started_intent( $gateway_id, $cart_token, $payment_data );
+
+        if ( is_wp_error( $started ) ) {
+            return $started;
+        }
+
+        if ( $started ) {
+            return $this->intent_response( $gateway_id, $cart_token, (float) $started['amount'], (string) $started['currency'], $customer_email, $payment_data );
+        }
+
+        // Also as create_from_cart() does: never charge for a shipping choice the order would then refuse.
+        if ( isset( VuloCart()->shipping_service ) && VuloCart()->cart_service->needs_shipping( $cart ) ) {
+            $totals  = VuloCart()->cart_service->get_totals( $cart );
+            $problem = VuloCart()->shipping_service->selection_problem(
+                $shipping_method,
+                VuloCart()->shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] )
+            );
+
+            if ( null !== $problem ) {
+                return new \WP_Error( 'vulocart_shipping_method_rejected', esc_html( $problem ), array( 'status' => 409 ) );
+            }
+        }
+
+        // The amount to charge is the order's total as the Review step shows it and the order will record it: shipping
+        // priced for this address and weight, tax for where it goes, and any discount (`vulocart_order_total`).
+        try {
+            $summary = VuloCart()->order_review_service->build_summary(
+                $cart_token,
+                $billing_address,
+                $shipping_address,
+                $shipping_method,
+                null,
+                $customer_email
+            );
+        } catch ( \Exception $e ) {
+            return new \WP_Error( 'vulocart_empty_cart', esc_html__( 'Cart is empty or does not exist.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        $amount = \VuloCart\Currency::round( (float) $summary['total'], $cart->currency );
+
+        // A free order is placed without a payment (OrderService::create_from_cart()); the checkout hides the gateways.
+        if ( $amount <= 0 ) {
+            return new \WP_Error( 'vulocart_nothing_to_pay', esc_html__( 'There is nothing to pay for this order. Place the order without a payment.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        return $this->intent_response(
             $gateway_id,
             $cart_token,
             $amount,
             $cart->currency ? $cart->currency : (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['default_currency'],
+            $customer_email,
+            $payment_data
+        );
+    }
+
+    /**
+     * Asks the gateway to start or finish a payment, and answers the storefront.
+     *
+     * @param string               $gateway_id     Gateway id.
+     * @param string               $cart_token     Cart token.
+     * @param float                $amount         Amount to charge.
+     * @param string               $currency       ISO 4217 code.
+     * @param string|null          $customer_email Customer email.
+     * @param array<string, mixed> $payment_data   What the storefront sent for the gateway.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    private function intent_response( string $gateway_id, string $cart_token, float $amount, string $currency, $customer_email, array $payment_data ) {
+        $result = VuloCart()->payment_service->create_intent(
+            $gateway_id,
+            $cart_token,
+            $amount,
+            $currency,
             array(
                 'customer_email' => $customer_email,
-                'payment_data'   => is_array( $payment_data ) ? $payment_data : array(),
+                'payment_data'   => $payment_data,
             )
         );
 
@@ -252,7 +310,60 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_webhook_verification_failed', esc_html( (string) $result->error_message ), array( 'status' => 400 ) );
         }
 
+        if ( $result->gateway_transaction_id && ! $this->settle_order( $result ) ) {
+            return new \WP_Error( 'vulocart_webhook_too_early', 'The order is still being written. Send this event again.', array( 'status' => 503 ) );
+        }
+
         return rest_ensure_response( array( 'received' => true ) );
+    }
+
+    /**
+     * Brings a waiting order up to date when its gateway reports how the payment ended: an eCheck that cleared, a bank
+     * that said no. Only an unpaid order changes; refunds are recorded where they are made.
+     *
+     * @param \VuloCart\Payment\Domain\PaymentResult $result What the gateway reported.
+     * @return bool False when the order is still being written, so the gateway must send the event again.
+     */
+    private function settle_order( $result ): bool {
+        $status = $result->to_order_payment_status();
+
+        if ( ! in_array( $status, array( 'paid', 'failed' ), true ) || ! isset( VuloCart()->order_service ) ) {
+            return true;
+        }
+
+        $order_id = VuloCart()->payment_service->get_order_id_for_payment( (string) $result->gateway_transaction_id );
+        $order    = $order_id ? VuloCart()->order_service->get_order( $order_id ) : null;
+
+        if ( ! $order_id && 'paid' === $status ) {
+            // Made for an order that already exists.
+            $settled = VuloCart()->order_payments->settle( (string) $result->gateway_transaction_id );
+
+            if ( null !== $settled ) {
+                return $settled;
+            }
+
+            VuloCart()->payment_service->return_late_payment( (string) $result->gateway_transaction_id );
+        }
+
+        if ( ! $order ) {
+            return true;
+        }
+
+        // Checkout has claimed the payment but not saved it on the order yet.
+        if ( ! $order->gateway_transaction_id ) {
+            return false;
+        }
+
+        if ( $order->gateway_transaction_id !== $result->gateway_transaction_id || 'pending' !== $order->payment_status ) {
+            return true;
+        }
+
+        $order->payment_status    = $status;
+        $order->authorized_amount = $result->authorized_amount;
+        $order->captured_amount   = $result->captured_amount;
+        VuloCart()->order_service->apply_payment_result( $order );
+
+        return true;
     }
 
     /**
@@ -275,6 +386,15 @@ class Rest extends \WP_REST_Controller {
 
         if ( ! $result ) {
             return new \WP_Error( 'vulocart_no_payment_gateway', __( 'This order has no linked payment gateway to capture from.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        if ( ! $result->success ) {
+            return new \WP_Error(
+                'vulocart_capture_failed',
+                /* translators: %s: the payment gateway's reason. */
+                sprintf( __( 'Nothing was captured. The payment gateway answered: %s', 'vulocart' ), $result->error_message ? $result->error_message : __( 'no reason given', 'vulocart' ) ),
+                array( 'status' => 409 )
+            );
         }
 
         $order->payment_status    = $result->to_order_payment_status();
@@ -313,6 +433,15 @@ class Rest extends \WP_REST_Controller {
 
         if ( ! $result ) {
             return new \WP_Error( 'vulocart_no_payment_gateway', __( 'This order has no linked payment gateway to cancel.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        if ( ! $result->success ) {
+            return new \WP_Error(
+                'vulocart_cancel_failed',
+                /* translators: %s: the payment gateway's reason. */
+                sprintf( __( 'The payment was not cancelled. The payment gateway answered: %s', 'vulocart' ), $result->error_message ? $result->error_message : __( 'no reason given', 'vulocart' ) ),
+                array( 'status' => 409 )
+            );
         }
 
         $order->payment_status = $result->to_order_payment_status();

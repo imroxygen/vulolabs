@@ -1,14 +1,21 @@
 import type { CSSProperties } from 'react';
-import { useEffect, useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { client, CART_TOKEN_STORAGE_KEY } from '../shared/cart';
+import { client, cartNeedsShipping, CART_TOKEN_STORAGE_KEY } from '../shared/cart';
 import type { CartResponse } from '../shared/cart';
 import { getCheckoutStep, getOrderPlacedHandlers, CheckoutRunData } from './registry';
 import type { CheckoutSummary } from './registry';
 import { OrderSummary } from './OrderSummary';
 import { applyThemeTokens } from './themeTokens';
 import { applyStepOptions, setCheckoutOptions, type CheckoutOptions } from './options';
+import { failureMessage } from './payments/intent';
 import './checkout-engine.scss';
+
+interface ShippingMethod {
+	id: string;
+	label: string;
+	cost: number;
+}
 
 interface StepDescriptor {
 	id: string;
@@ -39,10 +46,11 @@ interface CheckoutEngineProps {
  * Nothing here depends on a WordPress page. The Gutenberg checkout block (Checkout.tsx) is one caller; the Popup,
  * Embedded and Hosted checkout modes of vulocart-pro mount this same component.
  */
-export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }: CheckoutEngineProps ) {
+export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCart, options }: CheckoutEngineProps ) {
 	// Before any step renders: the steps and address fields read these.
 	setCheckoutOptions( options );
 
+	const [ cart, setCart ] = useState( initialCart );
 	const [ steps, setSteps ] = useState< StepDescriptor[] >( [] );
 	const [ isLoading, setIsLoading ] = useState( true );
 	const [ activeIndex, setActiveIndex ] = useState( 0 );
@@ -51,6 +59,10 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 	const [ isPlacingOrder, setIsPlacingOrder ] = useState( false );
 	const [ summary, setSummary ] = useState< CheckoutSummary | null >( null );
 	const [ refreshTick, setRefreshTick ] = useState( 0 );
+	// While the cart itself is changing, the last total is no longer what would be charged: the steps get no summary, so
+	// their pay and "Place order" buttons wait for the new one.
+	const [ isRepricing, setIsRepricing ] = useState( false );
+	const isCartChanging = useRef( false );
 
 	useEffect( () => {
 		Promise.all( [
@@ -64,19 +76,45 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- cartToken/mode are fixed for this component's lifetime.
 	}, [] );
 
-	// A step that changes the price without touching the fields below (vulocart-pro's coupon and gift card boxes)
-	// asks for a fresh breakdown with `window.dispatchEvent( new Event( 'vulocart:checkout-refresh' ) )`.
+	useEffect( () => setCart( initialCart ), [ initialCart ] );
+
+	// Something that changes the price without touching the fields below (the coupon field, vulocart-pro's gift card box)
+	// asks for a fresh breakdown with `window.dispatchEvent( new Event( 'vulocart:checkout-refresh' ) )`. Something that
+	// changes the cart (vulocart-pro's order bumps) sends a CustomEvent instead: `detail: { pending: true }` before its
+	// request, then `detail: { cart }` with the new cart, or no detail when the request failed.
 	useEffect( () => {
-		const refresh = () => setRefreshTick( ( tick ) => tick + 1 );
+		const refresh = ( event: Event ) => {
+			const detail = ( event as CustomEvent< { pending?: boolean; cart?: CartResponse } | null > ).detail;
+
+			isCartChanging.current = Boolean( detail?.pending );
+
+			if ( detail?.pending || detail?.cart ) {
+				setIsRepricing( true );
+			}
+
+			if ( detail?.cart ) {
+				setCart( detail.cart );
+			}
+
+			if ( ! detail?.pending ) {
+				setRefreshTick( ( tick ) => tick + 1 );
+			}
+		};
 
 		window.addEventListener( 'vulocart:checkout-refresh', refresh );
 
 		return () => window.removeEventListener( 'vulocart:checkout-refresh', refresh );
 	}, [] );
 
+	const shipTo = ( ( false !== data.shippingSameAsBilling ? data.billingAddress : data.shippingAddress || data.billingAddress ) || {} ) as Record< string, string | undefined >;
+	const shipCountry = shipTo.country || '';
+	const shipState = shipTo.state || '';
+	// Until the shopper says where it goes, the summary shows shipping as still to come and leaves it out of the total.
+	const destinationKnown = Boolean( shipCountry ) || ! steps.some( ( step ) => 'address' === step.id );
+
 	// Keeps the order summary's numbers authoritative: shipping, tax and any discount come from the same endpoint
 	// the order is priced with. Debounced, because address fields change on every keystroke.
-	const priceInputs = JSON.stringify( [ data.billingAddress, data.shippingAddress, data.shippingSameAsBilling, data.selectedShippingMethod, data.selectedPaymentMethod, refreshTick ] );
+	const priceInputs = JSON.stringify( [ data.billingAddress, data.shippingAddress, data.shippingSameAsBilling, data.selectedShippingMethod, data.selectedPaymentMethod, destinationKnown, refreshTick ] );
 
 	useEffect( () => {
 		if ( ! cart || 0 === cart.items.length || data.confirmation ) {
@@ -85,20 +123,80 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 
 		const billing = ( data.billingAddress as Record< string, unknown > ) || {};
 		const shipping = false !== data.shippingSameAsBilling ? billing : ( data.shippingAddress as Record< string, unknown > ) || billing;
+		const ships = cartNeedsShipping( cart );
+		let stale = false;
+		// An answer for an earlier cart or address must not replace a newer one.
+		const show = ( next: CheckoutSummary | null ) => {
+			if ( ! stale ) {
+				setSummary( next );
+				setIsRepricing( isCartChanging.current );
+			}
+		};
 		const timer = window.setTimeout( () => {
 			client
 				.post< CheckoutSummary >(
 					'/review/summary',
-					{ billing_address: billing, shipping_address: shipping, shipping_method: data.selectedShippingMethod, payment_method: data.selectedPaymentMethod },
+					{
+						billing_address: billing,
+						shipping_address: ships ? shipping : undefined,
+						shipping_method: ships && destinationKnown ? data.selectedShippingMethod : undefined,
+						payment_method: data.selectedPaymentMethod,
+					},
 					{ headers: { 'X-Cart-Token': cartToken } }
 				)
-				.then( ( response ) => setSummary( response.data ) )
-				.catch( () => setSummary( null ) ); // Before the address is complete the server may refuse; the cart's own subtotal shows meanwhile.
+				.then( ( response ) => show( response.data ) )
+				.catch( () => show( null ) ); // Before the address is complete the server may refuse; the cart's own subtotal shows meanwhile.
 		}, 350 );
 
-		return () => window.clearTimeout( timer );
+		return () => {
+			stale = true;
+			window.clearTimeout( timer );
+		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- `priceInputs` is the serialised list of everything the request reads.
 	}, [ priceInputs ] );
+
+	// The shipping methods for this cart and where it goes. The country and state decide the zone, so they are fetched
+	// again when either changes; a choice that is no longer offered moves to the first one that is. This runs here, not
+	// in the Shipping step, so a checkout that hides that step still sends a method the server accepts.
+	const shippable = Boolean( cart && cart.items.length > 0 && cartNeedsShipping( cart ) );
+
+	useEffect( () => {
+		if ( ! shippable || data.confirmation ) {
+			return undefined;
+		}
+
+		let stale = false;
+
+		setData( ( prev ) => ( { ...prev, shippingMethods: undefined } ) );
+
+		const timer = window.setTimeout( () => {
+			client
+				.get< ShippingMethod[] >( '/shipping/methods', {
+					params: { cart_token: cartToken, country: shipCountry || undefined, state: shipState || undefined },
+				} )
+				.then( ( response ) => response.data )
+				.catch( (): ShippingMethod[] => [] ) // The Shipping module is off: orders are priced without shipping.
+				.then( ( methods ) => {
+					if ( stale ) {
+						return;
+					}
+
+					setData( ( prev ) => ( {
+						...prev,
+						shippingMethods: methods,
+						selectedShippingMethod: methods.some( ( method ) => method.id === prev.selectedShippingMethod )
+							? prev.selectedShippingMethod
+							: methods[ 0 ]?.id,
+					} ) );
+				} );
+		}, 250 );
+
+		return () => {
+			stale = true;
+			window.clearTimeout( timer );
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- only what changes the methods on offer.
+	}, [ shippable, shipCountry, shipState, cart?.totals.subtotal, Boolean( data.confirmation ) ] );
 
 	const update = ( patch: CheckoutRunData ) => setData( ( prev ) => ( { ...prev, ...patch } ) );
 
@@ -112,7 +210,11 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 	// Review folds into Payment when both exist: the order summary beside the steps already shows what is being bought,
 	// so a separate "Review" page only repeated it. Payment then carries the extras and the Place order button.
 	const hasPayment = steps.some( ( step ) => 'payment' === step.id );
-	const interactiveSteps = steps.filter( ( step ) => 'confirmation' !== step.id && ! ( hasPayment && 'review' === step.id ) );
+	// Nothing to ship (downloads, donations, e-gift cards): no Shipping step. The Address step then asks only for billing.
+	const ships = cartNeedsShipping( cart );
+	const interactiveSteps = steps.filter(
+		( step ) => 'confirmation' !== step.id && ! ( hasPayment && 'review' === step.id ) && ! ( ! ships && 'shipping' === step.id )
+	);
 	const confirmationStep = steps.find( ( step ) => 'confirmation' === step.id );
 
 	const goNext = () => {
@@ -133,7 +235,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 	};
 
 	const placeOrder = () => {
-		if ( ! cart || 0 === cart.items.length ) {
+		if ( isPlacingOrder || ! cart || 0 === cart.items.length ) {
 			return;
 		}
 
@@ -143,6 +245,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 		const billing = ( data.billingAddress as Record< string, unknown > ) || {};
 		const shippingSame = false !== data.shippingSameAsBilling;
 		const shipping = shippingSame ? billing : ( data.shippingAddress as Record< string, unknown > ) || billing;
+		const ships = cartNeedsShipping( cart );
 
 		client
 			.post(
@@ -152,8 +255,8 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 					customer_name: data.customerName || undefined,
 					customer_phone: data.customerPhone || undefined,
 					billing_address: billing,
-					shipping_address: shipping,
-					shipping_method: data.selectedShippingMethod,
+					shipping_address: ships ? shipping : undefined,
+					shipping_method: ships ? data.selectedShippingMethod : undefined,
 					payment_method: data.selectedPaymentMethod,
 					payment_intent_id: data.paymentIntentId || undefined,
 				},
@@ -178,9 +281,39 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				// The cart link and any open cart page now show an empty cart.
 				window.dispatchEvent( new CustomEvent( 'vulocart:cart-updated', { detail: { item_count: 0, items: [] } } ) );
 			} )
-			.catch( () => setError( __( 'Could not place order. Your cart may be empty.', 'vulocart' ) ) )
+			.catch( ( failure ) => {
+				setError( failureMessage( failure, __( 'Could not place order. Your cart may be empty.', 'vulocart' ) ) );
+
+				// The cart may have changed in another tab. Show it and its new total first, then the payment form
+				// again if the payment was returned or never went through: nobody pays a total they have not seen.
+				return client
+					.get< CartResponse >( '/cart', { headers: { 'X-Cart-Token': cartToken } } )
+					.then( ( response ) => {
+						setCart( response.data );
+						setSummary( null );
+						setRefreshTick( ( tick ) => tick + 1 );
+					} )
+					.catch( () => undefined )
+					.then( () => {
+						if ( failure?.response?.data?.data?.pay_again ) {
+							update( { paymentIntentId: undefined } );
+						}
+					} );
+			} )
 			.finally( () => setIsPlacingOrder( false ) );
 	};
+
+	// Paying online is the last thing the shopper does: the order follows by itself, so nobody pays and leaves without
+	// one. If it cannot be placed, the message and the "Place order" button stay for another try. Not when a step an
+	// extension added after Payment still has to be filled in.
+	const paymentIsLast = 'payment' === interactiveSteps[ interactiveSteps.length - 1 ]?.id;
+
+	useEffect( () => {
+		if ( data.paymentIntentId && paymentIsLast ) {
+			placeOrder();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- once per payment.
+	}, [ data.paymentIntentId ] );
 
 	if ( isLoading ) {
 		return <p>{ __( 'Loading checkout…', 'vulocart' ) }</p>;
@@ -248,12 +381,13 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 					cartToken,
 					cart,
 					data,
-					summary,
+					summary: isRepricing ? null : summary,
 					update,
 					mode,
 					goNext,
 					goBack,
 					onPlaceOrder: placeOrder,
+					isPlacingOrder,
 					isFirstStep: 0 === index,
 					isLastStep: index === interactiveSteps.length - 1,
 				} ) }
@@ -297,7 +431,7 @@ export function CheckoutEngine( { cartToken, cart, mode, onBackToCart, options }
 				{ 'single_page' === mode ? interactiveSteps.map( renderStep ) : renderStep( interactiveSteps[ activeIndex ], activeIndex ) }
 			</div>
 
-				<OrderSummary cart={ cart } summary={ summary } hasShipping={ Boolean( data.selectedShippingMethod ) } />
+				<OrderSummary cart={ cart } summary={ summary } hasShipping={ ships && destinationKnown && Boolean( data.selectedShippingMethod ) } cartToken={ cartToken } />
 			</div>
 		</div>
 	);

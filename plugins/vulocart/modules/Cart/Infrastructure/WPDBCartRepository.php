@@ -216,6 +216,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
             array(
                 'quantity'   => $item->quantity,
                 'unit_price' => $item->unit_price,
+                'currency'   => $item->currency,
                 'meta'       => wp_json_encode( $item->meta ),
             ),
             array( 'id' => $item->id )
@@ -271,6 +272,19 @@ class WPDBCartRepository implements CartRepositoryInterface {
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $wpdb->query( $wpdb->prepare( "UPDATE {$this->get_carts_table()} SET updated_at = %s WHERE id = %d", current_time( 'mysql' ), $cart_id ) );
+    }
+
+    /**
+     * Stores the currency a cart is charged in.
+     *
+     * @param int    $cart_id  Cart id.
+     * @param string $currency ISO 4217 code.
+     * @return void
+     */
+    public function set_currency( int $cart_id, string $currency ): void {
+        global $wpdb;
+
+        $wpdb->update( $this->get_carts_table(), array( 'currency' => $currency ), array( 'id' => $cart_id ) );
     }
 
     /**

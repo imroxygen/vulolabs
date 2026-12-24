@@ -73,8 +73,10 @@ final class VuloCart {
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
+        // uninstall.php isn't in the shared release script's file list, so the routine is registered as a hook.
+        register_uninstall_hook( $file, array( Install::class, 'uninstall' ) );
+
         add_action( 'plugins_loaded', array( $this, 'init_plugin' ) );
-        add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
     }
 
     /**
@@ -86,6 +88,7 @@ final class VuloCart {
      */
     public function activate() {
         add_option( Utill::OTHER_SETTINGS['run_installer'], true );
+        Setup::on_activation();
         flush_rewrite_rules();
     }
 
@@ -192,7 +195,8 @@ final class VuloCart {
         // fire.
         $this->container['modules'] = new Modules();
 
-        // Cart, Order, the checkout modules and Product Reviews are activated once on a new install. The flag is
+        // Cart, Order, the checkout modules, Coupons, Product Variants and Product Reviews are activated once on a new
+        // install. The flag is
         // stored, so switching a module off later is respected and it is never turned back on. `$modules_activated_now`
         // stops load_active_modules() from running a second time in the same request, because activate_modules()
         // already calls it.
@@ -200,7 +204,7 @@ final class VuloCart {
 
         if ( ! get_option( 'vulocart_modules_seeded' ) ) {
             $this->container['modules']->activate_modules(
-                array( 'cart', 'order', 'customer', 'address', 'shipping', 'taxes', 'payment', 'review', 'confirmation', 'product-reviews' )
+                array( 'cart', 'order', 'customer', 'address', 'shipping', 'taxes', 'payment', 'review', 'confirmation', 'coupons', 'product-variants', 'product-reviews' )
             );
             update_option( 'vulocart_modules_seeded', true );
             $modules_activated_now = true;
@@ -211,6 +215,7 @@ final class VuloCart {
         }
 
         $this->container['admin']        = new Admin\Menu();
+        $this->container['setup']        = new Setup();
         $this->container['rest']         = new RestAPI\Rest();
         $this->container['cors']         = new RestAPI\Cors();
         $this->container['block']        = new Block();
@@ -218,6 +223,9 @@ final class VuloCart {
         $this->container['permalinks']   = new Storefront\Permalinks();
         $this->container['discovery']    = new Storefront\Discovery();
         $this->container['order_emails'] = new Notifications\OrderEmails();
+        $this->container['vulomail']     = new Integrations\VuloMail\Integration();
+        $this->container['product_stock'] = new Application\ProductStock();
+        $this->container['privacy']      = new Privacy();
         $this->container['engagement']   = new EngagementProvider();
 
         $previous_version = get_option( Utill::OTHER_SETTINGS['plugin_db_version'], '' );
@@ -226,19 +234,6 @@ final class VuloCart {
         }
 
         do_action( 'vulocart_loaded' );
-    }
-
-    /**
-     * Loads translation files.
-     *
-     * @return void
-     */
-    public function load_plugin_textdomain() {
-        if ( version_compare( $GLOBALS['wp_version'], '6.7', '<' ) ) {
-            load_plugin_textdomain( 'vulocart', false, plugin_basename( dirname( $this->file ) ) . '/languages' );
-        } else {
-            load_textdomain( 'vulocart', WP_LANG_DIR . '/plugins/vulocart-' . determine_locale() . '.mo' );
-        }
     }
 
     /**
@@ -254,6 +249,17 @@ final class VuloCart {
         }
 
         throw new \Exception( sprintf( 'Call to unknown class %s.', esc_html( $class_name ) ) );
+    }
+
+    /**
+     * Whether the container holds a key, so `isset( VuloCart()->product_service )` works. Without this, isset() on
+     * a container key was always false (TaxService then taxed every product at the standard class).
+     *
+     * @param string $class_name Container key.
+     * @return bool
+     */
+    public function __isset( $class_name ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.classFound
+        return isset( $this->container[ $class_name ] );
     }
 
     /**

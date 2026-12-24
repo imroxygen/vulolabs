@@ -9,6 +9,7 @@ import {
 	PopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
+import './vulocloud-ai-panel.scss';
 
 interface VuloCloudStatus {
 	connected: boolean;
@@ -114,9 +115,13 @@ const VuloCloudAiPanel = () => {
 			.finally( () => setIsDisconnecting( false ) );
 	};
 
-	const badgeColor = ! status.connected ? 'red' : status.configured ? 'green' : 'orange';
+	// Not connected is a choice the merchant hasn't made yet, not an error: a neutral pill, not a red one.
+	let state = 'off';
+	if ( status.connected ) {
+		state = status.configured ? 'good' : 'warn';
+	}
 	const badgeText = ! status.connected
-		? __( 'Not Connected', 'vulocart' )
+		? __( 'Not connected', 'vulocart' )
 		: status.configured
 			? __( 'Connected', 'vulocart' )
 			: __( 'Awaiting AI key', 'vulocart' );
@@ -141,49 +146,43 @@ const VuloCloudAiPanel = () => {
 					{ isLoading ? (
 						<div className="desc">{ __( 'Loading…', 'vulocart' ) }</div>
 					) : (
-						<div className="common-card">
-							<div className="common-card-header">
-								<i className="common-card-icon adminfont-ai zyra-orange" />
-								<div className="common-card-content">
-									<div className="common-card-title">
-										{ __( 'VuloCloud AI', 'vulocart' ) }
-										<span className={ `admin-badge ${ badgeColor }` }>{ badgeText }</span>
-									</div>
-									<div className="common-card-desc">{ description }</div>
-									{ status.connected && status.configured && (
-										<div className="common-card-desc">
-											{ __( 'AI credits remaining:', 'vulocart' ) } <strong>{ status.credits }</strong>
-											{ status.buy_credits_url && (
-												<>
-													{ ' · ' }
-													<a href={ status.buy_credits_url } target="_blank" rel="noopener noreferrer">
-														{ __( 'Buy credits', 'vulocart' ) }
-													</a>
-												</>
-											) }
-										</div>
-									) }
+						// One connection row, like a payment method on the Payments tab: an icon chip, the name with
+						// its state as a soft pill, what that state means, and the one thing to do next.
+						<div className={ `vc-connect is-${ state }` }>
+							<span className="vc-connect-chip" aria-hidden="true">
+								<i className="adminfont-ai" />
+							</span>
+							<div className="vc-connect-text">
+								<div className="vc-connect-title">
+									{ /* The section above is already titled "VuloCloud AI"; the row is about this site's link to it. */ }
+									{ __( 'This site', 'vulocart' ) }
+									<span className="vc-connect-pill">{ badgeText }</span>
 								</div>
+								<p className="vc-connect-desc">{ description }</p>
+								{ status.connected && status.configured && (
+									<p className="vc-connect-desc">
+										{ __( 'AI credits remaining:', 'vulocart' ) } <strong>{ status.credits }</strong>
+										{ status.buy_credits_url && (
+											<>
+												{ ' · ' }
+												<a href={ status.buy_credits_url } target="_blank" rel="noopener noreferrer">
+													{ __( 'Buy credits', 'vulocart' ) }
+												</a>
+											</>
+										) }
+									</p>
+								) }
+							</div>
+							<div className="vc-connect-action">
 								{ ! status.connected ? (
-									<ButtonInput
-										buttons={ {
-											text: isConnecting ? __( 'Connecting…', 'vulocart' ) : __( 'Connect to VuloCloud', 'vulocart' ),
-											icon: 'link',
-											color: 'orange-bg',
-											disabled: isConnecting,
-											onClick: handleConnect,
-										} }
-									/>
+									<button type="button" className="vc-connect-button" disabled={ isConnecting } onClick={ handleConnect }>
+										<i className="adminfont-link" aria-hidden="true" />
+										{ isConnecting ? __( 'Connecting…', 'vulocart' ) : __( 'Connect to VuloCloud', 'vulocart' ) }
+									</button>
 								) : (
-									<ButtonInput
-										buttons={ {
-											text: isDisconnecting ? __( 'Disconnecting…', 'vulocart' ) : __( 'Disconnect', 'vulocart' ),
-											icon: 'close',
-											color: 'text-red',
-											disabled: isDisconnecting,
-											onClick: () => setConfirmDisconnect( true ),
-										} }
-									/>
+									<button type="button" className="vc-connect-button is-quiet" disabled={ isDisconnecting } onClick={ () => setConfirmDisconnect( true ) }>
+										{ isDisconnecting ? __( 'Disconnecting…', 'vulocart' ) : __( 'Disconnect', 'vulocart' ) }
+									</button>
 								) }
 							</div>
 						</div>

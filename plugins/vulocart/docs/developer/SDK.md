@@ -2,7 +2,7 @@
 
 The SDK lets anyone host VuloCart's checkout **anywhere**: a static page, a Next.js app, another WordPress site. The store (this plugin) stays the single source of truth for products, carts, tax, shipping, payment and orders. The SDK is only a presentation layer over the public REST routes.
 
-Code: `packages/js/vulocart-sdk` (npm `@vulocart/sdk`, React wrappers in `packages/js/vulocart-react`). The plugin serves the built script at `assets/js/vulocart-sdk.js` (copied by `webpack.config.js`).
+Code: `packages/sdk` (npm `@vulocart/sdk`, React wrappers in `packages/react`). The plugin serves the built script at `assets/js/vulocart-sdk.js` (copied by `webpack.config.js`).
 
 ## How a page uses it
 
@@ -44,4 +44,4 @@ Code: `packages/js/vulocart-sdk` (npm `@vulocart/sdk`, React wrappers in `packag
 
 ## Build
 
-`pnpm run build` in `packages/js/vulocart-sdk` runs `build.mjs` (esbuild, no `@wordpress/*` externals so it can run without WordPress scripts) and emits `dist/vulocart-sdk.js` plus ESM, CJS and type declarations.
+`pnpm run build` in `packages/sdk` runs `build.mjs` (esbuild, no `@wordpress/*` externals so it can run without WordPress scripts) and emits `dist/vulocart-sdk.js` plus ESM, CJS and type declarations. The plugin's own `pnpm run build` does this first, so the script is always part of a build and of the release zip.

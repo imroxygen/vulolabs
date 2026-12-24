@@ -37,7 +37,7 @@ An attribute is a named property products can be described by, for example **Col
 2. Press **Manage values** and add the values one at a time. Remove a value with **Remove value**.
 3. Deleting an attribute deletes all its values.
 
-Attributes are used to generate variants of a product (VuloCart Pro, module *Variants*).
+A Variable product can start its options from an attribute, so its values are filled in for you (module *Product Variants*, see [PRODUCTS](PRODUCTS.md#variable-products)).
 
 ## Product types
 

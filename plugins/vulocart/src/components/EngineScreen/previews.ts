@@ -77,6 +77,17 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: EDIT_DELETE,
 	},
+	'order-bumps': {
+		tabs: [ [ all, 3 ], [ active, 2 ], [ inactive, 1 ] ],
+		search: __( 'Search order bumps…', 'vulocart' ),
+		columns: { bump: __( 'Order bump', 'vulocart' ), offer: __( 'Offer', 'vulocart' ), sold: __( 'Sold', 'vulocart' ) },
+		rows: [
+			{ bump: { title: 'Gift wrap', badges: [ [ active, 'active' ] ], details: [ [ 'catalog', 'Every order' ] ] }, offer: '$4.00', sold: '212 · $848.00' },
+			{ bump: { title: 'Care kit with shoes', badges: [ [ active, 'active' ] ], details: [ [ 'catalog', 'Category: Shoes' ] ] }, offer: '$9.60 (20% off)', sold: '74 · $710.40' },
+			{ bump: { title: 'Holiday candle', badges: [ [ inactive, 'inactive' ] ], details: [ [ 'catalog', 'Orders from $50.00' ] ] }, offer: '$12.00', sold: '39 · $468.00' },
+		],
+		icons: EDIT_DELETE,
+	},
 	'gift-cards': {
 		stats: [
 			{ icon: 'gift-card', label: __( 'Outstanding balance', 'vulocart' ), value: '$1,240.00', hint: __( 'across 18 cards', 'vulocart' ) },
@@ -92,6 +103,18 @@ export const PREVIEWS: Record< string, PagePreview > = {
 			{ code: { title: 'GC-P4RT-82LZ', badges: [ [ active, 'active' ] ] }, balance: '$12.50 of $25.00' },
 			{ code: { title: 'GC-H6WN-3VDE', badges: [ [ active, 'active' ] ], details: [ [ 'calendar', 'Expires Mar 1, 2027' ] ] }, balance: '$100.00 of $100.00' },
 			{ code: { title: 'GC-Z9BC-1QTS', badges: [ [ inactive, 'inactive' ] ] }, balance: '$0.00 of $40.00' },
+		],
+		icons: EDIT_DELETE,
+	},
+	affiliates: {
+		tabs: [ [ all, 4 ], [ active, 3 ], [ __( 'Wants to join', 'vulocart' ), 1 ] ],
+		search: __( 'Search affiliates…', 'vulocart' ),
+		columns: { person: __( 'Affiliate', 'vulocart' ), rate: __( 'Commission', 'vulocart' ), visits: __( 'Visits', 'vulocart' ), orders: __( 'Orders', 'vulocart' ), due: __( 'To pay', 'vulocart' ) },
+		rows: [
+			{ person: { title: 'Ada Lovelace', badges: [ [ active, 'active' ] ], details: [ [ 'mail', 'ada@example.com' ] ] }, rate: '10% of each order', visits: '1,204', orders: '38', due: '$212.40' },
+			{ person: { title: 'Home & Mugs Blog', badges: [ [ active, 'active' ] ], details: [ [ 'mail', 'hello@example.com' ] ] }, rate: '15% of each order', visits: '862', orders: '21', due: '$148.95' },
+			{ person: { title: 'Grace Hopper', badges: [ [ active, 'active' ] ], details: [ [ 'mail', 'grace@example.com' ] ] }, rate: '10% of each order', visits: '93', orders: '2', due: '$9.80' },
+			{ person: { title: 'Alan Turing', badges: [ [ __( 'Wants to join', 'vulocart' ), 'pending' ] ], details: [ [ 'mail', 'alan@example.com' ] ] }, rate: '10% of each order', visits: '0', orders: '0', due: '-' },
 		],
 		icons: EDIT_DELETE,
 	},
@@ -154,6 +177,86 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		verbs: [ __( 'Confirm', 'vulocart' ) ],
 		icons: [ [ 'eye', __( 'Customer page', 'vulocart' ) ], [ 'close-delete', __( 'Cancel', 'vulocart' ) ] ],
+	},
+	donations: {
+		tabs: [ [ all, 3 ], [ __( 'Paid', 'vulocart' ), 2 ], [ __( 'Refunded', 'vulocart' ), 1 ] ],
+		search: __( 'Search donations…', 'vulocart' ),
+		columns: { donor: __( 'Donor', 'vulocart' ), campaign: __( 'Campaign', 'vulocart' ), amount: __( 'Amount', 'vulocart' ) },
+		numeric: [ 'amount' ],
+		rows: [
+			{ donor: { title: 'Grace Hopper', badges: [ [ __( 'Paid', 'vulocart' ), 'active' ] ] }, campaign: 'New library roof', amount: '$100.00' },
+			{ donor: { title: 'Alan Turing', badges: [ [ __( 'Paid', 'vulocart' ), 'active' ] ] }, campaign: 'New library roof', amount: '$25.00' },
+			{ donor: { title: 'Ada Lovelace', badges: [ [ __( 'Refunded', 'vulocart' ), 'refunded' ] ] }, campaign: 'General fund', amount: '$0.00' },
+		],
+		icons: [ [ 'eye', __( 'View order', 'vulocart' ) ], [ 'mail', __( 'Email receipt', 'vulocart' ) ] ],
+	},
+	rentals: {
+		tabs: [ [ all, 3 ], [ __( 'Out now', 'vulocart' ), 1 ], [ __( 'Late', 'vulocart' ), 1 ] ],
+		search: __( 'Search rentals…', 'vulocart' ),
+		columns: { customer: __( 'Customer', 'vulocart' ), product: __( 'Product', 'vulocart' ), dates: __( 'Dates', 'vulocart' ) },
+		rows: [
+			{ customer: { title: 'Grace Hopper', badges: [ [ __( 'Out now', 'vulocart' ), 'active' ] ] }, product: 'Camping tent', dates: '3 – 7 May' },
+			{ customer: { title: 'Alan Turing', badges: [ [ __( 'Late', 'vulocart' ), 'refunded' ] ] }, product: 'Projector', dates: '1 – 2 May' },
+			{ customer: { title: 'Ada Lovelace', badges: [ [ __( 'Upcoming', 'vulocart' ), 'pending' ] ] }, product: 'Kayak', dates: '12 – 14 May' },
+		],
+		icons: [ [ 'check', __( 'Returned', 'vulocart' ) ] ],
+	},
+	services: {
+		tabs: [ [ all, 3 ], [ __( 'In progress', 'vulocart' ), 1 ], [ __( 'Waiting for approval', 'vulocart' ), 1 ] ],
+		search: __( 'Search services…', 'vulocart' ),
+		columns: { customer: __( 'Customer', 'vulocart' ), service: __( 'Service', 'vulocart' ), due: __( 'Due', 'vulocart' ) },
+		rows: [
+			{ customer: { title: 'Grace Hopper', badges: [ [ __( 'In progress', 'vulocart' ), 'active' ] ] }, service: 'Logo design', due: '12 May' },
+			{ customer: { title: 'Alan Turing', badges: [ [ __( 'Waiting for approval', 'vulocart' ), 'pending' ] ] }, service: 'Website copy', due: '9 May' },
+			{ customer: { title: 'Ada Lovelace', badges: [ [ __( 'Waiting for details', 'vulocart' ), 'pending' ] ] }, service: 'Logo design', due: '-' },
+		],
+		icons: [ [ 'eye', __( 'Open', 'vulocart' ) ] ],
+	},
+	'pre-orders': {
+		tabs: [ [ all, 3 ], [ __( 'Waiting for release', 'vulocart' ), 2 ], [ __( 'Released', 'vulocart' ), 1 ] ],
+		search: __( 'Search pre-orders…', 'vulocart' ),
+		columns: { customer: __( 'Customer', 'vulocart' ), product: __( 'Product', 'vulocart' ), quantity: __( 'Quantity', 'vulocart' ) },
+		numeric: [ 'quantity' ],
+		rows: [
+			{ customer: { title: 'Grace Hopper', badges: [ [ __( 'Waiting for release', 'vulocart' ), 'pending' ] ] }, product: 'Travel kettle', quantity: '1' },
+			{ customer: { title: 'Alan Turing', badges: [ [ __( 'Waiting for release', 'vulocart' ), 'pending' ] ] }, product: 'Travel kettle', quantity: '2' },
+			{ customer: { title: 'Ada Lovelace', badges: [ [ __( 'Released', 'vulocart' ), 'active' ] ] }, product: 'Enamel mug', quantity: '4' },
+		],
+		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'Cancel', 'vulocart' ) ] ],
+	},
+	licenses: {
+		tabs: [ [ all, 3 ], [ active, 2 ], [ __( 'Expired', 'vulocart' ), 1 ] ],
+		search: __( 'Search licenses…', 'vulocart' ),
+		columns: { license: __( 'License', 'vulocart' ), product: __( 'Product', 'vulocart' ), sites: __( 'Sites', 'vulocart' ) },
+		numeric: [ 'sites' ],
+		rows: [
+			{ license: { title: 'K7QMX-••••-••••-••••-9WDRT', badges: [ [ active, 'active' ] ] }, product: 'Gallery plugin', sites: '1 / 1' },
+			{ license: { title: 'B4HTN-••••-••••-••••-E2VJC', badges: [ [ active, 'active' ] ] }, product: 'Gallery plugin', sites: '3 / 5' },
+			{ license: { title: 'W9PLA-••••-••••-••••-X6KUF', badges: [ [ __( 'Expired', 'vulocart' ), 'expired' ] ] }, product: 'Backup tool', sites: '2 / 5' },
+		],
+		icons: [ [ 'edit', __( 'Edit', 'vulocart' ) ], [ 'mail', __( 'Email the key', 'vulocart' ) ] ],
+	},
+	memberships: {
+		tabs: [ [ all, 3 ], [ __( 'Active', 'vulocart' ), 2 ], [ __( 'Ended', 'vulocart' ), 1 ] ],
+		search: __( 'Search memberships…', 'vulocart' ),
+		columns: { member: __( 'Member', 'vulocart' ), plan: __( 'Plan', 'vulocart' ), ends: __( 'Ends', 'vulocart' ) },
+		rows: [
+			{ member: { title: 'Grace Hopper', badges: [ [ __( 'Active', 'vulocart' ), 'active' ] ] }, plan: 'Gold', ends: __( 'Never', 'vulocart' ) },
+			{ member: { title: 'Alan Turing', badges: [ [ __( 'Active', 'vulocart' ), 'active' ] ] }, plan: 'Reading club', ends: '2027-06-30' },
+			{ member: { title: 'Ada Lovelace', badges: [ [ __( 'Ended', 'vulocart' ), 'pending' ] ] }, plan: 'Reading club', ends: '2026-11-30' },
+		],
+		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'End now', 'vulocart' ) ] ],
+	},
+	students: {
+		tabs: [ [ all, 3 ], [ __( 'Enrolled', 'vulocart' ), 3 ], [ __( 'Ended', 'vulocart' ), 0 ] ],
+		search: __( 'Search students…', 'vulocart' ),
+		columns: { student: __( 'Student', 'vulocart' ), course: __( 'Course', 'vulocart' ), progress: __( 'Progress', 'vulocart' ) },
+		rows: [
+			{ student: { title: 'Grace Hopper', badges: [ [ __( 'Enrolled', 'vulocart' ), 'active' ] ] }, course: 'Watercolour basics', progress: '12 / 12' },
+			{ student: { title: 'Alan Turing', badges: [ [ __( 'Enrolled', 'vulocart' ), 'active' ] ] }, course: 'Watercolour basics', progress: '5 / 12' },
+			{ student: { title: 'Ada Lovelace', badges: [ [ __( 'Enrolled', 'vulocart' ), 'active' ] ] }, course: 'Bread at home', progress: '0 / 8' },
+		],
+		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'Remove', 'vulocart' ) ] ],
 	},
 	groups: {
 		search: __( 'Search customer groups…', 'vulocart' ),
@@ -329,6 +432,17 @@ export const PREVIEWS_BY_MODULE: Record< string, PagePreview > = {
 			{ workflow: { title: 'Tag wholesale orders', badges: [ [ __( 'Paused', 'vulocart' ), 'inactive' ] ] }, trigger: 'Order created', steps: '1' },
 		],
 		icons: [ [ 'edit', __( 'Edit', 'vulocart' ) ], [ 'eye', __( 'Runs', 'vulocart' ) ], [ 'toggle', __( 'Turn off', 'vulocart' ) ] ],
+	},
+	webhooks: {
+		tabs: [ [ all, 3 ], [ active, 3 ] ],
+		search: __( 'Search webhooks…', 'vulocart' ),
+		columns: { webhook: __( 'Webhook', 'vulocart' ), events: __( 'Hears about', 'vulocart' ), last: __( 'Last message', 'vulocart' ) },
+		rows: [
+			{ webhook: { title: 'Zapier: orders to sheet', badges: [ [ active, 'active' ] ], details: [ [ 'link', 'https://hooks.zapier.com/…' ] ] }, events: 'Order paid', last: 'Delivered' },
+			{ webhook: { title: 'Bookkeeping', badges: [ [ active, 'active' ] ], details: [ [ 'link', 'https://books.example.com/hook' ] ] }, events: 'Order paid and 1 more', last: 'Delivered' },
+			{ webhook: { title: 'Warehouse', badges: [ [ active, 'active' ] ], details: [ [ 'link', 'https://wms.example.com/orders' ] ] }, events: 'Order placed', last: 'Waiting to be sent' },
+		],
+		icons: EDIT_DELETE,
 	},
 };
 

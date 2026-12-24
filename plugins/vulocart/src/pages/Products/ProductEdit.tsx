@@ -23,8 +23,10 @@ import { HeaderPicker } from './HeaderPicker';
 import { ProModuleHint } from './ProModuleHint';
 import { TypeChooser } from './TypeChooser';
 import { BookingDetails } from './BookingDetails';
+import { DownloadFileField } from './DownloadFileField';
 import { TYPE_PROFILES, cardsFor, fieldsFor, lockedSubtypeModule, profileFor, subtypeFor, type TypeDetailField } from './typeProfiles';
 import './products-page.scss';
+import './product-edit-v2.scss';
 import { CURRENCIES } from '../../lib/currencies';
 
 const PRODUCT_STATUS_OPTIONS = [
@@ -143,8 +145,8 @@ const TYPE_TO_DELIVERY_METHOD: Record< string, string > = {
 const PRICE_LIST_HINTS: Record< string, string > = {
 	gift_card: __( 'Add one price per denomination - for example $25, $50 and $100.', 'vulocart' ),
 	donation: __( 'Add one price per suggested amount - for example $10, $25 and $50.', 'vulocart' ),
-	membership: __( 'For a recurring membership, add a Subscription price (Pro). The access length below applies to every price.', 'vulocart' ),
-	rental: __( 'Add one price per rental period if the rate differs - for example per day and per week.', 'vulocart' ),
+	membership: __( 'A recurring membership needs a Subscription price. Fixed term and Lifetime need a one-time price or a Payment plan.', 'vulocart' ),
+	rental: __( 'Every price is for one day, or for one hour when you rent it by the hour. Rentals need one-time prices.', 'vulocart' ),
 };
 
 /** A comma-separated id list (related / add-on products) as an array, without blanks. */
@@ -353,6 +355,133 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	const [ showStatusMenu, setShowStatusMenu ] = useState( false );
 	const statusRef = useRef< HTMLDivElement >( null );
 	const [ showMoreMenu, setShowMoreMenu ] = useState( false );
+	// The type chip's popover (Delivered as / Product type), in the page header.
+	// Live preview: how the product shows as a card, on its page, or on a phone. Photos dropped on it upload to the
+	// media library and join the product's images; clicking a part of it jumps to the field that sets it.
+	const [ previewMode, setPreviewMode ] = useState< 'card' | 'page' | 'mobile' >( 'card' );
+	const [ previewImage, setPreviewImage ] = useState( 0 );
+	const [ previewDrop, setPreviewDrop ] = useState( false );
+	const [ uploadingCount, setUploadingCount ] = useState( 0 );
+	const previewFileRef = useRef< HTMLInputElement >( null );
+
+	const uploadImages = ( list: FileList | File[] ) => {
+		const files = Array.from( list ).filter( ( file ) => /^image\/(jpeg|png|gif|webp)$/.test( file.type ) );
+
+		if ( ! files.length ) {
+			showToast( 'error', __( 'Drop photos as JPG, PNG, GIF or WebP files.', 'vulocart' ) );
+			return;
+		}
+
+		setUploadingCount( files.length );
+
+		Promise.all(
+			files.map( ( file ) =>
+				axios
+					.post< { id: number; source_url: string } >( `${ vulocartLocalizer.apiUrl }/wp/v2/media`, file, {
+						headers: {
+							'X-WP-Nonce': vulocartLocalizer.nonce,
+							'Content-Type': file.type,
+							// Header values must be plain ASCII; WordPress cleans the name further itself.
+							'Content-Disposition': `attachment; filename="${ file.name.replace( /[^\x20-\x7e]|["\\]/g, '-' ) }"`,
+						},
+					} )
+					.then( ( response ): MediaItem => ( { id: response.data.id, url: response.data.source_url } ) )
+					.catch( () => null )
+			)
+		)
+			.then( ( results ) => {
+				const added = results.filter( ( item ): item is MediaItem => null !== item );
+
+				if ( added.length ) {
+					setFormData( ( prev ) => {
+						const all = [ ...( prev.featuredImage ? [ prev.featuredImage ] : [] ), ...prev.gallery, ...added ];
+
+						return { ...prev, featuredImage: all[ 0 ], gallery: all.slice( 1 ) };
+					} );
+				}
+
+				if ( added.length < files.length ) {
+					showToast( 'error', __( 'Some photos could not be uploaded. Try adding them from the Images card.', 'vulocart' ) );
+				}
+			} )
+			.finally( () => setUploadingCount( 0 ) );
+	};
+
+	/** Scrolls to a field of the form, focuses it and flashes it, so a click in the preview lands where to type. */
+	const focusField = ( selector: string ) => {
+		const target = document.querySelector< HTMLElement >( selector );
+
+		if ( ! target ) {
+			return;
+		}
+
+		target.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+		target.focus( { preventScroll: true } );
+		const ring = target.closest< HTMLElement >( '.form-group' ) ?? target;
+		ring.classList.add( 'vulocart-field-flash' );
+		window.setTimeout( () => ring.classList.remove( 'vulocart-field-flash' ), 1400 );
+	};
+
+	/** Props that make a part of the preview a link to its field: click or Enter. */
+	const editable = ( selector: string, label: string ) => ( {
+		role: 'button' as const,
+		tabIndex: 0,
+		'data-edit': label,
+		title: label,
+		onClick: () => focusField( selector ),
+		onKeyDown: ( event: { key: string; preventDefault: () => void } ) => {
+			if ( 'Enter' === event.key || ' ' === event.key ) {
+				event.preventDefault();
+				focusField( selector );
+			}
+		},
+	} );
+
+	// The sticky header's height, as a CSS variable on the page, so the pinned preview sits just under it however
+	// many lines the title and pills take.
+	const topbarRef = useRef< HTMLDivElement >( null );
+
+	useEffect( () => {
+		const bar = topbarRef.current;
+
+		if ( ! bar || ! window.ResizeObserver ) {
+			return undefined;
+		}
+
+		const observer = new window.ResizeObserver( () => bar.parentElement?.style.setProperty( '--vulocart-topbar-height', `${ bar.offsetHeight }px` ) );
+		observer.observe( bar );
+
+		return () => observer.disconnect();
+	}, [ typeChosen ] );
+
+	const [ showTypeMenu, setShowTypeMenu ] = useState( false );
+	const typeRef = useRef< HTMLDivElement >( null );
+
+	useEffect( () => {
+		if ( ! showTypeMenu ) {
+			return undefined;
+		}
+
+		const onPointerDown = ( event: MouseEvent ) => {
+			if ( typeRef.current && ! typeRef.current.contains( event.target as Node ) ) {
+				setShowTypeMenu( false );
+			}
+		};
+		const onKeyDown = ( event: KeyboardEvent ) => {
+			// The pickers inside close themselves first; Escape on the popover itself closes it.
+			if ( 'Escape' === event.key && ! typeRef.current?.querySelector( '.vulocart-type-button.is-open' ) ) {
+				setShowTypeMenu( false );
+			}
+		};
+
+		document.addEventListener( 'mousedown', onPointerDown );
+		document.addEventListener( 'keydown', onKeyDown );
+
+		return () => {
+			document.removeEventListener( 'mousedown', onPointerDown );
+			document.removeEventListener( 'keydown', onKeyDown );
+		};
+	}, [ showTypeMenu ] );
 	const moreRef = useRef< HTMLDivElement >( null );
 
 	useEffect( () => {
@@ -836,7 +965,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	useEffect( () => {
 		const node = variantsCardRef.current;
 
-		if ( ! node || ! cards.variants || 'undefined' === typeof IntersectionObserver ) {
+		// Without Product Variants the card is only a notice to turn it on: nothing changes live, so nothing to pin.
+		if ( ! node || ! cards.variants || ! variantsOn || 'undefined' === typeof IntersectionObserver ) {
 			setPinPreview( false );
 			return undefined;
 		}
@@ -845,7 +975,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 		observer.observe( node );
 
 		return () => observer.disconnect();
-	}, [ cards.variants, typeChosen, isLoadingInitial ] );
+	}, [ cards.variants, variantsOn, typeChosen, isLoadingInitial ] );
 
 	// A kind whose module is off (Variable needs Product Variants) is hidden, except on a product already saved that way.
 	const kindOptions = profile.subtypes.filter(
@@ -1152,6 +1282,21 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	const renderTypeDetailField = ( field: TypeDetailField ) => {
 		const rawValue = formData.typeDetails[ field.key ];
 
+		// `vulocart_product_type_detail_field`: a module's own input for one of its type's fields (the product list of a
+		// bundle). Null keeps the plain input below.
+		const custom = applyFilters( 'vulocart_product_type_detail_field', null, {
+			field: field.key,
+			type: formData.type,
+			subtype: subtype.value,
+			value: String( rawValue ?? '' ),
+			prices: formData.prices,
+			onChange: ( value: string ) => updateTypeDetail( field.key, value ),
+		} ) as ReactNode;
+
+		if ( custom ) {
+			return custom;
+		}
+
 		if ( 'checkbox' === field.kind ) {
 			return (
 				<MultiCheckboxInput
@@ -1162,6 +1307,14 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					onChange={ ( val ) => updateTypeDetail( field.key, val.includes( 'on' ) ) }
 				/>
 			);
+		}
+
+		if ( 'file' === field.kind ) {
+			return <DownloadFileField value={ ( rawValue as string ) ?? '' } onChange={ ( value ) => updateTypeDetail( field.key, value ) } />;
+		}
+
+		if ( 'lines' === field.kind ) {
+			return <TextAreaInput name={ field.key } rowNumber={ 4 } value={ ( rawValue as string ) ?? '' } onChange={ ( value ) => updateTypeDetail( field.key, String( value ) ) } />;
 		}
 
 		if ( 'select' === field.kind ) {
@@ -1229,7 +1382,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 
 	return (
 		<div className="vulocart-product-edit-page">
-			<div className="vulocart-product-edit-topbar">
+			<div className="vulocart-product-edit-topbar" ref={ topbarRef }>
 				<div>
 					<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
 						<a href="admin.php?page=products">{ __( 'Products', 'vulocart' ) }</a>
@@ -1245,28 +1398,65 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							? formData.title || __( 'Untitled product', 'vulocart' )
 							: __( 'Add product', 'vulocart' ) }
 					</h1>
-					{ /* The type picked on the "What are you selling?" step, as one chip; its hint is the tooltip, and
-					      clicking it goes back to that step. The type and kind can also be changed in Product Details. */ }
-					{ ! isEditMode && (
+					{ /* The product's type and kind as one chip beside the title; its popover holds both pickers. While adding,
+					      it also leads back to the "What are you selling?" step. */ }
+					<div className="vulocart-type-chip-anchor" ref={ typeRef }>
 						<button
 							type="button"
-							className="vulocart-type-chip"
-							onClick={ bringBackTypeStep }
+							className={ `vulocart-type-chip${ showTypeMenu ? ' is-open' : '' }` }
+							aria-haspopup="dialog"
+							aria-expanded={ showTypeMenu }
 							title={ subtype.hint }
+							onClick={ () => setShowTypeMenu( ! showTypeMenu ) }
 						>
 							<span className="vulocart-type-chip-icon" aria-hidden="true">
 								<i className={ `adminfont-${ profile.icon }` } />
 							</span>
 							<span className="vulocart-type-chip-label">
 								{ profile.label }
-								<span aria-hidden="true">·</span>
-								{ subtype.label }
+								{ profile.subtypes.length > 1 && (
+									<>
+										<span aria-hidden="true">·</span>
+										{ subtype.label }
+									</>
+								) }
 							</span>
-							<span className="vulocart-type-chip-action">
-								{ vulocartLocalizer.ask_product_type ? __( 'Change', 'vulocart' ) : __( 'Change type', 'vulocart' ) }
-							</span>
+							<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
 						</button>
-					) }
+						{ showTypeMenu && (
+							<section className="vulocart-type-popover" role="dialog" aria-label={ __( 'Product type', 'vulocart' ) }>
+								<HeaderPicker
+									caption={ 'physical' === formData.type ? __( 'Delivered as', 'vulocart' ) : __( 'Type', 'vulocart' ) }
+									ariaLabel={ __( 'Product type', 'vulocart' ) }
+									options={ TYPE_PROFILES.filter( ( entry ) => entry.value === formData.type || ! ( vulocartLocalizer.disabled_product_types ?? [] ).includes( entry.value ) ).map( ( entry ) => ( { value: entry.value, label: entry.label, hint: entry.hint } ) ) }
+									value={ formData.type }
+									onSelect={ ( value ) => leaveVariants( () => update( { type: value, subtype: profileFor( value ).subtypes[ 0 ].value } ) ) }
+								/>
+								{ profile.subtypes.length > 1 && (
+									<HeaderPicker
+										caption={ 'physical' === formData.type ? __( 'Product type', 'vulocart' ) : __( 'Kind', 'vulocart' ) }
+										ariaLabel={ __( 'Product subtype', 'vulocart' ) }
+										options={ kindOptions.some( ( option ) => option.value === subtype.value ) ? kindOptions : [ subtype, ...kindOptions ] }
+										value={ subtype.value }
+										onSelect={ ( value ) => ( 'variable' === value ? update( { subtype: value } ) : leaveVariants( () => update( { subtype: value } ) ) ) }
+									/>
+								) }
+								<p>{ subtype.hint }</p>
+								{ ! isEditMode && (
+									<button
+										type="button"
+										className="vulocart-type-popover-link"
+										onClick={ () => {
+											setShowTypeMenu( false );
+											bringBackTypeStep();
+										} }
+									>
+										{ __( 'Back to "What are you selling?"', 'vulocart' ) }
+									</button>
+								) }
+							</section>
+						) }
+					</div>
 				</div>
 
 				<div className="vulocart-topbar-actions">
@@ -1480,26 +1670,6 @@ export function ProductEdit( { id }: ProductEditProps ) {
 								</button>
 							</span>
 						}
-						action={
-						<div className="vulocart-details-actions vulocart-topbar-controls">
-							{ profile.subtypes.length > 1 && (
-								<HeaderPicker
-									caption={ 'physical' === formData.type ? __( 'Product type', 'vulocart' ) : __( 'Kind', 'vulocart' ) }
-									ariaLabel={ __( 'Product subtype', 'vulocart' ) }
-									options={ kindOptions }
-									value={ subtype.value }
-									onSelect={ ( value ) => ( 'variable' === value ? update( { subtype: value } ) : leaveVariants( () => update( { subtype: value } ) ) ) }
-								/>
-							) }
-							<HeaderPicker
-								caption={ 'physical' === formData.type ? __( 'Delivered as', 'vulocart' ) : __( 'Type', 'vulocart' ) }
-								ariaLabel={ __( 'Product type', 'vulocart' ) }
-								options={ TYPE_PROFILES.filter( ( entry ) => entry.value === formData.type || ! ( vulocartLocalizer.disabled_product_types ?? [] ).includes( entry.value ) ).map( ( entry ) => ( { value: entry.value, label: entry.label, hint: entry.hint } ) ) }
-								value={ formData.type }
-								onSelect={ ( value ) => leaveVariants( () => update( { type: value, subtype: profileFor( value ).subtypes[ 0 ].value } ) ) }
-							/>
-						</div>
-						}
 					>
 						<FormGroupWrapperComponent>
 							<FormGroupComponent label={ profile.nameLabel } htmlFor="vulocart-product-title">
@@ -1614,7 +1784,9 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							</p>
 						) : (
 							<>
-								<PriceList prices={ formData.prices } onChange={ setPrices } symbol={ currencySymbol } money={ formatMoney } />
+								<div id="vulocart-product-pricing">
+								<PriceList prices={ formData.prices } onChange={ setPrices } symbol={ currencySymbol } money={ formatMoney } withActivations={ 'digital' === formData.type && 'software' === subtype.value } />
+								</div>
 								{ PRICE_LIST_HINTS[ formData.type ] && <p className="vulocart-price-type-hint">{ PRICE_LIST_HINTS[ formData.type ] }</p> }
 							</>
 						) }
@@ -1924,53 +2096,185 @@ export function ProductEdit( { id }: ProductEditProps ) {
 
 				{ /* Side column */ }
 				<div className={ `vulocart-product-edit-col vulocart-product-edit-col--right${ pinPreview ? ' is-preview-pinned' : '' }` }>
-					<aside className="vulocart-preview" aria-label={ __( 'Storefront preview', 'vulocart' ) }>
-						<div className="vulocart-preview-media">
-							{ previewSlot?.media ? (
-								previewSlot.media
-							) : formData.featuredImage?.url ? (
-								<img src={ formData.featuredImage.url } alt="" />
-							) : (
-								<div className="vulocart-preview-placeholder" aria-hidden="true">
-									<i className="adminfont-image" />
+					{ ( () => {
+						const images: MediaItem[] = [ ...( formData.featuredImage ? [ formData.featuredImage ] : [] ), ...formData.gallery ];
+						const shown = images[ Math.min( previewImage, Math.max( images.length - 1, 0 ) ) ];
+						// Before its release a pre-order sells whatever the stock says.
+						const releaseDate = String( formData.typeDetails.release_date ?? '' );
+						const isPreOrder = 'physical' === formData.type && 'preorder' === subtype.value && ( ! releaseDate || releaseDate > new Date().toLocaleDateString( 'en-CA' ) );
+						const soldOut = tracksStock && ! isPreOrder && 'out_of_stock' === formData.stockStatus;
+						const isPage = 'card' !== previewMode;
+						const fullText = formData.fullDescription.replace( /<[^>]*>/g, ' ' ).replace( /\s+/g, ' ' ).trim();
+						const modes: Array< { value: typeof previewMode; label: string } > = [
+							{ value: 'card', label: __( 'Card', 'vulocart' ) },
+							{ value: 'page', label: __( 'Page', 'vulocart' ) },
+							{ value: 'mobile', label: __( 'Mobile', 'vulocart' ) },
+						];
+
+						return (
+							<section className={ `vulocart-preview-panel is-${ previewMode }` }>
+								<header className="vulocart-preview-head">
+									<span>{ __( 'Preview', 'vulocart' ) }</span>
+									<div className="vulocart-preview-tabs" role="tablist" aria-label={ __( 'Preview as', 'vulocart' ) }>
+										{ modes.map( ( mode ) => (
+											<button
+												key={ mode.value }
+												type="button"
+												role="tab"
+												aria-selected={ previewMode === mode.value }
+												className={ previewMode === mode.value ? 'is-on' : '' }
+												onClick={ () => setPreviewMode( mode.value ) }
+											>
+												{ mode.label }
+											</button>
+										) ) }
+									</div>
+								</header>
+
+								<div className="vulocart-preview-stage">
+									<aside
+										className={ `vulocart-preview is-${ previewMode }${ previewDrop ? ' is-drop' : '' }` }
+										aria-label={ __( 'Storefront preview', 'vulocart' ) }
+										onDragOver={ ( event ) => {
+											if ( Array.from( event.dataTransfer.types ).includes( 'Files' ) ) {
+												event.preventDefault();
+												setPreviewDrop( true );
+											}
+										} }
+										onDragLeave={ ( event ) => {
+											if ( ! event.currentTarget.contains( event.relatedTarget as Node ) ) {
+												setPreviewDrop( false );
+											}
+										} }
+										onDrop={ ( event ) => {
+											event.preventDefault();
+											setPreviewDrop( false );
+											uploadImages( event.dataTransfer.files );
+										} }
+									>
+										<div className="vulocart-preview-media">
+											{ previewSlot?.media ? (
+												previewSlot.media
+											) : shown ? (
+												<img src={ shown.url } alt="" />
+											) : (
+												<button type="button" className="vulocart-preview-placeholder" onClick={ () => previewFileRef.current?.click() }>
+													<i className="adminfont-image" aria-hidden="true" />
+													<span>{ __( 'Drop photos here or click to add', 'vulocart' ) }</span>
+													<small>{ __( 'The first one is the cover', 'vulocart' ) }</small>
+												</button>
+											) }
+											<div className="vulocart-preview-badges">
+												{ formData.featured && (
+													<span className="vulocart-preview-badge is-featured">
+														<i className="adminfont-star" aria-hidden="true" /> { __( 'Featured', 'vulocart' ) }
+													</span>
+												) }
+											</div>
+											{ previewSlot?.badge ?? ( previewDiscount > 0 && <span className="vulocart-preview-discount">-{ previewDiscount }%</span> ) }
+											{ ( previewDrop || uploadingCount > 0 ) && (
+												<div className="vulocart-preview-dropzone" aria-live="polite">
+													{ uploadingCount > 0
+														? sprintf( /* translators: %d: number of photos. */ _n( 'Uploading %d photo…', 'Uploading %d photos…', uploadingCount, 'vulocart' ), uploadingCount )
+														: __( 'Drop photos here · the first is the cover', 'vulocart' ) }
+												</div>
+											) }
+										</div>
+
+										{ ! previewSlot?.media && images.length > 0 && (
+											<ul className="vulocart-preview-thumbs">
+												{ images.map( ( item, index ) => (
+													<li key={ `${ item.id }-${ item.url }` }>
+														<button
+															type="button"
+															className={ item === shown ? 'is-on' : '' }
+															aria-label={ sprintf( /* translators: %d: photo number. */ __( 'Show photo %d', 'vulocart' ), index + 1 ) }
+															onClick={ () => setPreviewImage( index ) }
+														>
+															<img src={ item.url } alt="" />
+														</button>
+													</li>
+												) ) }
+												<li>
+													<button type="button" className="is-add" aria-label={ __( 'Add photos', 'vulocart' ) } title={ __( 'Add photos', 'vulocart' ) } onClick={ () => previewFileRef.current?.click() }>
+														<i className="adminfont-plus" aria-hidden="true" />
+													</button>
+												</li>
+											</ul>
+										) }
+										<input
+											ref={ previewFileRef }
+											type="file"
+											accept="image/jpeg,image/png,image/gif,image/webp"
+											multiple
+											hidden
+											onChange={ ( event ) => {
+												if ( event.target.files?.length ) {
+													uploadImages( event.target.files );
+												}
+												event.target.value = '';
+											} }
+										/>
+
+										<div className="vulocart-preview-body">
+											<h3 className="vulocart-preview-edit" { ...editable( '#vulocart-product-title', __( 'Edit the name', 'vulocart' ) ) }>
+												{ formData.title || __( 'Untitled product', 'vulocart' ) }
+											</h3>
+											<p className="vulocart-preview-edit" { ...editable( 'textarea[name="shortDescription"]', __( 'Edit the short description', 'vulocart' ) ) }>
+												{ formData.shortDescription || __( 'Your short description appears here.', 'vulocart' ) }
+											</p>
+											{ previewSlot?.body ?? (
+												<>
+													<div className="vulocart-preview-buyline">
+														<div className="vulocart-preview-price vulocart-preview-edit" { ...editable( '#vulocart-product-pricing input', __( 'Edit the price', 'vulocart' ) ) }>
+															{ previewPrice ? (
+																previewSale && previewDiscount > 0 ? (
+																	<>
+																		<strong>{ formatMoney( previewSale ) }</strong>
+																		<s>{ formatMoney( previewPrice ) }</s>
+																	</>
+																) : (
+																	<strong>{ formatMoney( previewPrice ) }</strong>
+																)
+															) : (
+																<span>{ __( 'No price yet', 'vulocart' ) }</span>
+															) }
+														</div>
+														{ tracksStock && ! isPreOrder && (
+															<span className={ `vulocart-preview-stock is-${ formData.stockStatus }` }>
+																<i aria-hidden="true" />
+																{ STOCK_STATUS_OPTIONS.find( ( option ) => option.value === formData.stockStatus )?.label }
+															</span>
+														) }
+													</div>
+													{ /* Looks like the storefront button; it does nothing here. */ }
+													<div className="vulocart-preview-cart" aria-hidden="true">
+														{ isPage && ! soldOut && (
+															<span className="vulocart-preview-qty">
+																<span>−</span>1<span>+</span>
+															</span>
+														) }
+														<span className={ `vulocart-preview-cart-button${ soldOut ? ' is-off' : '' }` }>
+															{ soldOut && __( 'Sold out', 'vulocart' ) }
+															{ isPreOrder && __( 'Pre-order now', 'vulocart' ) }
+															{ ! soldOut && ! isPreOrder && __( 'Add to cart', 'vulocart' ) }
+														</span>
+													</div>
+												</>
+											) }
+											{ isPage && (
+												<div className="vulocart-preview-desc vulocart-preview-edit" { ...editable( 'textarea[name="fullDescription"]', __( 'Edit the full description', 'vulocart' ) ) }>
+													<b>{ __( 'Description', 'vulocart' ) }</b>
+													<span>{ fullText ? ( fullText.length > 320 ? `${ fullText.slice( 0, 320 ) }…` : fullText ) : __( 'Tell customers what it is, what it is made of and why they will love it.', 'vulocart' ) }</span>
+												</div>
+											) }
+										</div>
+									</aside>
 								</div>
-							) }
-							<div className="vulocart-preview-badges">
-								{ formData.featured && (
-									<span className="vulocart-preview-badge is-featured">
-										<i className="adminfont-star" aria-hidden="true" /> { __( 'Featured', 'vulocart' ) }
-									</span>
-								) }
-							</div>
-							{ previewSlot?.badge ?? ( previewDiscount > 0 && <span className="vulocart-preview-discount">-{ previewDiscount }%</span> ) }
-						</div>
-						<div className="vulocart-preview-body">
-							<h3>{ formData.title || __( 'Untitled product', 'vulocart' ) }</h3>
-							<p>{ formData.shortDescription || __( 'Your short description appears here.', 'vulocart' ) }</p>
-							{ previewSlot?.body ?? ( <>
-							<div className="vulocart-preview-price">
-								{ previewPrice ? (
-									previewSale && previewDiscount > 0 ? (
-										<>
-											<strong>{ formatMoney( previewSale ) }</strong>
-											<s>{ formatMoney( previewPrice ) }</s>
-										</>
-									) : (
-										<strong>{ formatMoney( previewPrice ) }</strong>
-									)
-								) : (
-									<span>{ __( 'No price yet', 'vulocart' ) }</span>
-								) }
-							</div>
-							{ tracksStock && (
-								<span className={ `vulocart-preview-stock is-${ formData.stockStatus }` }>
-									<i aria-hidden="true" />
-									{ STOCK_STATUS_OPTIONS.find( ( option ) => option.value === formData.stockStatus )?.label }
-								</span>
-							) }
-							</> ) }
-						</div>
-					</aside>
+								<p className="vulocart-preview-hint">{ __( 'Click anything in the preview to edit it, or drop photos onto it.', 'vulocart' ) }</p>
+							</section>
+						);
+					} )() }
 
 					<CardComponent titleIcon="image" title={ __( 'Images', 'vulocart' ) }>
 						{ /* One list: the first picture is the featured one; any picture can be made featured. */ }

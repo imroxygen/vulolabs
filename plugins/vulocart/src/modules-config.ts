@@ -45,6 +45,7 @@ export const MODULE_CARD_OF: Record< string, string > = {
 	'abandoned-checkout': 'coupons',
 	'checkout-links': 'coupons',
 	upsells: 'coupons',
+	'order-bumps': 'coupons',
 	'stock-alerts': 'inventory',
 	'product-templates': 'bulk-editor',
 	'csv-import': 'bulk-editor',
@@ -83,20 +84,21 @@ const MODULES_CATALOG: {
 			icon: 'shipping',
 			name: __( 'Shipping', 'vulocart' ),
 			desc: __(
-				'Checkout Shipping step - flat-rate shipping, configured under Shipping & Tax. With Pro, the same card also turns on zone and weight-based rates, packaging, the Shipment page (tracked shipments, carriers, returns, local pickup). Switch it off for a store that does not ship.',
+				'Checkout Shipping step: shipping zones with rates by weight, free shipping above an order total, and a flat rate everywhere else, all set up under Shipping & Tax. With Pro, the same card also turns on live carrier rates, packaging and the Shipment page (tracked shipments, carriers, returns, local pickup). Switch it off for a store that does not ship.',
 				'vulocart'
 			),
 			proModule: false,
 			category: 'store-setup',
 			freeFeatures: [
-				__( 'Flat-rate shipping cost', 'vulocart' ),
-				__( 'Configured under Shipping & Tax', 'vulocart' ),
+				__( 'Shipping zones by country and region', 'vulocart' ),
+				__( 'Zone rates by weight band, with a cost per weight unit', 'vulocart' ),
+				__( 'Free shipping above an order total', 'vulocart' ),
+				__( 'Flat rate for addresses outside every zone', 'vulocart' ),
 			],
 			proFeatures: [
-				__( 'Zone and weight-based rates', 'vulocart' ),
+				__( 'Live carrier rates and labels', 'vulocart' ),
 				__( 'Packaging presets', 'vulocart' ),
 				__( 'Multi-shipment fulfillment with tracking', 'vulocart' ),
-				__( 'Pluggable carrier and label framework', 'vulocart' ),
 				__( 'Returns (RMA) with automatic refunds', 'vulocart' ),
 				__( 'Local pickup', 'vulocart' ),
 			],
@@ -123,6 +125,25 @@ const MODULES_CATALOG: {
 				__( 'EU VAT reverse charge and GSTIN capture for business buyers', 'vulocart' ),
 			],
 		},
+		{
+			id: 'multi-currency',
+			settingsLink: '?page=vulocart#&tab=settings&subtab=general',
+			icon: 'price',
+			name: __( 'Multi-currency', 'vulocart' ),
+			desc: __(
+				'Shoppers see prices and pay in their own currency. You keep one price per product, and your reports stay in your own currency.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'store-setup',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Daily exchange rates, or your own', 'vulocart' ),
+				__( 'Prices rounded per currency, such as ending in .99', 'vulocart' ),
+				__( 'A currency menu in the corner, as a block or as a shortcode', 'vulocart' ),
+				__( 'Start with the currency of the visitor’s country', 'vulocart' ),
+			],
+		},
 
 		// Catalog: What you sell and how it is described and stocked
 		{
@@ -136,15 +157,16 @@ const MODULES_CATALOG: {
 			icon: 'catalog',
 			name: __( 'Product Variants', 'vulocart' ),
 			desc: __(
-				'Sell one product in several options, such as Color × Size, each with its own SKU, price and stock.',
+				'Sell one product in several options, such as Colour × Size: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image, and an option picker on the product page.',
 				'vulocart'
 			),
-			proModule: true,
+			proModule: false,
 			category: 'catalog',
-			freeFeatures: [],
-			proFeatures: [
-				__( 'Attribute-combination generator', 'vulocart' ),
-				__( 'Per-variant SKU, price and stock', 'vulocart' ),
+			freeFeatures: [
+				__( 'Up to 3 options and 250 variants per product', 'vulocart' ),
+				__( 'Per-variant price, sale price, stock, SKU, weight and image', 'vulocart' ),
+				__( 'Option picker on the product page', 'vulocart' ),
+				__( '"From" prices on product cards', 'vulocart' ),
 			],
 		},
 		{
@@ -221,24 +243,46 @@ const MODULES_CATALOG: {
 			icon: 'coupon',
 			name: __( 'Marketing', 'vulocart' ),
 			desc: __(
-				'Everything for promoting and recovering sales: coupons, gift cards, automatic pricing rules, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole Marketing menu.',
+				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, order bumps at checkout, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
+				'vulocart'
+			),
+			proModule: false,
+			category: 'sales-marketing',
+			freeFeatures: [
+				__( 'Percentage and fixed coupon codes', 'vulocart' ),
+				__( 'Minimum order, usage limit and expiry date', 'vulocart' ),
+				__( 'Coupon field at checkout', 'vulocart' ),
+			],
+			proFeatures: [
+				__( 'Stored-value gift card codes', 'vulocart' ),
+				__( 'Partial or full redemption toward an order', 'vulocart' ),
+				__( 'Automatic pricing rules, percentage or fixed', 'vulocart' ),
+				__( 'Scope to all, a type, a category or one product', 'vulocart' ),
+				__( 'Effective-price lookup per product', 'vulocart' ),
+				__( 'List of started-but-unfinished checkouts', 'vulocart' ),
+				__( 'Shareable checkout links', 'vulocart' ),
+				__( 'Upsell and "bought together" blocks on the product page', 'vulocart' ),
+				__( 'Order bumps: one-tick offers at checkout', 'vulocart' ),
+				__( 'QR codes for in-person sales', 'vulocart' ),
+			],
+		},
+		{
+			id: 'affiliates',
+			settingsLink: '?page=marketing&view=affiliates',
+			icon: 'cohort',
+			name: __( 'Affiliates', 'vulocart' ),
+			desc: __(
+				'Let bloggers, partners and happy customers earn a commission on the orders they bring in through their own link or coupon.',
 				'vulocart'
 			),
 			proModule: true,
 			category: 'sales-marketing',
 			freeFeatures: [],
 			proFeatures: [
-				__( 'Percentage and fixed discount codes', 'vulocart' ),
-				__( 'Code validation and redemption at checkout', 'vulocart' ),
-				__( 'Stored-value gift card codes', 'vulocart' ),
-				__( 'Partial or full redemption toward an order', 'vulocart' ),
-				__( 'Percentage and fixed discounts', 'vulocart' ),
-				__( 'Scope to all, a type, a category or one product', 'vulocart' ),
-				__( 'Effective-price lookup per product', 'vulocart' ),
-				__( 'List of started-but-unfinished checkouts', 'vulocart' ),
-				__( 'Shareable checkout links', 'vulocart' ),
-				__( 'Upsell and "bought together" blocks on the product page', 'vulocart' ),
-				__( 'QR codes for in-person sales', 'vulocart' ),
+				__( 'A link and a coupon for each affiliate', 'vulocart' ),
+				__( 'Rates for the store, a person or a product', 'vulocart' ),
+				__( 'Refunds taken off by themselves', 'vulocart' ),
+				__( 'Their own page in the customer account', 'vulocart' ),
 			],
 		},
 		{
@@ -276,6 +320,179 @@ const MODULES_CATALOG: {
 				__( 'No double bookings: slots are held in the cart and re-checked at checkout', 'vulocart' ),
 				__( 'Staff, rooms and equipment with their own hours', 'vulocart' ),
 				__( 'Customer cancellation within your cancellation window', 'vulocart' ),
+			],
+		},
+		{
+			id: 'donations',
+			settingsLink: '?page=orders&view=donations',
+			icon: 'price',
+			name: __( 'Donations', 'vulocart' ),
+			desc: __(
+				'Makes Donation products work: donors pick an amount or enter their own, campaigns show progress toward a goal, and every paid donation gets a receipt.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Suggested amounts and the donor’s own amount, with limits', 'vulocart' ),
+				__( 'Goal, progress bar and recent donors', 'vulocart' ),
+				__( 'Donors can cover the processing fee', 'vulocart' ),
+				__( 'Anonymous gifts and gifts in someone’s name', 'vulocart' ),
+				__( 'Receipts by email and PDF', 'vulocart' ),
+			],
+		},
+		{
+			id: 'memberships',
+			settingsLink: '?page=customers&view=memberships',
+			icon: 'membership',
+			name: __( 'Memberships', 'vulocart' ),
+			desc: __(
+				'Makes Membership products work: members-only pages and products, member discounts, and access that starts on payment and ends on time.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Fixed-term, recurring and lifetime plans', 'vulocart' ),
+				__( 'Members-only pages, posts, categories and tags', 'vulocart' ),
+				__( 'Member discounts and members-only products', 'vulocart' ),
+				__( 'Welcome, reminder and ended emails', 'vulocart' ),
+				__( 'Member list, with members added by hand', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'courses',
+			settingsLink: '?page=customers&view=students',
+			icon: 'cohort',
+			name: __( 'Courses', 'vulocart' ),
+			desc: __(
+				'Makes Course products work: write lessons with video and files, enroll buyers when they pay, and let students follow their progress in their account.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Sections and lessons with text, video and files', 'vulocart' ),
+				__( 'Lessons open at once, by date or one after another', 'vulocart' ),
+				__( 'Free preview lessons', 'vulocart' ),
+				__( 'Student limits, start dates and live sessions', 'vulocart' ),
+				__( 'Student list with progress, and students added by hand', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'bundles',
+			settingsLink: '?page=products',
+			icon: 'category',
+			name: __( 'Bundles', 'vulocart' ),
+			desc: __(
+				'Makes Bundle products work: sell a fixed set, or let customers fill a box from a list. Stock comes off the products inside, and the order shows what to pack.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Fixed sets, and mix & match boxes with a set number of items', 'vulocart' ),
+				__( 'Sold out as soon as a product inside runs out', 'vulocart' ),
+				__( 'Customers choose size or colour of the products inside', 'vulocart' ),
+				__( 'Downloads inside a bundle are delivered too', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'rentals',
+			settingsLink: '?page=orders&view=rentals',
+			icon: 'calendar',
+			name: __( 'Rentals', 'vulocart' ),
+			desc: __( 'Unlocks Rental products: customers pick their dates, pay per day and leave a refundable deposit.', 'vulocart' ),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'A calendar on the product page that shows what is free', 'vulocart' ),
+				__( 'The same item is never rented twice on the same day', 'vulocart' ),
+				__( 'A refundable deposit, returned with one click', 'vulocart' ),
+				__( 'See what is out, due back and late, with reminders to customers', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'services',
+			settingsLink: '?page=orders&view=services',
+			icon: 'feature',
+			name: __( 'Services', 'vulocart' ),
+			desc: __( 'Unlocks Service products: customers send their details after they pay, and you deliver the work in one place.', 'vulocart' ),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Your own questions, answered after checkout', 'vulocart' ),
+				__( 'A private page per order with messages, files and deliveries', 'vulocart' ),
+				__( 'Customers approve the work or ask for changes, up to the number you include', 'vulocart' ),
+				__( 'See what is due, overdue and waiting for the customer', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'pre-orders',
+			settingsLink: '?page=orders&view=pre-orders',
+			icon: 'calendar',
+			name: __( 'Pre-orders', 'vulocart' ),
+			desc: __(
+				'Unlocks the Pre-order and Made to order kinds of Physical products: take orders before a product is in stock, or show how long each one takes to make.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Release date on the product page, in the cart and on the order', 'vulocart' ),
+				__( 'A limit on how many you take', 'vulocart' ),
+				__( 'Released on the date or by hand, with an email to every customer', 'vulocart' ),
+				__( 'Customers are told when the date changes', 'vulocart' ),
+				__( 'Production time for products made to order', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'digital-files',
+			settingsLink: '?page=products',
+			icon: 'download',
+			name: __( 'Digital Files', 'vulocart' ),
+			desc: __( 'Sell several files in one Digital product, and see every download of an order.', 'vulocart' ),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'As many files as you need, each with its own link', 'vulocart' ),
+				__( 'Give a file only to buyers of certain prices', 'vulocart' ),
+				__( 'A download log on every order: when, which file, IP address and device', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'licensing',
+			settingsLink: '?page=orders&view=licenses',
+			icon: 'identity-verification',
+			name: __( 'Software Licensing', 'vulocart' ),
+			desc: __(
+				'Unlocks the Software & keys kind of Digital products: sell plugins and apps with a license key, a limit on sites and automatic updates.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'A license key for every copy sold, emailed and in the customer account', 'vulocart' ),
+				__( 'A limit on sites or devices, per price', 'vulocart' ),
+				__( 'Licenses that end after a time, last for life, or follow a subscription', 'vulocart' ),
+				__( 'Customers can remove a site themselves', 'vulocart' ),
+				__( 'Updates for your WordPress plugins, with a ready-made client', 'vulocart' ),
 			],
 		},
 
@@ -334,16 +551,35 @@ const MODULES_CATALOG: {
 			icon: 'analytics',
 			name: __( 'Analytics', 'vulocart' ),
 			desc: __(
-				'Sales, revenue, customers, products, funnels, abandonment, conversion, lifetime value, retention and forecasts on one dashboard.',
+				'Deeper analytics on top of the free sales reports (VuloCart → Reports): customers, funnels, abandonment, conversion, lifetime value, retention and forecasts on the dashboard.',
 				'vulocart'
 			),
 			proModule: true,
 			category: 'reports',
 			freeFeatures: [],
 			proFeatures: [
-				__( 'Sales, revenue and customer reports', 'vulocart' ),
+				__( 'Customer and product insights', 'vulocart' ),
 				__( 'Funnels, conversion and abandonment', 'vulocart' ),
 				__( 'Lifetime value, retention and forecasts', 'vulocart' ),
+			],
+		},
+		{
+			id: 'eu-vat',
+			settingsLink: '?page=vulocart#&tab=reports',
+			icon: 'tax-compliance',
+			name: __( 'EU VAT Report', 'vulocart' ),
+			desc: __(
+				'The figures for your quarterly EU VAT return (One Stop Shop): sales and VAT per country and rate, in euro.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'reports',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'VAT per country, rate, goods and services', 'vulocart' ),
+				__( 'Refunds of earlier quarters as corrections', 'vulocart' ),
+				__( 'Sales to businesses by VAT number', 'vulocart' ),
+				__( 'CSV with every sale behind the figures', 'vulocart' ),
 			],
 		},
 		{
@@ -352,17 +588,18 @@ const MODULES_CATALOG: {
 			icon: 'invoice',
 			name: __( 'PDF Invoices & Packing Slips', 'vulocart' ),
 			desc: __(
-				'Invoice, packing slip and credit note for every order - as a PDF or a print-ready page, from the order screen.',
+				'Invoice, packing slip and credit notes for every order, for you and your customers - as a PDF, a print-ready page or an e-invoice.',
 				'vulocart'
 			),
 			proModule: true,
 			category: 'reports',
 			freeFeatures: [],
 			proFeatures: [
-				__( 'PDF invoice with your store details', 'vulocart' ),
+				__( 'PDF invoice with your business details and VAT per rate', 'vulocart' ),
+				__( 'E-invoices: European standard, XRechnung, Peppol', 'vulocart' ),
+				__( 'Customers download theirs, or get it by email', 'vulocart' ),
+				__( 'Credit note for every refund', 'vulocart' ),
 				__( 'Packing slip without prices', 'vulocart' ),
-				__( 'Credit note for refunded orders', 'vulocart' ),
-				__( 'Print-ready page for each document', 'vulocart' ),
 			],
 		},
 
@@ -388,6 +625,42 @@ const MODULES_CATALOG: {
 				__( 'Seven triggers and seven actions', 'vulocart' ),
 				__( 'Conditions, loops and waits', 'vulocart' ),
 				__( 'Run history', 'vulocart' ),
+			],
+		},
+		{
+			id: 'webhooks',
+			settingsLink: '?page=workflows&view=webhooks',
+			icon: 'link',
+			name: __( 'Webhooks', 'vulocart' ),
+			desc: __(
+				'Tell Zapier, your bookkeeping or your own system about orders, customers, products and more, the moment something happens.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'automation-ai',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Twenty events to choose from', 'vulocart' ),
+				__( 'Signed messages, tried again when the other side is down', 'vulocart' ),
+				__( 'A log of every message, with “Send again”', 'vulocart' ),
+			],
+		},
+		{
+			id: 'email-design',
+			settingsLink: '?page=workflows&view=emails',
+			icon: 'mail',
+			name: __( 'Email Design', 'vulocart' ),
+			desc: __(
+				'Give every email to your customers your logo and colours. Without it they are plain text.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'automation-ai',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'One design for all emails: logo, colours, footer', 'vulocart' ),
+				__( 'Your own sender name', 'vulocart' ),
+				__( 'A live preview, and a test email to yourself', 'vulocart' ),
 			],
 		},
 		{

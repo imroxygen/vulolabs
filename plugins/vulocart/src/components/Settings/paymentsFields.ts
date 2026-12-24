@@ -5,13 +5,13 @@ import { __ } from '@wordpress/i18n';
  * group that holds an on/off toggle is a payment method (a row in the list, its other fields in the
  * Configure popup), any other group is shown as a plain settings section.
  *
- * `vulocart-pro`'s Stripe/PayPal/Razorpay modules append their own sections through the
+ * Other gateways (`vulocart-pro`'s Razorpay) append their own sections through the
  * `vulocart_settings_fields` filter (`settingId: 'payments'`), which PaymentsPanel applies - so they
  * show up as methods here without this file knowing they exist.
  *
  * Backed by `Utill::SETTINGS_DEFAULTS`'s Payments section: each toggle is a real
- * `PaymentGatewayInterface::is_configured()` check for this plugin's offline gateways
- * (`enable_manual_payment` → ManualGateway, `enable_bank_transfer` → BankTransferGateway,
+ * `PaymentGatewayInterface::is_configured()` check (`enable_stripe` → StripeGateway, `enable_paypal` →
+ * PaypalGateway, `enable_manual_payment` → ManualGateway, `enable_bank_transfer` → BankTransferGateway,
  * `enable_cash_on_delivery` → CashOnDeliveryGateway).
  */
 export interface PaymentField {
@@ -33,7 +33,7 @@ const paymentsFields: PaymentField[] = [
 		type: 'section',
 		icon: 'payment',
 		title: __( 'Card charging', 'vulocart' ),
-		desc: __( 'When an online gateway (Stripe, PayPal, Razorpay) takes the money.', 'vulocart' ),
+		desc: __( 'When an online gateway (Stripe, PayPal) takes the money.', 'vulocart' ),
 	},
 	{
 		key: 'payment_capture_mode',
@@ -47,6 +47,83 @@ const paymentsFields: PaymentField[] = [
 			{ label: __( 'At checkout', 'vulocart' ), value: 'immediate' },
 			{ label: __( 'Later, when I capture it', 'vulocart' ), value: 'manual' },
 		],
+	},
+	{
+		key: 'payments-section-stripe',
+		type: 'section',
+		icon: 'stripe-connect',
+		title: __( 'Stripe', 'vulocart' ),
+		desc: __( 'Credit and debit cards. Card details go from the buyer straight to Stripe, never through your site.', 'vulocart' ),
+	},
+	{
+		key: 'enable_stripe',
+		type: 'checkbox',
+		look: 'toggle',
+		label: __( 'Enable Stripe', 'vulocart' ),
+		options: [ { key: 'enable_stripe', label: '', value: 'enable_stripe' } ],
+	},
+	{
+		key: 'stripe_publishable_key',
+		type: 'text',
+		label: __( 'Publishable key', 'vulocart' ),
+		settingDescription: __( 'Stripe Dashboard → Developers → API keys. Starts with pk_live_ (or pk_test_ for testing).', 'vulocart' ),
+	},
+	{
+		key: 'stripe_secret_key',
+		type: 'password',
+		label: __( 'Secret key', 'vulocart' ),
+		settingDescription: __( 'From the same page. Starts with sk_live_ (or sk_test_). Use the test pair while you try the checkout.', 'vulocart' ),
+	},
+	{
+		key: 'stripe_webhook_secret',
+		type: 'password',
+		label: __( 'Webhook signing secret', 'vulocart' ),
+		settingDescription: __(
+			'Add a webhook endpoint in Stripe pointing at /wp-json/vulocart/v1/payments/webhook/stripe on your site, with the payment_intent events, and paste its signing secret (whsec_…). It keeps orders up to date when a payment finishes after checkout.',
+			'vulocart'
+		),
+	},
+	{
+		key: 'payments-section-paypal',
+		type: 'section',
+		icon: 'paypal-marketplace',
+		title: __( 'PayPal', 'vulocart' ),
+		desc: __( 'The buyer pays with their PayPal account, or a card through PayPal.', 'vulocart' ),
+	},
+	{
+		key: 'enable_paypal',
+		type: 'checkbox',
+		look: 'toggle',
+		label: __( 'Enable PayPal', 'vulocart' ),
+		options: [ { key: 'enable_paypal', label: '', value: 'enable_paypal' } ],
+	},
+	{
+		key: 'paypal_sandbox',
+		type: 'checkbox',
+		look: 'toggle',
+		label: __( 'Sandbox mode', 'vulocart' ),
+		settingDescription: __( 'Use PayPal’s test environment, with sandbox credentials. Turn off to take real payments.', 'vulocart' ),
+		options: [ { key: 'paypal_sandbox', label: '', value: 'paypal_sandbox' } ],
+	},
+	{
+		key: 'paypal_client_id',
+		type: 'text',
+		label: __( 'Client ID', 'vulocart' ),
+		settingDescription: __( 'PayPal Developer Dashboard → Apps & Credentials → your app.', 'vulocart' ),
+	},
+	{
+		key: 'paypal_client_secret',
+		type: 'password',
+		label: __( 'Client secret', 'vulocart' ),
+	},
+	{
+		key: 'paypal_webhook_id',
+		type: 'text',
+		label: __( 'Webhook ID', 'vulocart' ),
+		settingDescription: __(
+			'Add a webhook in your PayPal app pointing at /wp-json/vulocart/v1/payments/webhook/paypal on your site, and paste its ID. It keeps orders up to date when a payment finishes after checkout.',
+			'vulocart'
+		),
 	},
 	{
 		key: 'payments-section-manual',

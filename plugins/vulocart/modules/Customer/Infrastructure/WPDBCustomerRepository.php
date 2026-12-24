@@ -292,7 +292,7 @@ class WPDBCustomerRepository {
      *
      * - `total_orders`: orders actually placed - not drafts, not cancelled.
      * - `total_spent`: what was really paid - orders whose payment is paid or refunded, less what was refunded.
-     *   A pending or failed payment is not money spent.
+     *   A pending or failed payment is not money spent. In the store's currency.
      * - `last_order_at`: the newest of those orders.
      *
      * Counters kept by adding on order creation could never go down again (an unpaid, cancelled or refunded
@@ -304,17 +304,24 @@ class WPDBCustomerRepository {
     public function refresh_totals( ?string $email = null ): void {
         global $wpdb;
 
-        $customers = $this->get_table();
-        $orders    = $wpdb->prefix . 'vulocart_orders';
-        $where     = null === $email ? '1=1' : $wpdb->prepare( 'c.email = %s', $email ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-
-        $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            "UPDATE {$customers} c SET
-                c.total_orders = (SELECT COUNT(*) FROM {$orders} o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled')),
-                c.total_spent = (SELECT COALESCE(SUM(o.total - COALESCE(o.refunded_amount, 0)), 0) FROM {$orders} o WHERE o.customer_email = c.email AND o.payment_status IN ('paid','refunded') AND o.fulfillment_status <> 'cancelled'),
-                c.last_order_at = (SELECT MAX(o.created_at) FROM {$orders} o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled'))
-             WHERE {$where}"
+        // `%i` (an identifier) needs WordPress 6.2; the plugin requires 6.6. A null email updates every customer.
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->query(
+            $wpdb->prepare(
+                "UPDATE %i c SET
+                    c.total_orders = (SELECT COUNT(*) FROM %i o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled')),
+                    c.total_spent = (SELECT COALESCE(SUM((o.total - COALESCE(o.refunded_amount, 0)) / o.exchange_rate), 0) FROM %i o WHERE o.customer_email = c.email AND o.payment_status IN ('paid','refunded') AND o.fulfillment_status <> 'cancelled'),
+                    c.last_order_at = (SELECT MAX(o.created_at) FROM %i o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled'))
+                WHERE ( %d = 1 OR c.email = %s )",
+                $this->get_table(),
+                $wpdb->prefix . 'vulocart_orders',
+                $wpdb->prefix . 'vulocart_orders',
+                $wpdb->prefix . 'vulocart_orders',
+                null === $email ? 1 : 0,
+                (string) $email
+            )
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     /**

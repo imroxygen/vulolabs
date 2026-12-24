@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CATALOGX_PLUGIN_VERSION', '6.2.3' );
+define( 'CATALOGX_PLUGIN_VERSION', '6.2.4' );
 
 define( 'CATALOGX_REQUIRED_PRO_VERSION', '1.2.1' );
 

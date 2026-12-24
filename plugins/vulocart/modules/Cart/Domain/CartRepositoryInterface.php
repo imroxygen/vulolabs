@@ -95,6 +95,15 @@ interface CartRepositoryInterface {
     public function touch( int $cart_id ): void;
 
     /**
+     * Stores the currency a cart is charged in.
+     *
+     * @param int    $cart_id  Cart id.
+     * @param string $currency ISO 4217 code.
+     * @return void
+     */
+    public function set_currency( int $cart_id, string $currency ): void;
+
+    /**
      * Deletes carts (and their items) whose `updated_at` is older than
      * $days - backs the Settings screen's `cart_expiry_days`
      * (Application\CartCleanupScheduler). Batched (a bounded `LIMIT` per

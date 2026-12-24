@@ -234,6 +234,13 @@ export function AttributesPage() {
 							setSearchTerm( query.searchValue ?? '' );
 						} }
 						emptyMessage={ __( 'No attributes yet', 'vulocart' ) }
+						noun={ __( 'attributes', 'vulocart' ) }
+						emptyState={ {
+							icon: 'product-options',
+							title: __( 'No attributes yet', 'vulocart' ),
+							description: __( 'Attributes such as Colour or Size describe your products, and give variants their options.', 'vulocart' ),
+							actions: [ { label: __( 'Add attribute', 'vulocart' ), icon: 'plus', onClick: () => setIsAddOpen( true ), primary: true } ],
+						} }
 				/>
 
 				<PopupComponent

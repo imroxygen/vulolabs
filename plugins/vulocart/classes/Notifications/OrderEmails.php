@@ -19,8 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * `vulocart_order_payment_status_changed`, `vulocart_order_fulfillment_status_changed`) and holds no order logic. It
  * is registered whether or not the Order module is active; the events simply never fire without it.
  *
- * Settings → Email controls whether each email is sent (`send_order_confirmation_email`, `send_status_update_email`)
- * and the From address (`notification_from_email`). They are read on every send, not cached.
+ * Settings → Email controls whether each email is sent (`send_order_confirmation_email`, `send_status_update_email`).
+ * They are read on every send, not cached. Mailer sends them.
  *
  * @class       OrderEmails class
  * @version     1.0.0
@@ -50,32 +50,17 @@ class OrderEmails {
     }
 
     /**
-     * `wp_mail()`'s optional headers array, carrying a `From:` header when
-     * the Email tab's `notification_from_email` is set - omitted entirely
-     * when blank so `wp_mail()` falls back to its own site-default sender
-     * rather than this class asserting an empty/invalid From address.
+     * Renders a line-item list as plain text for the email body, each line followed by what modules print under it
+     * (`vulocart_order_email_item_lines`, OrderSections::item_lines()).
      *
-     * @param array $settings Stored settings, from get_settings().
-     * @return string[]
-     */
-    private function get_mail_headers( array $settings ): array {
-        if ( empty( $settings['notification_from_email'] ) ) {
-            return array();
-        }
-
-        return array( sprintf( 'From: %s', sanitize_email( $settings['notification_from_email'] ) ) );
-    }
-
-    /**
-     * Renders a line-item list as plain text for the email body.
-     *
-     * @param object[] $items Order\Domain\OrderItem[] belonging to the order.
+     * @param object $order   Order\Domain\Order.
+     * @param string $context Which email (OrderSections::for_order()).
      * @return string
      */
-    private function format_items( $items ): string {
+    private function format_items( $order, string $context = 'confirmation' ): string {
         $lines = array();
 
-        foreach ( $items as $item ) {
+        foreach ( $order->items as $item ) {
             $lines[] = sprintf(
                 '  - %s x%d (%s %s)',
                 $item->title,
@@ -83,9 +68,61 @@ class OrderEmails {
                 number_format( (float) $item->unit_price * $item->quantity, 2 ),
                 $item->currency
             );
+
+            foreach ( OrderSections::item_lines( $item, $order, $context ) as $extra ) {
+                $lines[] = '      ' . $extra;
+            }
         }
 
         return implode( "\n", $lines );
+    }
+
+    /**
+     * The link to the order on the customer account page, which works for guests too (order number and access
+     * token in the link), or '' when the store has no account page yet.
+     *
+     * @param object $order Order\Domain\Order.
+     * @return string
+     */
+    public static function account_link( $order ): string {
+        $url = '';
+
+        try {
+            $url = (string) VuloCart()->storefront->url_for_block( 'vulocart/account' );
+        } catch ( \Exception $e ) {
+            unset( $e );
+        }
+
+        if ( '' === $url || empty( $order->order_number ) || empty( $order->access_token ) ) {
+            return '';
+        }
+
+        return add_query_arg(
+            array(
+                'vc_order' => rawurlencode( (string) $order->order_number ),
+                'vc_token' => rawurlencode( (string) $order->access_token ),
+            ),
+            $url
+        );
+    }
+
+    /**
+     * What every order email ends with: the modules' sections (downloads, codes, bookings) and the account link.
+     *
+     * @param object $order   Order\Domain\Order.
+     * @param string $context Which email (OrderSections::for_order()).
+     * @return string
+     */
+    private function footer( $order, string $context ): string {
+        $text = OrderSections::as_text( $order, $context );
+        $link = self::account_link( $order );
+
+        if ( '' !== $link ) {
+            /* translators: %s: link to the order on the customer account page. */
+            $text .= "\n\n" . sprintf( __( 'View your order: %s', 'vulocart' ), $link );
+        }
+
+        return $text;
     }
 
     /**
@@ -125,14 +162,14 @@ class OrderEmails {
             ),
             $order->customer_name ? $order->customer_name : __( 'there', 'vulocart' ),
             $order->order_number,
-            $this->format_items( $order->items ),
+            $this->format_items( $order, 'confirmation' ),
             number_format( (float) $order->total, 2 ),
             $order->currency,
             $order->order_number,
             $order->access_token
-        );
+        ) . $this->footer( $order, 'confirmation' );
 
-        wp_mail( $order->customer_email, $subject, $body, $this->get_mail_headers( $settings ) );
+        Mailer::send( 'order_confirmation', (string) $order->customer_email, $subject, $body, array( 'order' => $order ) );
     }
 
     /**
@@ -150,7 +187,8 @@ class OrderEmails {
             $payload['order'],
             /* translators: 1: customer name or "there", 2: order number, 3: new fulfillment status. */
             __( "Hi %1\$s,\n\nYour order %2\$s fulfillment status is now: %3\$s.", 'vulocart' ),
-            $payload['order']->fulfillment_status
+            $payload['order']->fulfillment_status,
+            'fulfillment_status'
         );
     }
 
@@ -167,7 +205,8 @@ class OrderEmails {
             $payload['order'],
             /* translators: 1: customer name or "there", 2: order number, 3: new payment status. */
             __( "Hi %1\$s,\n\nYour order %2\$s payment status is now: %3\$s.", 'vulocart' ),
-            $payload['order']->payment_status
+            $payload['order']->payment_status,
+            'payment_status'
         );
     }
 
@@ -181,9 +220,10 @@ class OrderEmails {
      * @param object $order         Order\Domain\Order.
      * @param string $body_template Translated body string with %1$s/%2$s/%3$s placeholders for name/order number/status.
      * @param string $status        The new status value to report.
+     * @param string $context       `payment_status` or `fulfillment_status`, passed to the sections filters.
      * @return void
      */
-    private function send_status_update_email( $order, string $body_template, string $status ): void {
+    private function send_status_update_email( $order, string $body_template, string $status, string $context ): void {
         if ( empty( $order->customer_email ) ) {
             return;
         }
@@ -205,14 +245,14 @@ class OrderEmails {
             $order->customer_name ? $order->customer_name : __( 'there', 'vulocart' ),
             $order->order_number,
             $status
-        );
+        ) . $this->footer( $order, $context );
 
-        wp_mail( $order->customer_email, $subject, $body, $this->get_mail_headers( $settings ) );
+        Mailer::send( 'order_status', (string) $order->customer_email, $subject, $body, array( 'order' => $order ) );
     }
 
     /**
-     * Emails the customer a request to pay what is still owed on an order: what they bought, the amount due and,
-     * when bank transfer is switched on, the transfer instructions. Static so the admin REST route can call it
+     * Emails the customer a request to pay what is still owed on an order: what they bought, the amount due, a link
+     * to pay it online and, when bank transfer is switched on, the transfer instructions. Static so the admin REST route can call it
      * without a second instance of this class (the constructor registers the order listeners).
      *
      * @param object $order Order\Domain\Order.
@@ -224,7 +264,6 @@ class OrderEmails {
         }
 
         $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-        $headers  = empty( $settings['notification_from_email'] ) ? array() : array( 'From: ' . sanitize_email( $settings['notification_from_email'] ) );
 
         $lines = array();
 
@@ -240,18 +279,26 @@ class OrderEmails {
             number_format_i18n( (float) $order->total, 2 ) . ' ' . $order->currency
         ) . implode( "\n", $lines ) . "\n\n";
 
+        $link = isset( VuloCart()->order_payments ) ? VuloCart()->order_payments->link( $order ) : '';
+
+        if ( '' !== $link ) {
+            /* translators: %s: link to the page where the order can be paid. */
+            $body .= sprintf( __( 'Pay online: %s', 'vulocart' ), $link ) . "\n\n";
+        }
+
         if ( ! empty( $settings['enable_bank_transfer'] ) && ! empty( $settings['bank_transfer_instructions'] ) ) {
             $body .= __( 'How to pay (bank transfer):', 'vulocart' ) . "\n" . $settings['bank_transfer_instructions'] . "\n\n";
         }
 
         $body .= __( 'Reply to this email if you have any questions.', 'vulocart' ) . "\n" . get_bloginfo( 'name' );
 
-        return wp_mail(
-            $order->customer_email,
+        return Mailer::send(
+            'payment_request',
+            (string) $order->customer_email,
             /* translators: %s: order number. */
             sprintf( __( 'Payment request for order %s', 'vulocart' ), $order->order_number ),
             $body,
-            $headers
+            array( 'order' => $order )
         );
     }
 }

@@ -52,11 +52,6 @@ class ProductView {
 	);
 
 	/**
-	 * Currencies with no minor unit.
-	 */
-	const ZERO_DECIMAL = array( 'JPY', 'KRW' );
-
-	/**
 	 * Formats an amount for display: symbol, thousands separator and the currency's decimals.
 	 *
 	 * @param float       $amount   Amount.
@@ -65,8 +60,7 @@ class ProductView {
 	 */
 	public static function money( $amount, $currency = null ) {
 		$currency = strtoupper( (string) ( $currency ? $currency : self::default_currency() ) );
-		$decimals = in_array( $currency, self::ZERO_DECIMAL, true ) ? 0 : 2;
-		$number   = number_format_i18n( (float) $amount, $decimals );
+		$number   = number_format_i18n( (float) $amount, \VuloCart\Currency::decimals( $currency ) );
 
 		return isset( self::SYMBOLS[ $currency ] ) ? self::SYMBOLS[ $currency ] . $number : $number . ' ' . $currency;
 	}
@@ -154,7 +148,7 @@ class ProductView {
 
 		$has_price = $default ? true : null !== $product->price;
 		$on_sale   = $has_price && ! $from && $regular > 0 && $current < $regular;
-		$sold_out  = ! empty( $meta['stock_management'] ) && isset( $meta['stock_status'] ) && 'out_of_stock' === $meta['stock_status'];
+		$sold_out  = \VuloCart\Application\ProductStock::is_sold_out( $product );
 		$image     = isset( $meta['featured_image'] ) && is_array( $meta['featured_image'] ) ? $meta['featured_image'] : null;
 
 		$unavailable = null !== \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product );
@@ -179,6 +173,8 @@ class ProductView {
 			'regular'   => self::money( $regular, $currency ),
 			'current'   => self::money( $from ? $lowest : $current, $currency ),
 			'from'      => $from,
+			// `current` as a number, for a module that takes something off it.
+			'amount'    => $from ? $lowest : $current,
 			'per'       => $per,
 			'sold_out'  => $sold_out,
 			'featured'  => ! empty( $meta['featured'] ),
@@ -187,11 +183,14 @@ class ProductView {
 			'cta'       => self::cta_label( (string) $product->type ),
 			// Shown but not sellable: its subtype needs a module that is off (ProductTypes::purchase_block_reason()).
 			'unavailable' => $unavailable,
+			// Said instead of "In stock" when a module has something better to say ("Pre-order").
+			'availability' => '',
 		);
 
 		/**
 		 * `vulocart_product_view` - how a product card and page show it. A module that prices a product some other
-		 * way (Product Variants: "From $17") adjusts `current`, `from`, `quick_add` and the rest here.
+		 * way (Product Variants: "From $17") adjusts `current`, `amount`, `from`, `quick_add` and the rest here. Setting
+		 * `stock_qty` replaces the count behind "Only 3 left"; null says nothing about it.
 		 *
 		 * @param array<string, mixed> $view    The card data.
 		 * @param Product              $product The product.
@@ -300,7 +299,7 @@ class ProductView {
 
 			$regular  = (float) ( isset( $price['amount'] ) ? $price['amount'] : 0 );
 			$current  = Product::price_amount( $price );
-			$prices[] = array(
+			$row      = array(
 				'id'      => (string) $price['id'],
 				'label'   => ! empty( $price['label'] ) ? (string) $price['label'] : __( 'Standard', 'vulocart' ),
 				'amount'  => self::money( $current, $currency ),
@@ -308,6 +307,16 @@ class ProductView {
 				'billing' => self::billing_text( $price ),
 				'default' => ! empty( $price['is_default'] ),
 			);
+
+			/**
+			 * `vulocart_product_price_row` - one of the prices a shopper chooses from on the product page, e.g. to
+			 * show what a member pays.
+			 *
+			 * @param array<string, mixed> $row     `id`, `label`, `amount`, `regular` (crossed out, or ''), `billing`, `default`.
+			 * @param array<string, mixed> $price   The stored price.
+			 * @param Product              $product The product.
+			 */
+			$prices[] = (array) apply_filters( 'vulocart_product_price_row', $row, $price, $product );
 		}
 		usort(
 			$prices,
@@ -343,6 +352,46 @@ class ProductView {
 		$details = array();
 		if ( ! empty( $meta['type_details'] ) && is_array( $meta['type_details'] ) ) {
 			foreach ( $meta['type_details'] as $key => $value ) {
+				// How a gift card is sold; its form on the page says what the shopper needs to know.
+				if ( 'gift_card' === $product->type && 'expiry_days' !== $key ) {
+					continue;
+				}
+
+				// These pages show their goal, contents and choices themselves (vulocart-pro's Donations and Bundles).
+				if ( in_array( $product->type, array( 'donation', 'bundle' ), true ) ) {
+					continue;
+				}
+
+				// Its discount and members-only products are told in words by vulocart-pro's Memberships.
+				if ( 'membership' === $product->type && 'membership_duration_days' !== $key ) {
+					continue;
+				}
+
+				// Everything else about a digital product is the store's: the file and access links are what is being sold.
+				if ( 'digital' === $product->type && ! in_array( $key, array( 'download_limit', 'download_expiry_days' ), true ) ) {
+					continue;
+				}
+
+				// vulocart-pro's Rentals tells the shopper the terms next to the calendar.
+				if ( 'rental' === $product->type && 'capacity' !== $key ) {
+					continue;
+				}
+
+				// vulocart-pro's Services and Subscriptions tell the shopper in words, above the button.
+				if ( in_array( $product->type, array( 'service', 'subscription' ), true ) ) {
+					continue;
+				}
+
+				// vulocart-pro's Courses shows the lessons, start date and places left itself.
+				if ( 'course' === $product->type && ! in_array( $key, array( 'skill_level', 'duration_hours' ), true ) ) {
+					continue;
+				}
+
+				// Pre-orders tells the shopper the release date or production time itself, and the limit is the store's.
+				if ( 'physical' === $product->type ) {
+					continue;
+				}
+
 				if ( is_scalar( $value ) && '' !== (string) $value ) {
 					$details[] = array(
 						'key'   => ucfirst( str_replace( '_', ' ', (string) $key ) ),
@@ -365,7 +414,7 @@ class ProductView {
 				'details'     => $details,
 				'prices'      => $prices,
 				'sku'         => (string) $product->sku,
-				'stock_qty'   => $quantity,
+				'stock_qty'   => array_key_exists( 'stock_qty', $view ) ? $view['stock_qty'] : $quantity,
 				'brand'       => ! empty( $meta['brand'] ) ? ucwords( str_replace( '-', ' ', (string) $meta['brand'] ) ) : '',
 				'collections' => isset( $meta['collections'] ) && is_array( $meta['collections'] ) ? array_map(
 					static function ( $slug ) {
