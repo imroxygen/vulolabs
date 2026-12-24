@@ -153,6 +153,10 @@ class Products extends \WP_REST_Controller {
             'fee_fixed'           => 'float',
             'allow_tribute'       => 'bool',
             'show_donors'         => 'bool',
+            'offer_at_checkout'   => 'bool',
+            'offer_round_up'      => 'bool',
+            'supporter_pages'     => 'bool',
+            'gift_aid'            => 'bool',
             'receipt_note'        => 'text',
         ),
         'gift_card'    => array(
