@@ -40,7 +40,7 @@ class Frontend {
         add_shortcode( 'catalogx_enquiry_button', array( $this, 'render_enquiry_button_shortcode' ) );
 
         // Check the exclusion.
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return;
         }
         $this->enquiry_user_permission = CatalogX()->setting->get_setting( 'enquiry_user_permission', '' );
@@ -62,7 +62,7 @@ class Frontend {
      */
     public function catalogx_add_enquiry_button() {
         global $product;
-        if ( ! Util::is_available_for_product( $product->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_enquiry( $product->get_id() ) ) {
             return;
         }
         if ( empty( trim( CatalogX()->render_enquiry_btn_via ) ) ) {
@@ -88,11 +88,11 @@ class Frontend {
             return;
         }
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return;
         }
 
-        if ( ! Util::is_available_for_product( $product_obj->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_enquiry( $product_obj->get_id() ) ) {
             return;
         }
 
@@ -281,7 +281,7 @@ class Frontend {
     public function render_enquiry_button_shortcode( $shortcode_attributes ) {
         global $product;
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return '';
         }
 
@@ -312,11 +312,11 @@ class Frontend {
     public function render_button_in_shop_page() {
         global $product;
 
-        if ( ! Util::is_available() ) {
+        if ( ! Util::is_user_eligible_for_enquiry() ) {
             return;
         }
 
-        if ( ! Util::is_available_for_product( $product->get_id() ) ) {
+        if ( ! Util::is_product_eligible_for_enquiry( $product->get_id() ) ) {
             return;
         }
 
