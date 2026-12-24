@@ -274,15 +274,6 @@ class Modules {
     }
 
     /**
-     * Returns every discovered module's id.
-     *
-     * @return array Every discovered module's id.
-     */
-    public function get_all_modules_ids() {
-        return array_keys( $this->get_all_modules() );
-    }
-
-    /**
      * Returns every discovered module's id that's currently available.
      *
      * @return array Ids of every discovered module that's currently available (file exists, is_compatible() passes).
@@ -390,16 +381,6 @@ class Modules {
         );
 
         return $this->active_modules;
-    }
-
-    /**
-     * Checks whether a module id is currently available.
-     *
-     * @param string $module_id A module's id.
-     * @return bool
-     */
-    public function is_available( $module_id ) {
-        return in_array( $module_id, $this->get_available_modules(), true );
     }
 
     /**

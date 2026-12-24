@@ -7,11 +7,6 @@
 	gap: 1rem;
 	align-items: start;
 
-	.vulocart-inv-tiles {
-		grid-column: 1 / -1;
-		margin-bottom: 0;
-	}
-
 	@media (max-width: 960px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -93,52 +88,7 @@
 	}
 }
 
-.vulocart-inv-legend {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem 1.25rem;
-	margin: 0.875rem 0 0;
-	padding: 0;
-	list-style: none;
-	font-size: 0.8125rem;
-	color: #6b7280;
-
-	li {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		margin: 0;
-	}
-
-	strong {
-		color: #1f2937;
-	}
-
-	i {
-		width: 0.625rem;
-		height: 0.625rem;
-		border-radius: 50%;
-
-		&.is-good {
-			background: #16a34a;
-		}
-
-		&.is-warn {
-			background: #f59e0b;
-		}
-
-		&.is-info {
-			background: #3b82f6;
-		}
-
-		&.is-bad {
-			background: #dc2626;
-		}
-	}
-}
-
 // Rows in a panel: label on the left, a badge or figure on the right.
-.vulocart-inv-attention,
 .vulocart-inv-rows {
 	margin: 0;
 	padding: 0;
@@ -171,11 +121,6 @@
 			white-space: nowrap;
 		}
 	}
-
-	.vulocart-inv-more {
-		justify-content: center;
-		color: #9ca3af;
-	}
 }
 
 .vulocart-inv-row-sub {
@@ -185,7 +130,6 @@
 }
 
 // ---- Modern pass: icon tiles and tone-coloured panels, in step with the Dashboard cards ----
-.vulocart-inv-tile,
 .vulocart-inv-panel {
 	--tone: #5007aa;
 	--tone-bg: #f1e9ff;
@@ -219,55 +163,6 @@
 	i {
 		font-size: 0.9375rem;
 		color: inherit;
-	}
-}
-
-.vulocart-inv-overview .vulocart-inv-tiles {
-	gap: 1rem;
-}
-
-.vulocart-inv-tile {
-	display: grid;
-	grid-template-columns: auto 1fr;
-	grid-template-areas:
-		'icon label'
-		'value value'
-		'hint hint';
-	align-items: center;
-	gap: 0.125rem 0.625rem;
-	padding: 1rem 1.25rem;
-	border-radius: 0.5rem;
-
-	&::before {
-		display: none;
-	}
-
-	.vulocart-inv-icon {
-		grid-area: icon;
-	}
-
-	.vulocart-inv-tile-label {
-		grid-area: label;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		letter-spacing: 0;
-		text-transform: none;
-		color: #4b5068;
-	}
-
-	.vulocart-inv-tile-value {
-		grid-area: value;
-		margin-top: 0.5rem;
-		font-size: 1.625rem;
-		letter-spacing: -0.02em;
-	}
-
-	.vulocart-inv-tile-hint {
-		grid-area: hint;
-	}
-
-	&.is-bad .vulocart-inv-tile-value {
-		color: #b42323;
 	}
 }
 
@@ -318,10 +213,6 @@
 	height: 0.75rem;
 }
 
-.vulocart-engine-page .vulocart-inv-legend {
-	margin: 1rem 0 0;
-}
-
 .vulocart-inv-panel-head h3 {
 	white-space: nowrap;
 }
@@ -329,35 +220,6 @@
 .vulocart-inv-panel-head .vulocart-inv-panel-sub {
 	min-width: 0;
 	text-align: right;
-}
-
-// ---- Tiles as one strip: a single card with dividers between the numbers, and a small plain icon beside each
-// label, the same as the Dashboard's KPI row. ----
-.vulocart-inv-overview .vulocart-inv-tiles {
-	gap: 0;
-	border: 1px solid #e6e8f0;
-	border-radius: 0.625rem;
-	background: #fff;
-	overflow: hidden;
-}
-
-.vulocart-inv-overview .vulocart-inv-tile {
-	border: 0;
-	border-radius: 0;
-	box-shadow: none;
-	padding: 1.125rem 1.375rem;
-
-	& + .vulocart-inv-tile {
-		border-inline-start: 1px solid #e6e8f0;
-	}
-
-	.vulocart-inv-icon {
-		width: auto;
-		height: auto;
-		border-radius: 0;
-		background: transparent;
-		color: #6b7280;
-	}
 }
 
 // ---- Inventory → Overview, action first (InventoryOverview.tsx) ----

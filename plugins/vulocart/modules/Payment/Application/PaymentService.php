@@ -114,22 +114,6 @@ class PaymentService {
     }
 
     /**
-     * Whether a given method id is currently offered.
-     *
-     * @param string $method_id A candidate method id.
-     * @return bool
-     */
-    public function is_valid_method( string $method_id ): bool {
-        foreach ( $this->get_available_methods() as $method ) {
-            if ( $method['id'] === $method_id ) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
      * The payment status a new order starts at when no gateway ends up
      * running at all (Payment module inactive from the order's
      * perspective, or no payment method chosen) - the Payments tab's own

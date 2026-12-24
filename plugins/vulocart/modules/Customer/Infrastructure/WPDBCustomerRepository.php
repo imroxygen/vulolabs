@@ -86,20 +86,6 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Finds one customer by their linked WP user id.
-     *
-     * @param int $wp_user_id A candidate WP user id.
-     * @return Customer|null
-     */
-    public function find_by_wp_user_id( int $wp_user_id ): ?Customer {
-        global $wpdb;
-
-        $row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE wp_user_id = %d", $wp_user_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-        return $row ? $this->hydrate( $row ) : null;
-    }
-
-    /**
      * The built-in customer views the list offers, each a fixed WHERE fragment (never user input). `high_value`
      * takes the spend threshold as its one placeholder.
      *

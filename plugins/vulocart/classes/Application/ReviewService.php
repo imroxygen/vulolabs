@@ -61,16 +61,6 @@ class ReviewService {
     }
 
     /**
-     * Fetches one review by id.
-     *
-     * @param int $id Review id.
-     * @return Review|null
-     */
-    public function get_review( $id ) {
-        return $this->repository->find( $id );
-    }
-
-    /**
      * Returns a page of reviews, optionally filtered.
      *
      * @param array{page?: int, per_page?: int, product_id?: int, status?: string} $args Pagination/filter args, already sanitized by the caller.

@@ -34,56 +34,6 @@ $primary: var(--color-primary, #5007aa);
 	}
 }
 
-.vulocart-taxrates-toolbar {
-	display: grid;
-	gap: 0.75rem;
-	padding-bottom: 1rem;
-}
-
-.vulocart-taxrates-classhead {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	padding: 0.75rem 0;
-	border-top: 1px solid #e3e6ef;
-
-	h4 {
-		margin: 0 0 0.125rem;
-		font-size: 0.9375rem;
-	}
-
-	p {
-		margin: 0;
-		max-width: 30rem;
-		color: #6b7280;
-		font-size: 0.8125rem;
-	}
-}
-
-.vulocart-taxrates-flat {
-	display: grid;
-	gap: 0.375rem;
-	max-width: 22rem;
-	margin-top: 1rem;
-	color: #374151;
-	font-size: 0.875rem;
-	font-weight: 600;
-
-	small {
-		color: #6b7280;
-		font-size: 0.75rem;
-		font-weight: 400;
-	}
-}
-
-.vulocart-taxrates-note {
-	margin: 0;
-	color: #6b7280;
-	font-size: 0.8125rem;
-}
-
 .vulocart-taxrates-classes {
 	display: grid;
 	gap: 0.875rem;

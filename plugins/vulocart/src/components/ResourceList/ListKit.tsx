@@ -92,22 +92,6 @@ export function ConfirmPopup( { open, title, message, confirmText, onConfirm, on
 	);
 }
 
-/** Status → badge colour shared by the list pages. */
-export const STATUS_COLOR: Record< string, string > = {
-	active: 'green',
-	paid: 'green',
-	published: 'green',
-	past_due: 'red',
-	failed: 'red',
-	paused: 'yellow',
-	pending: 'yellow',
-	draft: 'yellow',
-	canceled: 'red',
-	cancelled: 'red',
-	refunded: 'blue',
-	inactive: 'yellow',
-};
-
 interface TableQuery {
 	paged?: number | string;
 	per_page?: number | string;

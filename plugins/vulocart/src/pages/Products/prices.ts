@@ -45,13 +45,6 @@ export interface PriceTypeDef {
 	defaults: Partial< EditablePrice >;
 }
 
-export const INTERVAL_OPTIONS = [
-	{ label: __( 'Day', 'vulocart' ), value: 'day' },
-	{ label: __( 'Week', 'vulocart' ), value: 'week' },
-	{ label: __( 'Month', 'vulocart' ), value: 'month' },
-	{ label: __( 'Year', 'vulocart' ), value: 'year' },
-];
-
 const ONE_TIME: PriceTypeDef = {
 	value: 'one_time',
 	label: __( 'One-time', 'vulocart' ),

@@ -102,9 +102,6 @@ class Utill {
         // delivery modes Checkout.tsx mounts CheckoutEngine in.
         'checkout_mode'                 => \VuloCart\Domain\Checkout\CheckoutMode::MULTI_STEP,
 
-        // Extra ways to present checkout (VuloCart Pro): any of popup, drawer, embedded, hosted. Empty until chosen.
-        'checkout_styles'               => array(),
-
         // Where "Proceed to checkout" / "Buy now" lead: page, or (VuloCart Pro) popup, drawer, hosted, one_click.
         'checkout_delivery'             => 'page',
 

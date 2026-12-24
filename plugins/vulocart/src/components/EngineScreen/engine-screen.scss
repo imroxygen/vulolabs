@@ -215,26 +215,18 @@ $engine-muted: #6b7280;
 		text-transform: capitalize;
 
 		&.is-low,
-		&.is-error,
-		&.vulocart-ai-status-error {
+		&.is-error {
 			background: #fee2e2;
 			color: #b91c1c;
 		}
 
 		&.is-positive,
-		&.is-active,
-		&.vulocart-ai-badge-active {
+		&.is-active {
 			background: #d1fae5;
 			color: #047857;
 		}
 	}
 
-	.vulocart-ai-status-ok {
-		color: #047857;
-		margin-left: 0.75rem;
-	}
-
-	.vulocart-ai-status-error,
 	.vulocart-engine-error {
 		color: #b91c1c;
 	}

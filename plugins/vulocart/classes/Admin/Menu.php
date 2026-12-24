@@ -637,7 +637,7 @@ class Menu {
         $asset = require $asset_file;
 
         // webpack's splitChunks puts every node_modules dependency the entry uses (react-router-dom, zyra,
-        // @tanstack/react-query, axios, clsx) into a separate vendors.js. index.js expects that chunk to be
+        // @tanstack/react-query, axios) into a separate vendors.js. index.js expects that chunk to be
         // registered first; without it, index.js runs without an error but renders nothing.
         $vendors_asset_file = VuloCart()->plugin_path . 'assets/js/vendors.asset.php';
         $vendors_asset      = file_exists( $vendors_asset_file ) ? require $vendors_asset_file : array(

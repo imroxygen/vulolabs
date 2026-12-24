@@ -15,8 +15,6 @@
 	--vc-border-soft: #f0f0f3;
 	--vc-surface: #fff;
 	--vc-surface-hover: #fbfbfc;
-	--vc-quiet: #f1f1f4;
-	--vc-lavender: #f0ebfe;
 	--vc-radius: 0.5rem;
 	--vc-radius-card: 14px;
 
@@ -569,7 +567,6 @@
 	// ⋮ / ✎ icon buttons: a 36px square with a hairline border, the same height as the buttons beside it.
 	.vulocart-more-button,
 	.vulocart-views-menu-button,
-	.vulocart-status-edit,
 	.title-right-section .popup-icon,
 	.table-action-wrapper .popup-icon {
 		display: inline-grid;
@@ -1211,25 +1208,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	padding: 1rem 1rem 1rem 1.5rem;
 }
 
-
-// Settings → Advanced → Debug log: the viewer takes the full width of the page.
-.admin-main-wrapper.admin-main-wrapper .vulocart-debug-log {
-	width: 100%;
-	padding: 1.25rem 0 0;
-
-	&__desc {
-		margin: 0 0 1rem;
-		font-size: 0.8125rem;
-		color: var(--vc-muted);
-	}
-
-	.section-log-container,
-	.log-container-wrapper {
-		width: 100%;
-		max-width: none;
-	}
-}
-
 // =============================================================================================================
 // Educube patterns: breadcrumbs, the settings panel, table row actions and status badges.
 // =============================================================================================================
@@ -1275,56 +1253,8 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		}
 	}
 
-
-	// A lifecycle status as a coloured dot and a word ("● Published"), the way Educube shows course and user status.
-	.vulocart-status-dot {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--vc-muted);
-		white-space: nowrap;
-
-		&::before {
-			content: '';
-			width: 0.4375rem;
-			height: 0.4375rem;
-			border-radius: 50%;
-			background: currentColor;
-		}
-
-		&.is-published,
-		&.is-active {
-			color: #12804a;
-		}
-
-		&.is-draft,
-		&.is-pending {
-			color: #b45309;
-		}
-
-		&.is-archived,
-		&.is-inactive {
-			color: #6e6d7a;
-		}
-	}
-
-	// A kind or category ("Physical", "Beginner"): a soft grey pill.
-	.admin-badge.vulocart-type-badge {
-		border-color: transparent;
-		background: #f0f0f4;
-		color: #4b4a57;
-		text-transform: capitalize;
-	}
-
-	.vulocart-product-entity {
-		min-width: 0;
-	}
-
 	// Stat labels ("Total spent", "Orders"): sentence case, like Educube's stat strip, not tiny uppercase.
-	.vulocart-cust-summary-label,
-	.vulocart-customer-stat-label {
+	.vulocart-cust-summary-label {
 		font-size: 0.8125rem;
 		font-weight: 500;
 		letter-spacing: 0;
@@ -1740,7 +1670,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 }
 
-
 // ---- Page titles: one type style on every screen (lists, settings, editors, the type chooser) ----
 // 26px bold in a neutral near-black with slightly tightened tracking, like Educube's page titles; the navy ink at 28px
 // read heavy. The description sits 4px under it in the muted body size.
@@ -1755,8 +1684,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		letter-spacing: -0.015em;
 	}
 
-	.title-section .typography-desc,
-	.vulocart-product-edit-subtitle {
+	.title-section .typography-desc {
 		margin: 0.25rem 0 0;
 		color: var(--vc-muted);
 		font-size: 0.875rem;

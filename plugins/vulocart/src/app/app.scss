@@ -1,12 +1,6 @@
 @import './design-system';
 @import './buttons';
 
-.vulocart-stat {
-	font-size: 28px;
-	font-weight: 700;
-	margin: 0;
-}
-
 // zyra gives every page container a 1.5rem (!important) top margin, which left a tall empty band above the page
 // header. The page background already provides the breathing room, so the header starts right under the top bar.
 .admin-main-wrapper .container-wrapper.general-wrapper {
