@@ -100,7 +100,7 @@ class Enrollment {
 			$end_date   = $enrollment_args['end_date'];
 
 			if ( ! empty( $enrollment_args['status'] ) ) {
-				$date_column = 'enrolled' === $enrollment_args['status']? 'enrollment_date': 'unenrollment_date';
+				$date_column = 'enrolled' === $enrollment_args['status'] ? 'enrollment_date' : 'unenrollment_date';
 
 				$where[]      = "$date_column BETWEEN %s AND %s";
 				$where_args[] = $start_date;
@@ -177,7 +177,7 @@ class Enrollment {
 		 *
 		 * @param array $enrollment_args Enrollment data.
 		 */
-		$enrollment_args = apply_filters( 'moowoodle_before_update_enrollment', $enrollment_args);
+		$enrollment_args = apply_filters( 'moowoodle_before_update_enrollment', $enrollment_args );
 
 		global $wpdb;
 
@@ -262,7 +262,6 @@ class Enrollment {
 		}
 
 		if ( ! empty( $email_payload['course'] ) ) {
-
 			$recipient = $order->get_billing_email();
 			$user      = get_user_by( 'email', $recipient );
 

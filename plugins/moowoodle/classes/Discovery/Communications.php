@@ -41,17 +41,17 @@ class Communications {
 
 		Engagement::instance()->notices->request(
 			array(
-				'kind'    => 'notice',
-				'id'      => 'moowoodle_vulomail_email_customization_announcement',
-				'type'    => 'operational',
-				'source'  => 'moowoodle',
+				'kind'     => 'notice',
+				'id'       => 'moowoodle_vulomail_email_customization_announcement',
+				'type'     => 'operational',
+				'source'   => 'moowoodle',
 				'priority' => 100,
-				'content' => array(
+				'content'  => array(
 					'title'       => __( 'Personalize Your Enrollment Emails', 'moowoodle' ),
 					'description' => __( 'Want to customize your student emails? Install VuloMail (Free) to add your logo, update email content, and rearrange sections to match your brand.', 'moowoodle' ),
 					'layout'      => 'card',
 				),
-				'actions' => array_filter(
+				'actions'  => array_filter(
 					array(
 						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'moowoodle' ) ),
 						array(

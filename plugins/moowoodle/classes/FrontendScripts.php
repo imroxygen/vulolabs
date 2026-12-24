@@ -313,8 +313,8 @@ class FrontendScripts {
 			'admin_settings' => self::get_admin_settings(),
 		);
 
-		$current_user      = MooWoodle()->current_user;
-        $first_name = ! empty( $current_user->first_name ) ? $current_user->first_name : $current_user->display_name;
+		$current_user = MooWoodle()->current_user;
+        $first_name   = ! empty( $current_user->first_name ) ? $current_user->first_name : $current_user->display_name;
 
 		$localize_scripts =
 			array(
@@ -324,20 +324,20 @@ class FrontendScripts {
 					'use_settings' => true,
 					'data'         => array(
 						'is_data_populated' => Util::moowoodle_is_data_populated(),
-						'shop_url'        => MOOWOODLE_PRO_SHOP_URL,
-						'account_menu'    => self::get_account_menu(),
-						'wc_email_url'    => admin_url( '/admin.php?page=wc-settings&tab=email&section=enrollmentemail' ),
-						'moodle_site_url' => MooWoodle()->setting->get_setting( 'moodle_url' ),
-						'wp_user_roles'   => wp_roles()->get_names(),
-						'free_version'    => MooWoodle()->version,
-						'pro_data'        => apply_filters(
+						'shop_url'          => MOOWOODLE_PRO_SHOP_URL,
+						'account_menu'      => self::get_account_menu(),
+						'wc_email_url'      => admin_url( '/admin.php?page=wc-settings&tab=email&section=enrollmentemail' ),
+						'moodle_site_url'   => MooWoodle()->setting->get_setting( 'moodle_url' ),
+						'wp_user_roles'     => wp_roles()->get_names(),
+						'free_version'      => MooWoodle()->version,
+						'pro_data'          => apply_filters(
 							'moowoodle_update_pro_data',
 							array(
 								'version'         => false,
 								'manage_plan_url' => MOOWOODLE_PRO_SHOP_URL,
 							)
 						),
-						'md_user_roles'   => array(
+						'md_user_roles'     => array(
 							1 => __( 'Manager', 'moowoodle' ),
 							2 => __( 'Course creator', 'moowoodle' ),
 							3 => __( 'Teacher', 'moowoodle' ),
@@ -345,10 +345,10 @@ class FrontendScripts {
 							5 => __( 'Student', 'moowoodle' ),
 							7 => __( 'Authenticated user', 'moowoodle' ),
 						),
-						'date_format'     => Util::wp_to_react_date_format( get_option( 'date_format' ) ),
+						'date_format'       => Util::wp_to_react_date_format( get_option( 'date_format' ) ),
 						// The dashboard greets the admin by name ("Good morning, Ana"); empty when no one is logged in.
-						'user_first_name' => $first_name,
-						'vulomail'        => Integrations\VuloMail\Integration::get_admin_localize_data(),
+						'user_first_name'   => $first_name,
+						'vulomail'          => Integrations\VuloMail\Integration::get_admin_localize_data(),
 					),
 				),
 				'moowoodle-my-courses'                => array(
@@ -361,12 +361,12 @@ class FrontendScripts {
 					'data'        => apply_filters(
 						'moowoodle_moodle_enrollment_mapping_data',
 						array(
-							'is_data_populated'  => MooWoodle()->util->moowoodle_is_data_populated(),
-							'postId'           => $post ? $post->ID : '',
-							'linkType'         => $default_type ?? '',
-							'linkedItemId'     => $selected_id ?? '',
-							'productMetaNonce' => wp_create_nonce( 'product_meta_nonce' ),
-							'syncUrl'          => esc_url( admin_url( 'admin.php?page=moowoodle#&tab=synchronization&subtab=synchronize-course' ) ),
+							'is_data_populated' => MooWoodle()->util->moowoodle_is_data_populated(),
+							'postId'            => $post ? $post->ID : '',
+							'linkType'          => $default_type ?? '',
+							'linkedItemId'      => $selected_id ?? '',
+							'productMetaNonce'  => wp_create_nonce( 'product_meta_nonce' ),
+							'syncUrl'           => esc_url( admin_url( 'admin.php?page=moowoodle#&tab=synchronization&subtab=synchronize-course' ) ),
 						),
 						$post
 					),
@@ -416,5 +416,4 @@ class FrontendScripts {
 	public static function enqueue_style( $handle ) {
 		wp_enqueue_style( $handle );
 	}
-
 }

@@ -293,5 +293,4 @@ class Course {
 
 		return $default_value;
 	}
-
 }
