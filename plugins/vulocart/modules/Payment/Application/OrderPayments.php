@@ -135,19 +135,28 @@ class OrderPayments {
     }
 
     /**
-     * The payment methods that take money online.
+     * Every payment method that takes no money online, also those of modules.
      *
-     * @param Order $order The order to pay.
-     * @return array<int, array{id: string, label: string, supports_recurring: bool}>
+     * @return string[]
      */
-    private function online_methods( Order $order ): array {
+    public static function offline_ids(): array {
         /**
          * `vulocart_offline_payment_methods` - the payment methods that take no money online, so an order that already
          * exists cannot be paid with them. A module adds its own.
          *
          * @param string[] $ids Payment method ids.
          */
-        $offline = (array) apply_filters( 'vulocart_offline_payment_methods', self::OFFLINE );
+        return (array) apply_filters( 'vulocart_offline_payment_methods', self::OFFLINE );
+    }
+
+    /**
+     * The payment methods that take money online.
+     *
+     * @param Order $order The order to pay.
+     * @return array<int, array{id: string, label: string, supports_recurring: bool}>
+     */
+    private function online_methods( Order $order ): array {
+        $offline = self::offline_ids();
 
         return array_values( array_filter( $this->payments->get_available_methods( $order->currency ), static fn( $method ) => ! in_array( $method['id'], $offline, true ) ) );
     }
