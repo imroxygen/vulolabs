@@ -44,9 +44,13 @@ class Products extends \WP_REST_Controller {
      */
     const TYPE_DETAIL_FIELDS = array(
         'physical'     => array(
-            'release_date'   => 'text',
-            'preorder_limit' => 'int',
-            'lead_time_days' => 'int',
+            'release_date'      => 'text',
+            'preorder_limit'    => 'int',
+            'preorder_fee'      => 'float',
+            'charge_on_release' => 'bool',
+            'show_countdown'    => 'bool',
+            'allow_cancel'      => 'bool',
+            'lead_time_days'    => 'int',
         ),
         'digital'      => array(
             'download_url'         => 'link',

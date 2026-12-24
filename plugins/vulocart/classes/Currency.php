@@ -43,7 +43,7 @@ class Currency {
 	/**
 	 * A product's own amounts besides its prices, all in `meta.type_details`.
 	 */
-	const PRODUCT_AMOUNTS = array( 'sign_up_fee', 'deposit_amount', 'goal_amount', 'min_amount', 'max_amount', 'fee_fixed', 'bonus_amount', 'bonus_min_spend' );
+	const PRODUCT_AMOUNTS = array( 'sign_up_fee', 'deposit_amount', 'goal_amount', 'min_amount', 'max_amount', 'fee_fixed', 'bonus_amount', 'bonus_min_spend', 'preorder_fee' );
 
 	/**
 	 * Marks the meta of a converted product, so that it can never be saved as the product's own.

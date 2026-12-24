@@ -82,7 +82,7 @@ class GatewayConfigRest extends \WP_REST_Controller {
         $gateway  = new PaypalGateway();
         $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
 
-        $config   = array(
+        $config = array(
             'client_id' => $gateway->is_configured() ? PaypalGateway::settings()['client_id'] : '',
             'currency'  => strtoupper( (string) $settings['default_currency'] ),
             'intent'    => 'manual' === $settings['payment_capture_mode'] ? 'authorize' : 'capture',

@@ -48,7 +48,8 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_checkout_delivery` | filter | `'page'\|'popup'\|'drawer'\|'hosted'\|'one_click'` | Change where "Proceed to checkout" leads |
 | `vulocart_currency_decimals` | filter | `$decimals`, `$currency` | Decimals a currency's amounts have (`Currency::decimals()`): 0 for JPY and the other zero-decimal currencies, 3 for BHD, KWD and others, else 2. Totals are rounded to it |
 | `vulocart_payment_gateways` | filter | `array<id, PaymentGatewayInterface>` | Register a payment gateway |
-| `vulocart_checkout_payment_methods` | filter | `[{id, label, supports_recurring}]` | Leave out a payment method this shopper cannot use (an empty wallet). The gateway must still refuse it |
+| `vulocart_checkout_payment_methods` | filter | `[{id, label, supports_recurring}]`, `$cart` or null | Leave out a payment method this shopper cannot use (an empty wallet, a cart that is paid later). The gateway must still refuse it |
+| `vulocart_offline_payment_methods` | filter | `string[]` | Ids of the payment methods that take no money online, so an existing order cannot be paid with them |
 | `vulocart_order_payment_offer` | filter | `$offer`, `$order` | Change how an unpaid order can be paid online, or add a `note` for the customer (Pro: the card is kept for renewals) |
 | `vulocart_address_country_rules` | filter | `{state, no_postcode}` | Which countries need a state or region in an address, and which have no postcodes |
 | `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address`, `cart_weight`, `cart_subtotal` |

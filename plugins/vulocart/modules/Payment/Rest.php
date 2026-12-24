@@ -112,19 +112,23 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Returns every currently-available payment method.
+     * Returns every currently-available payment method. The checkout names its cart in the `X-Cart-Token` header.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response
      */
-    public function get_methods( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+    public function get_methods( $request ) {
+        $token = sanitize_text_field( (string) $request->get_header( 'X-Cart-Token' ) );
+
         /**
          * `vulocart_checkout_payment_methods` - the payment methods this shopper is offered. Leave out one they cannot
          * use (a wallet with nothing in it). Hiding is not a check: the gateway must still refuse.
          *
          * @param array<int, array{id: string, label: string, supports_recurring: bool}> $methods Methods switched on.
+         * @param \VuloCart\Cart\Domain\Cart|null                                      $cart    The cart that is paid for; null for an
+         *                                                                                        order that already exists.
          */
-        $methods = (array) apply_filters( 'vulocart_checkout_payment_methods', VuloCart()->payment_service->get_available_methods() );
+        $methods = (array) apply_filters( 'vulocart_checkout_payment_methods', VuloCart()->payment_service->get_available_methods(), $token ? VuloCart()->cart_service->find_cart( $token ) : null );
 
         return rest_ensure_response( array_values( $methods ) );
     }

@@ -92,6 +92,10 @@ export const TYPE_PROFILES: TypeProfile[] = [
 		fields: [
 			{ key: 'release_date', label: __( 'Release date', 'vulocart' ), kind: 'date', subtypes: [ 'preorder' ], hint: __( 'Customers see this date. On that day pre-orders are released and the product sells from stock. Leave blank if you do not know it yet.', 'vulocart' ) },
 			{ key: 'preorder_limit', label: __( 'Pre-order limit', 'vulocart' ), kind: 'number', subtypes: [ 'preorder' ], hint: __( 'The most units you will take before release. Leave blank for no limit.', 'vulocart' ) },
+			{ key: 'preorder_fee', label: __( 'Pre-order fee', 'vulocart' ), kind: 'number', subtypes: [ 'preorder' ], hint: __( 'Added to the price of each unit before release. Leave blank for none.', 'vulocart' ) },
+			{ key: 'charge_on_release', label: __( 'Charge on release', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Customers pay nothing when they order. On release we charge the card they saved, or email them a link to pay. Such a product is ordered by itself.', 'vulocart' ) },
+			{ key: 'show_countdown', label: __( 'Countdown', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Shows the time left until the release date on the product page.', 'vulocart' ) },
+			{ key: 'allow_cancel', label: __( 'Customers can cancel', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Until release, from their order. What they paid is refunded.', 'vulocart' ) },
 			{ key: 'lead_time_days', label: __( 'Production time (days)', 'vulocart' ), kind: 'number', subtypes: [ 'made_to_order' ], hint: __( 'Shown to the customer as the wait before shipping.', 'vulocart' ) },
 		],
 	},
