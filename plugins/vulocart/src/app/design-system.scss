@@ -1039,6 +1039,20 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		color: #75747f;
 	}
 
+	// zyra colours its own badge names with `!important`.
+	.admin-badge:is(.zyra-green, .zyra-yellow):not(.popup-icon) {
+		padding: 0 !important;
+		background: none !important;
+	}
+
+	.admin-badge.zyra-green:not(.popup-icon) {
+		color: #12804a !important;
+	}
+
+	.admin-badge.zyra-yellow:not(.popup-icon) {
+		color: #75747f !important;
+	}
+
 	// zyra makes the badge of its InformationItemComponent a block, which would drop the dot.
 	.info-item .admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive):not(.popup-icon) {
 		display: inline-flex !important;

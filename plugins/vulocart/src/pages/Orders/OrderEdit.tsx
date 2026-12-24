@@ -215,7 +215,7 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 
 	if ( ! open ) {
 		return (
-			<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: label, color: 'text-purple', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
 		);
 	}
 
@@ -293,7 +293,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 
 	if ( ! open ) {
 		return (
-			<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: label, color: 'text-purple', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
 		);
 	}
 

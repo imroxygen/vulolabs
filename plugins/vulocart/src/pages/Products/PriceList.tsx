@@ -151,7 +151,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 					) }
 				</>
 			) : (
-				<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: label, color: 'text-purple', onClick: () => add( types[ 0 ] ) } } />
+				<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', onClick: () => add( types[ 0 ] ) } } />
 			) }
 		</div>
 	);

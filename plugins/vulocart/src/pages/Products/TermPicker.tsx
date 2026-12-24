@@ -119,7 +119,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 			<div className="vulocart-term-head">
 				<h4>{ label }</h4>
 				{ ! isOpen && (
-					<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ), color: 'text-purple', className: 'vulocart-term-add', onClick: () => setIsOpen( true ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ), color: 'text-purple', className: 'vulocart-term-add', onClick: () => setIsOpen( true ) } } />
 				) }
 			</div>
 

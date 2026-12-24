@@ -56,7 +56,7 @@ const optionLabel = ( options: { label: string; value: string }[], value: string
 
 /** An order row's total in its currency ($44.00), with the storefront's own formatter. */
 const formatMoney = ( row: TableRow ) =>
-	null !== row.total && undefined !== row.total ? formatAmount( Number( row.total ), row.currency as string | null ) : '-';
+	null !== row.total && undefined !== row.total ? formatAmount( Number( row.total ), row.currency as string | null ) : '—';
 
 interface OrderRow {
 	id: number;

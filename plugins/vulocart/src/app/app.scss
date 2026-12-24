@@ -148,6 +148,11 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 		}
 	}
 
+	// These three are drawn larger than the rest of the icon font.
+	.inline-actions .tooltip-wrapper > i:is(.adminfont-export-subscribers, .adminfont-rejecte, .adminfont-print) {
+		font-size: 0.9375rem;
+	}
+
 	// A delete icon shown inline warns on hover.
 	.inline-actions .tooltip-wrapper > i.adminfont-delete:hover {
 		background: #fef2f2;
