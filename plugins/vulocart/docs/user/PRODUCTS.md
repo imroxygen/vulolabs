@@ -43,7 +43,7 @@ Some badges help you spot problems: **Marked out of stock**, **No price** (canno
 | **Type Details** | Fields that only matter for this type, for example lessons and skill level for a course, the goal and lowest amount for a donation, billing interval for a subscription, denominations for a gift card |
 | **Variants** | Shown for a Variable product: its options (size, colour) and one variant per combination, each with its own price and stock. See [Variable products](#variable-products) |
 | **Inventory** | **Track stock**, units on hand, availability (In stock, Out of stock, Available on backorder) and a running-low warning. Shown only for types that have stock |
-| **Shipping** | Weight, package size (length, width, height) and shipping class (Standard, Fragile, Oversized, Free shipping). Shown only for types that ship, so checkout can price delivery |
+| **Shipping** | Weight, package size (length, width, height) and shipping class (Standard, Fragile, Oversized, Free shipping). With the Pro **Shipping** features on, also the customs code, the country it was made in, and a switch for products that cannot be returned. Shown only for types that ship, so checkout can price delivery |
 | **Policies & related products** | Shipping, refund and cancellation policies, **Related products** to recommend, and **Checkout add-ons** (shown with VuloCart Pro). Search for the products by name |
 | **Search & content** | How the listing appears in search, a **Specifications** table, **Frequently asked questions** and **Translations** |
 | **Images** | The featured image (cards and the top of the product page) and more photos |

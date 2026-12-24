@@ -52,7 +52,9 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_offline_payment_methods` | filter | `string[]` | Ids of the payment methods that take no money online, so an existing order cannot be paid with them |
 | `vulocart_order_payment_offer` | filter | `$offer`, `$order` | Change how an unpaid order can be paid online, or add a `note` for the customer (Pro: the card is kept for renewals) |
 | `vulocart_address_country_rules` | filter | `{state, no_postcode}` | Which countries need a state or region in an address, and which have no postcodes |
-| `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address`, `cart_weight`, `cart_subtotal` |
+| `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address` (`country`, and `state`, `city`, `postcode` once entered), `cart_weight`, `cart_subtotal`. The chosen method's `label` is kept on the order as `shipping_label` |
+| `vulocart_return_product_stock` | filter | `false`, `$product_id`, `$quantity`, `$order`, `$item` | Return true when you put returned units back into your own stock records, so Free leaves the product's count alone |
+| `vulocart_return_variant_stock` | filter | `false`, `$variant_id`, `$quantity` | Puts returned units back into a variant's stock. The Product Variants module answers it |
 | `vulocart_tax_calculation` | filter | `null`, `$context` | A tax provider returns the whole result array (with `amount`), or null to use the built-in rates |
 | `vulocart_settings_defaults` | filter | `[]` | What `GET /settings` answers for a module's own settings until they are saved |
 | `vulocart_tax_exempt` | filter | `false`, `$context` | Return true to make an order tax-free |

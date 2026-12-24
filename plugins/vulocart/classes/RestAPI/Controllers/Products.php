@@ -136,6 +136,8 @@ class Products extends \WP_REST_Controller {
             'bundle_discount' => 'float',
             'ship_separately' => 'bool',
             'tax_per_item'    => 'bool',
+            'allow_swaps'     => 'bool',
+            'swap_days'       => 'int',
         ),
         'donation'     => array(
             'suggested_amounts'   => 'text',

@@ -336,6 +336,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'bundle_discount', label: __( 'Discount (%)', 'vulocart' ), kind: 'number', hint: __( 'Taken off what the products cost on their own. With a price of its own, only off optional products. Leave blank for none.', 'vulocart' ) },
 			{ key: 'ship_separately', label: __( 'Ship the products separately', 'vulocart' ), kind: 'checkbox', hint: __( 'Shipping counts each product’s own weight, even if the bundle has one, and the packing slip lists them one by one.', 'vulocart' ) },
 			{ key: 'tax_per_item', label: __( 'Tax each product on its own', 'vulocart' ), kind: 'checkbox', hint: __( 'For products with different tax rates: the price is shared by what they cost on their own, and each share is taxed with that product’s tax settings.', 'vulocart' ) },
+			{ key: 'allow_swaps', label: __( 'Subscribers can change their next box', 'vulocart' ), kind: 'checkbox', subtypes: [ 'mix_and_match' ], module: 'recurring-billing', hint: __( 'With a subscription price: customers can pick other items before each renewal, on their subscription page.', 'vulocart' ) },
+			{ key: 'swap_days', label: __( 'Box closes before the renewal (days)', 'vulocart' ), kind: 'number', subtypes: [ 'mix_and_match' ], module: 'recurring-billing', hint: __( 'For example 5, to have time to pack. Customers get an email three days before it closes. Leave blank to close it on the day of the renewal.', 'vulocart' ) },
 		],
 	},
 	{
