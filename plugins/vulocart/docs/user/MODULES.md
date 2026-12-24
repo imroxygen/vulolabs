@@ -48,7 +48,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |
 | **Memberships** | - | Members-only pages, files and products, member discounts and free shipping, content that opens later, fixed-term, recurring and lifetime plans, switching plans, sharing a membership, importing members |
 | **Bundles** | - | Fixed sets and mix & match boxes, your own price or a percentage off, optional products, bundles that repeat, stock taken from the products inside, options, downloads inside a bundle, a report |
-| **Pre-orders** | - | Pre-order products with a release date and limit, released on the date or by hand, emails to customers; production time for products made to order |
+| **Pre-orders** | - | Pre-order products with a release date, limit and fee, paid when ordering or on release, a countdown, emails to customers, who can cancel themselves; production time for products made to order |
 | **Rentals** | - | Rent out equipment or a room by the day or hour: a calendar on the product page, prices for longer rentals and seasons, a refundable deposit, late fees, a store calendar of what is out, due back and late, reminders to customers |
 | **Services** | - | Sell work you do: your questions answered after checkout, messages and files on a private page, delivery, approval and rounds of changes, a part of the price first, and prices on request |
 | **Courses** | - | Sell courses: lessons with text, video and files, live sessions, a limit on students, and a page where students learn and see their progress |
