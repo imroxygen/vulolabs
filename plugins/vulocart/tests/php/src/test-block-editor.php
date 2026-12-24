@@ -1,6 +1,6 @@
 <?php
 /**
- * What the block editor gets for the previews of the cart, checkout and account blocks.
+ * What the block editor gets for the previews of the cart, checkout and account blocks, and which pages get their styles.
  *
  * @package VuloCart
  */
@@ -10,7 +10,7 @@ namespace VuloCart\Tests;
 use VuloCart\Block;
 
 /**
- * Block::enqueue_editor_config().
+ * Block::enqueue_editor_config() and Block::enqueue_storefront_bootstrap().
  */
 class Test_Block_Editor extends TestCase {
 
@@ -51,5 +51,34 @@ class Test_Block_Editor extends TestCase {
 		$this->assertContains( 'payment', array_column( $data['steps'], 'id' ) );
 		$this->assertNotEmpty( array_column( $data['paymentMethods'], 'label' ) );
 		$this->assertSame( 'orders', $data['accountTabs'][0]['id'] );
+	}
+
+	/**
+	 * Order tracking is drawn with the account page's stylesheet, so its page gets that too; another page does not.
+	 */
+	public function test_order_tracking_gets_the_account_stylesheet() {
+		// Not registered while the plugin is not built.
+		if ( ! wp_style_is( 'vulocart-account', 'registered' ) ) {
+			wp_register_style( 'vulocart-account', 'https://example.com/account.css', array(), '1' );
+		}
+
+		$pages = array(
+			'<!-- wp:vulocart/order-tracking /-->' => true,
+			'<!-- wp:paragraph /-->'               => false,
+		);
+
+		foreach ( $pages as $content => $expected ) {
+			wp_dequeue_style( 'vulocart-account' );
+			$page = self::factory()->post->create(
+				array(
+					'post_type'    => 'page',
+					'post_content' => $content,
+				)
+			);
+			$this->go_to( get_permalink( $page ) );
+			( new Block() )->enqueue_storefront_bootstrap();
+
+			$this->assertSame( $expected, wp_style_is( 'vulocart-account', 'enqueued' ) );
+		}
 	}
 }

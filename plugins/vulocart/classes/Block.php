@@ -324,9 +324,9 @@ class Block {
     }
 
     /**
-     * Registers the built stylesheets of the checkout and the account page. Their block.json names these handles as
-     * `editorStyle`, so the previews in the block editor look like the page; the page itself enqueues them in
-     * enqueue_storefront_bootstrap().
+     * Registers the built stylesheets of the checkout and the account page; order tracking uses the account's. The
+     * blocks' block.json names these handles as `editorStyle`, so the previews in the block editor look like the page;
+     * the page itself enqueues them in enqueue_storefront_bootstrap().
      *
      * @return void
      */
@@ -460,8 +460,8 @@ class Block {
             wp_enqueue_style( 'vulocart-checkout-engine' );
         }
 
-        // The customer account block's stylesheet, only where that block is.
-        if ( wp_style_is( 'vulocart-account', 'registered' ) && is_singular() && has_block( 'vulocart/account', get_post() ) ) {
+        // The stylesheet of the customer account and order tracking blocks, only where one of them is.
+        if ( wp_style_is( 'vulocart-account', 'registered' ) && is_singular() && ( has_block( 'vulocart/account', get_post() ) || has_block( 'vulocart/order-tracking', get_post() ) ) ) {
             wp_enqueue_style( 'vulocart-account' );
         }
 

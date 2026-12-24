@@ -93,7 +93,9 @@ You are not limited to your WordPress pages. The JavaScript SDK puts a Buy butto
 
 ## Track an order
 
-A guest enters the **order number** and the **access token** they received to see their order's status. Both are needed; the number alone is not enough. Customers get both in their order confirmation email.
+On the page with the **VuloCart Order Tracking** block, a guest enters the **order number** and the **access token** and selects **Find order**. Both are needed; the number alone is not enough. Customers get both in their order confirmation email.
+
+The page then shows the order the way the account page does: its status and how far the delivery is, the products, the totals, downloads and codes, and the addresses. If the order is still unpaid and can be paid online, the customer can pay it there. **Find another order** goes back to the form.
 
 ## Related
 

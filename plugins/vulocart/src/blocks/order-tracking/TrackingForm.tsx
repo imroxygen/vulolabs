@@ -1,33 +1,29 @@
-import { __ } from '@wordpress/i18n';
+import { AccountBox, GuestCards } from '../account/parts';
 
 interface TrackingFormProps {
 	orderNumber: string;
 	accessToken: string;
-	isLoading: boolean;
-	onOrderNumber: ( value: string ) => void;
-	onAccessToken: ( value: string ) => void;
-	onSubmit: () => void;
+	isLoading?: boolean;
+	error?: string | null;
+	onOrderNumber?: ( value: string ) => void;
+	onAccessToken?: ( value: string ) => void;
+	onSubmit?: () => void;
 }
 
-/** The form that asks for an order's number and access token. The page and the block editor's preview both show it. */
-export function TrackingForm( { orderNumber, accessToken, isLoading, onOrderNumber, onAccessToken, onSubmit }: TrackingFormProps ) {
+/** The account page's "Find an order" card on its own. Nothing here asks the server, so the editor can show it too. */
+export function TrackingForm( { orderNumber, accessToken, isLoading, error, onOrderNumber, onAccessToken, onSubmit }: TrackingFormProps ) {
 	return (
-		<>
-			<h3>{ __( 'Track Your Order', 'vulocart' ) }</h3>
+		<div style={ { maxWidth: '32rem' } }>
+			<GuestCards number={ orderNumber } token={ accessToken } busy={ isLoading } error={ error } onNumber={ onOrderNumber } onToken={ onAccessToken } onFind={ onSubmit } />
+		</div>
+	);
+}
 
-			<div style={ { display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' } }>
-				<input
-					type="text"
-					placeholder={ __( 'Order number (e.g. VC-000042)', 'vulocart' ) }
-					value={ orderNumber }
-					onChange={ ( event ) => onOrderNumber( event.target.value ) }
-				/>
-				<input type="text" placeholder={ __( 'Access token', 'vulocart' ) } value={ accessToken } onChange={ ( event ) => onAccessToken( event.target.value ) } />
-			</div>
-
-			<button type="button" disabled={ ! orderNumber || ! accessToken || isLoading } onClick={ onSubmit }>
-				{ isLoading ? __( 'Checking…', 'vulocart' ) : __( 'Track Order', 'vulocart' ) }
-			</button>
-		</>
+/** The empty form, for the block editor. */
+export function TrackingPreview() {
+	return (
+		<AccountBox>
+			<TrackingForm orderNumber="" accessToken="" />
+		</AccountBox>
 	);
 }

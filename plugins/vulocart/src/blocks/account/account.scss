@@ -16,57 +16,54 @@
 	--vc-good: #16a34a;
 	--vc-waiting: #d97706;
 	--vc-danger: color-mix(in srgb, #dc2626 85%, currentColor);
-	--vc-radius: min(calc(var(--vc-ctl, 0.625rem) * 1.5), 1rem);
-	--vc-radius-input: min(var(--vc-ctl, 0.625rem), 0.625rem);
+	// Cards stay softly rounded in a theme with square buttons; buttons take the theme's own corners.
+	--vc-radius: clamp(0.625rem, calc(var(--vc-ctl, 0.625rem) * 1.5), 1rem);
+	--vc-radius-input: clamp(0.375rem, var(--vc-ctl, 0.625rem), 0.625rem);
 
 	container-type: inline-size;
 	max-width: 80rem;
 	margin-inline: auto;
 	line-height: 1.5;
 
-	h2,
-	h3,
-	h4,
-	p,
-	ul,
-	ol,
-	dl,
-	dd {
+	// :where() keeps these at one class, so a rule for a part of the page wins over them.
+	:where(h2, h3, h4, p, ul, ol, dl, dd) {
 		margin: 0;
 	}
 
-	h2 {
+	:where(h2) {
 		font-size: 1.375rem;
 		font-weight: 600;
 		letter-spacing: -0.01em;
 		line-height: 1.25;
 	}
 
-	h3 {
+	:where(h3) {
 		font-size: 1.0625rem;
 		font-weight: 600;
 		line-height: 1.35;
 	}
 
-	h4 {
+	:where(h4) {
 		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
-	ul,
-	ol {
+	:where(ul, ol) {
 		padding: 0;
 		list-style: none;
 	}
 
-	small {
+	:where(small) {
 		display: block;
 		color: var(--vc-muted);
 		font-size: 0.8125rem;
 	}
 
-	button {
+	:where(button:not(.wp-element-button)) {
 		font: inherit;
+	}
+
+	button {
 		cursor: pointer;
 
 		&:disabled {
@@ -80,7 +77,7 @@
 		outline-offset: 2px;
 	}
 
-	:is(input[type="text"], input[type="email"], input[type="url"], input[type="tel"], select, textarea) {
+	:is(input[type="text"], input[type="email"], input[type="url"], input[type="tel"], input[type="number"], select, textarea) {
 		box-sizing: border-box;
 		width: 100%;
 		min-height: 2.75rem;
@@ -90,6 +87,7 @@
 		background-color: transparent;
 		color: inherit;
 		font: inherit;
+		font-weight: 400;
 	}
 
 	// The browser draws the list of a select on its own background.
@@ -397,7 +395,7 @@
 .vulocart-account-row {
 	display: grid;
 	flex: 1;
-	grid-template: "thumb main total" auto "thumb status total" auto / auto minmax(0, 1fr) auto;
+	grid-template: "thumb main main" auto "thumb status total" auto / auto minmax(0, 1fr) auto;
 	align-items: center;
 	gap: 0.25rem 1rem;
 	padding: 1rem;
@@ -704,7 +702,7 @@
 
 .vulocart-account-lines li {
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	gap: 1rem;
 
 	& + li {
@@ -712,7 +710,7 @@
 	}
 }
 
-.vulocart-account .vulocart-account-totals {
+.vulocart-account-totals {
 	display: grid;
 	gap: 0.5rem;
 	margin-top: 1.25rem;
@@ -1012,12 +1010,12 @@
 .vulocart-account-guest {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-	align-items: start;
 	gap: 1.25rem;
 	max-width: 60rem;
 
 	section {
 		display: grid;
+		align-content: start;
 		justify-items: start;
 		gap: 0.5rem;
 		padding: clamp(1.25rem, 4cqi, 2rem);

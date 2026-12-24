@@ -1,7 +1,7 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { useBlockProps } from '@wordpress/block-editor';
 import { Disabled } from '@wordpress/components';
-import { TrackingForm } from './TrackingForm';
+import { TrackingPreview } from './TrackingForm';
 
 registerBlockType( 'vulocart/order-tracking', {
 	edit: () => {
@@ -9,8 +9,8 @@ registerBlockType( 'vulocart/order-tracking', {
 
 		return (
 			<div { ...blockProps }>
-				<Disabled style={ { maxWidth: '480px' } }>
-					<TrackingForm orderNumber="" accessToken="" isLoading={ false } onOrderNumber={ () => {} } onAccessToken={ () => {} } onSubmit={ () => {} } />
+				<Disabled>
+					<TrackingPreview />
 				</Disabled>
 			</div>
 		);

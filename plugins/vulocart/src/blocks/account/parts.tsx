@@ -170,8 +170,10 @@ export function OrderRow( { order, href, onOpen }: { order: OrderSummary; href: 
 							order.order_number,
 							formatDate( order.created_at ),
 							/* translators: %d: number of items. */
-							sprintf( _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ),
-						].join( ' · ' ) }
+							order.item_count > 1 && sprintf( _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ),
+						]
+							.filter( Boolean )
+							.join( ' · ' ) }
 					</small>
 				</span>
 				<Status { ...orderStatus( order ) } />
