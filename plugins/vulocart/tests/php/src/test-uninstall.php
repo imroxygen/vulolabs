@@ -137,7 +137,10 @@ class Test_Uninstall extends TestCase {
 		$requests = array();
 		$this->catch_requests( $requests );
 
-		remove_action( 'admin_init', 'send_frame_options_header', 10 ); // PHPUnit has already printed something.
+		set_current_screen( 'dashboard' );
+		// These two send headers, and PHPUnit has already printed something.
+		remove_action( 'admin_init', 'wp_admin_headers' );
+		remove_action( 'admin_init', 'send_frame_options_header' );
 		do_action( 'admin_init' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$this->assertSame( array(), $requests, 'Something was sent without consent.' );
 

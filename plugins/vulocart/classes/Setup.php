@@ -60,12 +60,13 @@ class Setup {
     }
 
     /**
-     * Opens the wizard on the first admin page load after activation.
+     * Opens the wizard on the first admin page load after activation. WP-CLI runs `admin_init` too, and a redirect there
+     * would silently end the next command.
      *
      * @return void
      */
     public function maybe_open_wizard(): void {
-        if ( ! get_option( self::REDIRECT_OPTION ) || wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {
+        if ( ! get_option( self::REDIRECT_OPTION ) || wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! current_user_can( 'manage_options' ) ) {
             return;
         }
 
