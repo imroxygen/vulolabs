@@ -78,7 +78,7 @@ The simple stock list of the free plugin.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/inventory` | Admin | Lists every product of a stock-trackable type |
+| GET | `/inventory` | Admin | Lists the products of a stock-trackable type, at most 100 per page (`X-WP-Total`, `X-WP-TotalPages`) |
 | PUT / PATCH | `/inventory/{id}` | Admin | Quick-updates one product's stock fields |
 
 ## Product types

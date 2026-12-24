@@ -390,12 +390,7 @@ class Dashboard extends \WP_REST_Controller {
         // Stock: same rules as the Inventory page (Controllers\Inventory).
         $threshold = (int) $settings['low_stock_threshold'];
         $low_stock = array();
-        $products  = VuloCart()->product_service->list_products(
-            array(
-                'page'     => 1,
-                'per_page' => 500,
-            )
-        );
+        $total     = 0;
 
         // Catalogue gaps that cost sales: unpublished products, and live ones a shopper can't buy or can't see.
         $catalog_gaps = array(
@@ -405,7 +400,9 @@ class Dashboard extends \WP_REST_Controller {
         );
         $stock_by_id  = array();
 
-        foreach ( $products['data'] as $product ) {
+        foreach ( VuloCart()->product_service->all_products() as $product ) {
+            ++$total;
+
             if ( 'draft' === $product->status ) {
                 ++$catalog_gaps['drafts'];
             } elseif ( 'published' === $product->status ) {
@@ -488,7 +485,7 @@ class Dashboard extends \WP_REST_Controller {
                 'low_stock'     => array_slice( $low_stock, 0, 5 ),
                 'catalog'       => array_merge(
                     array(
-                        'products'  => (int) $products['total'],
+                        'products'  => $total,
                         'threshold' => $threshold,
                     ),
                     $catalog_gaps

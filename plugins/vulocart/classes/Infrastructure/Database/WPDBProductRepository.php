@@ -134,7 +134,7 @@ class WPDBProductRepository implements ProductRepositoryInterface {
     /**
      * Returns a page of products, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, type?: string, status?: string, search?: string, category?: string} $args Pagination/filter args.
+     * @param array{page?: int, per_page?: int, type?: string, types?: string[], status?: string, search?: string, category?: string} $args Pagination/filter args. At most 100 per page; all() goes through every product.
      * @return array{data: Product[], total: int}
      */
     public function paginate( array $args = array() ): array {
@@ -151,6 +151,12 @@ class WPDBProductRepository implements ProductRepositoryInterface {
         if ( ! empty( $args['type'] ) ) {
             $where_clauses[] = 'type = %s';
             $where_values[]  = (string) $args['type'];
+        }
+
+        if ( ! empty( $args['types'] ) ) {
+            $types           = array_map( 'strval', array_values( (array) $args['types'] ) );
+            $where_clauses[] = 'type IN ( ' . implode( ', ', array_fill( 0, count( $types ), '%s' ) ) . ' )';
+            $where_values    = array_merge( $where_values, $types );
         }
 
         if ( ! empty( $args['status'] ) ) {
@@ -245,6 +251,32 @@ class WPDBProductRepository implements ProductRepositoryInterface {
             'data'  => array_map( array( $this, 'hydrate' ), $rows ? $rows : array() ),
             'total' => $total,
         );
+    }
+
+    /**
+     * Goes through every product, newest first, reading them in batches so that a large catalog fits in memory.
+     *
+     * @return \Generator<int, Product>
+     */
+    public function all(): \Generator {
+        global $wpdb;
+
+        $batch = 200;
+        $below = PHP_INT_MAX;
+
+        do {
+            $rows = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+                $wpdb->prepare( 'SELECT * FROM %i WHERE id < %d ORDER BY id DESC LIMIT %d', $this->get_table(), $below, $batch ),
+                ARRAY_A
+            );
+            $read = count( $rows );
+
+            foreach ( $rows as $row ) {
+                $below = (int) $row['id'];
+
+                yield $this->hydrate( $row );
+            }
+        } while ( $read === $batch );
     }
 
     /**

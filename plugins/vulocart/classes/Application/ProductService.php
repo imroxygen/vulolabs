@@ -64,7 +64,7 @@ class ProductService {
     /**
      * Returns a page of products, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, type?: string, status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller.
+     * @param array{page?: int, per_page?: int, type?: string, types?: string[], status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller. At most 100 per page; all_products() goes through every product.
      * @return array{data: Product[], total: int}
      */
     public function list_products( $args = array() ) {
@@ -73,6 +73,16 @@ class ProductService {
         $result['data'] = array_map( array( Currency::class, 'localize' ), $result['data'] );
 
         return $result;
+    }
+
+    /**
+     * Goes through every product, newest first, for a figure about the whole catalog. Amounts are as stored, not in a
+     * shopper's currency.
+     *
+     * @return \Generator<int, Product>
+     */
+    public function all_products(): \Generator {
+        return $this->repository->all();
     }
 
     /**
