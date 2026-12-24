@@ -1,14 +1,14 @@
 # Copyright (c) 2026 VuloLabs Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: VuloForm 1.0.4\n"
+"Project-Id-Version: VuloForm 1.0.5\n"
 "Report-Msgid-Bugs-To: https://vulolabs.com/contact/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T08:47:12+00:00\n"
+"POT-Creation-Date: 2026-12-22T12:15:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vuloform\n"
@@ -4251,8 +4251,8 @@ msgid "Admin notification"
 msgstr ""
 
 #: classes/Forms/Templates.php:2419
-#: classes/Notifications/Notifier.php:124
-#: classes/Notifications/Notifier.php:182
+#: classes/Notifications/Notifier.php:125
+#: classes/Notifications/Notifier.php:183
 msgid "New submission: {form_title}"
 msgstr ""
 
@@ -4273,17 +4273,17 @@ msgid "This form is protected by Google reCAPTCHA, which needs JavaScript. Pleas
 msgstr ""
 
 #: classes/Frontend/Renderer.php:252
-#: classes/Submissions/Processor.php:404
+#: classes/Submissions/Processor.php:431
 msgid "Enter a valid email address."
 msgstr ""
 
 #: classes/Frontend/Renderer.php:253
-#: classes/Submissions/Processor.php:407
+#: classes/Submissions/Processor.php:434
 msgid "Enter a valid web address, starting with https://."
 msgstr ""
 
 #: classes/Frontend/Renderer.php:254
-#: classes/Submissions/Processor.php:416
+#: classes/Submissions/Processor.php:443
 msgid "Enter a number."
 msgstr ""
 
@@ -4556,28 +4556,28 @@ msgstr ""
 msgid "No valid recipient address."
 msgstr ""
 
-#: classes/Notifications/Notifier.php:155
+#: classes/Notifications/Notifier.php:156
 msgid "Cancelled by another plugin."
 msgstr ""
 
-#: classes/Notifications/Notifier.php:162
-#: classes/Notifications/Notifier.php:202
+#: classes/Notifications/Notifier.php:163
+#: classes/Notifications/Notifier.php:204
 msgid "Handed to VuloMail."
 msgstr ""
 
-#: classes/Notifications/Notifier.php:167
+#: classes/Notifications/Notifier.php:168
 msgid "Handed to WordPress mail."
 msgstr ""
 
-#: classes/Notifications/Notifier.php:168
+#: classes/Notifications/Notifier.php:169
 msgid "WordPress could not send the email."
 msgstr ""
 
-#: classes/Notifications/Notifier.php:179
+#: classes/Notifications/Notifier.php:180
 msgid "SMS needs VuloMail with an SMS connection."
 msgstr ""
 
-#: classes/Notifications/Notifier.php:199
+#: classes/Notifications/Notifier.php:201
 msgid "No phone number to send to."
 msgstr ""
 
@@ -4707,72 +4707,74 @@ msgstr ""
 msgid "The spam check could not load. Turn off any content blocker for this page, reload it and try again."
 msgstr ""
 
-#: classes/Security/Recaptcha.php:92
+#: classes/Security/Recaptcha.php:94
 msgid "The spam check could not run. Please switch JavaScript on, turn off any content blocker for this page, and send the form again."
 msgstr ""
 
-#: classes/Security/Recaptcha.php:93
+#: classes/Security/Recaptcha.php:95
 msgid "Please complete the \"I'm not a robot\" check and send the form again. It needs JavaScript to be switched on."
 msgstr ""
 
-#: classes/Security/Recaptcha.php:124
+#: classes/Security/Recaptcha.php:129
 msgid "The spam check is unavailable right now. Please try again in a moment."
 msgstr ""
 
-#: classes/Security/Recaptcha.php:130
+#: classes/Security/Recaptcha.php:133
+#: classes/Security/Recaptcha.php:139
 msgid "The \"I'm not a robot\" check did not pass or has expired. Please try again."
 msgstr ""
 
 #: classes/Security/Spam.php:38
+#: classes/Security/Spam.php:45
 msgid "This form has expired. Please reload the page and try again."
 msgstr ""
 
-#: classes/Security/Spam.php:42
+#: classes/Security/Spam.php:49
 msgid "You are sending messages too quickly. Please wait a minute and try again."
 msgstr ""
 
-#: classes/Submissions/Processor.php:49
+#: classes/Submissions/Processor.php:50
 msgid "This form is not accepting submissions."
 msgstr ""
 
-#: classes/Submissions/Processor.php:55
+#: classes/Submissions/Processor.php:56
 msgid "This form is temporarily unavailable. Please try again later."
 msgstr ""
 
-#: classes/Submissions/Processor.php:94
+#: classes/Submissions/Processor.php:121
 msgid "Your file could not be saved. Please try again later."
 msgstr ""
 
-#: classes/Submissions/Processor.php:111
+#: classes/Submissions/Processor.php:138
 msgid "Your message could not be saved. Please try again later."
 msgstr ""
 
-#: classes/Submissions/Processor.php:412
+#: classes/Submissions/Processor.php:439
 msgid "Enter a valid phone number."
 msgstr ""
 
 #. translators: %s: smallest allowed number.
-#: classes/Submissions/Processor.php:421
+#: classes/Submissions/Processor.php:448
 #, php-format
 msgid "Enter a number of %s or more."
 msgstr ""
 
 #. translators: %s: largest allowed number.
-#: classes/Submissions/Processor.php:426
+#: classes/Submissions/Processor.php:453
 #, php-format
 msgid "Enter a number of %s or less."
 msgstr ""
 
-#: classes/Submissions/Processor.php:434
+#: classes/Submissions/Processor.php:461
 msgid "Enter a valid date."
 msgstr ""
 
-#: classes/Submissions/Processor.php:437
+#: classes/Submissions/Processor.php:464
 msgid "Enter a valid time."
 msgstr ""
 
 #. translators: %d: number of characters.
-#: classes/Submissions/Processor.php:454
+#: classes/Submissions/Processor.php:481
 #, php-format
 msgid "Enter at least %d character."
 msgid_plural "Enter at least %d characters."
@@ -4780,7 +4782,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of characters.
-#: classes/Submissions/Processor.php:459
+#: classes/Submissions/Processor.php:486
 #, php-format
 msgid "Enter no more than %d character."
 msgid_plural "Enter no more than %d characters."
@@ -4788,7 +4790,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: smallest allowed number of rows.
-#: classes/Submissions/Processor.php:487
+#: classes/Submissions/Processor.php:514
 #, php-format
 msgid "Add at least %d row."
 msgid_plural "Add at least %d rows."
@@ -4796,7 +4798,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: row number, 2: error message.
-#: classes/Submissions/Processor.php:497
+#: classes/Submissions/Processor.php:524
 #, php-format
 msgid "Row %1$d: %2$s"
 msgstr ""
