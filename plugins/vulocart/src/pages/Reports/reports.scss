@@ -114,9 +114,11 @@
 	align-items: center;
 	gap: 0.5rem;
 
+	// zyra's header centres what is in it on a phone.
 	@media (max-width: 600px) {
-		width: 100%;
-		justify-content: flex-start;
+		.title-section .title-custom-section > & {
+			justify-content: flex-start;
+		}
 	}
 }
 
