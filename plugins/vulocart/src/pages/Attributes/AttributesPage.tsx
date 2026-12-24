@@ -260,6 +260,7 @@ export function AttributesPage() {
 						/>
 					}
 				>
+					<div className="vulocart-resource-form">
 					<FormGroupWrapperComponent>
 						<FormGroupComponent label={ __( 'Name', 'vulocart' ) } htmlFor="vulocart-attribute-name">
 							<TextInput
@@ -271,6 +272,7 @@ export function AttributesPage() {
 							/>
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
+					</div>
 				</PopupComponent>
 
 				<PopupComponent
@@ -295,6 +297,7 @@ export function AttributesPage() {
 						/>
 					}
 				>
+					<div className="vulocart-resource-form">
 					<FormGroupWrapperComponent>
 						<FormGroupComponent label={ __( 'New value', 'vulocart' ) } htmlFor="vulocart-attribute-value">
 							<TextInput
@@ -326,6 +329,7 @@ export function AttributesPage() {
 							</div>
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
+					</div>
 				</PopupComponent>
 
 				<ConfirmPopup

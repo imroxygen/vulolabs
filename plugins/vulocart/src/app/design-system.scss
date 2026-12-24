@@ -794,6 +794,13 @@
 		min-width: 16rem;
 		max-width: 36rem;
 		min-height: 0;
+
+		// As wide as the name, so a longer one is not cut off.
+		@supports (field-sizing: content) {
+			width: auto;
+			field-sizing: content;
+		}
+
 		margin: -1px 0 -1px -0.375rem;
 		padding: 0 0.375rem;
 		border: 1px solid transparent;
@@ -980,7 +987,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 // grey over. Lists write it as `.vc-status`; zyra's own cells write `.admin-badge`, which is drawn the same way here.
 .admin-main-wrapper.admin-main-wrapper {
 	.vc-status:is(.is-good, .is-wait, .is-bad, .is-off),
-	.admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive):not(.popup-icon) {
+	.admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive, .zyra-green, .zyra-yellow):not(.popup-icon) {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
@@ -1008,7 +1015,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 
 	.vc-status.is-good,
-	.admin-badge.badge-active:not(.popup-icon) {
+	.admin-badge:is(.badge-active, .zyra-green):not(.popup-icon) {
 		color: #12804a;
 	}
 
@@ -1028,7 +1035,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 
 	.vc-status.is-off,
-	.admin-badge.badge-inactive:not(.popup-icon) {
+	.admin-badge:is(.badge-inactive, .zyra-yellow):not(.popup-icon) {
 		color: #75747f;
 	}
 
@@ -1044,7 +1051,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 
 	// A plain tag (a type, a count): quiet grey.
-	.admin-badge:is(.badge-info, .blue):not(.popup-icon) {
+	.admin-badge:is(.badge-info, .blue, .zyra-blue):not(.popup-icon) {
 		margin: 0;
 		padding: 0.0625rem 0.4375rem;
 		border: 0;
@@ -1071,6 +1078,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 // Page tabs of an engine screen (Inventory, AI, ...): the same underline tabs as a table's status tabs above.
 .admin-main-wrapper.admin-main-wrapper .vulocart-engine-tabs {
 	display: flex;
+	flex: 1 0 100%;
 	flex-wrap: wrap;
 	gap: 1.5rem;
 	margin: 0 0 1.25rem;

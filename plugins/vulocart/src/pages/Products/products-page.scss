@@ -1281,43 +1281,31 @@
 .vulocart-status-tag {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.4375rem;
-	padding: 0.3125rem 0.75rem;
-	border-radius: 999px;
-	background: #eef0f7;
-	color: #4b5563;
+	gap: 0.375rem;
 	font-size: 0.8125rem;
 	font-weight: 600;
+	color: #75747f;
 
 	> i {
-		width: 0.5rem;
-		height: 0.5rem;
+		flex: none;
+		box-sizing: border-box;
+		width: 0.375rem;
+		height: 0.375rem;
 		border-radius: 50%;
-		background: #9ca3af;
+		background: currentColor;
 	}
 
 	&.is-published {
-		background: #dcfce7;
-		color: #15803d;
-
-		> i {
-			background: #16a34a;
-			box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
-		}
+		color: #12804a;
 	}
 
 	&.is-draft {
-		background: #fef3c7;
 		color: #b45309;
 
 		> i {
-			background: #f59e0b;
+			border: 1.5px solid currentColor;
+			background: transparent;
 		}
-	}
-
-	&.is-archived {
-		background: #f1f2f6;
-		color: #6b7280;
 	}
 }
 
@@ -4299,7 +4287,8 @@
 	opacity: 1;
 }
 
-// Booking Details: a short guided flow (BookingDetails.tsx).
+// Booking Details: a short guided flow. Used by the sample here (BookingDetails.tsx) and by the working card in
+// VuloCart Pro's Bookings module.
 .vulocart-booking-details {
 	display: grid;
 	gap: 1.25rem;
@@ -4321,6 +4310,15 @@
 		background: #fff;
 		font: inherit;
 	}
+
+	&.is-sample {
+		padding: 1.25rem 1rem;
+	}
+}
+
+.vulocart-booking-sample-line {
+	margin: 0;
+	color: #4b5563;
 }
 
 .vulocart-booking-summary {

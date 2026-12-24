@@ -191,6 +191,7 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_product_after_save` | Cards return promises (resolving to an error message or null) that save their data once the product has an id `{ id, isNew }` |
 | `vulocart_product_preview` | Parts of the editor's live preview a module supplies: `{ media?, badge?, body? }`. Receives `{ id, type, subtype, currency, images }` |
 | `vulocart_product_checklist` | Setup progress items (`{key, label, desc, done}`); a module may adjust them. Receives `{ id, type, subtype }` |
+| `vulocart_product_type_details` | A module's own card in place of the type's details card, or null for the standard fields. Receives `{ id, type, subtype, details, isNew, onChange }`; `onChange` merges a patch into the saved `type_details`. Pro's Bookings answers it for the Booking type; without it, VuloCart shows a sample of that card |
 | `vulocart_product_type_details_after` | Cards placed directly under the type's own details card (Booking Details), for settings that belong with it. Receives `{ id, type, subtype }`; `id` is null on a new product |
 | `vulocart_product_type_detail_field` | A module's own input for one field of the type's details card, or null for the plain one. Receives `{ field, type, subtype, value, prices, onChange }` (Pro's product list of a bundle, and its files of a digital product) |
 | `vulocart_product_pending_sections` | Descriptors of "coming" sections shown as notices |

@@ -28,6 +28,7 @@ interface VuloCartLocalizer {
 	pro_version: string | null;
 	/** The store's own country code (Settings → General), the default for admin address forms. */
 	store_country?: string;
+	store_currency?: string;
 	active_plugins: string[];
 	/** The VuloMail plugin: whether it is active, and where to get it or edit the emails (Integrations\VuloMail\Integration). */
 	vulomail: { installed: boolean; can_activate: boolean; plugin_url: string; templates_url: string };

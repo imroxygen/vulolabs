@@ -22,7 +22,7 @@ import { CollapsibleCard } from './CollapsibleCard';
 import { HeaderPicker } from './HeaderPicker';
 import { ProModuleHint } from './ProModuleHint';
 import { TypeChooser } from './TypeChooser';
-import { BookingDetails } from './BookingDetails';
+import { BookingDetailsSample } from './BookingDetails';
 import { DownloadFileField } from './DownloadFileField';
 import { TYPE_PROFILES, cardsFor, fieldsFor, lockedSubtypeModule, profileFor, subtypeFor, type TypeDetailField } from './typeProfiles';
 import './products-page.scss';
@@ -1068,6 +1068,15 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			} ) : null;
 	const inventorySection =
 		null !== id ? applyFilters( 'vulocart_product_inventory_section', null, { id, type: formData.type } ) : null;
+	/** A module's own card in place of the type's details card; null means the type's standard fields. */
+	const typeDetailsCard = applyFilters( 'vulocart_product_type_details', null, {
+		id,
+		type: formData.type,
+		subtype: subtype.value,
+		details: formData.typeDetails,
+		isNew: null === id,
+		onChange: ( patch: Record< string, string | boolean > ) => setFormData( ( prev ) => ( { ...prev, typeDetails: { ...prev.typeDetails, ...patch } } ) ),
+	} ) as ReactNode;
 
 	/** Quick-start options above a new product (AI draft, saved presets) - nothing is drawn when none are registered. */
 	const startOptions = ! isEditMode
@@ -1809,19 +1818,13 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					) }
 
 
-					{ 'booking' === formData.type && (
-						<BookingDetails
-							subtype={ subtype.value }
-							details={ formData.typeDetails }
-							isNew={ null === id }
-							onChange={ ( patch ) => setFormData( ( prev ) => ( { ...prev, typeDetails: { ...prev.typeDetails, ...patch } } ) ) }
-						/>
-					) }
+					{ /* A module's own card for the type's details (Bookings' Booking Details). */ }
+					{ typeDetailsCard ?? ( 'booking' === formData.type && <BookingDetailsSample subtype={ subtype.value } /> ) }
 
 					{ /* Right under the type's own card: a module's settings that belong with it (Bookings' Availability). */ }
 					{ applyFilters( 'vulocart_product_type_details_after', null, { id, type: formData.type, subtype: subtype.value } ) as ReactNode }
 
-					{ 'booking' !== formData.type && typeFields.length > 0 && (
+					{ ! typeDetailsCard && typeFields.length > 0 && (
 						<CardComponent
 							titleIcon="feature"
 							title={ subtype.detailsTitle || profile.detailsTitle || __( 'Type Details', 'vulocart' ) }

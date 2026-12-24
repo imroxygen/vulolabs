@@ -222,21 +222,30 @@
 // Order statuses beyond the product page's draft/published/archived tag colours.
 .vulocart-status-tag {
 	&.is-info {
-		background: #dbeafe;
-		color: #1e40af;
-
-		> i {
-			background: #3b82f6;
-		}
+		color: #1d5fbf;
 	}
 
 	&.is-danger {
-		background: #fee2e2;
-		color: #991b1b;
+		color: #c02626;
+	}
+}
 
-		> i {
-			background: #ef4444;
-		}
+// zyra greys every text in a card header; a status there keeps its colour.
+.card-header .right .vc-order-card-status .vulocart-status-tag {
+	&.is-published {
+		color: #12804a;
+	}
+
+	&.is-draft {
+		color: #b45309;
+	}
+
+	&.is-info {
+		color: #1d5fbf;
+	}
+
+	&.is-danger {
+		color: #c02626;
 	}
 }
 

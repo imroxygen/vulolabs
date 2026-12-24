@@ -442,8 +442,8 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 
 				return (
 					<div className="vulocart-product-cell">
-						{ /* Customer rows carry no currency; the formatter falls back to USD, as the Dashboard does. */ }
-						<span className="vulocart-product-cell-title">{ formatMoney( Number( row.total_spent ) || 0, row.currency as string | null ) }</span>
+						{ /* Customer rows carry no currency: their total is in the store's. */ }
+						<span className="vulocart-product-cell-title">{ formatMoney( Number( row.total_spent ) || 0, ( row.currency as string | null ) || vulocartLocalizer.store_currency ) }</span>
 						<span className="desc">{ sprintf( /* translators: %d: number of orders. */ _n( '%d order', '%d orders', orders, 'vulocart' ), orders ) }</span>
 					</div>
 				);

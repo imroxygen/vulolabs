@@ -685,6 +685,8 @@ class Menu {
                 'pro_version'    => defined( 'VULOCART_PRO_PLUGIN_VERSION' ) ? VULOCART_PRO_PLUGIN_VERSION : null,
                 // The store's own country: address forms in the admin start from it.
                 'store_country'  => (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['store_country'],
+                // For totals that carry no currency of their own, such as what a customer spent.
+                'store_currency' => (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['default_currency'],
                 'active_plugins' => get_option( 'active_plugins', array() ),
                 'vulomail'       => \VuloCart\Integrations\VuloMail\Integration::get_admin_localize_data(),
                 'shop_url'       => defined( 'VULOCART_PRO_SHOP_URL' ) ? VULOCART_PRO_SHOP_URL : '',

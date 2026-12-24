@@ -256,7 +256,7 @@ export function InventoryOverview() {
 												{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 											</span>
 										</a>
-										<button type="button" className={ `vulocart-inv-btn${ out ? ' is-primary' : '' }` } onClick={ () => setRestocking( item ) }>
+										<button type="button" className="vulocart-inv-btn" onClick={ () => setRestocking( item ) }>
 											<i className="adminfont-plus" aria-hidden="true" />
 											{ __( 'Restock', 'vulocart' ) }
 										</button>
