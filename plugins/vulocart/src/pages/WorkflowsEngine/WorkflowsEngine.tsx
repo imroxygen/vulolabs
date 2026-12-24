@@ -2,7 +2,10 @@ import { __ } from '@wordpress/i18n';
 import { renderEngineView, type EngineView } from '../../components/EngineScreen/EngineScreen';
 
 interface WorkflowsEngineProps {
-	/** `list`|`edit`|`runs` (vulocart-pro's Workflow Builder module) - anything else shows `list`. */
+	/**
+	 * `list`|`edit`|`runs` (vulocart-pro's Workflow Builder module), `webhooks`|`webhook-deliveries` (its Webhooks
+	 * module) - anything else shows `list`.
+	 */
 	view: string | null;
 }
 
@@ -20,9 +23,23 @@ const workflows: EngineView = {
 // Edit and run history are detail pages: they draw their own breadcrumb header, like the product edit page.
 const detail: EngineView = { ...workflows, bare: true };
 
-const views: Record< string, EngineView > = { list: workflows, edit: detail, runs: detail };
+const webhooks: EngineView = {
+	title: __( 'Webhooks', 'vulocart' ),
+	description: __( 'Tell other systems what happens in your store, the moment it happens.', 'vulocart' ),
+	icon: 'link',
+	module: 'webhooks',
+	pro: true,
+};
 
-/** Free owns the frame; the Workflow Builder module (vulocart-pro) registers every view into `vulocart_workflows_view`. */
+const views: Record< string, EngineView > = {
+	list: workflows,
+	edit: detail,
+	runs: detail,
+	webhooks,
+	'webhook-deliveries': { ...webhooks, bare: true },
+};
+
+/** Free owns the frame; the Workflow Builder and Webhooks modules (vulocart-pro) register their views into `vulocart_workflows_view`. */
 export function WorkflowsEngine( { view }: WorkflowsEngineProps ) {
 	const resolvedView = view && views[ view ] ? view : 'list';
 	const id = new URLSearchParams( window.location.search ).get( 'id' );

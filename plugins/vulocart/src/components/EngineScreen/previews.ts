@@ -421,6 +421,17 @@ export const PREVIEWS_BY_MODULE: Record< string, PagePreview > = {
 		],
 		icons: [ [ 'edit', __( 'Edit', 'vulocart' ) ], [ 'eye', __( 'Runs', 'vulocart' ) ], [ 'toggle', __( 'Turn off', 'vulocart' ) ] ],
 	},
+	webhooks: {
+		tabs: [ [ all, 3 ], [ active, 3 ] ],
+		search: __( 'Search webhooks…', 'vulocart' ),
+		columns: { webhook: __( 'Webhook', 'vulocart' ), events: __( 'Hears about', 'vulocart' ), last: __( 'Last message', 'vulocart' ) },
+		rows: [
+			{ webhook: { title: 'Zapier: orders to sheet', badges: [ [ active, 'active' ] ], details: [ [ 'link', 'https://hooks.zapier.com/…' ] ] }, events: 'Order paid', last: 'Delivered' },
+			{ webhook: { title: 'Bookkeeping', badges: [ [ active, 'active' ] ], details: [ [ 'link', 'https://books.example.com/hook' ] ] }, events: 'Order paid and 1 more', last: 'Delivered' },
+			{ webhook: { title: 'Warehouse', badges: [ [ active, 'active' ] ], details: [ [ 'link', 'https://wms.example.com/orders' ] ] }, events: 'Order placed', last: 'Waiting to be sent' },
+		],
+		icons: EDIT_DELETE,
+	},
 };
 
 /** The sample screen for a view, if one is drawn: by its view id first, then by its module. */

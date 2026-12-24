@@ -74,6 +74,7 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'marketing-abandoned', name: __( 'Cart Abandoned', 'vulocart' ), desc: __( 'Checkouts that were never completed.', 'vulocart' ), link: 'admin.php?page=marketing&view=abandoned-checkouts', icon: 'cart' },
 	{ id: 'ai', name: __( 'AI', 'vulocart' ), desc: __( 'Catalog, checkout, support and search AI.', 'vulocart' ), link: 'admin.php?page=ai', icon: 'ai' },
 	{ id: 'workflows', name: __( 'Workflows', 'vulocart' ), desc: __( 'Automations that react to store events.', 'vulocart' ), link: 'admin.php?page=workflows', icon: 'automation' },
+	{ id: 'webhooks', name: __( 'Webhooks', 'vulocart' ), desc: __( 'Send store events to Zapier and other systems.', 'vulocart' ), link: 'admin.php?page=workflows&view=webhooks', icon: 'link' },
 	{ id: 'analytics', name: __( 'Analytics', 'vulocart' ), desc: __( 'Sales, customers, funnels and forecasts.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=dashboard', icon: 'analytics' },
 ];
 

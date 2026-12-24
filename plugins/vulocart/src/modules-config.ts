@@ -570,6 +570,24 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
+			id: 'webhooks',
+			settingsLink: '?page=workflows&view=webhooks',
+			icon: 'link',
+			name: __( 'Webhooks', 'vulocart' ),
+			desc: __(
+				'Tell Zapier, your bookkeeping or your own system about orders, customers, products and more, the moment something happens.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'automation-ai',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Twenty events to choose from', 'vulocart' ),
+				__( 'Signed messages, tried again when the other side is down', 'vulocart' ),
+				__( 'A log of every message, with “Send again”', 'vulocart' ),
+			],
+		},
+		{
 			id: 'ai',
 			settingsLink: '?page=ai',
 			icon: 'ai',

@@ -123,6 +123,7 @@ class Menu {
             'vulocart#&tab=reports',
             'ai',
             'workflows',
+            'workflows&view=webhooks',
             'inventory',
             'shipping',
             'vulocart#&tab=reviews',
@@ -383,6 +384,16 @@ class Menu {
             'workflows',
             array( $this, 'render_workflows_admin_page' )
         );
+
+        // vulocart-pro's Webhooks module, on the same page.
+        add_submenu_page(
+            'vulocart',
+            __( 'VuloCart Webhooks', 'vulocart' ),
+            __( 'Webhooks', 'vulocart' ),
+            'manage_options',
+            'workflows&view=webhooks',
+            array( $this, 'render_workflows_admin_page' )
+        );
     }
 
     /**
@@ -538,9 +549,12 @@ class Menu {
 
         $page = sanitize_key( (string) filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW ) );
 
-        if ( ! in_array( $page, array( 'products', 'orders', 'customers', 'inventory', 'shipping', 'ai', 'workflows', 'marketing' ), true ) || empty( $submenu[ $page ] ) ) {
+        if ( ! in_array( $page, array( 'products', 'orders', 'customers', 'inventory', 'shipping', 'ai', 'workflows', 'marketing' ), true ) ) {
             return $submenu_file;
         }
+
+        // Workflows, AI and others have no menu of their own: their items are in the VuloCart menu.
+        $items = ! empty( $submenu[ $page ] ) ? $submenu[ $page ] : ( $submenu['vulocart'] ?? array() );
 
         $candidates = array();
 
@@ -554,7 +568,7 @@ class Menu {
             $candidates[] = $page . '&action=add';
         }
 
-        $registered = wp_list_pluck( $submenu[ $page ], 2 );
+        $registered = wp_list_pluck( $items, 2 );
 
         foreach ( $candidates as $candidate ) {
             if ( in_array( $candidate, $registered, true ) ) {
