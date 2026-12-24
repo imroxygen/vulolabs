@@ -73,6 +73,10 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_cart_item_stock_lines` | filter | `$lines`, `$cart_item`, `$quantity` | Which products a cart line uses (`{product_id, quantity, variant_id}[]`, by default its own). Stock checks count every line this way (a bundle, with Pro). Answer `vulocart_order_item_stock_lines` the same |
 | `vulocart_product_units_left` | filter | `$left`, `$product` | How many units of a product can still be sold; null for no limit. By default its stock count. Pro's Pre-orders answers with what is left of the pre-order limit |
 | `vulocart_variant_stock_problem` | filter | `null`, `$variants` | Return a `WP_Error` when variants (id => units) cannot be sold; the Product Variants module answers |
+| `vulocart_variant_for_sale` | filter | `$row` | A variant's row before its units are checked. Change only `stock_quantity` and `stock_status`, to sell more or fewer than are in stock (Pro's Pre-orders) |
+| `vulocart_variant_choice` | filter | `$choice`, `$row`, `$product` | What the option picker knows of a variant. Add `note`, a sentence shown when it is chosen, or `cta`, another text for the button |
+| `vulocart_take_variant_stock` | filter | `false`, `$variant_id`, `$quantity` | Apply it to take units off a variant later than payment; the Product Variants module answers true once they are taken |
+| `vulocart:variant` | JS event | `detail`: the variant, or null | Fires on the purchase block when a shopper chooses another variant. The last one is also in the element's `vulocartVariant` |
 | `vulocart_validate_cart_for_order` | filter | `null`, `$cart`, `{stage, customer_email, customer_user_id}` | Last check before payment (`stage` `payment`) and before the order is written (`order`); return a `WP_Error` to refuse checkout (409) |
 | `vulocart_payment_context_extra` | filter | `$extra`, `$amount`, `$currency` | Adjust what a gateway is told before it charges (e.g. `save_payment_method` for a subscription). `$extra` has `cart_token` or `order_id` |
 | `vulocart_price_types` | filter | `array<id, {label}>` | Declare more price types |

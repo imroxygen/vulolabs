@@ -61,6 +61,7 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'attributes', name: __( 'Attributes', 'vulocart' ), desc: __( 'Properties such as colour and size.', 'vulocart' ), link: 'admin.php?page=products&view=attributes', icon: 'product-options' },
 	{ id: 'customers', name: __( 'Customers', 'vulocart' ), desc: __( 'Everyone who has bought from you.', 'vulocart' ), link: 'admin.php?page=customers', icon: 'membership' },
 	{ id: 'memberships', name: __( 'Memberships', 'vulocart' ), desc: __( 'Members, their plans and end dates.', 'vulocart' ), link: 'admin.php?page=customers&view=memberships', icon: 'membership' },
+	{ id: 'member-files', name: __( 'Member files', 'vulocart' ), desc: __( 'Files only members can open.', 'vulocart' ), link: 'admin.php?page=customers&view=member-files', icon: 'lock' },
 	{ id: 'students', name: __( 'Students', 'vulocart' ), desc: __( 'Who is enrolled in your courses.', 'vulocart' ), link: 'admin.php?page=customers&view=students', icon: 'cohort' },
 	{ id: 'inventory', name: __( 'Stock Levels', 'vulocart' ), desc: __( 'Stock for every product.', 'vulocart' ), link: 'admin.php?page=inventory', icon: 'store-inventory' },
 	{ id: 'suppliers', name: __( 'Suppliers', 'vulocart' ), desc: __( 'Who you source products from.', 'vulocart' ), link: 'admin.php?page=inventory&view=suppliers', icon: 'store-location' },

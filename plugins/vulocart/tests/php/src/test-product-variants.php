@@ -157,4 +157,21 @@ class Test_Product_Variants extends TestCase {
 		VuloCart()->order_service->update_payment_status( $order->id, 'paid' );
 		$this->assertSame( 1, $this->stock( $ids['s'] ), 'Paying again does not take stock again.' );
 	}
+
+	/**
+	 * A physical product that comes without a kind (an import, the API) is a Simple one, not Variable without variants.
+	 */
+	public function test_products_without_a_kind() {
+		$make = static fn( $type, $meta ) => VuloCart()->product_service->create_product(
+			array(
+				'type'  => $type,
+				'title' => 'Mug',
+				'meta'  => $meta,
+			)
+		)->meta['subtype'] ?? '';
+
+		$this->assertSame( 'standard', $make( 'physical', array() ) );
+		$this->assertSame( 'variable', $make( 'physical', array( 'subtype' => 'variable' ) ) );
+		$this->assertSame( '', $make( 'digital', array() ) );
+	}
 }

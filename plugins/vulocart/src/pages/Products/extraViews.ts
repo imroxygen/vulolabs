@@ -157,6 +157,13 @@ export const customersExtraViews: Record< string, EngineView > = {
 		module: 'memberships',
 		pro: true,
 	},
+	'member-files': {
+		title: __( 'Member files', 'vulocart' ),
+		description: __( 'Files only members can open, and which plans open them.', 'vulocart' ),
+		icon: 'lock',
+		module: 'memberships',
+		pro: true,
+	},
 	students: {
 		title: __( 'Students', 'vulocart' ),
 		description: __( 'Who is enrolled in your courses, and how far they are.', 'vulocart' ),

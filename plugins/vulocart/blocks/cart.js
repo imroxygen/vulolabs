@@ -260,6 +260,11 @@
 				},
 			} );
 
+			// What was chosen or agreed: a size, a date, when a pre-order ships.
+			var details = ( item.details || [] ).map( function ( detail ) {
+				return detail.label + ': ' + detail.value;
+			} );
+
 			return h(
 				'li',
 				{ className: 'vulocart-cart-item' },
@@ -269,6 +274,7 @@
 					{ className: 'vulocart-cart-item__info' },
 					href ? h( 'a', { className: 'vulocart-cart-item__title', href: href, text: title } ) : h( 'span', { className: 'vulocart-cart-item__title', text: title } ),
 					note ? h( 'span', { className: 'vulocart-cart-item__note', text: note } ) : null,
+					details.length ? h( 'span', { className: 'vulocart-cart-item__note', text: details.join( ' · ' ) } ) : null,
 					h( 'span', { className: 'vulocart-cart-item__unit', text: sprintf( __( '%s each', 'vulocart' ), money( item.unit_price, currency ) ) } ),
 					h( 'button', { type: 'button', className: 'vulocart-cart-item__remove', 'data-key': 'remove-' + item.id, 'aria-label': sprintf( __( 'Remove %s', 'vulocart' ), title ), text: __( 'Remove', 'vulocart' ), onClick: function () { remove( item ); } } )
 				),

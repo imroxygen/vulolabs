@@ -92,7 +92,14 @@ class ProductService {
      * @throws ProductRuleViolation If the product would get a subtype whose module is off.
      */
     public function create_product( $data ) {
-        $this->guard_subtype( (string) $data['type'], isset( $data['meta'] ) ? $data['meta'] : array(), null );
+        $meta = isset( $data['meta'] ) && is_array( $data['meta'] ) ? $data['meta'] : array();
+
+        // An import or an API client may not name a kind. Without one, the editor would open the product as Variable.
+        if ( 'physical' === $data['type'] && empty( $meta['subtype'] ) ) {
+            $meta['subtype'] = 'standard';
+        }
+
+        $this->guard_subtype( (string) $data['type'], $meta, null );
 
         $product = new Product(
             null,
@@ -103,7 +110,7 @@ class ProductService {
             isset( $data['status'] ) ? $data['status'] : 'draft',
             isset( $data['price'] ) ? (float) $data['price'] : null,
             isset( $data['currency'] ) ? $data['currency'] : null,
-            isset( $data['meta'] ) ? $data['meta'] : array()
+            $meta
         );
 
         $product = $this->repository->insert( $product );
