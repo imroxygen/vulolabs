@@ -4313,6 +4313,11 @@
 
 	&.is-sample {
 		padding: 1.25rem 1rem;
+
+		// Room for the "Sample data" label above the first question.
+		@media (max-width: 600px) {
+			padding-top: 2.5rem;
+		}
 	}
 }
 
@@ -4909,7 +4914,8 @@
 		}
 	}
 
-	.card-body > .vulocart-pro-hint {
+	.card-body > .vulocart-pro-hint,
+	.card-body > .vc-sample {
 		margin-top: 0;
 	}
 
@@ -5057,7 +5063,8 @@
 	}
 
 	// The Pro upsell is secondary: Update stays the one filled button on the page.
-	.vulocart-pro-hint-button {
+	.vulocart-pro-hint-button,
+	.vc-sample-bar .vulocart-engine-button {
 		display: inline-flex;
 		align-items: center;
 		box-sizing: border-box;

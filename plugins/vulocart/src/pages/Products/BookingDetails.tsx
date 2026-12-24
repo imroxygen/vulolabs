@@ -77,7 +77,7 @@ export function BookingDetailsSample( { subtype }: { subtype: string } ) {
 	}
 
 	return (
-		<CardComponent titleIcon="calendar" title={ title } desc={ __( 'How long a booking is, how far ahead customers can book, and who approves it.', 'vulocart' ) }>
+		<CardComponent titleIcon="calendar" title={ title } desc={ 'event' === subtype ? __( 'The date and place, the number of tickets, and who approves a booking.', 'vulocart' ) : __( 'How long a booking is, how far ahead customers can book, and who approves it.', 'vulocart' ) }>
 			<ProSample
 				feature={ {
 					title: __( 'Bookings', 'vulocart' ),
