@@ -87,6 +87,8 @@ class Checkout {
      * @return \WP_Error|null
      */
     private function stock_problem( array $variant, int $quantity ) {
+        $variant = Util::for_sale( $variant );
+
         if ( null === $variant['price'] || empty( $variant['enabled'] ) ) {
             return new \WP_Error( 'vulocart_variant_unavailable', __( 'That option is not available.', 'vulocart' ) );
         }

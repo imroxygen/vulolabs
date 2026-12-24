@@ -68,6 +68,7 @@ class Util {
         add_action( 'vulocart_activated_module_product-variants', array( $this, 'maybe_create_table' ) );
         add_action( 'init', array( $this, 'maybe_create_table' ), 5 );
         add_filter( 'vulocart_return_variant_stock', array( $this, 'return_units' ), 10, 3 );
+        add_filter( 'vulocart_take_variant_stock', array( $this, 'take_units' ), 10, 3 );
     }
 
     /**
@@ -435,12 +436,32 @@ class Util {
     }
 
     /**
+     * A variant as it can be sold now: its row, with in `stock_quantity` how many units can still be sold (null for no
+     * limit) and in `stock_status` whether any can.
+     *
+     * @param array<string, mixed> $row Variant row.
+     * @return array<string, mixed>
+     */
+    public static function for_sale( array $row ): array {
+        /**
+         * `vulocart_variant_for_sale` - how many units of a variant can be sold, for a module that sells more or fewer than
+         * are in stock. vulocart-pro's Pre-orders answers with what is left of the pre-order limit, and keeps back units
+         * already promised.
+         *
+         * @param array<string, mixed> $row Variant row; change only `stock_quantity` and `stock_status`.
+         */
+        return (array) apply_filters( 'vulocart_variant_for_sale', $row );
+    }
+
+    /**
      * Whether a shopper can buy a variant at all: on, priced, not sold out.
      *
      * @param array<string, mixed> $row Variant row.
      * @return bool
      */
     public static function is_sellable( array $row ): bool {
+        $row = self::for_sale( $row );
+
         return ! empty( $row['enabled'] ) && null !== $row['price'] && 'out_of_stock' !== $row['stock_status'] && ( null === $row['stock_quantity'] || (int) $row['stock_quantity'] > 0 );
     }
 
@@ -573,17 +594,36 @@ class Util {
         }
 
         foreach ( $sold as $variant_id => $units ) {
-            $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-                $wpdb->prepare(
-                    "UPDATE {$this->get_table()} SET stock_status = IF(GREATEST(stock_quantity - %d, 0) = 0, 'out_of_stock', stock_status), stock_quantity = GREATEST(stock_quantity - %d, 0) WHERE id = %d AND stock_quantity IS NOT NULL", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                    $units,
-                    $units,
-                    $variant_id
-                )
-            );
+            $this->take_units( false, $variant_id, $units );
         }
 
         return true;
+    }
+
+    /**
+     * `vulocart_take_variant_stock`: takes units off variant stock, for a module that does so later than payment
+     * (vulocart-pro's Pre-orders, on release). The caller makes sure it happens once.
+     *
+     * @param bool $taken      Whether something took them already.
+     * @param int  $variant_id Variant id.
+     * @param int  $units      Units sold.
+     * @return bool Whether the stock changed; false when it is not counted.
+     */
+    public function take_units( $taken, $variant_id, $units ) {
+        global $wpdb;
+
+        if ( $taken || (int) $units <= 0 ) {
+            return $taken;
+        }
+
+        return (bool) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->prepare(
+                "UPDATE {$this->get_table()} SET stock_status = IF(GREATEST(stock_quantity - %d, 0) = 0, 'out_of_stock', stock_status), stock_quantity = GREATEST(stock_quantity - %d, 0) WHERE id = %d AND stock_quantity IS NOT NULL", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                (int) $units,
+                (int) $units,
+                (int) $variant_id
+            )
+        );
     }
 
     /**
