@@ -569,17 +569,18 @@ const MODULES_CATALOG: {
 			icon: 'invoice',
 			name: __( 'PDF Invoices & Packing Slips', 'vulocart' ),
 			desc: __(
-				'Invoice, packing slip and credit note for every order - as a PDF or a print-ready page, from the order screen.',
+				'Invoice, packing slip and credit notes for every order, for you and your customers - as a PDF, a print-ready page or an e-invoice.',
 				'vulocart'
 			),
 			proModule: true,
 			category: 'reports',
 			freeFeatures: [],
 			proFeatures: [
-				__( 'PDF invoice with your store details', 'vulocart' ),
+				__( 'PDF invoice with your business details and VAT per rate', 'vulocart' ),
+				__( 'E-invoices: European standard, XRechnung, Peppol', 'vulocart' ),
+				__( 'Customers download theirs, or get it by email', 'vulocart' ),
+				__( 'Credit note for every refund', 'vulocart' ),
 				__( 'Packing slip without prices', 'vulocart' ),
-				__( 'Credit note for refunded orders', 'vulocart' ),
-				__( 'Print-ready page for each document', 'vulocart' ),
 			],
 		},
 

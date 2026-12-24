@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\Order\Infrastructure\HeldCharges;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,7 +25,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * A sale is an order that was paid (`payment_status` paid, or refunded since), not a draft or cancelled. Refunds are
  * counted in the period of the order they belong to. Discounts are what an order's total is below its subtotal plus
- * shipping and tax (coupons, and gift cards with Pro).
+ * shipping and tax (coupons, and gift cards with Pro). Deposits that go back to the customer are left out of all figures
+ * (`HeldCharges`).
  *
  * @class       Reports class
  * @version     1.0.0
@@ -255,7 +257,31 @@ class Reports extends \WP_REST_Controller {
             );
         }
 
+        foreach ( $this->held( $start, $end ) as $row ) {
+            $day = gmdate( 'Y-m-d', (int) strtotime( $row['created_at'] . ' UTC' ) + $seconds );
+
+            if ( isset( $days[ $day ] ) ) {
+                $days[ $day ]['total']     -= $row['held'];
+                $days[ $day ]['refunds']   -= $row['refunded'];
+                $days[ $day ]['discounts'] += $row['discount'];
+            }
+        }
+
         return $days;
+    }
+
+    /**
+     * Deposits in the sales of a period (see sale_where()).
+     *
+     * @param string $start From this moment on, in UTC.
+     * @param string $end   Up to this moment.
+     * @return array<int, array<string, mixed>> See HeldCharges::between().
+     */
+    private function held( string $start, string $end ): array {
+        return array_filter(
+            HeldCharges::between( $start, $end ),
+            static fn( $row ) => ! in_array( $row['status'], array( 'draft', 'cancelled' ), true ) && in_array( $row['payment_status'], array( 'paid', 'refunded' ), true )
+        );
     }
 
     /**
@@ -421,14 +447,24 @@ class Reports extends \WP_REST_Controller {
         );
         // phpcs:enable
 
-        return array_map(
+        $held = array();
+
+        foreach ( $this->held( $start, $end ) as $row ) {
+            $held[ $row['method'] ] = ( $held[ $row['method'] ] ?? 0.0 ) + $row['held'];
+        }
+
+        $methods = array_map(
             static fn( $row ) => array(
                 'method' => (string) $row['method'],
                 'orders' => (int) $row['orders'],
-                'total'  => round( (float) $row['total'], 2 ),
+                'total'  => round( (float) $row['total'] - ( $held[ (string) $row['method'] ] ?? 0.0 ), 2 ),
             ),
             $rows
         );
+
+        usort( $methods, static fn( $a, $b ) => $b['total'] <=> $a['total'] );
+
+        return $methods;
     }
 
     /**

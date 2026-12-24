@@ -723,7 +723,7 @@ class OrderService {
      * @param string|null                              $customer_email Buyer's email, if given.
      * @param string|null                              $customer_name  Buyer's display name, if given.
      * @param string|null                              $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
-     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered.
+     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered; `charges`, amounts besides products, shipping and tax, see OrderCharges.
      * @return Order
      * @throws \InvalidArgumentException If $items is empty or references no valid product.
      */
@@ -765,6 +765,7 @@ class OrderService {
 
         $shipping_cost = (float) ( $details['shipping_cost'] ?? 0 );
         $tax_amount    = (float) ( $details['tax_amount'] ?? 0 );
+        $charges       = \VuloCart\Order\Domain\OrderCharges::clean( $details['charges'] ?? array(), $currency );
 
         $order = new Order(
             null,
@@ -777,7 +778,7 @@ class OrderService {
             $details['fulfillment_status'] ?? FulfillmentStatus::DRAFT,
             $currency,
             $subtotal,
-            $details ? \VuloCart\Currency::round( $subtotal + $shipping_cost + $tax_amount, $currency ) : $subtotal,
+            $details ? \VuloCart\Currency::round( $subtotal + $shipping_cost + $tax_amount + \VuloCart\Order\Domain\OrderCharges::total( $charges ), $currency ) : $subtotal,
             null,
             array(),
             array(),
@@ -795,6 +796,10 @@ class OrderService {
 
         if ( isset( $details['tax'] ) && is_array( $details['tax'] ) ) {
             $order->meta['tax'] = $this->tax_details( $details['tax'], array_map( static fn( $snapshot ) => (object) $snapshot, $snapshots ) );
+        }
+
+        if ( $charges ) {
+            $order->meta['charges'] = $charges;
         }
 
         $order = $this->repository->insert( $order );

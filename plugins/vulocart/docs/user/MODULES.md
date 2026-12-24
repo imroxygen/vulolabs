@@ -48,7 +48,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Memberships** | - | Members-only pages, posts and products, a member discount, fixed-term, recurring and lifetime plans, a list of members |
 | **Bundles** | - | Fixed sets and mix & match boxes, stock taken from the products inside, options, downloads inside a bundle |
 | **Pre-orders** | - | Pre-order products with a release date and limit, released on the date or by hand, emails to customers; production time for products made to order |
-| **Rentals** | - | Rent out equipment or a room by the day: a calendar on the product page, a refundable deposit, a list of what is out, due back and late, reminders to customers |
+| **Rentals** | - | Rent out equipment or a room by the day or hour: a calendar on the product page, prices for longer rentals and seasons, a refundable deposit, late fees, a store calendar of what is out, due back and late, reminders to customers |
 | **Services** | - | Sell work you do: your questions answered after checkout, messages and files on a private page, delivery, approval and rounds of changes |
 | **Courses** | - | Sell courses: lessons with text, video and files, live sessions, a limit on students, and a page where students learn and see their progress |
 | **Digital Files** | - | Several files in one Digital product, files for certain prices, a download log on every order |
@@ -66,7 +66,8 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | Card | What it adds |
 |---|---|
 | **Analytics** | Customer and product insights, funnels, conversion, lifetime value, retention and forecasts on the Dashboard. Sales reports are free under **VuloCart → Reports** ([REPORTS](REPORTS.md)) |
-| **PDF Invoices & Packing Slips** | Invoice, packing slip and credit note for every order |
+| **PDF Invoices & Packing Slips** | Invoice, packing slip and credit notes for every order, for you and your customers, also as e-invoices |
+| **EU VAT Report** | The figures for your quarterly EU VAT return (One Stop Shop) |
 
 ### Automation & AI
 

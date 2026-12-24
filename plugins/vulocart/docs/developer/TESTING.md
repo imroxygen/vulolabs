@@ -8,14 +8,14 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 |---|---|
 | `test-checkout-totals.php` | Shipping, tax and a coupon together: the summary and the placed order agree to the cent; the order keeps its prices after the product changes; an empty cart cannot be ordered; an offline payment stays pending |
 | `test-coupons.php` | Percent and fixed discounts, minimum spend, limits and expiry; the discount never reaches shipping; tax after the discount (exclusive and inclusive prices) spread over lines to the cent; a 100% coupon makes a free order with nothing to pay; the guessing limit (429) |
-| `test-tax.php` | Flat rates, rates by country and state, stacked rates, prices that include tax, untaxed products and taxed shipping |
+| `test-tax.php` | Flat rates, rates by country and state, stacked rates, prices that include tax, untaxed products and taxed shipping; what the order keeps of its tax and refunds |
 | `test-shipping-zones.php` | Zones by country and region, priority, weight bands, the free-shipping threshold, carts with nothing to ship, validation and admin access |
 | `test-product-variants.php` | Variant prices, weights and stock; a variant is required; sold-out and too-many are refused; stock is taken once |
 | `test-product-stock.php` | Sold-out, too-many and unpublished products are refused in the cart and at checkout; stock is taken once, when paid; the update of the orders table; an order needs a shipping method offered for its address |
 | `test-payments.php` | Stripe and PayPal checkouts, both answered by the test: 3-D Secure, payments that are too small, already used, from another cart or made up, webhooks out of order; a refused order gives the payment back (refund, release, one that clears later, one the gateway keeps); refused refunds, captures and releases change nothing; payments left without an order are returned by the hourly job |
 | `test-order-payments.php` | Paying an existing order online: who can, which orders, one payment per order, unusable payments, webhooks, the link in the payment request |
 | `test-order-charges.php` | An amount a module adds to an order, such as a rental deposit: on top of the total, neither taxed nor discounted |
-| `test-sales-reports.php` | Gross, discounts, shipping, tax, refunds and net for a period, buckets, breakdowns, the previous period, admin access |
+| `test-sales-reports.php` | Gross, discounts, shipping, tax, refunds and net for a period, buckets, breakdowns, the previous period, deposits left out (also on the dashboard), admin access |
 | `test-setup.php` | The setup wizard: opens for a new store only (not on a bulk activation or a store that already runs), creates each page once with valid blocks, admin access, finishing is remembered |
 | `test-dashboard.php` | Dashboard revenue after part refunds, full refunds and unpaid orders |
 | `test-digital-delivery.php` | Billing-only checkout when nothing ships; Online access pages locked to buyers with a working link |

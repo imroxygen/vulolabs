@@ -64,6 +64,71 @@ class Test_Sales_Reports extends TestCase {
 	}
 
 	/**
+	 * A deposit is not a sale, unless the store keeps it. Refunds count against it first.
+	 */
+	public function test_deposits_are_left_out() {
+		$order = fn( string $at, array $fields = array(), array $meta = array() ) => $this->order(
+			$at,
+			$fields + array(
+				'subtotal'       => 90,
+				'total'          => 140,
+				'payment_method' => 'stripe',
+				'meta'           => wp_json_encode(
+					$meta + array(
+						'charges' => array(
+							array(
+								'id'     => 'deposit',
+								'label'  => 'Deposit',
+								'amount' => 50,
+							),
+						),
+					)
+				),
+			)
+		);
+		$day   = gmdate( 'Y-m-d' );
+		$this->as_admin();
+
+		$order( $day . ' 00:00:01' );
+		$order( $day . ' 00:00:02', array( 'refunded_amount' => 50 ) );
+		$order( $day . ' 00:00:03', array( 'payment_status' => 'refunded' ) );
+		$order(
+			$day . ' 00:00:04',
+			array(
+				'refunded_amount' => 30,
+				'total'           => 130,
+			),
+			array( 'charges_kept' => 20 )
+		);
+
+		$data = $this->report(
+			array(
+				'from' => $day,
+				'to'   => $day,
+			)
+		)[1];
+
+		foreach ( array(
+			'gross'     => 360,
+			'discounts' => 10,
+			'total'     => 370,
+			'refunds'   => 90,
+			'net'       => 280,
+		) as $key => $amount ) {
+			$this->assertEqualsWithDelta( $amount, $data['totals'][ $key ], 0.001, $key );
+		}
+
+		$this->assertEqualsWithDelta( 370.0, $data['payment_methods'][0]['total'], 0.001 );
+
+		// The dashboard says the same.
+		$summary = $this->rest( 'GET', '/dashboard', array( 'range' => 30 ) )[1];
+		$this->assertEqualsWithDelta( 280.0, $summary['current']['revenue'], 0.001 );
+		$this->assertEqualsWithDelta( 280.0, end( $summary['series'] )['revenue'], 0.001 );
+		$this->assertEqualsWithDelta( 370.0, $summary['current']['order_value'], 0.001 );
+		$this->assertEqualsWithDelta( 280.0, $summary['month']['revenue'], 0.001 );
+	}
+
+	/**
 	 * Paid and refunded orders count; unpaid and cancelled ones don't. Refunds come off the net.
 	 */
 	public function test_totals_and_breakdowns() {
