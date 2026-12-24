@@ -570,9 +570,7 @@ class DownloadService {
             return false;
         }
 
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-        $headers  = empty( $settings['notification_from_email'] ) ? array() : array( 'From: ' . sanitize_email( $settings['notification_from_email'] ) );
-        $link     = \VuloCart\Notifications\OrderEmails::account_link( $order );
+        $link = \VuloCart\Notifications\OrderEmails::account_link( $order );
 
         $body = sprintf(
             /* translators: 1: customer name or "there", 2: order number. */
@@ -586,12 +584,13 @@ class DownloadService {
             $body .= "\n\n" . sprintf( __( 'View your order: %s', 'vulocart' ), $link );
         }
 
-        return wp_mail(
-            $order->customer_email,
+        return \VuloCart\Notifications\Mailer::send(
+            'downloads',
+            (string) $order->customer_email,
             /* translators: %s: order number. */
             sprintf( __( 'Your downloads for order %s', 'vulocart' ), $order->order_number ),
             $body,
-            $headers
+            array( 'order' => $order )
         );
     }
 
