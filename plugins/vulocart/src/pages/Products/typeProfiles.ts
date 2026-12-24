@@ -214,6 +214,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 					{ label: __( 'Either', 'vulocart' ), value: 'either' },
 				],
 			},
+			{ key: 'service_extras', label: __( 'Paid extras', 'vulocart' ), kind: 'lines', hint: __( 'Shoppers can add these on the product page, each for its own price.', 'vulocart' ) },
 		],
 	},
 	{

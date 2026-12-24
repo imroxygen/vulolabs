@@ -78,6 +78,7 @@ class Products extends \WP_REST_Controller {
         ),
         'service'      => array(
             'brief_questions'  => 'lines',
+            'service_extras'   => 'lines',
             'duration_minutes' => 'int',
             'location_type'    => 'key',
             'delivery_days'    => 'int',
