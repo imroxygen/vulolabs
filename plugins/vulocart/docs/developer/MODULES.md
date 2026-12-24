@@ -127,10 +127,10 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 **Purpose.** Discount codes shoppers enter at checkout. The card is called **Marketing**; with vulocart-pro it also switches on gift cards, pricing rules, abandoned checkouts, checkout links, upsells and order bumps (the companions map in `Modules`).
 
 - `CouponRepository` owns `vulocart_coupons`. `problem( $row, $subtotal )` says why a code cannot be used (inactive, expired, used up, below the minimum); `discount()` is a percentage (at most 100) or a fixed amount, never more than the subtotal.
-- `POST /coupons/apply` (public, `X-Cart-Token`) checks the code against the cart subtotal and stores it on the checkout session (`meta.coupon_code`); `POST /coupons/remove` clears it. One code per order.
-- `Discounts` takes the discount off on `vulocart_order_total`, which the Review summary, the payment intent and order creation all apply, so every total agrees. On `vulocart_order_created` it records `meta.coupon` (`code`, `discount`) on the order, counts the use and clears the session's code.
+- `POST /coupons/apply` (public, `X-Cart-Token`) checks the code against the cart and adds it to the checkout session's codes, up to five; `POST /coupons/remove` takes one or all off.
+- `Discounts` takes the discount off on `vulocart_order_total`, which the Review summary, the payment intent and order creation all apply, so every total agrees. On `vulocart_order_created` it records `meta.coupons` on the order (code, discount, and what vulocart-pro needs to lower later payments of a subscription: `amount_type`, `amount`, `payments`, `shares`), counts the uses and clears the session's codes.
 - Admin routes `GET|POST /coupons`, `PATCH|DELETE /coupons/{id}` back Marketing → Coupons (`src/features/coupons/`). The checkout's order summary shows the coupon field (`CouponField.tsx`) while the module is on (`vulocartFrontendData.couponsEnabled`).
-- The discount comes off the products, not shipping or tax; tax is still calculated on the undiscounted subtotal.
+- The discount comes off the products, not shipping; tax is worked out on the discounted price (`vulocart_tax_items`).
 - Coupons were vulocart-pro's until 2026-12-23. `Install` copies `vulocart_pro_coupons` once, ids included, into an empty table.
 
 ## Product Variants

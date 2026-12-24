@@ -45,6 +45,7 @@ In the checkout's order summary there is a **Have a coupon code?** link. The sho
 | **Only these products** | The code takes money off only these products. Empty: any product |
 | **Only these categories** | The code takes money off only products in these categories, including their subcategories. Empty: any category. With both lists filled, a product in either one counts |
 | **Cannot be combined with other codes** | The code works only on its own: it cannot be added to an order that has another code, and no other code can be added after it |
+| **Subscription payments it lowers** | Shown with VuloCart Pro's subscriptions. 1 lowers the first payment only, 3 the first three, 0 every payment |
 | **Active** | Off pauses the code without deleting it |
 
 The list's status filter shows *Active*, *Ended* (expired or used up) and *Inactive* codes.

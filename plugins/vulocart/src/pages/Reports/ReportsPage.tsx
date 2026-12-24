@@ -1,12 +1,22 @@
 /* global vulocartLocalizer */
 import { useEffect, useMemo, useState } from '@wordpress/element';
+import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { downloadCsv } from '../../components/ResourceList/ListKit';
+import type { ReactNode } from 'react';
 import './reports.scss';
+
+/** A report another plugin adds beside Sales, through the `vulocart_reports_views` filter. */
+export interface ReportView {
+	id: string;
+	label: string;
+	description: string;
+	render: () => ReactNode;
+}
 
 type Interval = 'day' | 'week' | 'month';
 
@@ -178,12 +188,53 @@ function Bars( { series, interval, currency }: { series: Point[]; interval: Inte
 	);
 }
 
+/** The buttons that switch between Sales and the reports other plugins add; nothing when there are none. */
+function ViewSwitch( { views, current, onChange }: { views: ReportView[]; current: string; onChange: ( id: string ) => void } ) { // eslint-disable-line no-unused-vars -- a parameter name in a type.
+	if ( ! views.length ) {
+		return null;
+	}
+
+	return (
+		<div className="vcr-views">
+			{ [ { id: '', label: __( 'Sales', 'vulocart' ) }, ...views ].map( ( view ) => (
+				<button key={ view.id } type="button" aria-pressed={ view.id === current } className={ view.id === current ? 'is-current' : '' } onClick={ () => onChange( view.id ) }>
+					{ view.label }
+				</button>
+			) ) }
+		</div>
+	);
+}
+
+/** VuloCart → Reports: the sales report, or one that another plugin adds. */
+export function ReportsPage() {
+	const views = useMemo( () => applyFilters( 'vulocart_reports_views', [] ) as ReportView[], [] );
+	const [ current, setCurrent ] = useState( '' );
+	const view = views.find( ( { id } ) => id === current );
+	const viewSwitch = <ViewSwitch views={ views } current={ current } onChange={ setCurrent } />;
+
+	if ( ! view ) {
+		return <SalesReport viewSwitch={ viewSwitch } />;
+	}
+
+	return (
+		<ContainerComponent general>
+			<ColumnComponent>
+				<NavigatorHeaderComponent headerIcon="analytics" headerTitle={ view.label } headerDescription={ view.description } />
+				<div className="vcr">
+					{ viewSwitch }
+					{ view.render() }
+				</div>
+			</ColumnComponent>
+		</ContainerComponent>
+	);
+}
+
 /**
- * VuloCart → Reports: sales for any dates, by day, week or month, against the period just before, with what sold,
+ * Sales for any dates, by day, week or month, against the period just before, with what sold,
  * how it was paid and which coupons were used. Backed by `GET /reports/sales` (RestAPI\Controllers\Reports); the
  * period table downloads as CSV.
  */
-export function ReportsPage() {
+function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 	const [ preset, setPreset ] = useState< Preset >( '30' );
 	const [ range, setRange ] = useState< { from: string; to: string } | null >( null );
 	const [ interval, setIntervalChoice ] = useState< Interval | '' >( '' );
@@ -263,6 +314,7 @@ export function ReportsPage() {
 				/>
 
 				<div className={ `vcr${ loading ? ' is-loading' : '' }` }>
+					{ viewSwitch }
 					<div className="vcr-controls">
 						<label>
 							<span>{ __( 'Dates', 'vulocart' ) }</span>

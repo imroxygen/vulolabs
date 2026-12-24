@@ -444,9 +444,9 @@ class Discounts {
      * Which part of a coupon each line it applies to gets, by price. Lines that cost nothing today (a free trial) get
      * equal parts.
      *
-     * @param object[]                          $items The order's lines.
-     * @param array<int, array<string, mixed>>  $lines The same lines from cart_lines().
-     * @param array<int, int|string>            $keys  Keys of the lines the coupon applies to.
+     * @param object[]                         $items The order's lines.
+     * @param array<int, array<string, mixed>> $lines The same lines from cart_lines().
+     * @param array<int, int|string>           $keys  Keys of the lines the coupon applies to.
      * @return array<int, float> By order line id; together 1.
      */
     private static function shares( array $items, array $lines, array $keys ): array {

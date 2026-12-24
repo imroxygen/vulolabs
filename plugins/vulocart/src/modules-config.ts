@@ -545,6 +545,25 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
+			id: 'eu-vat',
+			settingsLink: '?page=vulocart#&tab=reports',
+			icon: 'tax-compliance',
+			name: __( 'EU VAT Report', 'vulocart' ),
+			desc: __(
+				'The figures for your quarterly EU VAT return (One Stop Shop): sales and VAT per country and rate, in euro.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'reports',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'VAT per country, rate, goods and services', 'vulocart' ),
+				__( 'Refunds of earlier quarters as corrections', 'vulocart' ),
+				__( 'Sales to businesses by VAT number', 'vulocart' ),
+				__( 'CSV with every sale behind the figures', 'vulocart' ),
+			],
+		},
+		{
 			id: 'pdf-invoices',
 			settingsLink: '?page=orders',
 			icon: 'invoice',

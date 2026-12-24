@@ -263,13 +263,13 @@ Shipping methods offered at checkout.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`, `individual_use`, `product_ids` (up to 500 product ids) and `categories` (up to 200 category slugs; subcategories count)) |
+| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`, `individual_use`, `payments` (payments of a subscription it lowers; 1 by default, 0 for all), `product_ids` (up to 500 product ids) and `categories` (up to 200 category slugs; subcategories count)) |
 | PATCH, DELETE | `/coupons/{id}` | Admin | Updates or deletes a coupon |
-| GET | `/coupons/applied` | Public | The codes on the cart's checkout session: `{codes: [{code, discount}], discount}` |
+| GET | `/coupons/applied` | Public | The codes on the cart's checkout session: `{codes: [{code, discount, payments}], discount}` |
 | POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and adds it to the checkout session's codes, up to 5. Returns the applied codes as above plus `code` and `code_discount`, or 400 with the reason (`vulocart_coupon_already_applied`, `vulocart_too_many_coupons`, `vulocart_coupon_not_combinable`, or why the code cannot be used); 429 after 10 codes that do not exist from one IP address in 15 minutes |
 | POST | `/coupons/remove` | Public | Takes `code` off the checkout session, or every code when `code` is left out. Returns `removed` and the codes still applied |
 
-An order keeps its codes in `meta.coupons` (`[{code, discount}]`); the order response has `coupons`, and `coupon` (the first) for older clients. Orders placed before several codes were possible have `meta.coupon` instead, read the same way (`Coupons\Discounts::order_coupons()`).
+An order keeps its codes in `meta.coupons` (`[{code, discount, amount_type, amount, payments, shares}]`, where `shares` is the part of the coupon each order line got; vulocart-pro reads the last four for renewals); the order response has `coupons`, and `coupon` (the first) for older clients. Orders placed before several codes were possible have `meta.coupon` instead, read the same way (`Coupons\Discounts::order_coupons()`).
 
 ## Downloads module
 
