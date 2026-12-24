@@ -338,7 +338,7 @@ Customer records, address book and notes.
 | POST | `/customers/{id}/notes` | Admin | Adds an internal note about a customer - admin only |
 | DELETE | `/customers/{id}/notes/{note_id}` | Admin | Deletes a note - admin only |
 
-A saved address needs a name, address line, city, region, postcode and country: adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`. An address id that is not the requester's own returns 404.
+A saved address needs a name, address line, city and country, plus the region and postcode in the countries that use them (`AddressService::required_fields()`): adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`. An address id that is not the requester's own returns 404.
 
 ## Address module
 

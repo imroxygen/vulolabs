@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { client, cartNeedsShipping, CART_TOKEN_STORAGE_KEY } from '../shared/cart';
 import type { CartResponse } from '../shared/cart';
-import { getCheckoutStep, getOrderPlacedHandlers, CheckoutRunData } from './registry';
+import { getCheckoutStep, getCheckoutStepExtensions, getOrderPlacedHandlers, CheckoutRunData } from './registry';
 import type { CheckoutSummary } from './registry';
 import { OrderSummary } from './OrderSummary';
 import { applyThemeTokens } from './themeTokens';
@@ -427,6 +427,26 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 					</p>
 				) }
 				{ isPlacingOrder && <p className="vulocart-checkout-engine-busy">{ __( 'Placing order…', 'vulocart' ) }</p> }
+
+				{ /* Extensions of 'checkout' belong to no step: they show above whichever step is open. */ }
+				{ getCheckoutStepExtensions( 'checkout' ).map( ( extension, index ) => (
+					<div key={ index } className="vulocart-checkout-step-extension">
+						{ extension( {
+							cartToken,
+							cart,
+							data,
+							summary: isRepricing ? null : summary,
+							update,
+							mode,
+							goNext,
+							goBack,
+							onPlaceOrder: placeOrder,
+							isPlacingOrder,
+							isFirstStep: true,
+							isLastStep: false,
+						} ) }
+					</div>
+				) ) }
 
 				{ 'single_page' === mode ? interactiveSteps.map( renderStep ) : renderStep( interactiveSteps[ activeIndex ], activeIndex ) }
 			</div>

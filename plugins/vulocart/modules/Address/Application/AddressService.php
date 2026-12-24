@@ -34,13 +34,28 @@ class AddressService {
     const FIELDS = array( 'full_name', 'phone', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country', 'company', 'tax_id' );
 
     /**
-     * Fields validate() treats as required - `address_2` (apartment/suite,
+     * Countries whose addresses need a state, province or prefecture. Anywhere else the field may stay empty.
+     *
+     * @var string[]
+     */
+    const STATE_COUNTRIES = array( 'AE', 'AU', 'BR', 'CA', 'CN', 'ES', 'ID', 'IN', 'IT', 'JP', 'MX', 'MY', 'US', 'ZA' );
+
+    /**
+     * Countries that have no postcodes, or where people often don't know theirs.
+     *
+     * @var string[]
+     */
+    const NO_POSTCODE_COUNTRIES = array( 'AE', 'AG', 'AO', 'AW', 'BF', 'BI', 'BJ', 'BO', 'BS', 'BW', 'BZ', 'CD', 'CF', 'CG', 'CI', 'CK', 'CM', 'CW', 'DJ', 'DM', 'ER', 'FJ', 'GA', 'GD', 'GH', 'GM', 'GQ', 'GY', 'HK', 'IE', 'JM', 'KI', 'KM', 'KN', 'KP', 'LY', 'ML', 'MO', 'MR', 'MW', 'NR', 'NU', 'QA', 'RW', 'SB', 'SC', 'SL', 'SR', 'ST', 'SX', 'SY', 'TD', 'TG', 'TK', 'TL', 'TO', 'TV', 'UG', 'VU', 'YE', 'ZW' );
+
+    /**
+     * Fields validate() treats as required, besides the state and postcode in the countries that use them (see
+     * required_fields()) - `address_2` (apartment/suite,
      * genuinely optional) and `phone` (Customer's own field, already
      * captured at the wizard's Customer step) are deliberately excluded.
      *
      * @var string[]
      */
-    const REQUIRED_FIELDS = array( 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' );
+    const REQUIRED_FIELDS = array( 'full_name', 'address_1', 'city', 'country' );
 
     /**
      * Fields required of a billing address when nothing in the order is shipped (downloads, online access): only
@@ -49,6 +64,53 @@ class AddressService {
      * @var string[]
      */
     const BILLING_ONLY_REQUIRED_FIELDS = array( 'country' );
+
+    /**
+     * The countries where the state is required, and those where the postcode is not. The checkout reads the same lists.
+     *
+     * @return array{state: string[], no_postcode: string[]}
+     */
+    public static function country_rules(): array {
+        /**
+         * `vulocart_address_country_rules` - which countries need a state and which have no postcodes.
+         *
+         * @param array{state: string[], no_postcode: string[]} $rules Two-letter country codes.
+         */
+        $rules = (array) apply_filters(
+            'vulocart_address_country_rules',
+            array(
+                'state'       => self::STATE_COUNTRIES,
+                'no_postcode' => self::NO_POSTCODE_COUNTRIES,
+            )
+        );
+
+        return array(
+            'state'       => array_values( (array) ( $rules['state'] ?? array() ) ),
+            'no_postcode' => array_values( (array) ( $rules['no_postcode'] ?? array() ) ),
+        );
+    }
+
+    /**
+     * The fields a complete address in this country must have.
+     *
+     * @param string $country Two-letter country code.
+     * @return string[]
+     */
+    public static function required_fields( string $country ): array {
+        $country = strtoupper( $country );
+        $rules   = self::country_rules();
+        $fields  = self::REQUIRED_FIELDS;
+
+        if ( in_array( $country, $rules['state'], true ) ) {
+            $fields[] = 'state';
+        }
+
+        if ( ! in_array( $country, $rules['no_postcode'], true ) ) {
+            $fields[] = 'postcode';
+        }
+
+        return $fields;
+    }
 
     /**
      * Sanitizes a raw address bag into the full, stable FIELDS shape.
@@ -70,11 +132,11 @@ class AddressService {
      * Checks whether every required field is present and non-empty.
      *
      * @param array<string, string> $address  A sanitize()d address bag.
-     * @param string[]|null         $required Fields that must be filled; REQUIRED_FIELDS when null.
+     * @param string[]|null         $required Fields that must be filled; the ones its country needs when null.
      * @return bool
      */
     public function validate( array $address, ?array $required = null ): bool {
-        foreach ( null === $required ? self::REQUIRED_FIELDS : $required as $field ) {
+        foreach ( null === $required ? self::required_fields( (string) ( $address['country'] ?? '' ) ) : $required as $field ) {
             if ( empty( $address[ $field ] ) ) {
                 return false;
             }

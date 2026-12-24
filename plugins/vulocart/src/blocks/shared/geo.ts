@@ -1,4 +1,6 @@
+/* global vulocartFrontendData */
 import { applyFilters } from '@wordpress/hooks';
+import { __ } from '@wordpress/i18n';
 
 /** ISO 3166-1 alpha-2 codes; the names come from the browser's own `Intl.DisplayNames`, so they follow the visitor's language. */
 const COUNTRY_CODES =
@@ -65,4 +67,31 @@ export function getStates( country: string ): Option[] | null {
 	const list = map[ country ];
 
 	return list ? Object.entries( list ).map( ( [ value, label ] ) => ( { value, label } ) ) : null;
+}
+
+export type RequiredAddressField = 'full_name' | 'address_1' | 'city' | 'country' | 'state' | 'postcode';
+
+/** The fields a complete address in this country must have: the same rule as AddressService::required_fields(). */
+export function requiredAddressFields( country: string ): RequiredAddressField[] {
+	const rules = 'undefined' === typeof vulocartFrontendData ? undefined : vulocartFrontendData.addressRules;
+	const fields: RequiredAddressField[] = [ 'full_name', 'address_1', 'city', 'country' ];
+
+	if ( rules?.state.includes( country ) ) {
+		fields.push( 'state' );
+	}
+
+	if ( ! rules?.no_postcode.includes( country ) ) {
+		fields.push( 'postcode' );
+	}
+
+	return fields;
+}
+
+/** Labels of the region and postcode fields, marked as optional where the country does not need them. */
+export function regionLabel( country: string ): string {
+	return country && ! requiredAddressFields( country ).includes( 'state' ) ? __( 'State / region (optional)', 'vulocart' ) : __( 'State / region', 'vulocart' );
+}
+
+export function postcodeLabel( country: string ): string {
+	return country && ! requiredAddressFields( country ).includes( 'postcode' ) ? __( 'Postcode (optional)', 'vulocart' ) : __( 'Postcode', 'vulocart' );
 }

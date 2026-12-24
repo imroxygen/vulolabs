@@ -285,21 +285,40 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Refuses an address without the fields the checkout requires (AddressService::REQUIRED_FIELDS): all of them
+     * Refuses an address without the fields the checkout requires (AddressService::required_fields()): all of them
      * for a new address, and none cleared on an edit.
      *
      * @param array<string, mixed> $data     Sanitized fields.
      * @param bool                 $creating Whether the address is new.
+     * @param string               $country  Country of the address now, for an edit that does not send one.
      * @return \WP_Error|null
      */
-    private function missing_address_fields( array $data, bool $creating ): ?\WP_Error {
-        foreach ( array( 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ) as $field ) {
+    private function missing_address_fields( array $data, bool $creating, string $country = '' ): ?\WP_Error {
+        $required = \VuloCart\Address\Application\AddressService::required_fields( (string) ( $data['country'] ?? $country ) );
+
+        foreach ( $required as $field ) {
             if ( ( $creating || array_key_exists( $field, $data ) ) && '' === trim( (string) ( $data[ $field ] ?? '' ) ) ) {
-                return new \WP_Error( 'vulocart_invalid_address', esc_html__( 'Fill in the name, address, city, region, postcode and country.', 'vulocart' ), array( 'status' => 400 ) );
+                return new \WP_Error( 'vulocart_invalid_address', esc_html__( 'Fill in the name, address, city and country, and the region and postcode where your country uses them.', 'vulocart' ), array( 'status' => 400 ) );
             }
         }
 
         return null;
+    }
+
+    /**
+     * The country of one of the requester's saved addresses.
+     *
+     * @param int $address_id Address id.
+     * @return string Empty when it is not theirs.
+     */
+    private function saved_country( int $address_id ): string {
+        foreach ( VuloCart()->customer_service->list_addresses( $this->resolve_my_customer()->id ) as $address ) {
+            if ( (int) $address['id'] === $address_id ) {
+                return (string) $address['country'];
+            }
+        }
+
+        return '';
     }
 
     /**
@@ -332,7 +351,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function update_my_address( $request ) {
         $data    = $this->sanitize_address_params( $request );
-        $missing = $this->missing_address_fields( $data, false );
+        $missing = $this->missing_address_fields( $data, false, $this->saved_country( absint( $request->get_param( 'address_id' ) ) ) );
 
         if ( $missing ) {
             return $missing;

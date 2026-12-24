@@ -63,7 +63,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 **Purpose.** Cleans and validates addresses.
 
 - `AddressService::FIELDS` is the fixed shape of an address: `full_name`, `phone`, `address_1`, `address_2`, `city`, `state`, `postcode`, `country`. `sanitize()` always returns exactly these keys.
-- `REQUIRED_FIELDS` are the ones `validate()` insists on. `address_2` and `phone` are optional.
+- `required_fields( $country )` lists the ones `validate()` insists on: name, address line, city and country everywhere, the state in `STATE_COUNTRIES`, and the postcode outside `NO_POSTCODE_COUNTRIES`. The filter `vulocart_address_country_rules` changes both lists, for the checkout too. `address_2` and `phone` are optional.
 - `POST /address/validate` lets the Address step warn about a missing field early. The saved address is checked again by `Order\Rest::create_item()`.
 - Adds the Address step to the checkout.
 

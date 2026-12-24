@@ -3,7 +3,7 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { registerCheckoutStep, getCheckoutStepExtensions } from '../registry';
 import type { CheckoutStepContext } from '../registry';
-import { getCountries, getStates } from '../../shared/geo';
+import { getCountries, getStates, postcodeLabel, regionLabel, requiredAddressFields } from '../../shared/geo';
 import { SelectField, TextField } from '../Field';
 import { hasCheckoutField } from '../options';
 import { cartNeedsShipping } from '../../shared/cart';
@@ -29,8 +29,6 @@ export const EMPTY_ADDRESS: AddressFields = {
 	postcode: '',
 	country: '',
 };
-
-const REQUIRED_ADDRESS_FIELDS: ( keyof AddressFields )[] = [ 'full_name', 'address_1', 'city', 'state', 'postcode', 'country' ];
 
 // Nothing to ship (downloads, online access): only the country is needed, for tax (AddressService::BILLING_ONLY_REQUIRED_FIELDS).
 const BILLING_ONLY_REQUIRED_FIELDS: ( keyof AddressFields )[] = [ 'country' ];
@@ -62,8 +60,11 @@ function countryField( value: AddressFields, onChange: ( next: AddressFields ) =
  */
 export function renderAddressFields( value: AddressFields, onChange: ( next: AddressFields ) => void, billingOnly = false ) {
 	const states = getStates( value.country );
+	// Downloads and online access: only the country is required, so nothing is marked.
+	const regionText = billingOnly ? __( 'State / region', 'vulocart' ) : regionLabel( value.country );
+	const postcodeText = billingOnly ? __( 'Postcode', 'vulocart' ) : postcodeLabel( value.country );
 	const regionField = states ? (
-		<SelectField label={ __( 'State / region', 'vulocart' ) } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) }>
+		<SelectField label={ regionText } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) }>
 			<option value="" />
 			{ states.map( ( state ) => (
 				<option key={ state.value } value={ state.value }>
@@ -72,9 +73,9 @@ export function renderAddressFields( value: AddressFields, onChange: ( next: Add
 			) ) }
 		</SelectField>
 	) : (
-		<TextField label={ __( 'State / region', 'vulocart' ) } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) } />
+		<TextField label={ regionText } autoComplete="address-level1" value={ value.state } onChange={ ( state ) => onChange( { ...value, state } ) } />
 	);
-	const postcodeField = <TextField label={ __( 'Postcode', 'vulocart' ) } autoComplete="postal-code" value={ value.postcode } onChange={ ( postcode ) => onChange( { ...value, postcode } ) } />;
+	const postcodeField = <TextField label={ postcodeText } autoComplete="postal-code" value={ value.postcode } onChange={ ( postcode ) => onChange( { ...value, postcode } ) } />;
 
 	if ( billingOnly ) {
 		return (
@@ -134,7 +135,7 @@ function AddressStepView( props: Props ) {
 	const termsAccepted = Boolean( data.termsAccepted );
 
 	const continueToNext = () => {
-		for ( const field of ships ? REQUIRED_ADDRESS_FIELDS : BILLING_ONLY_REQUIRED_FIELDS ) {
+		for ( const field of ships ? requiredAddressFields( billing.country ) : BILLING_ONLY_REQUIRED_FIELDS ) {
 			if ( ! billing[ field ] ) {
 				setError( ships ? __( 'Please complete your billing address.', 'vulocart' ) : __( 'Please choose your country.', 'vulocart' ) );
 				return;
@@ -142,7 +143,7 @@ function AddressStepView( props: Props ) {
 		}
 
 		if ( ! shippingSameAsBilling ) {
-			for ( const field of REQUIRED_ADDRESS_FIELDS ) {
+			for ( const field of requiredAddressFields( shipping.country ) ) {
 				if ( ! shipping[ field ] ) {
 					setError( __( 'Please complete your shipping address.', 'vulocart' ) );
 					return;

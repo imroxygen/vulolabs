@@ -68,6 +68,8 @@ interface VuloCartFrontendData {
 	apiUrl: string;
 	restUrl: string;
 	guestCheckoutEnabled: boolean;
+	/** Countries that need a state, and countries without postcodes (AddressService::country_rules()). */
+	addressRules?: { state: string[]; no_postcode: string[] };
 	requireTermsAcceptance: boolean;
 	requirePhoneNumber: boolean;
 	checkoutTermsUrl: string;

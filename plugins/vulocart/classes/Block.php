@@ -66,6 +66,7 @@ class Block {
             // again server-side (a client-side-only check isn't real
             // enforcement against a direct API call).
             'guestCheckoutEnabled'    => ! empty( $settings['guest_checkout_enabled'] ),
+            'addressRules'            => \VuloCart\Address\Application\AddressService::country_rules(),
             'requireTermsAcceptance'  => ! empty( $settings['require_terms_acceptance'] ),
             'requirePhoneNumber'      => 'required' === $settings['checkout_phone'],
             'checkoutTermsUrl'        => (string) $settings['checkout_terms_url'],
