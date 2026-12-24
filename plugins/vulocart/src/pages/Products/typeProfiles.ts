@@ -97,7 +97,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'show_countdown', label: __( 'Countdown', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Shows the time left until the release date on the product page.', 'vulocart' ) },
 			{ key: 'allow_cancel', label: __( 'Customers can cancel', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Until release, from their order. What they paid is refunded.', 'vulocart' ) },
 			{ key: 'lead_time_days', label: __( 'Production time (days)', 'vulocart' ), kind: 'number', subtypes: [ 'made_to_order' ], hint: __( 'Shown to the customer as the wait before shipping.', 'vulocart' ) },
-			{ key: 'no_returns', label: __( 'Cannot be returned', 'vulocart' ), kind: 'checkbox', hint: __( 'Customers cannot ask to return it, for example because it is made for them or cannot be resold for hygiene reasons.', 'vulocart' ) },
+			{ key: 'no_returns', label: __( 'Cannot be returned', 'vulocart' ), kind: 'checkbox', module: 'fulfillment', hint: __( 'Customers cannot ask to return it, for example because it is made for them or cannot be resold for hygiene reasons.', 'vulocart' ) },
 		],
 	},
 	{
