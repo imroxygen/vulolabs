@@ -219,46 +219,70 @@ class DownloadService {
      * @return int How many grants were created.
      */
     public function grant_order( $order ): int {
-        global $wpdb;
-
-        $created = 0;
-
         // A refund that was reversed (refunded → paid) gives the links back.
         $this->set_revoked( (int) $order->id, false );
 
+        return count( array_filter( array_map( fn( $line ) => $this->create_grant( $order, $line ), $this->digital_lines( $order ) ) ) );
+    }
+
+    /**
+     * Gives an order line files that its product got after the purchase. The caller checks that the buyer may have them.
+     *
+     * @param object   $order         Order\Domain\Order.
+     * @param int      $order_item_id Order line id.
+     * @param int      $product_id    The line's product, or one inside it.
+     * @param string[] $file_keys     Which of the product's files.
+     * @return array<int, array<string, mixed>> The new grants.
+     */
+    public function grant_files( $order, int $order_item_id, int $product_id, array $file_keys ): array {
+        $grants = array();
+
         foreach ( $this->digital_lines( $order ) as $line ) {
-            $item     = $line['item'];
-            $delivery = $line['delivery'];
-
-            if ( $this->find_by_item( (int) $item->id, $line['product_id'], $line['file']['key'] ) ) {
-                continue;
-            }
-
-            $inserted = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                $this->table(),
-                array(
-                    'order_id'         => (int) $order->id,
-                    'order_item_id'    => (int) $item->id,
-                    'product_id'       => $line['product_id'],
-                    'customer_email'   => $order->customer_email ? (string) $order->customer_email : null,
-                    'customer_user_id' => $order->customer_user_id ? (int) $order->customer_user_id : null,
-                    'token'            => strtolower( wp_generate_password( 40, false ) ),
-                    'kind'             => $delivery['kind'],
-                    'title'            => $line['title'],
-                    'file_key'         => $line['file']['key'],
-                    'file_ref'         => $line['file']['ref'],
-                    'download_limit'   => $delivery['limit'],
-                    'expires_at'       => $delivery['days'] ? gmdate( 'Y-m-d H:i:s', time() + $delivery['days'] * DAY_IN_SECONDS ) : null,
-                    'created_at'       => current_time( 'mysql', true ),
-                )
-            );
-
-            if ( $inserted ) {
-                ++$created;
+            if ( (int) $line['item']->id === $order_item_id && $line['product_id'] === $product_id && in_array( $line['file']['key'], $file_keys, true ) ) {
+                $grants[] = $this->find( $this->create_grant( $order, $line ) );
             }
         }
 
-        return $created;
+        return array_values( array_filter( $grants ) );
+    }
+
+    /**
+     * Creates the grant of one file, unless the order line has it.
+     *
+     * @param object               $order Order\Domain\Order.
+     * @param array<string, mixed> $line  One entry from digital_lines().
+     * @return int Id of the new grant; 0 when there is none.
+     */
+    private function create_grant( $order, array $line ): int {
+        global $wpdb;
+
+        $item     = $line['item'];
+        $delivery = $line['delivery'];
+
+        if ( $this->find_by_item( (int) $item->id, $line['product_id'], $line['file']['key'] ) ) {
+            return 0;
+        }
+
+        $inserted = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $this->table(),
+            array(
+                'order_id'         => (int) $order->id,
+                'order_item_id'    => (int) $item->id,
+                'product_id'       => $line['product_id'],
+                'customer_email'   => $order->customer_email ? (string) $order->customer_email : null,
+                'customer_user_id' => $order->customer_user_id ? (int) $order->customer_user_id : null,
+                'token'            => strtolower( wp_generate_password( 40, false ) ),
+                'kind'             => $delivery['kind'],
+                'title'            => $line['title'],
+                'file_key'         => $line['file']['key'],
+                'file_ref'         => $line['file']['ref'],
+                'download_limit'   => $delivery['limit'],
+                'expires_at'       => $delivery['days'] ? gmdate( 'Y-m-d H:i:s', time() + $delivery['days'] * DAY_IN_SECONDS ) : null,
+                'created_at'       => current_time( 'mysql', true ),
+            )
+        );
+
+        return $inserted ? (int) $wpdb->insert_id : 0;
     }
 
     /**

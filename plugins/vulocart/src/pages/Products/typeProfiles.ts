@@ -110,7 +110,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 		],
 		fields: [
 			{ key: 'download_url', label: __( 'File', 'vulocart' ), kind: 'file', subtypes: [ 'download', 'software' ], hint: __( 'Upload the file to keep it private, or paste a link. Buyers get their own link once they have paid.', 'vulocart' ) },
-			{ key: 'download_files', label: __( 'More files', 'vulocart' ), kind: 'lines', subtypes: [ 'download', 'software' ], module: 'digital-files', hint: __( 'Each file gets its own link, with the download limit and expiry below. Customers who already bought the product do not get files you add later.', 'vulocart' ) },
+			{ key: 'download_files', label: __( 'More files', 'vulocart' ), kind: 'lines', subtypes: [ 'download', 'software' ], module: 'digital-files', hint: __( 'Each file gets its own link, with the download limit and expiry below. New buyers get files you add later; after saving, you can also give them to earlier buyers.', 'vulocart' ) },
 			{ key: 'download_limit', label: __( 'Download limit', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank for unlimited downloads.', 'vulocart' ) },
 			{ key: 'download_expiry_days', label: __( 'Link expires after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank to never expire.', 'vulocart' ) },
 			{ key: 'activations_limit', label: __( 'Sites / devices per key', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for no limit. With several prices, each can have its own number.', 'vulocart' ) },
