@@ -149,11 +149,12 @@ class ProductTypes extends \WP_REST_Controller {
         'product-variants' => 'Product Variants',
         'licensing'        => 'Software Licensing',
         'pre-orders'       => 'Pre-orders',
+        'auctions'         => 'Auctions',
     );
 
     /**
      * Subtypes that only work while a module is active: type => subtype => module id. Product Variants ships in this
-     * plugin, Pre-orders and Software Licensing in vulocart-pro. While the module is off no product can become that
+     * plugin, Pre-orders, Auctions and Software Licensing in vulocart-pro. While the module is off no product can become that
      * subtype, and products that already are stay as they are but cannot be bought (see `purchase_block_reason()`), so
      * nothing is deleted and nothing is sold without the module.
      *
@@ -166,6 +167,7 @@ class ProductTypes extends \WP_REST_Controller {
             'variable'      => 'product-variants',
             'preorder'      => 'pre-orders',
             'made_to_order' => 'pre-orders',
+            'auction'       => 'auctions',
         ),
         'digital'  => array( 'software' => 'licensing' ),
     );

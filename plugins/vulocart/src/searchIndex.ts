@@ -47,6 +47,7 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'orders-add', name: __( 'Add order', 'vulocart' ), desc: __( 'Create an order by hand.', 'vulocart' ), link: 'admin.php?page=orders&action=add', icon: 'plus' },
 	{ id: 'subscriptions', name: __( 'Subscriptions', 'vulocart' ), desc: __( 'Recurring billing.', 'vulocart' ), link: 'admin.php?page=orders&view=subscriptions', icon: 'subscription' },
 	{ id: 'donations', name: __( 'Donations', 'vulocart' ), desc: __( 'What people gave, and their receipts.', 'vulocart' ), link: 'admin.php?page=orders&view=donations', icon: 'price' },
+	{ id: 'auctions', name: __( 'Auctions', 'vulocart' ), desc: __( 'Bids, winners and payments.', 'vulocart' ), link: 'admin.php?page=orders&view=auctions', icon: 'price' },
 	{ id: 'rentals', name: __( 'Rentals', 'vulocart' ), desc: __( 'What is out and when it is due back.', 'vulocart' ), link: 'admin.php?page=orders&view=rentals', icon: 'calendar' },
 	{ id: 'services', name: __( 'Services', 'vulocart' ), desc: __( 'Work ordered by customers, and what is due.', 'vulocart' ), link: 'admin.php?page=orders&view=services', icon: 'feature' },
 	{ id: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ), desc: __( 'Units sold before release.', 'vulocart' ), link: 'admin.php?page=orders&view=pre-orders', icon: 'calendar' },

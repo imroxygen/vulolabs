@@ -98,6 +98,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'donations',
 		pro: true,
 	},
+	auctions: {
+		title: __( 'Auctions', 'vulocart' ),
+		description: __( 'What is being auctioned, who bids most, and who won and still has to pay.', 'vulocart' ),
+		icon: 'price',
+		module: 'auctions',
+		pro: true,
+	},
 	rentals: {
 		title: __( 'Rentals', 'vulocart' ),
 		description: __( 'What is out, when it is due back, and what is late.', 'vulocart' ),

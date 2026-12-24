@@ -51,6 +51,14 @@ class Products extends \WP_REST_Controller {
             'show_countdown'    => 'bool',
             'allow_cancel'      => 'bool',
             'lead_time_days'    => 'int',
+            'auction_starts'    => 'text',
+            'auction_ends'      => 'text',
+            'auction_step'      => 'float',
+            'auction_reserve'   => 'float',
+            'auction_buy_now'   => 'float',
+            'auction_proxy'     => 'bool',
+            'auction_extend'    => 'int',
+            'auction_pay_days'  => 'int',
             'hs_code'           => 'text',
             'made_in'           => 'text',
             'no_returns'        => 'bool',
@@ -175,7 +183,7 @@ class Products extends \WP_REST_Controller {
      * the editor's typeProfiles.ts lists the same values with their labels and the cards each one needs.
      */
     const SUBTYPES = array(
-        'physical'     => array( 'standard', 'variable', 'preorder', 'made_to_order' ),
+        'physical'     => array( 'standard', 'variable', 'preorder', 'made_to_order', 'auction' ),
         'digital'      => array( 'download', 'software', 'access' ),
         'subscription' => array( 'access', 'box' ),
         'course'       => array( 'self_paced', 'cohort' ),
@@ -183,7 +191,7 @@ class Products extends \WP_REST_Controller {
         'membership'   => array( 'fixed_term', 'recurring', 'lifetime' ),
         'booking'      => array( 'appointment', 'class', 'event' ),
         'rental'       => array( 'equipment', 'space' ),
-        'bundle'       => array( 'fixed', 'mix_and_match' ),
+        'bundle'       => array( 'fixed', 'mix_and_match', 'steps' ),
         'donation'     => array( 'general', 'campaign' ),
         'gift_card'    => array( 'digital', 'physical' ),
         'license'      => array( 'standard' ),

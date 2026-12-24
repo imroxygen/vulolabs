@@ -1337,7 +1337,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 
 		return (
 			<TextInput
-				type={ 'number' === field.kind ? 'number' : 'date' === field.kind ? 'date' : 'text' }
+				type={ { number: 'number', date: 'date', datetime: 'datetime-local' }[ field.kind as string ] ?? 'text' }
 				name={ field.key }
 				value={ ( rawValue as string ) ?? '' }
 				onChange={ ( value ) => updateTypeDetail( field.key, String( value ) ) }
@@ -1824,7 +1824,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					{ 'booking' !== formData.type && typeFields.length > 0 && (
 						<CardComponent
 							titleIcon="feature"
-							title={ profile.detailsTitle || __( 'Type Details', 'vulocart' ) }
+							title={ subtype.detailsTitle || profile.detailsTitle || __( 'Type Details', 'vulocart' ) }
 						>
 							<FormGroupWrapperComponent>
 								{ typeFields.map( ( field ) => (
