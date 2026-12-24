@@ -24,13 +24,9 @@
 .vulocart-account-head {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: flex-end;
+	align-items: baseline;
 	justify-content: space-between;
 	gap: 0.5rem 1rem;
-
-	h2 {
-		margin: 0;
-	}
 
 	span {
 		color: var(--vc-muted);

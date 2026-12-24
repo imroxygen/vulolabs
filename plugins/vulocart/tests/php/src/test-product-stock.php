@@ -452,4 +452,33 @@ class Test_Product_Stock extends TestCase {
 		$this->assertSame( 409, $status );
 		$this->assertSame( 'vulocart_cart_item_rejected', $data['code'] );
 	}
+
+	/**
+	 * A module can answer how many units are left, also for a product whose stock is not counted.
+	 */
+	public function test_module_limits_units() {
+		$product = $this->product( 20 );
+		$token   = $this->cart( array() );
+		$limit   = static function ( $left, $asked ) use ( $product ) {
+			return (int) $asked->id === (int) $product->id ? 2 : $left;
+		};
+
+		add_filter( 'vulocart_product_units_left', $limit, 10, 2 );
+
+		$this->assertSame( 409, $this->add( $product, 3, $token )[0] );
+		$this->assertLessThan( 300, $this->add( $product, 2, $token )[0] );
+		$this->assertSame( 409, $this->add( $product, 1, $token )[0] );
+		$this->assertNull( ProductStock::units_on_hand( $product ) );
+	}
+
+	/**
+	 * A product made to order has no stock, whatever count it kept from when it was a Simple one.
+	 */
+	public function test_made_to_order_has_no_stock() {
+		$product = $this->stocked( 0, 'out_of_stock', array( 'meta' => array( 'subtype' => 'standard' ) ) );
+		$this->assertTrue( ProductStock::is_sold_out( $product ) );
+
+		$product->meta['subtype'] = 'made_to_order';
+		$this->assertFalse( ProductStock::is_sold_out( $product ) );
+	}
 }

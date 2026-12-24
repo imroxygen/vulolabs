@@ -514,6 +514,8 @@ class Storefront {
 			} elseif ( $product['on_sale'] && $product['discount'] > 0 ) {
 				/* translators: %d: discount percentage. */
 				$badges .= '<span class="vulocart-badge is-sale">' . esc_html( sprintf( __( '-%d%%', 'vulocart' ), $product['discount'] ) ) . '</span>';
+			} elseif ( ! empty( $product['availability'] ) ) {
+				$badges .= '<span class="vulocart-badge is-featured">' . esc_html( $product['availability'] ) . '</span>';
 			} elseif ( $product['featured'] ) {
 				$badges .= '<span class="vulocart-badge is-featured">' . esc_html__( 'Featured', 'vulocart' ) . '</span>';
 			}
@@ -1284,13 +1286,13 @@ class Storefront {
 
 		if ( $product['sold_out'] ) {
 			$out .= '<p class="vulocart-stock is-out">' . esc_html__( 'Sold out', 'vulocart' ) . '</p>';
+		} elseif ( null !== $product['stock_qty'] && $product['stock_qty'] > 0 && $product['stock_qty'] <= 5 ) {
+			/* translators: %d: units left. */
+			$out .= '<p class="vulocart-stock is-low">' . esc_html( sprintf( __( 'Only %d left', 'vulocart' ), $product['stock_qty'] ) ) . '</p>';
+		} elseif ( ! empty( $product['availability'] ) ) {
+			$out .= '<p class="vulocart-stock is-in">' . esc_html( $product['availability'] ) . '</p>';
 		} elseif ( null !== $product['stock_qty'] ) {
-			if ( $product['stock_qty'] > 0 && $product['stock_qty'] <= 5 ) {
-				/* translators: %d: units left. */
-				$out .= '<p class="vulocart-stock is-low">' . esc_html( sprintf( __( 'Only %d left', 'vulocart' ), $product['stock_qty'] ) ) . '</p>';
-			} else {
-				$out .= '<p class="vulocart-stock is-in">' . esc_html__( 'In stock', 'vulocart' ) . '</p>';
-			}
+			$out .= '<p class="vulocart-stock is-in">' . esc_html__( 'In stock', 'vulocart' ) . '</p>';
 		}
 
 		return '' === $out ? '' : sprintf( '<div %s>%s</div>', get_block_wrapper_attributes( array( 'class' => 'vulocart-stock-block' ) ), $out ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.

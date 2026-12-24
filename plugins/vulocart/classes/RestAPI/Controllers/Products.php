@@ -83,6 +83,8 @@ class Products extends \WP_REST_Controller {
         'membership'   => array(
             'membership_duration_days' => 'int',
             'renewal_type'             => 'key',
+            'member_discount_percent'  => 'float',
+            'member_only_products'     => 'text',
         ),
         'booking'      => array(
             'slot_duration_minutes'      => 'int',

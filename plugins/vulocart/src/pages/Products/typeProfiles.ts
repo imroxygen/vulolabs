@@ -94,8 +94,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			},
 		],
 		fields: [
-			{ key: 'release_date', label: __( 'Release date', 'vulocart' ), kind: 'date', subtypes: [ 'preorder' ], hint: __( 'When pre-orders start shipping.', 'vulocart' ) },
-			{ key: 'preorder_limit', label: __( 'Pre-order limit', 'vulocart' ), kind: 'number', subtypes: [ 'preorder' ], hint: __( 'Leave blank for no cap.', 'vulocart' ) },
+			{ key: 'release_date', label: __( 'Release date', 'vulocart' ), kind: 'date', subtypes: [ 'preorder' ], hint: __( 'Customers see this date. On that day pre-orders are released and the product sells from stock. Leave blank if you do not know it yet.', 'vulocart' ) },
+			{ key: 'preorder_limit', label: __( 'Pre-order limit', 'vulocart' ), kind: 'number', subtypes: [ 'preorder' ], hint: __( 'The most units you will take before release. Leave blank for no limit.', 'vulocart' ) },
 			{ key: 'lead_time_days', label: __( 'Production time (days)', 'vulocart' ), kind: 'number', subtypes: [ 'made_to_order' ], hint: __( 'Shown to the customer as the wait before shipping.', 'vulocart' ) },
 		],
 	},
@@ -235,7 +235,9 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'lifetime', label: __( 'Lifetime', 'vulocart' ), hint: __( 'One payment, access forever.', 'vulocart' ), cards: { cancellation: false } },
 		],
 		fields: [
-			{ key: 'membership_duration_days', label: __( 'Membership duration (days)', 'vulocart' ), kind: 'number', subtypes: [ 'fixed_term' ] },
+			{ key: 'membership_duration_days', label: __( 'Membership duration (days)', 'vulocart' ), kind: 'number', subtypes: [ 'fixed_term' ], hint: __( 'Needed before it can be sold. Someone who renews early keeps the days they have left.', 'vulocart' ) },
+			{ key: 'member_discount_percent', label: __( 'Member discount (%)', 'vulocart' ), kind: 'number', hint: __( 'Taken off one-time prices when a member buys signed in. Leave blank for none.', 'vulocart' ) },
+			{ key: 'member_only_products', label: __( 'Members-only products', 'vulocart' ), kind: 'text', hint: __( 'Only members can buy these. To lock a page or post, use "Who can read this" when you edit it.', 'vulocart' ) },
 		],
 	},
 	{
@@ -401,9 +403,8 @@ export function fieldsFor( type: string, subtype: string ): TypeDetailField[] {
 export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; name: string; soon?: boolean } > > = {
 	physical: {
 		variable: { module: 'product-variants', name: __( 'Product Variants', 'vulocart' ) },
-		// Not built yet: these kinds stay locked until a Pre-orders module exists.
-		preorder: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ), soon: true },
-		made_to_order: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ), soon: true },
+		preorder: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
+		made_to_order: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
 	},
 	// Not built yet: the kind stays locked until a Software Licensing module exists.
 	digital: { software: { module: 'licensing', name: __( 'Software Licensing', 'vulocart' ), soon: true } },

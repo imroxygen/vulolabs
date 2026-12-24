@@ -84,9 +84,23 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'donations',
 		pro: true,
 	},
+	'pre-orders': {
+		title: __( 'Pre-orders', 'vulocart' ),
+		description: __( 'Units sold before release, and releasing them when they arrive.', 'vulocart' ),
+		icon: 'calendar',
+		module: 'pre-orders',
+		pro: true,
+	},
 };
 
 export const customersExtraViews: Record< string, EngineView > = {
+	memberships: {
+		title: __( 'Memberships', 'vulocart' ),
+		description: __( 'Who is a member, of which plan and until when.', 'vulocart' ),
+		icon: 'membership',
+		module: 'memberships',
+		pro: true,
+	},
 	groups: {
 		title: __( 'Customer Groups', 'vulocart' ),
 		description: __( 'Labels you give customers, such as VIP or Wholesale.', 'vulocart' ),

@@ -43,7 +43,8 @@ class ProductStock {
     }
 
     /**
-     * Whether a product's own stock is counted. A Variable product's is not: its variants have their own.
+     * Whether a product's own stock is counted. A Variable product's is not: its variants have their own. Nor is a Made
+     * to order product's, which is produced after the sale.
      *
      * @param \VuloCart\Domain\Product\Product|null $product The product.
      * @return bool
@@ -57,7 +58,7 @@ class ProductStock {
             return false;
         }
 
-        return ! ( 'physical' === $product->type && 'variable' === ( $product->meta['subtype'] ?? '' ) );
+        return ! ( 'physical' === $product->type && in_array( $product->meta['subtype'] ?? '', array( 'variable', 'made_to_order' ), true ) );
     }
 
     /**
@@ -67,6 +68,30 @@ class ProductStock {
      * @return int|null
      */
     public static function units_left( $product ): ?int {
+        if ( ! $product ) {
+            return null;
+        }
+
+        /**
+         * `vulocart_product_units_left` - how many units of a product can still be sold; null for no limit. By default
+         * its stock count. vulocart-pro's Pre-orders answers with what is left of the pre-order limit, and keeps back
+         * units already promised.
+         *
+         * @param int|null                         $left    Units on hand, or null.
+         * @param \VuloCart\Domain\Product\Product $product The product.
+         */
+        $left = apply_filters( 'vulocart_product_units_left', self::units_on_hand( $product ), $product );
+
+        return null === $left ? null : max( 0, (int) $left );
+    }
+
+    /**
+     * How many units the product's own count says there are, or null when nothing limits it.
+     *
+     * @param \VuloCart\Domain\Product\Product|null $product The product.
+     * @return int|null
+     */
+    public static function units_on_hand( $product ): ?int {
         if ( ! self::is_tracked( $product ) ) {
             return null;
         }
@@ -250,7 +275,7 @@ class ProductStock {
      * @return \WP_Error|null
      */
     public function validate_add( $error, $product, $price, $quantity, $item_data, $token ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed
-        if ( is_wp_error( $error ) || ! self::is_tracked( $product ) ) {
+        if ( is_wp_error( $error ) || null === self::units_left( $product ) ) {
             return $error;
         }
 
@@ -339,23 +364,37 @@ class ProductStock {
 
         foreach ( (array) $order->items as $item ) {
             foreach ( VuloCart()->order_service->stock_lines( $item, $order ) as $line ) {
-                /**
-                 * `vulocart_take_product_stock` - return true when you took the units from your own stock records, so
-                 * VuloCart leaves the product's stock count alone. Runs once per order, when it is paid, for each
-                 * product of each line (`OrderService::stock_lines()`), tracked or not.
-                 *
-                 * @param bool                             $taken      Whether something took them already.
-                 * @param int                              $product_id Product id.
-                 * @param int                              $quantity   Units sold.
-                 * @param \VuloCart\Order\Domain\Order     $order      The order.
-                 * @param \VuloCart\Order\Domain\OrderItem $item       The order line.
-                 */
-                $taken = apply_filters( 'vulocart_take_product_stock', false, $line['product_id'], $line['quantity'], $order, $item );
-
-                if ( ! $taken ) {
-                    VuloCart()->product_service->reduce_stock( $line['product_id'], $line['quantity'] );
-                }
+                self::take_units( $line['product_id'], $line['quantity'], $order, $item );
             }
+        }
+    }
+
+    /**
+     * Takes sold units of one product off stock. Called for each product of a paid order, and by a module that takes
+     * them later than payment (vulocart-pro's Pre-orders, on release). The caller makes sure it happens once.
+     *
+     * @param int                              $product_id Product id.
+     * @param int                              $quantity   Units sold.
+     * @param \VuloCart\Order\Domain\Order     $order      The order.
+     * @param \VuloCart\Order\Domain\OrderItem $item       The order line.
+     * @return void
+     */
+    public static function take_units( int $product_id, int $quantity, $order, $item ): void {
+        /**
+         * `vulocart_take_product_stock` - return true when you took the units from your own stock records, so VuloCart
+         * leaves the product's stock count alone. Runs once for each product of each line
+         * (`OrderService::stock_lines()`), tracked or not.
+         *
+         * @param bool                             $taken      Whether something took them already.
+         * @param int                              $product_id Product id.
+         * @param int                              $quantity   Units sold.
+         * @param \VuloCart\Order\Domain\Order     $order      The order.
+         * @param \VuloCart\Order\Domain\OrderItem $item       The order line.
+         */
+        $taken = apply_filters( 'vulocart_take_product_stock', false, $product_id, $quantity, $order, $item );
+
+        if ( ! $taken ) {
+            VuloCart()->product_service->reduce_stock( $product_id, $quantity );
         }
     }
 }

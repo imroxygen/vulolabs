@@ -754,10 +754,8 @@ export function Account() {
 	return (
 		<div className="vulocart-account">
 			<header className="vulocart-account-head">
-				<div>
-					<h2>{ __( 'My account', 'vulocart' ) }</h2>
-					{ customer.email && <span>{ customer.name ? `${ customer.name } · ${ customer.email }` : customer.email }</span> }
-				</div>
+				{ /* No heading here: the page's own title already says "My account". */ }
+				<span>{ [ customer.name, customer.email ].filter( Boolean ).join( ' · ' ) }</span>
 				{ vulocartFrontendData.currentUser?.logoutUrl && (
 					<a href={ vulocartFrontendData.currentUser.logoutUrl }>{ __( 'Sign out', 'vulocart' ) }</a>
 				) }

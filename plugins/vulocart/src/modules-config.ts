@@ -303,6 +303,27 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
+			id: 'memberships',
+			settingsLink: '?page=customers&view=memberships',
+			icon: 'membership',
+			name: __( 'Memberships', 'vulocart' ),
+			desc: __(
+				'Makes Membership products work: members-only pages and products, member discounts, and access that starts on payment and ends on time.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Fixed-term, recurring and lifetime plans', 'vulocart' ),
+				__( 'Members-only pages, posts, categories and tags', 'vulocart' ),
+				__( 'Member discounts and members-only products', 'vulocart' ),
+				__( 'Welcome, reminder and ended emails', 'vulocart' ),
+				__( 'Member list, with members added by hand', 'vulocart' ),
+			],
+		},
+
+		{
 			id: 'bundles',
 			settingsLink: '?page=products',
 			icon: 'category',
@@ -319,6 +340,27 @@ const MODULES_CATALOG: {
 				__( 'Sold out as soon as a product inside runs out', 'vulocart' ),
 				__( 'Customers choose size or colour of the products inside', 'vulocart' ),
 				__( 'Downloads inside a bundle are delivered too', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'pre-orders',
+			settingsLink: '?page=orders&view=pre-orders',
+			icon: 'calendar',
+			name: __( 'Pre-orders', 'vulocart' ),
+			desc: __(
+				'Unlocks the Pre-order and Made to order kinds of Physical products: take orders before a product is in stock, or show how long each one takes to make.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Release date on the product page, in the cart and on the order', 'vulocart' ),
+				__( 'A limit on how many you take', 'vulocart' ),
+				__( 'Released on the date or by hand, with an email to every customer', 'vulocart' ),
+				__( 'Customers are told when the date changes', 'vulocart' ),
+				__( 'Production time for products made to order', 'vulocart' ),
 			],
 		},
 

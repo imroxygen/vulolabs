@@ -145,7 +145,7 @@ const TYPE_TO_DELIVERY_METHOD: Record< string, string > = {
 const PRICE_LIST_HINTS: Record< string, string > = {
 	gift_card: __( 'Add one price per denomination - for example $25, $50 and $100.', 'vulocart' ),
 	donation: __( 'Add one price per suggested amount - for example $10, $25 and $50.', 'vulocart' ),
-	membership: __( 'For a recurring membership, add a Subscription price (Pro). The access length below applies to every price.', 'vulocart' ),
+	membership: __( 'A recurring membership needs a Subscription price. Fixed term and Lifetime need a one-time price or a Payment plan.', 'vulocart' ),
 	rental: __( 'Add one price per rental period if the rate differs - for example per day and per week.', 'vulocart' ),
 };
 
@@ -2094,7 +2094,10 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					{ ( () => {
 						const images: MediaItem[] = [ ...( formData.featuredImage ? [ formData.featuredImage ] : [] ), ...formData.gallery ];
 						const shown = images[ Math.min( previewImage, Math.max( images.length - 1, 0 ) ) ];
-						const soldOut = tracksStock && 'out_of_stock' === formData.stockStatus;
+						// Before its release a pre-order sells whatever the stock says.
+						const releaseDate = String( formData.typeDetails.release_date ?? '' );
+						const isPreOrder = 'physical' === formData.type && 'preorder' === subtype.value && ( ! releaseDate || releaseDate > new Date().toLocaleDateString( 'en-CA' ) );
+						const soldOut = tracksStock && ! isPreOrder && 'out_of_stock' === formData.stockStatus;
 						const isPage = 'card' !== previewMode;
 						const fullText = formData.fullDescription.replace( /<[^>]*>/g, ' ' ).replace( /\s+/g, ' ' ).trim();
 						const modes: Array< { value: typeof previewMode; label: string } > = [
@@ -2232,7 +2235,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 																<span>{ __( 'No price yet', 'vulocart' ) }</span>
 															) }
 														</div>
-														{ tracksStock && (
+														{ tracksStock && ! isPreOrder && (
 															<span className={ `vulocart-preview-stock is-${ formData.stockStatus }` }>
 																<i aria-hidden="true" />
 																{ STOCK_STATUS_OPTIONS.find( ( option ) => option.value === formData.stockStatus )?.label }
@@ -2246,7 +2249,11 @@ export function ProductEdit( { id }: ProductEditProps ) {
 																<span>−</span>1<span>+</span>
 															</span>
 														) }
-														<span className={ `vulocart-preview-cart-button${ soldOut ? ' is-off' : '' }` }>{ soldOut ? __( 'Sold out', 'vulocart' ) : __( 'Add to cart', 'vulocart' ) }</span>
+														<span className={ `vulocart-preview-cart-button${ soldOut ? ' is-off' : '' }` }>
+															{ soldOut && __( 'Sold out', 'vulocart' ) }
+															{ isPreOrder && __( 'Pre-order now', 'vulocart' ) }
+															{ ! soldOut && ! isPreOrder && __( 'Add to cart', 'vulocart' ) }
+														</span>
 													</div>
 												</>
 											) }

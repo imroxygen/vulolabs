@@ -313,7 +313,11 @@ class Discovery {
 				return $view['has_price'] ? ( ( $view['from'] ? __( 'From ', 'vulocart' ) : '' ) . $view['current'] ) : '—';
 			},
 			__( 'Availability', 'vulocart' ) => static function ( $view ) {
-				return $view['sold_out'] ? __( 'Sold out', 'vulocart' ) : __( 'In stock', 'vulocart' );
+				if ( $view['sold_out'] ) {
+					return __( 'Sold out', 'vulocart' );
+				}
+
+				return '' !== $view['availability'] ? $view['availability'] : __( 'In stock', 'vulocart' );
 			},
 			__( 'Type', 'vulocart' )         => static function ( $view ) {
 				return ucfirst( str_replace( '_', ' ', $view['type'] ) );

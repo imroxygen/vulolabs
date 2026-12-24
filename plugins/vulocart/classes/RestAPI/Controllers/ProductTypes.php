@@ -73,7 +73,7 @@ class ProductTypes extends \WP_REST_Controller {
      * Types that cannot be sold without a vulocart-pro module: type => the module and the page that manages it.
      *
      * A product of one of these types cannot be added to a cart while its module is off (see `type_block_reason()`),
-     * so a store never sells something nothing will deliver. Some modules are not built yet (Memberships, Courses,
+     * so a store never sells something nothing will deliver. Some modules are not built yet (Courses, Services,
      * ...): their types stay blocked until a module with that id exists, and have no page to link to (`page` null).
      *
      * @var array<string, array{module: string, label: string, page: string|null, view: string|null}>
@@ -112,8 +112,8 @@ class ProductTypes extends \WP_REST_Controller {
         'membership'   => array(
             'module' => 'memberships',
             'label'  => 'Memberships',
-            'page'   => null,
-            'view'   => null,
+            'page'   => 'customers',
+            'view'   => 'memberships',
         ),
         'rental'       => array(
             'module' => 'rentals',
@@ -154,15 +154,15 @@ class ProductTypes extends \WP_REST_Controller {
 
     /**
      * Subtypes that only work while a module is active: type => subtype => module id. Product Variants ships in this
-     * plugin; Pre-orders and Software Licensing are not built yet. While the module is off no product can become that
+     * plugin, Pre-orders in vulocart-pro; Software Licensing is not built yet. While the module is off no product can become that
      * subtype, and products that already are stay as they are but cannot be bought (see `purchase_block_reason()`), so
      * nothing is deleted and nothing is sold without the module.
      *
      * @var array<string, array<string, string>>
      */
     const SUBTYPE_MODULES = array(
-        // Pre-order and Made to order: nothing in Free holds the stock, ships on the release date or shows the lead
-        // time, so they stay locked until a Pre-orders module exists.
+        // Pre-order and Made to order: nothing in Free keeps pre-orders until their release date or shows the
+        // production time, so they need vulocart-pro's Pre-orders module.
         'physical' => array(
             'variable'      => 'product-variants',
             'preorder'      => 'pre-orders',

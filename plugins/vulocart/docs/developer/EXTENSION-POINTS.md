@@ -64,6 +64,7 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_cart_item_unit_price` | filter | `$unit_price`, `$product`, `$price`, `$meta` | Final unit price of a new line, after `vulocart_product_effective_price`, with the line's meta in view |
 | `vulocart_cart_item_quantity_validation` | filter | `null`, `$cart_item`, `$quantity`, `$cart_token` | Return a `WP_Error` to refuse a quantity change |
 | `vulocart_cart_item_stock_lines` | filter | `$lines`, `$cart_item`, `$quantity` | Which products a cart line uses (`{product_id, quantity, variant_id}[]`, by default its own). Stock checks count every line this way (a bundle, with Pro). Answer `vulocart_order_item_stock_lines` the same |
+| `vulocart_product_units_left` | filter | `$left`, `$product` | How many units of a product can still be sold; null for no limit. By default its stock count. Pro's Pre-orders answers with what is left of the pre-order limit |
 | `vulocart_variant_stock_problem` | filter | `null`, `$variants` | Return a `WP_Error` when variants (id => units) cannot be sold; the Product Variants module answers |
 | `vulocart_validate_cart_for_order` | filter | `null`, `$cart`, `{stage, customer_email, customer_user_id}` | Last check before payment (`stage` `payment`) and before the order is written (`order`); return a `WP_Error` to refuse checkout (409) |
 | `vulocart_payment_context_extra` | filter | `$extra`, `$amount`, `$currency` | Adjust what a gateway is told before it charges (e.g. `save_payment_method` for a subscription). `$extra` has `cart_token` or `order_id` |
@@ -71,12 +72,12 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_purchasable_price_types` | filter | `string[]` | Say which price types the cart will sell |
 | `vulocart_customer_high_value_threshold` | filter | `500` | Amount above which a customer counts as high value |
 | `item_data` / `data-vulocart-item-field` | markup | inputs inside `.vulocart-purchase` | `blocks/view.js` sends every `[data-vulocart-item-field]` input in the purchase block as `item_data[name]`, leaving out checkboxes and radios that are not ticked; one with `data-vulocart-item-required="message"` must be filled first. A 409 refusal is shown under the button and fires `vulocart:add-refused` |
-| `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current`, `from`, `quick_add`, `sold_out`) |
+| `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current`, `from`, `quick_add`, `sold_out`, `cta`). `availability` is said instead of "In stock" ("Pre-order"); `stock_qty` replaces the count behind "Only 3 left" |
 | `vulocart_storefront_product_sections` | filter | `string[]`, `$product` | Extra HTML sections on the product page (the "Product Extras" block) |
 | `vulocart_frontend_config_printed` | action | none | Fires on `wp_head`, after `vulocartFrontendData` is enqueued; enqueue your own storefront script and its data here (with `wp_add_inline_script()`, not a printed tag) |
 | `vulocart_cart_item_needs_shipping` | filter | `$needs`, `$product`, `$meta` | Whether a cart or order line is shipped. Free says yes for physical, rental and bundle products, subscription boxes and physical gift cards. When no line ships, the checkout drops the Shipping step and the shipping address, and the order is priced without shipping |
-| `vulocart_order_item_stock_lines` | filter | `[{product_id, quantity}]`, `$order_item`, `$order` | Which products' stock an order line uses (a bundle answers with its contents). Read it through `VuloCart()->order_service->stock_lines()` wherever stock is taken |
-| `vulocart_take_product_stock` | filter | `false`, `$product_id`, `$quantity`, `$order` | Return true when your module took the units of a paid order from its own stock (vulocart-pro's warehouses); Free then leaves the product's count alone. Runs once per product and order. |
+| `vulocart_order_item_stock_lines` | filter | `[{product_id, quantity, variant_id}]`, `$order_item`, `$order` | Which products' stock an order line uses (a bundle answers with its contents). Read it through `VuloCart()->order_service->stock_lines()` wherever stock is taken |
+| `vulocart_take_product_stock` | filter | `false`, `$product_id`, `$quantity`, `$order` | Return true when your module took the units of a paid order from its own stock (vulocart-pro's warehouses); Free then leaves the product's count alone. Runs once per product and order. To take units later than payment, call `ProductStock::take_units()`, which asks this filter too |
 
 ## What the buyer receives with an order
 
@@ -142,6 +143,7 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_product_preview` | Parts of the editor's live preview a module supplies: `{ media?, badge?, body? }`. Receives `{ id, type, subtype, currency, images }` |
 | `vulocart_product_checklist` | Setup progress items (`{key, label, desc, done}`); a module may adjust them. Receives `{ id, type, subtype }` |
 | `vulocart_product_type_details_after` | Cards placed directly under the type's own details card (Booking Details), for settings that belong with it. Receives `{ id, type, subtype }`; `id` is null on a new product |
+| `vulocart_product_type_detail_field` | A module's own input for one field of the type's details card, or null for the plain one. Receives `{ field, type, subtype, value, onChange }` (Pro's product list of a bundle) |
 | `vulocart_product_pending_sections` | Descriptors of "coming" sections shown as notices |
 | `vulocart_product_variants_section` | The Variants card's body (single winner). The Product Variants module's editor (`src/features/product-variants/`) answers it while the module is on |
 | `vulocart_product_pricing_section`, `vulocart_product_inventory_section` | Content inside the pricing and inventory cards |

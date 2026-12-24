@@ -181,11 +181,14 @@ class ProductView {
 			'cta'       => self::cta_label( (string) $product->type ),
 			// Shown but not sellable: its subtype needs a module that is off (ProductTypes::purchase_block_reason()).
 			'unavailable' => $unavailable,
+			// Said instead of "In stock" when a module has something better to say ("Pre-order").
+			'availability' => '',
 		);
 
 		/**
 		 * `vulocart_product_view` - how a product card and page show it. A module that prices a product some other
-		 * way (Product Variants: "From $17") adjusts `current`, `from`, `quick_add` and the rest here.
+		 * way (Product Variants: "From $17") adjusts `current`, `from`, `quick_add` and the rest here. Setting
+		 * `stock_qty` replaces the count behind "Only 3 left"; null says nothing about it.
 		 *
 		 * @param array<string, mixed> $view    The card data.
 		 * @param Product              $product The product.
@@ -347,6 +350,16 @@ class ProductView {
 					continue;
 				}
 
+				// Its discount and members-only products are told in words by vulocart-pro's Memberships.
+				if ( 'membership' === $product->type && 'membership_duration_days' !== $key ) {
+					continue;
+				}
+
+				// Pre-orders tells the shopper the release date or production time itself, and the limit is the store's.
+				if ( 'physical' === $product->type ) {
+					continue;
+				}
+
 				if ( is_scalar( $value ) && '' !== (string) $value ) {
 					$details[] = array(
 						'key'   => ucfirst( str_replace( '_', ' ', (string) $key ) ),
@@ -369,7 +382,7 @@ class ProductView {
 				'details'     => $details,
 				'prices'      => $prices,
 				'sku'         => (string) $product->sku,
-				'stock_qty'   => $quantity,
+				'stock_qty'   => array_key_exists( 'stock_qty', $view ) ? $view['stock_qty'] : $quantity,
 				'brand'       => ! empty( $meta['brand'] ) ? ucwords( str_replace( '-', ' ', (string) $meta['brand'] ) ) : '',
 				'collections' => isset( $meta['collections'] ) && is_array( $meta['collections'] ) ? array_map(
 					static function ( $slug ) {

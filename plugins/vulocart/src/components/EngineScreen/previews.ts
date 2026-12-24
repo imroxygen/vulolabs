@@ -167,6 +167,29 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: [ [ 'eye', __( 'View order', 'vulocart' ) ], [ 'mail', __( 'Email receipt', 'vulocart' ) ] ],
 	},
+	'pre-orders': {
+		tabs: [ [ all, 3 ], [ __( 'Waiting for release', 'vulocart' ), 2 ], [ __( 'Released', 'vulocart' ), 1 ] ],
+		search: __( 'Search pre-orders…', 'vulocart' ),
+		columns: { customer: __( 'Customer', 'vulocart' ), product: __( 'Product', 'vulocart' ), quantity: __( 'Quantity', 'vulocart' ) },
+		numeric: [ 'quantity' ],
+		rows: [
+			{ customer: { title: 'Grace Hopper', badges: [ [ __( 'Waiting for release', 'vulocart' ), 'pending' ] ] }, product: 'Travel kettle', quantity: '1' },
+			{ customer: { title: 'Alan Turing', badges: [ [ __( 'Waiting for release', 'vulocart' ), 'pending' ] ] }, product: 'Travel kettle', quantity: '2' },
+			{ customer: { title: 'Ada Lovelace', badges: [ [ __( 'Released', 'vulocart' ), 'active' ] ] }, product: 'Enamel mug', quantity: '4' },
+		],
+		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'Cancel', 'vulocart' ) ] ],
+	},
+	memberships: {
+		tabs: [ [ all, 3 ], [ __( 'Active', 'vulocart' ), 2 ], [ __( 'Ended', 'vulocart' ), 1 ] ],
+		search: __( 'Search memberships…', 'vulocart' ),
+		columns: { member: __( 'Member', 'vulocart' ), plan: __( 'Plan', 'vulocart' ), ends: __( 'Ends', 'vulocart' ) },
+		rows: [
+			{ member: { title: 'Grace Hopper', badges: [ [ __( 'Active', 'vulocart' ), 'active' ] ] }, plan: 'Gold', ends: __( 'Never', 'vulocart' ) },
+			{ member: { title: 'Alan Turing', badges: [ [ __( 'Active', 'vulocart' ), 'active' ] ] }, plan: 'Reading club', ends: '2027-06-30' },
+			{ member: { title: 'Ada Lovelace', badges: [ [ __( 'Ended', 'vulocart' ), 'pending' ] ] }, plan: 'Reading club', ends: '2026-11-30' },
+		],
+		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'End now', 'vulocart' ) ] ],
+	},
 	groups: {
 		search: __( 'Search customer groups…', 'vulocart' ),
 		columns: { group: __( 'Group', 'vulocart' ), members: __( 'Members', 'vulocart' ) },
