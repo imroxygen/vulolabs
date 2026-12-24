@@ -186,17 +186,37 @@ class Discounts {
      * Why a coupon cannot be used on these lines, or null when it can.
      *
      * @param array<string, mixed>                    $coupon Coupon row.
-     * @param array<int|string, array<string, mixed>> $lines  Lines with `product_id` and `amount`.
+     * @param array<int|string, array<string, mixed>> $lines    Lines with `product_id` and `amount`.
+     * @param string|null                             $currency What the lines are in; null means the store currency.
      * @return string|null A message for the shopper.
      */
-    public function problem_for_lines( array $coupon, array $lines ): ?string {
-        $problem = $this->coupons->problem( $coupon, array_sum( array_map( 'floatval', array_column( $lines, 'amount' ) ) ) );
+    public function problem_for_lines( array $coupon, array $lines, $currency = null ): ?string {
+        $problem = $this->coupons->problem( self::in_currency( $coupon, $currency ), array_sum( array_map( 'floatval', array_column( $lines, 'amount' ) ) ), $currency );
 
         if ( null !== $problem ) {
             return $problem;
         }
 
         return $this->eligible_keys( $coupon, $lines ) ? null : __( 'This coupon does not apply to the products in your cart.', 'vulocart' );
+    }
+
+    /**
+     * A coupon with its amounts, which are in the store's currency, in the currency of a cart.
+     *
+     * @param array<string, mixed> $coupon   Coupon row as stored.
+     * @param string|null          $currency ISO 4217 code; null means the store currency.
+     * @return array<string, mixed>
+     */
+    private static function in_currency( array $coupon, $currency ): array {
+        if ( 'percentage' !== $coupon['amount_type'] ) {
+            $coupon['amount'] = Currency::convert( (float) $coupon['amount'], null, $currency );
+        }
+
+        if ( isset( $coupon['min_subtotal'] ) && '' !== $coupon['min_subtotal'] ) {
+            $coupon['min_subtotal'] = Currency::convert( (float) $coupon['min_subtotal'], null, $currency );
+        }
+
+        return $coupon;
     }
 
     /**
@@ -231,9 +251,11 @@ class Discounts {
         foreach ( array_slice( $codes, 0, self::MAX_CODES ) as $code ) {
             $coupon = $this->coupons->find_by_code( $code );
 
-            if ( ! $coupon || null !== $this->problem_for_lines( $coupon, $lines ) ) {
+            if ( ! $coupon || null !== $this->problem_for_lines( $coupon, $lines, $currency ) ) {
                 continue;
             }
+
+            $coupon = self::in_currency( $coupon, $currency );
 
             if ( $result['coupons'] && ( $alone || ! empty( $coupon['individual_use'] ) ) ) {
                 continue;
@@ -427,6 +449,7 @@ class Discounts {
                 'code'        => (string) $entry['coupon']['code'],
                 'discount'    => (float) $entry['discount'],
                 'amount_type' => (string) $entry['coupon']['amount_type'],
+                // In the order's currency when it is not a percentage.
                 'amount'      => (float) $entry['coupon']['amount'],
                 'payments'    => (int) ( $entry['coupon']['payments'] ?? 1 ),
                 'shares'      => self::shares( array_values( (array) $order->items ), $lines, $entry['keys'] ),

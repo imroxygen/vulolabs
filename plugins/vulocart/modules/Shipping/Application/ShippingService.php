@@ -65,10 +65,17 @@ class ShippingService {
     /**
      * Every shipping method currently offered, with its cost.
      *
-     * @param array{shipping_address?: array<string, mixed>|null, cart_weight?: float, cart_subtotal?: float} $context Where it goes, its weight and subtotal; each optional.
+     * @param array{shipping_address?: array<string, mixed>|null, cart_weight?: float, cart_subtotal?: float, currency?: string} $context Where it goes, its weight and subtotal, and the currency the subtotal is in and the costs are wanted in; each optional.
      * @return array<int, array{id: string, label: string, cost: float}>
      */
     public function get_available_methods( array $context = array() ): array {
+        $currency = $context['currency'] ?? \VuloCart\Currency::scope();
+
+        // Rates and their limits are in the store's currency.
+        if ( isset( $context['cart_subtotal'] ) ) {
+            $context['cart_subtotal'] = \VuloCart\Currency::convert( (float) $context['cart_subtotal'], $currency, null );
+        }
+
         $methods = $this->zone_methods( $context );
 
         if ( ! $methods ) {
@@ -93,9 +100,15 @@ class ShippingService {
          * Filters the shipping methods offered for a cart (vulocart-pro's carriers add live quotes here).
          *
          * @param array<int, array{id: string, label: string, cost: float}> $methods Methods so far.
-         * @param array<string, mixed>                                      $context Where it goes, its weight and subtotal.
+         * @param array<string, mixed>                                      $context Where it goes, its weight and subtotal. Costs and the subtotal are in the store's currency.
          */
-        return apply_filters( 'vulocart_shipping_methods', $methods, $context );
+        $methods = (array) apply_filters( 'vulocart_shipping_methods', $methods, $context );
+
+        foreach ( $methods as $index => $method ) {
+            $methods[ $index ]['cost'] = \VuloCart\Currency::convert( (float) $method['cost'], null, $currency );
+        }
+
+        return $methods;
     }
 
     /**
@@ -147,10 +160,13 @@ class ShippingService {
      * @param \VuloCart\Cart\Domain\Cart $cart             The cart.
      * @param array<string, mixed>|null  $shipping_address Where it goes, if known.
      * @param float                      $cart_subtotal    The cart's subtotal.
-     * @return array{shipping_address?: array<string, mixed>, cart_weight: float, cart_subtotal: float}
+     * @return array{shipping_address?: array<string, mixed>, cart_weight: float, cart_subtotal: float, currency: string}
      */
     public function context_for_cart( $cart, $shipping_address, float $cart_subtotal ): array {
-        $context = array( 'cart_subtotal' => $cart_subtotal );
+        $context = array(
+            'cart_subtotal' => $cart_subtotal,
+            'currency'      => \VuloCart\Currency::code( $cart->currency ),
+        );
 
         if ( is_array( $shipping_address ) && ! empty( $shipping_address['country'] ) ) {
             $context['shipping_address'] = $shipping_address;

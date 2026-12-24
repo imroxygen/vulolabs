@@ -449,7 +449,7 @@ class Rest extends \WP_REST_Controller {
 
         $lines   = $this->discounts->cart_lines( $cart );
         $coupon  = $this->coupons->find_by_code( $code );
-        $problem = $coupon ? $this->discounts->problem_for_lines( $coupon, $lines ) : __( 'This coupon code is not valid.', 'vulocart' );
+        $problem = $coupon ? $this->discounts->problem_for_lines( $coupon, $lines, $cart->currency ) : __( 'This coupon code is not valid.', 'vulocart' );
 
         if ( null !== $problem ) {
             set_transient( $limit, $failures + 1, 15 * MINUTE_IN_SECONDS );

@@ -224,12 +224,12 @@ class Reports extends \WP_REST_Controller {
             $wpdb->prepare(
                 "SELECT DATE( CONVERT_TZ( o.created_at, '+00:00', %s ) ) AS day,
                     COUNT(*) AS orders,
-                    SUM( o.subtotal ) AS gross,
-                    SUM( GREATEST( o.subtotal + o.shipping_cost + o.tax_amount - o.total, 0 ) ) AS discounts,
-                    SUM( o.shipping_cost ) AS shipping,
-                    SUM( o.tax_amount ) AS tax,
-                    SUM( o.total ) AS total,
-                    SUM( LEAST( COALESCE( o.refunded_amount, CASE WHEN o.payment_status = 'refunded' THEN o.total ELSE 0 END ), o.total ) ) AS refunds,
+                    SUM( o.subtotal / o.exchange_rate ) AS gross,
+                    SUM( GREATEST( o.subtotal + o.shipping_cost + o.tax_amount - o.total, 0 ) / o.exchange_rate ) AS discounts,
+                    SUM( o.shipping_cost / o.exchange_rate ) AS shipping,
+                    SUM( o.tax_amount / o.exchange_rate ) AS tax,
+                    SUM( o.total / o.exchange_rate ) AS total,
+                    SUM( LEAST( COALESCE( o.refunded_amount, CASE WHEN o.payment_status = 'refunded' THEN o.total ELSE 0 END ), o.total ) / o.exchange_rate ) AS refunds,
                     COALESCE( SUM( ( SELECT SUM( i.quantity ) FROM `{$items}` i WHERE i.order_id = o.id ) ), 0 ) AS items
                 FROM `{$orders}` o
                 WHERE {$where}
@@ -390,7 +390,7 @@ class Reports extends \WP_REST_Controller {
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
         $rows = (array) $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, SUM( i.quantity * COALESCE( i.unit_price, 0 ) ) AS sales, COUNT( DISTINCT o.id ) AS orders
+                "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, SUM( i.quantity * COALESCE( i.unit_price, 0 ) / o.exchange_rate ) AS sales, COUNT( DISTINCT o.id ) AS orders
                 FROM `{$items}` i
                 INNER JOIN `{$orders}` o ON o.id = i.order_id
                 WHERE {$where}
@@ -435,7 +435,7 @@ class Reports extends \WP_REST_Controller {
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
         $rows = (array) $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT COALESCE( o.payment_method, '' ) AS method, COUNT(*) AS orders, SUM( o.total ) AS total
+                "SELECT COALESCE( o.payment_method, '' ) AS method, COUNT(*) AS orders, SUM( o.total / o.exchange_rate ) AS total
                 FROM `{$orders}` o
                 WHERE {$where}
                 GROUP BY method

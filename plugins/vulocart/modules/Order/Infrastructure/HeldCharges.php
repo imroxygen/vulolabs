@@ -37,7 +37,7 @@ class HeldCharges {
         // phpcs:disable WordPress.DB.DirectDatabaseQuery -- a report over the orders table.
         $orders = (array) $wpdb->get_results(
             $wpdb->prepare(
-                'SELECT created_at, status, payment_status, payment_method, currency, subtotal, shipping_cost, tax_amount, total, refunded_amount, meta
+                'SELECT created_at, status, payment_status, payment_method, currency, subtotal, shipping_cost, tax_amount, total, refunded_amount, exchange_rate, meta
                 FROM %i WHERE created_at >= %s AND created_at < %s AND meta LIKE %s',
                 $wpdb->prefix . 'vulocart_orders',
                 $from,
@@ -56,6 +56,7 @@ class HeldCharges {
             $held        = min( $total, max( 0.0, $charged - (float) ( $order->meta['charges_kept'] ?? 0 ) ) );
             $refunded    = 'refunded' === $order->payment_status ? $total : 0.0;
             $refunded    = null === $order->refunded_amount ? $refunded : (float) $order->refunded_amount;
+            $rate        = (float) $order->exchange_rate > 0 ? (float) $order->exchange_rate : 1.0;
             $parts       = (float) $order->subtotal + (float) $order->shipping_cost + (float) $order->tax_amount;
 
             $rows[] = array(
@@ -63,9 +64,9 @@ class HeldCharges {
                 'status'         => (string) $order->status,
                 'payment_status' => (string) $order->payment_status,
                 'method'         => (string) $order->payment_method,
-                'held'           => $held,
-                'refunded'       => min( $held, $refunded ),
-                'discount'       => max( 0.0, $parts + $charged - $total ) - max( 0.0, $parts - $total ),
+                'held'           => $held / $rate,
+                'refunded'       => min( $held, $refunded ) / $rate,
+                'discount'       => ( max( 0.0, $parts + $charged - $total ) - max( 0.0, $parts - $total ) ) / $rate,
             );
         }
 

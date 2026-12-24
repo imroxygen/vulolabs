@@ -45,7 +45,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
 | **Bookings** | - | Opening hours, a date and time picker, seats per slot, staff and rooms, customer cancellation |
 | **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |
-| **Memberships** | - | Members-only pages, posts and products, a member discount, fixed-term, recurring and lifetime plans, a list of members |
+| **Memberships** | - | Members-only pages, files and products, member discounts and free shipping, content that opens later, fixed-term, recurring and lifetime plans, switching plans, sharing a membership, importing members |
 | **Bundles** | - | Fixed sets and mix & match boxes, stock taken from the products inside, options, downloads inside a bundle |
 | **Pre-orders** | - | Pre-order products with a release date and limit, released on the date or by hand, emails to customers; production time for products made to order |
 | **Rentals** | - | Rent out equipment or a room by the day or hour: a calendar on the product page, prices for longer rentals and seasons, a refundable deposit, late fees, a store calendar of what is out, due back and late, reminders to customers |

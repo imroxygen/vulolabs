@@ -90,6 +90,28 @@ class PaypalGateway implements PaymentGatewayInterface {
     }
 
     /**
+     * Whether PayPal takes a currency. Three it takes only from accounts in their own country, so they are left out.
+     *
+     * @param string $currency ISO 4217 code, upper case.
+     * @return bool
+     */
+    public function supports_currency( string $currency ): bool {
+        $currencies = array( 'AUD', 'CAD', 'CHF', 'CZK', 'DKK', 'EUR', 'GBP', 'HKD', 'HUF', 'ILS', 'JPY', 'MXN', 'NOK', 'NZD', 'PHP', 'PLN', 'SEK', 'SGD', 'THB', 'TWD', 'USD' );
+
+        // A store in Brazil, China or Malaysia may well have such an account.
+        if ( \VuloCart\Currency::code() === $currency ) {
+            $currencies = array_merge( $currencies, array( 'BRL', 'CNY', 'MYR' ) );
+        }
+
+        /**
+         * `vulocart_paypal_currencies` - the currencies PayPal is offered for.
+         *
+         * @param string[] $currencies ISO 4217 codes.
+         */
+        return in_array( $currency, (array) apply_filters( 'vulocart_paypal_currencies', $currencies ), true );
+    }
+
+    /**
      * PayPal's API host: sandbox or live.
      *
      * @return string

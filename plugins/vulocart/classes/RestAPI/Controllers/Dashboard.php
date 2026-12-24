@@ -139,10 +139,11 @@ class Dashboard extends \WP_REST_Controller {
 
         // What the store kept of an order. Any refund, even of part of it, makes the order "refunded"; one with no
         // amount recorded was refunded in full. Reports counts refunds the same way.
+        // In the store's currency, at the rate each order was placed at.
         $kept = "CASE payment_status
             WHEN 'paid' THEN total - LEAST( COALESCE( refunded_amount, 0 ), total )
             WHEN 'refunded' THEN total - LEAST( COALESCE( refunded_amount, total ), total )
-            ELSE 0 END";
+            ELSE 0 END / exchange_rate";
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are fixed prefixes and $kept is a fixed string; values are prepared.
         if ( $has_orders ) {
@@ -169,7 +170,7 @@ class Dashboard extends \WP_REST_Controller {
                         "SELECT
                             COUNT(*) AS orders,
                             SUM( payment_status = 'paid' ) AS paid_orders,
-                            COALESCE( SUM( CASE WHEN status <> 'cancelled' THEN total ELSE 0 END ), 0 ) AS order_value,
+                            COALESCE( SUM( CASE WHEN status <> 'cancelled' THEN total / exchange_rate ELSE 0 END ), 0 ) AS order_value,
                             COALESCE( SUM( {$kept} ), 0 ) AS revenue
                         FROM `{$orders_table}`
                         WHERE status <> 'draft' AND created_at >= %s AND created_at < %s",
@@ -307,7 +308,7 @@ class Dashboard extends \WP_REST_Controller {
 
             $attention['to_fulfill'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$orders_table}` WHERE {$to_ship_where}" );
             $attention['unpaid']     = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$orders_table}` WHERE {$unpaid_where}" );
-            $unpaid_value            = (float) $wpdb->get_var( "SELECT COALESCE( SUM( total ), 0 ) FROM `{$orders_table}` WHERE {$unpaid_where}" );
+            $unpaid_value            = (float) $wpdb->get_var( "SELECT COALESCE( SUM( total / exchange_rate ), 0 ) FROM `{$orders_table}` WHERE {$unpaid_where}" );
             $last_order_at           = $wpdb->get_var( "SELECT MAX( created_at ) FROM `{$orders_table}` WHERE status <> 'draft'" );
 
             // The work itself, oldest first: what has waited longest is what to do next.
@@ -366,7 +367,7 @@ class Dashboard extends \WP_REST_Controller {
                     },
                     (array) $wpdb->get_results(
                         $wpdb->prepare(
-                            "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, COALESCE( SUM( i.quantity * i.unit_price ), 0 ) AS revenue
+                            "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, COALESCE( SUM( i.quantity * i.unit_price / o.exchange_rate ), 0 ) AS revenue
                             FROM `{$items_table}` i
                             INNER JOIN `{$orders_table}` o ON o.id = i.order_id
                             WHERE o.status NOT IN ( 'draft', 'cancelled' ) AND o.created_at >= %s

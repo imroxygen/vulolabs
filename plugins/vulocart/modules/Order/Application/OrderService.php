@@ -434,6 +434,8 @@ class OrderService {
             $order->meta['charges'] = $charges;
         }
 
+        $order->exchange_rate = self::exchange_rate( $cart->currency );
+
         // The rates can change later; reports and invoices need those of the day.
         if ( isset( $tax['country'] ) ) {
             $order->meta['tax'] = $this->tax_details( $tax, $cart->items );
@@ -691,6 +693,18 @@ class OrderService {
     }
 
     /**
+     * The rate an order placed now keeps, see Order::$exchange_rate.
+     *
+     * @param string|null $currency The order's currency.
+     * @return float
+     */
+    private static function exchange_rate( $currency ): float {
+        $rate = \VuloCart\Currency::rate( $currency );
+
+        return $rate > 0 ? $rate : 1.0;
+    }
+
+    /**
      * What an order keeps about its tax (`meta.tax`): the country, and the net and tax of every line and of shipping.
      *
      * @param array<string, mixed> $tax   What TaxService::calculate_cart() answered.
@@ -723,7 +737,7 @@ class OrderService {
      * @param string|null                              $customer_email Buyer's email, if given.
      * @param string|null                              $customer_name  Buyer's display name, if given.
      * @param string|null                              $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
-     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered; `charges`, amounts besides products, shipping and tax, see OrderCharges.
+     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered; `currency`, what the amounts are in (the first product's by default); `charges`, amounts besides products, shipping and tax, see OrderCharges.
      * @return Order
      * @throws \InvalidArgumentException If $items is empty or references no valid product.
      */
@@ -734,10 +748,15 @@ class OrderService {
 
         $snapshots = array();
         $subtotal  = 0.0;
-        $currency  = null;
+        $currency  = isset( $details['currency'] ) && '' !== $details['currency'] ? \VuloCart\Currency::code( (string) $details['currency'] ) : null;
 
         foreach ( $items as $item ) {
             $product = $this->product_service->get_product( absint( $item['product_id'] ) );
+
+            if ( $product ) {
+                // Never the currency of a shopper whose request happens to create this order.
+                $product = null === $currency ? ( $product->original ? $product->original : $product ) : \VuloCart\Currency::localize( $product, $currency );
+            }
 
             if ( ! $product ) {
                 continue;
@@ -793,6 +812,8 @@ class OrderService {
             $tax_amount,
             $payment_method
         );
+
+        $order->exchange_rate = self::exchange_rate( $currency );
 
         if ( isset( $details['tax'] ) && is_array( $details['tax'] ) ) {
             $order->meta['tax'] = $this->tax_details( $details['tax'], array_map( static fn( $snapshot ) => (object) $snapshot, $snapshots ) );
