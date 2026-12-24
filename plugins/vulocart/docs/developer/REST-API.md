@@ -104,7 +104,7 @@ The sales report behind VuloCart → Reports (`RestAPI\Controllers\Reports`).
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `series`, `products` (top 50), `payment_methods` and `coupons` |
+| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `today`, `series` (each with `previous_net`, the same days in the period before), `products` (top 50, with `previous_quantity`, `previous_sales` and `stock`, null when stock is not counted), `slipping` (the 5 products that lost the most sales, same shape), `customers` (`buyers`, `returning`, `returning_share` as a percentage of product sales), `payment_methods`, `coupons` (with `sales`, the product sales of their orders) and `last_sale` (a date, only when these dates have no sales) |
 
 A sale is an order with `payment_status` paid or refunded that is not a draft or cancelled, counted on the day it was placed. Refunds count against their order.
 

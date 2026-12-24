@@ -69,7 +69,7 @@ Until a product has a price and is **Published**, shoppers cannot buy it.
 | Menu | What is in it |
 |---|---|
 | **VuloCart → Dashboard** | Today's takings, your to-do list, latest orders and sales figures |
-| **VuloCart → Reports** | Sales for any dates by day, week or month, top products, payment methods and coupons, with CSV export |
+| **VuloCart → Reports** | How your sales changed for any dates, why, and what to act on, with products, returning customers, coupons, payment methods and CSV export |
 | **VuloCart → Reviews** | Product reviews waiting for you (appears while the Product Reviews module is on) |
 | **VuloCart → Inventory / Shipment / AI / Workflows / Webhooks / Emails** | Screens that need VuloCart Pro; without it they show a preview with sample data |
 | **VuloCart → Settings** | General, Checkout, Payments, Shipping & Tax, Integrations, Advanced and Modules (and Licensing with VuloCart Pro) |

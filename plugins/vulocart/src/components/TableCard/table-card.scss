@@ -212,6 +212,15 @@ $lavender: #f0ebfe;
 
 	.admin-table-body .admin-column {
 		color: $ink;
+		overflow-wrap: anywhere;
+	}
+
+	// A tablet's columns are narrow: less room between them, so a status or a price still fits.
+	@media (max-width: 1100px) {
+		.admin-table-header .header-col:not(:first-child, :last-child),
+		.admin-table-body .admin-column:not(:first-child, :last-child) {
+			padding-inline: 0.375rem;
+		}
 	}
 
 	input[type="checkbox"]:checked {

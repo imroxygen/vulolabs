@@ -110,15 +110,10 @@ body .admin-table-wrapper .table-wrapper .admin-table {
 	margin: 0;
 }
 
-// Row actions in every zyra table (Products, Orders, Customers, every Pro list...). The one place this look is defined.
-// - Plain actions (no `type`) are icons: zyra shows the first two as 32px icon buttons with the label as a tooltip and
-//   the rest in a "more" menu. Pages list navigation/CRUD this way, with Delete last (red in the menu).
-// - `type: 'button'` actions are workflow verbs (Approve, Adjust stock, Pause...) that need words: compact outlined
-//   buttons, without their icon.
-// Not scoped to `.admin-main-wrapper`: engine tabs (Inventory, Shipment...) mount their tables outside it.
 // Each row lays out its own columns, so the actions need the same least width in every row and the heading: enough for
 // the longest set in the table. Without it, a tablet's narrow columns let them cover the cell before.
-body .admin-table-wrapper .table-wrapper .admin-table {
+// (`:not(#_)` only adds weight: see buttons.scss.)
+body:not(#_) .admin-table-wrapper .table-wrapper .admin-table {
 	&:has(.inline-actions > :nth-child(3)) :is(td, th).action {
 		min-width: 8.25rem;
 	}
@@ -132,6 +127,12 @@ body .admin-table-wrapper .table-wrapper .admin-table {
 	}
 }
 
+// Row actions in every zyra table (Products, Orders, Customers, every Pro list...). The one place this look is defined.
+// - Plain actions (no `type`) are 32px icon buttons with the label as a tooltip; a long set goes in a "more" menu
+//   (components/TableCard/RowActions decides which, and in what order).
+// - `type: 'button'` actions are workflow verbs (Approve, Adjust stock, Pause...) that need words: compact outlined
+//   buttons, without their icon.
+// Not scoped to `.admin-main-wrapper`: engine tabs (Inventory, Shipment...) mount their tables outside it.
 body .admin-table-wrapper .table-wrapper .admin-table .admin-column.action .table-action,
 body .admin-table-wrapper.admin-table-wrapper .table-action {
 	flex-wrap: wrap;

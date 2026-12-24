@@ -8,6 +8,7 @@ import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComp
 import { ButtonInput } from '@zyra/inputs';
 import { downloadCsv } from '../../components/ResourceList/ListKit';
 import type { ReactNode } from 'react';
+import { DatesMenu, rangeText, type Range } from './DatesMenu';
 import { actionsFor, daysLeft, effectsOf, quietText, verdictOf } from './insights';
 import { SalesChart } from './SalesChart';
 import { addDays, change, daysIn, money, parse, percent, periodLabel, share, shortDate, ymd, type Interval, type Point, type ProductRow, type Report, type Totals } from './report';
@@ -21,40 +22,8 @@ export interface ReportView {
 	render: () => ReactNode;
 }
 
-type Preset = '7' | '30' | '90' | 'month' | 'last-month' | 'year' | 'custom';
-
-const PRESETS: { value: Preset; label: string }[] = [
-	{ value: '7', label: __( 'Last 7 days', 'vulocart' ) },
-	{ value: '30', label: __( 'Last 30 days', 'vulocart' ) },
-	{ value: '90', label: __( 'Last 90 days', 'vulocart' ) },
-	{ value: 'month', label: __( 'This month', 'vulocart' ) },
-	{ value: 'last-month', label: __( 'Last month', 'vulocart' ) },
-	{ value: 'year', label: __( 'This year', 'vulocart' ) },
-	{ value: 'custom', label: __( 'Custom', 'vulocart' ) },
-];
-
 /** How many products show before "Show all". */
 const PRODUCTS_SHOWN = 6;
-
-/** The dates a preset covers, counted back from the store's today. */
-function rangeOf( preset: Preset, today: string ): { from: string; to: string } | null {
-	const end = parse( today );
-
-	switch ( preset ) {
-		case '7':
-		case '30':
-		case '90':
-			return { from: ymd( addDays( end, 1 - Number( preset ) ) ), to: today };
-		case 'month':
-			return { from: ymd( new Date( end.getFullYear(), end.getMonth(), 1 ) ), to: today };
-		case 'last-month':
-			return { from: ymd( new Date( end.getFullYear(), end.getMonth() - 1, 1 ) ), to: ymd( new Date( end.getFullYear(), end.getMonth(), 0 ) ) };
-		case 'year':
-			return { from: ymd( new Date( end.getFullYear(), 0, 1 ) ), to: today };
-		default:
-			return null;
-	}
-}
 
 /** A payment method id as a name; orders placed without one (manual orders) say so. */
 const methodName = ( method: string ) => {
@@ -120,8 +89,11 @@ function Overview( { report, onInterval }: { report: Report; onInterval: ( inter
 	return (
 		<CardComponent className="vcr-flush">
 			<div className="vcr-verdict">
-				<h2 className={ verdict.tone ? `is-${ verdict.tone }` : undefined }>{ verdict.title }</h2>
-				<p>{ verdict.reason }</p>
+				<div>
+					<h2 className={ verdict.tone ? `is-${ verdict.tone }` : undefined }>{ verdict.title }</h2>
+					<p>{ verdict.reason }</p>
+				</div>
+				{ compared && <span className="vcr-against">{ sprintf( /* translators: %s: dates, such as "Oct 26 – Nov 24". */ __( 'Compared with %s', 'vulocart' ), rangeText( report.previous ) ) }</span> }
 			</div>
 			<div className="vcr-kpis">
 				<Figure label={ __( 'Net sales', 'vulocart' ) } value={ money( totals.net, currency, 'whole' ) } currency={ currency } before={ was( money( before.net, currency, 'whole' ) ) } effect={ effects ? totals.net - before.net : undefined } whole />
@@ -222,7 +194,7 @@ function Products( { report }: { report: Report } ) {
 					<thead>
 						<tr>
 							<th>{ __( 'Product', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Sold', 'vulocart' ) }</th>
+							<th className="is-num is-extra">{ __( 'Sold', 'vulocart' ) }</th>
 							<th className="is-num">{ __( 'Sales', 'vulocart' ) }</th>
 							{ compared && <th className="is-num">{ __( 'Change', 'vulocart' ) }</th> }
 							{ showStock && <th className="is-num">{ __( 'In stock', 'vulocart' ) }</th> }
@@ -232,7 +204,7 @@ function Products( { report }: { report: Report } ) {
 						{ products.slice( 0, all ? undefined : PRODUCTS_SHOWN ).map( ( product ) => (
 							<tr key={ product.product_id }>
 								<td className="is-name"><a href={ `admin.php?page=products&action=edit&id=${ product.product_id }` }>{ product.title }</a></td>
-								<td className="is-num">{ product.quantity }</td>
+								<td className="is-num is-extra">{ product.quantity }</td>
 								<td className="is-num">{ money( product.sales, currency ) }</td>
 								{ compared && <td className="is-num"><Change now={ product.sales } before={ product.previous_sales } /></td> }
 								{ showStock && <td className="is-num">{ stockCell( product ) }</td> }
@@ -304,7 +276,7 @@ function Coupons( { report }: { report: Report } ) {
 					<thead>
 						<tr>
 							<th>{ __( 'Code', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
+							<th className="is-num is-extra">{ __( 'Orders', 'vulocart' ) }</th>
 							<th className="is-num">{ __( 'Sold with it', 'vulocart' ) }</th>
 							<th className="is-num">{ __( 'Discount', 'vulocart' ) }</th>
 						</tr>
@@ -313,7 +285,7 @@ function Coupons( { report }: { report: Report } ) {
 						{ coupons.map( ( row ) => (
 							<tr key={ row.code }>
 								<td className="is-name">{ row.code }</td>
-								<td className="is-num">{ row.orders }</td>
+								<td className="is-num is-extra">{ row.orders }</td>
 								<td className="is-num">{ money( row.sales, currency ) }</td>
 								<td className="is-num">{ money( row.discount, currency ) } <span className="vcr-muted">{ `${ share( row.discount, row.sales ) }%` }</span></td>
 							</tr>
@@ -336,7 +308,7 @@ function Payments( { report }: { report: Report } ) {
 					<thead>
 						<tr>
 							<th>{ __( 'Method', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
+							<th className="is-num is-extra">{ __( 'Orders', 'vulocart' ) }</th>
 							<th className="is-num">{ __( 'Sales', 'vulocart' ) }</th>
 							<th className="is-num">{ __( 'Share', 'vulocart' ) }</th>
 						</tr>
@@ -345,7 +317,7 @@ function Payments( { report }: { report: Report } ) {
 						{ methods.map( ( row ) => (
 							<tr key={ row.method }>
 								<td className="is-name">{ methodName( row.method ) }</td>
-								<td className="is-num">{ row.orders }</td>
+								<td className="is-num is-extra">{ row.orders }</td>
 								<td className="is-num">{ money( row.total, currency ) }</td>
 								<td className="is-num">{ `${ share( row.total, totals.total ) }%` }</td>
 							</tr>
@@ -487,8 +459,7 @@ export function ReportsPage() {
  * full table is folded away and downloads as CSV. Backed by `GET /reports/sales` (RestAPI\Controllers\Reports).
  */
 function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
-	const [ preset, setPreset ] = useState< Preset >( '30' );
-	const [ range, setRange ] = useState< { from: string; to: string } | null >( null );
+	const [ range, setRange ] = useState< Range | null >( null );
 	const [ interval, setIntervalChoice ] = useState< Interval | '' >( '' );
 	const [ report, setReport ] = useState< Report | null >( null );
 	const [ loading, setLoading ] = useState( true );
@@ -515,16 +486,10 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 		};
 	}, [ range, interval ] );
 
-	const today = report?.today;
-
 	/** New dates choose their own day, week or month again. */
-	const show = ( value: Preset, dates: { from: string; to: string } | null ) => {
-		setPreset( value );
-
-		if ( dates ) {
-			setIntervalChoice( '' );
-			setRange( dates );
-		}
+	const show = ( dates: Range ) => {
+		setIntervalChoice( '' );
+		setRange( dates );
 	};
 
 	const exportCsv = () => {
@@ -563,49 +528,19 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 					headerIcon="analytics"
 					headerTitle={ __( 'Reports', 'vulocart' ) }
 					headerDescription={ __( 'What changed in your sales, why, and what to do about it.', 'vulocart' ) }
-					headerCustomContent={ sold ? <ButtonInput buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportCsv } ] } /> : undefined }
+					headerCustomContent={ report ? (
+						<div className="vcr-head-actions">
+							<DatesMenu value={ range ?? report } today={ report.today } onChange={ show } />
+							{ sold && <ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportCsv } ] } /> }
+						</div>
+					) : undefined }
 				/>
 
 				<div className={ `vcr${ loading ? ' is-loading' : '' }` } aria-busy={ loading }>
 					{ viewSwitch }
-					<div className="vcr-controls is-inline">
-						<label>
-							<span className="screen-reader-text">{ __( 'Dates', 'vulocart' ) }</span>
-							<select value={ preset } onChange={ ( event ) => show( event.target.value as Preset, today ? rangeOf( event.target.value as Preset, today ) : null ) } disabled={ ! today }>
-								{ PRESETS.map( ( option ) => (
-									<option key={ option.value } value={ option.value }>{ option.label }</option>
-								) ) }
-							</select>
-						</label>
-						{ 'custom' === preset && report && (
-							<>
-								<label>
-									<span>{ __( 'From', 'vulocart' ) }</span>
-									<input type="date" value={ range?.from ?? report.from } max={ today } onChange={ ( event ) => event.target.value && show( 'custom', { from: event.target.value, to: range?.to ?? report.to } ) } />
-								</label>
-								<label>
-									<span>{ __( 'To', 'vulocart' ) }</span>
-									<input type="date" value={ range?.to ?? report.to } max={ today } onChange={ ( event ) => event.target.value && show( 'custom', { from: range?.from ?? report.from, to: event.target.value } ) } />
-								</label>
-							</>
-						) }
-						{ report && (
-							<span className="vcr-compare">
-								{ sprintf(
-									/* translators: 1: first day, 2: last day, 3: first day of the period before, 4: its last day. */
-									__( '%1$s – %2$s, compared with %3$s – %4$s', 'vulocart' ),
-									shortDate( report.from ),
-									shortDate( report.to ),
-									shortDate( report.previous.from ),
-									shortDate( report.previous.to )
-								) }
-							</span>
-						) }
-					</div>
-
 					{ error && <div className="vcr-card vcr-error" role="alert">{ error }</div> }
 
-					{ report && ! sold && <NoSales report={ report } onRange={ ( from, to ) => show( 'custom', { from, to } ) } /> }
+					{ report && ! sold && <NoSales report={ report } onRange={ ( from, to ) => show( { from, to } ) } /> }
 
 					{ report && sold && (
 						<>

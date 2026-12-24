@@ -28,7 +28,7 @@ VuloCart is a commerce engine built around its own REST API (`vulocart/v1`): pro
 * **Shipping zones**: rates by country and region, by weight, with free shipping above an order total, and a flat rate everywhere else.
 * **Taxes**: rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices and ready-made sets.
 * **Orders and customers**: payment and fulfillment status, refunds, manual orders, customer records and notes.
-* **Reports**: sales for any dates by day, week or month, compared with the period before, with top products, payment methods, coupons and CSV export.
+* **Reports**: how your sales changed for any dates, why, and what to act on, such as products about to sell out, with returning customers, coupons, payment methods and CSV export.
 * **Product reviews** with moderation, and a REST API for everything.
 * **Privacy**: customer data is included in WordPress's personal data export and erase tools, with suggested privacy policy text.
 

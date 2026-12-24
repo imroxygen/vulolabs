@@ -107,8 +107,122 @@
 	}
 }
 
+// The dates and the download, at the right of the page header.
+.vcr-head-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+
+	@media (max-width: 600px) {
+		width: 100%;
+		justify-content: flex-start;
+	}
+}
+
+.vcr-dates {
+	position: relative;
+
+	.vcr-dates-range {
+		font-weight: 400;
+		color: #75747f;
+	}
+}
+
+.vcr-dates-panel {
+	position: absolute;
+	top: calc(100% + 0.375rem);
+	right: 0;
+	z-index: 40;
+	width: 20rem;
+	max-width: calc(100vw - 2.5rem);
+	border: 1px solid #ebebef;
+	border-radius: 0.75rem;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(22, 21, 29, 0.14);
+	font-size: 0.875rem;
+	color: #16151d;
+
+	ul {
+		margin: 0;
+		padding: 0.375rem;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	li button {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		width: 100%;
+		padding: 0.5rem 0.625rem;
+		border: 0;
+		border-radius: 0.5rem;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover {
+			background: #f6f5f9;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #5007aa;
+			outline-offset: -2px;
+		}
+
+		&[aria-pressed="true"] {
+			background: #f3eefb;
+			font-weight: 600;
+			color: #5007aa;
+		}
+	}
+
+	form {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+		padding: 0.875rem 1rem 1rem;
+		border-top: 1px solid #f0f0f3;
+	}
+
+	label span {
+		display: block;
+		margin-bottom: 0.25rem;
+		font-size: 0.8125rem;
+		color: #75747f;
+	}
+
+	input[type="date"] {
+		width: 100%;
+		min-height: 2.25rem;
+		margin: 0;
+		border-color: #ebebef;
+		border-radius: 0.5rem;
+	}
+
+	form .admin-btn {
+		grid-column: 1 / -1;
+	}
+
+	@media (max-width: 782px) {
+		right: auto;
+		left: 0;
+	}
+}
+
 // The report in one line.
 .vcr-verdict {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
 	padding: 1.25rem 1.25rem 1rem;
 
 	h2 {
@@ -140,6 +254,7 @@
 	}
 
 	&.is-empty {
+		display: block;
 		padding: 2rem 1.25rem;
 
 		p {
@@ -166,21 +281,6 @@
 		}
 	}
 
-	// The dates and, right beside them, what they are compared with.
-	&.is-inline {
-		align-items: center;
-
-		label {
-			flex-direction: row;
-			align-items: center;
-			gap: 0.5rem;
-		}
-
-		.vcr-compare {
-			margin-left: 0;
-		}
-	}
-
 	select,
 	input[type="date"] {
 		min-height: 2.25rem;
@@ -191,6 +291,11 @@
 
 .vcr-compare {
 	margin-left: auto;
+	font-size: 0.8125rem;
+	color: var(--vcr-muted);
+}
+
+.vcr-against {
 	font-size: 0.8125rem;
 	color: var(--vcr-muted);
 }
@@ -386,6 +491,20 @@
 
 	&.is-hover {
 		background: #f6f5f9;
+	}
+
+	@media (max-width: 600px) {
+		padding: 0;
+
+		span {
+			width: 45%;
+			border-radius: 2px 2px 0 0;
+		}
+
+		i {
+			width: calc(100% - 1px);
+			border-radius: 2px 2px 0 0;
+		}
 	}
 }
 
@@ -606,6 +725,31 @@
 	// The name of a row is ink, as in every list, and purple under the pointer.
 	.is-name a:not(:hover, :focus-visible) {
 		color: var(--vcr-ink);
+	}
+
+	// On a phone the counts go, so that the change and the stock stay in view.
+	@media (max-width: 600px) {
+		.is-extra {
+			display: none;
+		}
+
+		th,
+		td {
+			padding-inline: 0.375rem;
+
+			&:first-child {
+				padding-left: 1.25rem;
+			}
+
+			&:last-child {
+				padding-right: 1.25rem;
+			}
+		}
+
+		td.is-name {
+			min-width: 5rem;
+			overflow-wrap: anywhere;
+		}
 	}
 }
 
