@@ -41,13 +41,14 @@ The order page shows:
 
 | Card | What it shows or lets you do |
 |---|---|
-| **Items** | The products, cost, quantity and totals: subtotal, discount, shipping, tax, paid, refunded and balance due |
+| **Items** | The products, cost, quantity and totals: subtotal, discount, shipping, tax, paid, refunded and balance due. An order in another currency also shows its total in yours, at the rate of that day |
 | **Fulfillment / Payment** (top bar) | Change the status with the pencil, then press **Update** |
 | **Refund** | Enter a **Refund amount** and press **Issue refund**, then **Confirm refund** |
 | **Shipping** | Method and cost, and the **Ship to** address |
-| **Customer** | Name, email, phone, whether they are registered or a guest, lifetime spend and customer since |
+| **Customer** | Name, email, phone, whether they are registered or a guest, since when, **Total spent** and **Avg. order** |
 | **Billing** | The billing address ("Same as shipping" when identical) |
 | **Payment** | Method, amount, transaction id and the transaction history |
+| **Downloads** | For digital products: how often each file was downloaded. **Reset** starts the count again; **Email links to customer** sends the links once more |
 | **Timeline** | Everything that has happened to the order |
 | **Tags** | Your own labels such as "wholesale" or "gift" |
 | **Documents** | Invoice, packing slip and credit note as PDF (VuloCart Pro) |
@@ -55,9 +56,10 @@ The order page shows:
 Things to know:
 
 - If an order is Completed or Shipped but unpaid, a notice reminds you ("This order is shipped but payment is still pending") with a **Go to payment** link.
-- **Waiting for payment**: press **Ask your customer to pay** (or **Ask again**) to email the customer the amount due and how to pay. With an online payment method and a page that has the customer account block, the email has a **Pay online** link; the order is marked paid as soon as the payment goes through. Signed-in customers can also pay an unpaid order from their account. The page shows when you last asked.
-- A manually settled order shows "Marked as paid manually - no gateway events were recorded".
-- An address you left out can be added with **Add address**; **Copy billing address** / **Copy shipping address** saves typing.
+- **Waiting for payment**: press **Ask to pay** (or **Ask again**) to email the customer the amount due and how to pay. With an online payment method and a page that has the customer account block, the email has a **Pay online** link; the order is marked paid as soon as the payment goes through. Signed-in customers can also pay an unpaid order from their account. The page shows when you last asked.
+- **Mark as paid**, **Mark as shipped** and **Mark as delivered** appear when they are the next step, so you do not have to change the status by hand.
+- An order you marked as paid shows "Marked as paid by hand - no gateway events were recorded."
+- An address you left out can be added with **Add shipping address** or **Add billing address**; **Copy billing address** / **Copy shipping address** saves typing.
 - The page tells you when you have **Unsaved changes**. Press **Update** to save.
 - A refund through an online gateway goes back through that gateway first and is then recorded. You can refund part of the total; enter a smaller amount.
 

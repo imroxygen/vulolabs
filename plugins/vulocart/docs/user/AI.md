@@ -24,7 +24,7 @@ If you see "VuloCloud isn't configured for this build yet", the site has no Vulo
 
 ## The AI screen
 
-**VuloCart → AI** (also called AI Copilot) is the home of the AI tools: **Chat with VuloCart AI**, **Create a product with AI**, **Checkout protection** and **Smart search**. The header shows **Online** when AI is connected and **Offline - connect AI** when it is not. Without the matching Pro modules the screen explains which module is missing.
+**VuloCart → AI** (also called AI Copilot) is the home of the AI tools: **Chat with VuloCart AI**, **Create a product with AI**, **Checkout protection** and **Smart search**. The header shows **AI connected**, or **Connect AI** when it is not. Without VuloCart Pro the screen is a preview with sample data.
 
 ## What the free plugin records
 

@@ -134,9 +134,10 @@ class CouponRepository {
      *
      * @param array<string, mixed> $row      Coupon row.
      * @param float|null           $subtotal Cart subtotal; null skips the minimum-order check.
+     * @param string|null          $currency What the subtotal and the coupon's amounts are in; null means the store currency.
      * @return string|null A message for the shopper.
      */
-    public function problem( array $row, ?float $subtotal = null ): ?string {
+    public function problem( array $row, ?float $subtotal = null, $currency = null ): ?string {
         if ( empty( $row['is_active'] ) ) {
             return __( 'This coupon code is not valid.', 'vulocart' );
         }
@@ -153,7 +154,7 @@ class CouponRepository {
             return sprintf(
                 /* translators: %s: the minimum order amount. */
                 __( 'This coupon needs an order of at least %s.', 'vulocart' ),
-                number_format_i18n( (float) $row['min_subtotal'], 2 )
+                html_entity_decode( \VuloCart\Storefront\ProductView::money( (float) $row['min_subtotal'], $currency ), ENT_QUOTES )
             );
         }
 

@@ -76,7 +76,7 @@ class OrderCharges {
      * @param string|null $currency Currency they are rounded in.
      * @return array<int, array{id: string, label: string, amount: float}>
      */
-    private static function clean( $charges, $currency ): array {
+    public static function clean( $charges, $currency ): array {
         $clean = array();
 
         foreach ( is_array( $charges ) ? $charges : array() as $charge ) {

@@ -45,6 +45,7 @@ export const MODULE_CARD_OF: Record< string, string > = {
 	'abandoned-checkout': 'coupons',
 	'checkout-links': 'coupons',
 	upsells: 'coupons',
+	'order-bumps': 'coupons',
 	'stock-alerts': 'inventory',
 	'product-templates': 'bulk-editor',
 	'csv-import': 'bulk-editor',
@@ -122,6 +123,25 @@ const MODULES_CATALOG: {
 			proFeatures: [
 				__( 'Automatic rates with Stripe Tax', 'vulocart' ),
 				__( 'EU VAT reverse charge and GSTIN capture for business buyers', 'vulocart' ),
+			],
+		},
+		{
+			id: 'multi-currency',
+			settingsLink: '?page=vulocart#&tab=settings&subtab=general',
+			icon: 'price',
+			name: __( 'Multi-currency', 'vulocart' ),
+			desc: __(
+				'Shoppers see prices and pay in their own currency. You keep one price per product, and your reports stay in your own currency.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'store-setup',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Daily exchange rates, or your own', 'vulocart' ),
+				__( 'Prices rounded per currency, such as ending in .99', 'vulocart' ),
+				__( 'A currency menu in the corner, as a block or as a shortcode', 'vulocart' ),
+				__( 'Start with the currency of the visitor’s country', 'vulocart' ),
 			],
 		},
 
@@ -223,7 +243,7 @@ const MODULES_CATALOG: {
 			icon: 'coupon',
 			name: __( 'Marketing', 'vulocart' ),
 			desc: __(
-				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
+				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, order bumps at checkout, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
 				'vulocart'
 			),
 			proModule: false,
@@ -242,7 +262,27 @@ const MODULES_CATALOG: {
 				__( 'List of started-but-unfinished checkouts', 'vulocart' ),
 				__( 'Shareable checkout links', 'vulocart' ),
 				__( 'Upsell and "bought together" blocks on the product page', 'vulocart' ),
+				__( 'Order bumps: one-tick offers at checkout', 'vulocart' ),
 				__( 'QR codes for in-person sales', 'vulocart' ),
+			],
+		},
+		{
+			id: 'affiliates',
+			settingsLink: '?page=marketing&view=affiliates',
+			icon: 'cohort',
+			name: __( 'Affiliates', 'vulocart' ),
+			desc: __(
+				'Let bloggers, partners and happy customers earn a commission on the orders they bring in through their own link or coupon.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'A link and a coupon for each affiliate', 'vulocart' ),
+				__( 'Rates for the store, a person or a product', 'vulocart' ),
+				__( 'Refunds taken off by themselves', 'vulocart' ),
+				__( 'Their own page in the customer account', 'vulocart' ),
 			],
 		},
 		{
@@ -524,22 +564,42 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
-			id: 'pdf-invoices',
-			settingsLink: '?page=orders',
-			icon: 'invoice',
-			name: __( 'PDF Invoices & Packing Slips', 'vulocart' ),
+			id: 'eu-vat',
+			settingsLink: '?page=vulocart#&tab=reports',
+			icon: 'tax-compliance',
+			name: __( 'EU VAT Report', 'vulocart' ),
 			desc: __(
-				'Invoice, packing slip and credit note for every order - as a PDF or a print-ready page, from the order screen.',
+				'The figures for your quarterly EU VAT return (One Stop Shop): sales and VAT per country and rate, in euro.',
 				'vulocart'
 			),
 			proModule: true,
 			category: 'reports',
 			freeFeatures: [],
 			proFeatures: [
-				__( 'PDF invoice with your store details', 'vulocart' ),
+				__( 'VAT per country, rate, goods and services', 'vulocart' ),
+				__( 'Refunds of earlier quarters as corrections', 'vulocart' ),
+				__( 'Sales to businesses by VAT number', 'vulocart' ),
+				__( 'CSV with every sale behind the figures', 'vulocart' ),
+			],
+		},
+		{
+			id: 'pdf-invoices',
+			settingsLink: '?page=orders',
+			icon: 'invoice',
+			name: __( 'PDF Invoices & Packing Slips', 'vulocart' ),
+			desc: __(
+				'Invoice, packing slip and credit notes for every order, for you and your customers - as a PDF, a print-ready page or an e-invoice.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'reports',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'PDF invoice with your business details and VAT per rate', 'vulocart' ),
+				__( 'E-invoices: European standard, XRechnung, Peppol', 'vulocart' ),
+				__( 'Customers download theirs, or get it by email', 'vulocart' ),
+				__( 'Credit note for every refund', 'vulocart' ),
 				__( 'Packing slip without prices', 'vulocart' ),
-				__( 'Credit note for refunded orders', 'vulocart' ),
-				__( 'Print-ready page for each document', 'vulocart' ),
 			],
 		},
 
@@ -565,6 +625,42 @@ const MODULES_CATALOG: {
 				__( 'Seven triggers and seven actions', 'vulocart' ),
 				__( 'Conditions, loops and waits', 'vulocart' ),
 				__( 'Run history', 'vulocart' ),
+			],
+		},
+		{
+			id: 'webhooks',
+			settingsLink: '?page=workflows&view=webhooks',
+			icon: 'link',
+			name: __( 'Webhooks', 'vulocart' ),
+			desc: __(
+				'Tell Zapier, your bookkeeping or your own system about orders, customers, products and more, the moment something happens.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'automation-ai',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Twenty events to choose from', 'vulocart' ),
+				__( 'Signed messages, tried again when the other side is down', 'vulocart' ),
+				__( 'A log of every message, with “Send again”', 'vulocart' ),
+			],
+		},
+		{
+			id: 'email-design',
+			settingsLink: '?page=workflows&view=emails',
+			icon: 'mail',
+			name: __( 'Email Design', 'vulocart' ),
+			desc: __(
+				'Give every email to your customers your logo and colours. Without it they are plain text.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'automation-ai',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'One design for all emails: logo, colours, footer', 'vulocart' ),
+				__( 'Your own sender name', 'vulocart' ),
+				__( 'A live preview, and a test email to yourself', 'vulocart' ),
 			],
 		},
 		{

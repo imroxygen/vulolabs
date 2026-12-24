@@ -72,7 +72,12 @@ class Settings extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
-        $settings = $this->get_stored_settings();
+        /**
+         * `vulocart_settings_defaults` - what the settings screen shows for a module's own settings until they are saved.
+         *
+         * @param array<string, mixed> $defaults Value by setting key.
+         */
+        $settings = $this->get_stored_settings() + (array) apply_filters( 'vulocart_settings_defaults', array() );
 
         // Customer and Payment are always part of checkout; a stored list (disabled boxes are never posted back) may
         // lack them, which would draw those two boxes unticked.

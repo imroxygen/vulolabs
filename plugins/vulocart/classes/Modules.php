@@ -317,7 +317,7 @@ class Modules {
                 'taxes'       => array( 'stripe-tax', 'tax-ids' ),
                 'bulk-editor' => array( 'csv-import', 'product-templates' ),
                 'mcp'         => array( 'mcp-server' ),
-                'coupons'     => array( 'gift-cards', 'pricing-rules', 'abandoned-checkout', 'checkout-links', 'upsells' ),
+                'coupons'     => array( 'gift-cards', 'pricing-rules', 'abandoned-checkout', 'checkout-links', 'upsells', 'order-bumps' ),
                 'inventory'   => array( 'suppliers', 'stock-alerts' ),
                 'ai'          => array( 'catalog-ai', 'checkout-ai', 'support-ai', 'vector-search' ),
             )

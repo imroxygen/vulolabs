@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * summary. Up to five codes per order, each optionally limited to some products or categories, taken off the products
  * (not shipping or tax).
  *
- * With vulocart-pro, its gift cards, pricing rules, abandoned checkouts, checkout links and upsells switch on with the
+ * With vulocart-pro, its gift cards, pricing rules, abandoned checkouts, checkout links, upsells and order bumps switch on with the
  * same card (the companions map in `Modules`).
  *
  * @class       Module class

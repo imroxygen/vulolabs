@@ -112,7 +112,7 @@ To change a built-in gateway rather than add one, register a gateway with the sa
 
 ## Stripe and PayPal
 
-Both talk to the provider's REST API with `wp_remote_request()`; no SDK is bundled. Amounts are converted to the provider's unit inside the class.
+Both talk to the provider's REST API with `wp_remote_request()`; no SDK is bundled. Amounts are converted to the provider's unit inside the class (see [Currencies](#currencies)).
 
 | | Stripe | PayPal |
 |---|---|---|
@@ -126,6 +126,19 @@ Both talk to the provider's REST API with `wp_remote_request()`; no SDK is bundl
 Both are offered only when `is_configured()` (enabled, and the keys saved). The widgets are registered in `src/blocks/checkout-engine/payments/index.tsx`, so they ship in the checkout block's `view.js` and in `storefront.js`.
 
 On the first admin page load after this version, `Module::adopt_pro_gateway_settings()` copies the keys of a store that used vulocart-pro's old Stripe and PayPal modules (`vulocart_pro_stripe_*`, `vulocart_pro_paypal_*`) into the new ones, only where the new key is empty, once (option `vulocart_gateway_settings_adopted`).
+
+## Currencies
+
+Amounts are kept in the currency's normal unit (12.50 USD, 1500 JPY, 1.250 KWD). `VuloCart\Currency::decimals()` says how many decimals a currency has (0, 2 or 3; filter `vulocart_currency_decimals`), and every total a buyer is charged is rounded with `Currency::round()`. A gateway converts to its own unit itself, because providers have exceptions:
+
+| Gateway | Conversion |
+|---|---|
+| Stripe | Currencies without decimals as whole units, except ISK and UGX (in hundredths). Three-decimal currencies in thousandths, rounded to the nearest 10. The rest in hundredths |
+| PayPal | A decimal string. HUF, JPY and TWD without decimals (`WHOLE_UNITS`) |
+
+A new gateway should do the same and never assume two decimals.
+
+A gateway that does not take every currency has a method `supports_currency( string $currency ): bool`. It is optional and not part of the interface; the gateway is left out at checkout, and for paying an existing order, when it answers no. `PaypalGateway` has one (filter `vulocart_paypal_currencies`).
 
 ## Settings
 

@@ -99,6 +99,14 @@ class Order {
     public $currency;
 
     /**
+     * How much of the order's currency one unit of the store currency was worth when the order was placed. Reports
+     * divide by it.
+     *
+     * @var float 1 for an order in the store currency.
+     */
+    public $exchange_rate = 1.0;
+
+    /**
      * Sum of every line item's (unit_price * quantity), at order-creation
      * time.
      *
@@ -335,5 +343,15 @@ class Order {
         $this->gateway_transaction_id = $gateway_transaction_id;
         $this->authorized_amount      = $authorized_amount;
         $this->captured_amount        = $captured_amount;
+    }
+
+    /**
+     * One of the order's amounts in the store's currency, at the rate of the day it was placed.
+     *
+     * @param float $amount Amount in the order's currency.
+     * @return float
+     */
+    public function in_store_currency( float $amount ): float {
+        return $this->exchange_rate > 0 && 1.0 !== (float) $this->exchange_rate ? \VuloCart\Currency::round( $amount / $this->exchange_rate ) : $amount;
     }
 }

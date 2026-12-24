@@ -47,10 +47,12 @@ The Dashboard tells you how today and the last few weeks are going. Reports answ
 - An order counts once it is **paid**. Unpaid, failed, draft and cancelled orders are left out.
 - It counts on the **day it was placed**, in your site's timezone (Settings → General in WordPress).
 - A refund counts against the order it belongs to, so refunding a March order lowers March.
+- A refundable deposit (Rentals, in VuloCart Pro) is not a sale. Only what you keep of it counts.
+- Amounts are in your store currency. An order in another currency is converted at the rate of the day it was placed (with **Multi-currency** in VuloCart Pro). Orders in another currency without a known rate are added up as they are.
 - A week starts on the day set under **Settings → General → Week Starts On** in WordPress.
 
 ## Related
 
-- [DASHBOARD](DASHBOARD.md): today, the to-do list and your stock.
+- [DASHBOARD](DASHBOARD.md): today's takings and your to-do list.
 - [ORDERS](ORDERS.md): refunds and payment status.
 - [COUPONS](COUPONS.md): the codes in the Coupons section.

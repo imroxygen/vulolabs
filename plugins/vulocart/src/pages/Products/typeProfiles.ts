@@ -162,6 +162,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'allow_gifting', label: __( 'Allow gifting', 'vulocart' ), kind: 'checkbox', hint: __( 'Lets a customer buy this subscription for someone else.', 'vulocart' ) },
 			{ key: 'allow_switching', label: __( 'Let customers change plan', 'vulocart' ), kind: 'checkbox', hint: __( 'Subscribers can move to another subscription price of this product, or to the plans chosen below. A dearer plan starts at once and they pay the difference; a cheaper one starts at their next renewal.', 'vulocart' ) },
 			{ key: 'switch_products', label: __( 'Other plans they can change to', 'vulocart' ), kind: 'text', hint: __( 'Turn on changing plans on those products too, if customers may change back.', 'vulocart' ) },
+			{ key: 'allow_skip', label: __( 'Let customers skip a renewal', 'vulocart' ), kind: 'checkbox', hint: __( 'They can move their next renewal one period later, one at a time. Meant for deliveries: an access plan stays open during the skipped period.', 'vulocart' ) },
+			{ key: 'allow_early_renewal', label: __( 'Let customers renew early', 'vulocart' ), kind: 'checkbox', hint: __( 'They can pay their next period before it is due. Their renewal day stays the same.', 'vulocart' ) },
 		],
 	},
 	{

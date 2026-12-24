@@ -123,6 +123,8 @@ class Menu {
             'vulocart#&tab=reports',
             'ai',
             'workflows',
+            'workflows&view=webhooks',
+            'workflows&view=emails',
             'inventory',
             'shipping',
             'vulocart#&tab=reviews',
@@ -383,6 +385,26 @@ class Menu {
             'workflows',
             array( $this, 'render_workflows_admin_page' )
         );
+
+        // vulocart-pro's Webhooks module, on the same page.
+        add_submenu_page(
+            'vulocart',
+            __( 'VuloCart Webhooks', 'vulocart' ),
+            __( 'Webhooks', 'vulocart' ),
+            'manage_options',
+            'workflows&view=webhooks',
+            array( $this, 'render_workflows_admin_page' )
+        );
+
+        // vulocart-pro's Email Design module, on the same page.
+        add_submenu_page(
+            'vulocart',
+            __( 'VuloCart Emails', 'vulocart' ),
+            __( 'Emails', 'vulocart' ),
+            'manage_options',
+            'workflows&view=emails',
+            array( $this, 'render_workflows_admin_page' )
+        );
     }
 
     /**
@@ -410,9 +432,11 @@ class Menu {
         $items = array(
             'marketing'                          => __( 'Coupons', 'vulocart' ),
             'marketing&view=pricing-rules'       => __( 'Pricing Rules', 'vulocart' ),
+            'marketing&view=order-bumps'         => __( 'Order Bumps', 'vulocart' ),
             'marketing&view=gift-cards'          => __( 'Gift Cards', 'vulocart' ),
             'marketing&view=abandoned-checkouts' => __( 'Cart Abandoned', 'vulocart' ),
             'marketing&view=checkout-links'      => __( 'Payment Links', 'vulocart' ),
+            'marketing&view=affiliates'          => __( 'Affiliates', 'vulocart' ),
         );
 
         foreach ( $items as $slug => $label ) {
@@ -537,13 +561,21 @@ class Menu {
 
         $page = sanitize_key( (string) filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW ) );
 
-        if ( ! in_array( $page, array( 'products', 'orders', 'customers', 'inventory', 'shipping', 'ai', 'workflows', 'marketing' ), true ) || empty( $submenu[ $page ] ) ) {
+        if ( ! in_array( $page, array( 'products', 'orders', 'customers', 'inventory', 'shipping', 'ai', 'workflows', 'marketing' ), true ) ) {
             return $submenu_file;
         }
+
+        // Workflows, AI and others have no menu of their own: their items are in the VuloCart menu.
+        $items = ! empty( $submenu[ $page ] ) ? $submenu[ $page ] : ( $submenu['vulocart'] ?? array() );
 
         $candidates = array();
 
         $view = sanitize_key( (string) filter_input( INPUT_GET, 'view', FILTER_UNSAFE_RAW ) );
+
+        // The messages of one webhook are a page inside Webhooks.
+        if ( 'webhook-deliveries' === $view ) {
+            $view = 'webhooks';
+        }
 
         if ( '' !== $view ) {
             $candidates[] = $page . '&view=' . $view;
@@ -553,7 +585,7 @@ class Menu {
             $candidates[] = $page . '&action=add';
         }
 
-        $registered = wp_list_pluck( $submenu[ $page ], 2 );
+        $registered = wp_list_pluck( $items, 2 );
 
         foreach ( $candidates as $candidate ) {
             if ( in_array( $candidate, $registered, true ) ) {
@@ -654,6 +686,7 @@ class Menu {
                 // The store's own country: address forms in the admin start from it.
                 'store_country'  => (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['store_country'],
                 'active_plugins' => get_option( 'active_plugins', array() ),
+                'vulomail'       => \VuloCart\Integrations\VuloMail\Integration::get_admin_localize_data(),
                 'shop_url'       => defined( 'VULOCART_PRO_SHOP_URL' ) ? VULOCART_PRO_SHOP_URL : '',
                 'site_url'       => esc_url_raw( site_url() ),
                 'user_display_name' => wp_get_current_user()->display_name,

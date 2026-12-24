@@ -78,6 +78,10 @@ interface OrderDetail {
 	fulfillment_status: string;
 	refunded_amount: number | null;
 	currency: string | null;
+	/** What the total is worth in the store's own currency, at the rate of the day of the order. */
+	exchange_rate: number;
+	store_currency: string;
+	store_total: number;
 	subtotal: number;
 	shipping_method: string | null;
 	shipping_cost: number;
@@ -959,6 +963,11 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									<Fragment key={ charge.id }>{ summaryRow( charge.label, formatMoney( charge.amount, order.currency ) ) }</Fragment>
 								) ) }
 								{ summaryRow( __( 'Total', 'vulocart' ), formatMoney( Number( order.total ), order.currency ), 'is-total' ) }
+								{ 1 !== order.exchange_rate && summaryRow(
+									/* translators: %s: store currency code. */
+									sprintf( __( 'In %s, at the rate of that day', 'vulocart' ), order.store_currency ),
+									formatMoney( order.store_total, order.store_currency )
+								) }
 							</div>
 							<div className="vc-order-sum is-settlement">
 								{ summaryRow( __( 'Paid by customer', 'vulocart' ), money( paidAmount, order.currency ) ) }
@@ -1130,11 +1139,11 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								</div>
 								<div>
 									<dt>{ __( 'Total spent', 'vulocart' ) }</dt>
-									<dd>{ money( order.customer.total_spent, order.currency ) }</dd>
+									<dd>{ money( order.customer.total_spent, order.store_currency ) }</dd>
 								</div>
 								<div>
 									<dt>{ __( 'Avg. order', 'vulocart' ) }</dt>
-									<dd>{ order.customer.total_orders ? money( order.customer.total_spent / order.customer.total_orders, order.currency ) : '–' }</dd>
+									<dd>{ order.customer.total_orders ? money( order.customer.total_spent / order.customer.total_orders, order.store_currency ) : '–' }</dd>
 								</div>
 							</dl>
 						) }

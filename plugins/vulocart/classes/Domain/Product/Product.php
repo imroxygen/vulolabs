@@ -87,6 +87,13 @@ class Product {
     public $currency;
 
     /**
+     * The stored product, on a copy that was converted to a shopper's currency (Currency::localize()).
+     *
+     * @var Product|null Null on the stored product itself.
+     */
+    public $original = null;
+
+    /**
      * Extensible, type-specific attributes.
      *
      * @var array<string, mixed> Extensible, type-specific attributes.

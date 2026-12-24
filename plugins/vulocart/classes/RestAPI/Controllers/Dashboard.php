@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\Order\Infrastructure\HeldCharges;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -138,20 +139,38 @@ class Dashboard extends \WP_REST_Controller {
 
         // What the store kept of an order. Any refund, even of part of it, makes the order "refunded"; one with no
         // amount recorded was refunded in full. Reports counts refunds the same way.
+        // In the store's currency, at the rate each order was placed at.
         $kept = "CASE payment_status
             WHEN 'paid' THEN total - LEAST( COALESCE( refunded_amount, 0 ), total )
             WHEN 'refunded' THEN total - LEAST( COALESCE( refunded_amount, total ), total )
-            ELSE 0 END";
+            ELSE 0 END / exchange_rate";
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are fixed prefixes and $kept is a fixed string; values are prepared.
         if ( $has_orders ) {
+            // Deposits that go back to the customer are no revenue; Reports leaves them out the same way.
+            $last_month = $today->modify( 'first day of this month' )->modify( '-1 month' );
+            $deposits   = array_filter(
+                HeldCharges::between( min( $prev_start, $last_month )->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) ),
+                static fn( $row ) => 'draft' !== $row['status']
+            );
+            $held_value = static function ( string $from, string $to ) use ( $deposits ): float {
+                $rows = array_filter( $deposits, static fn( $row ) => 'cancelled' !== $row['status'] && $row['created_at'] >= $from && $row['created_at'] < $to );
+
+                return (float) array_sum( array_column( $rows, 'held' ) );
+            };
+            $held_paid  = static function ( string $from, string $to ) use ( $deposits ): float {
+                $rows = array_filter( $deposits, static fn( $row ) => in_array( $row['payment_status'], array( 'paid', 'refunded' ), true ) && $row['created_at'] >= $from && $row['created_at'] < $to );
+
+                return (float) array_sum( array_column( $rows, 'held' ) ) - (float) array_sum( array_column( $rows, 'refunded' ) );
+            };
+
             $period_row = static function ( string $from, string $to ) use ( $wpdb, $orders_table, $kept ) {
                 return $wpdb->get_row(
                     $wpdb->prepare(
                         "SELECT
                             COUNT(*) AS orders,
                             SUM( payment_status = 'paid' ) AS paid_orders,
-                            COALESCE( SUM( CASE WHEN status <> 'cancelled' THEN total ELSE 0 END ), 0 ) AS order_value,
+                            COALESCE( SUM( CASE WHEN status <> 'cancelled' THEN total / exchange_rate ELSE 0 END ), 0 ) AS order_value,
                             COALESCE( SUM( {$kept} ), 0 ) AS revenue
                         FROM `{$orders_table}`
                         WHERE status <> 'draft' AND created_at >= %s AND created_at < %s",
@@ -162,17 +181,18 @@ class Dashboard extends \WP_REST_Controller {
                 );
             };
 
-            $read_period = static function ( array $period, $row ) {
-                $period['revenue']     = (float) ( $row['revenue'] ?? 0 );
+            $read_period = static function ( array $period, $row, string $from, string $to ) use ( $held_value, $held_paid ) {
+                $period['revenue']     = round( (float) ( $row['revenue'] ?? 0 ) - $held_paid( $from, $to ), 4 );
                 $period['orders']      = (int) ( $row['orders'] ?? 0 );
                 $period['paid_orders'] = (int) ( $row['paid_orders'] ?? 0 );
-                $period['order_value'] = (float) ( $row['order_value'] ?? 0 );
+                $period['order_value'] = round( (float) ( $row['order_value'] ?? 0 ) - $held_value( $from, $to ), 4 );
 
                 return $period;
             };
 
-            $current  = $read_period( $current, $period_row( $start_utc, gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) ) );
-            $previous = $read_period( $previous, $period_row( $prev_utc, $start_utc ) );
+            $until    = gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS );
+            $current  = $read_period( $current, $period_row( $start_utc, $until ), $start_utc, $until );
+            $previous = $read_period( $previous, $period_row( $prev_utc, $start_utc ), $prev_utc, $start_utc );
 
             // Daily series in the site's timezone. CONVERT_TZ with numeric offsets needs no timezone tables.
             $rows = $wpdb->get_results(
@@ -192,6 +212,14 @@ class Dashboard extends \WP_REST_Controller {
             $by_day = array();
             foreach ( $rows as $row ) {
                 $by_day[ $row['day'] ] = $row;
+            }
+
+            foreach ( $deposits as $row ) {
+                $key = gmdate( 'Y-m-d', (int) strtotime( $row['created_at'] . ' UTC' ) + $timezone->getOffset( $today ) );
+
+                if ( isset( $by_day[ $key ] ) && in_array( $row['payment_status'], array( 'paid', 'refunded' ), true ) ) {
+                    $by_day[ $key ]['revenue'] = round( (float) $by_day[ $key ]['revenue'] - $row['held'] + $row['refunded'], 4 );
+                }
             }
 
             $day_point = static function ( \DateTimeImmutable $day ) use ( $by_day ) {
@@ -220,15 +248,19 @@ class Dashboard extends \WP_REST_Controller {
             if ( $last_month_same > $month_start ) {
                 $last_month_same = $month_start;
             }
-            $paid_between = static function ( \DateTimeImmutable $from, \DateTimeImmutable $to ) use ( $wpdb, $orders_table, $utc, $kept ): float {
-                return (float) $wpdb->get_var(
+            $paid_between = static function ( \DateTimeImmutable $from, \DateTimeImmutable $to ) use ( $wpdb, $orders_table, $utc, $kept, $held_paid ): float {
+                $from = $from->setTimezone( $utc )->format( 'Y-m-d H:i:s' );
+                $to   = $to->setTimezone( $utc )->format( 'Y-m-d H:i:s' );
+                $sum  = (float) $wpdb->get_var(
                     $wpdb->prepare(
                         "SELECT COALESCE( SUM( {$kept} ), 0 ) FROM `{$orders_table}`
                         WHERE status <> 'draft' AND created_at >= %s AND created_at < %s",
-                        $from->setTimezone( $utc )->format( 'Y-m-d H:i:s' ),
-                        $to->setTimezone( $utc )->format( 'Y-m-d H:i:s' )
+                        $from,
+                        $to
                     )
                 );
+
+                return round( $sum - $held_paid( $from, $to ), 4 );
             };
             $month = array(
                 'revenue'          => $paid_between( $month_start, $today->modify( '+1 day' ) ),
@@ -276,7 +308,7 @@ class Dashboard extends \WP_REST_Controller {
 
             $attention['to_fulfill'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$orders_table}` WHERE {$to_ship_where}" );
             $attention['unpaid']     = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$orders_table}` WHERE {$unpaid_where}" );
-            $unpaid_value            = (float) $wpdb->get_var( "SELECT COALESCE( SUM( total ), 0 ) FROM `{$orders_table}` WHERE {$unpaid_where}" );
+            $unpaid_value            = (float) $wpdb->get_var( "SELECT COALESCE( SUM( total / exchange_rate ), 0 ) FROM `{$orders_table}` WHERE {$unpaid_where}" );
             $last_order_at           = $wpdb->get_var( "SELECT MAX( created_at ) FROM `{$orders_table}` WHERE status <> 'draft'" );
 
             // The work itself, oldest first: what has waited longest is what to do next.
@@ -335,7 +367,7 @@ class Dashboard extends \WP_REST_Controller {
                     },
                     (array) $wpdb->get_results(
                         $wpdb->prepare(
-                            "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, COALESCE( SUM( i.quantity * i.unit_price ), 0 ) AS revenue
+                            "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, COALESCE( SUM( i.quantity * i.unit_price / o.exchange_rate ), 0 ) AS revenue
                             FROM `{$items_table}` i
                             INNER JOIN `{$orders_table}` o ON o.id = i.order_id
                             WHERE o.status NOT IN ( 'draft', 'cancelled' ) AND o.created_at >= %s

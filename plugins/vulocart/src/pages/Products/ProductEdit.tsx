@@ -146,7 +146,7 @@ const PRICE_LIST_HINTS: Record< string, string > = {
 	gift_card: __( 'Add one price per denomination - for example $25, $50 and $100.', 'vulocart' ),
 	donation: __( 'Add one price per suggested amount - for example $10, $25 and $50.', 'vulocart' ),
 	membership: __( 'A recurring membership needs a Subscription price. Fixed term and Lifetime need a one-time price or a Payment plan.', 'vulocart' ),
-	rental: __( 'Every price is for one day. Rentals need one-time prices.', 'vulocart' ),
+	rental: __( 'Every price is for one day, or for one hour when you rent it by the hour. Rentals need one-time prices.', 'vulocart' ),
 };
 
 /** A comma-separated id list (related / add-on products) as an array, without blanks. */

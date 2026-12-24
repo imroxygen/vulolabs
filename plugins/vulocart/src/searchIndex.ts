@@ -68,11 +68,18 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'marketing-coupons', name: __( 'Coupons', 'vulocart' ), desc: __( 'Discount codes.', 'vulocart' ), link: 'admin.php?page=marketing&view=coupons', icon: 'coupon' },
 	{ id: 'marketing-gift-cards', name: __( 'Gift Cards', 'vulocart' ), desc: __( 'Stored-value codes.', 'vulocart' ), link: 'admin.php?page=marketing&view=gift-cards', icon: 'gift-card' },
 	{ id: 'marketing-pricing-rules', name: __( 'Pricing Rules', 'vulocart' ), desc: __( 'Automatic discounts.', 'vulocart' ), link: 'admin.php?page=marketing&view=pricing-rules', icon: 'price' },
+	{ id: 'marketing-order-bumps', name: __( 'Order Bumps', 'vulocart' ), desc: __( 'One-tick offers at checkout.', 'vulocart' ), link: 'admin.php?page=marketing&view=order-bumps', icon: 'cart' },
 	{ id: 'marketing-checkout-links', name: __( 'Payment Links', 'vulocart' ), desc: __( 'Links that open checkout with products already in the cart.', 'vulocart' ), link: 'admin.php?page=marketing&view=checkout-links', icon: 'link' },
+	{ id: 'marketing-affiliates', name: __( 'Affiliates', 'vulocart' ), desc: __( 'Partners, their commissions and paying them.', 'vulocart' ), link: 'admin.php?page=marketing&view=affiliates', icon: 'cohort' },
 	{ id: 'marketing-checkout-builder', name: __( 'Checkout steps and fields', 'vulocart' ), desc: __( 'Choose which checkout steps and fields are shown.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=settings&subtab=checkout', icon: 'credit-card' },
 	{ id: 'marketing-abandoned', name: __( 'Cart Abandoned', 'vulocart' ), desc: __( 'Checkouts that were never completed.', 'vulocart' ), link: 'admin.php?page=marketing&view=abandoned-checkouts', icon: 'cart' },
 	{ id: 'ai', name: __( 'AI', 'vulocart' ), desc: __( 'Catalog, checkout, support and search AI.', 'vulocart' ), link: 'admin.php?page=ai', icon: 'ai' },
 	{ id: 'workflows', name: __( 'Workflows', 'vulocart' ), desc: __( 'Automations that react to store events.', 'vulocart' ), link: 'admin.php?page=workflows', icon: 'automation' },
+	{ id: 'webhooks', name: __( 'Webhooks', 'vulocart' ), desc: __( 'Send store events to Zapier and other systems.', 'vulocart' ), link: 'admin.php?page=workflows&view=webhooks', icon: 'link' },
+	{ id: 'emails', name: __( 'Emails', 'vulocart' ), desc: __( 'The design of the emails to your customers.', 'vulocart' ), link: 'admin.php?page=workflows&view=emails', icon: 'mail' },
+	{ id: 'eu-vat', name: __( 'EU VAT report', 'vulocart' ), desc: __( 'Sales and VAT per country, for the One Stop Shop return.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=reports', icon: 'tax-compliance' },
+	{ id: 'currencies', name: __( 'Currencies', 'vulocart' ), desc: __( 'Let shoppers pay in their own currency.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=settings&subtab=general', icon: 'price' },
+	{ id: 'invoice-settings', name: __( 'Invoices', 'vulocart' ), desc: __( 'Business details, VAT number and e-invoices.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=settings&subtab=general', icon: 'invoice' },
 	{ id: 'analytics', name: __( 'Analytics', 'vulocart' ), desc: __( 'Sales, customers, funnels and forecasts.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=dashboard', icon: 'analytics' },
 ];
 

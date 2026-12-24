@@ -287,6 +287,29 @@ class Test_Coupon_Rules extends TestCase {
 	}
 
 	/**
+	 * How many payments of a subscription a coupon lowers is kept with it and on the order, with each line's part.
+	 */
+	public function test_payments_of_a_subscription() {
+		$this->as_admin();
+		$body = array(
+			'code'        => 'LATER',
+			'amount_type' => 'fixed',
+			'amount'      => 10,
+		);
+		$this->assertSame( 1, $this->rest( 'POST', '/coupons', array( 'code' => 'PLAIN' ) + $body )[1]['payments'], 'Only the first one, unless told otherwise.' );
+		$coupon = $this->rest( 'POST', '/coupons', $body + array( 'payments' => 3 ) )[1];
+		$this->assertSame( 0, $this->rest( 'PATCH', '/coupons/' . $coupon['id'], array( 'payments' => 0 ) )[1]['payments'], 'Every one.' );
+
+		$token = $this->cart( array( array( $this->product( 30 ), 1 ), array( $this->product( 10 ), 1 ) ) );
+		$this->assertSame( 0, $this->apply( $token, 'LATER' )[1]['codes'][0]['payments'] );
+		$order = $this->place_order( $token );
+		$saved = VuloCart()->order_service->get_order( (int) $order->id );
+		$used  = $saved->meta['coupons'][0];
+		$this->assertSame( array( 'fixed', 10.0, 0 ), array( $used['amount_type'], (float) $used['amount'], $used['payments'] ) );
+		$this->assertSame( array( 0.75, 0.25 ), array_map( static fn( $item ) => (float) $used['shares'][ $item->id ], $saved->items ) );
+	}
+
+	/**
 	 * A checkout started before 1.1 kept one code under `coupon_code`; it still counts.
 	 */
 	public function test_code_kept_by_the_old_version() {

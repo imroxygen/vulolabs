@@ -137,10 +137,11 @@ class OrderPayments {
     /**
      * The payment methods that take money online.
      *
+     * @param Order $order The order to pay.
      * @return array<int, array{id: string, label: string, supports_recurring: bool}>
      */
-    private function online_methods(): array {
-        return array_values( array_filter( $this->payments->get_available_methods(), static fn( $method ) => ! in_array( $method['id'], self::OFFLINE, true ) ) );
+    private function online_methods( Order $order ): array {
+        return array_values( array_filter( $this->payments->get_available_methods( $order->currency ), static fn( $method ) => ! in_array( $method['id'], self::OFFLINE, true ) ) );
     }
 
     /**
@@ -158,7 +159,7 @@ class OrderPayments {
         $instructions = ! empty( $settings['enable_bank_transfer'] ) ? trim( (string) $settings['bank_transfer_instructions'] ) : '';
 
         /** This filter is documented in modules/Payment/Rest.php */
-        $methods = array_values( (array) apply_filters( 'vulocart_checkout_payment_methods', $this->online_methods() ) );
+        $methods = array_values( (array) apply_filters( 'vulocart_checkout_payment_methods', $this->online_methods( $order ) ) );
 
         if ( ! $methods && '' === $instructions ) {
             return null;
@@ -192,7 +193,7 @@ class OrderPayments {
      * @return string Empty when the store has no account page or takes no online payments.
      */
     public function link( Order $order ): string {
-        $url = $this->online_methods() ? \VuloCart\Notifications\OrderEmails::account_link( $order ) : '';
+        $url = $this->online_methods( $order ) ? \VuloCart\Notifications\OrderEmails::account_link( $order ) : '';
 
         return '' === $url ? '' : add_query_arg( 'pay', '1', $url );
     }
@@ -252,7 +253,7 @@ class OrderPayments {
             return $this->refuse( $problem, $started ? (string) $started['gateway_transaction_id'] : '', $token );
         }
 
-        if ( ! in_array( $gateway_id, array_column( $this->online_methods(), 'id' ), true ) ) {
+        if ( ! in_array( $gateway_id, array_column( $this->online_methods( $order ), 'id' ), true ) ) {
             return new \WP_Error( 'vulocart_unknown_payment_gateway', __( 'That payment method is not available.', 'vulocart' ), array( 'status' => 400 ) );
         }
 

@@ -90,18 +90,26 @@ class PaymentService {
 
     /**
      * Every currently-usable payment method - backs `GET /payment/methods`,
-     * the checkout wizard's own Payment step.
+     * the checkout wizard's own Payment step. A gateway with a `supports_currency()` method is left out for a currency
+     * it cannot charge.
      *
+     * @param string|null $currency What is paid in; null for the shopper's currency, or else the store's.
      * @return array<int, array{id: string, label: string, supports_recurring: bool}>
      */
-    public function get_available_methods(): array {
+    public function get_available_methods( ?string $currency = null ): array {
+        $currency = \VuloCart\Currency::code( $currency ? $currency : \VuloCart\Currency::scope() );
+        $gateways = array_filter(
+            $this->registry->get_active(),
+            static fn( $gateway ) => ! method_exists( $gateway, 'supports_currency' ) || $gateway->supports_currency( $currency )
+        );
+
         return array_map(
             fn( $gateway ) => array(
                 'id'                 => $gateway->get_id(),
                 'label'              => $gateway->get_label(),
                 'supports_recurring' => $gateway->supports_recurring(),
             ),
-            $this->registry->get_active()
+            array_values( $gateways )
         );
     }
 
@@ -443,8 +451,7 @@ class PaymentService {
      * @return void
      */
     private function email_store_about_payment( string $gateway_transaction_id, array $state, string $reason ): void {
-        wp_mail(
-            get_option( 'admin_email' ),
+        \VuloCart\Notifications\Mailer::to_store(
             __( 'A payment needs to be refunded by hand', 'vulocart' ),
             sprintf(
                 /* translators: 1: amount, 2: currency code, 3: payment gateway id, 4: payment reference, 5: the gateway's reason. */
