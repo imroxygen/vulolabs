@@ -118,7 +118,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 			<div className="vulocart-term-head">
 				<h4>{ label }</h4>
 				{ ! isOpen && (
-					<button type="button" className="vulocart-term-add" onClick={ () => setIsOpen( true ) }>
+					<button type="button" className="vulocart-term-add vc-link" onClick={ () => setIsOpen( true ) }>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ) }
 					</button>
@@ -171,7 +171,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 								}
 							} }
 						/>
-						<button type="button" className="vulocart-term-done" onClick={ close }>
+						<button type="button" className="vc-link" onClick={ close }>
 							{ __( 'Done', 'vulocart' ) }
 						</button>
 					</div>

@@ -183,17 +183,17 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 		<div>
 			<UpgradeToPro feature={ { title: view.title, description: view.description, icon: view.icon } } />
 			{ preview && (
-				<a className="vulocart-engine-link" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
+				<a className="vc-link" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
 					{ __( 'See pricing', 'vulocart' ) }
 				</a>
 			) }
 		</div>
 	) : (
 		<div>
-			<button type="button" className="vulocart-engine-button" disabled={ busy } onClick={ activate }>
+			<button type="button" className="vc-btn is-primary" disabled={ busy } onClick={ activate }>
 				{ busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ) }
 			</button>
-			<a className="vulocart-engine-link" href={ `${ settingsUrl }modules` }>
+			<a className="vc-link" href={ `${ settingsUrl }modules` }>
 				{ __( 'Manage modules', 'vulocart' ) }
 			</a>
 		</div>

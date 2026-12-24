@@ -95,14 +95,14 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<button type="button" className="btn ghost sm" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
+						<button type="button" className="vc-btn is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
 							{ __( 'Remove image', 'vulocart' ) }
 						</button>
 					) }
-					<button type="button" className="btn ghost sm" onClick={ onClose }>
+					<button type="button" className="vc-btn is-small" onClick={ onClose }>
 						{ __( 'Cancel', 'vulocart' ) }
 					</button>
-					<button type="button" className="btn primary sm" disabled={ null === chosen } onClick={ () => onPick( chosen, !! extra && all ) }>
+					<button type="button" className="vc-btn is-primary is-small" disabled={ null === chosen } onClick={ () => onPick( chosen, !! extra && all ) }>
 						{ __( 'Use image', 'vulocart' ) }
 					</button>
 				</div>

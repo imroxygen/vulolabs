@@ -1,0 +1,228 @@
+// Every button in the admin. There are four looks and one text link; nothing else is a button:
+// - `vc-btn is-primary`: solid accent, the one main action of a screen, card or popup.
+// - `vc-btn`: white with a hairline, every other action.
+// - `vc-btn is-danger`: soft red, for what cannot be undone.
+// - `is-small` on any of them: inside a row or beside a field.
+// - `vc-link`: "+ Add …", "Show all", "Remove": an action that is only words.
+// zyra's `admin-btn` colours are mapped to the same looks, so a page can use either. VuloCart Pro's modules use these
+// classes too: a module's stylesheet may place a button, not restyle it.
+//
+// `:not(#_)` matches everything and only adds weight: cards, popups and the frame around a module's page each have
+// rules for a bare `button`, and none of them may win here.
+
+@mixin vc-btn {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375rem;
+	box-sizing: border-box;
+	width: auto;
+	height: 2.25rem;
+	min-height: 0;
+	margin: 0;
+	padding: 0 0.875rem;
+	border: 1px solid #e2e2e7;
+	border-radius: 9px;
+	background: #fff;
+	box-shadow: none;
+	color: #3d3c47;
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+
+	i,
+	svg {
+		flex: none;
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1;
+		color: #75747f;
+	}
+
+	&:hover:not(:disabled) {
+		border-color: #a9a8b6;
+		background: #fff;
+		color: #16151d;
+		text-decoration: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-primary, #5007aa);
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: 0.55;
+		cursor: default;
+	}
+}
+
+@mixin vc-btn-primary {
+	border-color: transparent;
+	background: var(--color-primary, #5007aa);
+	color: #fff;
+	font-weight: 600;
+
+	i,
+	svg {
+		color: inherit;
+	}
+
+	&:hover:not(:disabled) {
+		border-color: transparent;
+		background: color-mix(in srgb, var(--color-primary, #5007aa) 86%, #000);
+		color: #fff;
+	}
+}
+
+@mixin vc-btn-danger {
+	border-color: transparent;
+	background: #fcefef;
+	color: #c62f2f;
+	font-weight: 600;
+
+	i,
+	svg {
+		color: inherit;
+	}
+
+	&:hover:not(:disabled) {
+		border-color: #eec4c4;
+		background: #fcefef;
+		color: #a62222;
+	}
+}
+
+@mixin vc-btn-small {
+	height: 2rem;
+	padding: 0 0.75rem;
+	border-radius: 0.5rem;
+	font-size: 0.8125rem;
+
+	i,
+	svg {
+		font-size: 0.875rem;
+	}
+}
+
+@mixin vc-link {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.25rem;
+	width: auto;
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0.25rem;
+	background: none;
+	box-shadow: none;
+	color: var(--color-primary, #5007aa);
+	font-family: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+
+	i {
+		margin: 0;
+		font-size: 0.6875rem;
+		line-height: 1;
+		color: inherit;
+	}
+
+	&:hover:not(:disabled) {
+		background: none;
+		color: var(--color-primary, #5007aa);
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-primary, #5007aa);
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: default;
+	}
+
+	&.is-danger,
+	&.button-link-delete {
+		&,
+		&:hover:not(:disabled) {
+			color: #c62f2f;
+		}
+	}
+}
+
+body:not(#_) .vc-btn {
+	@include vc-btn;
+
+	&.is-primary {
+		@include vc-btn-primary;
+	}
+
+	&.is-danger {
+		@include vc-btn-danger;
+	}
+
+	&.is-small {
+		@include vc-btn-small;
+	}
+}
+
+body:not(#_) .vc-link {
+	@include vc-link;
+}
+
+// zyra's own buttons outside a table's rows and page numbers, which keep their sizes (app.scss).
+body:not(#_) .admin-btn:is(.btn-purple, .btn-purple-bg, .btn-red, .btn-border-gray, .btn-border-red):not(.admin-pagination *, .table-action *) {
+	box-sizing: border-box;
+	height: 2.25rem;
+	min-height: 0;
+	padding: 0 0.875rem;
+	border-radius: 9px;
+	font-size: 0.875rem;
+
+	&:is(.btn-border-gray) {
+		border: 1px solid #e2e2e7;
+		background: #fff;
+		color: #3d3c47;
+		font-weight: 500;
+	}
+
+	&:is(.btn-border-red) {
+		border: 1px solid transparent;
+		background: #fcefef;
+		color: #c62f2f;
+		font-weight: 600;
+	}
+}
+
+// WordPress's own button classes, which module forms use for list editors ("Add question", "Remove").
+.admin-main-wrapper,
+.popup-wrapper {
+	&:not(#_) .button {
+		@include vc-btn;
+		@include vc-btn-small;
+
+		&.button-primary {
+			@include vc-btn-primary;
+		}
+	}
+
+	&:not(#_) .button-link {
+		@include vc-link;
+	}
+}

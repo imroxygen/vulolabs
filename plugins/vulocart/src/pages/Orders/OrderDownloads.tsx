@@ -79,13 +79,13 @@ export function OrderDownloads( { orderId }: { orderId: number } ) {
 									.join( ' · ' ) }
 							</small>
 						</div>
-						<button type="button" className="vc-order-btn" disabled={ null !== busy } onClick={ () => reset( grant ) }>
+						<button type="button" className="vc-btn" disabled={ null !== busy } onClick={ () => reset( grant ) }>
 							{ busy === `reset-${ grant.id }` ? __( 'Resetting…', 'vulocart' ) : __( 'Reset', 'vulocart' ) }
 						</button>
 					</li>
 				) ) }
 			</ul>
-			<button type="button" className="vc-order-btn" disabled={ null !== busy } onClick={ resend }>
+			<button type="button" className="vc-btn" disabled={ null !== busy } onClick={ resend }>
 				{ 'resend' === busy ? __( 'Sending…', 'vulocart' ) : __( 'Email links to customer', 'vulocart' ) }
 			</button>
 		</CardComponent>

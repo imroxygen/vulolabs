@@ -48,10 +48,10 @@ export function ProModuleHint( { module, title, description }: ProModuleHintProp
 	let action;
 
 	if ( needsPro && ( ! hasPro || ! licensed ) ) {
-		action = <UpgradeToPro className="vulocart-pro-hint-button" feature={ { title, description } } />;
+		action = <UpgradeToPro className="vc-btn" feature={ { title, description } } />;
 	} else {
 		action = (
-			<button type="button" className="vulocart-pro-hint-button" disabled={ busy } onClick={ activate }>
+			<button type="button" className="vc-btn" disabled={ busy } onClick={ activate }>
 				{ busy ? __( 'Turning on…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName ) : __( 'Turn on', 'vulocart' ) }
 			</button>
 		);

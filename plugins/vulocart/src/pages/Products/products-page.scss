@@ -2796,21 +2796,6 @@
 		}
 	}
 
-	.vulocart-term-done {
-		padding: 0.1875rem 0.5rem;
-		border: 0;
-		border-radius: 0.25rem;
-		background: transparent;
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--vc-primary);
-		cursor: pointer;
-
-		&:hover {
-			background: var(--vc-primary-soft);
-		}
-	}
-
 	.vulocart-term-list {
 		max-height: 12rem;
 		margin: 0;
@@ -3366,24 +3351,6 @@
 
 		select {
 			min-width: 9rem;
-		}
-	}
-
-	.vulocart-start-button {
-		flex: none;
-		min-height: 2.5rem;
-		padding: 0 1.125rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: var(--vc-primary, #5007aa);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: #fff;
-		cursor: pointer;
-
-		&:disabled {
-			opacity: 0.5;
-			cursor: default;
 		}
 	}
 
@@ -4131,29 +4098,6 @@
 	strong {
 		font-size: 0.875rem;
 		color: #1f2937;
-	}
-}
-
-.vulocart-pro-hint-button {
-	flex: none;
-	padding: 0.4375rem 0.875rem;
-	border: 0;
-	border-radius: 0.375rem;
-	background: #5007aa;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: #fff;
-	text-decoration: none;
-	cursor: pointer;
-
-	&:hover {
-		background: #3f0687;
-		color: #fff;
-	}
-
-	&:disabled {
-		opacity: 0.6;
-		cursor: wait;
 	}
 }
 
@@ -5059,27 +5003,6 @@
 		.vulocart-term-add {
 			margin: 0;
 			padding-right: 0;
-		}
-	}
-
-	// The Pro upsell is secondary: Update stays the one filled button on the page.
-	.vulocart-pro-hint-button,
-	.vc-sample-bar .vulocart-engine-button {
-		display: inline-flex;
-		align-items: center;
-		box-sizing: border-box;
-		height: var(--pe-control);
-		padding: 0 0.875rem;
-		border: 1px solid #d9d9e3;
-		border-radius: 0.375rem;
-		background: #fff;
-		font-size: 0.875rem;
-		font-weight: 500;
-		color: #4b4a57;
-
-		&:hover {
-			border-color: var(--vc-primary, #5007aa);
-			color: var(--vc-primary, #5007aa);
 		}
 	}
 }

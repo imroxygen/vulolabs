@@ -293,7 +293,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 								tile(
 									card,
 									card.needs ? (
-										<button type="button" className="vc-type-enable" disabled={ null !== activating } onClick={ () => activate( card.needs!.module ) }>
+										<button type="button" className="vc-type-enable vc-btn is-small" disabled={ null !== activating } onClick={ () => activate( card.needs!.module ) }>
 											{ activating === card.needs.module
 												? __( 'Turning on…', 'vulocart' )
 												: __( 'Turn on', 'vulocart' ) }

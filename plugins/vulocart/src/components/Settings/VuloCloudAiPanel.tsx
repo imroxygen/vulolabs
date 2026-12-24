@@ -175,12 +175,12 @@ const VuloCloudAiPanel = () => {
 							</div>
 							<div className="vc-connect-action">
 								{ ! status.connected ? (
-									<button type="button" className="vc-connect-button" disabled={ isConnecting } onClick={ handleConnect }>
+									<button type="button" className="vc-btn is-primary" disabled={ isConnecting } onClick={ handleConnect }>
 										<i className="adminfont-link" aria-hidden="true" />
 										{ isConnecting ? __( 'Connecting…', 'vulocart' ) : __( 'Connect to VuloCloud', 'vulocart' ) }
 									</button>
 								) : (
-									<button type="button" className="vc-connect-button is-quiet" disabled={ isDisconnecting } onClick={ () => setConfirmDisconnect( true ) }>
+									<button type="button" className="vc-btn is-danger" disabled={ isDisconnecting } onClick={ () => setConfirmDisconnect( true ) }>
 										{ isDisconnecting ? __( 'Disconnecting…', 'vulocart' ) : __( 'Disconnect', 'vulocart' ) }
 									</button>
 								) }

@@ -606,7 +606,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						) }
 					</div>
 				</div>
-				<button type="button" className="link" onClick={ () => setState( { editing: [ ...s.editing, option.id ] } ) }>
+				<button type="button" className="vc-link" onClick={ () => setState( { editing: [ ...s.editing, option.id ] } ) }>
 					{ __( 'Edit', 'vulocart' ) }
 				</button>
 			</div>
@@ -746,10 +746,10 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				} }
 			/>
 			<div className="opt-foot">
-				<button type="button" className="btn danger sm" onClick={ () => deleteOption( option ) }>
+				<button type="button" className="vc-btn is-danger is-small" onClick={ () => deleteOption( option ) }>
 					{ __( 'Delete option', 'vulocart' ) }
 				</button>
-				<button type="button" className="btn primary sm" onClick={ () => done( option ) }>
+				<button type="button" className="vc-btn is-primary is-small" onClick={ () => done( option ) }>
 					{ __( 'Done', 'vulocart' ) }
 				</button>
 			</div>
@@ -962,12 +962,12 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					<input aria-label={ __( 'Price', 'vulocart' ) } placeholder={ `${ __( 'Price', 'vulocart' ) } ${ symbol }` } inputMode="decimal" value={ bulk.price } onChange={ ( event ) => setBulk( { ...bulk, price: decimal( event.target.value ) } ) } />
 					<input aria-label={ __( 'Sale price', 'vulocart' ) } placeholder={ `${ __( 'Sale', 'vulocart' ) } ${ symbol }` } inputMode="decimal" value={ bulk.sale } onChange={ ( event ) => setBulk( { ...bulk, sale: decimal( event.target.value ) } ) } />
 					<input aria-label={ __( 'Stock', 'vulocart' ) } placeholder={ __( 'Qty', 'vulocart' ) } inputMode="numeric" value={ bulk.qty } onChange={ ( event ) => setBulk( { ...bulk, qty: digits( event.target.value ) } ) } />
-					<button type="button" className="btn sm primary" onClick={ applyBulk }>
+					<button type="button" className="vc-btn is-primary is-small" onClick={ applyBulk }>
 						{ __( 'Apply', 'vulocart' ) }
 					</button>
 					<button
 						type="button"
-						className="btn sm"
+						className="vc-btn is-small"
 						onClick={ () =>
 							setPicker( {
 								/* translators: %d: number of variants. */
@@ -982,14 +982,14 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					>
 						{ __( 'Set image', 'vulocart' ) }
 					</button>
-					<button type="button" className="btn sm" onClick={ () => setEnabled( s.selected, true ) }>
+					<button type="button" className="vc-btn is-small" onClick={ () => setEnabled( s.selected, true ) }>
 						{ __( 'Turn on', 'vulocart' ) }
 					</button>
-					<button type="button" className="btn sm" onClick={ () => setEnabled( s.selected, false ) }>
+					<button type="button" className="vc-btn is-small" onClick={ () => setEnabled( s.selected, false ) }>
 						{ __( 'Turn off', 'vulocart' ) }
 					</button>
 					<span className="sp" />
-					<button type="button" className="link" onClick={ () => setState( { selected: [] } ) }>
+					<button type="button" className="vc-link" onClick={ () => setState( { selected: [] } ) }>
 						{ __( 'Clear', 'vulocart' ) }
 					</button>
 				</div>
@@ -1011,10 +1011,10 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							onChange={ ( event ) => setAllPrice( decimal( event.target.value ) ) }
 						/>
 					</div>
-					<button type="button" className="btn sm soft" onClick={ () => applyAll( card.current?.querySelector( '#vx-all-price' ) ?? null ) }>
+					<button type="button" className="vc-btn is-small" onClick={ () => applyAll( card.current?.querySelector( '#vx-all-price' ) ?? null ) }>
 						{ __( 'Apply to all', 'vulocart' ) }
 					</button>
-					<button type="button" className="btn sm ghost" title={ __( 'Fill empty SKUs', 'vulocart' ) } onClick={ generateSkus }>
+					<button type="button" className="vc-btn is-small" title={ __( 'Fill empty SKUs', 'vulocart' ) } onClick={ generateSkus }>
 						{ __( '⚙ Generate SKUs', 'vulocart' ) }
 					</button>
 				</div>
@@ -1097,7 +1097,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 																} }
 															/>
 														</div>
-														<button type="button" className="btn sm soft" onClick={ () => applyGroup( value.id, value.label ) }>
+														<button type="button" className="vc-btn is-small" onClick={ () => applyGroup( value.id, value.label ) }>
 															{ __( 'Set', 'vulocart' ) }
 														</button>
 													</div>
@@ -1147,7 +1147,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				<div className="hint">{ __( 'Up to 3 options per product.', 'vulocart' ) }</div>
 			) : (
 				<div>
-					<button type="button" className="link" onClick={ () => addOption() }>
+					<button type="button" className="vc-link" onClick={ () => addOption() }>
 						{ s.options.length ? __( '+ Add another option', 'vulocart' ) : __( '+ Add an option', 'vulocart' ) }
 					</button>
 					<div className="presets">

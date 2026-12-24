@@ -241,17 +241,6 @@ $primary: var(--color-primary, #5007aa);
 	padding: 0 1rem 1rem;
 }
 
-.vulocart-taxrates-link {
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: $primary;
-	font: inherit;
-	font-size: 0.8125rem;
-	text-decoration: underline;
-	cursor: pointer;
-}
-
 .vulocart-taxrates-remove i {
 	font-size: 1.25rem;
 	line-height: 1;

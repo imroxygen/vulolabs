@@ -242,7 +242,7 @@ function TaxRatesEditor() {
 							</button>
 						) }
 						{ ! showClasses && (
-							<button type="button" className="vulocart-taxrates-link" onClick={ () => setShowClasses( true ) }>
+							<button type="button" className="vc-link" onClick={ () => setShowClasses( true ) }>
 								{ __( 'Some products taxed differently?', 'vulocart' ) }
 							</button>
 						) }

@@ -133,7 +133,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 		<div className="vulocart-price-add">
 			{ types.length > 1 ? (
 				<>
-					<button type="button" className="vulocart-add-link" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
+					<button type="button" className="vulocart-add-link vc-link" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ label }
 					</button>
@@ -151,7 +151,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 					) }
 				</>
 			) : (
-				<button type="button" className="vulocart-add-link" onClick={ () => add( types[ 0 ] ) }>
+				<button type="button" className="vulocart-add-link vc-link" onClick={ () => add( types[ 0 ] ) }>
 					<i className="adminfont-plus" aria-hidden="true" />
 					{ label }
 				</button>

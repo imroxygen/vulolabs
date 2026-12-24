@@ -30,7 +30,7 @@ export function ContentBlock( { title, hint, action, onAdd, addLabel, children }
 				</div>
 				<div className="vulocart-content-block-actions">
 					{ onAdd && (
-						<button type="button" className="vulocart-add-link" onClick={ onAdd }>
+						<button type="button" className="vulocart-add-link vc-link" onClick={ onAdd }>
 							<i className="adminfont-plus" aria-hidden="true" />
 							{ addLabel || __( 'Add', 'vulocart' ) }
 						</button>

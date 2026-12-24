@@ -185,7 +185,7 @@ function MissingLink( { href, children }: { href?: string; children: string } ) 
 	}
 
 	return (
-		<a className="vulocart-order-missing" href={ href }>
+		<a className="vulocart-order-missing vc-link" href={ href }>
 			<i className="adminfont-plus" aria-hidden="true" />
 			{ children }
 		</a>
@@ -215,7 +215,7 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 
 	if ( ! open ) {
 		return (
-			<button type="button" className="vulocart-order-missing" onClick={ () => setOpen( true ) }>
+			<button type="button" className="vulocart-order-missing vc-link" onClick={ () => setOpen( true ) }>
 				<i className="adminfont-plus" aria-hidden="true" />
 				{ label }
 			</button>
@@ -250,10 +250,10 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 					} }
 				/>
 			) }
-			<button type="button" className="vulocart-order-inline-save" disabled={ saving || ! value.trim() } onClick={ save }>
+			<button type="button" className="vulocart-order-inline-save vc-btn is-primary is-small" disabled={ saving || ! value.trim() } onClick={ save }>
 				{ saving ? '…' : __( 'Save', 'vulocart' ) }
 			</button>
-			<button type="button" className="vulocart-order-inline-cancel" onClick={ () => setOpen( false ) }>
+			<button type="button" className="vulocart-order-inline-cancel vc-btn is-small" onClick={ () => setOpen( false ) }>
 				{ __( 'Cancel', 'vulocart' ) }
 			</button>
 		</span>
@@ -300,7 +300,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 
 	if ( ! open ) {
 		return (
-			<button type="button" className="vulocart-order-missing" onClick={ () => setOpen( true ) }>
+			<button type="button" className="vulocart-order-missing vc-link" onClick={ () => setOpen( true ) }>
 				<i className="adminfont-plus" aria-hidden="true" />
 				{ label }
 			</button>
@@ -393,10 +393,10 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			) }
 
 			<div className="vc-addr-actions">
-				<button type="submit" className="vc-order-btn is-primary" disabled={ saving }>
+				<button type="submit" className="vc-btn is-primary" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
 				</button>
-				<button type="button" className="vc-order-btn" onClick={ close }>
+				<button type="button" className="vc-btn" onClick={ close }>
 					{ __( 'Cancel', 'vulocart' ) }
 				</button>
 			</div>
@@ -931,7 +931,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<span>{ nextFulfilment.hint }</span>
 								<button
 									type="button"
-									className="vc-order-btn is-primary"
+									className="vc-btn is-primary"
 									disabled={ !! quickBusy }
 									onClick={ () => quickStatus( 'fulfil', { fulfillment_status: nextFulfilment.value } ) }
 								>
@@ -1033,10 +1033,10 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									<label htmlFor="vulocart-order-refund-amount">{ __( 'Refund amount', 'vulocart' ) }</label>
 									<div>
 										<TextInput name="refund_amount" type="number" value={ refundAmount } onChange={ ( value ) => setRefundAmount( value as string ) } />
-										<button type="button" className="vc-order-btn is-danger" disabled={ isRefunding } onClick={ handleRefund }>
+										<button type="button" className="vc-btn is-danger" disabled={ isRefunding } onClick={ handleRefund }>
 											{ isRefunding ? __( 'Refunding…', 'vulocart' ) : __( 'Confirm refund', 'vulocart' ) }
 										</button>
-										<button type="button" className="vc-order-btn" onClick={ () => setShowRefundForm( false ) }>
+										<button type="button" className="vc-btn" onClick={ () => setShowRefundForm( false ) }>
 											{ __( 'Cancel', 'vulocart' ) }
 										</button>
 									</div>
@@ -1046,7 +1046,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							{ isPaid && ! showRefundForm && (
 								<div className="vc-order-card-foot">
 									<span>{ __( 'Money back to the customer goes through the same gateway.', 'vulocart' ) }</span>
-									<button type="button" className="vc-order-btn" onClick={ () => setShowRefundForm( true ) }>
+									<button type="button" className="vc-btn" onClick={ () => setShowRefundForm( true ) }>
 										<i className="adminfont-refund" aria-hidden="true" />
 										{ __( 'Issue refund', 'vulocart' ) }
 									</button>
@@ -1064,14 +1064,14 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									</span>
 									<div className="vc-order-foot-actions">
 										{ order.customer_email ? (
-											<button type="button" className="vc-order-btn" disabled={ isRequesting } onClick={ askToPay }>
+											<button type="button" className="vc-btn" disabled={ isRequesting } onClick={ askToPay }>
 												<i className="adminfont-mail" aria-hidden="true" />
 												{ isRequesting ? __( 'Sending…', 'vulocart' ) : order.payment_requests.length > 0 ? __( 'Ask again', 'vulocart' ) : __( 'Ask to pay', 'vulocart' ) }
 											</button>
 										) : (
 											<InlineAdd label={ __( 'Add email', 'vulocart' ) } type="email" onSave={ ( value ) => saveDetails( { customer_email: value } ) } />
 										) }
-										<button type="button" className="vc-order-btn is-primary" disabled={ !! quickBusy } onClick={ () => quickStatus( 'pay', { payment_status: 'paid' } ) }>
+										<button type="button" className="vc-btn is-primary" disabled={ !! quickBusy } onClick={ () => quickStatus( 'pay', { payment_status: 'paid' } ) }>
 											<i className="adminfont-check" aria-hidden="true" />
 											{ 'pay' === quickBusy ? __( 'Saving…', 'vulocart' ) : __( 'Mark as paid', 'vulocart' ) }
 										</button>
@@ -1242,12 +1242,12 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							{ ! vulocartLocalizer.pro_version || ! vulocartLocalizer.is_data_populated ? (
 								<div className="vc-order-locked">
 									<p>{ __( 'PDF invoices and packing slips are part of VuloCart Pro.', 'vulocart' ) }</p>
-									<UpgradeToPro className="vc-order-btn" feature={ { title: __( 'Documents', 'vulocart' ), description: __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ), icon: 'document' } } />
+									<UpgradeToPro className="vc-btn" feature={ { title: __( 'Documents', 'vulocart' ), description: __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ), icon: 'document' } } />
 								</div>
 							) : (
 								<div className="vc-order-locked">
 									<p>{ __( 'Turn on PDF Invoices & Packing Slips to print them from this screen.', 'vulocart' ) }</p>
-									<button type="button" className="vc-order-btn" disabled={ activating } onClick={ activateDocuments }>
+									<button type="button" className="vc-btn" disabled={ activating } onClick={ activateDocuments }>
 										{ activating ? __( 'Turning on…', 'vulocart' ) : __( 'Turn on', 'vulocart' ) }
 									</button>
 								</div>

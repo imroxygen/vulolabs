@@ -123,7 +123,7 @@ export function InventoryOverview() {
 				: sprintf( /* translators: %d: number of products. */ __( '%d are sold out, so shoppers cannot buy them.', 'vulocart' ), soldOut.length )
 			: __( 'They are running low. Restock before they sell out.', 'vulocart' );
 		focusAction = (
-			<button type="button" className="vulocart-inv-btn is-primary" onClick={ () => setRestocking( queue[ 0 ] ) }>
+			<button type="button" className="vc-btn is-primary" onClick={ () => setRestocking( queue[ 0 ] ) }>
 				{ sprintf( /* translators: %s: product name. */ __( 'Restock %s', 'vulocart' ), queue[ 0 ].title ) }
 			</button>
 		);
@@ -132,7 +132,7 @@ export function InventoryOverview() {
 		headline = sprintf( /* translators: %d: number of products. */ _n( '%d product sells without a stock count', '%d products sell without a stock count', untracked.length, 'vulocart' ), untracked.length );
 		detail = __( 'They never sell out, so you can sell more than you have. Track their stock to be told before they run out.', 'vulocart' );
 		focusAction = (
-			<button type="button" className="vulocart-inv-btn is-primary" disabled={ tracking.length > 0 } onClick={ () => track( untracked ) }>
+			<button type="button" className="vc-btn is-primary" disabled={ tracking.length > 0 } onClick={ () => track( untracked ) }>
 				{ sprintf( /* translators: %d: number of products. */ _n( 'Track stock for %d product', 'Track stock for all %d', untracked.length, 'vulocart' ), untracked.length ) }
 			</button>
 		);
@@ -193,7 +193,7 @@ export function InventoryOverview() {
 											{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 										</span>
 									</a>
-									<button type="button" className="vulocart-inv-btn" disabled={ tracking.includes( item.id ) } onClick={ () => track( [ item ] ) }>
+									<button type="button" className="vc-btn" disabled={ tracking.includes( item.id ) } onClick={ () => track( [ item ] ) }>
 										{ tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track stock', 'vulocart' ) }
 									</button>
 								</li>
@@ -256,7 +256,7 @@ export function InventoryOverview() {
 												{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 											</span>
 										</a>
-										<button type="button" className="vulocart-inv-btn" onClick={ () => setRestocking( item ) }>
+										<button type="button" className="vc-btn" onClick={ () => setRestocking( item ) }>
 											<i className="adminfont-plus" aria-hidden="true" />
 											{ __( 'Restock', 'vulocart' ) }
 										</button>
@@ -323,14 +323,14 @@ export function InventoryOverview() {
 								{ untracked.slice( 0, UNTRACKED_LIMIT ).map( ( item ) => (
 									<li key={ item.id }>
 										<a href={ `admin.php?page=products&action=edit&id=${ item.id }` }>{ item.title }</a>
-										<button type="button" className="vulocart-inv-btn is-small" disabled={ tracking.includes( item.id ) } onClick={ () => track( [ item ] ) }>
+										<button type="button" className="vc-btn is-small" disabled={ tracking.includes( item.id ) } onClick={ () => track( [ item ] ) }>
 											{ tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track', 'vulocart' ) }
 										</button>
 									</li>
 								) ) }
 							</ul>
 							{ untracked.length > UNTRACKED_LIMIT && (
-								<button type="button" className="vulocart-inv-btn" disabled={ tracking.length > 0 } onClick={ () => track( untracked ) }>
+								<button type="button" className="vc-btn" disabled={ tracking.length > 0 } onClick={ () => track( untracked ) }>
 									{ sprintf( /* translators: %d: number of products. */ __( 'Track all %d', 'vulocart' ), untracked.length ) }
 								</button>
 							) }

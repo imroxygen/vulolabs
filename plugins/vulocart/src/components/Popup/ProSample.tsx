@@ -53,7 +53,7 @@ export function ProSample( { children, feature, text, cta }: ProSampleProps ) {
 					{ __( 'Pro', 'vulocart' ) }
 				</span>
 				<p>{ text }</p>
-				<button type="button" className="vulocart-engine-button" onClick={ () => setOpen( true ) }>
+				<button type="button" className="vc-btn" onClick={ () => setOpen( true ) }>
 					{ cta }
 				</button>
 			</div>
