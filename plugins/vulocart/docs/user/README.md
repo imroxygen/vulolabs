@@ -21,7 +21,7 @@ Looking for code-level detail? See [../developer](../developer/README.md). Using
 
 | Area | Guide | What you will do |
 |---|---|---|
-| Overview | [DASHBOARD](DASHBOARD.md) | See sales, what needs attention and your stock |
+| Overview | [DASHBOARD](DASHBOARD.md) | See today's takings, what to do next and how sales compare |
 | Overview | [REPORTS](REPORTS.md) | Sales for any dates, by product, payment method and coupon; CSV export |
 | Catalog | [ORGANIZING-PRODUCTS](ORGANIZING-PRODUCTS.md) | Categories, brands, collections, tags, attributes and product types |
 | Sales | [ORDERS](ORDERS.md) | Take, track, fulfil and refund orders |

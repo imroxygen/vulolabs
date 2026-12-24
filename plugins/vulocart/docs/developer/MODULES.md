@@ -8,7 +8,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 | `order` | yes | `order_service` | `vulocart_orders`, `vulocart_order_items` |
 | `customer` | yes | `customer_service` | `vulocart_customers`, `vulocart_customer_addresses`, `vulocart_customer_notes` |
 | `address` | yes | `address_service` | none |
-| `payment` | yes | `payment_service` | `vulocart_payment_transactions` |
+| `payment` | yes | `payment_service`, `order_payments` | `vulocart_payment_transactions` |
 | `review` | yes | `order_review_service` | none |
 | `confirmation` | yes | none | none |
 | `shipping` | no | `shipping_service` | `vulocart_shipping_zones`, `vulocart_shipping_rates` |
@@ -18,7 +18,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 | `ai` | no | `ai_client` | `vulocart_ai_usage_log` |
 | `coupons` | no | none | `vulocart_coupons` |
 | `product-variants` | no | none | `vulocart_product_variants`, `vulocart_product_variant_options`, `vulocart_product_variant_stock_log` |
-| `downloads` | no | `download_service` | `vulocart_download_grants` |
+| `downloads` | yes | `download_service` | `vulocart_download_grants` |
 
 "Core" modules are listed in `Modules::CORE_MODULE_IDS`: they have no card on the Modules screen and are always on.
 
@@ -86,7 +86,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 **Purpose.** Tax classes, tax rates and tax calculation.
 
 - `TaxService::calculate_cart()` works out tax by destination (country, state, postcode), tax class, priority (stacked taxes such as CGST + SGST), tax on shipping and tax-inclusive prices. Settings are described in [the user guide](../user/SHIPPING-AND-TAX.md).
-- Where the tax address comes from is `tax_based_on`: the shipping address, billing address or the store address (`store_country`, `store_state`).
+- Where the tax address comes from is `tax_based_on`: the shipping address, billing address or the store address (`store_country`, `store_state` in Settings → General).
 - If no rates exist yet, one flat rate (`default_tax_rate_percent`) applies to everything, so upgrading changes nothing until rates are entered.
 - `Presets` offers ready-made rate sets (EU VAT, UK VAT, India GST and more) that an admin can apply.
 - Filters: `vulocart_tax_calculation` (a provider such as vulocart-pro's Stripe Tax can return the whole result) and `vulocart_tax_exempt` (a module such as Tax IDs can zero the tax for a buyer).
@@ -95,9 +95,9 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 
 ## Payment
 
-**Purpose.** The payment framework and the offline gateways. Described in detail in [PAYMENT-FRAMEWORK](PAYMENT-FRAMEWORK.md).
+**Purpose.** The payment framework, Stripe, PayPal and the offline gateways. Described in detail in [PAYMENT-FRAMEWORK](PAYMENT-FRAMEWORK.md).
 
-- Gateways: manual payment, bank transfer, cash on delivery (`Payment/Gateways/`). Online gateways are added by vulocart-pro on the `vulocart_payment_gateways` filter.
+- Gateways: Stripe, PayPal, manual payment, bank transfer, cash on delivery (`Payment/Gateways/`). Others are added on the `vulocart_payment_gateways` filter, such as vulocart-pro's Razorpay.
 - Adds the Payment step to the checkout.
 - Owns the `vulocart_payment_transactions` ledger.
 
@@ -124,7 +124,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 
 ## Coupons
 
-**Purpose.** Discount codes shoppers enter at checkout. The card is called **Marketing**; with vulocart-pro it also switches on gift cards, pricing rules, abandoned checkouts, checkout links and upsells (the companions map in `Modules`).
+**Purpose.** Discount codes shoppers enter at checkout. The card is called **Marketing**; with vulocart-pro it also switches on gift cards, pricing rules, abandoned checkouts, checkout links, upsells and order bumps (the companions map in `Modules`).
 
 - `CouponRepository` owns `vulocart_coupons`. `problem( $row, $subtotal )` says why a code cannot be used (inactive, expired, used up, below the minimum); `discount()` is a percentage (at most 100) or a fixed amount, never more than the subtotal.
 - `POST /coupons/apply` (public, `X-Cart-Token`) checks the code against the cart subtotal and stores it on the checkout session (`meta.coupon_code`); `POST /coupons/remove` clears it. One code per order.
@@ -144,6 +144,17 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - Admin UI: `src/features/product-variants/` fills `vulocart_product_variants_section`, `vulocart_product_preview` and `vulocart_product_checklist` while the module is on.
 - The subtype is locked while the module is off (`ProductTypes::SUBTYPE_MODULES`): existing Variable products cannot be bought, nothing is deleted.
 - Variants were vulocart-pro's until 2026-12-23. `Util::adopt_pro_tables()` copies the three `vulocart_pro_product_variant*` tables once, ids included, so carts and orders that name a variant id keep pointing at it.
+
+## Downloads
+
+**Purpose.** Delivers digital products of kind File download and Online access.
+
+- Once an order is paid, `DownloadService` gives each digital line a **grant** (`vulocart_download_grants`): the buyer's own link, with the product's download limit and expiry. A refund or failed payment revokes it; deleting the order deletes it. The grant keeps the file reference from the time of purchase.
+- Links reach the buyer through `vulocart_order_sections`: order emails, thank-you page, order tracking and the account's Downloads tab.
+- `PrivateFiles` keeps uploads in `uploads/vulocart-downloads/`, closed to direct requests on Apache, LiteSpeed and IIS. Nginx needs a rule of its own.
+- `AccessPages` locks an Online access page of this site to buyers.
+- Software & keys needs vulocart-pro's Software Licensing, several files its Digital Files. The filters are in [EXTENSION-POINTS](EXTENSION-POINTS.md#what-the-buyer-receives-with-an-order).
+- Routes: [REST-API](REST-API.md#downloads-module).
 
 ## MCP
 

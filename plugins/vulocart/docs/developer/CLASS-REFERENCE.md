@@ -2,7 +2,7 @@
 
 Every class and interface of the free plugin with the purpose from its docblock, grouped by folder. The methods of each class are documented in the source, one docblock per method.
 
-This page is generated from the class docblocks. If a description looks stale, fix the class docblock and regenerate.
+This page is edited by hand: descriptions repeat the class docblock. Change it in the same commit as the class. Logging (`VuloLabs\Logging`), notices and diagnostics (`VuloLabs\Engagement`) come from shared packages in `vendor/vulolabs/`.
 
 ## `classes`
 
@@ -14,6 +14,10 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\AI\Exceptions\AIProviderException` | `classes/AI/Exceptions/AIProviderException.php` | Thrown when an AI call fails - no provider-configured, an HTTP/network failure, or a provider that doesn't support the requested capability (image generation/embeddings) |
 | `VuloCart\AI\Services\CredentialEncryption` | `classes/AI/Services/CredentialEncryption.php` | Encrypts and decrypts secrets stored in the database (the VuloCloud site secret, and the VuloCloud tokens of vulocart-pro) |
 | `VuloCart\AI\VuloCloudConnection` | `classes/AI/VuloCloudConnection.php` | A passwordless connect flow gives the site a ConnectedSite id and secret (the secret is stored encrypted) |
+| `VuloCart\Domain\Product\ProductRuleViolation` | `classes/Domain/Product/ProductRuleViolation.php` | A product write the store's current setup does not allow, such as a Variable product while Product Variants is off |
+| `VuloCart\EngagementProvider` | `classes/EngagementProvider.php` | Registers VuloCart with the shared Engagement Framework: admin notices and opt-in usage diagnostics |
+| `VuloCart\Infrastructure\Lock` | `classes/Infrastructure/Lock.php` | A lock shared by every request, so two of them cannot place an order for one cart or refund one order at the same time |
+| `VuloCart\Notifications\OrderSections` | `classes/Notifications/OrderSections.php` | What a buyer receives with an order beyond the line items: download links, codes, booking details. Read by the emails, the confirmation, order tracking and the account |
 | `VuloCart\Setup` | `classes/Setup.php` | First-time setup: opens the setup wizard once after a new install (`vulocart_activation_redirect`), creates the Shop, Cart, Checkout and My account pages that are missing, and remembers that setup is finished (`vulocart_setup_done`) |
 | `VuloCart\Admin\Menu` | `classes/Admin/Menu.php` | Registers VuloCart's admin menus and mounts the React admin app |
 | `VuloCart\Application\AttributeService` | `classes/Application/AttributeService.php` | Where ProductAttribute business logic lives - backs `classes/RestAPI/Controllers/Attributes.php` |
@@ -52,8 +56,8 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\Infrastructure\Database\WPDBReviewRepository` | `classes/Infrastructure/Database/WPDBReviewRepository.php` | The only class that runs SQL against `vulocart_reviews` - implements Domain\Review\ReviewRepositoryInterface, bound in VuloCart::init_classes() |
 | `VuloCart\Infrastructure\Database\WPDBTermRepository` | `classes/Infrastructure/Database/WPDBTermRepository.php` | The only class that runs SQL against `vulocart_terms` - implements Domain\Term\TermRepositoryInterface, bound in VuloCart::init_classes(). `count_products_for_term()` counts live against `vulocart_products.meta` (a… |
 | `VuloCart\Install` | `classes/Install.php` | Owns `vulocart_products` plus the catalog tables used by the Products menu: `vulocart_terms` (categories, brands, collections, tags), `vulocart_attributes`, `vulocart_attribute_values`, `vulocart_reviews` and… |
-| `VuloCart\Logger` | `classes/Logger.php` | When Settings → Advanced → "Enable debug logging" is on, problems such as a module that failed to load are written to one file in the uploads folder, one line per entry (`Y-m-d H:i:s:message`) |
 | `VuloCart\Modules` | `classes/Modules.php` | Module loader: finds, activates and boots the plugin's modules |
+| `VuloCart\Notifications\Mailer` | `classes/Notifications/Mailer.php` | Sends every email to a customer, Free's and Pro's, through the `vulocart_email` filter. Emails to the store go straight to `wp_mail()` |
 | `VuloCart\Notifications\OrderEmails` | `classes/Notifications/OrderEmails.php` | Sends the order emails: a confirmation when an order is created, and a status update when its payment or fulfillment status changes |
 | `VuloCart\Privacy` | `classes/Privacy.php` | Registers VuloCart's personal data exporters (customer, addresses, reviews, downloads; orders in pages of 50) and eraser with Tools → Export/Erase Personal Data, and suggests privacy policy text. Orders are kept unless `vulocart_privacy_erase_order_data` is true |
 | `VuloCart\RestAPI\Controllers\Attributes` | `classes/RestAPI/Controllers/Attributes.php` | Backs the Products menu's "Attributes" admin page (`src/pages/Attributes/`) |
@@ -61,7 +65,6 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\RestAPI\Controllers\Dashboard` | `classes/RestAPI/Controllers/Dashboard.php` | One read-only summary for the VuloCart → Dashboard page (`src/pages/Dashboard/`): sales figures for a date range (with the previous range for comparison), a daily series, what needs the merchant's attention, recent orders, top… |
 | `VuloCart\RestAPI\Controllers\Reports` | `classes/RestAPI/Controllers/Reports.php` | The sales report behind VuloCart → Reports: totals against the period before, a day/week/month series, top products, payment methods and coupons |
 | `VuloCart\RestAPI\Controllers\Inventory` | `classes/RestAPI/Controllers/Inventory.php` | Backs the Products menu's "Inventory" admin page (`src/pages/Inventory/`) - a specialized, admin-only view over the existing `vulocart_products` table (Application\ProductService), not a new domain entity of its own:… |
-| `VuloCart\RestAPI\Controllers\Logs` | `classes/RestAPI/Controllers/Logs.php` | VuloCart Logs REST controller: the three routes the admin UI's log viewer field (`type: 'log'`, used the same way in the other VuloLabs and MultiVendorX plugins) calls to show, clear and download the debug log of Settings →… |
 | `VuloCart\RestAPI\Controllers\Modules` | `classes/RestAPI/Controllers/Modules.php` | `GET` / `POST /vulocart/v1/modules`: reads and changes which modules are active |
 | `VuloCart\RestAPI\Controllers\ProductTypes` | `classes/RestAPI/Controllers/ProductTypes.php` | Product Types REST controller: backs the "Product Types" page of the Products menu (`src/pages/ProductTypes/`) |
 | `VuloCart\RestAPI\Controllers\Products` | `classes/RestAPI/Controllers/Products.php` | Products REST controller: list (paginated), read, create, update, delete, duplicate and bulk-edit products |
@@ -73,6 +76,7 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\RestAPI\Cors` | `classes/RestAPI/Cors.php` | Adds CORS headers to the plugin's own REST namespace (`vulocart/v1`) so `@vulocart/sdk` can run on a domain other than this WordPress site (a landing page, a separate app, plain HTML) |
 | `VuloCart\RestAPI\Rest` | `classes/RestAPI/Rest.php` | Plugin-level REST dispatcher: creates the core controllers and calls `register_routes()` on each at `rest_api_init` |
 | `VuloCart\ServiceContainer` | `classes/ServiceContainer.php` | It is separate from the plugin's own `VuloCart::$container` array, which only holds config values and eagerly built services (a service locator) |
+| `VuloCart\Storefront\Discovery` | `classes/Storefront/Discovery.php` | The shopper tools around a product: recently viewed, sharing and comparison |
 | `VuloCart\Storefront\Permalinks` | `classes/Storefront/Permalinks.php` | Where a product's page lives: `/shop/blue-bottle/` (on the shop page), `/product/blue-bottle/` (a base of your choice) or the plain `?product=12` |
 | `VuloCart\Storefront\ProductView` | `classes/Storefront/ProductView.php` | Turns a domain Product into the flat array the storefront blocks print - one place decides what a shopper sees (price, sale state, stock, call-to-action), so every block (image badge, price, add-to-cart) agrees |
 | `VuloCart\Application\ProductStock` | `classes/Application/ProductStock.php` | Stock of products that are not variable: refuses what is not there in the cart and at checkout, and takes a paid order's units once |
@@ -104,6 +108,7 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\Cart\Application\CartService` | `modules/Cart/Application/CartService.php` | Where Cart business logic actually lives - Rest calls only this class, mirroring VuloCart\Application\ProductService's role for Products |
 | `VuloCart\Cart\Domain\Cart` | `modules/Cart/Domain/Cart.php` | Plain domain object |
 | `VuloCart\Cart\Domain\CartItem` | `modules/Cart/Domain/CartItem.php` | Plain domain object, same shape/rules as VuloCart\Domain\Product\Product - no `$wpdb`, no WordPress function calls. `unit_price`/`currency` are a snapshot taken from the Product at the moment it was added… |
+| `VuloCart\Cart\Domain\CartItemRejected` | `modules/Cart/Domain/CartItemRejected.php` | A line item a listener refused (a booking slot that is taken, a plan the customer already has). Its message is translated and safe to show the shopper |
 | `VuloCart\Cart\Domain\CartRepositoryInterface` (interface) | `modules/Cart/Domain/CartRepositoryInterface.php` | The contract Application\CartService depends on - bound to a concrete implementation only in Module::init_classes() (via VuloCart's own ServiceContainer), same seam VuloCart\Domain\Product\ProductRepositoryInterface already… |
 | `VuloCart\Cart\Infrastructure\WPDBCartRepository` | `modules/Cart/Infrastructure/WPDBCartRepository.php` | The only class in this codebase that runs SQL against `vulocart_carts`/ `vulocart_cart_items` - implements Domain\CartRepositoryInterface, bound in Module::init_classes() |
 | `VuloCart\Cart\Install` | `modules/Cart/Install.php` | Owns `vulocart_carts`/`vulocart_cart_items` - module-owned data, so these tables are created here rather than in the plugin-level `VuloCart\Install` (which only owns `vulocart_products`, the plugin's always-on core entity) |
@@ -131,6 +136,7 @@ This page is generated from the class docblocks. If a description looks stale, f
 
 | Class | File | Purpose |
 |---|---|---|
+| `VuloCart\Customer\AccountRest` | `modules/Customer/AccountRest.php` | The customer account page's routes: tabs, a tab's content, the customer's orders. For the signed-in customer only |
 | `VuloCart\Customer\Application\CustomerService` | `modules/Customer/Application/CustomerService.php` | Where Customer business logic lives - Rest calls only this class |
 | `VuloCart\Customer\Domain\Customer` | `modules/Customer/Domain/Customer.php` | The persistent profile this module previously deliberately didn't have (Module.php's own pre-existing docblock explained why a snapshot-only model was enough until now) - every downstream feature this plugin pair's own… |
 | `VuloCart\Customer\Infrastructure\WPDBAddressRepository` | `modules/Customer/Infrastructure/WPDBAddressRepository.php` | Owns `vulocart_customer_addresses` - the real address book `Address\Application\AddressService`'s own docblock (pre-dating this pass) explicitly said this plugin didn't have yet |
@@ -164,7 +170,9 @@ This page is generated from the class docblocks. If a description looks stale, f
 | `VuloCart\Order\Application\OrderService` | `modules/Order/Application/OrderService.php` | Where order business logic lives; the REST controller calls only this class. `anonymise()` clears an order's personal data (Tools → Erase Personal Data) |
 | `VuloCart\Order\Domain\FulfillmentStatus` | `modules/Order/Domain/FulfillmentStatus.php` | Fulfillment status of an order: the other of the two independent statuses an order tracks (see PaymentStatus). `DRAFT` is an order an admin created manually (OrderService::create_manual_order()) that has not been placed with… |
 | `VuloCart\Order\Domain\Order` | `modules/Order/Domain/Order.php` | Plain domain object. `order_number` is the human-facing identifier shown to the buyer; `access_token` is the order's equivalent of a cart's `token`: an opaque value only the buyer (or whoever the order was emailed to) holds,… |
+| `VuloCart\Order\Domain\OrderCharges` | `modules/Order/Domain/OrderCharges.php` | Amounts added to an order besides its products, shipping and tax, such as a rental's refundable deposit |
 | `VuloCart\Order\Domain\OrderItem` | `modules/Order/Domain/OrderItem.php` | Plain domain object, same shape/rules as VuloCart\Cart\Domain\CartItem - but `title` is snapshotted here too (CartItem doesn't store one; its Rest layer resolves it live from the Product on every read), because an Order is a… |
+| `VuloCart\Order\Domain\OrderRefused` | `modules/Order/Domain/OrderRefused.php` | An order refused after its payment was started. The message also says what happened to the money |
 | `VuloCart\Order\Domain\OrderRepositoryInterface` (interface) | `modules/Order/Domain/OrderRepositoryInterface.php` | The contract Application\OrderService depends on - bound to a concrete implementation only in Module::wire_services() (via VuloCart's own ServiceContainer), same seam every other *RepositoryInterface in this codebase already… |
 | `VuloCart\Order\Domain\PaymentStatus` | `modules/Order/Domain/PaymentStatus.php` | Payment status of an order: one of the two independent statuses an order tracks (the other is FulfillmentStatus), so "has it been paid?" and "has it been shipped?" are separate columns |
 | `VuloCart\Order\Infrastructure\WPDBOrderRepository` | `modules/Order/Infrastructure/WPDBOrderRepository.php` | The only class in this codebase that runs SQL against `vulocart_orders`/ `vulocart_order_items` - implements Domain\OrderRepositoryInterface, bound in Module::wire_services() |
@@ -176,7 +184,9 @@ This page is generated from the class docblocks. If a description looks stale, f
 
 | Class | File | Purpose |
 |---|---|---|
+| `VuloCart\Payment\Application\AbandonedPayments` | `modules/Payment/Application/AbandonedPayments.php` | Returns the money of shoppers who paid and never got an order (hourly) |
 | `VuloCart\Payment\Application\GatewayRegistry` | `modules/Payment/Application/GatewayRegistry.php` | Where every `PaymentGatewayInterface` implementation becomes known to `PaymentService` - collected via the `vulocart_payment_gateways` filter (fired once, lazily, on first use), the exact same "module contributes an array… |
+| `VuloCart\Payment\Application\OrderPayments` | `modules/Payment/Application/OrderPayments.php` | Pays for an order that already exists: one the store wrote by hand, a renewal, or a payment that failed |
 | `VuloCart\Payment\Application\PaymentService` | `modules/Payment/Application/PaymentService.php` | The Payment Framework's own orchestrator - the only class that talks to both `GatewayRegistry` (resolve which gateway) and `WPDBTransactionLedger` (record what happened) |
 | `VuloCart\Payment\Domain\PaymentContext` | `modules/Payment/Domain/PaymentContext.php` | What `PaymentService` hands a gateway's `authorize()`/`capture()`/ `refund()`/`cancel()` - everything a gateway needs to act, without the gateway ever touching a Cart/Order object directly (Payment has no dependency on either… |
 | `VuloCart\Payment\Domain\PaymentGatewayInterface` (interface) | `modules/Payment/Domain/PaymentGatewayInterface.php` | The one contract every payment method implements: the three offline gateways and the Stripe and PayPal gateways of this plugin, and vulocart-pro's Razorpay gateway. `PaymentService` and `GatewayRegistry` never know which concrete class… |

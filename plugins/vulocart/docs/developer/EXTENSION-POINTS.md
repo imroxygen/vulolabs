@@ -14,7 +14,7 @@ Every hook, filter and JavaScript slot that vulocart-pro and third parties use t
 | `vulocart_after_installed` | action | none | Fired once the core tables are created |
 | `vulocart_settings_updated` | action | the full stored settings | Fired after a settings save |
 | `vulocart_update_pro_data` | filter | `array` | Pro reports its version and account link here |
-| `vulocart_is_data_populated` | filter | `false` | Pro answers `true` while installed, active and licensed. Read it through `Utill::vulocart_is_populated()` |
+| `vulocart_has_populated_data` | filter | `false` | Pro answers `true` while installed, active and licensed. Read it through `Utill::vulocart_is_data_populated()` |
 | `vulocart_rest_controllers` | filter | `array<string, WP_REST_Controller>` | Add a controller to the central dispatcher. Anything that is not a `WP_REST_Controller` is ignored |
 | `vulocart_migrator_classes` | filter | `string[]` class names | Add a store migrator to the Dashboard's migration card: a class implementing `VuloCart\Migration\MigratorInterface` (extend `AbstractMigrator` for the mapping and batching) |
 
@@ -80,6 +80,14 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_cart_item_needs_shipping` | filter | `$needs`, `$product`, `$meta` | Whether a cart or order line is shipped. Free says yes for physical, rental and bundle products, subscription boxes and physical gift cards. When no line ships, the checkout drops the Shipping step and the shipping address, and the order is priced without shipping |
 | `vulocart_order_item_stock_lines` | filter | `[{product_id, quantity, variant_id}]`, `$order_item`, `$order` | Which products' stock an order line uses (a bundle answers with its contents). Read it through `VuloCart()->order_service->stock_lines()` wherever stock is taken |
 | `vulocart_take_product_stock` | filter | `false`, `$product_id`, `$quantity`, `$order` | Return true when your module took the units of a paid order from its own stock (vulocart-pro's warehouses); Free then leaves the product's count alone. Runs once per product and order. To take units later than payment, call `ProductStock::take_units()`, which asks this filter too |
+
+## Emails to customers
+
+Send an email to a customer with `VuloCart\Notifications\Mailer::send( $id, $to, $subject, $text, $args )`, not with `wp_mail()`. It then uses the store's sender address, and gets the look and words the merchant chose in vulocart-pro's Email Templates. `$text` is plain text with an empty line between paragraphs. Optional `$args`: `html` (the same as HTML, without a frame), `order`, `name` (the recipient, when not the order's customer), `product` (a name), `link` (the next step, when it is not the last link in the text), `attachments`. `Mailer::button( $label, $url )` makes a button for `html`.
+
+| Hook | Type | Arguments | Purpose |
+|---|---|---|---|
+| `vulocart_email` | filter | `$email`, `$id`, `$args` | Change an email before it is sent (`to`, `subject`, `text`, `html`, `from_name`, `from_email`, `attachments`), or return null to not send it |
 
 ## What the buyer receives with an order
 

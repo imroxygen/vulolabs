@@ -14,6 +14,7 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 | `test-product-stock.php` | Sold-out, too-many and unpublished products are refused in the cart and at checkout; stock is taken once, when paid; the update of the orders table; an order needs a shipping method offered for its address |
 | `test-payments.php` | Stripe and PayPal checkouts, both answered by the test: 3-D Secure, payments that are too small, already used, from another cart or made up, webhooks out of order; a refused order gives the payment back (refund, release, one that clears later, one the gateway keeps); refused refunds, captures and releases change nothing; payments left without an order are returned by the hourly job |
 | `test-order-payments.php` | Paying an existing order online: who can, which orders, one payment per order, unusable payments, webhooks, the link in the payment request |
+| `test-order-charges.php` | An amount a module adds to an order, such as a rental deposit: on top of the total, neither taxed nor discounted |
 | `test-sales-reports.php` | Gross, discounts, shipping, tax, refunds and net for a period, buckets, breakdowns, the previous period, admin access |
 | `test-setup.php` | The setup wizard: opens for a new store only (not on a bulk activation or a store that already runs), creates each page once with valid blocks, admin access, finishing is remembered |
 | `test-dashboard.php` | Dashboard revenue after part refunds, full refunds and unpaid orders |

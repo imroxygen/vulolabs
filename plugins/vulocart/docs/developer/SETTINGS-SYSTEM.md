@@ -29,6 +29,7 @@ Other options the plugin uses:
 | Key | Default | Where it is set |
 |---|---|---|
 | `default_currency` | `USD` | General |
+| `store_address`, `store_city`, `store_postcode`, `store_country`, `store_state` | empty | General (Store location) |
 | `ask_product_type` | on | General |
 | `low_stock_threshold` | 5 | General |
 | `listing_template` | `grid` | General (`grid`, `compact`, `list`, `showcase`) |
@@ -42,13 +43,14 @@ Other options the plugin uses:
 | `checkout_extras` | none | Checkout (Pro: `order_notes`, `address_autocomplete`) |
 | `guest_checkout_enabled` | on | Checkout |
 | `require_terms_acceptance`, `checkout_terms_url` | off, empty | Checkout |
-| `enable_manual_payment`, `default_payment_status`, `enable_bank_transfer`, `bank_transfer_instructions`, `enable_cash_on_delivery`, `payment_capture_mode` | see [PAYMENT-FRAMEWORK](PAYMENT-FRAMEWORK.md#settings) | Payments |
+| The payment method keys (offline methods, Stripe, PayPal) and `payment_capture_mode` | see [PAYMENT-FRAMEWORK](PAYMENT-FRAMEWORK.md#settings) | Payments |
 | `flat_rate_shipping_cost` | 0 | Shipping & Tax → Shipping rates |
-| `tax_based_on`, `prices_include_tax`, `tax_shipping`, `store_country`, `store_state` | `shipping`, off, on, empty, empty | Shipping & Tax → Tax |
+| `tax_based_on`, `prices_include_tax`, `tax_shipping` | `shipping`, off, on | Shipping & Tax → Tax |
 | `default_tax_rate_percent` | 0 | Flat fallback rate, used only until tax rates exist |
 | `send_order_confirmation_email`, `send_status_update_email`, `notification_from_email` | on, on, empty | Integrations |
 | `mcp_api_key` | empty | Integrations |
-| `enable_debug_logging` | off | Advanced |
+| `enable_debug_logging` | off | Advanced → Logs (*What to record*: off is Basic, on is Advanced) |
+| `keep_data_uninstall` | `keep_data` | Advanced → Uninstall |
 
 Pro gateways add their own keys, prefixed `vulocart_pro_{gateway}_…`.
 
@@ -68,9 +70,9 @@ A tab that is not a plain field list sets `PanelComponent` (Payments, Modules, T
 | 1 | General | `General.ts` |
 | 3 | Checkout | `Checkout.ts` |
 | 4 | Payments | `Payments.ts` |
-| 5 | Shipping & Tax (Shipping rates, Zones, Packaging, Tax) | `Shipping_and_Tax/` |
+| 5 | Shipping & Tax (Shipping rates, Zones, Packages, Tax) | `Shipping_and_Tax/` |
 | 7 | Integrations (Email, MCP, VuloCloud AI) | `Integrations.ts` |
-| 8 | Advanced (Logging, Debug log) | `Advanced/` |
+| 8 | Advanced (Logs, Uninstall) | `Advanced/` |
 | 9 | Modules | `Modules.ts` |
 | 90 | Licensing (Pro) | `Licensing.ts` |
 

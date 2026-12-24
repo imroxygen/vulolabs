@@ -31,7 +31,7 @@ A cost of 0 is shown as "Free shipping".
 
 ### Zones
 
-Go to **Settings → Shipping & Tax → Zones** and click **Add Zone**. A zone is a set of places that share rates, for example *Domestic* or *Europe*.
+Go to **Settings → Shipping & Tax → Zones** and click **Add zone**. A zone is a set of places that share rates, for example *Domestic* or *Europe*.
 
 | Field | What it does |
 |---|---|
@@ -44,7 +44,7 @@ Deleting a zone deletes its rates.
 
 ### Zone rates
 
-Under the flat rate on **Shipping rates**, the **Zone rates** list says what each zone costs. Click **Add Rate**:
+Under the flat rate on **Shipping rates**, the **Zone rates** list says what each zone costs. Click **Add rate**:
 
 | Field | What it does |
 |---|---|
@@ -61,9 +61,9 @@ Cart weight is each product's weight (the **Shipping** card of the product) time
 
 **Example.** Zone *Domestic* (US). Rate *Standard*: base cost 5, min weight 0, max weight 10, cost per weight unit 1, free above 100. A 3 kg cart of $50 pays 5 + (3 − 0) × 1 = $8; the same cart at $120 ships free. A 12 kg cart matches no band of this rate, so add a second rate from 10 up.
 
-### Packaging, live carrier rates and labels (Pro)
+### Packages, live carrier rates and labels (Pro)
 
-With VuloCart Pro and the same Shipping card, you also get **Packaging** presets, live carrier rates, tracked shipments, label purchase, returns and local pickup. Live carrier quotes are offered alongside your zone rates. See the Pro guide on [shipping and fulfillment](../../../../../plugins/vulocart-pro/docs/user/SHIPPING-AND-FULFILLMENT.md).
+With VuloCart Pro and the same Shipping card, you also get **Packages** (the boxes you ship in), live carrier rates, tracked shipments, label purchase, returns and local pickup. Live carrier quotes are offered alongside your zone rates. See the Pro guide on [shipping and fulfillment](../../../../../plugins/vulocart-pro/docs/user/SHIPPING-AND-FULFILLMENT.md).
 
 ## Tax
 
@@ -79,10 +79,7 @@ Go to **Settings → Shipping & Tax → Tax**.
 
 ### Store address
 
-| Setting | What it does |
-|---|---|
-| **Country** | Where you sell from. Used when tax is based on the store address, and when an order has no address yet |
-| **State / region code** | The code your tax rates use, for example CA, NY or KA. Leave empty if you have none |
+When tax is based on the store address, or an order has no address yet, VuloCart uses **Settings → General → Store location**. Enter the state or region as the code your tax rates use, for example CA, NY or KA.
 
 ### Tax rates
 

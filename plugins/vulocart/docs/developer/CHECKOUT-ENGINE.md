@@ -85,7 +85,7 @@ The server also re-checks guest checkout, phone number and terms acceptance acco
 
 ## Delivery: where "Proceed to checkout" leads
 
-Setting `checkout_delivery` (Settings → Checkout → Checkout opens as) is `page` by default. vulocart-pro adds `popup`, `drawer`, `hosted` and `one_click`. `Block::resolve_checkout_delivery()` returns the value that is actually usable (a Pro choice falls back to `page` when its module is not active), and `vulocartFrontendData` carries it to the storefront scripts. The filter `vulocart_checkout_delivery` can change the result.
+Setting `checkout_delivery` (Settings → Checkout → Open checkout as) is `page` by default. vulocart-pro adds `popup`, `drawer`, `hosted` and `one_click`. `Block::resolve_checkout_delivery()` returns the value that is actually usable (a Pro choice falls back to `page` when its module is not active), and `vulocartFrontendData` carries it to the storefront scripts. The filter `vulocart_checkout_delivery` can change the result.
 
 ## Checkout on any website
 

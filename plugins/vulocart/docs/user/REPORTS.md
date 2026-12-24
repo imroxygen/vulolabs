@@ -47,10 +47,11 @@ The Dashboard tells you how today and the last few weeks are going. Reports answ
 - An order counts once it is **paid**. Unpaid, failed, draft and cancelled orders are left out.
 - It counts on the **day it was placed**, in your site's timezone (Settings → General in WordPress).
 - A refund counts against the order it belongs to, so refunding a March order lowers March.
+- Amounts are added up as they are and shown in your store currency. Nothing is converted, so if you sell in several currencies the totals mix them.
 - A week starts on the day set under **Settings → General → Week Starts On** in WordPress.
 
 ## Related
 
-- [DASHBOARD](DASHBOARD.md): today, the to-do list and your stock.
+- [DASHBOARD](DASHBOARD.md): today's takings and your to-do list.
 - [ORDERS](ORDERS.md): refunds and payment status.
 - [COUPONS](COUPONS.md): the codes in the Coupons section.

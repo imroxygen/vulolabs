@@ -14,7 +14,7 @@ Codes are how most stores run a sale, thank a returning customer or track a camp
 
 ### Create a coupon
 
-1. Go to **Marketing → Coupons** and click **Add Coupon**.
+1. Go to **Marketing → Coupons** and click **Add coupon**.
 2. Enter the **Code**. Shoppers can type it in any case: `summer10` and `SUMMER10` are the same code.
 3. Choose the **Discount type** (*Percentage off* or *Fixed amount off*) and the **Amount**.
 4. Optional: set a **Minimum order**, a **Usage limit** or an **Expires** date.

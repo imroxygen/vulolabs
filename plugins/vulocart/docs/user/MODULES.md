@@ -23,7 +23,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Shipping** | Shipping zones by country and region, zone rates by weight with free shipping above an order total, a flat rate everywhere else | Live carrier rates and labels, packaging, tracked shipments, returns, local pickup |
+| **Shipping** | Shipping zones by country and region, zone rates by weight with free shipping above an order total, a flat rate everywhere else | Live carrier rates and labels, packages, tracked shipments, returns, local pickup |
 | **Taxes** | Rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices, presets | Automatic rates with Stripe Tax, EU VAT reverse charge and GSTIN capture |
 
 ### Catalog
@@ -39,9 +39,12 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, upsells |
+| **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, order bumps, upsells |
+| **Affiliates** | - | Partners earn a commission on orders from their own link or coupon; refunds are taken off; their own page in the account |
 | **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
+| **Bookings** | - | Opening hours, a date and time picker, seats per slot, staff and rooms, customer cancellation |
 | **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |
+| **Memberships** | - | Members-only pages, posts and products, a member discount, fixed-term, recurring and lifetime plans, a list of members |
 | **Bundles** | - | Fixed sets and mix & match boxes, stock taken from the products inside, options, downloads inside a bundle |
 | **Pre-orders** | - | Pre-order products with a release date and limit, released on the date or by hand, emails to customers; production time for products made to order |
 | **Rentals** | - | Rent out equipment or a room by the day: a calendar on the product page, a refundable deposit, a list of what is out, due back and late, reminders to customers |
@@ -54,7 +57,6 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Memberships** | - | Members-only pages, posts and products, a member discount, fixed-term, recurring and lifetime plans, a list of members |
 | **Product Reviews** | Approve, reject or delete customer reviews; filter and export; a "to moderate" count on the Dashboard | - |
 | **Customer Growth** | - | Wishlists, saved carts, groups, segments, loyalty and wallet, communication history |
 
@@ -70,6 +72,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | Card | Free | With Pro |
 |---|---|---|
 | **Workflow Builder** | - | Automations that react to orders, payments, refunds, low stock, new customers and deliveries |
+| **Webhooks** | - | Tell Zapier, your bookkeeping or your own system about orders, customers and products as it happens; a log with **Send again** |
 | **AI** | The VuloCloud connection | Product drafting, fraud scoring, support assistants, semantic search |
 | **MCP** | The on/off switch and API key for the MCP server | The MCP server for AI clients |
 
