@@ -35,6 +35,13 @@ export const storeExtraViews: Record< string, EngineView > = {
 		module: 'pricing-rules',
 		pro: true,
 	},
+	'order-bumps': {
+		title: __( 'Order Bumps', 'vulocart' ),
+		description: __( 'Offers a shopper adds with one tick, right above the Place order button.', 'vulocart' ),
+		icon: 'cart',
+		module: 'order-bumps',
+		pro: true,
+	},
 	'gift-cards': {
 		title: __( 'Gift Cards', 'vulocart' ),
 		description: __( 'Stored-value codes a shopper can redeem, partially or fully, toward their order total.', 'vulocart' ),

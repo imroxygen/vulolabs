@@ -68,6 +68,7 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'marketing-coupons', name: __( 'Coupons', 'vulocart' ), desc: __( 'Discount codes.', 'vulocart' ), link: 'admin.php?page=marketing&view=coupons', icon: 'coupon' },
 	{ id: 'marketing-gift-cards', name: __( 'Gift Cards', 'vulocart' ), desc: __( 'Stored-value codes.', 'vulocart' ), link: 'admin.php?page=marketing&view=gift-cards', icon: 'gift-card' },
 	{ id: 'marketing-pricing-rules', name: __( 'Pricing Rules', 'vulocart' ), desc: __( 'Automatic discounts.', 'vulocart' ), link: 'admin.php?page=marketing&view=pricing-rules', icon: 'price' },
+	{ id: 'marketing-order-bumps', name: __( 'Order Bumps', 'vulocart' ), desc: __( 'One-tick offers at checkout.', 'vulocart' ), link: 'admin.php?page=marketing&view=order-bumps', icon: 'cart' },
 	{ id: 'marketing-checkout-links', name: __( 'Payment Links', 'vulocart' ), desc: __( 'Links that open checkout with products already in the cart.', 'vulocart' ), link: 'admin.php?page=marketing&view=checkout-links', icon: 'link' },
 	{ id: 'marketing-checkout-builder', name: __( 'Checkout steps and fields', 'vulocart' ), desc: __( 'Choose which checkout steps and fields are shown.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=settings&subtab=checkout', icon: 'credit-card' },
 	{ id: 'marketing-abandoned', name: __( 'Cart Abandoned', 'vulocart' ), desc: __( 'Checkouts that were never completed.', 'vulocart' ), link: 'admin.php?page=marketing&view=abandoned-checkouts', icon: 'cart' },

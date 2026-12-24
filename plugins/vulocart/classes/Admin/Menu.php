@@ -410,6 +410,7 @@ class Menu {
         $items = array(
             'marketing'                          => __( 'Coupons', 'vulocart' ),
             'marketing&view=pricing-rules'       => __( 'Pricing Rules', 'vulocart' ),
+            'marketing&view=order-bumps'         => __( 'Order Bumps', 'vulocart' ),
             'marketing&view=gift-cards'          => __( 'Gift Cards', 'vulocart' ),
             'marketing&view=abandoned-checkouts' => __( 'Cart Abandoned', 'vulocart' ),
             'marketing&view=checkout-links'      => __( 'Payment Links', 'vulocart' ),

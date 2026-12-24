@@ -45,6 +45,7 @@ export const MODULE_CARD_OF: Record< string, string > = {
 	'abandoned-checkout': 'coupons',
 	'checkout-links': 'coupons',
 	upsells: 'coupons',
+	'order-bumps': 'coupons',
 	'stock-alerts': 'inventory',
 	'product-templates': 'bulk-editor',
 	'csv-import': 'bulk-editor',
@@ -223,7 +224,7 @@ const MODULES_CATALOG: {
 			icon: 'coupon',
 			name: __( 'Marketing', 'vulocart' ),
 			desc: __(
-				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
+				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, order bumps at checkout, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
 				'vulocart'
 			),
 			proModule: false,
@@ -242,6 +243,7 @@ const MODULES_CATALOG: {
 				__( 'List of started-but-unfinished checkouts', 'vulocart' ),
 				__( 'Shareable checkout links', 'vulocart' ),
 				__( 'Upsell and "bought together" blocks on the product page', 'vulocart' ),
+				__( 'Order bumps: one-tick offers at checkout', 'vulocart' ),
 				__( 'QR codes for in-person sales', 'vulocart' ),
 			],
 		},

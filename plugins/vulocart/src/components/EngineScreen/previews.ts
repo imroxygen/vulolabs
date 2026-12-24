@@ -77,6 +77,17 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: EDIT_DELETE,
 	},
+	'order-bumps': {
+		tabs: [ [ all, 3 ], [ active, 2 ], [ inactive, 1 ] ],
+		search: __( 'Search order bumps…', 'vulocart' ),
+		columns: { bump: __( 'Order bump', 'vulocart' ), offer: __( 'Offer', 'vulocart' ), sold: __( 'Sold', 'vulocart' ) },
+		rows: [
+			{ bump: { title: 'Gift wrap', badges: [ [ active, 'active' ] ], details: [ [ 'catalog', 'Every order' ] ] }, offer: '$4.00', sold: '212 · $848.00' },
+			{ bump: { title: 'Care kit with shoes', badges: [ [ active, 'active' ] ], details: [ [ 'catalog', 'Category: Shoes' ] ] }, offer: '$9.60 (20% off)', sold: '74 · $710.40' },
+			{ bump: { title: 'Holiday candle', badges: [ [ inactive, 'inactive' ] ], details: [ [ 'catalog', 'Orders from $50.00' ] ] }, offer: '$12.00', sold: '39 · $468.00' },
+		],
+		icons: EDIT_DELETE,
+	},
 	'gift-cards': {
 		stats: [
 			{ icon: 'gift-card', label: __( 'Outstanding balance', 'vulocart' ), value: '$1,240.00', hint: __( 'across 18 cards', 'vulocart' ) },
