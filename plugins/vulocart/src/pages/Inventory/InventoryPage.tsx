@@ -23,7 +23,7 @@ const STOCK_STATUS_OPTIONS = [
 /** `Inventory::STOCK_TRACKED_TYPES` (classes/RestAPI/Controllers/Inventory.php) - the types this page lists. */
 const TRACKED_TYPE_OPTIONS = [ 'physical', 'rental', 'bundle', 'gift_card' ].map( ( type ) => ( { label: type.replace( '_', ' ' ), value: type } ) );
 
-const STATUS_BADGE: Record< string, string > = { in_stock: 'badge-active', out_of_stock: 'badge-inactive', backorder: 'badge-info' };
+const STATUS_BADGE: Record< string, string > = { in_stock: 'badge-active', out_of_stock: 'badge-danger', backorder: 'badge-info' };
 
 const DEFAULT_PER_PAGE = 20;
 
@@ -340,7 +340,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 				return (
 					<InformationItemComponent
 						title={ row.title as string }
-						badges={ [ { text: String( row.type ).replace( '_', ' ' ), className: 'badge-info' } ] }
+						badges={ [ { text: String( row.type ).replace( '_', ' ' ).replace( /^./, ( letter ) => letter.toUpperCase() ), className: 'badge-info' } ] }
 						descriptions={ row.sku ? [ { label: __( 'SKU', 'vulocart' ), value: String( row.sku ) } ] : [] }
 					/>
 				);
