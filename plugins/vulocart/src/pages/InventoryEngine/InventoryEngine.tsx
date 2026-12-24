@@ -6,7 +6,7 @@ import { InventoryPage } from '../Inventory/InventoryPage';
 import { inventoryExtraViews } from '../Products/extraViews';
 
 interface InventoryEngineProps {
-	/** `overview`|`stock`|`warehouses`|`purchase-orders`|`transfers`|`reservations`|`suppliers`|`history` (vulocart-pro's own Inventory module) - anything else shows the first one. */
+	/** `overview`|`stock`|`warehouses`|`restock`|`purchase-orders`|`transfers`|`reservations`|`suppliers`|`waitlists`|`history` (vulocart-pro's own Inventory module) - anything else shows the first one. */
 	view: string | null;
 }
 
@@ -28,6 +28,13 @@ const views: Record< string, EngineView > = {
 	warehouses: {
 		title: __( 'Warehouses', 'vulocart' ),
 		description: __( 'Where your stock is kept. Orders take stock from the default one.', 'vulocart' ),
+		icon: 'store-inventory',
+		module: moduleId,
+		pro: true,
+	},
+	restock: {
+		title: __( 'Restock', 'vulocart' ),
+		description: __( 'What to order again, how much and by when, from recent sales and delivery times.', 'vulocart' ),
 		icon: 'store-inventory',
 		module: moduleId,
 		pro: true,
