@@ -25,6 +25,8 @@ export interface CheckoutSummary {
 	/** With tax-inclusive prices: the part of the total that is tax. */
 	tax_included?: number;
 	prices_include_tax?: boolean;
+	/** Charged besides products, shipping and tax, e.g. a refundable deposit. */
+	charges?: { id: string; label: string; amount: number }[];
 	total: number;
 }
 

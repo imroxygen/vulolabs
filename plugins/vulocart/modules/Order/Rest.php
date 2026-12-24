@@ -231,7 +231,9 @@ class Rest extends \WP_REST_Controller {
             'shipping_address'   => $order->shipping_address,
             'item_count'         => array_sum( array_map( fn( $item ) => $item->quantity, $order->items ) ),
             'items'              => array_map( array( $this, 'format_order_item_for_response' ), $order->items ),
-            'discount_total'     => max( 0, round( (float) $order->subtotal + (float) $order->shipping_cost + (float) $order->tax_amount - (float) $order->total, 2 ) ),
+            'discount_total'     => \VuloCart\Order\Domain\OrderCharges::discount( $order ),
+            // Charged besides products, shipping and tax, e.g. a refundable deposit.
+            'charges'            => \VuloCart\Order\Domain\OrderCharges::of_order( $order ),
             // The coupon codes the order used and what each took off (Coupons module). `coupon` is the first, or null.
             'coupons'            => \VuloCart\Coupons\Discounts::order_coupons( $order->meta ),
             'coupon'             => \VuloCart\Coupons\Discounts::order_coupons( $order->meta )[0] ?? null,

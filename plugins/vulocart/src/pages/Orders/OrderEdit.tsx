@@ -1,6 +1,6 @@
 /* global vulocartLocalizer */
 import { billingText } from '../../lib/priceText';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { Fragment, useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
@@ -90,6 +90,8 @@ interface OrderDetail {
 	item_count: number;
 	items: OrderItem[];
 	discount_total: number;
+	/** Charged besides products, shipping and tax, e.g. a refundable deposit. */
+	charges?: { id: string; label: string; amount: number }[];
 	/** The coupon codes the order used, and what each took off. `coupon` is the first. */
 	coupons?: { code: string; discount: number }[];
 	/** Set on an order copied from WooCommerce (classes/Migration/WooCommerceMigrator.php). */
@@ -953,6 +955,9 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								{ order.discount_total > 0 && summaryRow( order.coupons?.length || order.coupon ? sprintf( /* translators: %s: coupon codes, comma-separated. */ __( 'Discount · %s', 'vulocart' ), ( order.coupons?.length ? order.coupons : [ order.coupon! ] ).map( ( used ) => used.code ).join( ', ' ) ) : __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
 								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
 								{ order.tax_amount > 0 && summaryRow( __( 'Tax', 'vulocart' ), formatMoney( Number( order.tax_amount ), order.currency ) ) }
+								{ ( order.charges ?? [] ).map( ( charge ) => (
+									<Fragment key={ charge.id }>{ summaryRow( charge.label, formatMoney( charge.amount, order.currency ) ) }</Fragment>
+								) ) }
 								{ summaryRow( __( 'Total', 'vulocart' ), formatMoney( Number( order.total ), order.currency ), 'is-total' ) }
 							</div>
 							<div className="vc-order-sum is-settlement">

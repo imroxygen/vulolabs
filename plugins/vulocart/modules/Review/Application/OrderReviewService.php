@@ -130,7 +130,8 @@ class OrderReviewService {
             );
         }
 
-        $total = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount, $cart->currency );
+        $charges = \VuloCart\Order\Domain\OrderCharges::for_cart( $cart );
+        $total   = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount + \VuloCart\Order\Domain\OrderCharges::total( $charges ), $cart->currency );
 
         /**
          * `vulocart_order_total` - the one place a cart's final total gets
@@ -147,7 +148,7 @@ class OrderReviewService {
          * `$coupon_code` parameter Free itself has no concept of.
          *
          * @param float                                                                            $total   Pre-discount total.
-         * @param array{cart_token: string, subtotal: float, shipping_cost: float, tax_amount: float} $context
+         * @param array{cart_token: string, subtotal: float, shipping_cost: float, tax_amount: float, charges: array} $context
          */
         $total = (float) apply_filters(
             'vulocart_order_total',
@@ -157,6 +158,7 @@ class OrderReviewService {
                 'subtotal'      => $totals['subtotal'],
                 'shipping_cost' => $shipping_cost,
                 'tax_amount'    => $tax_amount,
+                'charges'       => $charges,
             )
         );
 
@@ -175,6 +177,8 @@ class OrderReviewService {
             'tax_lines'              => $tax['lines'],
             'tax_included'           => (float) $tax['included'],
             'prices_include_tax'     => (bool) $tax['inclusive'],
+            // Added besides products, shipping and tax, e.g. a refundable deposit.
+            'charges'                => $charges,
             'total'                  => $total,
         );
     }

@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * `vulocart_order_sections` filter, and the account's Downloads tab lists them all. Files uploaded from the product
  * editor are kept in a folder closed to direct requests (Application\PrivateFiles).
  *
- * License keys (Software & keys) are not delivered here: that kind needs a licensing module
- * (`ProductTypes::SUBTYPE_MODULES`).
+ * License keys are not made here: Software & keys needs VuloCart Pro's Software Licensing module
+ * (`ProductTypes::SUBTYPE_MODULES`), which has this one deliver the file.
  *
  * @class       Module class
  * @version     1.0.0

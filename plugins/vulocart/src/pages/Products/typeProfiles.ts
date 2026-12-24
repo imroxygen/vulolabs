@@ -17,7 +17,7 @@ export interface TypeDetailField {
 	key: string;
 	label: string;
 	/** `file`: a private upload or a pasted link (DownloadFileField). */
-	kind: 'text' | 'number' | 'select' | 'checkbox' | 'date' | 'file';
+	kind: 'text' | 'lines' | 'number' | 'select' | 'checkbox' | 'date' | 'file';
 	options?: { label: string; value: string }[];
 	hint?: string;
 	/** Show only for these subtypes; omitted = every subtype of the type. */
@@ -65,13 +65,6 @@ export interface TypeProfile {
 
 const NONE: CardNeeds = { variants: false, inventory: false, shipping: false, shippingPolicy: false, cancellation: false, specs: false };
 
-const PERIODS = [
-	{ label: __( 'Per hour', 'vulocart' ), value: 'hour' },
-	{ label: __( 'Per day', 'vulocart' ), value: 'day' },
-	{ label: __( 'Per week', 'vulocart' ), value: 'week' },
-	{ label: __( 'Per month', 'vulocart' ), value: 'month' },
-];
-
 export const TYPE_PROFILES: TypeProfile[] = [
 	{
 		value: 'physical',
@@ -116,8 +109,10 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'download_url', label: __( 'File', 'vulocart' ), kind: 'file', subtypes: [ 'download', 'software' ], hint: __( 'Upload the file to keep it private, or paste a link. Buyers get their own link once they have paid.', 'vulocart' ) },
 			{ key: 'download_limit', label: __( 'Download limit', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank for unlimited downloads.', 'vulocart' ) },
 			{ key: 'download_expiry_days', label: __( 'Link expires after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank to never expire.', 'vulocart' ) },
-			{ key: 'activations_limit', label: __( 'Sites / devices per key', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'How many activations one license allows.', 'vulocart' ) },
-			{ key: 'validity_days', label: __( 'License valid for (days)', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for a lifetime license.', 'vulocart' ) },
+			{ key: 'activations_limit', label: __( 'Sites / devices per key', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for no limit. With several prices, each can have its own number.', 'vulocart' ) },
+			{ key: 'validity_days', label: __( 'License valid for (days)', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for a lifetime license. One bought as a subscription lasts as long as the subscription.', 'vulocart' ) },
+			{ key: 'software_version', label: __( 'Current version', 'vulocart' ), kind: 'text', subtypes: [ 'software' ], hint: __( 'Such as 1.4.0. After uploading a new file, raise it so that customers’ sites offer the update.', 'vulocart' ) },
+			{ key: 'software_changelog', label: __( 'What is new', 'vulocart' ), kind: 'lines', subtypes: [ 'software' ], hint: __( 'Shown to customers with the update.', 'vulocart' ) },
 			{ key: 'access_url', label: __( 'Access link', 'vulocart' ), kind: 'text', subtypes: [ 'access' ], hint: __( 'Where the customer goes after paying. They reach it through their own link, which you can reset from the order.', 'vulocart' ) },
 		],
 	},
@@ -279,15 +274,17 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{
 				value: 'equipment',
 				label: __( 'Equipment', 'vulocart' ),
-				hint: __( 'Gear that is shipped or collected.', 'vulocart' ),
+				hint: __( 'Gear that is shipped or collected. Stock is how many you can rent out at once.', 'vulocart' ),
 				cards: { inventory: true, shipping: true, shippingPolicy: true },
 			},
-			{ value: 'space', label: __( 'Space or venue', 'vulocart' ), hint: __( 'Used on site, nothing ships.', 'vulocart' ) },
+			{ value: 'space', label: __( 'Space or venue', 'vulocart' ), hint: __( 'Used on site, nothing ships. One customer at a time.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'rental_period', label: __( 'Rental period', 'vulocart' ), kind: 'select', options: PERIODS },
-			{ key: 'deposit_amount', label: __( 'Deposit amount', 'vulocart' ), kind: 'number' },
-			{ key: 'late_fee_per_day', label: __( 'Late fee per day', 'vulocart' ), kind: 'number', subtypes: [ 'equipment' ] },
+			{ key: 'rental_min_days', label: __( 'Shortest rental (days)', 'vulocart' ), kind: 'number', hint: __( 'Leave blank for one day.', 'vulocart' ) },
+			{ key: 'rental_max_days', label: __( 'Longest rental (days)', 'vulocart' ), kind: 'number', hint: __( 'Leave blank for no limit.', 'vulocart' ) },
+			{ key: 'rental_notice_days', label: __( 'Notice (days)', 'vulocart' ), kind: 'number', hint: __( 'How many days ahead a rental can start at the earliest. Leave blank to allow today.', 'vulocart' ) },
+			{ key: 'rental_prep_days', label: __( 'Days between rentals', 'vulocart' ), kind: 'number', hint: __( 'Kept free after each rental, to get it back, clean and check it.', 'vulocart' ) },
+			{ key: 'deposit_amount', label: __( 'Refundable deposit', 'vulocart' ), kind: 'number', hint: __( 'For each unit, charged with the order. You return it when the rental comes back.', 'vulocart' ) },
 			{ key: 'capacity', label: __( 'Capacity (people)', 'vulocart' ), kind: 'number', subtypes: [ 'space' ] },
 		],
 	},
@@ -406,8 +403,7 @@ export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; 
 		preorder: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
 		made_to_order: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
 	},
-	// Not built yet: the kind stays locked until a Software Licensing module exists.
-	digital: { software: { module: 'licensing', name: __( 'Software Licensing', 'vulocart' ), soon: true } },
+	digital: { software: { module: 'licensing', name: __( 'Software Licensing', 'vulocart' ) } },
 };
 
 /** The module a kind needs while it is switched off, or null when the kind can be used. */

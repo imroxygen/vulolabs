@@ -51,6 +51,8 @@ interface AccountOrder {
 	subtotal: number;
 	shipping_cost: number;
 	tax_amount: number;
+	/** Charged besides products, shipping and tax, e.g. a refundable deposit. */
+	charges?: { id: string; label: string; amount: number }[];
 	total: number;
 	item_count: number;
 	items: OrderLine[];
@@ -188,6 +190,12 @@ function OrderDetail( { order, onBack, onPaid }: { order: AccountOrder; onBack?:
 						<dd>{ formatMoney( order.tax_amount, order.currency ) }</dd>
 					</div>
 				) }
+				{ ( order.charges ?? [] ).map( ( charge ) => (
+					<div key={ charge.id }>
+						<dt>{ charge.label }</dt>
+						<dd>{ formatMoney( charge.amount, order.currency ) }</dd>
+					</div>
+				) ) }
 				<div className="is-total">
 					<dt>{ __( 'Total', 'vulocart' ) }</dt>
 					<dd>{ formatMoney( order.total, order.currency ) }</dd>

@@ -118,8 +118,8 @@ class ProductTypes extends \WP_REST_Controller {
         'rental'       => array(
             'module' => 'rentals',
             'label'  => 'Rentals',
-            'page'   => null,
-            'view'   => null,
+            'page'   => 'orders',
+            'view'   => 'rentals',
         ),
         'bundle'       => array(
             'module' => 'bundles',
@@ -136,8 +136,8 @@ class ProductTypes extends \WP_REST_Controller {
         'license'      => array(
             'module' => 'licensing',
             'label'  => 'Software Licensing',
-            'page'   => null,
-            'view'   => null,
+            'page'   => 'orders',
+            'view'   => 'licenses',
         ),
     );
 
@@ -154,7 +154,7 @@ class ProductTypes extends \WP_REST_Controller {
 
     /**
      * Subtypes that only work while a module is active: type => subtype => module id. Product Variants ships in this
-     * plugin, Pre-orders in vulocart-pro; Software Licensing is not built yet. While the module is off no product can become that
+     * plugin, Pre-orders and Software Licensing in vulocart-pro. While the module is off no product can become that
      * subtype, and products that already are stay as they are but cannot be bought (see `purchase_block_reason()`), so
      * nothing is deleted and nothing is sold without the module.
      *

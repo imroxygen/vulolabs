@@ -63,7 +63,7 @@ Connect your site to VuloCloud to use AI features. See [AI](AI.md).
 
 ## Advanced
 
-Two sub-tabs.
+Three sub-tabs.
 
 **Logging**
 
@@ -72,6 +72,12 @@ Two sub-tabs.
 | **Enable debug logging** | Records problems, such as a module that failed to load, in a log file. Leave it off unless you are fixing a problem |
 
 **Debug log** shows the last entries across the full width of the page, with **Download**, **Copy** and **Clear** buttons. The file is kept in `wp-content/uploads/vulocart-logs/` and is not reachable from the web.
+
+**Uninstall**
+
+| Setting | What it does |
+|---|---|
+| **When VuloCart is deleted** | **Keep data** (the default) leaves everything in place, so reinstalling picks up where you left off. **Delete everything** removes products, orders, customers, coupons, settings and private download files for good. The pages VuloCart created, and VuloCart Pro's own data, stay either way |
 
 ## Related
 

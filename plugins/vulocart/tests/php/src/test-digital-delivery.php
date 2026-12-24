@@ -175,4 +175,33 @@ class Test_Digital_Delivery extends TestCase {
 		$this->assertSame( 0, VuloCart()->access_pages->post_for_url( 'https://courses.example.com/lesson-1' ) );
 		$this->assertStringContainsString( 'secret lesson', $this->content_of( $page ) );
 	}
+
+	/**
+	 * The product page, and what a visitor can ask the REST API, never give away the file or the access link.
+	 */
+	public function test_links_are_not_public() {
+		foreach ( array( 'download', 'access' ) as $kind ) {
+			$product = $this->product(
+				10,
+				array(
+					'type' => 'digital',
+					'meta' => array(
+						'subtype'      => $kind,
+						'type_details' => array(
+							'download_url'   => 'https://files.test/secret-file.zip',
+							'access_url'     => 'https://club.test/secret-door',
+							'download_limit' => 3,
+						),
+					),
+				)
+			);
+			$view    = \VuloCart\Storefront\ProductView::make_detail( $product, 'https://store.test/shop/' );
+			$this->assertStringNotContainsString( 'secret', (string) wp_json_encode( $view ), $kind );
+			$this->assertContains( 'Download limit', array_column( $view['details'], 'key' ) );
+
+			foreach ( array( '/products', '/products/' . $product->id ) as $route ) {
+				$this->assertStringNotContainsString( 'secret', (string) wp_json_encode( $this->rest( 'GET', $route )[1] ), $kind . ' ' . $route );
+			}
+		}
+	}
 }

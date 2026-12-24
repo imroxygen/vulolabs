@@ -53,6 +53,34 @@ class PrivateFiles {
     }
 
     /**
+     * Deletes the private folder and everything in it (uninstall with "Delete everything").
+     *
+     * @return void
+     */
+    public static function delete_all(): void {
+        $base = self::base_path();
+
+        if ( ! is_dir( $base ) || is_link( untrailingslashit( $base ) ) ) {
+            return;
+        }
+
+        $items = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator( $base, \FilesystemIterator::SKIP_DOTS ),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+
+        foreach ( $items as $item ) {
+            if ( $item->isDir() && ! $item->isLink() ) {
+                @rmdir( $item->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own folder; one that will not go is only left behind.
+            } else {
+                wp_delete_file( $item->getPathname() );
+            }
+        }
+
+        @rmdir( $base ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- same as above.
+    }
+
+    /**
      * Creates the private folder and the files that close it to direct requests.
      *
      * @return bool Whether the folder exists afterwards.

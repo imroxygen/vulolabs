@@ -353,7 +353,8 @@ class OrderService {
         $payment_service        = $this->resolve_optional_service( 'payment_service' );
         $initial_payment_status = $payment_service ? $payment_service->get_initial_payment_status() : PaymentStatus::PENDING;
 
-        $total = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount, $cart->currency );
+        $charges = \VuloCart\Order\Domain\OrderCharges::for_cart( $cart );
+        $total   = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount + \VuloCart\Order\Domain\OrderCharges::total( $charges ), $cart->currency );
 
         // Same `vulocart_order_total` filter, same $context shape, as
         // Review\Application\OrderReviewService::build_summary()'s own
@@ -368,6 +369,7 @@ class OrderService {
                 'subtotal'      => $totals['subtotal'],
                 'shipping_cost' => $shipping_cost,
                 'tax_amount'    => $tax_amount,
+                'charges'       => $charges,
             )
         );
 
@@ -427,6 +429,10 @@ class OrderService {
             $tax_amount,
             $payment_method
         );
+
+        if ( $charges ) {
+            $order->meta['charges'] = $charges;
+        }
 
         $order = $this->repository->insert( $order );
 

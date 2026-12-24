@@ -72,6 +72,7 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_purchasable_price_types` | filter | `string[]` | Say which price types the cart will sell |
 | `vulocart_customer_high_value_threshold` | filter | `500` | Amount above which a customer counts as high value |
 | `item_data` / `data-vulocart-item-field` | markup | inputs inside `.vulocart-purchase` | `blocks/view.js` sends every `[data-vulocart-item-field]` input in the purchase block as `item_data[name]`, leaving out checkboxes and radios that are not ticked; one with `data-vulocart-item-required="message"` must be filled first. A 409 refusal is shown under the button and fires `vulocart:add-refused` |
+| `window.vulocartRequest( path, options )` | JS function | REST path, `fetch()` options | Sends a store request as the signed-in shopper (REST nonce, and again as a guest if it has expired). Use it for cart requests, or member prices and products are lost. Script handle `vulocart-storefront-launch` |
 | `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current`, `from`, `quick_add`, `sold_out`, `cta`). `availability` is said instead of "In stock" ("Pre-order"); `stock_qty` replaces the count behind "Only 3 left" |
 | `vulocart_storefront_product_sections` | filter | `string[]`, `$product` | Extra HTML sections on the product page (the "Product Extras" block) |
 | `vulocart_frontend_config_printed` | action | none | Fires on `wp_head`, after `vulocartFrontendData` is enqueued; enqueue your own storefront script and its data here (with `wp_add_inline_script()`, not a printed tag) |
@@ -88,6 +89,8 @@ Every place a buyer sees an order (the order emails, the checkout's confirmation
 | `vulocart_order_sections` | filter | `$sections`, `$order`, `$context` | Add what a buyer receives: download links, gift card codes, booking details, license keys. `$context` is `confirmation` (thank-you page and order email), `tracking`, `account`, `payment_status`, `fulfillment_status` (status emails) or `downloads` (the resend email) |
 | `vulocart_order_email_item_lines` | filter | `string[]`, `$order_item`, `$order`, `$context` | Plain-text lines printed under one line item in the order emails. Starts with the line's own `details` |
 | `vulocart_download_served` | action | `$grant`, `$target` | A buyer's download is starting (Free's Downloads module) |
+| `vulocart_delivered_digital_kinds` | filter | `string[]` | Which kinds of digital products Downloads delivers. Pro's Software Licensing adds `software` |
+| `vulocart_download_file_ref` | filter | `$ref`, `$grant` | The file or URL a download link gives; the one from the time of purchase by default. An empty string stops it |
 
 ## Customer account
 

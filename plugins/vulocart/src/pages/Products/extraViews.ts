@@ -84,11 +84,25 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'donations',
 		pro: true,
 	},
+	rentals: {
+		title: __( 'Rentals', 'vulocart' ),
+		description: __( 'What is out, when it is due back, and what is late.', 'vulocart' ),
+		icon: 'calendar',
+		module: 'rentals',
+		pro: true,
+	},
 	'pre-orders': {
 		title: __( 'Pre-orders', 'vulocart' ),
 		description: __( 'Units sold before release, and releasing them when they arrive.', 'vulocart' ),
 		icon: 'calendar',
 		module: 'pre-orders',
+		pro: true,
+	},
+	licenses: {
+		title: __( 'Licenses', 'vulocart' ),
+		description: __( 'License keys customers bought, and the sites that use them.', 'vulocart' ),
+		icon: 'identity-verification',
+		module: 'licensing',
 		pro: true,
 	},
 };

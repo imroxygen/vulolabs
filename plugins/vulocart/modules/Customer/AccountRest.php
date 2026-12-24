@@ -287,6 +287,7 @@ class AccountRest extends \WP_REST_Controller {
             'subtotal'           => (float) $order->subtotal,
             'shipping_cost'      => (float) $order->shipping_cost,
             'tax_amount'         => (float) $order->tax_amount,
+            'charges'            => \VuloCart\Order\Domain\OrderCharges::of_order( $order ),
             'total'              => (float) $order->total,
             'item_count'         => array_sum( wp_list_pluck( $items, 'quantity' ) ),
             'items'              => $items,

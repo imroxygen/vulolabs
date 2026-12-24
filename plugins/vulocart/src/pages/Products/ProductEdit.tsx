@@ -146,7 +146,7 @@ const PRICE_LIST_HINTS: Record< string, string > = {
 	gift_card: __( 'Add one price per denomination - for example $25, $50 and $100.', 'vulocart' ),
 	donation: __( 'Add one price per suggested amount - for example $10, $25 and $50.', 'vulocart' ),
 	membership: __( 'A recurring membership needs a Subscription price. Fixed term and Lifetime need a one-time price or a Payment plan.', 'vulocart' ),
-	rental: __( 'Add one price per rental period if the rate differs - for example per day and per week.', 'vulocart' ),
+	rental: __( 'Every price is for one day. Rentals need one-time prices.', 'vulocart' ),
 };
 
 /** A comma-separated id list (related / add-on products) as an array, without blanks. */
@@ -1312,6 +1312,10 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			return <DownloadFileField value={ ( rawValue as string ) ?? '' } onChange={ ( value ) => updateTypeDetail( field.key, value ) } />;
 		}
 
+		if ( 'lines' === field.kind ) {
+			return <TextAreaInput name={ field.key } rowNumber={ 4 } value={ ( rawValue as string ) ?? '' } onChange={ ( value ) => updateTypeDetail( field.key, String( value ) ) } />;
+		}
+
 		if ( 'select' === field.kind ) {
 			return (
 				<SelectInput
@@ -1780,7 +1784,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 						) : (
 							<>
 								<div id="vulocart-product-pricing">
-								<PriceList prices={ formData.prices } onChange={ setPrices } symbol={ currencySymbol } money={ formatMoney } />
+								<PriceList prices={ formData.prices } onChange={ setPrices } symbol={ currencySymbol } money={ formatMoney } withActivations={ 'digital' === formData.type && 'software' === subtype.value } />
 								</div>
 								{ PRICE_LIST_HINTS[ formData.type ] && <p className="vulocart-price-type-hint">{ PRICE_LIST_HINTS[ formData.type ] }</p> }
 							</>

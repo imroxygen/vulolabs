@@ -936,3 +936,11 @@ $lavender: #f0ebfe;
 		animation: none;
 	}
 }
+
+// A row's "more" menu is cut off by the scrolling wrapper when the table is short (one or two rows). Let it out while
+// it is open, where the table is wide enough not to scroll sideways.
+@media (min-width: 1200px) {
+	.vc-table-card .table-wrapper:has(.action-dropdown.show) {
+		overflow: visible;
+	}
+}

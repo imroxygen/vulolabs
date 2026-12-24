@@ -34,7 +34,9 @@ export function OrderSummary( { cart, summary, hasShipping, cartToken }: OrderSu
 	const shipping = summary?.shipping_cost ?? 0;
 	const tax = summary?.tax_amount ?? 0;
 	const total = summary?.total ?? cart.totals.total;
-	const discount = summary ? Math.max( 0, Math.round( ( summary.subtotal + summary.shipping_cost + summary.tax_amount - summary.total ) * 100 ) / 100 ) : 0;
+	const charges = summary?.charges ?? [];
+	const charged = charges.reduce( ( sum, charge ) => sum + charge.amount, 0 );
+	const discount = summary ? Math.max( 0, Math.round( ( summary.subtotal + summary.shipping_cost + summary.tax_amount + charged - summary.total ) * 100 ) / 100 ) : 0;
 	// Tax-inclusive prices already contain these amounts, so they are shown under the total instead of added to it.
 	const taxLines = summary?.prices_include_tax ? [] : summary?.tax_lines ?? [];
 	const taxIncluded = summary?.prices_include_tax ? summary.tax_included ?? 0 : 0;
@@ -111,6 +113,12 @@ export function OrderSummary( { cart, summary, hasShipping, cartToken }: OrderSu
 							<dd>{ formatMoney( tax, currency ) }</dd>
 						</div>
 					) }
+					{ charges.map( ( charge ) => (
+						<div key={ charge.id }>
+							<dt>{ charge.label }</dt>
+							<dd>{ formatMoney( charge.amount, currency ) }</dd>
+						</div>
+					) ) }
 					{ discount > 0 && (
 						<div className="is-discount">
 							<dt>{ __( 'Discount', 'vulocart' ) }</dt>

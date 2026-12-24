@@ -94,7 +94,7 @@ A **Digital** product is delivered once the order is paid. The buyer gets their 
 |---|---|---|
 | **File download** | Upload the file (it is kept in a private folder, not reachable by its address) or give a URL. Optionally a download limit and a number of days the link lasts | A link that sends the file |
 | **Online access** | The address of the page they get access to | A link that opens that page |
-| **Software & keys** | - | Not available yet: shown as coming soon until a licensing module exists |
+| **Software & keys** | The file, how many sites a key works on and for how long. Needs VuloCart Pro's **Software Licensing** module | A license key, and a link that sends the file |
 
 **Online access to a page of your own site.** If the address is a page or post of this site, VuloCart locks it: only buyers who came through their access link (and you, or anyone who can edit the page) see its content. Anyone else, including someone given the page's address, sees a notice instead. The page is kept out of search engines and out of page caches. Access ends when the buyer's link stops working, for example after a refund.
 

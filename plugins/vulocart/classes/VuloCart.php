@@ -73,6 +73,9 @@ final class VuloCart {
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
+        // uninstall.php isn't in the shared release script's file list, so the routine is registered as a hook.
+        register_uninstall_hook( $file, array( Install::class, 'uninstall' ) );
+
         add_action( 'plugins_loaded', array( $this, 'init_plugin' ) );
     }
 

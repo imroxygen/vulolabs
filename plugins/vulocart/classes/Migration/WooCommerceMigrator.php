@@ -275,7 +275,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 				return array_map( 'intval', wc_get_products( $this->product_query( $page, $per_page ) ) );
 
 			case 'coupons':
-				return array_map( 'intval', get_posts( $this->coupon_query( $page, $per_page ) ) );
+				return array_map( 'intval', ( new \WP_Query( $this->coupon_query( $page, $per_page ) ) )->posts );
 
 			case 'customers':
 				return array_map( 'intval', ( new \WP_User_Query( $this->customer_query( $page, $per_page ) ) )->get_results() );
@@ -379,14 +379,13 @@ class WooCommerceMigrator extends AbstractMigrator {
 	 */
 	private function coupon_query( int $page, int $per_page ): array {
 		return array(
-			'post_type'        => 'shop_coupon',
-			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-			'posts_per_page'   => $per_page,
-			'paged'            => $page,
-			'orderby'          => 'ID',
-			'order'            => 'ASC',
-			'fields'           => 'ids',
-			'suppress_filters' => true,
+			'post_type'      => 'shop_coupon',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => $per_page,
+			'paged'          => $page,
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
+			'fields'         => 'ids',
 		);
 	}
 

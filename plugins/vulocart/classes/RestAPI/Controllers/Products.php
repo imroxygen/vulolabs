@@ -36,7 +36,7 @@ class Products extends \WP_REST_Controller {
      * has (title, price, description and so on).
      *
      * Keyed by ProductType constant. Each value maps a field name to how it is sanitized: 'text'
-     * (sanitize_text_field), 'int' (absint-able, nullable), 'float' (nullable), 'bool' or 'key' (sanitize_key, for a
+     * (sanitize_text_field), 'lines' (text with line breaks), 'int' (absint-able, nullable), 'float' (nullable), 'bool' or 'key' (sanitize_key, for a
      * small fixed set of options). Types with no entry (physical, license) have no type-specific fields; physical
      * products use the Stock and Shipping sections.
      *
@@ -54,6 +54,8 @@ class Products extends \WP_REST_Controller {
             'download_expiry_days' => 'int',
             'activations_limit'    => 'int',
             'validity_days'        => 'int',
+            'software_version'     => 'text',
+            'software_changelog'   => 'lines',
             'access_url'           => 'text',
         ),
         'subscription' => array(
@@ -100,10 +102,14 @@ class Products extends \WP_REST_Controller {
             'cancellation_window_hours'  => 'int',
         ),
         'rental'       => array(
-            'rental_period'    => 'key',
-            'deposit_amount'   => 'float',
-            'late_fee_per_day' => 'float',
-            'capacity'         => 'int',
+            'rental_period'      => 'key',
+            'rental_min_days'    => 'int',
+            'rental_max_days'    => 'int',
+            'rental_notice_days' => 'int',
+            'rental_prep_days'   => 'int',
+            'deposit_amount'     => 'float',
+            'late_fee_per_day'   => 'float',
+            'capacity'           => 'int',
         ),
         'bundle'       => array(
             'bundle_items' => 'text',
@@ -496,6 +502,25 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
+     * What a visitor may see of a product's meta: not the links that a digital product sells, nor the advice AI gave
+     * the store.
+     *
+     * @param mixed $meta Product meta.
+     * @return mixed
+     */
+    private static function public_meta( $meta ) {
+        if ( is_array( $meta ) ) {
+            unset( $meta['pricing_suggestion'], $meta['inventory_prediction'] );
+
+            if ( isset( $meta['type_details'] ) && is_array( $meta['type_details'] ) ) {
+                unset( $meta['type_details']['download_url'], $meta['type_details']['access_url'] );
+            }
+        }
+
+        return $meta;
+    }
+
+    /**
      * Converts a domain Product into the REST response shape.
      *
      * @param Product $product Product to convert to a REST response shape.
@@ -512,7 +537,7 @@ class Products extends \WP_REST_Controller {
             'status'     => $product->status,
             'price'      => $product->price,
             'currency'   => $product->currency,
-            'meta'       => $product->meta,
+            'meta'       => current_user_can( 'manage_options' ) ? $product->meta : self::public_meta( $product->meta ),
             'prices'     => $this->prepare_prices_for_response( $product ),
             'created_at' => $product->created_at,
             'updated_at' => $product->updated_at,
@@ -1077,6 +1102,10 @@ class Products extends \WP_REST_Controller {
 
                 case 'key':
                     $sanitized[ $key ] = sanitize_key( (string) $value );
+                    break;
+
+                case 'lines':
+                    $sanitized[ $key ] = sanitize_textarea_field( (string) $value );
                     break;
 
                 default:

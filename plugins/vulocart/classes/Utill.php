@@ -155,6 +155,8 @@ class Utill {
 
         // Advanced.
         'enable_debug_logging'          => array(),
+        // What deleting the plugin does with the store's data: keep_data or delete_everything (Install::uninstall()).
+        'keep_data_uninstall'           => 'keep_data',
     );
 
     /**

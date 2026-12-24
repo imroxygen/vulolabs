@@ -17,12 +17,12 @@ defined( 'ABSPATH' ) || exit;
  * link to the file (or to the access page) with the product's download limit and expiry. A refund or failed payment
  * revokes the grants; deleting the order deletes them.
  *
- * Which products: type `digital`, kind File download (`download`) or Online access (`access`). Software & keys
- * (`software`) needs a licensing module and is not delivered here. The product's `meta.type_details` holds
+ * Which products: type `digital`, kind File download (`download`) or Online access (`access`). VuloCart Pro's Software
+ * Licensing adds Software & keys (`software`) through `vulocart_delivered_digital_kinds`. The product's `meta.type_details` holds
  * `download_url` (a `vulocart-private://` file or a URL), `download_limit`, `download_expiry_days` and `access_url`.
  *
  * The grant keeps the file reference from the time of purchase, so a later change to the product does not change
- * what an earlier buyer receives.
+ * what an earlier buyer receives, unless a module says otherwise (`vulocart_download_file_ref`).
  *
  * @class       DownloadService class
  * @version     1.0.0
@@ -128,7 +128,13 @@ class DownloadService {
         $kind    = isset( $meta['subtype'] ) && '' !== $meta['subtype'] ? (string) $meta['subtype'] : 'download';
         $details = isset( $meta['type_details'] ) && is_array( $meta['type_details'] ) ? $meta['type_details'] : array();
 
-        if ( ! in_array( $kind, self::DELIVERED_KINDS, true ) ) {
+        /**
+         * `vulocart_delivered_digital_kinds` - which kinds of digital products are delivered as downloads. A kind added
+         * here delivers the product's file, with its download limit and link expiry.
+         *
+         * @param string[] $kinds Product kinds (`meta.subtype`).
+         */
+        if ( ! in_array( $kind, (array) apply_filters( 'vulocart_delivered_digital_kinds', self::DELIVERED_KINDS ), true ) ) {
             return null;
         }
 
@@ -138,8 +144,8 @@ class DownloadService {
             return null;
         }
 
-        $limit = 'download' === $kind ? absint( $details['download_limit'] ?? 0 ) : 0;
-        $days  = 'download' === $kind ? absint( $details['download_expiry_days'] ?? 0 ) : 0;
+        $limit = 'access' !== $kind ? absint( $details['download_limit'] ?? 0 ) : 0;
+        $days  = 'access' !== $kind ? absint( $details['download_expiry_days'] ?? 0 ) : 0;
 
         return array(
             'kind'  => $kind,
@@ -308,6 +314,23 @@ class DownloadService {
     }
 
     /**
+     * The file a grant delivers: the one from the time of purchase.
+     *
+     * @param array<string, mixed> $grant Grant row.
+     * @return string
+     */
+    private function file_ref( array $grant ): string {
+        /**
+         * `vulocart_download_file_ref` - the file, or URL, a buyer's download link delivers. Software Licensing answers
+         * with the product's current file while the buyer's license is valid.
+         *
+         * @param string               $ref   The file from the time of purchase.
+         * @param array<string, mixed> $grant Grant row.
+         */
+        return (string) apply_filters( 'vulocart_download_file_ref', (string) $grant['file_ref'], $grant );
+    }
+
+    /**
      * Why a grant's link does not work right now, or null when it does.
      *
      * @param array<string, mixed> $grant Grant row.
@@ -345,7 +368,7 @@ class DownloadService {
             'product_id'     => (int) $grant['product_id'],
             'kind'           => (string) $grant['kind'],
             'title'          => (string) $grant['title'],
-            'file_name'      => 'download' === $grant['kind'] ? PrivateFiles::display_name( (string) $grant['file_ref'] ) : '',
+            'file_name'      => 'access' !== $grant['kind'] ? PrivateFiles::display_name( $this->file_ref( $grant ) ) : '',
             'download_count' => (int) $grant['download_count'],
             'download_limit' => $limit,
             'remaining'      => null === $limit ? null : max( 0, $limit - (int) $grant['download_count'] ),
@@ -544,7 +567,7 @@ class DownloadService {
             $this->refuse( $reason, 403 );
         }
 
-        $target = PrivateFiles::resolve( (string) $grant['file_ref'] );
+        $target = PrivateFiles::resolve( $this->file_ref( $grant ) );
 
         if ( ! $target ) {
             $this->refuse( __( 'This file is not available right now. Please contact the store.', 'vulocart' ), 404 );
@@ -571,6 +594,16 @@ class DownloadService {
          */
         do_action( 'vulocart_download_served', $grant, $target );
 
+        $this->send( $target );
+    }
+
+    /**
+     * Sends a file, or redirects to the URL it is kept at. The caller has checked that the visitor may have it.
+     *
+     * @param array<string, string> $target What `PrivateFiles::resolve()` answered.
+     * @return never
+     */
+    public function send( array $target ) {
         if ( 'url' === $target['type'] ) {
             wp_redirect( $target['url'] ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the merchant's own file host, set on the product.
             exit;

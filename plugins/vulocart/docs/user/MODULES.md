@@ -44,11 +44,13 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Donations** | - | Donors pick an amount or enter their own, campaign goals with progress, covering the fee, gifts in someone's name, receipts |
 | **Bundles** | - | Fixed sets and mix & match boxes, stock taken from the products inside, options, downloads inside a bundle |
 | **Pre-orders** | - | Pre-order products with a release date and limit, released on the date or by hand, emails to customers; production time for products made to order |
+| **Software Licensing** | - | License keys for plugins and apps, a limit on sites, licenses that end or follow a subscription, updates for WordPress plugins |
 
 ### Customers
 
 | Card | Free | With Pro |
 |---|---|---|
+| **Memberships** | - | Members-only pages, posts and products, a member discount, fixed-term, recurring and lifetime plans, a list of members |
 | **Product Reviews** | Approve, reject or delete customer reviews; filter and export; a "to moderate" count on the Dashboard | - |
 | **Customer Growth** | - | Wishlists, saved carts, groups, segments, loyalty and wallet, communication history |
 

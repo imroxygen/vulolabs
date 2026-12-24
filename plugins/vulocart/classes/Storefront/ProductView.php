@@ -355,6 +355,16 @@ class ProductView {
 					continue;
 				}
 
+				// Everything else about a digital product is the store's: the file and access links are what is being sold.
+				if ( 'digital' === $product->type && ! in_array( $key, array( 'download_limit', 'download_expiry_days' ), true ) ) {
+					continue;
+				}
+
+				// vulocart-pro's Rentals tells the shopper the terms next to the calendar.
+				if ( 'rental' === $product->type && 'capacity' !== $key ) {
+					continue;
+				}
+
 				// Pre-orders tells the shopper the release date or production time itself, and the limit is the store's.
 				if ( 'physical' === $product->type ) {
 					continue;

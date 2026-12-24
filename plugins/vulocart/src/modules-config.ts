@@ -344,6 +344,23 @@ const MODULES_CATALOG: {
 		},
 
 		{
+			id: 'rentals',
+			settingsLink: '?page=orders&view=rentals',
+			icon: 'calendar',
+			name: __( 'Rentals', 'vulocart' ),
+			desc: __( 'Unlocks Rental products: customers pick their dates, pay per day and leave a refundable deposit.', 'vulocart' ),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'A calendar on the product page that shows what is free', 'vulocart' ),
+				__( 'The same item is never rented twice on the same day', 'vulocart' ),
+				__( 'A refundable deposit, returned with one click', 'vulocart' ),
+				__( 'See what is out, due back and late, with reminders to customers', 'vulocart' ),
+			],
+		},
+
+		{
 			id: 'pre-orders',
 			settingsLink: '?page=orders&view=pre-orders',
 			icon: 'calendar',
@@ -361,6 +378,27 @@ const MODULES_CATALOG: {
 				__( 'Released on the date or by hand, with an email to every customer', 'vulocart' ),
 				__( 'Customers are told when the date changes', 'vulocart' ),
 				__( 'Production time for products made to order', 'vulocart' ),
+			],
+		},
+
+		{
+			id: 'licensing',
+			settingsLink: '?page=orders&view=licenses',
+			icon: 'identity-verification',
+			name: __( 'Software Licensing', 'vulocart' ),
+			desc: __(
+				'Unlocks the Software & keys kind of Digital products: sell plugins and apps with a license key, a limit on sites and automatic updates.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'A license key for every copy sold, emailed and in the customer account', 'vulocart' ),
+				__( 'A limit on sites or devices, per price', 'vulocart' ),
+				__( 'Licenses that end after a time, last for life, or follow a subscription', 'vulocart' ),
+				__( 'Customers can remove a site themselves', 'vulocart' ),
+				__( 'Updates for your WordPress plugins, with a ready-made client', 'vulocart' ),
 			],
 		},
 

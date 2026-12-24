@@ -26,7 +26,7 @@ Catalog products. Reading is public; changing is admin only.
 |---|---|---|---|
 | GET | `/products` | Public | Lists products, paginated |
 | POST | `/products` | Admin | Creates a new product. Optional `slug` (default: made from the title; a taken slug gets `-2`, `-3`...) |
-| GET | `/products/{id}` | Public | Fetches one product by id |
+| GET | `/products/{id}` | Public | Fetches one product by id. For visitors, here and in the list, `meta` leaves out the file and access links of digital products and the AI suggestions |
 | PUT / PATCH | `/products/{id}` | Admin | Updates an existing product |
 | DELETE | `/products/{id}` | Admin | Deletes a single product - the Products list screen's per-row delete action |
 | PUT / PATCH | `/products/bulk-status` | Admin | Bulk-updates status |

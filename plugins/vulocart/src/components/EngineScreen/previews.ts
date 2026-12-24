@@ -167,6 +167,17 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: [ [ 'eye', __( 'View order', 'vulocart' ) ], [ 'mail', __( 'Email receipt', 'vulocart' ) ] ],
 	},
+	rentals: {
+		tabs: [ [ all, 3 ], [ __( 'Out now', 'vulocart' ), 1 ], [ __( 'Late', 'vulocart' ), 1 ] ],
+		search: __( 'Search rentals…', 'vulocart' ),
+		columns: { customer: __( 'Customer', 'vulocart' ), product: __( 'Product', 'vulocart' ), dates: __( 'Dates', 'vulocart' ) },
+		rows: [
+			{ customer: { title: 'Grace Hopper', badges: [ [ __( 'Out now', 'vulocart' ), 'active' ] ] }, product: 'Camping tent', dates: '3 – 7 May' },
+			{ customer: { title: 'Alan Turing', badges: [ [ __( 'Late', 'vulocart' ), 'refunded' ] ] }, product: 'Projector', dates: '1 – 2 May' },
+			{ customer: { title: 'Ada Lovelace', badges: [ [ __( 'Upcoming', 'vulocart' ), 'pending' ] ] }, product: 'Kayak', dates: '12 – 14 May' },
+		],
+		icons: [ [ 'check', __( 'Returned', 'vulocart' ) ] ],
+	},
 	'pre-orders': {
 		tabs: [ [ all, 3 ], [ __( 'Waiting for release', 'vulocart' ), 2 ], [ __( 'Released', 'vulocart' ), 1 ] ],
 		search: __( 'Search pre-orders…', 'vulocart' ),
@@ -178,6 +189,18 @@ export const PREVIEWS: Record< string, PagePreview > = {
 			{ customer: { title: 'Ada Lovelace', badges: [ [ __( 'Released', 'vulocart' ), 'active' ] ] }, product: 'Enamel mug', quantity: '4' },
 		],
 		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'Cancel', 'vulocart' ) ] ],
+	},
+	licenses: {
+		tabs: [ [ all, 3 ], [ active, 2 ], [ __( 'Expired', 'vulocart' ), 1 ] ],
+		search: __( 'Search licenses…', 'vulocart' ),
+		columns: { license: __( 'License', 'vulocart' ), product: __( 'Product', 'vulocart' ), sites: __( 'Sites', 'vulocart' ) },
+		numeric: [ 'sites' ],
+		rows: [
+			{ license: { title: 'K7QMX-••••-••••-••••-9WDRT', badges: [ [ active, 'active' ] ] }, product: 'Gallery plugin', sites: '1 / 1' },
+			{ license: { title: 'B4HTN-••••-••••-••••-E2VJC', badges: [ [ active, 'active' ] ] }, product: 'Gallery plugin', sites: '3 / 5' },
+			{ license: { title: 'W9PLA-••••-••••-••••-X6KUF', badges: [ [ __( 'Expired', 'vulocart' ), 'expired' ] ] }, product: 'Backup tool', sites: '2 / 5' },
+		],
+		icons: [ [ 'edit', __( 'Edit', 'vulocart' ) ], [ 'mail', __( 'Email the key', 'vulocart' ) ] ],
 	},
 	memberships: {
 		tabs: [ [ all, 3 ], [ __( 'Active', 'vulocart' ), 2 ], [ __( 'Ended', 'vulocart' ), 1 ] ],
