@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\Application\ProductStock;
 use VuloCart\Order\Infrastructure\HeldCharges;
 use VuloCart\Utill;
 
@@ -20,8 +21,13 @@ defined( 'ABSPATH' ) || exit;
  *
  * - `totals`: gross sales (item subtotals), discounts, shipping, tax, total sales, refunds, net sales, orders, items
  *   sold and the average order, with the same figures for the period just before (`previous`) to compare against.
- * - `series`: the same figures per day, week (starting on the site's "Week starts on" day) or month.
- * - `products`, `payment_methods`, `coupons`: what sold, how it was paid and which codes were used.
+ * - `series`: the same figures per day, week (starting on the site's "Week starts on" day) or month, each with
+ *   `previous_net`: net sales of the same days in the period before.
+ * - `products`: what sold, with the same product's sales in the period before and the units left in stock now.
+ * - `slipping`: the products that lost the most sales against the period before, also those that no longer sold.
+ * - `customers`: how many people bought, and how many of them had bought before these dates.
+ * - `payment_methods`, `coupons`: how it was paid, which codes were used and what sold with them.
+ * - `last_sale`: the day of the latest sale up to these dates, when nothing sold in them.
  *
  * A sale is an order that was paid (`payment_status` paid, or refunded since), not a draft or cancelled. Refunds are
  * counted in the period of the order they belong to. Discounts are what an order's total is below its subtotal plus
@@ -54,6 +60,13 @@ class Reports extends \WP_REST_Controller {
      * @var int
      */
     const MAX_PRODUCTS = 50;
+
+    /**
+     * Most slipping products the report lists.
+     *
+     * @var int
+     */
+    const MAX_SLIPPING = 5;
 
     /**
      * Registers this controller's REST routes.
@@ -135,20 +148,30 @@ class Reports extends \WP_REST_Controller {
         $by_day      = $has_orders ? $this->daily( $from, $to, $timezone ) : array();
         $prev_by_day = $has_orders ? $this->daily( $prev_from, $prev_to, $timezone ) : array();
 
+        $totals = $this->finish( array_reduce( $by_day, array( $this, 'add' ), $empty ) );
+
         return rest_ensure_response(
             array(
+                'today'           => $today->format( 'Y-m-d' ),
                 'from'            => $from->format( 'Y-m-d' ),
                 'to'              => $to->format( 'Y-m-d' ),
                 'interval'        => $interval,
                 'currency'        => (string) $settings['default_currency'],
-                'totals'          => $this->finish( array_reduce( $by_day, array( $this, 'add' ), $empty ) ),
+                'totals'          => $totals,
                 'previous'        => array(
                     'from'   => $prev_from->format( 'Y-m-d' ),
                     'to'     => $prev_to->format( 'Y-m-d' ),
                     'totals' => $this->finish( array_reduce( $prev_by_day, array( $this, 'add' ), $empty ) ),
                 ),
-                'series'          => $this->series( $by_day, $from, $to, $interval ),
-                'products'        => $has_orders ? $this->products( $from, $to ) : array(),
+                'series'          => $this->series( $by_day, $prev_by_day, $from, $to, $interval ),
+                'products'        => $has_orders ? $this->products( $prev_from, $from, $to ) : array(),
+                'slipping'        => $has_orders ? $this->products( $prev_from, $from, $to, true ) : array(),
+                'customers'       => $has_orders ? $this->customers( $from, $to ) : array(
+                    'buyers'          => 0,
+                    'returning'       => 0,
+                    'returning_share' => 0,
+                ),
+                'last_sale'       => $has_orders && 0 === $totals['orders'] ? $this->last_sale( $to, $timezone ) : null,
                 'payment_methods' => $has_orders ? $this->payment_methods( $from, $to ) : array(),
                 'coupons'         => $has_orders ? $this->coupons( $from, $to ) : array(),
             )
@@ -337,15 +360,18 @@ class Reports extends \WP_REST_Controller {
     /**
      * The figures per day, week or month across the whole range, periods without sales included.
      *
-     * @param array<string, array<string, float|int>> $by_day   Figures of each day with sales.
-     * @param \DateTimeImmutable                      $from     First day.
-     * @param \DateTimeImmutable                      $to       Last day.
-     * @param string                                  $interval day, week or month.
+     * @param array<string, array<string, float|int>> $by_day      Figures of each day with sales.
+     * @param array<string, array<string, float|int>> $prev_by_day The same for the period before.
+     * @param \DateTimeImmutable                      $from        First day.
+     * @param \DateTimeImmutable                      $to          Last day.
+     * @param string                                  $interval    day, week or month.
      * @return array<int, array<string, mixed>>
      */
-    private function series( array $by_day, \DateTimeImmutable $from, \DateTimeImmutable $to, string $interval ): array {
+    private function series( array $by_day, array $prev_by_day, \DateTimeImmutable $from, \DateTimeImmutable $to, string $interval ): array {
         $week_starts = (int) get_option( 'start_of_week', 1 );
+        $shift       = '-' . ( (int) $from->diff( $to )->days + 1 ) . ' days';
         $buckets     = array();
+        $before      = array();
 
         for ( $day = $from; $day <= $to; $day = $day->modify( '+1 day' ) ) {
             if ( 'month' === $interval ) {
@@ -360,46 +386,69 @@ class Reports extends \WP_REST_Controller {
             $key = max( $start, $from )->format( 'Y-m-d' );
 
             $buckets[ $key ] = $this->add( $buckets[ $key ] ?? $this->empty_totals(), $by_day[ $day->format( 'Y-m-d' ) ] ?? $this->empty_totals() );
+            $before[ $key ]  = $this->add( $before[ $key ] ?? $this->empty_totals(), $prev_by_day[ $day->modify( $shift )->format( 'Y-m-d' ) ] ?? $this->empty_totals() );
         }
 
         $series = array();
 
         foreach ( $buckets as $date => $sum ) {
-            $series[] = array( 'date' => (string) $date ) + $this->finish( $sum );
+            $series[] = array(
+                'date'         => (string) $date,
+                'previous_net' => $this->finish( $before[ $date ] )['net'],
+            ) + $this->finish( $sum );
         }
 
         return $series;
     }
 
     /**
-     * What sold: units and sales (before order discounts) per product, best sellers first.
+     * What sold: units and sales (before order discounts) per product, next to the same in the period before. Best
+     * sellers first; or, for `$slipping`, the products that lost the most sales, also when they no longer sold.
      *
-     * @param \DateTimeImmutable $from First day.
-     * @param \DateTimeImmutable $to   Last day.
+     * @param \DateTimeImmutable $prev_from First day of the period before.
+     * @param \DateTimeImmutable $from      First day.
+     * @param \DateTimeImmutable $to        Last day.
+     * @param bool               $slipping  Only products that sold less than before.
      * @return array<int, array<string, mixed>>
      */
-    private function products( \DateTimeImmutable $from, \DateTimeImmutable $to ): array {
+    private function products( \DateTimeImmutable $prev_from, \DateTimeImmutable $from, \DateTimeImmutable $to, bool $slipping = false ): array {
         global $wpdb;
 
-        list( $start, $end ) = $this->bounds( $from, $to );
+        list( $prev_start, $end ) = $this->bounds( $prev_from, $to );
 
+        $start  = $this->bounds( $from, $to )[0];
         $orders = $wpdb->prefix . 'vulocart_orders';
         $items  = $wpdb->prefix . 'vulocart_order_items';
         $where  = $this->sale_where();
+        $pick   = $slipping
+            ? 'HAVING lost > 0 ORDER BY lost DESC, i.product_id'
+            : 'HAVING units > 0 ORDER BY sales DESC, units DESC, i.product_id';
 
-        // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily(); $pick is one of two fixed strings.
         $rows = (array) $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, SUM( i.quantity * COALESCE( i.unit_price, 0 ) / o.exchange_rate ) AS sales, COUNT( DISTINCT o.id ) AS orders
+                "SELECT i.product_id, MAX( i.title ) AS title,
+                    SUM( CASE WHEN o.created_at >= %s THEN i.quantity ELSE 0 END ) AS units,
+                    SUM( CASE WHEN o.created_at < %s THEN i.quantity ELSE 0 END ) AS previous_units,
+                    SUM( CASE WHEN o.created_at >= %s THEN i.quantity * COALESCE( i.unit_price, 0 ) / o.exchange_rate ELSE 0 END ) AS sales,
+                    SUM( CASE WHEN o.created_at < %s THEN i.quantity * COALESCE( i.unit_price, 0 ) / o.exchange_rate ELSE 0 END ) AS previous_sales,
+                    SUM( i.quantity * COALESCE( i.unit_price, 0 ) / o.exchange_rate * CASE WHEN o.created_at < %s THEN 1 ELSE -1 END ) AS lost,
+                    COUNT( DISTINCT CASE WHEN o.created_at >= %s THEN o.id END ) AS orders
                 FROM `{$items}` i
                 INNER JOIN `{$orders}` o ON o.id = i.order_id
                 WHERE {$where}
                 GROUP BY i.product_id
-                ORDER BY sales DESC, quantity DESC
+                {$pick}
                 LIMIT %d",
                 $start,
+                $start,
+                $start,
+                $start,
+                $start,
+                $start,
+                $prev_start,
                 $end,
-                self::MAX_PRODUCTS
+                $slipping ? self::MAX_SLIPPING : self::MAX_PRODUCTS
             ),
             ARRAY_A
         );
@@ -407,14 +456,84 @@ class Reports extends \WP_REST_Controller {
 
         return array_map(
             static fn( $row ) => array(
-                'product_id' => (int) $row['product_id'],
-                'title'      => (string) $row['title'],
-                'quantity'   => (int) $row['quantity'],
-                'orders'     => (int) $row['orders'],
-                'sales'      => round( (float) $row['sales'], 2 ),
+                'product_id'        => (int) $row['product_id'],
+                'title'             => (string) $row['title'],
+                'quantity'          => (int) $row['units'],
+                'orders'            => (int) $row['orders'],
+                'sales'             => round( (float) $row['sales'], 2 ),
+                'previous_quantity' => (int) $row['previous_units'],
+                'previous_sales'    => round( (float) $row['previous_sales'], 2 ),
+                'stock'             => ProductStock::units_left( VuloCart()->product_service->get_product( (int) $row['product_id'] ) ),
             ),
             $rows
         );
+    }
+
+    /**
+     * Who bought: how many people, how many of them had bought before these dates, and the share of product sales
+     * (in percent) those returning customers brought.
+     *
+     * @param \DateTimeImmutable $from First day.
+     * @param \DateTimeImmutable $to   Last day.
+     * @return array<string, int>
+     */
+    private function customers( \DateTimeImmutable $from, \DateTimeImmutable $to ): array {
+        global $wpdb;
+
+        list( $start, $end ) = $this->bounds( $from, $to );
+
+        $orders = $wpdb->prefix . 'vulocart_orders';
+        $where  = $this->sale_where();
+
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
+        $row = $wpdb->get_row(
+            $wpdb->prepare(
+                "SELECT COUNT(*) AS buyers, SUM( b.known ) AS returning_buyers, SUM( b.sales ) AS sales, SUM( CASE WHEN b.known = 1 THEN b.sales ELSE 0 END ) AS returning_sales
+                FROM (
+                    SELECT o.customer_email, SUM( o.subtotal / o.exchange_rate ) AS sales,
+                        EXISTS (
+                            SELECT 1 FROM `{$orders}` p
+                            WHERE p.customer_email = o.customer_email AND p.status NOT IN ( 'draft', 'cancelled' ) AND p.payment_status IN ( 'paid', 'refunded' ) AND p.created_at < %s
+                        ) AS known
+                    FROM `{$orders}` o
+                    WHERE {$where} AND o.customer_email <> ''
+                    GROUP BY o.customer_email
+                ) b",
+                $start,
+                $start,
+                $end
+            ),
+            ARRAY_A
+        );
+        // phpcs:enable
+
+        $sales = (float) ( $row['sales'] ?? 0 );
+
+        return array(
+            'buyers'          => (int) ( $row['buyers'] ?? 0 ),
+            'returning'       => (int) ( $row['returning_buyers'] ?? 0 ),
+            'returning_share' => $sales > 0 ? (int) round( 100 * (float) $row['returning_sales'] / $sales ) : 0,
+        );
+    }
+
+    /**
+     * The day of the latest sale up to and including a day, or null when there is none.
+     *
+     * @param \DateTimeImmutable $to       Last day.
+     * @param \DateTimeZone      $timezone Site timezone.
+     * @return string|null `Y-m-d` in the site's timezone.
+     */
+    private function last_sale( \DateTimeImmutable $to, \DateTimeZone $timezone ): ?string {
+        global $wpdb;
+
+        $orders = $wpdb->prefix . 'vulocart_orders';
+        $where  = $this->sale_where();
+
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
+        $latest = $wpdb->get_var( $wpdb->prepare( "SELECT MAX( o.created_at ) FROM `{$orders}` o WHERE {$where}", '1970-01-02 00:00:00', $this->bounds( $to, $to )[1] ) );
+        // phpcs:enable
+
+        return $latest ? ( new \DateTimeImmutable( $latest, new \DateTimeZone( 'UTC' ) ) )->setTimezone( $timezone )->format( 'Y-m-d' ) : null;
     }
 
     /**
@@ -468,7 +587,7 @@ class Reports extends \WP_REST_Controller {
     }
 
     /**
-     * Which coupon codes were used: orders and the discount given per code, the biggest first. Read from each
+     * Which coupon codes were used: orders, the product sales in them and the discount given per code, the biggest first. Read from each
      * order's `meta.coupons` (Coupons module; `meta.coupon` on orders placed before 1.1). An order that used two codes counts
      * once for each.
      *
@@ -485,29 +604,32 @@ class Reports extends \WP_REST_Controller {
         $where  = $this->sale_where();
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
-        $metas = (array) $wpdb->get_col(
+        $rows = (array) $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT o.meta FROM `{$orders}` o WHERE {$where} AND o.meta LIKE %s",
+                "SELECT o.meta, o.subtotal / o.exchange_rate AS sales FROM `{$orders}` o WHERE {$where} AND o.meta LIKE %s",
                 $start,
                 $end,
                 '%' . $wpdb->esc_like( '"coupon' ) . '%'
-            )
+            ),
+            ARRAY_A
         );
         // phpcs:enable
 
         $codes = array();
 
-        foreach ( $metas as $raw ) {
-            foreach ( \VuloCart\Coupons\Discounts::order_coupons( json_decode( (string) $raw, true ) ) as $used ) {
+        foreach ( $rows as $order ) {
+            foreach ( \VuloCart\Coupons\Discounts::order_coupons( json_decode( (string) $order['meta'], true ) ) as $used ) {
                 $code = $used['code'];
 
                 $codes[ $code ] = $codes[ $code ] ?? array(
                     'code'     => $code,
                     'orders'   => 0,
+                    'sales'    => 0.0,
                     'discount' => 0.0,
                 );
 
                 ++$codes[ $code ]['orders'];
+                $codes[ $code ]['sales']    += (float) $order['sales'];
                 $codes[ $code ]['discount'] += $used['discount'];
             }
         }
@@ -515,6 +637,7 @@ class Reports extends \WP_REST_Controller {
         $codes = array_values( $codes );
 
         foreach ( $codes as &$row ) {
+            $row['sales']    = round( $row['sales'], 2 );
             $row['discount'] = round( $row['discount'], 2 );
         }
         unset( $row );

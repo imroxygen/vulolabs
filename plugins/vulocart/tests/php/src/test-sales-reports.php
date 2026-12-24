@@ -314,4 +314,106 @@ class Test_Sales_Reports extends TestCase {
 		$this->assertSame( 200, $status );
 		$this->assertSame( 'month', $data['interval'], 'A year is shown by month.' );
 	}
+
+	/**
+	 * What helps to decide: each period next to the one before, products that gained or slipped, the stock left,
+	 * returning customers and what a coupon sold.
+	 */
+	public function test_comparison_with_the_period_before() {
+		$mug  = (int) VuloCart()->product_service->create_product(
+			array(
+				'type'   => 'physical',
+				'title'  => 'Mug',
+				'status' => 'published',
+				'price'  => 10,
+				'meta'   => array(
+					'stock_management' => true,
+					'stock_quantity'   => 4,
+				),
+			)
+		)->id;
+		$sell = function ( string $day, string $email, int $product, int $units, array $fields = array() ) {
+			return $this->order(
+				$day . ' 12:00:00',
+				$fields + array(
+					'customer_email' => $email,
+					'subtotal'       => 10 * $units,
+					'total'          => 10 * $units,
+				),
+				array(
+					array(
+						'product_id' => $product,
+						'title'      => 'P' . $product,
+						'quantity'   => $units,
+						'unit_price' => 10,
+					),
+				)
+			);
+		};
+
+		// The ten days before: 1 to 10 March.
+		$sell( '2026-03-02', 'old@example.test', $mug, 1 );
+		$sell( '2026-03-03', 'other@example.test', 900001, 5 );
+		$sell( '2026-03-04', 'other@example.test', 900002, 3 );
+
+		// 11 to 20 March. An unpaid order does not make someone a returning customer.
+		$sell( '2026-03-12', 'old@example.test', $mug, 3, array( 'meta' => wp_json_encode( array( 'coupons' => array( array( 'code' => 'HI', 'discount' => 4 ) ) ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$sell( '2026-03-13', 'new@example.test', 900002, 1 );
+		$sell( '2026-03-05', 'new@example.test', 900002, 1, array( 'payment_status' => 'pending' ) );
+
+		$this->as_admin();
+		$data = $this->report(
+			array(
+				'from' => '2026-03-11',
+				'to'   => '2026-03-20',
+			)
+		)[1];
+
+		$this->assertSame( '2026-03-01', $data['previous']['from'] );
+		$before = array_column( $data['series'], 'previous_net', 'date' );
+		$this->assertSame( 10.0, (float) $before['2026-03-12'] );
+		$this->assertSame( 50.0, (float) $before['2026-03-13'] );
+		$this->assertSame( (float) $data['previous']['totals']['net'], (float) array_sum( $before ) );
+
+		$this->assertSame( array( $mug, 900002 ), array_column( $data['products'], 'product_id' ), 'Only what sold in these dates.' );
+		$this->assertSame( 3, $data['products'][0]['quantity'] );
+		$this->assertSame( 1, $data['products'][0]['orders'] );
+		$this->assertSame( 10.0, (float) $data['products'][0]['previous_sales'] );
+		$this->assertSame( 4, $data['products'][0]['stock'] );
+		$this->assertNull( $data['products'][1]['stock'], 'A product that is gone has no stock.' );
+
+		$this->assertSame( array( 900001, 900002 ), array_column( $data['slipping'], 'product_id' ), 'The biggest loss first.' );
+		$this->assertSame( 0, $data['slipping'][0]['quantity'] );
+
+		$this->assertSame(
+			array(
+				'buyers'          => 2,
+				'returning'       => 1,
+				'returning_share' => 75,
+			),
+			$data['customers']
+		);
+		$this->assertSame( 30.0, (float) $data['coupons'][0]['sales'] );
+		$this->assertNull( $data['last_sale'] );
+	}
+
+	/**
+	 * Dates without sales say when the last one was.
+	 */
+	public function test_dates_without_sales() {
+		$this->order( '2026-03-03 12:00:00', array( 'total' => 10 ) );
+		$this->order( '2026-03-08 12:00:00', array( 'total' => 10, 'payment_status' => 'pending' ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+
+		$this->as_admin();
+		$data = $this->report(
+			array(
+				'from' => '2026-04-01',
+				'to'   => '2026-04-10',
+			)
+		)[1];
+
+		$this->assertSame( 0, $data['totals']['orders'] );
+		$this->assertSame( '2026-03-03', $data['last_sale'] );
+		$this->assertSame( array(), $data['products'] );
+	}
 }
