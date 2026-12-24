@@ -88,6 +88,9 @@ class Products extends \WP_REST_Controller {
             'location_type'    => 'key',
             'delivery_days'    => 'int',
             'revisions'        => 'int',
+            'approval_days'    => 'int',
+            'deposit_percent'  => 'int',
+            'price_on_request' => 'bool',
         ),
         'membership'   => array(
             'membership_duration_days' => 'int',

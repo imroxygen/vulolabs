@@ -89,12 +89,13 @@ class Mailer {
      *
      * @param string $subject Subject.
      * @param string $text    Plain text, paragraphs separated by an empty line.
+     * @param string $to      A team member's address, instead of the store's.
      * @return bool Whether it was handed over.
      */
-    public static function to_store( string $subject, string $text ): bool {
+    public static function to_store( string $subject, string $text, string $to = '' ): bool {
         return self::hand_over(
             array(
-                'to'          => (string) get_option( 'admin_email' ),
+                'to'          => is_email( $to ) ? $to : (string) get_option( 'admin_email' ),
                 'subject'     => $subject,
                 'text'        => $text,
                 'html'        => '',

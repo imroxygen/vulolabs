@@ -138,6 +138,8 @@ Amounts are kept in the currency's normal unit (12.50 USD, 1500 JPY, 1.250 KWD).
 
 A new gateway should do the same and never assume two decimals.
 
+A gateway that does not take every currency has a method `supports_currency( string $currency ): bool`. It is optional and not part of the interface; the gateway is left out at checkout, and for paying an existing order, when it answers no. `PaypalGateway` has one (filter `vulocart_paypal_currencies`).
+
 ## Settings
 
 | Key | Default | Meaning |

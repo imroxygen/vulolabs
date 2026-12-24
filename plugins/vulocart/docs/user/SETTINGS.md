@@ -25,7 +25,7 @@ You can also find any setting from the **search box** in the header: it searches
 
 | Setting | What it does |
 |---|---|
-| **Store currency** | New products are priced in it. A product can still use its own currency |
+| **Store currency** | New products are priced in it. A product can still use its own currency. Letting shoppers choose a currency is part of VuloCart Pro (**Multi-currency**) |
 
 ### Store location
 

@@ -78,6 +78,7 @@ const PAGES: { id: string; name: string; desc: string; link: string; icon: strin
 	{ id: 'webhooks', name: __( 'Webhooks', 'vulocart' ), desc: __( 'Send store events to Zapier and other systems.', 'vulocart' ), link: 'admin.php?page=workflows&view=webhooks', icon: 'link' },
 	{ id: 'emails', name: __( 'Emails', 'vulocart' ), desc: __( 'The design of the emails to your customers.', 'vulocart' ), link: 'admin.php?page=workflows&view=emails', icon: 'mail' },
 	{ id: 'eu-vat', name: __( 'EU VAT report', 'vulocart' ), desc: __( 'Sales and VAT per country, for the One Stop Shop return.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=reports', icon: 'tax-compliance' },
+	{ id: 'currencies', name: __( 'Currencies', 'vulocart' ), desc: __( 'Let shoppers pay in their own currency.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=settings&subtab=general', icon: 'price' },
 	{ id: 'invoice-settings', name: __( 'Invoices', 'vulocart' ), desc: __( 'Business details, VAT number and e-invoices.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=settings&subtab=general', icon: 'invoice' },
 	{ id: 'analytics', name: __( 'Analytics', 'vulocart' ), desc: __( 'Sales, customers, funnels and forecasts.', 'vulocart' ), link: 'admin.php?page=vulocart#&tab=dashboard', icon: 'analytics' },
 ];

@@ -41,7 +41,7 @@ The order page shows:
 
 | Card | What it shows or lets you do |
 |---|---|
-| **Items** | The products, cost, quantity and totals: subtotal, discount, shipping, tax, paid, refunded and balance due |
+| **Items** | The products, cost, quantity and totals: subtotal, discount, shipping, tax, paid, refunded and balance due. An order in another currency also shows its total in yours, at the rate of that day |
 | **Fulfillment / Payment** (top bar) | Change the status with the pencil, then press **Update** |
 | **Refund** | Enter a **Refund amount** and press **Issue refund**, then **Confirm refund** |
 | **Shipping** | Method and cost, and the **Ship to** address |

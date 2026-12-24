@@ -83,6 +83,23 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_order_item_stock_lines` | filter | `[{product_id, quantity, variant_id}]`, `$order_item`, `$order` | Which products' stock an order line uses (a bundle answers with its contents). Read it through `VuloCart()->order_service->stock_lines()` wherever stock is taken |
 | `vulocart_take_product_stock` | filter | `false`, `$product_id`, `$quantity`, `$order` | Return true when your module took the units of a paid order from its own stock (vulocart-pro's warehouses); Free then leaves the product's count alone. Runs once per product and order. To take units later than payment, call `ProductStock::take_units()`, which asks this filter too |
 
+### Other currencies
+
+Prices are kept once, in the product's own currency. While a shopper's request runs in another one, `ProductService` hands out copies of the products with converted amounts, so code that reads a price from the product needs nothing special. `$product->original` is then the stored product.
+
+- `VuloCart\Currency::for_product( $amount, $product, $is_price )` converts an amount kept elsewhere (a table, an option) for this product object. It changes nothing when the product was not converted.
+- A cart is in one currency and is priced again when the shopper changes it, never while paying. An order keeps `exchange_rate`: how much of its currency one unit of the store currency was. `$order->in_store_currency( $amount )` divides by it; so must every query that adds up orders.
+- Without a rate, nothing is converted. vulocart-pro's Multi-currency module supplies the rates.
+
+| Hook | Type | Arguments | Purpose |
+|---|---|---|---|
+| `vulocart_shopper_currency` | filter | `$currency` | The currency the present visitor buys in; the store's by default. Used only when it has a rate |
+| `vulocart_currency_rate` | filter | `0.0`, `$code` | How much of a currency one unit of the store currency is worth |
+| `vulocart_converted_price` | filter | `$price`, `$currency` | Round a converted price, to end in .99 for example. Prices only, not fees or coupons |
+| `vulocart_product_in_currency` | filter | `$meta`, `$product`, `$from`, `$to` | Convert more amounts a module keeps in a product's meta |
+| `vulocart_cart_line_in_currency` | filter | `$meta`, `$product`, `$price`, `$from`, `$to` | A cart line changes currency: convert the amounts in its meta, and the texts that show them with `CartItem::with_detail()`. The line is priced again afterwards |
+| `vulocart_paypal_currencies` | filter | `string[]` | The currencies PayPal is offered for |
+
 ## Emails to customers
 
 Send an email to a customer with `VuloCart\Notifications\Mailer::send( $id, $to, $subject, $text, $args )`, not with `wp_mail()`. It then uses the store's sender address, the words the merchant wrote in the VuloMail plugin, and the look from vulocart-pro's Email Design. `$text` is plain text with an empty line between paragraphs. Optional `$args`: `html` (the same as HTML, without a frame), `order`, `name` (the recipient, when not the order's customer), `product` (a name), `link` (the next step, when it is not the last link in the text), `attachments`. `Mailer::button( $label, $url )` makes a button for `html`. For an email to the store itself, use `Mailer::to_store( $subject, $text )`.

@@ -125,6 +125,25 @@ const MODULES_CATALOG: {
 				__( 'EU VAT reverse charge and GSTIN capture for business buyers', 'vulocart' ),
 			],
 		},
+		{
+			id: 'multi-currency',
+			settingsLink: '?page=vulocart#&tab=settings&subtab=general',
+			icon: 'price',
+			name: __( 'Multi-currency', 'vulocart' ),
+			desc: __(
+				'Shoppers see prices and pay in their own currency. You keep one price per product, and your reports stay in your own currency.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'store-setup',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Daily exchange rates, or your own', 'vulocart' ),
+				__( 'Prices rounded per currency, such as ending in .99', 'vulocart' ),
+				__( 'A currency menu in the corner, as a block or as a shortcode', 'vulocart' ),
+				__( 'Start with the currency of the visitor’s country', 'vulocart' ),
+			],
+		},
 
 		// Catalog: What you sell and how it is described and stocked
 		{

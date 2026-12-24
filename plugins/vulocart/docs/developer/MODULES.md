@@ -28,6 +28,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 
 - A cart is identified by an opaque **token** the client stores (`localStorage` in the storefront, the `X-Cart-Token` header on REST calls). There is no WordPress session, so a headless storefront or an app can use the same routes.
 - `CartService::add_item()` snapshots the product's price and currency into the line, so a later price change does not alter an item already in the cart. A line is the pair (product, price id).
+- A cart is in one currency. When the shopper changes to another, `follow_shopper()` prices every line again; it does not run while paying (see [EXTENSION-POINTS](EXTENSION-POINTS.md#other-currencies)).
 - `CartService::get_totals()` returns `subtotal` and `total` (equal here); shipping and tax are added when the order is created.
 - `CartCleanupScheduler` registers a daily cron event `vulocart_cleanup_expired_carts` that deletes carts untouched for `cart_expiry_days` (Settings → Checkout, default 14).
 - Dispatches `cart_updated`.
@@ -40,7 +41,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - `OrderService::create_from_cart()` turns a cart into an order in one call. It snapshots each line (title, price, currency), computes the shipping cost and tax on the server (never taken from the client), applies the `vulocart_order_total` filter, clears the cart, then asks the Payment module to charge. If no payment module or method is involved the payment status stays at the default from Settings → Payments.
 - An order has two independent statuses. **Payment status**: `pending`, `paid`, `failed`, `refunded`. **Fulfillment status**: `draft`, `pending`, `processing`, `shipped`, `completed`, `cancelled`. `draft` is an order an admin created by hand (`create_manual_order()`).
 - Each order has a human `order_number` and an `access_token`. A guest can look the order up with both (`GET /orders/track`); the number alone is not enough because it is sequential.
-- Money fields: `subtotal`, `shipping_cost`, `tax_amount`, `total`, plus `authorized_amount`, `captured_amount` and `refunded_amount` for the payment lifecycle.
+- Money fields: `subtotal`, `shipping_cost`, `tax_amount`, `total`, plus `authorized_amount`, `captured_amount` and `refunded_amount` for the payment lifecycle. All are in the order's `currency`; `exchange_rate` leads back to the store currency, in which reports add them up.
 - Events: `order_created`, `order_payment_status_changed`, `order_fulfillment_status_changed`, `order_refunded`, `order_deleted`. The `vulocart_order_timeline` filter lets modules add entries to the order timeline.
 - Refunds go through `refund_order_via_gateway()`, which asks the order's gateway first and then records the amount.
 - Routes: `/orders` (public create, admin list), `/orders/track`, `/orders/manual`, `/orders/{id}` and its sub-routes, bulk routes. See [REST-API](REST-API.md#order-module).

@@ -48,7 +48,7 @@ The Dashboard tells you how today and the last few weeks are going. Reports answ
 - It counts on the **day it was placed**, in your site's timezone (Settings → General in WordPress).
 - A refund counts against the order it belongs to, so refunding a March order lowers March.
 - A refundable deposit (Rentals, in VuloCart Pro) is not a sale. Only what you keep of it counts.
-- Amounts are added up as they are and shown in your store currency. Nothing is converted, so if you sell in several currencies the totals mix them.
+- Amounts are in your store currency. An order in another currency is converted at the rate of the day it was placed (with **Multi-currency** in VuloCart Pro). Orders in another currency without a known rate are added up as they are.
 - A week starts on the day set under **Settings → General → Week Starts On** in WordPress.
 
 ## Related

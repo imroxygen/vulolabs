@@ -25,6 +25,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 |---|---|---|
 | **Shipping** | Shipping zones by country and region, zone rates by weight with free shipping above an order total, a flat rate everywhere else | Live carrier rates and labels, packages, tracked shipments, returns, local pickup |
 | **Taxes** | Rates by country, state and postcode, tax classes, stacked taxes, tax-inclusive prices, presets | Automatic rates with Stripe Tax, EU VAT reverse charge and GSTIN capture |
+| **Multi-currency** | - | Shoppers see prices and pay in their own currency, converted from your one price; daily exchange rates or your own; reports stay in your currency |
 
 ### Catalog
 

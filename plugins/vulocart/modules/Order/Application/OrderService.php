@@ -733,7 +733,7 @@ class OrderService {
      * Same item-snapshotting shape as create_from_cart(), just sourced
      * from a plain `{product_id, quantity}[]` array instead of a Cart.
      *
-     * @param array{product_id: int, quantity: int, unit_price?: float, meta?: array}[] $items Products and quantities to snapshot onto the order. `unit_price` and `meta` are for internal callers (a subscription renewal bills its own snapshotted amount, not today's product price); the admin REST route never passes them.
+     * @param array{product_id: int, quantity: int, unit_price?: float, title?: string, meta?: array}[] $items Products and quantities to snapshot onto the order. `unit_price`, `title` and `meta` are for internal callers (a subscription renewal bills its own snapshotted amount, not today's product price); the admin REST route never passes them.
      * @param string|null                              $customer_email Buyer's email, if given.
      * @param string|null                              $customer_name  Buyer's display name, if given.
      * @param string|null                              $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
@@ -768,7 +768,7 @@ class OrderService {
 
             $snapshots[] = array(
                 'product_id' => $product->id,
-                'title'       => $product->title,
+                'title'       => isset( $item['title'] ) && '' !== $item['title'] ? sanitize_text_field( (string) $item['title'] ) : $product->title,
                 'quantity'    => $quantity,
                 'unit_price'  => $unit_price,
                 'currency'    => $currency,
