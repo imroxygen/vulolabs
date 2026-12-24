@@ -370,6 +370,11 @@ class ProductView {
 					continue;
 				}
 
+				// vulocart-pro's Courses shows the lessons, start date and places left itself.
+				if ( 'course' === $product->type && ! in_array( $key, array( 'skill_level', 'duration_hours' ), true ) ) {
+					continue;
+				}
+
 				// Pre-orders tells the shopper the release date or production time itself, and the limit is the store's.
 				if ( 'physical' === $product->type ) {
 					continue;

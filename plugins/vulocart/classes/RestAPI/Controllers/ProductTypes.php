@@ -100,8 +100,8 @@ class ProductTypes extends \WP_REST_Controller {
         'course'       => array(
             'module' => 'courses',
             'label'  => 'Courses',
-            'page'   => null,
-            'view'   => null,
+            'page'   => 'customers',
+            'view'   => 'students',
         ),
         'service'      => array(
             'module' => 'services',

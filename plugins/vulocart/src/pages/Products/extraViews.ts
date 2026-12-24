@@ -122,6 +122,13 @@ export const customersExtraViews: Record< string, EngineView > = {
 		module: 'memberships',
 		pro: true,
 	},
+	students: {
+		title: __( 'Students', 'vulocart' ),
+		description: __( 'Who is enrolled in your courses, and how far they are.', 'vulocart' ),
+		icon: 'cohort',
+		module: 'courses',
+		pro: true,
+	},
 	groups: {
 		title: __( 'Customer Groups', 'vulocart' ),
 		description: __( 'Labels you give customers, such as VIP or Wholesale.', 'vulocart' ),

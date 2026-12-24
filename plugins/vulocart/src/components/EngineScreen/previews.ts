@@ -224,6 +224,17 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'End now', 'vulocart' ) ] ],
 	},
+	students: {
+		tabs: [ [ all, 3 ], [ __( 'Enrolled', 'vulocart' ), 3 ], [ __( 'Ended', 'vulocart' ), 0 ] ],
+		search: __( 'Search students…', 'vulocart' ),
+		columns: { student: __( 'Student', 'vulocart' ), course: __( 'Course', 'vulocart' ), progress: __( 'Progress', 'vulocart' ) },
+		rows: [
+			{ student: { title: 'Grace Hopper', badges: [ [ __( 'Enrolled', 'vulocart' ), 'active' ] ] }, course: 'Watercolour basics', progress: '12 / 12' },
+			{ student: { title: 'Alan Turing', badges: [ [ __( 'Enrolled', 'vulocart' ), 'active' ] ] }, course: 'Watercolour basics', progress: '5 / 12' },
+			{ student: { title: 'Ada Lovelace', badges: [ [ __( 'Enrolled', 'vulocart' ), 'active' ] ] }, course: 'Bread at home', progress: '0 / 8' },
+		],
+		icons: [ [ 'mail', __( 'Email again', 'vulocart' ) ], [ 'close-delete', __( 'Remove', 'vulocart' ) ] ],
+	},
 	groups: {
 		search: __( 'Search customer groups…', 'vulocart' ),
 		columns: { group: __( 'Group', 'vulocart' ), members: __( 'Members', 'vulocart' ) },

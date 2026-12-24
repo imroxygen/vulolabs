@@ -324,6 +324,27 @@ const MODULES_CATALOG: {
 		},
 
 		{
+			id: 'courses',
+			settingsLink: '?page=customers&view=students',
+			icon: 'cohort',
+			name: __( 'Courses', 'vulocart' ),
+			desc: __(
+				'Makes Course products work: write lessons with video and files, enroll buyers when they pay, and let students follow their progress in their account.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Sections and lessons with text, video and files', 'vulocart' ),
+				__( 'Lessons open at once, by date or one after another', 'vulocart' ),
+				__( 'Free preview lessons', 'vulocart' ),
+				__( 'Student limits, start dates and live sessions', 'vulocart' ),
+				__( 'Student list with progress, and students added by hand', 'vulocart' ),
+			],
+		},
+
+		{
 			id: 'bundles',
 			settingsLink: '?page=products',
 			icon: 'category',

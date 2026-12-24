@@ -171,7 +171,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'cohort', label: __( 'Live cohort', 'vulocart' ), hint: __( 'Fixed dates, taught live.', 'vulocart' ) },
 		],
 		fields: [
-			{ key: 'lesson_count', label: __( 'Number of lessons', 'vulocart' ), kind: 'number' },
+			// Lessons and live sessions are written, and counted, in vulocart-pro's Course content card.
 			{ key: 'duration_hours', label: __( 'Total duration (hours)', 'vulocart' ), kind: 'number' },
 			{
 				key: 'skill_level',
@@ -183,9 +183,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 					{ label: __( 'Advanced', 'vulocart' ), value: 'advanced' },
 				],
 			},
-			{ key: 'start_date', label: __( 'Starts on', 'vulocart' ), kind: 'date', subtypes: [ 'cohort' ] },
-			{ key: 'live_sessions', label: __( 'Live sessions', 'vulocart' ), kind: 'number', subtypes: [ 'cohort' ] },
-			{ key: 'enrollment_limit', label: __( 'Enrollment limit', 'vulocart' ), kind: 'number', hint: __( 'Leave blank for unlimited.', 'vulocart' ) },
+			{ key: 'start_date', label: __( 'Starts on', 'vulocart' ), kind: 'date', subtypes: [ 'cohort' ], hint: __( 'Lessons stay closed until this day.', 'vulocart' ) },
+			{ key: 'enrollment_limit', label: __( 'Enrollment limit', 'vulocart' ), kind: 'number', hint: __( 'Most students at a time. Leave blank for unlimited.', 'vulocart' ) },
 		],
 	},
 	{
