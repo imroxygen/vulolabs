@@ -173,6 +173,8 @@ class ProductView {
 			'regular'   => self::money( $regular, $currency ),
 			'current'   => self::money( $from ? $lowest : $current, $currency ),
 			'from'      => $from,
+			// `current` as a number, for a module that takes something off it.
+			'amount'    => $from ? $lowest : $current,
 			'per'       => $per,
 			'sold_out'  => $sold_out,
 			'featured'  => ! empty( $meta['featured'] ),
@@ -187,7 +189,7 @@ class ProductView {
 
 		/**
 		 * `vulocart_product_view` - how a product card and page show it. A module that prices a product some other
-		 * way (Product Variants: "From $17") adjusts `current`, `from`, `quick_add` and the rest here. Setting
+		 * way (Product Variants: "From $17") adjusts `current`, `amount`, `from`, `quick_add` and the rest here. Setting
 		 * `stock_qty` replaces the count behind "Only 3 left"; null says nothing about it.
 		 *
 		 * @param array<string, mixed> $view    The card data.
@@ -297,7 +299,7 @@ class ProductView {
 
 			$regular  = (float) ( isset( $price['amount'] ) ? $price['amount'] : 0 );
 			$current  = Product::price_amount( $price );
-			$prices[] = array(
+			$row      = array(
 				'id'      => (string) $price['id'],
 				'label'   => ! empty( $price['label'] ) ? (string) $price['label'] : __( 'Standard', 'vulocart' ),
 				'amount'  => self::money( $current, $currency ),
@@ -305,6 +307,16 @@ class ProductView {
 				'billing' => self::billing_text( $price ),
 				'default' => ! empty( $price['is_default'] ),
 			);
+
+			/**
+			 * `vulocart_product_price_row` - one of the prices a shopper chooses from on the product page, e.g. to
+			 * show what a member pays.
+			 *
+			 * @param array<string, mixed> $row     `id`, `label`, `amount`, `regular` (crossed out, or ''), `billing`, `default`.
+			 * @param array<string, mixed> $price   The stored price.
+			 * @param Product              $product The product.
+			 */
+			$prices[] = (array) apply_filters( 'vulocart_product_price_row', $row, $price, $product );
 		}
 		usort(
 			$prices,

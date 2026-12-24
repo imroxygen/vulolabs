@@ -47,6 +47,41 @@
 	font-variant-numeric: tabular-nums;
 }
 
+.vcr-views {
+	display: inline-flex;
+	align-self: flex-start;
+	gap: 0.25rem;
+	padding: 0.25rem;
+	border: 1px solid var(--vcr-line);
+	border-radius: 0.625rem;
+	background: #fff;
+
+	button {
+		padding: 0.375rem 0.875rem;
+		border: 0;
+		border-radius: 0.4375rem;
+		background: none;
+		color: var(--vcr-muted);
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--vcr-ink);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--vcr-accent);
+			outline-offset: 1px;
+		}
+
+		&.is-current {
+			background: var(--vcr-accent-soft);
+			color: var(--vcr-accent);
+		}
+	}
+}
+
 .vcr-controls {
 	display: flex;
 	flex-wrap: wrap;
@@ -93,6 +128,12 @@
 
 .vcr-head {
 	padding: 1.125rem 1.25rem 0.5rem;
+
+	p {
+		margin: 0.25rem 0 0;
+		font-size: 0.8125rem;
+		color: var(--vcr-muted);
+	}
 
 	h2 {
 		margin: 0;

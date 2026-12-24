@@ -65,7 +65,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      * @return Order
      */
     private function hydrate_order( $row, $items ) {
-        return new Order(
+        $order = new Order(
             (int) $row['id'],
             $row['order_number'],
             $row['access_token'],
@@ -94,6 +94,10 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
             isset( $row['authorized_amount'] ) ? (float) $row['authorized_amount'] : 0.0,
             isset( $row['captured_amount'] ) ? (float) $row['captured_amount'] : 0.0
         );
+
+        $order->exchange_rate = isset( $row['exchange_rate'] ) && (float) $row['exchange_rate'] > 0 ? (float) $row['exchange_rate'] : 1.0;
+
+        return $order;
     }
 
     /**
@@ -345,6 +349,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
                 'payment_status'     => $order->payment_status,
                 'fulfillment_status' => $order->fulfillment_status,
                 'currency'           => $order->currency,
+                'exchange_rate'      => $order->exchange_rate,
                 'subtotal'           => $order->subtotal,
                 'shipping_method'    => $order->shipping_method,
                 'shipping_cost'      => $order->shipping_cost,

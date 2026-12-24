@@ -35,6 +35,13 @@ export const storeExtraViews: Record< string, EngineView > = {
 		module: 'pricing-rules',
 		pro: true,
 	},
+	'order-bumps': {
+		title: __( 'Order Bumps', 'vulocart' ),
+		description: __( 'Offers a shopper adds with one tick, right above the Place order button.', 'vulocart' ),
+		icon: 'cart',
+		module: 'order-bumps',
+		pro: true,
+	},
 	'gift-cards': {
 		title: __( 'Gift Cards', 'vulocart' ),
 		description: __( 'Stored-value codes a shopper can redeem, partially or fully, toward their order total.', 'vulocart' ),
@@ -54,6 +61,13 @@ export const storeExtraViews: Record< string, EngineView > = {
 		description: __( 'Links that open checkout with products already in the cart.', 'vulocart' ),
 		icon: 'link',
 		module: 'checkout-links',
+		pro: true,
+	},
+	affiliates: {
+		title: __( 'Affiliates', 'vulocart' ),
+		description: __( 'People who share a link to your store and earn a commission on what is bought through it.', 'vulocart' ),
+		icon: 'cohort',
+		module: 'affiliates',
 		pro: true,
 	},
 };

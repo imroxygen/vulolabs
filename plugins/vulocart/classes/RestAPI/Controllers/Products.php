@@ -70,6 +70,8 @@ class Products extends \WP_REST_Controller {
             'allow_gifting'              => 'bool',
             'allow_switching'            => 'bool',
             'switch_products'            => 'text',
+            'allow_skip'                 => 'bool',
+            'allow_early_renewal'        => 'bool',
         ),
         'course'       => array(
             'lesson_count'     => 'int',
@@ -86,6 +88,9 @@ class Products extends \WP_REST_Controller {
             'location_type'    => 'key',
             'delivery_days'    => 'int',
             'revisions'        => 'int',
+            'approval_days'    => 'int',
+            'deposit_percent'  => 'int',
+            'price_on_request' => 'bool',
         ),
         'membership'   => array(
             'membership_duration_days' => 'int',

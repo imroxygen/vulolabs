@@ -37,7 +37,7 @@ class Install {
      *
      * @var string
      */
-    const TABLE_SCHEMA_VERSION = '1.1.0';
+    const TABLE_SCHEMA_VERSION = '1.2.0';
 
     /**
      * Install constructor.
@@ -87,6 +87,7 @@ class Install {
             `fulfillment_status` varchar(20) NOT NULL DEFAULT 'pending',
             `refunded_amount`    decimal(19,4) DEFAULT NULL,
             `currency`           varchar(10) DEFAULT NULL,
+            `exchange_rate`      decimal(20,10) NOT NULL DEFAULT 1.0000000000,
             `subtotal`           decimal(19,4) NOT NULL DEFAULT 0.0000,
             `shipping_method`    varchar(50) DEFAULT NULL,
             `shipping_cost`      decimal(19,4) NOT NULL DEFAULT 0.0000,

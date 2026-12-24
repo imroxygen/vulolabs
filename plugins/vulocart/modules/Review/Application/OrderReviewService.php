@@ -126,7 +126,7 @@ class OrderReviewService {
                 'quantity'    => $item->quantity,
                 'unit_price'  => $item->unit_price,
                 'currency'    => $item->currency,
-                'subtotal'    => round( $item->unit_price * $item->quantity, 2 ),
+                'subtotal'    => \VuloCart\Currency::round( $item->unit_price * $item->quantity, $item->currency ),
             );
         }
 

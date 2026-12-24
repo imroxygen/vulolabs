@@ -434,6 +434,13 @@ class OrderService {
             $order->meta['charges'] = $charges;
         }
 
+        $order->exchange_rate = self::exchange_rate( $cart->currency );
+
+        // The rates can change later; reports and invoices need those of the day.
+        if ( isset( $tax['country'] ) ) {
+            $order->meta['tax'] = $this->tax_details( $tax, $cart->items );
+        }
+
         $order = $this->repository->insert( $order );
 
         foreach ( $cart->items as $cart_item ) {
@@ -654,12 +661,67 @@ class OrderService {
 
         $order->payment_status  = PaymentStatus::REFUNDED;
         $order->refunded_amount = ( $order->refunded_amount ? $order->refunded_amount : 0.0 ) + (float) $amount;
-        $order                  = $this->repository->update( $order );
+        $this->note_refund( $order, (float) $amount );
+        $order = $this->repository->update( $order );
 
         $this->events->dispatch( 'order_payment_status_changed', array( 'order' => $order ) );
         $this->events->dispatch( 'order_refunded', array( 'order' => $order ) );
 
         return $order;
+    }
+
+    /**
+     * Notes on an order when money went back (`meta.refunds`): a tax report counts it in the period of the refund.
+     *
+     * @param Order $order  The order; the caller saves it.
+     * @param float $amount What was refunded now.
+     * @return void
+     */
+    private function note_refund( Order $order, float $amount ): void {
+        $amount = round( $amount, 4 );
+
+        if ( $amount <= 0 ) {
+            return;
+        }
+
+        $order->meta              = is_array( $order->meta ) ? $order->meta : array();
+        $order->meta['refunds']   = array_values( (array) ( $order->meta['refunds'] ?? array() ) );
+        $order->meta['refunds'][] = array(
+            'amount' => $amount,
+            'at'     => gmdate( 'Y-m-d H:i:s' ),
+        );
+    }
+
+    /**
+     * The rate an order placed now keeps, see Order::$exchange_rate.
+     *
+     * @param string|null $currency The order's currency.
+     * @return float
+     */
+    private static function exchange_rate( $currency ): float {
+        $rate = \VuloCart\Currency::rate( $currency );
+
+        return $rate > 0 ? $rate : 1.0;
+    }
+
+    /**
+     * What an order keeps about its tax (`meta.tax`): the country, and the net and tax of every line and of shipping.
+     *
+     * @param array<string, mixed> $tax   What TaxService::calculate_cart() answered.
+     * @param array<int, object>   $items The lines, each with `product_id` and `meta`, in the same order.
+     * @return array<string, mixed>
+     */
+    private function tax_details( array $tax, array $items ): array {
+        $details = array_intersect_key( $tax, array_flip( array( 'country', 'state', 'inclusive', 'included', 'source', 'lines', 'items', 'shipping' ) ) );
+
+        foreach ( array_values( $items ) as $at => $item ) {
+            if ( isset( $details['items'][ $at ] ) ) {
+                // Goods and services have different places in a tax return.
+                $details['items'][ $at ]['ships'] = $this->cart_service->item_needs_shipping( $this->product_service->get_product( $item->product_id ), $item->meta );
+            }
+        }
+
+        return $details;
     }
 
     /**
@@ -671,11 +733,11 @@ class OrderService {
      * Same item-snapshotting shape as create_from_cart(), just sourced
      * from a plain `{product_id, quantity}[]` array instead of a Cart.
      *
-     * @param array{product_id: int, quantity: int, unit_price?: float, meta?: array}[] $items Products and quantities to snapshot onto the order. `unit_price` and `meta` are for internal callers (a subscription renewal bills its own snapshotted amount, not today's product price); the admin REST route never passes them.
+     * @param array{product_id: int, quantity: int, unit_price?: float, title?: string, meta?: array}[] $items Products and quantities to snapshot onto the order. `unit_price`, `title` and `meta` are for internal callers (a subscription renewal bills its own snapshotted amount, not today's product price); the admin REST route never passes them.
      * @param string|null                              $customer_email Buyer's email, if given.
      * @param string|null                              $customer_name  Buyer's display name, if given.
      * @param string|null                              $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
-     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total.
+     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered; `currency`, what the amounts are in (the first product's by default); `charges`, amounts besides products, shipping and tax, see OrderCharges.
      * @return Order
      * @throws \InvalidArgumentException If $items is empty or references no valid product.
      */
@@ -686,10 +748,15 @@ class OrderService {
 
         $snapshots = array();
         $subtotal  = 0.0;
-        $currency  = null;
+        $currency  = isset( $details['currency'] ) && '' !== $details['currency'] ? \VuloCart\Currency::code( (string) $details['currency'] ) : null;
 
         foreach ( $items as $item ) {
             $product = $this->product_service->get_product( absint( $item['product_id'] ) );
+
+            if ( $product ) {
+                // Never the currency of a shopper whose request happens to create this order.
+                $product = null === $currency ? ( $product->original ? $product->original : $product ) : \VuloCart\Currency::localize( $product, $currency );
+            }
 
             if ( ! $product ) {
                 continue;
@@ -701,7 +768,7 @@ class OrderService {
 
             $snapshots[] = array(
                 'product_id' => $product->id,
-                'title'       => $product->title,
+                'title'       => isset( $item['title'] ) && '' !== $item['title'] ? sanitize_text_field( (string) $item['title'] ) : $product->title,
                 'quantity'    => $quantity,
                 'unit_price'  => $unit_price,
                 'currency'    => $currency,
@@ -717,6 +784,7 @@ class OrderService {
 
         $shipping_cost = (float) ( $details['shipping_cost'] ?? 0 );
         $tax_amount    = (float) ( $details['tax_amount'] ?? 0 );
+        $charges       = \VuloCart\Order\Domain\OrderCharges::clean( $details['charges'] ?? array(), $currency );
 
         $order = new Order(
             null,
@@ -729,7 +797,7 @@ class OrderService {
             $details['fulfillment_status'] ?? FulfillmentStatus::DRAFT,
             $currency,
             $subtotal,
-            $details ? \VuloCart\Currency::round( $subtotal + $shipping_cost + $tax_amount, $currency ) : $subtotal,
+            $details ? \VuloCart\Currency::round( $subtotal + $shipping_cost + $tax_amount + \VuloCart\Order\Domain\OrderCharges::total( $charges ), $currency ) : $subtotal,
             null,
             array(),
             array(),
@@ -744,6 +812,16 @@ class OrderService {
             $tax_amount,
             $payment_method
         );
+
+        $order->exchange_rate = self::exchange_rate( $currency );
+
+        if ( isset( $details['tax'] ) && is_array( $details['tax'] ) ) {
+            $order->meta['tax'] = $this->tax_details( $details['tax'], array_map( static fn( $snapshot ) => (object) $snapshot, $snapshots ) );
+        }
+
+        if ( $charges ) {
+            $order->meta['charges'] = $charges;
+        }
 
         $order = $this->repository->insert( $order );
 
@@ -980,6 +1058,11 @@ class OrderService {
             return null;
         }
 
+        // Marked as refunded by hand, without an amount: all of it.
+        if ( PaymentStatus::REFUNDED === $status && PaymentStatus::REFUNDED !== $order->payment_status && null === $order->refunded_amount ) {
+            $this->note_refund( $order, (float) $order->total );
+        }
+
         $order->payment_status = $status;
         $order                 = $this->repository->update( $order );
 
@@ -1009,6 +1092,8 @@ class OrderService {
         if ( ! $order ) {
             return null;
         }
+
+        $this->note_refund( $order, (float) $amount - (float) $order->refunded_amount );
 
         $order->payment_status  = PaymentStatus::REFUNDED;
         $order->refunded_amount = (float) $amount;

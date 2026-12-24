@@ -122,4 +122,22 @@ class CartItem {
         $this->created_at  = $created_at;
         $this->updated_at  = $updated_at;
     }
+
+    /**
+     * A line's meta with the text of one of its details changed. Nothing happens when the line has no such detail.
+     *
+     * @param array<string, mixed> $meta  Line meta.
+     * @param string               $label The detail's label.
+     * @param string               $value Its new text.
+     * @return array<string, mixed>
+     */
+    public static function with_detail( array $meta, string $label, string $value ): array {
+        foreach ( isset( $meta['details'] ) && is_array( $meta['details'] ) ? $meta['details'] : array() as $index => $detail ) {
+            if ( isset( $detail['label'] ) && $detail['label'] === $label ) {
+                $meta['details'][ $index ]['value'] = $value;
+            }
+        }
+
+        return $meta;
+    }
 }

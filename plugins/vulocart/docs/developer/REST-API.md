@@ -12,7 +12,7 @@ Every route of the free plugin. All routes are in the namespace **`vulocart/v1`*
 
 `PUT / PATCH` means the route accepts both. A route that is shown with a `{name}` segment takes that value from the URL. List routes are paginated with `page` and `per_page`.
 
-This page is generated from the controllers. If a description looks stale, fix the docblock of the controller method and regenerate.
+This page is edited by hand. Change it in the same commit as the route.
 
 ## Error messages
 
@@ -159,15 +159,36 @@ Checkout steps and checkout sessions. Public: a shopper has no WordPress session
 | GET | `/checkout/sessions/{token}` | Public | Fetches a session by cart token |
 | PUT / PATCH | `/checkout/sessions/{token}` | Public | Records step progress on a session |
 
-## Debug log
+## Logs
 
-Reads and clears the log shown in Settings → Advanced.
+Reads and clears the log shown in Settings → Advanced → Logs. The controller is `VuloLabs\Logging\LogsController`, from the shared package `vulolabs/logging`.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/logs` | Admin | Returns the last log lines (`logcount`, default 100), oldest first |
+| GET | `/logs` | Admin | Returns the latest log entries |
 | DELETE | `/logs` | Admin | Empties the log |
-| GET | `/logs/download` | Admin | Sends the whole log file as a download and ends the request |
+| GET | `/logs/download` | Admin | Sends the log as a file and ends the request |
+
+## Storefront
+
+Cards for the product blocks (`Storefront\Discovery`).
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/storefront/cards` | Public | Product cards for a list of ids (the Recently viewed block) |
+| GET | `/storefront/compare` | Public | The comparison table for a list of ids (the Product Compare block) |
+
+## Notices and usage diagnostics
+
+From the shared package `vulolabs/engagement`, registered by `EngagementProvider`.
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| GET | `/engagement/notices` | Admin | The notices to show in wp-admin |
+| POST | `/engagement/notices/{id}/interaction` | Admin | Records that a notice was dismissed or used |
+| GET | `/engagement/preferences` | Admin | The stored choices, such as consent |
+| POST | `/engagement/consent` | Admin | Accepts or declines usage diagnostics. Nothing is sent before consent |
+| GET | `/tracking/verification` | Public | Lets VuloCloud check that a registration came from this site |
 
 ## SDK config
 
@@ -242,13 +263,23 @@ Shipping methods offered at checkout.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`, `individual_use`, `product_ids` (up to 500 product ids) and `categories` (up to 200 category slugs; subcategories count)) |
+| GET, POST | `/coupons` | Admin | Lists coupons; creates one (`code`, `amount_type` percentage or fixed, `amount`, optional `min_subtotal`, `usage_limit`, `expires_at`, `is_active`, `individual_use`, `payments` (payments of a subscription it lowers; 1 by default, 0 for all), `product_ids` (up to 500 product ids) and `categories` (up to 200 category slugs; subcategories count)) |
 | PATCH, DELETE | `/coupons/{id}` | Admin | Updates or deletes a coupon |
-| GET | `/coupons/applied` | Public | The codes on the cart's checkout session: `{codes: [{code, discount}], discount}` |
+| GET | `/coupons/applied` | Public | The codes on the cart's checkout session: `{codes: [{code, discount, payments}], discount}` |
 | POST | `/coupons/apply` | Public | Checks `code` against the cart (`X-Cart-Token` header or `cart_token`) and adds it to the checkout session's codes, up to 5. Returns the applied codes as above plus `code` and `code_discount`, or 400 with the reason (`vulocart_coupon_already_applied`, `vulocart_too_many_coupons`, `vulocart_coupon_not_combinable`, or why the code cannot be used); 429 after 10 codes that do not exist from one IP address in 15 minutes |
 | POST | `/coupons/remove` | Public | Takes `code` off the checkout session, or every code when `code` is left out. Returns `removed` and the codes still applied |
 
-An order keeps its codes in `meta.coupons` (`[{code, discount}]`); the order response has `coupons`, and `coupon` (the first) for older clients. Orders placed before several codes were possible have `meta.coupon` instead, read the same way (`Coupons\Discounts::order_coupons()`).
+An order keeps its codes in `meta.coupons` (`[{code, discount, amount_type, amount, payments, shares}]`, where `shares` is the part of the coupon each order line got; vulocart-pro reads the last four for renewals); the order response has `coupons`, and `coupon` (the first) for older clients. Orders placed before several codes were possible have `meta.coupon` instead, read the same way (`Coupons\Discounts::order_coupons()`).
+
+## Downloads module
+
+| Method | Route | Access | What it does |
+|---|---|---|---|
+| POST | `/downloads/upload` | Admin | Stores a digital product's file in the private folder |
+| GET | `/orders/{id}/downloads` | Admin | An order's download links, with counts and expiry |
+| POST | `/orders/{id}/downloads/resend` | Admin | Emails the buyer their links again |
+| POST | `/downloads/grants/{id}/reset` | Admin | Gives a link its downloads and its time back |
+| GET | `/customer/me/downloads` | Logged in | The customer's own downloads, with links |
 
 ## Product Variants module
 
@@ -286,7 +317,12 @@ Customer records, address book and notes.
 | POST | `/customer/me/addresses` | Logged in | Adds a saved address for the logged-in requester |
 | PUT / PATCH | `/customer/me/addresses/{address_id}` | Logged in | Updates one of the logged-in requester's own saved addresses |
 | DELETE | `/customer/me/addresses/{address_id}` | Logged in | Deletes one of the logged-in requester's own saved addresses |
+| GET | `/customer/me/account` | Logged in | The account's tabs (filter `vulocart_account_tabs`) |
+| GET | `/customer/me/account/{tab}` | Logged in | One module tab's content, as sections (filter `vulocart_account_tab_{tab}`) |
+| GET | `/customer/me/orders` | Logged in | The customer's orders, newest first, including guest orders with the account's email |
+| GET | `/customer/me/orders/{order_number}` | Logged in | One of those orders with its sections and, while it is unpaid, `payment` |
 | GET | `/customers` | Admin | Lists customers, searchable - admin only |
+| POST | `/customers` | Admin | Adds a customer by hand. Email is required; one that already has a customer is refused |
 | DELETE | `/customers/bulk-delete` | Admin | Permanently deletes several customers |
 | GET | `/customers/{id}` | Admin | Fetches one customer - admin only |
 | PUT / PATCH | `/customers/{id}` | Admin | Updates a customer's own profile fields - admin only |

@@ -20,7 +20,12 @@ type Coupon = {
 	product_ids: number[];
 	categories: string[];
 	individual_use: boolean;
+	/** How many payments of a subscription it lowers, the first included; 0 is every one. */
+	payments: number;
 };
+
+/** Only the Subscriptions module of VuloCart Pro charges again after the first payment. */
+const HAS_SUBSCRIPTIONS = vulocartLocalizer.active_modules.includes( 'recurring-billing' );
 
 const client = axios.create( {
 	baseURL: `${ vulocartLocalizer.apiUrl }/${ vulocartLocalizer.restUrl }`,
@@ -147,9 +152,12 @@ export function CouponsPage() {
 				{ key: 'usage_limit', label: __( 'Usage limit (optional)', 'vulocart' ), type: 'number', hint: __( 'How many orders in total can use it.', 'vulocart' ) },
 				{ key: 'expires_at', label: __( 'Expires (optional)', 'vulocart' ), type: 'datetime' },
 				{ key: 'individual_use', label: __( 'Cannot be combined with other codes', 'vulocart' ), type: 'toggle', hint: __( 'An order can use up to 5 codes. Turn this on for a code that must be used alone.', 'vulocart' ) },
+				...( HAS_SUBSCRIPTIONS
+					? [ { key: 'payments', label: __( 'Subscription payments it lowers', 'vulocart' ), type: 'number' as const, hint: __( '1 lowers only the first payment, 3 the first three, 0 every payment. Changing it does not change subscriptions that already started.', 'vulocart' ) } ]
+					: [] ),
 				{ key: 'is_active', label: __( 'Active', 'vulocart' ), type: 'toggle' },
 			] }
-			emptyForm={ { code: '', amount_type: 'percentage', amount: '', product_ids: [], categories: [], min_subtotal: '', usage_limit: '', expires_at: '', individual_use: false, is_active: true } }
+			emptyForm={ { code: '', amount_type: 'percentage', amount: '', product_ids: [], categories: [], min_subtotal: '', usage_limit: '', expires_at: '', individual_use: false, payments: '1', is_active: true } }
 			toForm={ ( row ) => ( {
 				code: row.code,
 				amount_type: row.amount_type,
@@ -160,6 +168,7 @@ export function CouponsPage() {
 				product_ids: row.product_ids.map( String ),
 				categories: row.categories,
 				individual_use: row.individual_use,
+				payments: String( row.payments ),
 				is_active: row.is_active,
 			} ) }
 			toPayload={ ( form ) => ( {
@@ -172,6 +181,7 @@ export function CouponsPage() {
 				product_ids: ( form.product_ids as string[] ).map( Number ),
 				categories: form.categories as string[],
 				individual_use: form.individual_use,
+				payments: '' === form.payments ? 1 : Number( form.payments ),
 				is_active: form.is_active,
 			} ) }
 		/>

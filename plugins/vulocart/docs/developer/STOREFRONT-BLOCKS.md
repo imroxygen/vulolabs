@@ -4,8 +4,8 @@ What a shopper sees. There are two sets of blocks.
 
 | Set | Folder | Rendered | Blocks |
 |---|---|---|---|
-| Server-rendered | `blocks/` | PHP, by `Storefront\Storefront` | 23 product, cart and cart-link blocks |
-| React | `src/blocks/` | JavaScript, discovered by `Block.php` | `vulocart/checkout`, `vulocart/order-tracking` |
+| Server-rendered | `blocks/` | PHP, by `Storefront\Storefront` | 29 product, cart and cart-link blocks |
+| React | `src/blocks/` | JavaScript, discovered by `Block.php` | `vulocart/checkout`, `vulocart/account`, `vulocart/order-tracking` |
 
 ## Server-rendered blocks
 

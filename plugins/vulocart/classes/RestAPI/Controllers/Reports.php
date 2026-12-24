@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\Order\Infrastructure\HeldCharges;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,7 +25,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * A sale is an order that was paid (`payment_status` paid, or refunded since), not a draft or cancelled. Refunds are
  * counted in the period of the order they belong to. Discounts are what an order's total is below its subtotal plus
- * shipping and tax (coupons, and gift cards with Pro).
+ * shipping and tax (coupons, and gift cards with Pro). Deposits that go back to the customer are left out of all figures
+ * (`HeldCharges`).
  *
  * @class       Reports class
  * @version     1.0.0
@@ -222,12 +224,12 @@ class Reports extends \WP_REST_Controller {
             $wpdb->prepare(
                 "SELECT DATE( CONVERT_TZ( o.created_at, '+00:00', %s ) ) AS day,
                     COUNT(*) AS orders,
-                    SUM( o.subtotal ) AS gross,
-                    SUM( GREATEST( o.subtotal + o.shipping_cost + o.tax_amount - o.total, 0 ) ) AS discounts,
-                    SUM( o.shipping_cost ) AS shipping,
-                    SUM( o.tax_amount ) AS tax,
-                    SUM( o.total ) AS total,
-                    SUM( LEAST( COALESCE( o.refunded_amount, CASE WHEN o.payment_status = 'refunded' THEN o.total ELSE 0 END ), o.total ) ) AS refunds,
+                    SUM( o.subtotal / o.exchange_rate ) AS gross,
+                    SUM( GREATEST( o.subtotal + o.shipping_cost + o.tax_amount - o.total, 0 ) / o.exchange_rate ) AS discounts,
+                    SUM( o.shipping_cost / o.exchange_rate ) AS shipping,
+                    SUM( o.tax_amount / o.exchange_rate ) AS tax,
+                    SUM( o.total / o.exchange_rate ) AS total,
+                    SUM( LEAST( COALESCE( o.refunded_amount, CASE WHEN o.payment_status = 'refunded' THEN o.total ELSE 0 END ), o.total ) / o.exchange_rate ) AS refunds,
                     COALESCE( SUM( ( SELECT SUM( i.quantity ) FROM `{$items}` i WHERE i.order_id = o.id ) ), 0 ) AS items
                 FROM `{$orders}` o
                 WHERE {$where}
@@ -255,7 +257,31 @@ class Reports extends \WP_REST_Controller {
             );
         }
 
+        foreach ( $this->held( $start, $end ) as $row ) {
+            $day = gmdate( 'Y-m-d', (int) strtotime( $row['created_at'] . ' UTC' ) + $seconds );
+
+            if ( isset( $days[ $day ] ) ) {
+                $days[ $day ]['total']     -= $row['held'];
+                $days[ $day ]['refunds']   -= $row['refunded'];
+                $days[ $day ]['discounts'] += $row['discount'];
+            }
+        }
+
         return $days;
+    }
+
+    /**
+     * Deposits in the sales of a period (see sale_where()).
+     *
+     * @param string $start From this moment on, in UTC.
+     * @param string $end   Up to this moment.
+     * @return array<int, array<string, mixed>> See HeldCharges::between().
+     */
+    private function held( string $start, string $end ): array {
+        return array_filter(
+            HeldCharges::between( $start, $end ),
+            static fn( $row ) => ! in_array( $row['status'], array( 'draft', 'cancelled' ), true ) && in_array( $row['payment_status'], array( 'paid', 'refunded' ), true )
+        );
     }
 
     /**
@@ -364,7 +390,7 @@ class Reports extends \WP_REST_Controller {
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
         $rows = (array) $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, SUM( i.quantity * COALESCE( i.unit_price, 0 ) ) AS sales, COUNT( DISTINCT o.id ) AS orders
+                "SELECT i.product_id, MAX( i.title ) AS title, SUM( i.quantity ) AS quantity, SUM( i.quantity * COALESCE( i.unit_price, 0 ) / o.exchange_rate ) AS sales, COUNT( DISTINCT o.id ) AS orders
                 FROM `{$items}` i
                 INNER JOIN `{$orders}` o ON o.id = i.order_id
                 WHERE {$where}
@@ -409,7 +435,7 @@ class Reports extends \WP_REST_Controller {
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
         $rows = (array) $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT COALESCE( o.payment_method, '' ) AS method, COUNT(*) AS orders, SUM( o.total ) AS total
+                "SELECT COALESCE( o.payment_method, '' ) AS method, COUNT(*) AS orders, SUM( o.total / o.exchange_rate ) AS total
                 FROM `{$orders}` o
                 WHERE {$where}
                 GROUP BY method
@@ -421,14 +447,24 @@ class Reports extends \WP_REST_Controller {
         );
         // phpcs:enable
 
-        return array_map(
+        $held = array();
+
+        foreach ( $this->held( $start, $end ) as $row ) {
+            $held[ $row['method'] ] = ( $held[ $row['method'] ] ?? 0.0 ) + $row['held'];
+        }
+
+        $methods = array_map(
             static fn( $row ) => array(
                 'method' => (string) $row['method'],
                 'orders' => (int) $row['orders'],
-                'total'  => round( (float) $row['total'], 2 ),
+                'total'  => round( (float) $row['total'] - ( $held[ (string) $row['method'] ] ?? 0.0 ), 2 ),
             ),
             $rows
         );
+
+        usort( $methods, static fn( $a, $b ) => $b['total'] <=> $a['total'] );
+
+        return $methods;
     }
 
     /**

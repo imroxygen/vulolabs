@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { useEffect, useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { client, cartNeedsShipping, CART_TOKEN_STORAGE_KEY } from '../shared/cart';
 import type { CartResponse } from '../shared/cart';
@@ -59,6 +59,10 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 	const [ isPlacingOrder, setIsPlacingOrder ] = useState( false );
 	const [ summary, setSummary ] = useState< CheckoutSummary | null >( null );
 	const [ refreshTick, setRefreshTick ] = useState( 0 );
+	// While the cart itself is changing, the last total is no longer what would be charged: the steps get no summary, so
+	// their pay and "Place order" buttons wait for the new one.
+	const [ isRepricing, setIsRepricing ] = useState( false );
+	const isCartChanging = useRef( false );
 
 	useEffect( () => {
 		Promise.all( [
@@ -75,9 +79,27 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 	useEffect( () => setCart( initialCart ), [ initialCart ] );
 
 	// Something that changes the price without touching the fields below (the coupon field, vulocart-pro's gift card box)
-	// asks for a fresh breakdown with `window.dispatchEvent( new Event( 'vulocart:checkout-refresh' ) )`.
+	// asks for a fresh breakdown with `window.dispatchEvent( new Event( 'vulocart:checkout-refresh' ) )`. Something that
+	// changes the cart (vulocart-pro's order bumps) sends a CustomEvent instead: `detail: { pending: true }` before its
+	// request, then `detail: { cart }` with the new cart, or no detail when the request failed.
 	useEffect( () => {
-		const refresh = () => setRefreshTick( ( tick ) => tick + 1 );
+		const refresh = ( event: Event ) => {
+			const detail = ( event as CustomEvent< { pending?: boolean; cart?: CartResponse } | null > ).detail;
+
+			isCartChanging.current = Boolean( detail?.pending );
+
+			if ( detail?.pending || detail?.cart ) {
+				setIsRepricing( true );
+			}
+
+			if ( detail?.cart ) {
+				setCart( detail.cart );
+			}
+
+			if ( ! detail?.pending ) {
+				setRefreshTick( ( tick ) => tick + 1 );
+			}
+		};
 
 		window.addEventListener( 'vulocart:checkout-refresh', refresh );
 
@@ -102,6 +124,14 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 		const billing = ( data.billingAddress as Record< string, unknown > ) || {};
 		const shipping = false !== data.shippingSameAsBilling ? billing : ( data.shippingAddress as Record< string, unknown > ) || billing;
 		const ships = cartNeedsShipping( cart );
+		let stale = false;
+		// An answer for an earlier cart or address must not replace a newer one.
+		const show = ( next: CheckoutSummary | null ) => {
+			if ( ! stale ) {
+				setSummary( next );
+				setIsRepricing( isCartChanging.current );
+			}
+		};
 		const timer = window.setTimeout( () => {
 			client
 				.post< CheckoutSummary >(
@@ -114,11 +144,14 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 					},
 					{ headers: { 'X-Cart-Token': cartToken } }
 				)
-				.then( ( response ) => setSummary( response.data ) )
-				.catch( () => setSummary( null ) ); // Before the address is complete the server may refuse; the cart's own subtotal shows meanwhile.
+				.then( ( response ) => show( response.data ) )
+				.catch( () => show( null ) ); // Before the address is complete the server may refuse; the cart's own subtotal shows meanwhile.
 		}, 350 );
 
-		return () => window.clearTimeout( timer );
+		return () => {
+			stale = true;
+			window.clearTimeout( timer );
+		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- `priceInputs` is the serialised list of everything the request reads.
 	}, [ priceInputs ] );
 
@@ -348,7 +381,7 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 					cartToken,
 					cart,
 					data,
-					summary,
+					summary: isRepricing ? null : summary,
 					update,
 					mode,
 					goNext,

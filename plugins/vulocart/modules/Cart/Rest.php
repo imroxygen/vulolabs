@@ -164,7 +164,7 @@ class Rest extends \WP_REST_Controller {
             'quantity'    => $item->quantity,
             'unit_price'  => $item->unit_price,
             'currency'    => $item->currency,
-            'subtotal'    => round( $item->unit_price * $item->quantity, 2 ),
+            'subtotal'    => \VuloCart\Currency::round( $item->unit_price * $item->quantity, $item->currency ),
             'price'       => PriceCatalog::line_price( $item->meta ),
             'details'     => self::line_details( $item->meta ),
             'needs_shipping' => VuloCart()->cart_service->item_needs_shipping( $product, $item->meta ),
@@ -224,7 +224,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function get_item( $request ) {
         $token = $this->resolve_token( $request );
-        $cart  = VuloCart()->cart_service->find_cart( $token );
+        $cart  = VuloCart()->cart_service->follow_shopper( $token );
 
         if ( ! $cart ) {
             return rest_ensure_response(
@@ -257,7 +257,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function get_totals( $request ) {
         $token = $this->resolve_token( $request );
-        $cart  = VuloCart()->cart_service->find_cart( $token );
+        $cart  = VuloCart()->cart_service->follow_shopper( $token );
 
         if ( ! $cart ) {
             return rest_ensure_response(
@@ -296,6 +296,8 @@ class Rest extends \WP_REST_Controller {
         $quantity       = null === $quantity_param ? 1 : max( 1, absint( $quantity_param ) );
         $token          = $this->resolve_token( $request );
         $item_data      = $request->get_param( 'item_data' );
+
+        VuloCart()->cart_service->follow_shopper( $token );
 
         try {
             $cart = VuloCart()->cart_service->add_item( $token, $product_id, $quantity, $price_id, is_array( $item_data ) ? $item_data : array() );

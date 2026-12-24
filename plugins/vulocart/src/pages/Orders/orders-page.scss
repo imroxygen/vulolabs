@@ -622,6 +622,19 @@
 	}
 }
 
+.vulocart-order-documents-missing {
+	margin-top: 0.75rem;
+	padding: 0.625rem 0.75rem;
+	border-radius: 0.375rem;
+	background: #fffbeb;
+	font-size: 0.75rem;
+
+	p {
+		margin: 0.25rem 0 0;
+		font-size: inherit;
+	}
+}
+
 // Refund lives at the foot of the Items card.
 .vulocart-order-refund {
 	margin-top: 0.75rem;

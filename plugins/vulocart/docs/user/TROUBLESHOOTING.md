@@ -2,7 +2,7 @@
 
 ## Shoppers cannot see the shop, cart or checkout
 
-VuloCart does not create pages. Create the pages and insert the **Shop page**, **Cart page** and **Checkout page** patterns (category *VuloCart*). See [CHECKOUT](CHECKOUT.md).
+The setup wizard creates the Shop, Cart, Checkout and My account pages. If you skipped that step or deleted a page, press **Start setup** on the Dashboard while it is still offered, or create the pages yourself and insert the **Shop page**, **Cart page** and **Checkout page** patterns (category *VuloCart*). See [CHECKOUT](CHECKOUT.md).
 
 ## A product does not appear in the shop
 
@@ -18,7 +18,7 @@ Go to **Settings → Permalinks** (WordPress) and press **Save Changes** once to
 
 ## Checkout shows no payment method
 
-Switch on at least one method under **VuloCart → Settings → Payments**. The offline methods are offered as soon as they are switched on. An online gateway (Pro) is offered only once its keys are saved.
+Switch on at least one method under **VuloCart → Settings → Payments**. The offline methods are offered as soon as they are switched on. Stripe, PayPal and, with Pro, Razorpay are offered only once their keys are saved.
 
 ## Checkout shows no shipping method
 
@@ -30,17 +30,17 @@ Check, in order: that the **Taxes** module is on; that a rate exists for the sho
 
 ## An order is stuck on "Pending" payment
 
-Bank transfer and cash on delivery stay Pending until you confirm. Open the order and set the **Payment** status to **Paid**. For online gateways (Pro), check that the gateway's webhook is set up with the gateway, because the final result arrives by webhook.
+Bank transfer and cash on delivery stay Pending until you confirm. Open the order and set the **Payment** status to **Paid**. For online payments, check that the gateway's webhook is set up with the gateway, because the final result arrives by webhook.
 
-## A Pro screen says "Module required" or "License required"
+## A screen shows sample data
 
-The screen needs a VuloCart Pro module. Switch the module on under **Settings → Modules**, or activate your license under **Settings → Licensing**. If Pro is not installed the screen offers an upgrade.
+It needs a VuloCart Pro module that is off, so you see a preview. Press **Activate** on it, or switch the module on under **Settings → Modules**. If your license is not active, activate it under **Settings → Licensing**. Without Pro the screen offers **See pricing**.
 
 ## A module card switches itself off
 
 A module whose files are missing cannot stay on, for example a Pro module after Pro was deactivated. Reinstall or reactivate the plugin that provides it and switch the card on again.
 
-## AI says "Offline - connect AI"
+## The AI screen says "Connect AI"
 
 Connect your site under **Settings → Integrations → VuloCloud AI**. See [AI](AI.md). If it says **Awaiting AI key**, your VuloCloud Organization has no AI key yet.
 
@@ -54,4 +54,4 @@ Settings save automatically as you change a field. If a message says it could no
 
 ## Finding out what went wrong
 
-Turn on **Settings → Advanced → Enable debug logging**, repeat the problem and read the **Debug log** shown on the same screen (use **Refresh** to see new entries). Turn logging off again afterwards.
+Go to **Settings → Advanced → Logs**. Problems are recorded there all the time. If the reason is not clear, set **What to record** to **Advanced**, repeat the problem and look again. Switch back to **Basic** afterwards: Advanced fills the log quickly.

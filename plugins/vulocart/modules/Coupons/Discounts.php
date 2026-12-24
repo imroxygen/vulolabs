@@ -30,7 +30,9 @@ defined( 'ABSPATH' ) || exit;
  *   to) is simply not applied.
  *
  * When the order is placed, each code and the amount it took off are stored on the order (`meta.coupons`), each
- * coupon's use is counted, and the codes are cleared from the session.
+ * coupon's use is counted, and the codes are cleared from the session. The order also keeps what the later payments of a
+ * subscription need (vulocart-pro's Subscriptions): the coupon's own discount, how many payments it lowers, and which
+ * part of it each line got.
  *
  * @class       Discounts class
  * @version     1.1.0
@@ -184,11 +186,12 @@ class Discounts {
      * Why a coupon cannot be used on these lines, or null when it can.
      *
      * @param array<string, mixed>                    $coupon Coupon row.
-     * @param array<int|string, array<string, mixed>> $lines  Lines with `product_id` and `amount`.
+     * @param array<int|string, array<string, mixed>> $lines    Lines with `product_id` and `amount`.
+     * @param string|null                             $currency What the lines are in; null means the store currency.
      * @return string|null A message for the shopper.
      */
-    public function problem_for_lines( array $coupon, array $lines ): ?string {
-        $problem = $this->coupons->problem( $coupon, array_sum( array_map( 'floatval', array_column( $lines, 'amount' ) ) ) );
+    public function problem_for_lines( array $coupon, array $lines, $currency = null ): ?string {
+        $problem = $this->coupons->problem( self::in_currency( $coupon, $currency ), array_sum( array_map( 'floatval', array_column( $lines, 'amount' ) ) ), $currency );
 
         if ( null !== $problem ) {
             return $problem;
@@ -198,12 +201,31 @@ class Discounts {
     }
 
     /**
+     * A coupon with its amounts, which are in the store's currency, in the currency of a cart.
+     *
+     * @param array<string, mixed> $coupon   Coupon row as stored.
+     * @param string|null          $currency ISO 4217 code; null means the store currency.
+     * @return array<string, mixed>
+     */
+    private static function in_currency( array $coupon, $currency ): array {
+        if ( 'percentage' !== $coupon['amount_type'] ) {
+            $coupon['amount'] = Currency::convert( (float) $coupon['amount'], null, $currency );
+        }
+
+        if ( isset( $coupon['min_subtotal'] ) && '' !== $coupon['min_subtotal'] ) {
+            $coupon['min_subtotal'] = Currency::convert( (float) $coupon['min_subtotal'], null, $currency );
+        }
+
+        return $coupon;
+    }
+
+    /**
      * Works out the discount of the codes applied to a cart on some lines.
      *
      * @param string                                  $cart_token Cart token.
      * @param array<int|string, array<string, mixed>> $lines      Lines with `product_id` and `amount`.
      * @param string|null                             $currency   ISO 4217 code; null means the store currency.
-     * @return array{coupons: array<int, array{coupon: array<string, mixed>, discount: float}>, lines: array<int|string, float>, total: float}
+     * @return array{coupons: array<int, array{coupon: array<string, mixed>, discount: float, keys: array<int, int|string>}>, lines: array<int|string, float>, total: float}
      */
     public function calculate( string $cart_token, array $lines, $currency = null ): array {
         $result = array(
@@ -229,9 +251,11 @@ class Discounts {
         foreach ( array_slice( $codes, 0, self::MAX_CODES ) as $code ) {
             $coupon = $this->coupons->find_by_code( $code );
 
-            if ( ! $coupon || null !== $this->problem_for_lines( $coupon, $lines ) ) {
+            if ( ! $coupon || null !== $this->problem_for_lines( $coupon, $lines, $currency ) ) {
                 continue;
             }
+
+            $coupon = self::in_currency( $coupon, $currency );
 
             if ( $result['coupons'] && ( $alone || ! empty( $coupon['individual_use'] ) ) ) {
                 continue;
@@ -255,6 +279,7 @@ class Discounts {
             $result['coupons'][] = array(
                 'coupon'   => $coupon,
                 'discount' => $discount,
+                'keys'     => $keys,
             );
             $result['total']    += $discount;
             $alone               = $alone || ! empty( $coupon['individual_use'] );
@@ -410,7 +435,8 @@ class Discounts {
         }
 
         // The cart is emptied once the order is placed; the order's lines are the same products at the same prices.
-        $result = $this->calculate( (string) $order->cart_token, $this->cart_lines( $order ), $order->currency );
+        $lines  = $this->cart_lines( $order );
+        $result = $this->calculate( (string) $order->cart_token, $lines, $order->currency );
 
         if ( ! $result['coupons'] ) {
             return;
@@ -420,8 +446,13 @@ class Discounts {
 
         foreach ( $result['coupons'] as $entry ) {
             $applied[] = array(
-                'code'     => (string) $entry['coupon']['code'],
-                'discount' => (float) $entry['discount'],
+                'code'        => (string) $entry['coupon']['code'],
+                'discount'    => (float) $entry['discount'],
+                'amount_type' => (string) $entry['coupon']['amount_type'],
+                // In the order's currency when it is not a percentage.
+                'amount'      => (float) $entry['coupon']['amount'],
+                'payments'    => (int) ( $entry['coupon']['payments'] ?? 1 ),
+                'shares'      => self::shares( array_values( (array) $order->items ), $lines, $entry['keys'] ),
             );
 
             $this->coupons->increment_usage( (int) $entry['coupon']['id'] );
@@ -430,6 +461,26 @@ class Discounts {
         VuloCart()->order_service->set_meta( (int) $order->id, 'coupons', $applied );
 
         $this->save_codes( (string) $order->cart_token, array() );
+    }
+
+    /**
+     * Which part of a coupon each line it applies to gets, by price. Lines that cost nothing today (a free trial) get
+     * equal parts.
+     *
+     * @param object[]                         $items The order's lines.
+     * @param array<int, array<string, mixed>> $lines The same lines from cart_lines().
+     * @param array<int, int|string>           $keys  Keys of the lines the coupon applies to.
+     * @return array<int, float> By order line id; together 1.
+     */
+    private static function shares( array $items, array $lines, array $keys ): array {
+        $base   = array_sum( array_column( array_intersect_key( $lines, array_flip( $keys ) ), 'amount' ) );
+        $shares = array();
+
+        foreach ( $keys as $key ) {
+            $shares[ (int) $items[ $key ]->id ] = round( $base > 0 ? (float) $lines[ $key ]['amount'] / $base : 1 / count( $keys ), 6 );
+        }
+
+        return $shares;
     }
 
     /**

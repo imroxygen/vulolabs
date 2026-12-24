@@ -21,12 +21,13 @@ All table names below are shown without the WordPress table prefix (`$wpdb->pref
 | `vulocart_tax_rates` | Tax | Taxes module | Tax rates by country, state and postcode, per tax class and priority. |
 | `vulocart_carts` | Cart | Cart module | One row per cart, identified by an opaque token. |
 | `vulocart_cart_items` | Cart | Cart module | The items in a cart, with the price at the time they were added. |
+| `vulocart_download_grants` | Orders | Downloads module | A buyer's own link to a file or access page of a paid order, with its limit, count and expiry. |
 | `vulocart_customers` | Customers | Customer module | Customer records with running order totals. |
 | `vulocart_customer_addresses` | Customers | Customer module | A customer's address book. |
 | `vulocart_customer_notes` | Customers | Customer module | Private notes the store team keeps on a customer. |
 | `vulocart_shipping_zones` | Shipping | Shipping module | Shipping zones: `countries` and `regions` (`US:NY`) as JSON arrays, and a `priority`. |
 | `vulocart_shipping_rates` | Shipping | Shipping module | A zone's rates: `base_cost`, weight band (`min_weight`, `max_weight` null for no limit), `cost_per_weight_unit`, `free_shipping_threshold` (null for never). |
-| `vulocart_coupons` | Marketing | Coupons module | Coupon codes (unique, upper case): `amount_type` percentage or fixed, `amount`, `min_subtotal`, `usage_limit`, `times_used`, `expires_at`, `is_active`, `individual_use` (never combined with another code), and the limits `product_ids` (JSON array of product ids) and `categories` (JSON array of category slugs); NULL means no limit. Schema 1.1.0. |
+| `vulocart_coupons` | Marketing | Coupons module | Coupon codes (unique, upper case): `amount_type` percentage or fixed, `amount`, `min_subtotal`, `usage_limit`, `times_used`, `expires_at`, `is_active`, `individual_use` (never combined with another code), and the limits `product_ids` (JSON array of product ids) and `categories` (JSON array of category slugs); NULL means no limit. `payments`: how many payments of a subscription it lowers. Schema 1.2.0. |
 | `vulocart_product_variants` | Catalog | Product Variants module | One row per option combination of a Variable product: `variant_key`, `attribute_values` (JSON), price, sale price, stock, SKU, weight, barcode, image, `enabled`. |
 | `vulocart_product_variant_options` | Catalog | Product Variants module | A product's options and values in the merchant's order (JSON), keyed by `product_id`. |
 | `vulocart_product_variant_stock_log` | Catalog | Product Variants module | Orders whose variant stock was already taken off, so a payment event repeated never takes it twice. |
@@ -156,6 +157,7 @@ One row per order, with its payment and fulfillment status, addresses and totals
 | `fulfillment_status` | `varchar(20) NOT NULL DEFAULT 'pending'` |
 | `refunded_amount` | `decimal(19,4) DEFAULT NULL` |
 | `currency` | `varchar(10) DEFAULT NULL` |
+| `exchange_rate` | `decimal(20,10) NOT NULL DEFAULT 1.0000000000` (how much of the order's currency one unit of the store currency was) |
 | `subtotal` | `decimal(19,4) NOT NULL DEFAULT 0.0000` |
 | `shipping_method` | `varchar(50) DEFAULT NULL` |
 | `shipping_cost` | `decimal(19,4) NOT NULL DEFAULT 0.0000` |
@@ -340,3 +342,135 @@ Private notes the store team keeps on a customer.
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_customer_id` (`customer_id`)`
 
+## `vulocart_download_grants`
+
+A buyer's own link to a file or access page of a paid order. `file_key` tells several files of one product apart; `file_ref` is the file at the time of purchase.
+
+| Column | Definition |
+|---|---|
+| `id` | `bigint(20) unsigned NOT NULL AUTO_INCREMENT` |
+| `order_id` | `bigint(20) unsigned NOT NULL` |
+| `order_item_id` | `bigint(20) unsigned NOT NULL` |
+| `product_id` | `bigint(20) unsigned NOT NULL` |
+| `customer_email` | `varchar(190) DEFAULT NULL` |
+| `customer_user_id` | `bigint(20) unsigned DEFAULT NULL` |
+| `token` | `char(40) NOT NULL` |
+| `kind` | `varchar(20) NOT NULL DEFAULT 'download'` |
+| `title` | `varchar(255) NOT NULL DEFAULT ''` |
+| `file_key` | `varchar(40) NOT NULL DEFAULT ''` |
+| `file_ref` | `text NOT NULL` |
+| `download_limit` | `int(11) unsigned DEFAULT NULL` |
+| `download_count` | `int(11) unsigned NOT NULL DEFAULT 0` |
+| `expires_at` | `datetime DEFAULT NULL` |
+| `revoked` | `tinyint(1) NOT NULL DEFAULT 0` |
+| `last_download_at` | `datetime DEFAULT NULL` |
+| `created_at` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+
+Keys: `PRIMARY KEY (id)`; `UNIQUE KEY token (token)`; `UNIQUE KEY item_file (order_item_id,product_id,file_key)`; `KEY order_id (order_id)`; `KEY customer_email (customer_email)`; `KEY customer_user_id (customer_user_id)`
+
+## `vulocart_coupons`
+
+Coupon codes. `product_ids` and `categories` are JSON arrays; NULL means no limit.
+
+| Column | Definition |
+|---|---|
+| `id` | `bigint(20) unsigned NOT NULL AUTO_INCREMENT` |
+| `code` | `varchar(50) NOT NULL` |
+| `amount_type` | `varchar(20) NOT NULL DEFAULT 'percentage'` |
+| `amount` | `decimal(10,2) NOT NULL DEFAULT 0.00` |
+| `min_subtotal` | `decimal(10,2) DEFAULT NULL` |
+| `usage_limit` | `int(11) DEFAULT NULL` |
+| `times_used` | `int(11) NOT NULL DEFAULT 0` |
+| `expires_at` | `datetime DEFAULT NULL` |
+| `is_active` | `tinyint(1) NOT NULL DEFAULT 1` |
+| `product_ids` | `text DEFAULT NULL` |
+| `categories` | `text DEFAULT NULL` |
+| `individual_use` | `tinyint(1) NOT NULL DEFAULT 0` |
+| `payments` | `int(11) unsigned NOT NULL DEFAULT 1`: payments of a subscription it lowers; 0 for all |
+| `created_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+| `updated_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` |
+
+Keys: `PRIMARY KEY (id)`; `UNIQUE KEY idx_code (code)`
+
+## `vulocart_product_variants`
+
+One row per option combination of a Variable product. `variant_key` is the option value ids joined with `|`.
+
+| Column | Definition |
+|---|---|
+| `id` | `bigint(20) unsigned NOT NULL AUTO_INCREMENT` |
+| `product_id` | `bigint(20) unsigned NOT NULL` |
+| `attribute_values` | `longtext DEFAULT NULL` |
+| `sku` | `varchar(191) DEFAULT NULL` |
+| `price` | `decimal(10,2) DEFAULT NULL` |
+| `stock_quantity` | `int(11) DEFAULT NULL` |
+| `stock_status` | `varchar(20) DEFAULT NULL` |
+| `variant_key` | `varchar(191) DEFAULT NULL` |
+| `enabled` | `tinyint(1) NOT NULL DEFAULT 1` |
+| `sale_price` | `decimal(10,2) DEFAULT NULL` |
+| `image_id` | `bigint(20) unsigned DEFAULT NULL` |
+| `weight` | `decimal(10,3) DEFAULT NULL` |
+| `barcode` | `varchar(191) DEFAULT NULL` |
+| `note` | `text DEFAULT NULL` |
+| `created_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+| `updated_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` |
+
+Keys: `PRIMARY KEY (id)`; `KEY product_id (product_id)`; `KEY variant_key (product_id,variant_key)`
+
+## `vulocart_product_variant_options`
+
+A product's options and values in the merchant's order.
+
+| Column | Definition |
+|---|---|
+| `product_id` | `bigint(20) unsigned NOT NULL` |
+| `options` | `longtext NOT NULL` |
+| `updated_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` |
+
+Keys: `PRIMARY KEY (product_id)`
+
+## `vulocart_product_variant_stock_log`
+
+Orders whose variant stock was already taken.
+
+| Column | Definition |
+|---|---|
+| `order_id` | `bigint(20) unsigned NOT NULL` |
+| `created_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+
+Keys: `PRIMARY KEY (order_id)`
+
+## `vulocart_shipping_zones`
+
+Places that share shipping rates.
+
+| Column | Definition |
+|---|---|
+| `id` | `bigint(20) unsigned NOT NULL AUTO_INCREMENT` |
+| `name` | `varchar(191) NOT NULL` |
+| `countries` | `longtext NOT NULL` |
+| `regions` | `longtext DEFAULT NULL` |
+| `priority` | `int(11) NOT NULL DEFAULT 0` |
+| `created_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+| `updated_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` |
+
+Keys: `PRIMARY KEY (id)`
+
+## `vulocart_shipping_rates`
+
+The rates of a zone.
+
+| Column | Definition |
+|---|---|
+| `id` | `bigint(20) unsigned NOT NULL AUTO_INCREMENT` |
+| `zone_id` | `bigint(20) unsigned NOT NULL` |
+| `label` | `varchar(191) NOT NULL` |
+| `base_cost` | `decimal(19,4) NOT NULL DEFAULT 0.0000` |
+| `min_weight` | `decimal(10,3) NOT NULL DEFAULT 0.000` |
+| `max_weight` | `decimal(10,3) DEFAULT NULL` |
+| `cost_per_weight_unit` | `decimal(19,4) NOT NULL DEFAULT 0.0000` |
+| `free_shipping_threshold` | `decimal(19,4) DEFAULT NULL` |
+| `created_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+| `updated_at` | `timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` |
+
+Keys: `PRIMARY KEY (id)`; `KEY idx_zone_id (zone_id)`

@@ -19,8 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * `vulocart_order_payment_status_changed`, `vulocart_order_fulfillment_status_changed`) and holds no order logic. It
  * is registered whether or not the Order module is active; the events simply never fire without it.
  *
- * Settings → Email controls whether each email is sent (`send_order_confirmation_email`, `send_status_update_email`)
- * and the From address (`notification_from_email`). They are read on every send, not cached.
+ * Settings → Email controls whether each email is sent (`send_order_confirmation_email`, `send_status_update_email`).
+ * They are read on every send, not cached. Mailer sends them.
  *
  * @class       OrderEmails class
  * @version     1.0.0
@@ -47,23 +47,6 @@ class OrderEmails {
      */
     private function get_settings(): array {
         return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
-     * `wp_mail()`'s optional headers array, carrying a `From:` header when
-     * the Email tab's `notification_from_email` is set - omitted entirely
-     * when blank so `wp_mail()` falls back to its own site-default sender
-     * rather than this class asserting an empty/invalid From address.
-     *
-     * @param array $settings Stored settings, from get_settings().
-     * @return string[]
-     */
-    private function get_mail_headers( array $settings ): array {
-        if ( empty( $settings['notification_from_email'] ) ) {
-            return array();
-        }
-
-        return array( sprintf( 'From: %s', sanitize_email( $settings['notification_from_email'] ) ) );
     }
 
     /**
@@ -186,7 +169,7 @@ class OrderEmails {
             $order->access_token
         ) . $this->footer( $order, 'confirmation' );
 
-        wp_mail( $order->customer_email, $subject, $body, $this->get_mail_headers( $settings ) );
+        Mailer::send( 'order_confirmation', (string) $order->customer_email, $subject, $body, array( 'order' => $order ) );
     }
 
     /**
@@ -264,7 +247,7 @@ class OrderEmails {
             $status
         ) . $this->footer( $order, $context );
 
-        wp_mail( $order->customer_email, $subject, $body, $this->get_mail_headers( $settings ) );
+        Mailer::send( 'order_status', (string) $order->customer_email, $subject, $body, array( 'order' => $order ) );
     }
 
     /**
@@ -281,7 +264,6 @@ class OrderEmails {
         }
 
         $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-        $headers  = empty( $settings['notification_from_email'] ) ? array() : array( 'From: ' . sanitize_email( $settings['notification_from_email'] ) );
 
         $lines = array();
 
@@ -310,12 +292,13 @@ class OrderEmails {
 
         $body .= __( 'Reply to this email if you have any questions.', 'vulocart' ) . "\n" . get_bloginfo( 'name' );
 
-        return wp_mail(
-            $order->customer_email,
+        return Mailer::send(
+            'payment_request',
+            (string) $order->customer_email,
             /* translators: %s: order number. */
             sprintf( __( 'Payment request for order %s', 'vulocart' ), $order->order_number ),
             $body,
-            $headers
+            array( 'order' => $order )
         );
     }
 }

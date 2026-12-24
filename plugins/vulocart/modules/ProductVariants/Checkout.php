@@ -8,6 +8,7 @@
 namespace VuloCart\ProductVariants;
 
 use VuloCart\Application\ProductStock;
+use VuloCart\Currency;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Order\Domain\PaymentStatus;
 
@@ -46,6 +47,7 @@ class Checkout {
         add_filter( 'vulocart_add_to_cart_validation', array( $this, 'validate_add' ), 10, 6 );
         add_filter( 'vulocart_cart_item_meta', array( $this, 'add_line_meta' ), 10, 5 );
         add_filter( 'vulocart_cart_item_unit_price', array( $this, 'variant_price' ), 10, 4 );
+        add_filter( 'vulocart_cart_line_in_currency', array( $this, 'change_currency' ), 10, 5 );
         add_filter( 'vulocart_cart_item_quantity_validation', array( $this, 'validate_quantity' ), 10, 4 );
         add_filter( 'vulocart_validate_cart_for_order', array( $this, 'validate_cart' ), 10, 2 );
         add_filter( 'vulocart_variant_stock_problem', array( $this, 'units_problem' ), 10, 2 );
@@ -207,7 +209,7 @@ class Checkout {
         }
 
         $extra['variant_id']    = (int) $variant['id'];
-        $extra['variant_price'] = (float) Util::effective_price( $variant );
+        $extra['variant_price'] = Currency::for_product( (float) Util::effective_price( $variant ), $product, true );
         $extra['item_key']      = 'variant-' . (int) $variant['id'];
         $extra['details']       = $details;
 
@@ -221,6 +223,27 @@ class Checkout {
         }
 
         return $extra;
+    }
+
+    /**
+     * Prices a line's variant again when its cart changes to another currency.
+     *
+     * @param array<string, mixed>      $meta    Line meta.
+     * @param Product|null              $product The product, in the new currency.
+     * @param array<string, mixed>|null $price   Unused.
+     * @param string                    $from    The line's currency so far.
+     * @param string                    $to      The new one.
+     * @return array<string, mixed>
+     */
+    public function change_currency( $meta, $product, $price, $from, $to ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed
+        if ( isset( $meta['variant_price'] ) ) {
+            $variant = $product ? $this->util->find( (int) ( $meta['variant_id'] ?? 0 ) ) : null;
+            $amount  = $variant ? Util::effective_price( $variant ) : null;
+
+            $meta['variant_price'] = null === $amount ? Currency::convert_price( (float) $meta['variant_price'], $from, $to ) : Currency::for_product( $amount, $product, true );
+        }
+
+        return $meta;
     }
 
     /**

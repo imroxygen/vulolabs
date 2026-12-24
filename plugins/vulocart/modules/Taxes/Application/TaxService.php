@@ -153,7 +153,9 @@ class TaxService {
      * @param array<string, mixed>|null $billing_address  Billing address, if any.
      * @param float                     $shipping_cost    Shipping charged on the order.
      * @param array<string, mixed>      $extra            Anything a provider or exemption handler may want (cart token, customer email).
-     * @return array{amount: float, included: float, inclusive: bool, lines: array<int, array{name: string, rate: float, amount: float}>, source: string}
+     * @return array{amount: float, included: float, inclusive: bool, lines: array<int, array{name: string, rate: float, amount: float}>, source: string, country: string, state: string, items: array, shipping: array|null}
+     *         `items` (one per cart line, in the same order) and `shipping` say what was taxed: `net` (without tax, after
+     *         discounts), `tax`, and `rates` with the name, rate and amount of each tax. A provider may leave them out.
      */
     public function calculate_cart( $cart, $shipping_address = null, $billing_address = null, float $shipping_cost = 0.0, array $extra = array() ): array {
         $destination = $this->destination( $shipping_address, $billing_address );
@@ -205,6 +207,10 @@ class TaxService {
                 'inclusive' => $inclusive,
                 'lines'     => array(),
                 'source'    => 'provider',
+                'country'   => $destination['country'],
+                'state'     => $destination['state'],
+                'items'     => array(),
+                'shipping'  => null,
             );
         }
 
@@ -215,7 +221,17 @@ class TaxService {
          * @param array $context Same context as `vulocart_tax_calculation`.
          */
         if ( apply_filters( 'vulocart_tax_exempt', false, $context ) ) {
-            return $this->result( array(), $inclusive, 'exempt' );
+            $parts = array( array(), null );
+
+            foreach ( $context['items'] as $line ) {
+                $parts[0][] = $this->part( array(), (float) $line['amount'], $inclusive );
+            }
+
+            if ( $shipping_cost > 0 ) {
+                $parts[1] = $this->part( array(), $shipping_cost, $inclusive );
+            }
+
+            return $this->result( array(), $context, 'exempt', $parts );
         }
 
         return $this->from_rates( $context );
@@ -235,21 +251,25 @@ class TaxService {
         $tax_ship = $has_rates && ! empty( $settings['tax_shipping'] );
         $amounts  = array(); // "name|rate" => tax amount.
         $labels   = array();
+        $parts    = array( array(), null );
 
         foreach ( $context['items'] as $line ) {
             if ( ! $line['taxable'] || $line['amount'] <= 0 ) {
+                $parts[0][] = $this->part( array(), (float) $line['amount'], $inclusive );
                 continue;
             }
 
             $matched = $has_rates ? $this->match( (string) $line['tax_class'], $context['destination'], false ) : $this->flat_rate();
 
             $this->accumulate( $amounts, $labels, $matched, (float) $line['amount'], $inclusive );
+            $parts[0][] = $this->part( $matched, (float) $line['amount'], $inclusive );
         }
 
-        if ( $tax_ship && $context['shipping_cost'] > 0 ) {
-            $matched = $has_rates ? $this->match( 'standard', $context['destination'], true ) : $this->flat_rate();
+        if ( $context['shipping_cost'] > 0 ) {
+            $matched = $tax_ship ? $this->match( 'standard', $context['destination'], true ) : array();
 
             $this->accumulate( $amounts, $labels, $matched, (float) $context['shipping_cost'], $inclusive );
+            $parts[1] = $this->part( $matched, (float) $context['shipping_cost'], $inclusive );
         }
 
         $lines = array();
@@ -262,7 +282,7 @@ class TaxService {
             );
         }
 
-        return $this->result( $lines, $inclusive, $has_rates ? 'rates' : 'flat' );
+        return $this->result( $lines, $context, $has_rates ? 'rates' : 'flat', $parts );
     }
 
     /**
@@ -308,6 +328,34 @@ class TaxService {
                 'rate' => (float) $rate['rate'],
             );
         }
+    }
+
+    /**
+     * What one amount is made of: its net and each tax on it. Not rounded to cents, so the parts add up to what was charged.
+     *
+     * @param array<int, array{name: string, rate: float}> $matched   Matched rates.
+     * @param float                                        $amount    The line (or shipping) amount.
+     * @param bool                                         $inclusive Whether the amount already includes tax.
+     * @return array{net: float, tax: float, rates: array<int, array{name: string, rate: float, amount: float}>}
+     */
+    private function part( array $matched, float $amount, bool $inclusive ): array {
+        $amounts = array();
+        $labels  = array();
+        $rates   = array();
+
+        $this->accumulate( $amounts, $labels, $matched, $amount, $inclusive );
+
+        foreach ( $amounts as $key => $tax ) {
+            $rates[] = $labels[ $key ] + array( 'amount' => round( $tax, 4 ) );
+        }
+
+        $tax = array_sum( $amounts );
+
+        return array(
+            'net'   => round( $inclusive ? $amount - $tax : $amount, 4 ),
+            'tax'   => round( $tax, 4 ),
+            'rates' => $rates,
+        );
     }
 
     /**
@@ -433,12 +481,14 @@ class TaxService {
     /**
      * The result shape: what is added to the total, what is already included, and the per-tax lines.
      *
-     * @param array<int, array{name: string, rate: float, amount: float}> $lines     Tax lines.
-     * @param bool                                                        $inclusive Whether prices include tax.
-     * @param string                                                      $source    Where the numbers came from.
-     * @return array{amount: float, included: float, inclusive: bool, lines: array, source: string}
+     * @param array<int, array{name: string, rate: float, amount: float}> $lines   Tax lines.
+     * @param array<string, mixed>                                        $context Calculation context.
+     * @param string                                                      $source  Where the numbers came from.
+     * @param array{0: array, 1: array|null}                              $parts   What each cart line and the shipping are made of, see part().
+     * @return array<string, mixed> See calculate_cart().
      */
-    private function result( array $lines, bool $inclusive, string $source ): array {
+    private function result( array $lines, array $context, string $source, array $parts ): array {
+        $inclusive = (bool) $context['inclusive'];
         // The lines are already rounded to the currency's decimals; this only clears float noise from the sum.
         $sum = round( array_sum( array_column( $lines, 'amount' ) ), 4 );
 
@@ -448,6 +498,10 @@ class TaxService {
             'inclusive' => $inclusive,
             'lines'     => $lines,
             'source'    => $source,
+            'country'   => $context['destination']['country'],
+            'state'     => $context['destination']['state'],
+            'items'     => $parts[0],
+            'shipping'  => $parts[1],
         );
     }
 }

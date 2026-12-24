@@ -218,6 +218,10 @@ class Rest extends \WP_REST_Controller {
             'fulfillment_status' => $order->fulfillment_status,
             'refunded_amount'    => $order->refunded_amount,
             'currency'           => $order->currency,
+            // One unit of the store currency in the order's; 1 when they are the same.
+            'exchange_rate'      => $order->exchange_rate,
+            'store_currency'     => \VuloCart\Currency::code(),
+            'store_total'        => $order->in_store_currency( (float) $order->total ),
             'subtotal'           => $order->subtotal,
             'shipping_method'    => $order->shipping_method,
             'shipping_cost'      => $order->shipping_cost,

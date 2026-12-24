@@ -7,6 +7,7 @@
 
 namespace VuloCart\Application;
 
+use VuloCart\Currency;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Domain\Product\ProductRepositoryInterface;
 use VuloCart\Domain\Product\ProductRuleViolation;
@@ -57,7 +58,7 @@ class ProductService {
      * @return Product|null
      */
     public function get_product( $id ) {
-        return $this->repository->find( $id );
+        return Currency::localize( $this->repository->find( $id ) );
     }
 
     /**
@@ -67,7 +68,11 @@ class ProductService {
      * @return array{data: Product[], total: int}
      */
     public function list_products( $args = array() ) {
-        return $this->repository->paginate( $args );
+        $result = $this->repository->paginate( $args );
+
+        $result['data'] = array_map( array( Currency::class, 'localize' ), $result['data'] );
+
+        return $result;
     }
 
     /**
@@ -182,6 +187,10 @@ class ProductService {
 
         if ( ! $product ) {
             return null;
+        }
+
+        if ( isset( $data['meta'] ) && is_array( $data['meta'] ) ) {
+            $data['meta'] = Currency::own_amounts( $data['meta'], $product );
         }
 
         $this->guard_subtype( isset( $data['type'] ) ? (string) $data['type'] : (string) $product->type, isset( $data['meta'] ) ? $data['meta'] : (array) $product->meta, $product );

@@ -59,12 +59,11 @@ A method is offered at checkout only when it is switched on and its keys are sav
 
 | Setting | What it does |
 |---|---|
-| **Charge the card: At checkout** | The card is charged at checkout |
-| **Charge the card: Later, when I capture it** | The card is only authorized. You capture the payment later from the order screen. Offline methods are not affected |
+| **Charge the card** | **At checkout** charges the card right away. **Later, when I capture it** only holds the amount: you capture the payment from the order screen. Offline methods are not affected |
 
 ## Confirming a payment you received
 
-For bank transfer and cash on delivery the order stays **Pending** until you confirm. Open the order, change the **Payment** status to **Paid** and press **Update**.
+For bank transfer and cash on delivery the order stays **Pending** until you confirm. Open the order and press **Mark as paid**, or change the **Payment** status to **Paid** and press **Update**.
 
 ## Refunds
 

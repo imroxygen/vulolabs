@@ -10,22 +10,31 @@ You can also find any setting from the **search box** in the header: it searches
 
 | Tab | What it covers | Guide |
 |---|---|---|
-| **General** | Store currency, "Start with What are you selling?", low stock threshold, product listing layout | below |
+| **General** | Store currency and location, "Start with What are you selling?", low stock threshold, product listing layout | below |
 | **Checkout** | How checkout opens, steps and fields, phone number, guest checkout, terms, carts | [CHECKOUT](CHECKOUT.md) |
-| **Payments** | Manual payment, bank transfer, cash on delivery, capture mode | [PAYMENTS](PAYMENTS.md) |
-| **Shipping & Tax** | Shipping rates (flat rate and zone rates), zones, tax rates, tax classes, tax settings (Pro adds Packaging) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
-| **Integrations** | Order emails, MCP, VuloCloud AI | below |
-| **Advanced** | Logging switch and the Debug log | below |
+| **Payments** | Stripe, PayPal, manual payment, bank transfer, cash on delivery, when the card is charged | [PAYMENTS](PAYMENTS.md) |
+| **Shipping & Tax** | Shipping rates (flat rate and zone rates), zones, tax rates, tax classes, tax settings (Pro adds Packages) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
+| **Integrations** | Order emails, VuloMail, MCP, VuloCloud AI | below |
+| **Advanced** | Logs, and what happens to your data when VuloCart is deleted | below |
 | **Modules** | Switch features on and off | [MODULES](MODULES.md) |
 | **Licensing** | Activate VuloCart Pro (only when Pro is installed) | Pro guide |
 
 ## General
 
-### Defaults
+### Store
 
 | Setting | What it does |
 |---|---|
-| **Store currency** | The ISO 4217 code (USD, EUR, GBP, INR…) used when a new product is created without a currency |
+| **Store currency** | New products are priced in it. A product can still use its own currency. Letting shoppers choose a currency is part of VuloCart Pro (**Multi-currency**) |
+
+### Store location
+
+Your **Address**, **City**, **Postcode / ZIP**, **Country** and **State / region**: where you sell from. Tax uses it when it is based on the store address, and when an order has no address yet. For the state or region, enter the code your tax rates use, for example CA or NY.
+
+### Adding products
+
+| Setting | What it does |
+|---|---|
 | **Start with "What are you selling?"** | When you add a product, start on the "What are you selling?" screen. Turn off to pick the type on the product page |
 
 ### Inventory
@@ -49,7 +58,15 @@ You can also find any setting from the **search box** in the header: it searches
 |---|---|
 | **Order confirmation email** | Emails the buyer right after they place an order |
 | **Order status update email** | Emails the buyer whenever you change their order's status |
-| **From address** | The address order emails come from. Leave blank to use your site's default mail sender |
+| **From address** | The address order emails come from. Leave blank to use your site's default mail sender. With VuloCart Pro you give all emails your own look under **VuloCart → Emails** |
+
+### VuloMail
+
+VuloMail is our free email plugin. With it you change the words of each email to your customers, switch emails off, and see in a log whether they were sent. The button here installs or activates it. Once it is active, the button opens the list of your emails.
+
+- `{text}` in an email stands for VuloCart's own text with the details. Write what you like before and after it.
+- An email you did not change keeps VuloCart's words, in the language of your site.
+- Without VuloMail your store sends the same emails in VuloCart's own words.
 
 ### MCP
 
@@ -63,15 +80,15 @@ Connect your site to VuloCloud to use AI features. See [AI](AI.md).
 
 ## Advanced
 
-Three sub-tabs.
+**Logs**
 
-**Logging**
+Recent errors recorded by VuloCart. Read this first when something goes wrong.
 
 | Setting | What it does |
 |---|---|
-| **Enable debug logging** | Records problems, such as a module that failed to load, in a log file. Leave it off unless you are fixing a problem |
+| **What to record** | **Basic** records the usual messages and errors. **Advanced** adds detailed output from every module, so the log grows quickly: use it only while you look into a problem |
 
-**Debug log** shows the last entries across the full width of the page, with **Download**, **Copy** and **Clear** buttons. The file is kept in `wp-content/uploads/vulocart-logs/` and is not reachable from the web.
+Logs are kept for 30 days in `wp-content/uploads/vulolabs-logs/vulocart/`, in a folder protected from the web.
 
 **Uninstall**
 

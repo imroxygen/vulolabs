@@ -16,6 +16,7 @@ Each row shows the product (name, image, type, SKU and status), its price, and t
 
 What you can do:
 
+- Show the products as a **List** or a **Grid** (**Layout**).
 - **Search** by title or SKU, and filter by **Status**, **Type** and **Category**.
 - **Save view** keeps your current status, type, category and search as a tab you can open again. **Delete saved view** removes it.
 - **Quick edit** changes name, status, SKU, catalog visibility, regular and sale price, availability, units in stock and "Featured" without leaving the list. **Open full editor** goes to the full page.
@@ -43,7 +44,7 @@ Some badges help you spot problems: **Marked out of stock**, **No price** (canno
 | **Variants** | Shown for a Variable product: its options (size, colour) and one variant per combination, each with its own price and stock. See [Variable products](#variable-products) |
 | **Inventory** | **Track stock**, units on hand, availability (In stock, Out of stock, Available on backorder) and a running-low warning. Shown only for types that have stock |
 | **Shipping** | Weight, package size (length, width, height) and shipping class (Standard, Fragile, Oversized, Free shipping). Shown only for types that ship, so checkout can price delivery |
-| **Policies & Related Products** | Shipping, refund and cancellation policies, "Recommend alongside this product" (you might also like) and "Offer as an add-on at checkout". Related products are entered as comma-separated product ids |
+| **Policies & related products** | Shipping, refund and cancellation policies, **Related products** to recommend, and **Checkout add-ons** (shown with VuloCart Pro). Search for the products by name |
 | **Search & content** | How the listing appears in search, a **Specifications** table, **Frequently asked questions** and **Translations** |
 | **Images** | The featured image (cards and the top of the product page) and more photos |
 | **Catalog & Sourcing** | Category, tags, brand and collections |
@@ -63,9 +64,9 @@ VuloCart warns you when:
 
 ### Other actions in the editor
 
-- **View product** or **Preview product** opens the product page.
-- **Change product type** goes back to the type screen.
-- **More actions (…)** holds extra actions; Pro adds "Save as template".
+- **View** (or **Preview**, for a draft) opens the product page.
+- **Back to "What are you selling?"** returns to the type screen while you add a product.
+- **More actions** holds extra actions; Pro adds "Save as template".
 - A **Storefront preview** shows how the card will look as you type.
 
 ## Variable products
@@ -95,6 +96,8 @@ A **Digital** product is delivered once the order is paid. The buyer gets their 
 | **File download** | Upload the file (it is kept in a private folder, not reachable by its address) or give a URL. Optionally a download limit and a number of days the link lasts | A link that sends the file |
 | **Online access** | The address of the page they get access to | A link that opens that page |
 | **Software & keys** | The file, how many sites a key works on and for how long. Needs VuloCart Pro's **Software Licensing** module | A license key, and a link that sends the file |
+
+**On an Nginx server**, ask your host to block direct access to `wp-content/uploads/vulocart-downloads/`. VuloCart protects the folder by itself only on servers that read `.htaccess` files, such as Apache.
 
 **Several files in one product** need VuloCart Pro's **Digital Files** module. Without it, a product has one file; to sell more, put them in a ZIP file.
 
