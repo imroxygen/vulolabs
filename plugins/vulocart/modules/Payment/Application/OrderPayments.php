@@ -172,7 +172,7 @@ class OrderPayments {
             return null;
         }
 
-        $settings     = wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS );
+        $settings     = \VuloCart\Utill::settings();
         $instructions = ! empty( $settings['enable_bank_transfer'] ) ? trim( (string) $settings['bank_transfer_instructions'] ) : '';
 
         /** This filter is documented in modules/Payment/Rest.php */

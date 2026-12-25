@@ -18,7 +18,7 @@ export interface TypeDetailField {
 	key: string;
 	label: string;
 	/** `file`: a private upload or a pasted link (DownloadFileField). */
-	kind: 'text' | 'lines' | 'number' | 'select' | 'checkbox' | 'date' | 'file';
+	kind: 'text' | 'lines' | 'number' | 'select' | 'checkbox' | 'date' | 'datetime' | 'file';
 	options?: { label: string; value: string }[];
 	hint?: string;
 	/** Show only for these subtypes; omitted = every subtype of the type. */
@@ -34,6 +34,8 @@ export interface Subtype {
 	hint: string;
 	/** Overrides of the type's card needs for this subtype. */
 	cards?: Partial< CardNeeds >;
+	/** Title of the Type Details card, when the type's own does not fit. */
+	detailsTitle?: string;
 }
 
 export interface CardNeeds {
@@ -88,6 +90,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 				hint: __( 'Produced after the order, no stock held.', 'vulocart' ),
 				cards: { inventory: false },
 			},
+			{ value: 'auction', label: __( 'Auction', 'vulocart' ), hint: __( 'One item, sold to whoever bids most.', 'vulocart' ), cards: { inventory: false }, detailsTitle: __( 'Auction', 'vulocart' ) },
 		],
 		fields: [
 			{ key: 'release_date', label: __( 'Release date', 'vulocart' ), kind: 'date', subtypes: [ 'preorder' ], hint: __( 'Customers see this date. On that day pre-orders are released and the product sells from stock. Leave blank if you do not know it yet.', 'vulocart' ) },
@@ -97,6 +100,16 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'show_countdown', label: __( 'Countdown', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Shows the time left until the release date on the product page.', 'vulocart' ) },
 			{ key: 'allow_cancel', label: __( 'Customers can cancel', 'vulocart' ), kind: 'checkbox', subtypes: [ 'preorder' ], hint: __( 'Until release, from their order. What they paid is refunded.', 'vulocart' ) },
 			{ key: 'lead_time_days', label: __( 'Production time (days)', 'vulocart' ), kind: 'number', subtypes: [ 'made_to_order' ], hint: __( 'Shown to the customer as the wait before shipping.', 'vulocart' ) },
+			{ key: 'auction_ends', label: __( 'Auction ends', 'vulocart' ), kind: 'datetime', subtypes: [ 'auction' ], hint: __( 'Needed before anybody can bid, in your store’s time zone. The product’s price is the lowest first bid. To auction it again later, enter a new end.', 'vulocart' ) },
+			{ key: 'auction_starts', label: __( 'Auction starts', 'vulocart' ), kind: 'datetime', subtypes: [ 'auction' ], hint: __( 'Leave blank to start at once.', 'vulocart' ) },
+			{ key: 'auction_step', label: __( 'Smallest raise', 'vulocart' ), kind: 'number', subtypes: [ 'auction' ], hint: __( 'How much more than the current bid the next one has to be. Leave blank for 1.', 'vulocart' ) },
+			{ key: 'auction_reserve', label: __( 'Reserve price', 'vulocart' ), kind: 'number', subtypes: [ 'auction' ], hint: __( 'The item is only sold if the bids reach this. Bidders see whether they have, but not the amount. Leave blank to sell to the highest bidder in any case.', 'vulocart' ) },
+			{ key: 'auction_buy_now', label: __( 'Buy now price', 'vulocart' ), kind: 'number', subtypes: [ 'auction' ], hint: __( 'Someone can buy it at once for this, until the bids reach it. Leave blank to only take bids.', 'vulocart' ) },
+			{ key: 'auction_proxy', label: __( 'Bid automatically', 'vulocart' ), kind: 'checkbox', subtypes: [ 'auction' ], hint: __( 'Bidders enter the most they would pay, and the shop bids for them, only as much as it takes to lead.', 'vulocart' ) },
+			{ key: 'auction_extend', label: __( 'Extra time after a late bid (minutes)', 'vulocart' ), kind: 'number', subtypes: [ 'auction' ], hint: __( 'A bid in the last minutes gives the others this much time to answer. Leave blank to always end on time.', 'vulocart' ) },
+			{ key: 'auction_pay_days', label: __( 'Days to pay', 'vulocart' ), kind: 'number', subtypes: [ 'auction' ], hint: __( 'How long the winner has. After that, you can offer it to the next bidder. Leave blank for 5.', 'vulocart' ) },
+			{ key: 'hs_code', label: __( 'Customs code (HS)', 'vulocart' ), kind: 'text', module: 'fulfillment', hint: __( 'For parcels to other countries: the number customs uses for this kind of product, such as 6912.00. Printed on the customs papers of labels you buy.', 'vulocart' ) },
+			{ key: 'made_in', label: __( 'Made in', 'vulocart' ), kind: 'text', module: 'fulfillment', hint: __( 'The two-letter code of the country, such as DE or US. Leave blank if it is your own.', 'vulocart' ) },
 			{ key: 'no_returns', label: __( 'Cannot be returned', 'vulocart' ), kind: 'checkbox', module: 'fulfillment', hint: __( 'Customers cannot ask to return it, for example because it is made for them or cannot be resold for hygiene reasons.', 'vulocart' ) },
 		],
 	},
@@ -118,11 +131,16 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'download_files', label: __( 'More files', 'vulocart' ), kind: 'lines', subtypes: [ 'download', 'software' ], module: 'digital-files', hint: __( 'Each file gets its own link, with the download limit and expiry below. New buyers get files you add later; after saving, you can also give them to earlier buyers.', 'vulocart' ) },
 			{ key: 'download_limit', label: __( 'Download limit', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank for unlimited downloads.', 'vulocart' ) },
 			{ key: 'download_expiry_days', label: __( 'Link expires after (days)', 'vulocart' ), kind: 'number', subtypes: [ 'download', 'software' ], hint: __( 'Leave blank to never expire.', 'vulocart' ) },
+			{ key: 'stamp_pdf', label: __( 'Write the buyer’s name on PDF files', 'vulocart' ), kind: 'checkbox', subtypes: [ 'download' ], module: 'digital-files', hint: __( 'Name, email address and order number, in small letters at the foot of every page.', 'vulocart' ) },
+			{ key: 'stream_media', label: __( 'Play audio and video instead of downloading', 'vulocart' ), kind: 'checkbox', subtypes: [ 'download' ], module: 'digital-files', hint: __( 'The buyer’s link opens a page with a player. Other files are downloaded as usual.', 'vulocart' ) },
 			{ key: 'activations_limit', label: __( 'Sites / devices per key', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for no limit. With several prices, each can have its own number.', 'vulocart' ) },
 			{ key: 'validity_days', label: __( 'License valid for (days)', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Leave blank for a lifetime license. One bought as a subscription lasts as long as the subscription.', 'vulocart' ) },
+			{ key: 'renewal_discount', label: __( 'Renewal discount (%)', 'vulocart' ), kind: 'number', subtypes: [ 'software' ], hint: __( 'Off today’s price when a customer renews a license that ends. They keep their key. Leave blank for the full price.', 'vulocart' ) },
+			{ key: 'own_keys', label: __( 'Sell keys from my own list', 'vulocart' ), kind: 'checkbox', subtypes: [ 'software' ], hint: __( 'For keys you got from somewhere else. Save the product, then add the keys. It can be bought as long as there are keys left.', 'vulocart' ) },
 			{ key: 'software_version', label: __( 'Current version', 'vulocart' ), kind: 'text', subtypes: [ 'software' ], hint: __( 'Such as 1.4.0. After uploading a new file, raise it so that customers’ sites offer the update.', 'vulocart' ) },
 			{ key: 'software_changelog', label: __( 'What is new', 'vulocart' ), kind: 'lines', subtypes: [ 'software' ], hint: __( 'Shown to customers with the update.', 'vulocart' ) },
 			{ key: 'access_url', label: __( 'Access link', 'vulocart' ), kind: 'text', subtypes: [ 'access' ], hint: __( 'Where the customer goes after paying. They reach it through their own link, which you can reset from the order.', 'vulocart' ) },
+			{ key: 'validity_days', label: __( 'Access lasts (days)', 'vulocart' ), kind: 'number', subtypes: [ 'access' ], module: 'digital-files', hint: __( 'Counted from the payment. Leave blank for access without an end. A page of this site is locked again then; a link to another site stops opening from the customer’s account.', 'vulocart' ) },
 		],
 	},
 	{
@@ -230,6 +248,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 				],
 			},
 			{ key: 'service_extras', label: __( 'Paid extras', 'vulocart' ), kind: 'lines', hint: __( 'Shoppers can add these on the product page, and later while you work on it, each for its own price.', 'vulocart' ) },
+			{ key: 'service_tasks', label: __( 'Your task list', 'vulocart' ), kind: 'lines', hint: __( 'Your usual steps, one per line. Each new project starts with this list to tick off. Customers do not see it.', 'vulocart' ) },
 			{ key: 'price_on_request', label: __( 'Price on request', 'vulocart' ), kind: 'checkbox', hint: __( 'Shoppers cannot buy it right away: they tell you what they need, you send a price, and they pay once they accept it. The price above is not shown.', 'vulocart' ) },
 		],
 	},
@@ -265,19 +284,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ value: 'class', label: __( 'Group class', 'vulocart' ), hint: __( 'Several people share a slot.', 'vulocart' ) },
 			{ value: 'event', label: __( 'Event ticket', 'vulocart' ), hint: __( 'Entry to a dated event.', 'vulocart' ) },
 		],
-		fields: [
-			{ key: 'slot_duration_minutes', label: __( 'Slot length (minutes)', 'vulocart' ), kind: 'number', subtypes: [ 'appointment', 'class' ] },
-			{ key: 'buffer_minutes', label: __( 'Buffer time (minutes)', 'vulocart' ), kind: 'number', subtypes: [ 'appointment', 'class' ], hint: __( 'Blocked off before and after each slot for prep, travel or cleanup.', 'vulocart' ) },
-			{ key: 'min_notice_hours', label: __( 'Minimum notice (hours)', 'vulocart' ), kind: 'number', subtypes: [ 'appointment', 'class' ], hint: __( 'How far ahead a customer must book. Leave blank for none.', 'vulocart' ) },
-			{ key: 'max_advance_days', label: __( 'Bookable up to (days ahead)', 'vulocart' ), kind: 'number', subtypes: [ 'appointment', 'class' ], hint: __( 'How far into the future customers can book. Leave blank for no limit.', 'vulocart' ) },
-			{ key: 'max_attendees_per_slot', label: __( 'Seats per slot', 'vulocart' ), kind: 'number', subtypes: [ 'class' ] },
-			{ key: 'assigned_resource', label: __( 'Staff or room', 'vulocart' ), kind: 'text', subtypes: [ 'appointment', 'class' ], hint: __( 'Who or where this is booked with, shown to the customer. Optional.', 'vulocart' ) },
-			{ key: 'event_date', label: __( 'Event date', 'vulocart' ), kind: 'date', subtypes: [ 'event' ] },
-			{ key: 'venue', label: __( 'Venue', 'vulocart' ), kind: 'text', subtypes: [ 'event' ], hint: __( 'Address or online link.', 'vulocart' ) },
-			{ key: 'capacity', label: __( 'Tickets available', 'vulocart' ), kind: 'number', subtypes: [ 'event' ] },
-			{ key: 'requires_confirmation', label: __( 'Requires manual confirmation', 'vulocart' ), kind: 'checkbox', hint: __( 'Hold the booking as pending until you approve it, instead of confirming it automatically.', 'vulocart' ) },
-			{ key: 'cancellation_window_hours', label: __( 'Free cancellation up to (hours before)', 'vulocart' ), kind: 'number', hint: __( 'How late a customer can still cancel for a refund. Leave blank to not allow self-service cancellation.', 'vulocart' ) },
-		],
+		// Asked by the Bookings module's own card (`vulocart_product_type_details`).
+		fields: [],
 	},
 	{
 		value: 'rental',
@@ -316,6 +324,7 @@ export const TYPE_PROFILES: TypeProfile[] = [
 		subtypes: [
 			{ value: 'fixed', label: __( 'Fixed set', 'vulocart' ), hint: __( 'Everything is included.', 'vulocart' ) },
 			{ value: 'mix_and_match', label: __( 'Mix & match', 'vulocart' ), hint: __( 'Customer picks some from a list.', 'vulocart' ) },
+			{ value: 'steps', label: __( 'Step by step', 'vulocart' ), hint: __( 'Customer builds it, one choice after another.', 'vulocart' ) },
 		],
 		fields: [
 			{ key: 'bundle_items', label: __( 'Bundle items', 'vulocart' ), kind: 'text', hint: __( 'Physical and digital products.', 'vulocart' ) },
@@ -333,6 +342,8 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'bundle_discount', label: __( 'Discount (%)', 'vulocart' ), kind: 'number', hint: __( 'Taken off what the products cost on their own. With a price of its own, only off optional products. Leave blank for none.', 'vulocart' ) },
 			{ key: 'ship_separately', label: __( 'Ship the products separately', 'vulocart' ), kind: 'checkbox', hint: __( 'Shipping counts each product’s own weight, even if the bundle has one, and the packing slip lists them one by one.', 'vulocart' ) },
 			{ key: 'tax_per_item', label: __( 'Tax each product on its own', 'vulocart' ), kind: 'checkbox', hint: __( 'For products with different tax rates: the price is shared by what they cost on their own, and each share is taxed with that product’s tax settings.', 'vulocart' ) },
+			{ key: 'allow_swaps', label: __( 'Subscribers can change their next box', 'vulocart' ), kind: 'checkbox', subtypes: [ 'mix_and_match', 'steps' ], module: 'recurring-billing', hint: __( 'With a subscription price: customers can pick other items before each renewal, on their subscription page.', 'vulocart' ) },
+			{ key: 'swap_days', label: __( 'Box closes before the renewal (days)', 'vulocart' ), kind: 'number', subtypes: [ 'mix_and_match', 'steps' ], module: 'recurring-billing', hint: __( 'For example 5, to have time to pack. Customers get an email three days before it closes. Leave blank to close it on the day of the renewal.', 'vulocart' ) },
 		],
 	},
 	{
@@ -354,8 +365,12 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'max_amount', label: __( 'Highest amount', 'vulocart' ), kind: 'number', hint: __( 'Leave blank for no limit.', 'vulocart' ) },
 			{ key: 'fee_percent', label: __( 'Processing fee (%)', 'vulocart' ), kind: 'number', hint: __( 'What your payment gateway charges. Donors can choose to cover it. Leave both fees blank to not ask.', 'vulocart' ) },
 			{ key: 'fee_fixed', label: __( 'Processing fee (fixed)', 'vulocart' ), kind: 'number', hint: __( 'The fixed part of the fee, such as 0.30.', 'vulocart' ) },
-			{ key: 'allow_tribute', label: __( 'Allow gifts in someone’s name', 'vulocart' ), kind: 'checkbox', hint: __( 'In honour or in memory of a person, with an email to tell someone.', 'vulocart' ) },
+			{ key: 'allow_tribute', label: __( 'Allow gifts in someone’s name', 'vulocart' ), kind: 'checkbox', hint: __( 'In honour or in memory of a person, with a card to print or email to someone.', 'vulocart' ) },
 			{ key: 'show_donors', label: __( 'Show recent donors', 'vulocart' ), kind: 'checkbox', hint: __( 'First name, initial and amount. Donors can choose not to be named.', 'vulocart' ) },
+			{ key: 'offer_at_checkout', label: __( 'Offer at checkout', 'vulocart' ), kind: 'checkbox', hint: __( 'Shoppers can add one of your one-time amounts to any order.', 'vulocart' ) },
+			{ key: 'offer_round_up', label: __( 'Round up at checkout', 'vulocart' ), kind: 'checkbox', hint: __( 'Shoppers can round their total up to a whole amount and give the difference.', 'vulocart' ) },
+			{ key: 'supporter_pages', label: __( 'Let supporters raise money', 'vulocart' ), kind: 'checkbox', subtypes: [ 'campaign' ], hint: __( 'People can open their own page or a team page for this campaign. You approve each page.', 'vulocart' ) },
+			{ key: 'gift_aid', label: __( 'Ask for Gift Aid (UK)', 'vulocart' ), kind: 'checkbox', hint: __( 'For UK charities and donations in pounds. Collects the declaration and the details for your claim.', 'vulocart' ) },
 			{ key: 'receipt_note', label: __( 'Text on the receipt', 'vulocart' ), kind: 'text', hint: __( 'For example your charity number.', 'vulocart' ) },
 		],
 	},
@@ -434,6 +449,7 @@ export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; 
 		variable: { module: 'product-variants', name: __( 'Product Variants', 'vulocart' ) },
 		preorder: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
 		made_to_order: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
+		auction: { module: 'auctions', name: __( 'Auctions', 'vulocart' ) },
 	},
 	digital: { software: { module: 'licensing', name: __( 'Software Licensing', 'vulocart' ) } },
 };

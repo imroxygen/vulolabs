@@ -78,7 +78,7 @@ The simple stock list of the free plugin.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/inventory` | Admin | Lists every product of a stock-trackable type |
+| GET | `/inventory` | Admin | Lists the products of a stock-trackable type, at most 100 per page (`X-WP-Total`, `X-WP-TotalPages`) |
 | PUT / PATCH | `/inventory/{id}` | Admin | Quick-updates one product's stock fields |
 
 ## Product types
@@ -104,7 +104,7 @@ The sales report behind VuloCart → Reports (`RestAPI\Controllers\Reports`).
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `series`, `products` (top 50), `payment_methods` and `coupons` |
+| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `today`, `series` (each with `previous_net`, the same days in the period before), `products` (top 50, with `previous_quantity`, `previous_sales` and `stock`, null when stock is not counted), `slipping` (the 5 products that lost the most sales, same shape), `customers` (`buyers`, `returning`, `returning_share` as a percentage of product sales), `payment_methods`, `coupons` (with `sales`, the product sales of their orders) and `last_sale` (a date, only when these dates have no sales) |
 
 A sale is an order with `payment_status` paid or refunded that is not a draft or cancelled, counted on the day it was placed. Refunds count against their order.
 
@@ -319,7 +319,7 @@ Customer records, address book and notes.
 | POST | `/customer/me/addresses` | Logged in | Adds a saved address for the logged-in requester |
 | PUT / PATCH | `/customer/me/addresses/{address_id}` | Logged in | Updates one of the logged-in requester's own saved addresses |
 | DELETE | `/customer/me/addresses/{address_id}` | Logged in | Deletes one of the logged-in requester's own saved addresses |
-| GET | `/customer/me/account` | Logged in | The account's tabs (filter `vulocart_account_tabs`) |
+| GET | `/customer/me/account` | Logged in | The customer's name and email, and the account's tabs with their icons (filter `vulocart_account_tabs`) |
 | GET | `/customer/me/account/{tab}` | Logged in | One module tab's content, as sections (filter `vulocart_account_tab_{tab}`) |
 | GET | `/customer/me/orders` | Logged in | The customer's orders, newest first, including guest orders with the account's email |
 | GET | `/customer/me/orders/{order_number}` | Logged in | One of those orders with its sections and, while it is unpaid, `payment` |

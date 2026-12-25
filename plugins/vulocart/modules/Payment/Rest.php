@@ -7,6 +7,10 @@
 
 namespace VuloCart\Payment;
 
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\CartToken;
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -22,6 +26,9 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
+    use Routes;
 
     /**
      * @var string
@@ -41,74 +48,16 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/payment/methods',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_methods' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/payment/methods', 'get_methods', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/payment/intent', 'create_intent', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/payments/webhook/(?P<gateway>[a-z0-9-]+)', 'handle_webhook', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/(?P<id>\d+)/capture-payment', 'capture_order_payment' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/(?P<id>\d+)/cancel-payment', 'cancel_order_payment' ),
+                array( \WP_REST_Server::READABLE, '/orders/(?P<id>\d+)/payment-transactions', 'get_order_transactions' ),
             )
         );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/payment/intent',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'create_intent' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/payments/webhook/(?P<gateway>[a-z0-9-]+)',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'handle_webhook' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/capture-payment',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'capture_order_payment' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/cancel-payment',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'cancel_order_payment' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/payment-transactions',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_order_transactions' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-    }
-
-    /**
-     * Checks whether the current user can manage payments.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -118,7 +67,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_methods( $request ) {
-        $token = sanitize_text_field( (string) $request->get_header( 'X-Cart-Token' ) );
+        $token = CartToken::of( $request );
 
         /**
          * `vulocart_checkout_payment_methods` - the payment methods this shopper is offered. Leave out one they cannot
@@ -145,13 +94,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function create_intent( $request ) {
         $gateway_id = sanitize_key( (string) $request->get_param( 'gateway' ) );
-        $cart_token = $request->get_header( 'X-Cart-Token' );
-
-        if ( ! $cart_token ) {
-            $cart_token = (string) $request->get_param( 'cart_token' );
-        }
-
-        $cart_token = substr( preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $cart_token ), 0, 64 );
+        $cart_token = CartToken::of( $request );
 
         if ( '' === $cart_token ) {
             return new \WP_Error( 'vulocart_missing_cart_token', __( 'A cart_token (or X-Cart-Token header) is required.', 'vulocart' ), array( 'status' => 400 ) );
@@ -251,7 +194,7 @@ class Rest extends \WP_REST_Controller {
             $gateway_id,
             $cart_token,
             $amount,
-            $cart->currency ? $cart->currency : (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['default_currency'],
+            $cart->currency ? $cart->currency : (string) \VuloCart\Utill::settings()['default_currency'],
             $customer_email,
             $payment_data
         );

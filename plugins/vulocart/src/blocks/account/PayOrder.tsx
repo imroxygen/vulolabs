@@ -82,12 +82,15 @@ export function PayOrder( { payment, onPaid }: { payment: OrderPayment; onPaid: 
 
 	return (
 		<section ref={ section } className="vulocart-account-pay">
-			<h4>{ __( 'Pay for this order', 'vulocart' ) }</h4>
+			<header>
+				<h3>{ __( 'Pay for this order', 'vulocart' ) }</h3>
+				<strong>{ formatMoney( payment.amount, payment.currency ) }</strong>
+			</header>
 			{ payment.note && <p>{ payment.note }</p> }
 			{ payment.methods.length > 1 && (
 				<div className="vulocart-account-pay-methods" role="radiogroup" aria-label={ __( 'Payment method', 'vulocart' ) }>
 					{ payment.methods.map( ( option ) => (
-						<label key={ option.id }>
+						<label key={ option.id } className={ option.id === method ? 'is-chosen' : undefined }>
 							<input type="radio" name="vulocart_pay_method" checked={ option.id === method } onChange={ () => setMethod( option.id ) } />
 							{ option.label }
 						</label>
@@ -96,7 +99,7 @@ export function PayOrder( { payment, onPaid }: { payment: OrderPayment; onPaid: 
 			) }
 			{ renderer && <div key={ method }>{ renderer( context ) }</div> }
 			{ method && ! renderer && (
-				<button type="button" className="vulocart-account-action" disabled={ busy } onClick={ pay }>
+				<button type="button" className="vulocart-account-primary wp-element-button" disabled={ busy } onClick={ pay }>
 					{ busy ? __( 'Paying…', 'vulocart' ) : `${ __( 'Pay', 'vulocart' ) } ${ formatMoney( payment.amount, payment.currency ) }` }
 				</button>
 			) }

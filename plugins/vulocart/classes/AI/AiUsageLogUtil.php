@@ -7,6 +7,8 @@
 
 namespace VuloCart\AI;
 
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -31,7 +33,7 @@ class AiUsageLogUtil {
 	 */
 	public function get_table(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'vulocart_ai_usage_log';
+		return $wpdb->prefix . Utill::TABLES['ai_usage_log'];
 	}
 
 	/**

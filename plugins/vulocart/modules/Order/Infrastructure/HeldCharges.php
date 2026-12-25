@@ -8,6 +8,7 @@
 namespace VuloCart\Order\Infrastructure;
 
 use VuloCart\Order\Domain\OrderCharges;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,7 +40,7 @@ class HeldCharges {
             $wpdb->prepare(
                 'SELECT created_at, status, payment_status, payment_method, currency, subtotal, shipping_cost, tax_amount, total, refunded_amount, exchange_rate, meta
                 FROM %i WHERE created_at >= %s AND created_at < %s AND meta LIKE %s',
-                $wpdb->prefix . 'vulocart_orders',
+                $wpdb->prefix . Utill::TABLES['orders'],
                 $from,
                 $to,
                 '%' . $wpdb->esc_like( '"charges":[{' ) . '%'

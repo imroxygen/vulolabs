@@ -8,6 +8,7 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Order\Infrastructure\HeldCharges;
+use VuloCart\RestAPI\AdminOnly;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -27,6 +28,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Dashboard extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * REST base for this controller's routes.
@@ -67,15 +70,6 @@ class Dashboard extends \WP_REST_Controller {
     }
 
     /**
-     * Checks whether the current user can see the store dashboard.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
-    }
-
-    /**
      * Whether a VuloCart table exists (the Order/Customer/Review tables come from modules and may be missing).
      *
      * @param string $table Full table name.
@@ -97,7 +91,7 @@ class Dashboard extends \WP_REST_Controller {
         global $wpdb;
 
         $range    = in_array( (int) $request->get_param( 'range' ), self::RANGES, true ) ? (int) $request->get_param( 'range' ) : 30;
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         // Range boundaries: midnight in the site's timezone, converted to UTC for the stored timestamps.
         $timezone   = wp_timezone();
@@ -109,10 +103,10 @@ class Dashboard extends \WP_REST_Controller {
         $prev_utc   = $prev_start->setTimezone( $utc )->format( 'Y-m-d H:i:s' );
         $offset     = sprintf( '%+03d:%02d', intdiv( $timezone->getOffset( $today ), 3600 ), abs( $timezone->getOffset( $today ) % 3600 ) / 60 );
 
-        $orders_table    = $wpdb->prefix . 'vulocart_orders';
-        $items_table     = $wpdb->prefix . 'vulocart_order_items';
-        $customers_table = $wpdb->prefix . 'vulocart_customers';
-        $reviews_table   = $wpdb->prefix . 'vulocart_reviews';
+        $orders_table    = $wpdb->prefix . Utill::TABLES['orders'];
+        $items_table     = $wpdb->prefix . Utill::TABLES['order_items'];
+        $customers_table = $wpdb->prefix . Utill::TABLES['customers'];
+        $reviews_table   = $wpdb->prefix . Utill::TABLES['reviews'];
 
         $has_orders    = $this->table_exists( $orders_table );
         $has_customers = $this->table_exists( $customers_table );
@@ -390,12 +384,7 @@ class Dashboard extends \WP_REST_Controller {
         // Stock: same rules as the Inventory page (Controllers\Inventory).
         $threshold = (int) $settings['low_stock_threshold'];
         $low_stock = array();
-        $products  = VuloCart()->product_service->list_products(
-            array(
-                'page'     => 1,
-                'per_page' => 500,
-            )
-        );
+        $total     = 0;
 
         // Catalogue gaps that cost sales: unpublished products, and live ones a shopper can't buy or can't see.
         $catalog_gaps = array(
@@ -405,7 +394,9 @@ class Dashboard extends \WP_REST_Controller {
         );
         $stock_by_id  = array();
 
-        foreach ( $products['data'] as $product ) {
+        foreach ( VuloCart()->product_service->all_products() as $product ) {
+            ++$total;
+
             if ( 'draft' === $product->status ) {
                 ++$catalog_gaps['drafts'];
             } elseif ( 'published' === $product->status ) {
@@ -488,7 +479,7 @@ class Dashboard extends \WP_REST_Controller {
                 'low_stock'     => array_slice( $low_stock, 0, 5 ),
                 'catalog'       => array_merge(
                     array(
-                        'products'  => (int) $products['total'],
+                        'products'  => $total,
                         'threshold' => $threshold,
                     ),
                     $catalog_gaps

@@ -212,6 +212,18 @@ $lavender: #f0ebfe;
 
 	.admin-table-body .admin-column {
 		color: $ink;
+		overflow-wrap: anywhere;
+	}
+
+	// A tablet's columns are narrow: less room between them and statuses that may wrap, so nothing is cut off.
+	@media (max-width: 1100px) {
+		&:not(#_) :is(.header-col, .admin-column):not(:first-child, :last-child) {
+			padding-inline: 0.375rem;
+		}
+
+		.vc-record-head .vc-status {
+			white-space: normal;
+		}
 	}
 
 	input[type="checkbox"]:checked {

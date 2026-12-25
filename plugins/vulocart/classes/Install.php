@@ -73,7 +73,7 @@ class Install {
         // One table covers every product type in Domain\Product\ProductType: the `type` column tells physical,
         // digital, subscription and so on apart, and `meta` / `passport` are JSON columns rather than fixed columns
         // per type, because the list of types is expected to grow.
-        $sql_products = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['product'] . "` (
+        $sql_products = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['products'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `type`       varchar(50) NOT NULL,
             `sku`        varchar(100) DEFAULT NULL,
@@ -113,7 +113,7 @@ class Install {
 
         $collate = $wpdb->get_charset_collate();
 
-        $sql_terms = "CREATE TABLE `{$wpdb->prefix}vulocart_terms` (
+        $sql_terms = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['terms'] . "` (
             `id`          bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `taxonomy`    varchar(20) NOT NULL,
             `name`        varchar(200) NOT NULL,
@@ -130,7 +130,7 @@ class Install {
 
         dbDelta( $sql_terms );
 
-        $sql_attributes = "CREATE TABLE `{$wpdb->prefix}vulocart_attributes` (
+        $sql_attributes = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['attributes'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `name`       varchar(200) NOT NULL,
             `slug`       varchar(200) NOT NULL,
@@ -142,7 +142,7 @@ class Install {
 
         dbDelta( $sql_attributes );
 
-        $sql_attribute_values = "CREATE TABLE `{$wpdb->prefix}vulocart_attribute_values` (
+        $sql_attribute_values = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['attribute_values'] . "` (
             `id`           bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `attribute_id` bigint(20) unsigned NOT NULL,
             `value`        varchar(200) NOT NULL,
@@ -153,7 +153,7 @@ class Install {
 
         dbDelta( $sql_attribute_values );
 
-        $sql_reviews = "CREATE TABLE `{$wpdb->prefix}vulocart_reviews` (
+        $sql_reviews = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['reviews'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `product_id`       bigint(20) unsigned NOT NULL,
             `customer_name`  varchar(200) DEFAULT NULL,
@@ -190,7 +190,7 @@ class Install {
 
         $collate = $wpdb->get_charset_collate();
 
-        $sql_checkout_sessions = "CREATE TABLE `{$wpdb->prefix}vulocart_checkout_sessions` (
+        $sql_checkout_sessions = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['checkout_sessions'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `cart_token`     varchar(191) NOT NULL,
             `status`         varchar(20) NOT NULL DEFAULT 'active',
@@ -207,38 +207,6 @@ class Install {
 
         dbDelta( $sql_checkout_sessions );
     }
-
-    /**
-     * Every table VuloCart Free creates, core and modules, without the site prefix. VuloCart Pro's are not here.
-     *
-     * @var string[]
-     */
-    const ALL_TABLES = array(
-        'vulocart_products',
-        'vulocart_product_variants',
-        'vulocart_product_variant_options',
-        'vulocart_product_variant_stock_log',
-        'vulocart_terms',
-        'vulocart_attributes',
-        'vulocart_attribute_values',
-        'vulocart_reviews',
-        'vulocart_carts',
-        'vulocart_cart_items',
-        'vulocart_checkout_sessions',
-        'vulocart_orders',
-        'vulocart_order_items',
-        'vulocart_payment_transactions',
-        'vulocart_customers',
-        'vulocart_customer_addresses',
-        'vulocart_customer_notes',
-        'vulocart_coupons',
-        'vulocart_download_grants',
-        'vulocart_shipping_zones',
-        'vulocart_shipping_rates',
-        'vulocart_tax_rates',
-        'vulocart_ai_usage_log',
-        'vulocart_migration_map',
-    );
 
     /**
      * Uninstall routine (register_uninstall_hook). Keeps everything unless Settings → Advanced says "Delete
@@ -258,8 +226,8 @@ class Install {
 
         \VuloCart\Downloads\Application\PrivateFiles::delete_all();
 
-        foreach ( self::ALL_TABLES as $table ) {
-            // Table identifiers can't be prepared placeholders; the name is a constant from this class.
+        foreach ( Utill::TABLES as $table ) {
+            // Table identifiers can't be prepared placeholders; the names are constants (Utill::TABLES).
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
             $wpdb->query( "DROP TABLE IF EXISTS `{$wpdb->prefix}{$table}`" );
         }
@@ -281,7 +249,7 @@ class Install {
 
         delete_metadata( 'user', 0, \VuloCart\Customer\Application\CustomerService::PHONE_USER_META_KEY, '', true );
 
-        foreach ( array( \VuloCart\Cart\Application\CartCleanupScheduler::CRON_HOOK, \VuloCart\Payment\Application\AbandonedPayments::CRON_HOOK ) as $hook ) {
+        foreach ( array( \VuloCart\Cart\Application\CartCleanupScheduler::HOOK, \VuloCart\Payment\Application\AbandonedPayments::CRON_HOOK ) as $hook ) {
             wp_clear_scheduled_hook( $hook );
         }
 

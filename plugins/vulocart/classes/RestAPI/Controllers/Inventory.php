@@ -8,6 +8,9 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Product\Product;
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Paged;
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -28,6 +31,9 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Inventory extends \WP_REST_Controller {
+
+    use AdminOnly;
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -53,34 +59,12 @@ class Inventory extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_items' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item' ),
             )
         );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'update_item' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-    }
-
-    /**
-     * Checks whether the current user can manage inventory.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -111,63 +95,36 @@ class Inventory extends \WP_REST_Controller {
     }
 
     /**
-     * Lists every product of a stock-trackable type.
+     * Lists the products of a stock-trackable type, newest first, at most 100 per page.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page     = absint( $request->get_param( 'page' ) ? $request->get_param( 'page' ) : 1 );
-        $per_page = absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 );
-        $search   = sanitize_text_field( (string) $request->get_param( 'search' ) );
+        $per_page = Paged::size( $request, 20, 100 );
 
-        $settings  = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings  = Utill::settings();
         $threshold = (int) $settings['low_stock_threshold'];
 
-        // ProductService/WPDBProductRepository don't support filtering by a
-        // set of types (only one), so this fetches a generously-sized
-        // page of every product and filters client-of-the-repository
-        // side - acceptable at this plugin's current catalog-size scale,
-        // same tradeoff Terms.php's own `count_products_for_term()` accepts
-        // for a `LIKE`-based count rather than a maintained join table.
         $result = VuloCart()->product_service->list_products(
             array(
-                'page'     => 1,
-                'per_page' => 500,
+                'page'     => Paged::page( $request ),
+                'per_page' => $per_page,
+                'types'    => self::STOCK_TRACKED_TYPES,
+                'search'   => sanitize_text_field( (string) $request->get_param( 'search' ) ),
             )
         );
 
-        $items = array_filter(
-            $result['data'],
-            function ( $product ) use ( $search ) {
-                if ( ! in_array( $product->type, self::STOCK_TRACKED_TYPES, true ) ) {
-                    return false;
-                }
-
-                if ( '' !== $search && false === stripos( $product->title, $search ) && false === stripos( (string) $product->sku, $search ) ) {
-                    return false;
-                }
-
-                return true;
-            }
-        );
-
-        $items = array_values( $items );
-        $total = count( $items );
-        $items = array_slice( $items, ( $page - 1 ) * $per_page, $per_page );
-
-        $response = rest_ensure_response(
+        return Paged::response(
             array_map(
                 function ( $product ) use ( $threshold ) {
                     return $this->prepare_inventory_item_for_response( $product, $threshold );
                 },
-                $items
-            )
+                $result['data']
+            ),
+            (int) $result['total'],
+            $per_page
         );
-        $response->header( 'X-WP-Total', (string) $total );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $total / max( 1, $per_page ) ) );
-
-        return $response;
     }
 
     /**
@@ -201,7 +158,7 @@ class Inventory extends \WP_REST_Controller {
 
         $product = VuloCart()->product_service->update_product( $id, array( 'meta' => $meta ) );
 
-        $settings  = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings  = Utill::settings();
         $threshold = (int) $settings['low_stock_threshold'];
 
         return rest_ensure_response( $this->prepare_inventory_item_for_response( $product, $threshold ) );

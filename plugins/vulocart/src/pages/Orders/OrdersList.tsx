@@ -1,5 +1,6 @@
 /* global vulocartLocalizer */
 import { useRef, useState } from '@wordpress/element';
+import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -56,7 +57,7 @@ const optionLabel = ( options: { label: string; value: string }[], value: string
 
 /** An order row's total in its currency ($44.00), with the storefront's own formatter. */
 const formatMoney = ( row: TableRow ) =>
-	null !== row.total && undefined !== row.total ? formatAmount( Number( row.total ), row.currency as string | null ) : '-';
+	null !== row.total && undefined !== row.total ? formatAmount( Number( row.total ), row.currency as string | null ) : '—';
 
 interface OrderRow {
 	id: number;
@@ -146,6 +147,13 @@ function OrderStatusPopup( { order, onClose, onSaved }: { order: OrderRow; onClo
 			</div>
 		</PopupComponent>
 	);
+}
+
+/** A bulk action a module adds with `vulocart_order_bulk_actions`. */
+interface ExtraBulkAction {
+	label: string;
+	value: string;
+	onApply: ( ids: number[], reload: () => void ) => void;
 }
 
 interface OrdersListProps {
@@ -249,8 +257,17 @@ export function OrdersList( { filter }: OrdersListProps ) {
 			} );
 	};
 
+	const extraActions = applyFilters( 'vulocart_order_bulk_actions', [] ) as ExtraBulkAction[];
+
 	const handleBulkAction = ( action: string, selectedIds: number[] ) => {
 		if ( ! action || ! selectedIds.length ) {
+			return;
+		}
+
+		const extra = extraActions.find( ( candidate ) => candidate.value === action );
+
+		if ( extra ) {
+			extra.onApply( selectedIds, () => doRefreshTableData( lastQuery.current ) );
 			return;
 		}
 
@@ -412,7 +429,7 @@ export function OrdersList( { filter }: OrdersListProps ) {
 							onClick: () => downloadAllCSV( lastQuery.current ),
 						},
 						{
-							label: __( 'Add Order', 'vulocart' ),
+							label: __( 'Add order', 'vulocart' ),
 							icon: 'plus',
 							color: '',
 							onClick: () => {
@@ -465,6 +482,7 @@ export function OrdersList( { filter }: OrdersListProps ) {
 							label: __( 'Payment:', 'vulocart' ) + ' ' + option.label,
 							value: `payment:${ option.value }`,
 						} ) ),
+						...extraActions.map( ( { label, value } ) => ( { label, value } ) ),
 						{ label: __( 'Delete', 'vulocart' ), value: 'delete:confirm' },
 					] }
 					onBulkActionApply={ ( action: string, selectedIds: number[] ) =>

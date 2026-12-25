@@ -168,14 +168,13 @@ export function AttributesPage() {
 				<InformationItemComponent
 					title={ row.name }
 					badges={ [
-						{ text: row.slug, className: 'badge-info' },
 						{
 							text: sprintf(
 								/* translators: %d: number of values. */
-								_n( '%d Value', '%d Values', row.values.length, 'vulocart' ),
+								_n( '%d value', '%d values', row.values.length, 'vulocart' ),
 								row.values.length
 							),
-							className: 'blue',
+							className: 'badge-info',
 						},
 					] }
 					descriptions={
@@ -261,6 +260,7 @@ export function AttributesPage() {
 						/>
 					}
 				>
+					<div className="vulocart-resource-form">
 					<FormGroupWrapperComponent>
 						<FormGroupComponent label={ __( 'Name', 'vulocart' ) } htmlFor="vulocart-attribute-name">
 							<TextInput
@@ -272,6 +272,7 @@ export function AttributesPage() {
 							/>
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
+					</div>
 				</PopupComponent>
 
 				<PopupComponent
@@ -296,6 +297,7 @@ export function AttributesPage() {
 						/>
 					}
 				>
+					<div className="vulocart-resource-form">
 					<FormGroupWrapperComponent>
 						<FormGroupComponent label={ __( 'New value', 'vulocart' ) } htmlFor="vulocart-attribute-value">
 							<TextInput
@@ -327,6 +329,7 @@ export function AttributesPage() {
 							</div>
 						</FormGroupComponent>
 					</FormGroupWrapperComponent>
+					</div>
 				</PopupComponent>
 
 				<ConfirmPopup

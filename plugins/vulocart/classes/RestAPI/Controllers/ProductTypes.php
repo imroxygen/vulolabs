@@ -8,6 +8,8 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Product\ProductType;
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +27,9 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class ProductTypes extends \WP_REST_Controller {
+
+    use AdminOnly;
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -149,11 +154,12 @@ class ProductTypes extends \WP_REST_Controller {
         'product-variants' => 'Product Variants',
         'licensing'        => 'Software Licensing',
         'pre-orders'       => 'Pre-orders',
+        'auctions'         => 'Auctions',
     );
 
     /**
      * Subtypes that only work while a module is active: type => subtype => module id. Product Variants ships in this
-     * plugin, Pre-orders and Software Licensing in vulocart-pro. While the module is off no product can become that
+     * plugin, Pre-orders, Auctions and Software Licensing in vulocart-pro. While the module is off no product can become that
      * subtype, and products that already are stay as they are but cannot be bought (see `purchase_block_reason()`), so
      * nothing is deleted and nothing is sold without the module.
      *
@@ -166,6 +172,7 @@ class ProductTypes extends \WP_REST_Controller {
             'variable'      => 'product-variants',
             'preorder'      => 'pre-orders',
             'made_to_order' => 'pre-orders',
+            'auction'       => 'auctions',
         ),
         'digital'  => array( 'software' => 'licensing' ),
     );
@@ -363,23 +370,10 @@ class ProductTypes extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_items' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<type>[a-z_]+)',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'update_item' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<type>[a-z_]+)', 'update_item' ),
             )
         );
     }
@@ -413,15 +407,6 @@ class ProductTypes extends \WP_REST_Controller {
         update_option( self::DISABLED_OPTION, $disabled );
 
         return $this->get_items( $request );
-    }
-
-    /**
-     * Checks whether the current user can view the Product Types page.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

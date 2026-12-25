@@ -10,6 +10,7 @@ namespace VuloCart\Infrastructure\Database;
 use VuloCart\Domain\Checkout\CheckoutSession;
 use VuloCart\Domain\Checkout\CheckoutSessionRepositoryInterface;
 use VuloCart\Domain\Checkout\CheckoutStatus;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,7 +36,7 @@ class WPDBCheckoutSessionRepository implements CheckoutSessionRepositoryInterfac
      */
     private function get_table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_checkout_sessions';
+        return $wpdb->prefix . Utill::TABLES['checkout_sessions'];
     }
 
     /**

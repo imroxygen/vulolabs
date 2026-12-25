@@ -9,6 +9,8 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Term\Taxonomy;
 use VuloCart\Domain\Term\Term as TermEntity;
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,6 +26,9 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Terms extends \WP_REST_Controller {
+
+    use AdminOnly;
+    use Routes;
 
     /**
      * URL segment => Taxonomy constant.
@@ -88,15 +93,6 @@ class Terms extends \WP_REST_Controller {
                 )
             );
         }
-    }
-
-    /**
-     * Checks whether the current user can manage categories/brands/collections.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -182,17 +178,7 @@ class Terms extends \WP_REST_Controller {
             $data['slug'] = sanitize_title( (string) $request->get_param( 'slug' ) );
         }
 
-        if ( null !== $request->get_param( 'parent_id' ) ) {
-            $data['parent_id'] = absint( $request->get_param( 'parent_id' ) ) ?: null; // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
-        }
-
-        if ( null !== $request->get_param( 'description' ) ) {
-            $data['description'] = sanitize_textarea_field( (string) $request->get_param( 'description' ) );
-        }
-
-        if ( is_array( $request->get_param( 'meta' ) ) ) {
-            $data['meta'] = $this->sanitize_term_meta( $request->get_param( 'meta' ) );
-        }
+        $data += $this->details( $request );
 
         $term     = VuloCart()->term_service->create_term( $data );
         $response = rest_ensure_response( $this->prepare_term_for_response( $term ) );
@@ -218,6 +204,26 @@ class Terms extends \WP_REST_Controller {
             $data['slug'] = sanitize_title( (string) $request->get_param( 'slug' ) );
         }
 
+        $data += $this->details( $request );
+
+        $term = VuloCart()->term_service->update_term( absint( $request->get_param( 'id' ) ), $data );
+
+        if ( ! $term ) {
+            return new \WP_Error( 'vulocart_term_not_found', esc_html__( 'No term exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
+        }
+
+        return rest_ensure_response( $this->prepare_term_for_response( $term ) );
+    }
+
+    /**
+     * What a request says about a term besides its name and slug.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @return array<string, mixed>
+     */
+    private function details( $request ): array {
+        $data = array();
+
         if ( null !== $request->get_param( 'parent_id' ) ) {
             $data['parent_id'] = absint( $request->get_param( 'parent_id' ) ) ?: null; // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
         }
@@ -230,13 +236,7 @@ class Terms extends \WP_REST_Controller {
             $data['meta'] = $this->sanitize_term_meta( $request->get_param( 'meta' ) );
         }
 
-        $term = VuloCart()->term_service->update_term( absint( $request->get_param( 'id' ) ), $data );
-
-        if ( ! $term ) {
-            return new \WP_Error( 'vulocart_term_not_found', esc_html__( 'No term exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( $this->prepare_term_for_response( $term ) );
+        return $data;
     }
 
     /**
@@ -246,13 +246,7 @@ class Terms extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function delete_item( $request ) {
-        $deleted = VuloCart()->term_service->delete_term( absint( $request->get_param( 'id' ) ) );
-
-        if ( ! $deleted ) {
-            return new \WP_Error( 'vulocart_term_not_found', esc_html__( 'No term exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( array( 'deleted' => true ) );
+        return $this->deleted( VuloCart()->term_service->delete_term( absint( $request->get_param( 'id' ) ) ), 'vulocart_term_not_found', __( 'No term exists with this id.', 'vulocart' ) );
     }
 
     /**

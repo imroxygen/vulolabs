@@ -10,8 +10,15 @@
 		var selects = Array.prototype.slice.call( root.querySelectorAll( '[data-variant-option]' ) );
 		var field = root.querySelector( 'input[name="variant_id"]' );
 		var status = root.querySelector( '.vulocart-variant-picker__status' );
+		var note = root.querySelector( '.vulocart-variant-picker__note' );
 		var purchase = root.closest( '.vulocart-purchase' );
 		var button = purchase ? purchase.querySelector( '[data-vulocart-add]' ) : null;
+		var buttonText = button ? button.textContent : '';
+
+		// Some variants have a button text of their own (`vulocart_variant_choice`).
+		var hasOwnText = variants.some( function ( variant ) {
+			return !! variant.cta;
+		} );
 
 		function chosen() {
 			var values = {};
@@ -64,6 +71,15 @@
 
 			if ( button ) {
 				button.disabled = !! ( complete && ( ! variant || ! variant.available ) );
+
+				if ( hasOwnText ) {
+					button.textContent = ( variant && variant.available && variant.cta ) || buttonText;
+				}
+			}
+
+			if ( note ) {
+				note.textContent = ( variant && variant.available && variant.note ) || '';
+				note.hidden = ! note.textContent;
 			}
 
 			if ( ! complete ) {
@@ -77,6 +93,10 @@
 			} else {
 				status.textContent = variant.price;
 			}
+
+			// For scripts that follow the choice: null while nothing complete is chosen.
+			root.vulocartVariant = variant || null;
+			root.dispatchEvent( new CustomEvent( 'vulocart:variant', { bubbles: true, detail: root.vulocartVariant } ) );
 		}
 
 		selects.forEach( function ( select ) {

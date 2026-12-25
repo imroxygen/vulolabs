@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { SelectInput, TextInput } from '@zyra/inputs';
+import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { billingText, priceName } from '../../lib/priceText';
 import { getPriceTypes, newPrice, priceProblem } from './prices';
 import type { EditablePrice, PriceTypeDef } from './prices';
@@ -133,7 +133,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 		<div className="vulocart-price-add">
 			{ types.length > 1 ? (
 				<>
-					<button type="button" className="vulocart-add-link" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
+					<button type="button" className="admin-btn btn-text-purple" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ label }
 					</button>
@@ -151,10 +151,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 					) }
 				</>
 			) : (
-				<button type="button" className="vulocart-add-link" onClick={ () => add( types[ 0 ] ) }>
-					<i className="adminfont-plus" aria-hidden="true" />
-					{ label }
-				</button>
+				<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', onClick: () => add( types[ 0 ] ) } } />
 			) }
 		</div>
 	);

@@ -20,7 +20,9 @@ Skip this if the wizard made your pages. To build them yourself:
 
 In a block theme you can also use the templates **Shop**, **Cart** and **Checkout** (Appearance → Editor → Templates): they put VuloCart between your theme's header and footer.
 
-Everything is server-rendered and takes its fonts and colours from your theme.
+Everything takes its fonts and colours from your theme.
+
+In the editor, the Cart, Checkout, account and order tracking blocks show a preview: your theme, your currency, your checkout steps and payment methods, with **sample products and orders**. Nothing in it can be clicked. To look at another step of the checkout, select the block and use **Step to show in the editor**; for the account, **Show the page as** switches to what a visitor sees who is not signed in. Neither changes the page.
 
 ### How shoppers move around
 
@@ -83,7 +85,7 @@ The Checkout tab has four sections.
 |---|---|---|
 | **Keep abandoned carts for (days)** | After this many days without activity a cart is deleted (default 14) | Keep carts longer for slow-moving products |
 
-A checkout block can also override the layout, steps and fields for its own page (select the block and turn on *Customize*).
+A checkout block can also override the layout, steps and fields for its own page (select the block and turn on **Customize this checkout**). The preview in the editor follows your choices.
 
 ## Checkout on any website
 
@@ -91,7 +93,9 @@ You are not limited to your WordPress pages. The JavaScript SDK puts a Buy butto
 
 ## Track an order
 
-A guest enters the **order number** and the **access token** they received to see their order's status. Both are needed; the number alone is not enough. Customers get both in their order confirmation email.
+On the page with the **VuloCart Order Tracking** block, a guest enters the **order number** and the **access token** and selects **Find order**. Both are needed; the number alone is not enough. Customers get both in their order confirmation email.
+
+The page then shows the order the way the account page does: its status and how far the delivery is, the products, the totals, downloads and codes, and the addresses. If the order is still unpaid and can be paid online, the customer can pay it there. **Find another order** goes back to the form.
 
 ## Related
 

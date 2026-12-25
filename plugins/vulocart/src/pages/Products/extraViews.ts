@@ -29,35 +29,35 @@ export const storeExtraViews: Record< string, EngineView > = {
 		module: 'coupons',
 	},
 	'pricing-rules': {
-		title: __( 'Pricing Rules', 'vulocart' ),
+		title: __( 'Pricing rules', 'vulocart' ),
 		description: __( 'Automatic discounts. When several rules match, the lowest price wins.', 'vulocart' ),
 		icon: 'price',
 		module: 'pricing-rules',
 		pro: true,
 	},
 	'order-bumps': {
-		title: __( 'Order Bumps', 'vulocart' ),
+		title: __( 'Order bumps', 'vulocart' ),
 		description: __( 'Offers a shopper adds with one tick, right above the Place order button.', 'vulocart' ),
 		icon: 'cart',
 		module: 'order-bumps',
 		pro: true,
 	},
 	'gift-cards': {
-		title: __( 'Gift Cards', 'vulocart' ),
+		title: __( 'Gift cards', 'vulocart' ),
 		description: __( 'Stored-value codes a shopper can redeem, partially or fully, toward their order total.', 'vulocart' ),
 		icon: 'gift-card',
 		module: 'gift-cards',
 		pro: true,
 	},
 	'abandoned-checkouts': {
-		title: __( 'Cart Abandoned', 'vulocart' ),
+		title: __( 'Cart abandoned', 'vulocart' ),
 		description: __( 'Checkout sessions that were started but never resulted in an order.', 'vulocart' ),
 		icon: 'cart',
 		module: 'abandoned-checkout',
 		pro: true,
 	},
 	'checkout-links': {
-		title: __( 'Payment Links', 'vulocart' ),
+		title: __( 'Payment links', 'vulocart' ),
 		description: __( 'Links that open checkout with products already in the cart.', 'vulocart' ),
 		icon: 'link',
 		module: 'checkout-links',
@@ -98,6 +98,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'donations',
 		pro: true,
 	},
+	auctions: {
+		title: __( 'Auctions', 'vulocart' ),
+		description: __( 'What is being auctioned, who bids most, and who won and still has to pay.', 'vulocart' ),
+		icon: 'price',
+		module: 'auctions',
+		pro: true,
+	},
 	rentals: {
 		title: __( 'Rentals', 'vulocart' ),
 		description: __( 'What is out, when it is due back, and what is late.', 'vulocart' ),
@@ -133,6 +140,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		module: 'licensing',
 		pro: true,
 	},
+	'download-log': {
+		title: __( 'Download log', 'vulocart' ),
+		description: __( 'Which files were downloaded or played, when, and by which customer.', 'vulocart' ),
+		icon: 'export',
+		module: 'digital-files',
+		pro: true,
+	},
 };
 
 export const customersExtraViews: Record< string, EngineView > = {
@@ -140,6 +154,13 @@ export const customersExtraViews: Record< string, EngineView > = {
 		title: __( 'Memberships', 'vulocart' ),
 		description: __( 'Who is a member, of which plan and until when.', 'vulocart' ),
 		icon: 'membership',
+		module: 'memberships',
+		pro: true,
+	},
+	'member-files': {
+		title: __( 'Member files', 'vulocart' ),
+		description: __( 'Files only members can open, and which plans open them.', 'vulocart' ),
+		icon: 'lock',
 		module: 'memberships',
 		pro: true,
 	},
@@ -151,7 +172,7 @@ export const customersExtraViews: Record< string, EngineView > = {
 		pro: true,
 	},
 	groups: {
-		title: __( 'Customer Groups', 'vulocart' ),
+		title: __( 'Customer groups', 'vulocart' ),
 		description: __( 'Labels you give customers, such as VIP or Wholesale.', 'vulocart' ),
 		icon: 'membership',
 		module: 'customer-growth',
@@ -173,6 +194,13 @@ export const inventoryExtraViews: Record< string, EngineView > = {
 		description: __( 'The vendors you source products from, and what each one supplies.', 'vulocart' ),
 		icon: 'store-inventory',
 		module: 'suppliers',
+		pro: true,
+	},
+	waitlists: {
+		title: __( 'Waitlists', 'vulocart' ),
+		description: __( 'Who wants to know when something is back in stock or released, and what is pre-ordered.', 'vulocart' ),
+		icon: 'mail',
+		module: 'stock-alerts',
 		pro: true,
 	},
 };

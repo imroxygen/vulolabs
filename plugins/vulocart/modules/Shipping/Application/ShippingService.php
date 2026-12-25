@@ -54,15 +54,6 @@ class ShippingService {
     }
 
     /**
-     * Reads the stored settings option, defaults filled in.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_settings(): array {
-        return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
      * Every shipping method currently offered, with its cost.
      *
      * @param array{shipping_address?: array<string, mixed>|null, cart_weight?: float, cart_subtotal?: float, currency?: string} $context Where it goes, its weight and subtotal, and the currency the subtotal is in and the costs are wanted in; each optional.
@@ -79,7 +70,7 @@ class ShippingService {
         $methods = $this->zone_methods( $context );
 
         if ( ! $methods ) {
-            $settings = $this->get_settings();
+            $settings = Utill::settings();
             $flat     = (float) $settings['flat_rate_shipping_cost'];
             $methods  = array(
                 $flat <= 0
@@ -218,6 +209,17 @@ class ShippingService {
         return $method_id
             ? __( 'That shipping method is not available for this address. Choose another one.', 'vulocart' )
             : __( 'Choose a shipping method.', 'vulocart' );
+    }
+
+    /**
+     * What a shopper read when they chose a method, to keep with their order: its id says nothing to people.
+     *
+     * @param string               $method_id A `get_available_methods()` id.
+     * @param array<string, mixed> $context   See context_for_cart().
+     * @return string Empty when it is not offered.
+     */
+    public function method_label( string $method_id, array $context = array() ): string {
+        return (string) ( array_column( $this->get_available_methods( $context ), 'label', 'id' )[ $method_id ] ?? '' );
     }
 
     /**

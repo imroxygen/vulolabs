@@ -10,6 +10,7 @@ namespace VuloCart\Infrastructure\Database;
 use VuloCart\Domain\Attribute\ProductAttribute;
 use VuloCart\Domain\Attribute\AttributeRepositoryInterface;
 use VuloCart\Domain\Attribute\AttributeValue;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -34,7 +35,7 @@ class WPDBAttributeRepository implements AttributeRepositoryInterface {
      */
     private function get_attributes_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_attributes';
+        return $wpdb->prefix . Utill::TABLES['attributes'];
     }
 
     /**
@@ -44,7 +45,7 @@ class WPDBAttributeRepository implements AttributeRepositoryInterface {
      */
     private function get_values_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_attribute_values';
+        return $wpdb->prefix . Utill::TABLES['attribute_values'];
     }
 
     /**

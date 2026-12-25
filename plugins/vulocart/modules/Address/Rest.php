@@ -7,6 +7,8 @@
 
 namespace VuloCart\Address;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -21,6 +23,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * @var string
@@ -40,13 +44,9 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/address/validate',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'validate_address' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::CREATABLE, '/address/validate', 'validate_address', '__return_true' ),
             )
         );
     }

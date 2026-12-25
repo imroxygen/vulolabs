@@ -3,6 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
+import { ButtonInput } from '@zyra/inputs';
 import './migration.scss';
 
 interface Step {
@@ -233,14 +234,10 @@ export function MigrationCard() {
 				<div className="vcm-actions">
 					{ isComplete ? (
 						source.plugin_file && (
-							<button type="button" className="vcd-btn is-quiet" disabled={ isDeactivating } onClick={ () => deactivate( source ) }>
-								{ isDeactivating ? __( 'Deactivating…', 'vulocart' ) : sprintf( /* translators: %s: plugin name. */ __( 'Deactivate %s', 'vulocart' ), source.label ) }
-							</button>
+							<ButtonInput wrapperClass="is-inline" buttons={ { text: isDeactivating ? __( 'Deactivating…', 'vulocart' ) : sprintf( /* translators: %s: plugin name. */ __( 'Deactivate %s', 'vulocart' ), source.label ), color: 'purple', onClick: () => deactivate( source ), disabled: isDeactivating } } />
 						)
 					) : (
-						<button type="button" className="vcd-btn is-primary" disabled={ !! running } onClick={ () => migrate( source ) }>
-							{ running ? __( 'Migrating…', 'vulocart' ) : report?.failed ? __( 'Continue', 'vulocart' ) : __( 'Migrate now', 'vulocart' ) }
-						</button>
+						<ButtonInput wrapperClass="is-inline" buttons={ { text: running ? __( 'Migrating…', 'vulocart' ) : report?.failed ? __( 'Continue', 'vulocart' ) : __( 'Migrate now', 'vulocart' ), onClick: () => migrate( source ), disabled: !! running } } />
 					) }
 				</div>
 			</div>

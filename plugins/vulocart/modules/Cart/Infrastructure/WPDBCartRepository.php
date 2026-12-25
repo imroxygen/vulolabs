@@ -10,6 +10,8 @@ namespace VuloCart\Cart\Infrastructure;
 use VuloCart\Cart\Domain\Cart;
 use VuloCart\Cart\Domain\CartItem;
 use VuloCart\Cart\Domain\CartRepositoryInterface;
+use VuloCart\Infrastructure\Database\Rows;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,7 +39,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      */
     private function get_carts_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_carts';
+        return $wpdb->prefix . Utill::TABLES['carts'];
     }
 
     /**
@@ -47,7 +49,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      */
     private function get_cart_items_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_cart_items';
+        return $wpdb->prefix . Utill::TABLES['cart_items'];
     }
 
     /**
@@ -96,17 +98,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      * @return CartItem[]
      */
     private function load_items( $cart_id ) {
-        global $wpdb;
-
-        $rows = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT * FROM {$this->get_cart_items_table()} WHERE cart_id = %d ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $cart_id
-            ),
-            ARRAY_A
-        );
-
-        return array_map( array( $this, 'hydrate_item' ), $rows ? $rows : array() );
+        return array_map( array( $this, 'hydrate_item' ), Rows::of( $this->get_cart_items_table(), 'cart_id', (int) $cart_id ) );
     }
 
     /**

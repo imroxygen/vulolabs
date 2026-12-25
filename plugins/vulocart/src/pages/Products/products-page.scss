@@ -39,12 +39,6 @@
 	margin-bottom: 16px;
 }
 
-.vulocart-product-edit-subtitle {
-	margin: 0;
-	font-size: 13px;
-	color: #6b7280;
-}
-
 .vulocart-product-edit-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
@@ -129,22 +123,12 @@
 
 // Center column
 
-.vulocart-variants-notice {
-	margin-top: 10px;
-}
-
 .vulocart-stock-toggle {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	font-size: 12px;
 	color: #4b5563;
-}
-
-.vulocart-category-checklist {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
 }
 
 // Quick edit popup on the Products list.
@@ -539,33 +523,6 @@
 	}
 }
 
-.vulocart-segmented {
-	display: inline-flex;
-	width: 100%;
-	padding: 0.1875rem;
-	border-radius: 0.5rem;
-	background: #eef0f6;
-
-	button {
-		flex: 1;
-		padding: 0.375rem 0.5rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: transparent;
-		color: #4b5563;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		cursor: pointer;
-
-		&.is-active {
-			background: #fff;
-			color: var(--color-primary, #5007aa);
-			font-weight: 600;
-			box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
-		}
-	}
-}
-
 .vulocart-switch-row {
 	display: inline-flex;
 	align-items: center;
@@ -610,22 +567,6 @@
 	&:focus-visible {
 		outline: 0.125rem solid var(--color-primary, #5007aa);
 		outline-offset: 0.125rem;
-	}
-}
-
-.vulocart-progress {
-	height: 0.375rem;
-	margin-bottom: 1rem;
-	border-radius: 999px;
-	background: #eef0f6;
-	overflow: hidden;
-
-	span {
-		display: block;
-		height: 100%;
-		border-radius: inherit;
-		background: var(--color-primary, #5007aa);
-		transition: width 0.25s;
 	}
 }
 
@@ -998,12 +939,6 @@
 		color: var(--vc-ink);
 	}
 
-	.vulocart-product-edit-subtitle {
-		margin-top: 0.125rem;
-		font-size: 0.8125rem;
-		color: var(--vc-muted);
-	}
-
 	// ---- Layout ----
 	.vulocart-product-edit-grid {
 		grid-template-columns: minmax(0, 1fr) 21rem;
@@ -1143,73 +1078,6 @@
 		color: #8b91a3;
 	}
 
-	.vulocart-segmented {
-		padding: 0.25rem;
-		border-radius: 0.75rem;
-		background: #eef0f7;
-
-		button {
-			padding: 0.4375rem 0.5rem;
-			border-radius: 0.5rem;
-			transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-
-			&:hover:not(.is-active) {
-				color: var(--vc-ink);
-			}
-
-			&.is-active {
-				box-shadow: 0 1px 3px rgba(31, 27, 62, 0.14);
-			}
-		}
-	}
-
-	// ---- Category / tag / collection pickers as chips ----
-	.vulocart-category-checklist {
-		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-
-		> * {
-			margin: 0;
-		}
-
-		label {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.375rem;
-			padding: 0.3125rem 0.75rem;
-			border: 1px solid var(--vc-border);
-			border-radius: 999px;
-			background: #fff;
-			font-size: 0.8125rem;
-			font-weight: 500;
-			color: #4b5563;
-			cursor: pointer;
-			transition: border-color 0.15s, background 0.15s, color 0.15s;
-
-			&:hover {
-				border-color: var(--vc-primary);
-				color: var(--vc-primary);
-			}
-
-			&:has(input:checked) {
-				border-color: var(--vc-primary);
-				background: var(--vc-primary-soft);
-				color: var(--vc-primary);
-			}
-		}
-	}
-
-	.vulocart-empty-categories-notice {
-		margin: 0;
-		padding: 0.75rem 1rem;
-		border: 1px dashed var(--vc-border);
-		border-radius: 0.75rem;
-		background: #fbfbfe;
-		font-size: 0.8125rem;
-		color: var(--vc-muted);
-	}
-
 	// ---- Stock toggle in the card header ----
 	.vulocart-stock-toggle {
 		padding: 0.25rem 0.5rem 0.25rem 0.75rem;
@@ -1272,77 +1140,34 @@
 	gap: 0.25rem;
 }
 
-.vulocart-status-row {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-}
-
 .vulocart-status-tag {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.4375rem;
-	padding: 0.3125rem 0.75rem;
-	border-radius: 999px;
-	background: #eef0f7;
-	color: #4b5563;
+	gap: 0.375rem;
 	font-size: 0.8125rem;
 	font-weight: 600;
+	color: #75747f;
 
 	> i {
-		width: 0.5rem;
-		height: 0.5rem;
+		flex: none;
+		box-sizing: border-box;
+		width: 0.375rem;
+		height: 0.375rem;
 		border-radius: 50%;
-		background: #9ca3af;
+		background: currentColor;
 	}
 
 	&.is-published {
-		background: #dcfce7;
-		color: #15803d;
-
-		> i {
-			background: #16a34a;
-			box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
-		}
+		color: #12804a;
 	}
 
 	&.is-draft {
-		background: #fef3c7;
 		color: #b45309;
 
 		> i {
-			background: #f59e0b;
+			border: 1.5px solid currentColor;
+			background: transparent;
 		}
-	}
-
-	&.is-archived {
-		background: #f1f2f6;
-		color: #6b7280;
-	}
-}
-
-.vulocart-status-edit {
-	display: grid;
-	place-items: center;
-	width: 1.875rem;
-	height: 1.875rem;
-	padding: 0;
-	border: 1px solid #e6e8f0;
-	border-radius: 50%;
-	background: #fff;
-	color: #6b7280;
-	cursor: pointer;
-	transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
-
-	i {
-		font-size: 0.875rem;
-	}
-
-	&:hover,
-	&[aria-expanded='true'] {
-		border-color: var(--color-primary, #5007aa);
-		color: var(--color-primary, #5007aa);
-		box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.08);
 	}
 }
 
@@ -1381,22 +1206,6 @@
 		> i {
 			color: var(--color-primary, #5007aa);
 		}
-	}
-}
-
-.vulocart-topbar-published {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	padding-left: 0.25rem;
-	font-size: 0.75rem;
-	font-weight: 500;
-	color: #6b7280;
-	white-space: nowrap;
-
-	i {
-		font-size: 0.875rem;
-		color: #9ca3af;
 	}
 }
 
@@ -1575,60 +1384,6 @@
 		min-width: 0;
 	}
 
-	.vulocart-category-checklist {
-		position: relative;
-		display: flex;
-		width: auto;
-
-		input[type='checkbox'] {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			opacity: 0;
-			pointer-events: none;
-		}
-
-		label.checkbox-label {
-			display: inline-flex;
-			align-items: center;
-			margin: 0;
-			padding: 0.3125rem 0.875rem;
-			border: 1px solid #dcdfea;
-			border-radius: 999px;
-			background: #fff;
-			font-size: 0.8125rem;
-			font-weight: 500;
-			color: #4b5563;
-			cursor: pointer;
-			transition: border-color 0.15s, background 0.15s, color 0.15s;
-
-			&::before,
-			&::after {
-				display: none;
-			}
-
-			.label-des {
-				display: none;
-			}
-
-			&:hover {
-				border-color: var(--vc-primary);
-				color: var(--vc-primary);
-			}
-		}
-
-		input[type='checkbox']:checked + label.checkbox-label {
-			border-color: var(--vc-primary);
-			background: var(--vc-primary-soft);
-			color: var(--vc-primary);
-		}
-
-		input[type='checkbox']:focus-visible + label.checkbox-label {
-			outline: 2px solid var(--vc-primary);
-			outline-offset: 2px;
-		}
-	}
-
 	// ---- Two-column rows breathe the same as single fields ----
 	.vulocart-two-col-fields,
 	.vulocart-three-col-fields {
@@ -1655,43 +1410,6 @@
 		> .des {
 			font-size: 0.8125rem;
 			color: var(--vc-muted);
-		}
-	}
-
-	// ---- Inline forms inside module panels (stock adjust, serial prefix, ...) ----
-	.vulocart-pro-inventory-inline-form,
-	.vulocart-pro-shipping-inline-form,
-	.vulocart-pro-passports-generate {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
-		margin-top: 0.75rem;
-
-		input,
-		select {
-			min-height: 2.25rem;
-			padding: 0 0.75rem;
-			border: 1px solid #dcdfea;
-			border-radius: 0.375rem;
-			background: #fff;
-			font-size: 0.8125rem;
-		}
-
-		button {
-			min-height: 2.25rem;
-			padding: 0 1rem;
-			border: 0;
-			border-radius: 0.375rem;
-			background: var(--vc-primary);
-			color: #fff;
-			font-size: 0.8125rem;
-			font-weight: 600;
-			cursor: pointer;
-
-			&:hover {
-				background: color-mix(in srgb, var(--vc-primary) 88%, #000);
-			}
 		}
 	}
 
@@ -1906,109 +1624,6 @@
 	color: #8b91a3;
 }
 
-// Product Details header, right corner: the featured switch beside the type picker.
-.vulocart-details-actions {
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	flex-wrap: wrap;
-	gap: 0.75rem 1.25rem;
-}
-
-// Product Details header controls: two matching tiles (Featured switch, Type picker), same height and border.
-.vulocart-product-edit-page.vulocart-product-edit-page .vulocart-details-actions {
-	flex-wrap: nowrap;
-	gap: 0.625rem;
-
-	.vulocart-featured-tile {
-		display: flex;
-		align-items: center;
-		box-sizing: border-box;
-		height: 3.25rem;
-		border: 1px solid #e3e6ef;
-		border-radius: 0.5rem;
-		background: #fff;
-		transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-	}
-
-	// Featured: star badge, two-line label, switch. Turns amber when on.
-	.vulocart-featured-tile {
-		gap: 0.75rem;
-		min-width: 0;
-		padding: 0 0.875rem 0 0.625rem;
-		cursor: pointer;
-
-		&:hover {
-			border-color: #d3d7e6;
-		}
-
-		&.is-on {
-			border-color: #fcd34d;
-			background: linear-gradient(135deg, #fffbeb, #fff 70%);
-			box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14);
-		}
-	}
-
-	.vulocart-featured-icon {
-		display: grid;
-		flex: none;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: 50%;
-		background: #f1f2f7;
-		color: #a3a9bd;
-		font-size: 1rem;
-		transition: background 0.2s, color 0.2s, transform 0.2s;
-	}
-
-	.vulocart-featured-tile.is-on .vulocart-featured-icon {
-		background: #fef3c7;
-		color: #f59e0b;
-		transform: rotate(-12deg) scale(1.08);
-	}
-
-	.vulocart-featured-text {
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		line-height: 1.25;
-
-		strong {
-			font-size: 0.8125rem;
-			font-weight: 600;
-			color: #1f1b3e;
-		}
-
-		small {
-			overflow: hidden;
-			font-size: 0.6875rem;
-			color: #8b91a3;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-	}
-}
-
-// The same two tiles, living in the top bar beside the status: shorter, with the type caption inline.
-.vulocart-product-edit-page.vulocart-product-edit-page .vulocart-topbar-controls {
-	.vulocart-featured-tile {
-		height: 2.5rem;
-	}
-
-	.vulocart-featured-tile {
-		gap: 0.625rem;
-		padding: 0 0.75rem 0 0.375rem;
-		white-space: nowrap;
-	}
-
-	.vulocart-featured-icon {
-		width: 1.75rem;
-		height: 1.75rem;
-		font-size: 0.875rem;
-	}
-}
-
 // One line of controls in the top bar: the title column gives way (and truncates) before anything wraps.
 .vulocart-product-edit-page.vulocart-product-edit-page {
 	.vulocart-product-edit-topbar {
@@ -2032,139 +1647,9 @@
 		gap: 0.5rem;
 	}
 
-	.vulocart-topbar-controls {
-		gap: 0.5rem;
-	}
-
 	.vulocart-progress-pill {
 		padding-right: 0.625rem;
 		white-space: nowrap;
-	}
-}
-
-// Product Details header, right side: two soft pills in a row - Feature switch, then Type.
-.vulocart-product-edit-page.vulocart-product-edit-page .vulocart-topbar-controls {
-	gap: 0.625rem;
-
-	.vulocart-featured-tile {
-		height: 2.5rem;
-		border: 1px solid transparent;
-		border-radius: 999px;
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(31, 27, 62, 0.06);
-		transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
-
-		&:hover {
-			transform: translateY(-1px);
-			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 14px -6px rgba(31, 27, 62, 0.25);
-		}
-	}
-
-	// Feature: neutral pill with a star chip; fills with warm gold when on.
-	.vulocart-featured-tile {
-		gap: 0.625rem;
-		padding: 0 0.625rem 0 0.375rem;
-		background: linear-gradient(180deg, #fff, #f6f6fb);
-		border-color: #e6e8f0;
-
-		&.is-on {
-			border-color: #f6c453;
-			background: linear-gradient(135deg, #fff4cc 0%, #ffe49a 100%);
-			box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2), 0 8px 18px -8px rgba(217, 119, 6, 0.55);
-
-			.vulocart-featured-text strong {
-				color: #92400e;
-			}
-		}
-	}
-
-	.vulocart-featured-icon {
-		width: 1.75rem;
-		height: 1.75rem;
-		background: #eceef6;
-		font-size: 0.9375rem;
-	}
-
-	.vulocart-featured-tile.is-on .vulocart-featured-icon {
-		background: linear-gradient(135deg, #fbbf24, #f59e0b);
-		color: #fff;
-		box-shadow: 0 4px 10px rgba(245, 158, 11, 0.5);
-	}
-
-	.vulocart-featured-text strong {
-		font-size: 0.8125rem;
-		font-weight: 700;
-		color: #1f1b3e;
-	}
-}
-
-.vulocart-product-edit-page.vulocart-product-edit-page .vulocart-topbar-controls {
-
-	// A gold switch inside the gold pill.
-	.vulocart-featured-tile.is-on .vulocart-switch.is-on {
-		background: #d97706;
-	}
-}
-
-// Type picker: the word "Type" outside, a pill button showing the value, a status-style menu underneath.
-.vulocart-product-edit-page.vulocart-product-edit-page .vulocart-topbar-controls {
-	.vulocart-type-picker {
-		position: relative;
-		display: flex;
-		align-items: center;
-		gap: 0.625rem;
-	}
-
-	.vulocart-type-picker .vulocart-type-caption {
-		top: 0;
-		font-size: 0.6875rem;
-		font-weight: 800;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: #8b91a3;
-	}
-
-	.vulocart-type-button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		min-width: 9.5rem;
-		height: 2.5rem;
-		padding: 0 0.875rem 0 1.125rem;
-		border: 1px solid color-mix(in srgb, var(--color-primary, #5007aa) 22%, #fff);
-		border-radius: 999px;
-		background: linear-gradient(180deg, #faf7ff, #f1eaff);
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(31, 27, 62, 0.06);
-		color: var(--color-primary, #5007aa);
-		font-size: 0.875rem;
-		font-weight: 700;
-		text-transform: capitalize;
-		cursor: pointer;
-		transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
-
-		&:hover,
-		&.is-open {
-			border-color: var(--color-primary, #5007aa);
-			box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.1);
-		}
-
-		&:hover {
-			transform: translateY(-1px);
-		}
-
-		i {
-			font-size: 0.75rem;
-			transition: transform 0.2s;
-		}
-
-		&.is-open i {
-			transform: rotate(180deg);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--color-primary, #5007aa);
-			outline-offset: 2px;
-		}
 	}
 }
 
@@ -2203,7 +1688,6 @@
 // --- Pricing card: currency-prefixed inputs, live summary ---
 
 .vulocart-product-edit-page.vulocart-product-edit-page {
-
 	.vulocart-price-field {
 		min-width: 0;
 
@@ -2288,9 +1772,6 @@
 		font-weight: 700;
 		color: #15803d;
 	}
-}
-
-@media (max-width: 782px) {
 }
 
 .vulocart-product-edit-page.vulocart-product-edit-page .vulocart-price-field > label {
@@ -2574,37 +2055,9 @@
 		color: #b45309;
 	}
 
-	.vulocart-price-type-note {
-		margin: 0.75rem 0 0;
-		font-size: 0.75rem;
-		color: #8b91a3;
-	}
-
 	.vulocart-price-add {
 		position: relative;
 		margin-top: 1rem;
-	}
-
-	.vulocart-price-add-button {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.5rem 1rem;
-		border: 1px solid var(--vc-border);
-		border-radius: 0.375rem;
-		background: #fff;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: #374151;
-		cursor: pointer;
-		transition: border-color 0.15s, color 0.15s, background 0.15s;
-
-		&:hover,
-		&[aria-expanded='true'] {
-			border-color: var(--vc-primary);
-			background: var(--vc-primary-soft);
-			color: var(--vc-primary);
-		}
 	}
 }
 
@@ -2732,42 +2185,6 @@
 		}
 	}
 
-	// A quiet text button at the right of the label, not a box in the flow of the chips.
-	.vulocart-term-add,
-	.vulocart-add-link {
-		display: inline-flex !important;
-		flex-direction: row !important;
-		width: auto !important;
-		height: auto !important;
-		min-height: 0;
-		align-items: center;
-		gap: 0.25rem;
-		padding: 0.1875rem 0.625rem;
-		border: 0;
-		border-radius: 0.25rem;
-		background: transparent;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		white-space: nowrap;
-		color: var(--vc-primary);
-		cursor: pointer;
-		transition: background 0.15s;
-
-		i {
-			font-size: 0.5625rem;
-		}
-
-		&:hover {
-			background: var(--vc-primary-soft);
-		}
-	}
-
-	.vulocart-term-hint {
-		margin: 0;
-		font-size: 0.8125rem;
-		color: #9ca3af;
-	}
-
 	// The input and its list, opened under the line.
 	.vulocart-term-pop {
 		margin-top: 0.5rem;
@@ -2805,21 +2222,6 @@
 				box-shadow: none;
 				outline: 0;
 			}
-		}
-	}
-
-	.vulocart-term-done {
-		padding: 0.1875rem 0.5rem;
-		border: 0;
-		border-radius: 0.25rem;
-		background: transparent;
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--vc-primary);
-		cursor: pointer;
-
-		&:hover {
-			background: var(--vc-primary-soft);
 		}
 	}
 
@@ -2891,7 +2293,7 @@
 
 		> .vulocart-ai-slot {
 			position: absolute;
-			top: -0.125rem;
+			top: -0.5rem;
 			right: 0;
 			z-index: 2;
 		}
@@ -3044,27 +2446,6 @@
 		&:hover {
 			background: #fee2e2;
 			color: #dc2626;
-		}
-	}
-
-	.vulocart-row-add {
-		display: inline-flex;
-		align-items: center;
-		align-self: flex-start;
-		gap: 0.375rem;
-		min-height: 2rem;
-		padding: 0 0.75rem;
-		border: 1px dashed #c4c8d8;
-		border-radius: 0.375rem;
-		background: transparent;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--vc-primary);
-		cursor: pointer;
-
-		&:hover {
-			border-color: var(--vc-primary);
-			background: var(--vc-primary-soft);
 		}
 	}
 
@@ -3252,69 +2633,6 @@
 	box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.12);
 }
 
-// Hierarchical term picker (categories): WordPress-style checkbox tree, never taller than half the screen.
-.vulocart-product-edit-page.vulocart-product-edit-page {
-	.vulocart-term-tree {
-		max-height: 50vh;
-		margin: 0.625rem 0 0;
-		padding: 0.5rem 0.75rem;
-		overflow-y: auto;
-		border: 1px solid var(--vc-border);
-		border-radius: 0.375rem;
-		background: #fff;
-		list-style: none;
-
-		li {
-			margin: 0;
-			padding-top: 0.125rem;
-			padding-bottom: 0.125rem;
-		}
-
-		label {
-			display: flex;
-			align-items: center;
-			gap: 0.5rem;
-			margin: 0;
-			padding: 0.25rem 0;
-			font-size: 0.875rem;
-			font-weight: 400;
-			color: #374151;
-			cursor: pointer;
-		}
-
-		input[type='checkbox'] {
-			flex: none;
-			min-height: 0;
-			margin: 0;
-		}
-	}
-
-	.vulocart-term-tree-empty {
-		font-size: 0.8125rem;
-		color: var(--vc-muted);
-	}
-
-	.vulocart-term-add {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		margin-top: 0.625rem;
-
-		input[type='text'],
-		select {
-			width: 100%;
-			max-width: 100%;
-			margin: 0;
-		}
-	}
-
-	.vulocart-term-add-actions {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-	}
-}
-
 // Quick-start bar above a new product: one slim row (AI draft, saved preset).
 .vulocart-product-edit-page .vulocart-start-bar {
 	display: flex;
@@ -3381,24 +2699,6 @@
 		}
 	}
 
-	.vulocart-start-button {
-		flex: none;
-		min-height: 2.5rem;
-		padding: 0 1.125rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: var(--vc-primary, #5007aa);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: #fff;
-		cursor: pointer;
-
-		&:disabled {
-			opacity: 0.5;
-			cursor: default;
-		}
-	}
-
 	.vulocart-start-error {
 		flex-basis: 100%;
 		font-size: 0.75rem;
@@ -3409,60 +2709,6 @@
 // --- Inventory and Shipping cards ---
 
 .vulocart-product-edit-page.vulocart-product-edit-page {
-	// Two tiles that say, before any field, where this product stands.
-	.vulocart-stat-strip {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.75rem;
-		margin-bottom: 1.25rem;
-	}
-
-	.vulocart-stat {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-		padding: 0.75rem 1rem;
-		border: 1px solid var(--vc-border);
-		border-radius: 0.375rem;
-		background: #fbfbfe;
-	}
-
-	.vulocart-stat-label {
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--vc-muted);
-	}
-
-	.vulocart-stat-value {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-size: 1.125rem;
-		font-weight: 700;
-		color: #1f2937;
-	}
-
-	.vulocart-stat-dot {
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: 50%;
-		background: #16a34a;
-	}
-
-	.vulocart-stat-strip.is-low .vulocart-stat-dot {
-		background: #f59e0b;
-	}
-
-	.vulocart-stat-strip.is-out .vulocart-stat-dot {
-		background: #dc2626;
-	}
-
-	.vulocart-stat-strip.is-backorder .vulocart-stat-dot {
-		background: #3b82f6;
-	}
-
 	// The package's weight and size, summed up in the Shipping card header.
 	.vulocart-package-chip {
 		display: inline-flex;
@@ -3578,7 +2824,6 @@
 	.vulocart-subsection-title,
 	.vulocart-term-head h4,
 	.vulocart-content-block > header h4,
-	.vulocart-section-head h4,
 	.vulocart-price-head h4,
 	.vulocart-pro-pr > header h4,
 	.vulocart-warehouse-head h4 {
@@ -3591,7 +2836,6 @@
 	}
 
 	// A heading with its Add link at the right edge.
-	.vulocart-section-head,
 	.vulocart-price-head {
 		display: flex;
 		align-items: center;
@@ -3667,7 +2911,6 @@
 			}
 		}
 
-		.vulocart-details-actions,
 		.vulocart-card-actions {
 			flex-wrap: wrap;
 			justify-content: flex-start;
@@ -3675,14 +2918,11 @@
 
 		.vulocart-two-col-fields,
 		.vulocart-three-col-fields,
-		.vulocart-stat-strip,
-		.vulocart-pro-dpp-grid,
 		.vulocart-pro-pr-form-row {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.vulocart-warehouse-head,
-		.vulocart-section-head,
 		.vulocart-price-head,
 		.vulocart-content-block > header {
 			flex-wrap: wrap;
@@ -3711,299 +2951,6 @@
 	.vcp-pd .vcp-pd-event-form input.is-link,
 	.vcp-pd .vcp-pd-event-form button {
 		grid-column: auto;
-	}
-}
-
-// --- "What are you selling?" chooser ---
-// Cards for the types that can be started now; small quiet tiles, grouped by what unlocks them, for the rest.
-
-.vulocart-type-chooser.vulocart-type-chooser {
-	--tc-border: #e3e6ef;
-	--tc-muted: #6b7280;
-	--tc-ink: #1f1b3e;
-
-	.vulocart-breadcrumbs {
-		margin-top: 1rem;
-	}
-
-	.vulocart-type-head {
-		margin: 0.5rem 0 1.5rem;
-
-		.vulocart-product-edit-subtitle {
-			margin: 0.25rem 0 0;
-		}
-	}
-
-	// ---- Available types ----
-	.vulocart-type-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-		gap: 1rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.vulocart-type-card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		box-sizing: border-box;
-		margin: 0;
-		padding: 0;
-		border: 1px solid var(--tc-border);
-		border-radius: 0.625rem;
-		background: #fff;
-		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-		transition: border-color 0.15s, box-shadow 0.15s;
-
-		&:hover,
-		&:focus-within {
-			border-color: var(--vc-primary, #5007aa);
-			box-shadow: 0 6px 18px rgba(80, 7, 170, 0.08);
-
-			.vulocart-type-go {
-				opacity: 1;
-				transform: translateX(0);
-			}
-		}
-	}
-
-	.vulocart-type-card-main {
-		display: grid;
-		grid-template-columns: auto 1fr auto;
-		align-items: start;
-		gap: 0.875rem;
-		width: 100%;
-		padding: 1.125rem 1.25rem;
-		border: 0;
-		border-radius: 0.625rem;
-		background: none;
-		color: inherit;
-		font: inherit;
-		text-align: left;
-		cursor: pointer;
-
-		&:focus-visible {
-			outline: 2px solid var(--vc-primary, #5007aa);
-			outline-offset: -2px;
-		}
-	}
-
-	.vulocart-type-icon {
-		display: grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: 0.5rem;
-		background: color-mix(in srgb, var(--vc-primary, #5007aa) 8%, #fff);
-		color: var(--vc-primary, #5007aa);
-		font-size: 1.25rem;
-	}
-
-	.vulocart-type-card-text {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-		min-width: 0;
-
-		strong {
-			color: var(--tc-ink);
-			font-size: 0.9375rem;
-			font-weight: 600;
-		}
-
-		small {
-			color: var(--tc-muted);
-			font-size: 0.8125rem;
-			line-height: 1.45;
-		}
-	}
-
-	.vulocart-type-go {
-		align-self: center;
-		color: var(--vc-primary, #5007aa);
-		font-size: 0.625rem;
-		opacity: 0;
-		transform: translateX(-4px);
-		transition: opacity 0.15s, transform 0.15s;
-	}
-
-	// "Start as" kinds: quiet chips along the bottom of the card, above a hairline.
-	.vulocart-type-kinds {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem;
-		margin-top: auto;
-		padding: 0.75rem 1.25rem 1rem;
-		border-top: 1px solid #f0f1f6;
-	}
-
-	.vulocart-type-kind {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		height: 1.75rem;
-		padding: 0 0.75rem;
-		border: 1px solid var(--tc-border);
-		border-radius: 999px;
-		background: #fff;
-		color: #374151;
-		font: inherit;
-		font-size: 0.75rem;
-		font-weight: 500;
-		cursor: pointer;
-		transition: border-color 0.15s, background 0.15s, color 0.15s;
-
-		&:hover:not(:disabled),
-		&:focus-visible {
-			border-color: var(--vc-primary, #5007aa);
-			background: color-mix(in srgb, var(--vc-primary, #5007aa) 6%, #fff);
-			color: var(--vc-primary, #5007aa);
-			outline: 0;
-		}
-
-		&.is-locked {
-			background: #f6f7fb;
-			color: #9ca3af;
-			cursor: not-allowed;
-
-			i {
-				font-size: 0.6875rem;
-			}
-		}
-	}
-
-	// ---- Types that need something first: one heading (with its one way forward), then small tiles ----
-	.vulocart-type-more {
-		margin-top: 2rem;
-
-		h2 {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: space-between;
-			gap: 0.5rem 1rem;
-			margin: 0 0 0.75rem;
-			color: var(--tc-ink);
-			font-size: 0.875rem;
-			font-weight: 600;
-
-			span {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.375rem;
-			}
-
-			i {
-				color: var(--vc-primary, #5007aa);
-				font-size: 0.9375rem;
-			}
-
-			a,
-			button {
-				padding: 0;
-				border: 0;
-				background: none;
-				color: var(--vc-primary, #5007aa);
-				font-size: 0.8125rem;
-				font-weight: 600;
-				text-decoration: none;
-				cursor: pointer;
-
-				&:hover {
-					text-decoration: underline;
-				}
-			}
-		}
-	}
-
-	.vulocart-type-tiles {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.vulocart-type-tile {
-		display: flex;
-		align-items: center;
-		gap: 0.625rem;
-		box-sizing: border-box;
-		min-height: 3rem;
-		margin: 0;
-		padding: 0.5rem 0.75rem;
-		border: 1px solid var(--tc-border);
-		border-radius: 0.5rem;
-		background: #fafbfd;
-	}
-
-	.vulocart-type-tile-icon {
-		display: grid;
-		flex: none;
-		place-items: center;
-		width: 1.875rem;
-		height: 1.875rem;
-		border-radius: 0.375rem;
-		background: #eef0f5;
-		color: var(--tc-muted);
-		font-size: 0.9375rem;
-	}
-
-	.vulocart-type-tile-text {
-		display: flex;
-		flex-direction: column;
-		gap: 0.125rem;
-		min-width: 0;
-
-		strong {
-			color: #4b5563;
-			font-size: 0.8125rem;
-			font-weight: 500;
-		}
-
-		small {
-			color: var(--tc-muted);
-			font-size: 0.75rem;
-		}
-	}
-
-	.vulocart-type-enable {
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--vc-primary, #5007aa);
-		font: inherit;
-		font-size: 0.75rem;
-		font-weight: 600;
-		text-align: left;
-		cursor: pointer;
-
-		&:hover {
-			text-decoration: underline;
-		}
-
-		&:disabled {
-			cursor: wait;
-			opacity: 0.6;
-		}
-	}
-
-	// ---- Skip next time ----
-	.vulocart-type-remember {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-top: 2rem;
-		color: var(--tc-muted);
-		font-size: 0.8125rem;
-		cursor: pointer;
-
-		input {
-			margin: 0;
-		}
 	}
 }
 
@@ -4107,10 +3054,6 @@
 	.vulocart-title-meta {
 		margin-top: 0;
 	}
-
-	.vulocart-product-edit-subtitle {
-		margin: 0.5rem 0 0;
-	}
 }
 
 // A Pro block that isn't available yet, inside a product card (ProModuleHint.tsx).
@@ -4146,46 +3089,7 @@
 	}
 }
 
-.vulocart-pro-hint-button {
-	flex: none;
-	padding: 0.4375rem 0.875rem;
-	border: 0;
-	border-radius: 0.375rem;
-	background: #5007aa;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: #fff;
-	text-decoration: none;
-	cursor: pointer;
-
-	&:hover {
-		background: #3f0687;
-		color: #fff;
-	}
-
-	&:disabled {
-		opacity: 0.6;
-		cursor: wait;
-	}
-}
-
 // --- Edit page: calmer, easier to scan ---
-
-// View product link beside the pills.
-.vulocart-product-edit-page .vulocart-view-link {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.25rem;
-	margin-left: 0.25rem;
-	color: var(--vc-primary, #5007aa);
-	font-size: 0.8125rem;
-	font-weight: 600;
-	text-decoration: none;
-
-	&:hover {
-		text-decoration: underline;
-	}
-}
 
 // One quiet card style for the whole form: hairline border, soft corners, no heavy shadow, roomy header.
 .vulocart-product-edit-page .vulocart-product-edit-col {
@@ -4299,7 +3203,8 @@
 	opacity: 1;
 }
 
-// Booking Details: a short guided flow (BookingDetails.tsx).
+// Booking Details: a short guided flow. Used by the sample here (BookingDetails.tsx) and by the working card in
+// VuloCart Pro's Bookings module.
 .vulocart-booking-details {
 	display: grid;
 	gap: 1.25rem;
@@ -4321,6 +3226,20 @@
 		background: #fff;
 		font: inherit;
 	}
+
+	&.is-sample {
+		padding: 1.25rem 1rem;
+
+		// Room for the "Sample data" label above the first question.
+		@media (max-width: 600px) {
+			padding-top: 2.5rem;
+		}
+	}
+}
+
+.vulocart-booking-sample-line {
+	margin: 0;
+	color: #4b5563;
 }
 
 .vulocart-booking-summary {
@@ -4548,14 +3467,6 @@
 	}
 }
 
-.vulocart-pill-dot {
-	display: inline-block;
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	background: currentColor;
-}
-
 // While the Variants card is on screen the preview is pinned below the admin bar (ProductEdit.tsx `pinPreview`).
 // The column stretches to the row's full height so sticky has room; the cards under the preview slide behind it.
 @media (min-width: 1101px) {
@@ -4750,22 +3661,14 @@
 	.vulocart-subsection-title,
 	.vulocart-term-head h4,
 	.vulocart-content-block > header h4,
-	.vulocart-section-head h4,
 	.vulocart-price-head h4,
 	.vulocart-pro-pr > header h4,
-	.vulocart-warehouse-head h4,
-	.vulocart-stat-label {
+	.vulocart-warehouse-head h4 {
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0;
 		text-transform: none;
 		color: var(--pe-ink);
-	}
-
-	.vulocart-stat-label {
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: var(--pe-muted);
 	}
 
 	// The "Currency" caption beside the Pricing header's select reads like the type pickers' captions.
@@ -4791,38 +3694,7 @@
 		margin-bottom: 0;
 		padding-bottom: 0;
 	}
-
-	// ---- Product type / delivery pickers in the Details header: a plain select, like every other select ----
-	.vulocart-topbar-controls {
-		.vulocart-type-picker .vulocart-type-caption {
-			font-size: 0.8125rem;
-			font-weight: 500;
-			letter-spacing: 0;
-			text-transform: none;
-			color: var(--pe-muted);
-		}
-
-		.vulocart-type-button {
-			min-width: 8.5rem;
-			height: 2.25rem;
-			padding: 0 0.75rem;
-			border: 1px solid var(--pe-border-strong);
-			border-radius: 0.375rem;
-			background: #fff;
-			box-shadow: none;
-			color: var(--pe-ink);
-			font-weight: 500;
-
-			&:hover,
-			&.is-open {
-				border-color: var(--pe-accent);
-				box-shadow: 0 0 0 3px color-mix(in srgb, var(--pe-accent) 12%, transparent);
-				transform: none;
-			}
-		}
-	}
 }
-
 
 // ---- Product editor, decluttered: header line, single price, collapsed extras ----
 .admin-main-wrapper .vulocart-product-edit-page.vulocart-product-edit-page {
@@ -4886,11 +3758,6 @@
 		left: auto;
 	}
 
-	.vulocart-title-meta-item {
-		font-size: 0.875rem;
-		color: var(--pe-muted);
-	}
-
 	// Scroll targets (#vulocart-pricing-card, ...) are empty markers; keep them out of the card's flex gap.
 	.card-body > div[id^="vulocart-"][id$="-card"]:empty {
 		position: absolute;
@@ -4904,14 +3771,11 @@
 
 		.vulocart-price-add {
 			margin-top: 0.75rem;
-
-			.vulocart-add-link {
-				padding-left: 0;
-			}
 		}
 	}
 
-	.card-body > .vulocart-pro-hint {
+	.card-body > .vulocart-pro-hint,
+	.card-body > .vc-sample {
 		margin-top: 0;
 	}
 
@@ -5057,26 +3921,6 @@
 			padding-right: 0;
 		}
 	}
-
-	// The Pro upsell is secondary: Update stays the one filled button on the page.
-	.vulocart-pro-hint-button {
-		display: inline-flex;
-		align-items: center;
-		box-sizing: border-box;
-		height: var(--pe-control);
-		padding: 0 0.875rem;
-		border: 1px solid #d9d9e3;
-		border-radius: 0.375rem;
-		background: #fff;
-		font-size: 0.875rem;
-		font-weight: 500;
-		color: #4b4a57;
-
-		&:hover {
-			border-color: var(--vc-primary, #5007aa);
-			color: var(--vc-primary, #5007aa);
-		}
-	}
 }
 
 // New product: the chosen type as one chip under the title - icon, "Physical · Simple", and a quiet "Change"
@@ -5102,11 +3946,6 @@
 	&:hover {
 		border-color: #d1d5e0;
 		box-shadow: 0 1px 3px rgba(28, 27, 51, 0.08);
-
-		.vulocart-type-chip-action {
-			background: #f1ebfb;
-			color: var(--vc-primary, #5007aa);
-		}
 	}
 
 	&:focus-visible {
@@ -5139,17 +3978,6 @@
 		font-weight: 400;
 		color: #9ca3af;
 	}
-}
-
-.vulocart-product-edit-page .vulocart-type-chip-action {
-	padding: 0.3125rem 0.625rem;
-	border-radius: 999px;
-	background: #f4f5f9;
-	font-weight: 500;
-	color: #4b5563;
-	transition:
-		background 0.15s ease,
-		color 0.15s ease;
 }
 
 // Digital product file (DownloadFileField.tsx): a private upload or a pasted link.

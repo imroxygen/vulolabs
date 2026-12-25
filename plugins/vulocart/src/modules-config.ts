@@ -343,6 +343,26 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
+			id: 'auctions',
+			settingsLink: '?page=orders&view=auctions',
+			icon: 'price',
+			name: __( 'Auctions', 'vulocart' ),
+			desc: __(
+				'Sells a product to whoever bids most: the product page shows the current bid and the time left, and the winner pays through your normal checkout.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Reserve price, buy now price and automatic bidding', 'vulocart' ),
+				__( 'Extra time after late bids', 'vulocart' ),
+				__( 'Guests can bid once they confirm their email address', 'vulocart' ),
+				__( 'Emails when someone is outbid, wins or has to pay', 'vulocart' ),
+				__( 'Offer the item to the next bidder when a winner does not pay', 'vulocart' ),
+			],
+		},
+		{
 			id: 'memberships',
 			settingsLink: '?page=customers&view=memberships',
 			icon: 'membership',

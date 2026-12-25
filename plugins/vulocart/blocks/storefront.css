@@ -35,11 +35,6 @@
 	margin-inline-start: 0;
 }
 
-.vulocart-shop-intro {
-	max-width: 44rem;
-	opacity: 0.7;
-}
-
 /* ---------- Filters ---------- */
 
 .vulocart-filters {
@@ -894,18 +889,6 @@ body:has(.vulocart-product-details) .wp-block-post-title {
 	color: var(--wp--preset--color--contrast, currentColor);
 }
 
-/* Description sections */
-
-.vulocart-description {
-	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-	gap: clamp(1.5rem, 4cqi, 3rem);
-	padding-block-start: clamp(1.5rem, 4cqi, 2.5rem);
-	border-top: 1px solid var(--vc-line);
-}
-
 .vulocart-section > h2 {
 	margin: 0 0 1rem;
 	font-size: 1.25rem;
@@ -1497,42 +1480,6 @@ a.vulocart-cart-item__title:hover {
 	font-weight: 500;
 }
 
-/* Below the fold: reading column on the left, facts as cards on the right. */
-.vulocart-description {
-	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-	align-items: start;
-}
-
-.vulocart-description__main,
-.vulocart-description__side {
-	display: grid;
-	gap: 1.25rem;
-	min-width: 0;
-}
-
-.vulocart-description__main {
-	gap: 2rem;
-}
-
-.vulocart-description .vulocart-section.is-side {
-	padding: 1.25rem 1.5rem;
-	border: 1px solid var(--vc-line);
-	border-radius: var(--vc-radius);
-	background: color-mix(in srgb, currentColor 3%, transparent);
-}
-
-.vulocart-description .is-side > h2 {
-	font-size: 1.0625rem;
-}
-
-.vulocart-description .is-side .vulocart-spec-table th {
-	width: 45%;
-}
-
-.vulocart-description .is-side .vulocart-spec-table tr:last-child :is(th, td) {
-	border-bottom: 0;
-}
-
 .vulocart-passport-card {
 	border-color: color-mix(in srgb, var(--wp--preset--color--vivid-green-cyan, #16a34a) 45%, transparent);
 	background: color-mix(in srgb, var(--wp--preset--color--vivid-green-cyan, #16a34a) 6%, transparent);
@@ -1546,10 +1493,6 @@ a.vulocart-cart-item__title:hover {
 }
 
 @media (max-width: 781px) {
-	.vulocart-description {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
 	/* The buy button stays within reach on a phone. */
 	.vulocart-purchase__row {
 		position: sticky;

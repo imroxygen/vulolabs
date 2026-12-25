@@ -7,6 +7,8 @@
 
 namespace VuloCart\Taxes\Application;
 
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -36,7 +38,7 @@ class RateRepository {
     private function table(): string {
         global $wpdb;
 
-        return $wpdb->prefix . 'vulocart_tax_rates';
+        return $wpdb->prefix . Utill::TABLES['tax_rates'];
     }
 
     /**

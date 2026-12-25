@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -25,19 +26,17 @@ defined( 'ABSPATH' ) || exit;
  */
 class Sdk extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
      * Registers this controller's REST routes.
      *
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/sdk/config',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_config' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/sdk/config', 'get_config', '__return_true' ),
             )
         );
     }
@@ -50,8 +49,7 @@ class Sdk extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_config() {
-        $saved    = get_option( Utill::SETTINGS_KEY, array() );
-        $settings = wp_parse_args( is_array( $saved ) ? $saved : array(), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
         $modules  = VuloCart()->modules;
 
         $pro_active = $modules->is_active( 'popup-checkout' )

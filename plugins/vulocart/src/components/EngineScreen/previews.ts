@@ -190,6 +190,18 @@ export const PREVIEWS: Record< string, PagePreview > = {
 		],
 		icons: [ [ 'eye', __( 'View order', 'vulocart' ) ], [ 'mail', __( 'Email receipt', 'vulocart' ) ] ],
 	},
+	auctions: {
+		tabs: [ [ all, 3 ], [ __( 'Running', 'vulocart' ), 1 ], [ __( 'Won, not paid yet', 'vulocart' ), 1 ] ],
+		search: __( 'Search auctions…', 'vulocart' ),
+		columns: { product: __( 'Product', 'vulocart' ), bidder: __( 'Highest bidder', 'vulocart' ), price: __( 'Bid', 'vulocart' ) },
+		numeric: [ 'price' ],
+		rows: [
+			{ product: { title: 'Signed first edition', badges: [ [ __( 'Running', 'vulocart' ), 'active' ] ] }, bidder: 'Grace Hopper', price: '$140.00' },
+			{ product: { title: 'Oak writing desk', badges: [ [ __( 'Won, not paid yet', 'vulocart' ), 'pending' ] ] }, bidder: 'Alan Turing', price: '$320.00' },
+			{ product: { title: 'Film camera', badges: [ [ __( 'Paid', 'vulocart' ), 'active' ] ] }, bidder: 'Ada Lovelace', price: '$95.00' },
+		],
+		icons: [ [ 'eye', __( 'Bids', 'vulocart' ) ] ],
+	},
 	rentals: {
 		tabs: [ [ all, 3 ], [ __( 'Out now', 'vulocart' ), 1 ], [ __( 'Late', 'vulocart' ), 1 ] ],
 		search: __( 'Search rentals…', 'vulocart' ),

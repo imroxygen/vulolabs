@@ -4,10 +4,14 @@ import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { downloadCsv } from '../../components/ResourceList/ListKit';
 import type { ReactNode } from 'react';
+import { DatesMenu, rangeText, type Range } from './DatesMenu';
+import { actionsFor, daysLeft, effectsOf, quietText, verdictOf } from './insights';
+import { SalesChart } from './SalesChart';
+import { addDays, change, daysIn, money, parse, percent, periodLabel, share, shortDate, ymd, type Interval, type Point, type ProductRow, type Report, type Totals } from './report';
 import './reports.scss';
 
 /** A report another plugin adds beside Sales, through the `vulocart_reports_views` filter. */
@@ -18,103 +22,8 @@ export interface ReportView {
 	render: () => ReactNode;
 }
 
-type Interval = 'day' | 'week' | 'month';
-
-interface Totals {
-	orders: number;
-	items: number;
-	gross: number;
-	discounts: number;
-	shipping: number;
-	tax: number;
-	total: number;
-	refunds: number;
-	net: number;
-	average_order: number;
-}
-
-type Point = Totals & { date: string };
-
-interface Report {
-	from: string;
-	to: string;
-	interval: Interval;
-	currency: string;
-	totals: Totals;
-	previous: { from: string; to: string; totals: Totals };
-	series: Point[];
-	products: { product_id: number; title: string; quantity: number; orders: number; sales: number }[];
-	payment_methods: { method: string; orders: number; total: number }[];
-	coupons: { code: string; orders: number; discount: number }[];
-}
-
-type Preset = '7' | '30' | '90' | 'month' | 'last-month' | 'year' | 'custom';
-
-const PRESETS: { value: Preset; label: string }[] = [
-	{ value: '7', label: __( 'Last 7 days', 'vulocart' ) },
-	{ value: '30', label: __( 'Last 30 days', 'vulocart' ) },
-	{ value: '90', label: __( 'Last 90 days', 'vulocart' ) },
-	{ value: 'month', label: __( 'This month', 'vulocart' ) },
-	{ value: 'last-month', label: __( 'Last month', 'vulocart' ) },
-	{ value: 'year', label: __( 'This year', 'vulocart' ) },
-	{ value: 'custom', label: __( 'Custom', 'vulocart' ) },
-];
-
-/** A `Y-m-d` day as a Date at local midnight, and back. */
-const parse = ( date: string ) => {
-	const [ year, month, day ] = date.split( '-' ).map( Number );
-	return new Date( year, month - 1, day );
-};
-const ymd = ( date: Date ) => `${ date.getFullYear() }-${ String( date.getMonth() + 1 ).padStart( 2, '0' ) }-${ String( date.getDate() ).padStart( 2, '0' ) }`;
-const addDays = ( date: Date, days: number ) => new Date( date.getFullYear(), date.getMonth(), date.getDate() + days );
-
-/** The dates a preset covers, counted back from the store's today. */
-function rangeOf( preset: Preset, today: string ): { from: string; to: string } | null {
-	const end = parse( today );
-
-	switch ( preset ) {
-		case '7':
-		case '30':
-		case '90':
-			return { from: ymd( addDays( end, 1 - Number( preset ) ) ), to: today };
-		case 'month':
-			return { from: ymd( new Date( end.getFullYear(), end.getMonth(), 1 ) ), to: today };
-		case 'last-month':
-			return { from: ymd( new Date( end.getFullYear(), end.getMonth() - 1, 1 ) ), to: ymd( new Date( end.getFullYear(), end.getMonth(), 0 ) ) };
-		case 'year':
-			return { from: ymd( new Date( end.getFullYear(), 0, 1 ) ), to: today };
-		default:
-			return null;
-	}
-}
-
-const money = ( amount: number, currency: string, compact = false ): string => {
-	try {
-		return new Intl.NumberFormat( undefined, { style: 'currency', currency: currency || 'USD', notation: compact ? 'compact' : 'standard', maximumFractionDigits: compact ? 1 : 2 } ).format( amount );
-	} catch {
-		return `${ amount.toFixed( 2 ) } ${ currency }`;
-	}
-};
-
-const shortDate = ( date: string ) => parse( date ).toLocaleDateString( undefined, { month: 'short', day: 'numeric' } );
-
-/** The label of a series point: the day, the week it starts, or the month. */
-const periodLabel = ( date: string, interval: Interval ) => {
-	if ( 'month' === interval ) {
-		return parse( date ).toLocaleDateString( undefined, { month: 'short', year: 'numeric' } );
-	}
-
-	return 'week' === interval ? sprintf( /* translators: %s: first day of the week. */ __( 'Week of %s', 'vulocart' ), shortDate( date ) ) : parse( date ).toLocaleDateString( undefined, { weekday: 'short', month: 'short', day: 'numeric' } );
-};
-
-/** Change against the period before, as a rounded percentage; null when there is nothing to compare with. */
-const delta = ( now: number, before: number ): number | null => {
-	if ( ! before ) {
-		return now ? null : 0;
-	}
-
-	return Math.round( ( ( now - before ) / before ) * 100 );
-};
+/** How many products show before "Show all". */
+const PRODUCTS_SHOWN = 6;
 
 /** A payment method id as a name; orders placed without one (manual orders) say so. */
 const methodName = ( method: string ) => {
@@ -133,58 +42,373 @@ const methodName = ( method: string ) => {
 	return names[ method ] ?? method.replace( /[_-]+/g, ' ' ).replace( /^\w/, ( letter ) => letter.toUpperCase() );
 };
 
-function Kpi( { label, value, now, before, inverse = false }: { label: string; value: string; now: number; before: number; inverse?: boolean } ) {
-	const change = delta( now, before );
-	const good = null !== change && ( inverse ? change < 0 : change > 0 );
-	const bad = null !== change && ( inverse ? change > 0 : change < 0 );
+/** Changes up to this many percent are the usual ups and downs, so they get no colour. */
+const USUAL = 5;
+
+/** A change in percent, green or red once it is more than the usual. */
+function Change( { now, before }: { now: number; before: number } ) {
+	const value = change( now, before );
+
+	if ( null === value ) {
+		return <span className="is-up">{ __( 'New', 'vulocart' ) }</span>;
+	}
+
+	return <span className={ value > USUAL ? 'is-up' : value < -USUAL ? 'is-down' : '' }>{ percent( value ) }</span>;
+}
+
+/** One key figure: what it was before, and what the change did to net sales (`whole` marks net sales itself). */
+function Figure( { label, value, before, effect, whole = false, currency }: { label: string; value: string; before: ReactNode; effect?: number; whole?: boolean; currency: string } ) {
+	const amount = money( Math.abs( effect ?? 0 ), currency, 'whole' );
+	const more = ( effect ?? 0 ) > 0;
 
 	return (
 		<div className="vcr-kpi">
 			<span className="vcr-kpi-label">{ label }</span>
 			<strong className="vcr-kpi-value vcr-num">{ value }</strong>
-			<span className="vcr-kpi-note">
-				{ null === change ? __( 'No sales before', 'vulocart' ) : (
-					<span className={ good ? 'is-up' : bad ? 'is-down' : '' }>
-						{ 0 === change ? __( 'No change', 'vulocart' ) : `${ change > 0 ? '+' : '' }${ change }%` }
-					</span>
-				) }
-			</span>
+			{ before && <span className="vcr-kpi-note">{ before }</span> }
+			{ undefined !== effect && Math.abs( effect ) >= 0.5 && (
+				<span className={ `vcr-kpi-effect ${ more ? 'is-up' : 'is-down' }` }>
+					{ whole
+						? `${ more ? '+' : '−' }${ amount }`
+						: sprintf( more ? /* translators: %s: amount. */ __( 'added %s', 'vulocart' ) : /* translators: %s: amount. */ __( 'cost you %s', 'vulocart' ), amount ) }
+				</span>
+			) }
 		</div>
 	);
 }
 
-/** Net sales per period as bars; the tooltip names the period and its figures. */
-function Bars( { series, interval, currency }: { series: Point[]; interval: Interval; currency: string } ) {
-	const [ hover, setHover ] = useState< number | null >( null );
-	const max = Math.max( ...series.map( ( point ) => point.net ), 0 ) || 1;
-	const empty = ! series.some( ( point ) => point.orders > 0 );
-	const ticks = series.length > 1 ? [ 0, Math.floor( ( series.length - 1 ) / 2 ), series.length - 1 ] : [ 0 ];
+/** The figures in one line, what each did to net sales, and the days behind them. */
+function Overview( { report, onInterval }: { report: Report; onInterval: ( interval: Interval ) => void } ) { // eslint-disable-line no-unused-vars -- a parameter name in a type.
+	const { totals, currency } = report;
+	const before = report.previous.totals;
+	const compared = before.orders > 0;
+	const effects = effectsOf( report );
+	const verdict = verdictOf( report );
+	const was = ( value: string ) => ( compared ? sprintf( /* translators: %s: the figure in the period before. */ __( 'was %s', 'vulocart' ), value ) : null );
 
 	return (
-		<div className="vcr-chart">
-			<div className="vcr-bars" role="img" aria-label={ __( 'Net sales per period', 'vulocart' ) } onMouseLeave={ () => setHover( null ) }>
-				{ series.map( ( point, index ) => (
-					<div key={ point.date } className={ `vcr-bar${ hover === index ? ' is-hover' : '' }` } onMouseEnter={ () => setHover( index ) }>
-						<span style={ { height: `${ Math.max( 0, ( point.net / max ) * 100 ) }%` } } />
-					</div>
-				) ) }
-				{ null !== hover && series[ hover ] && (
-					<div className="vcr-tip" role="tooltip" style={ { left: `${ ( ( hover + 0.5 ) / series.length ) * 100 }%` } }>
-						<span>{ periodLabel( series[ hover ].date, interval ) }</span>
-						<strong>{ money( series[ hover ].net, currency ) }</strong>
-						<span>{ sprintf( _n( '%d order', '%d orders', series[ hover ].orders, 'vulocart' ), series[ hover ].orders ) }</span>
-					</div>
-				) }
-				{ empty && <div className="vcr-empty">{ __( 'No sales in these dates', 'vulocart' ) }</div> }
+		<CardComponent className="vcr-flush">
+			<div className="vcr-verdict">
+				<div>
+					<h2 className={ verdict.tone ? `is-${ verdict.tone }` : undefined }>{ verdict.title }</h2>
+					<p>{ verdict.reason }</p>
+				</div>
+				{ compared && <span className="vcr-against">{ sprintf( /* translators: %s: dates, such as "Oct 26 – Nov 24". */ __( 'Compared with %s', 'vulocart' ), rangeText( report.previous ) ) }</span> }
 			</div>
-			<div className="vcr-ticks">
-				{ ticks.map( ( index ) => (
-					<span key={ index } style={ { left: `${ ( ( index + 0.5 ) / series.length ) * 100 }%` } }>
-						{ 'month' === interval ? periodLabel( series[ index ].date, interval ) : shortDate( series[ index ].date ) }
+			<div className="vcr-kpis">
+				<Figure label={ __( 'Net sales', 'vulocart' ) } value={ money( totals.net, currency, 'whole' ) } currency={ currency } before={ was( money( before.net, currency, 'whole' ) ) } effect={ effects ? totals.net - before.net : undefined } whole />
+				<Figure label={ __( 'Orders', 'vulocart' ) } value={ String( totals.orders ) } currency={ currency } before={ was( String( before.orders ) ) } effect={ effects?.orders } />
+				<Figure label={ __( 'Average order', 'vulocart' ) } value={ money( totals.average_order, currency, 'whole' ) } currency={ currency } before={ was( money( before.average_order, currency, 'whole' ) ) } effect={ effects?.average } />
+				<Figure label={ __( 'Refunds', 'vulocart' ) } value={ money( totals.refunds, currency, 'whole' ) } currency={ currency } before={ was( money( before.refunds, currency, 'whole' ) ) } effect={ effects?.refunds } />
+			</div>
+			<div className="vcr-chart-head">
+				<span className="vcr-key">
+					<i />
+					{ __( 'Net sales', 'vulocart' ) }
+				</span>
+				{ compared && (
+					<span className="vcr-key is-before">
+						<i />
+						{ __( 'The period before', 'vulocart' ) }
 					</span>
-				) ) }
+				) }
+				<label>
+					<span>{ __( 'Show by', 'vulocart' ) }</span>
+					<select value={ report.interval } onChange={ ( event ) => onInterval( event.target.value as Interval ) }>
+						<option value="day">{ __( 'Day', 'vulocart' ) }</option>
+						<option value="week">{ __( 'Week', 'vulocart' ) }</option>
+						<option value="month">{ __( 'Month', 'vulocart' ) }</option>
+					</select>
+				</label>
 			</div>
-		</div>
+			<SalesChart series={ report.series } interval={ report.interval } currency={ currency } compared={ compared } />
+		</CardComponent>
+	);
+}
+
+/** What the figures ask a decision about, each with the place to act on it. */
+function Actions( { report }: { report: Report } ) {
+	const actions = useMemo( () => actionsFor( report ), [ report ] );
+
+	return (
+		<CardComponent className="vcr-flush" title={ __( 'Worth acting on', 'vulocart' ) }>
+			{ actions.length ? (
+				<ul className="vcr-actions">
+					{ actions.map( ( action ) => (
+						<li key={ action.key }>
+							<i className={ `vcr-dot ${ action.tone }` } aria-hidden="true" />
+							<div>
+								<strong>{ action.title }</strong>
+								<p>{ action.detail }</p>
+								<a href={ action.href } aria-label={ `${ action.link }: ${ action.title }` }>{ action.link }</a>
+							</div>
+						</li>
+					) ) }
+				</ul>
+			) : <p className="vcr-none">{ quietText( report ) }</p> }
+		</CardComponent>
+	);
+}
+
+/** What sold, whether it sells more or less than before, and how long the stock lasts. */
+function Products( { report }: { report: Report } ) {
+	const [ all, setAll ] = useState( false );
+	const { products, currency } = report;
+	// Stock is today's, so it says something only next to dates that end today.
+	const showStock = report.to === report.today && products.some( ( { stock } ) => null !== stock );
+	const compared = report.previous.totals.orders > 0;
+
+	const stockCell = ( product: ProductRow ) => {
+		const days = daysLeft( product, report );
+
+		if ( null === product.stock ) {
+			return '–';
+		}
+
+		if ( 0 === product.stock ) {
+			return <span className="is-down">{ __( 'Sold out', 'vulocart' ) }</span>;
+		}
+
+		return null !== days && days <= 14
+			? <span className="is-low">{ sprintf( /* translators: 1: units left, 2: days they last. */ __( '%1$d · ~%2$d days', 'vulocart' ), product.stock, Math.max( 1, days ) ) }</span>
+			: product.stock;
+	};
+
+	return (
+		<CardComponent
+			className="vcr-flush"
+			title={ __( 'Products', 'vulocart' ) }
+			action={ products.length > PRODUCTS_SHOWN ? (
+				<ButtonInput
+					wrapperClass="is-inline"
+					buttons={ [ {
+						text: all ? __( 'Show fewer', 'vulocart' ) : sprintf( /* translators: %d: number of products. */ __( 'Show all %d', 'vulocart' ), products.length ),
+						color: 'text-purple',
+						onClick: () => setAll( ! all ),
+					} ] }
+				/>
+			) : undefined }
+		>
+			<div className="vcr-scroll">
+				<table className="vcr-table">
+					<thead>
+						<tr>
+							<th>{ __( 'Product', 'vulocart' ) }</th>
+							<th className="is-num is-extra">{ __( 'Sold', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Sales', 'vulocart' ) }</th>
+							{ compared && <th className="is-num">{ __( 'Change', 'vulocart' ) }</th> }
+							{ showStock && <th className="is-num">{ __( 'In stock', 'vulocart' ) }</th> }
+						</tr>
+					</thead>
+					<tbody>
+						{ products.slice( 0, all ? undefined : PRODUCTS_SHOWN ).map( ( product ) => (
+							<tr key={ product.product_id }>
+								<td className="is-name"><a href={ `admin.php?page=products&action=edit&id=${ product.product_id }` }>{ product.title }</a></td>
+								<td className="is-num is-extra">{ product.quantity }</td>
+								<td className="is-num">{ money( product.sales, currency ) }</td>
+								{ compared && <td className="is-num"><Change now={ product.sales } before={ product.previous_sales } /></td> }
+								{ showStock && <td className="is-num">{ stockCell( product ) }</td> }
+							</tr>
+						) ) }
+					</tbody>
+				</table>
+			</div>
+		</CardComponent>
+	);
+}
+
+/** Do buyers come back, and what do they bring? */
+function Customers( { report }: { report: Report } ) {
+	const { buyers, returning, returning_share: brought } = report.customers;
+
+	if ( ! buyers ) {
+		return null;
+	}
+
+	return (
+		<CardComponent className="vcr-flush" title={ __( 'Returning customers', 'vulocart' ) }>
+			<div className="vcr-returning">
+				<strong className="vcr-num">{ `${ share( returning, buyers ) }%` }</strong>
+				<p>
+					{ returning
+						? sprintf( /* translators: 1: returning customers, 2: all customers, 3: percentage. */ __( '%1$d of %2$d customers had bought before. They brought %3$d%% of product sales.', 'vulocart' ), returning, buyers, brought )
+						: sprintf( /* translators: %d: number of customers. */ _n( '%d customer, on a first order.', '%d customers, all on their first order.', buyers, 'vulocart' ), buyers ) }
+				</p>
+				<span className="vcr-meter" aria-hidden="true">
+					<i style={ { width: `${ share( returning, buyers ) }%` } } />
+				</span>
+			</div>
+		</CardComponent>
+	);
+}
+
+/** From what the products sold for to net sales. */
+function NetSales( { report }: { report: Report } ) {
+	const { totals, currency } = report;
+	const lines: { label: string; amount: number }[] = [
+		{ label: __( 'Discounts', 'vulocart' ), amount: -totals.discounts },
+		{ label: __( 'Shipping', 'vulocart' ), amount: totals.shipping },
+		{ label: __( 'Tax', 'vulocart' ), amount: totals.tax },
+		{ label: __( 'Refunds', 'vulocart' ), amount: -totals.refunds },
+	];
+
+	return (
+		<CardComponent className="vcr-flush" title={ __( 'How net sales add up', 'vulocart' ) }>
+			<dl className="vcr-summary">
+				<div><dt>{ __( 'Product sales', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.gross, currency ) }</dd></div>
+				{ lines.filter( ( { amount } ) => amount ).map( ( { label, amount } ) => (
+					<div key={ label }><dt>{ label }</dt><dd className="vcr-num">{ `${ amount < 0 ? '−' : '+' }${ money( Math.abs( amount ), currency ) }` }</dd></div>
+				) ) }
+				<div className="is-total"><dt>{ __( 'Net sales', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.net, currency ) }</dd></div>
+			</dl>
+		</CardComponent>
+	);
+}
+
+/** Which codes were used, and what sold with them for the discount given. */
+function Coupons( { report }: { report: Report } ) {
+	const { coupons, currency } = report;
+
+	return (
+		<CardComponent className="vcr-flush" title={ __( 'Coupons', 'vulocart' ) }>
+			<div className="vcr-scroll">
+				<table className="vcr-table">
+					<thead>
+						<tr>
+							<th>{ __( 'Code', 'vulocart' ) }</th>
+							<th className="is-num is-extra">{ __( 'Orders', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Sold with it', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Discount', 'vulocart' ) }</th>
+						</tr>
+					</thead>
+					<tbody>
+						{ coupons.map( ( row ) => (
+							<tr key={ row.code }>
+								<td className="is-name">{ row.code }</td>
+								<td className="is-num is-extra">{ row.orders }</td>
+								<td className="is-num">{ money( row.sales, currency ) }</td>
+								<td className="is-num">{ money( row.discount, currency ) } <span className="vcr-muted">{ `${ share( row.discount, row.sales ) }%` }</span></td>
+							</tr>
+						) ) }
+					</tbody>
+				</table>
+			</div>
+		</CardComponent>
+	);
+}
+
+/** How customers paid, as a share of all sales. */
+function Payments( { report }: { report: Report } ) {
+	const { payment_methods: methods, totals, currency } = report;
+
+	return (
+		<CardComponent className="vcr-flush" title={ __( 'Payment methods', 'vulocart' ) }>
+			<div className="vcr-scroll">
+				<table className="vcr-table">
+					<thead>
+						<tr>
+							<th>{ __( 'Method', 'vulocart' ) }</th>
+							<th className="is-num is-extra">{ __( 'Orders', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Sales', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Share', 'vulocart' ) }</th>
+						</tr>
+					</thead>
+					<tbody>
+						{ methods.map( ( row ) => (
+							<tr key={ row.method }>
+								<td className="is-name">{ methodName( row.method ) }</td>
+								<td className="is-num is-extra">{ row.orders }</td>
+								<td className="is-num">{ money( row.total, currency ) }</td>
+								<td className="is-num">{ `${ share( row.total, totals.total ) }%` }</td>
+							</tr>
+						) ) }
+					</tbody>
+				</table>
+			</div>
+		</CardComponent>
+	);
+}
+
+/** Every figure of every day, week or month: for the books, so folded away until asked for. */
+function AllFigures( { report }: { report: Report } ) {
+	const { currency } = report;
+
+	return (
+		<details className="vcr-card vcr-all">
+			<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
+			<div className="vcr-scroll">
+				<table className="vcr-table">
+					<thead>
+						<tr>
+							<th>{ __( 'Period', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Items', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Product sales', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Discounts', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Shipping', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Tax', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Refunds', 'vulocart' ) }</th>
+							<th className="is-num">{ __( 'Net', 'vulocart' ) }</th>
+						</tr>
+					</thead>
+					<tbody>
+						{ [ ...report.series ].reverse().map( ( row ) => (
+							<tr key={ row.date } className={ row.orders ? '' : 'is-quiet' }>
+								<td>{ periodLabel( row.date, report.interval ) }</td>
+								<td className="is-num">{ row.orders }</td>
+								<td className="is-num">{ row.items }</td>
+								<td className="is-num">{ money( row.gross, currency ) }</td>
+								<td className="is-num">{ money( row.discounts, currency ) }</td>
+								<td className="is-num">{ money( row.shipping, currency ) }</td>
+								<td className="is-num">{ money( row.tax, currency ) }</td>
+								<td className="is-num">{ money( row.refunds, currency ) }</td>
+								<td className="is-num"><strong>{ money( row.net, currency ) }</strong></td>
+							</tr>
+						) ) }
+					</tbody>
+				</table>
+			</div>
+			<p className="vcr-foot">
+				{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }
+			</p>
+		</details>
+	);
+}
+
+/** No sales in these dates: what came before, and the way to the last dates that had some. */
+function NoSales( { report, onRange }: { report: Report; onRange: ( from: string, to: string ) => void } ) { // eslint-disable-line no-unused-vars -- parameter names in a type.
+	const before = report.previous.totals;
+	const last = report.last_sale;
+	const days = daysIn( report );
+
+	return (
+		<CardComponent className="vcr-flush">
+			<div className="vcr-verdict is-empty">
+				<h2>{ sprintf( /* translators: 1: first day, 2: last day. */ __( 'No paid orders from %1$s to %2$s', 'vulocart' ), shortDate( report.from ), shortDate( report.to ) ) }</h2>
+				<p>
+					{ last
+						? before.orders
+							? sprintf(
+									/* translators: 1: number of orders, 2: amount, 3: date. */
+									_n( 'The period before had %1$d order and %2$s in net sales. Your last sale was on %3$s.', 'The period before had %1$d orders and %2$s in net sales. Your last sale was on %3$s.', before.orders, 'vulocart' ),
+									before.orders,
+									money( before.net, report.currency ),
+									shortDate( last )
+							  )
+							: sprintf( /* translators: %s: date. */ __( 'Your last sale was on %s.', 'vulocart' ), shortDate( last ) )
+						: __( 'Your sales show here once an order is paid.', 'vulocart' ) }
+				</p>
+				{ last && (
+					<ButtonInput
+						position="left"
+						buttons={ [ {
+							text: sprintf( /* translators: %d: number of days. */ _n( 'Show the %d day up to then', 'Show the %d days up to then', days, 'vulocart' ), days ),
+							onClick: () => onRange( ymd( addDays( parse( last ), 1 - days ) ), last ),
+						} ] }
+					/>
+				) }
+			</div>
+		</CardComponent>
 	);
 }
 
@@ -195,9 +419,9 @@ function ViewSwitch( { views, current, onChange }: { views: ReportView[]; curren
 	}
 
 	return (
-		<div className="vcr-views">
+		<div className="vulocart-engine-tabs" role="tablist">
 			{ [ { id: '', label: __( 'Sales', 'vulocart' ) }, ...views ].map( ( view ) => (
-				<button key={ view.id } type="button" aria-pressed={ view.id === current } className={ view.id === current ? 'is-current' : '' } onClick={ () => onChange( view.id ) }>
+				<button key={ view.id } type="button" role="tab" aria-selected={ view.id === current } className={ view.id === current ? 'is-active' : '' } onClick={ () => onChange( view.id ) }>
 					{ view.label }
 				</button>
 			) ) }
@@ -230,20 +454,20 @@ export function ReportsPage() {
 }
 
 /**
- * Sales for any dates, by day, week or month, against the period just before, with what sold,
- * how it was paid and which coupons were used. Backed by `GET /reports/sales` (RestAPI\Controllers\Reports); the
- * period table downloads as CSV.
+ * Sales for any dates against the period just before, in the order a store owner decides: did it go up or down and
+ * why (`Overview`), what to do about it (`Actions`), then the products, customers, coupons and payments behind it. The
+ * full table is folded away and downloads as CSV. Backed by `GET /reports/sales` (RestAPI\Controllers\Reports).
  */
 function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
-	const [ preset, setPreset ] = useState< Preset >( '30' );
-	const [ range, setRange ] = useState< { from: string; to: string } | null >( null );
+	const [ range, setRange ] = useState< Range | null >( null );
 	const [ interval, setIntervalChoice ] = useState< Interval | '' >( '' );
-	const [ today, setToday ] = useState< string | null >( null );
 	const [ report, setReport ] = useState< Report | null >( null );
 	const [ loading, setLoading ] = useState( true );
 	const [ error, setError ] = useState< string | null >( null );
 
 	useEffect( () => {
+		let stale = false;
+
 		setLoading( true );
 		setError( null );
 
@@ -252,26 +476,21 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 				headers: { 'X-WP-Nonce': vulocartLocalizer.nonce },
 				params: { ...( range ?? {} ), ...( interval ? { interval } : {} ) },
 			} )
-			.then( ( { data } ) => {
-				setReport( data );
-				// The first answer (no dates sent) ends on the store's today, which the presets count back from.
-				setToday( ( current ) => current ?? data.to );
-			} )
-			.catch( ( failure ) => setError( failure?.response?.data?.message ?? __( 'The report could not be loaded.', 'vulocart' ) ) )
-			.finally( () => setLoading( false ) );
+			.then( ( { data } ) => ! stale && setReport( data ) )
+			.catch( ( failure ) => ! stale && setError( failure?.response?.data?.message ?? __( 'The report could not be loaded.', 'vulocart' ) ) )
+			.finally( () => ! stale && setLoading( false ) );
+
+		// Dates picked quickly after each other: only the last answer counts.
+		return () => {
+			stale = true;
+		};
 	}, [ range, interval ] );
 
-	const choosePreset = ( value: Preset ) => {
-		setPreset( value );
-
-		if ( 'custom' !== value && today ) {
-			setRange( rangeOf( value, today ) );
-		}
+	/** New dates choose their own day, week or month again. */
+	const show = ( dates: Range ) => {
+		setIntervalChoice( '' );
+		setRange( dates );
 	};
-
-	const currency = report?.currency ?? 'USD';
-	const totals = report?.totals;
-	const before = report?.previous.totals;
 
 	const exportCsv = () => {
 		if ( ! report ) {
@@ -285,7 +504,7 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 				date: { label: __( 'Period', 'vulocart' ), value: ( row ) => row.date },
 				orders: { label: __( 'Orders', 'vulocart' ), value: ( row ) => row.orders },
 				items: { label: __( 'Items sold', 'vulocart' ), value: ( row ) => row.items },
-				gross: { ...amount( 'gross' ), label: __( 'Gross sales', 'vulocart' ) },
+				gross: { ...amount( 'gross' ), label: __( 'Product sales', 'vulocart' ) },
 				discounts: { ...amount( 'discounts' ), label: __( 'Discounts', 'vulocart' ) },
 				shipping: { ...amount( 'shipping' ), label: __( 'Shipping', 'vulocart' ) },
 				tax: { ...amount( 'tax' ), label: __( 'Tax', 'vulocart' ) },
@@ -298,10 +517,9 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 		);
 	};
 
-	const comparing = useMemo(
-		() => ( report ? sprintf( /* translators: 1: first day, 2: last day. */ __( 'Compared with %1$s – %2$s', 'vulocart' ), shortDate( report.previous.from ), shortDate( report.previous.to ) ) : '' ),
-		[ report ]
-	);
+	const sold = !! report && report.totals.orders > 0;
+	// Orders made by hand have no payment method; a table of only those says nothing.
+	const paid = !! report && report.payment_methods.some( ( { method } ) => method );
 
 	return (
 		<ContainerComponent general>
@@ -309,192 +527,41 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 				<NavigatorHeaderComponent
 					headerIcon="analytics"
 					headerTitle={ __( 'Reports', 'vulocart' ) }
-					headerDescription={ __( 'Sales for any dates, by day, week or month: what sold, how it was paid and which coupons were used.', 'vulocart' ) }
-					headerCustomContent={ report && report.totals.orders > 0 ? <ButtonInput buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportCsv } ] } /> : undefined }
+					headerDescription={ __( 'What changed in your sales, why, and what to do about it.', 'vulocart' ) }
+					headerCustomContent={ report ? (
+						<div className="vcr-head-actions">
+							<DatesMenu value={ range ?? report } today={ report.today } onChange={ show } />
+							{ sold && <ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportCsv } ] } /> }
+						</div>
+					) : undefined }
 				/>
 
-				<div className={ `vcr${ loading ? ' is-loading' : '' }` }>
+				<div className={ `vcr${ loading ? ' is-loading' : '' }` } aria-busy={ loading }>
 					{ viewSwitch }
-					<div className="vcr-controls">
-						<label>
-							<span>{ __( 'Dates', 'vulocart' ) }</span>
-							<select value={ preset } onChange={ ( event ) => choosePreset( event.target.value as Preset ) } disabled={ ! today }>
-								{ PRESETS.map( ( option ) => (
-									<option key={ option.value } value={ option.value }>{ option.label }</option>
-								) ) }
-							</select>
-						</label>
-						{ 'custom' === preset && report && (
-							<>
-								<label>
-									<span>{ __( 'From', 'vulocart' ) }</span>
-									<input type="date" value={ range?.from ?? report.from } max={ today ?? undefined } onChange={ ( event ) => event.target.value && setRange( { from: event.target.value, to: range?.to ?? report.to } ) } />
-								</label>
-								<label>
-									<span>{ __( 'To', 'vulocart' ) }</span>
-									<input type="date" value={ range?.to ?? report.to } max={ today ?? undefined } onChange={ ( event ) => event.target.value && setRange( { from: range?.from ?? report.from, to: event.target.value } ) } />
-								</label>
-							</>
-						) }
-						<label>
-							<span>{ __( 'Show by', 'vulocart' ) }</span>
-							<select value={ interval || report?.interval || 'day' } onChange={ ( event ) => setIntervalChoice( event.target.value as Interval ) }>
-								<option value="day">{ __( 'Day', 'vulocart' ) }</option>
-								<option value="week">{ __( 'Week', 'vulocart' ) }</option>
-								<option value="month">{ __( 'Month', 'vulocart' ) }</option>
-							</select>
-						</label>
-						{ report && <span className="vcr-compare">{ comparing }</span> }
-					</div>
-
 					{ error && <div className="vcr-card vcr-error" role="alert">{ error }</div> }
 
-					{ report && totals && before && (
+					{ report && ! sold && <NoSales report={ report } onRange={ ( from, to ) => show( { from, to } ) } /> }
+
+					{ report && sold && (
 						<>
-							<div className="vcr-card">
-								<div className="vcr-kpis">
-									<Kpi label={ __( 'Net sales', 'vulocart' ) } value={ money( totals.net, currency ) } now={ totals.net } before={ before.net } />
-									<Kpi label={ __( 'Orders', 'vulocart' ) } value={ String( totals.orders ) } now={ totals.orders } before={ before.orders } />
-									<Kpi label={ __( 'Average order', 'vulocart' ) } value={ money( totals.average_order, currency ) } now={ totals.average_order } before={ before.average_order } />
-									<Kpi label={ __( 'Items sold', 'vulocart' ) } value={ String( totals.items ) } now={ totals.items } before={ before.items } />
+							<div className="vcr-main">
+								<div>
+									<Overview report={ report } onInterval={ setIntervalChoice } />
+									<Products report={ report } />
 								</div>
-								<Bars series={ report.series } interval={ report.interval } currency={ currency } />
-							</div>
-
-							<div className="vcr-card">
-								<div className="vcr-head">
-									<h2>{ __( 'Sales summary', 'vulocart' ) }</h2>
-								</div>
-								<dl className="vcr-summary">
-									<div><dt>{ __( 'Gross sales', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.gross, currency ) }</dd></div>
-									<div><dt>{ __( 'Discounts', 'vulocart' ) }</dt><dd className="vcr-num">{ totals.discounts > 0 ? `−${ money( totals.discounts, currency ) }` : money( 0, currency ) }</dd></div>
-									<div><dt>{ __( 'Shipping', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.shipping, currency ) }</dd></div>
-									<div><dt>{ __( 'Tax', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.tax, currency ) }</dd></div>
-									<div className="is-sub"><dt>{ __( 'Total sales', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.total, currency ) }</dd></div>
-									<div><dt>{ __( 'Refunds', 'vulocart' ) }</dt><dd className="vcr-num">{ totals.refunds > 0 ? `−${ money( totals.refunds, currency ) }` : money( 0, currency ) }</dd></div>
-									<div className="is-total"><dt>{ __( 'Net sales', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.net, currency ) }</dd></div>
-								</dl>
-							</div>
-
-							<div className="vcr-grid">
-								<div className="vcr-card">
-									<div className="vcr-head">
-										<h2>{ __( 'Top products', 'vulocart' ) }</h2>
-									</div>
-									{ report.products.length > 0 ? (
-										<table className="vcr-table">
-											<thead>
-												<tr>
-													<th>{ __( 'Product', 'vulocart' ) }</th>
-													<th className="is-num">{ __( 'Sold', 'vulocart' ) }</th>
-													<th className="is-num">{ __( 'Sales', 'vulocart' ) }</th>
-												</tr>
-											</thead>
-											<tbody>
-												{ report.products.slice( 0, 10 ).map( ( product ) => (
-													<tr key={ product.product_id }>
-														<td><a href={ `admin.php?page=products&action=edit&id=${ product.product_id }` }>{ product.title }</a></td>
-														<td className="is-num">{ product.quantity }</td>
-														<td className="is-num">{ money( product.sales, currency ) }</td>
-													</tr>
-												) ) }
-											</tbody>
-										</table>
-									) : <p className="vcr-none">{ __( 'Nothing sold in these dates.', 'vulocart' ) }</p> }
-								</div>
-
-								<div className="vcr-card">
-									<div className="vcr-head">
-										<h2>{ __( 'Payment methods', 'vulocart' ) }</h2>
-									</div>
-									{ report.payment_methods.length > 0 ? (
-										<table className="vcr-table">
-											<thead>
-												<tr>
-													<th>{ __( 'Method', 'vulocart' ) }</th>
-													<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
-													<th className="is-num">{ __( 'Total', 'vulocart' ) }</th>
-												</tr>
-											</thead>
-											<tbody>
-												{ report.payment_methods.map( ( row ) => (
-													<tr key={ row.method }>
-														<td>{ methodName( row.method ) }</td>
-														<td className="is-num">{ row.orders }</td>
-														<td className="is-num">{ money( row.total, currency ) }</td>
-													</tr>
-												) ) }
-											</tbody>
-										</table>
-									) : <p className="vcr-none">{ __( 'No payments in these dates.', 'vulocart' ) }</p> }
-
-									<div className="vcr-head">
-										<h2>{ __( 'Coupons', 'vulocart' ) }</h2>
-									</div>
-									{ report.coupons.length > 0 ? (
-										<table className="vcr-table">
-											<thead>
-												<tr>
-													<th>{ __( 'Code', 'vulocart' ) }</th>
-													<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
-													<th className="is-num">{ __( 'Discount', 'vulocart' ) }</th>
-												</tr>
-											</thead>
-											<tbody>
-												{ report.coupons.map( ( row ) => (
-													<tr key={ row.code }>
-														<td><code>{ row.code }</code></td>
-														<td className="is-num">{ row.orders }</td>
-														<td className="is-num">{ money( row.discount, currency ) }</td>
-													</tr>
-												) ) }
-											</tbody>
-										</table>
-									) : <p className="vcr-none">{ __( 'No coupons used in these dates.', 'vulocart' ) }</p> }
+								<div>
+									<Actions report={ report } />
+									<Customers report={ report } />
+									<NetSales report={ report } />
 								</div>
 							</div>
-
-							<div className="vcr-card">
-								<div className="vcr-head">
-									<h2>{ __( 'By period', 'vulocart' ) }</h2>
+							{ ( report.coupons.length > 0 || paid ) && (
+								<div className={ `vcr-grid${ report.coupons.length && paid ? '' : ' is-single' }` }>
+									{ report.coupons.length > 0 && <Coupons report={ report } /> }
+									{ paid && <Payments report={ report } /> }
 								</div>
-								<div className="vcr-scroll">
-									<table className="vcr-table">
-										<thead>
-											<tr>
-												<th>{ __( 'Period', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Items', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Gross', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Discounts', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Shipping', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Tax', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Refunds', 'vulocart' ) }</th>
-												<th className="is-num">{ __( 'Net', 'vulocart' ) }</th>
-											</tr>
-										</thead>
-										<tbody>
-											{ [ ...report.series ].reverse().map( ( row ) => (
-												<tr key={ row.date } className={ row.orders ? '' : 'is-quiet' }>
-													<td>{ periodLabel( row.date, report.interval ) }</td>
-													<td className="is-num">{ row.orders }</td>
-													<td className="is-num">{ row.items }</td>
-													<td className="is-num">{ money( row.gross, currency ) }</td>
-													<td className="is-num">{ money( row.discounts, currency ) }</td>
-													<td className="is-num">{ money( row.shipping, currency ) }</td>
-													<td className="is-num">{ money( row.tax, currency ) }</td>
-													<td className="is-num">{ money( row.refunds, currency ) }</td>
-													<td className="is-num"><strong>{ money( row.net, currency ) }</strong></td>
-												</tr>
-											) ) }
-										</tbody>
-									</table>
-								</div>
-							</div>
-
-							<p className="vcr-foot">
-								{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }
-							</p>
+							) }
+							<AllFigures report={ report } />
 						</>
 					) }
 				</div>

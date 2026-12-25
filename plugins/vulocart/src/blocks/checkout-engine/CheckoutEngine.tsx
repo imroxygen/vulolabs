@@ -6,8 +6,9 @@ import type { CartResponse } from '../shared/cart';
 import { getCheckoutStep, getCheckoutStepExtensions, getOrderPlacedHandlers, CheckoutRunData } from './registry';
 import type { CheckoutSummary } from './registry';
 import { OrderSummary } from './OrderSummary';
+import { SecureNote } from './SecureNote';
 import { applyThemeTokens } from './themeTokens';
-import { applyStepOptions, setCheckoutOptions, type CheckoutOptions } from './options';
+import { applyStepOptions, setCheckoutOptions, visibleSteps, type CheckoutOptions } from './options';
 import { failureMessage } from './payments/intent';
 import './checkout-engine.scss';
 
@@ -109,6 +110,9 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 	const shipTo = ( ( false !== data.shippingSameAsBilling ? data.billingAddress : data.shippingAddress || data.billingAddress ) || {} ) as Record< string, string | undefined >;
 	const shipCountry = shipTo.country || '';
 	const shipState = shipTo.state || '';
+	// The zone rates need only the country and state, a carrier's live rates also the city and postcode.
+	const shipCity = shipTo.city || '';
+	const shipPostcode = shipTo.postcode || '';
 	// Until the shopper says where it goes, the summary shows shipping as still to come and leaves it out of the total.
 	const destinationKnown = Boolean( shipCountry ) || ! steps.some( ( step ) => 'address' === step.id );
 
@@ -172,7 +176,7 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 		const timer = window.setTimeout( () => {
 			client
 				.get< ShippingMethod[] >( '/shipping/methods', {
-					params: { cart_token: cartToken, country: shipCountry || undefined, state: shipState || undefined },
+					params: { cart_token: cartToken, country: shipCountry || undefined, state: shipState || undefined, city: shipCity || undefined, postcode: shipPostcode || undefined },
 				} )
 				.then( ( response ) => response.data )
 				.catch( (): ShippingMethod[] => [] ) // The Shipping module is off: orders are priced without shipping.
@@ -189,14 +193,14 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 							: methods[ 0 ]?.id,
 					} ) );
 				} );
-		}, 250 );
+		}, 500 );
 
 		return () => {
 			stale = true;
 			window.clearTimeout( timer );
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only what changes the methods on offer.
-	}, [ shippable, shipCountry, shipState, cart?.totals.subtotal, Boolean( data.confirmation ) ] );
+	}, [ shippable, shipCountry, shipState, shipCity, shipPostcode, cart?.totals.subtotal, Boolean( data.confirmation ) ] );
 
 	const update = ( patch: CheckoutRunData ) => setData( ( prev ) => ( { ...prev, ...patch } ) );
 
@@ -207,14 +211,9 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 		} );
 	};
 
-	// Review folds into Payment when both exist: the order summary beside the steps already shows what is being bought,
-	// so a separate "Review" page only repeated it. Payment then carries the extras and the Place order button.
-	const hasPayment = steps.some( ( step ) => 'payment' === step.id );
-	// Nothing to ship (downloads, donations, e-gift cards): no Shipping step. The Address step then asks only for billing.
+	// Nothing to ship: no Shipping step, and the Address step asks only for billing.
 	const ships = cartNeedsShipping( cart );
-	const interactiveSteps = steps.filter(
-		( step ) => 'confirmation' !== step.id && ! ( hasPayment && 'review' === step.id ) && ! ( ! ships && 'shipping' === step.id )
-	);
+	const interactiveSteps = visibleSteps( steps, ships );
 	const confirmationStep = steps.find( ( step ) => 'confirmation' === step.id );
 
 	const goNext = () => {
@@ -399,13 +398,7 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 		<div className="vulocart-checkout-engine" ref={ applyThemeTokens }>
 			<div className="vulocart-checkout-layout">
 				<div className="vulocart-checkout-main">
-				<p className="vulocart-checkout-secure">
-					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-						<rect x="4" y="11" width="16" height="10" rx="2" />
-						<path d="M8 11V7a4 4 0 0 1 8 0v4" />
-					</svg>
-					{ __( 'Secure checkout', 'vulocart' ) }
-				</p>
+				<SecureNote />
 				{ 'multi_step' === mode && (
 					<ol className="vulocart-checkout-engine-stepper" style={ { '--vc-steps': interactiveSteps.length, '--vc-active': activeIndex } as CSSProperties }>
 						{ interactiveSteps.map( ( step, index ) => (

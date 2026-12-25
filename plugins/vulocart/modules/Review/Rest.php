@@ -7,6 +7,9 @@
 
 namespace VuloCart\Review;
 
+use VuloCart\RestAPI\CartToken;
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -18,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * @var string
@@ -37,32 +42,11 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/review/summary',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'get_summary' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::CREATABLE, '/review/summary', 'get_summary', '__return_true' ),
             )
         );
-    }
-
-    /**
-     * Resolves the cart token for a request - same convention Cart\Rest's
-     * own `resolve_token()` uses.
-     *
-     * @param \WP_REST_Request $request Full request object.
-     * @return string
-     */
-    private function resolve_token( \WP_REST_Request $request ): string {
-        $token = $request->get_header( 'X-Cart-Token' );
-
-        if ( ! $token ) {
-            $token = (string) $request->get_param( 'cart_token' );
-        }
-
-        return substr( preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $token ), 0, 64 );
     }
 
     /**
@@ -73,7 +57,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function get_summary( $request ) {
-        $token = $this->resolve_token( $request );
+        $token = CartToken::of( $request );
 
         if ( '' === $token ) {
             return new \WP_Error( 'vulocart_missing_cart_token', esc_html__( 'A cart_token (or X-Cart-Token header) is required.', 'vulocart' ), array( 'status' => 400 ) );

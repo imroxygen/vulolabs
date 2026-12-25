@@ -39,7 +39,7 @@ class WPDBTermRepository implements TermRepositoryInterface {
      */
     private function get_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_terms';
+        return $wpdb->prefix . Utill::TABLES['terms'];
     }
 
     /**
@@ -50,7 +50,7 @@ class WPDBTermRepository implements TermRepositoryInterface {
      */
     private function get_products_table() {
         global $wpdb;
-        return $wpdb->prefix . Utill::TABLES['product'];
+        return $wpdb->prefix . Utill::TABLES['products'];
     }
 
     /**

@@ -64,7 +64,7 @@ class ProductService {
     /**
      * Returns a page of products, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, type?: string, status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller.
+     * @param array{page?: int, per_page?: int, type?: string, types?: string[], status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller. At most 100 per page; all_products() goes through every product.
      * @return array{data: Product[], total: int}
      */
     public function list_products( $args = array() ) {
@@ -73,6 +73,16 @@ class ProductService {
         $result['data'] = array_map( array( Currency::class, 'localize' ), $result['data'] );
 
         return $result;
+    }
+
+    /**
+     * Goes through every product, newest first, for a figure about the whole catalog. Amounts are as stored, not in a
+     * shopper's currency.
+     *
+     * @return \Generator<int, Product>
+     */
+    public function all_products(): \Generator {
+        return $this->repository->all();
     }
 
     /**
@@ -92,7 +102,14 @@ class ProductService {
      * @throws ProductRuleViolation If the product would get a subtype whose module is off.
      */
     public function create_product( $data ) {
-        $this->guard_subtype( (string) $data['type'], isset( $data['meta'] ) ? $data['meta'] : array(), null );
+        $meta = isset( $data['meta'] ) && is_array( $data['meta'] ) ? $data['meta'] : array();
+
+        // An import or an API client may not name a kind. Without one, the editor would open the product as Variable.
+        if ( 'physical' === $data['type'] && empty( $meta['subtype'] ) ) {
+            $meta['subtype'] = 'standard';
+        }
+
+        $this->guard_subtype( (string) $data['type'], $meta, null );
 
         $product = new Product(
             null,
@@ -103,7 +120,7 @@ class ProductService {
             isset( $data['status'] ) ? $data['status'] : 'draft',
             isset( $data['price'] ) ? (float) $data['price'] : null,
             isset( $data['currency'] ) ? $data['currency'] : null,
-            isset( $data['meta'] ) ? $data['meta'] : array()
+            $meta
         );
 
         $product = $this->repository->insert( $product );
@@ -158,7 +175,7 @@ class ProductService {
         global $wpdb;
 
         $slug  = '' !== $slug ? $slug : 'product';
-        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['product'];
+        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['products'];
         $try   = $slug;
 
         for ( $n = 2; $n < 500; $n++ ) {

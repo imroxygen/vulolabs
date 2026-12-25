@@ -1,5 +1,5 @@
 /* global vulocartFrontendData */
-import axios from 'axios';
+import { shopperClient } from './shopperClient';
 
 /**
  * Shared across every public storefront block (`src/blocks/checkout/`) - so every block uses the
@@ -9,49 +9,9 @@ import axios from 'axios';
  * (which only looks for `index.js`/`view.js`) skips this folder - it's a
  * plain shared module, not a block.
  */
-export const CART_TOKEN_STORAGE_KEY = 'vulocart_cart_token';
+export { CART_TOKEN_STORAGE_KEY, getOrCreateCartToken } from './cartToken';
 
-export const client = axios.create( {
-	baseURL: `${ vulocartFrontendData.apiUrl }/${ vulocartFrontendData.restUrl }`,
-	// Without the nonce WordPress treats a signed-in shopper as a guest: no wallet, and no order when guest checkout is off.
-	headers: vulocartFrontendData.restNonce ? { 'X-WP-Nonce': vulocartFrontendData.restNonce } : {},
-} );
-
-// A nonce expires while a page stays open (or sits in a cache). WordPress then refuses the whole request, so go on as a
-// guest rather than losing the cart or the checkout.
-client.interceptors.response.use( undefined, ( failure ) => {
-	const { config, response } = failure;
-
-	if ( 'rest_cookie_invalid_nonce' !== response?.data?.code || ! config?.headers?.[ 'X-WP-Nonce' ] ) {
-		return Promise.reject( failure );
-	}
-
-	delete client.defaults.headers[ 'X-WP-Nonce' ];
-	delete config.headers[ 'X-WP-Nonce' ];
-
-	return client.request( config );
-} );
-
-/**
- * Returns the shopper's cart token from localStorage, creating and saving a new one on first use. The token identifies
- * the guest cart on the server.
- */
-export function getOrCreateCartToken(): string {
-	const existing = window.localStorage.getItem( CART_TOKEN_STORAGE_KEY );
-
-	if ( existing ) {
-		return existing;
-	}
-
-	const token =
-		typeof window.crypto?.randomUUID === 'function'
-			? window.crypto.randomUUID()
-			: `vulocart-${ Date.now() }-${ Math.random().toString( 16 ).slice( 2 ) }`;
-
-	window.localStorage.setItem( CART_TOKEN_STORAGE_KEY, token );
-
-	return token;
-}
+export const client = shopperClient( `${ vulocartFrontendData.apiUrl }/${ vulocartFrontendData.restUrl }`, vulocartFrontendData.restNonce );
 
 export interface CartItem {
 	id: number;

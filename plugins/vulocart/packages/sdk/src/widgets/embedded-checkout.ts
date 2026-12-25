@@ -184,8 +184,8 @@ export function mountEmbeddedCheckout( container: HTMLElement, options: Embedded
 			input.addEventListener( 'input', () => {
 				billing[ field ] = ( input as HTMLInputElement ).value;
 			} );
-			// The country and state decide the shipping zone.
-			if ( 'country' === field || 'state' === field ) {
+			// The country and state decide the shipping zone; a carrier's live rates also need the city and postcode.
+			if ( [ 'country', 'state', 'city', 'postcode' ].includes( field ) ) {
 				input.addEventListener( 'change', refreshShippingMethods );
 			}
 			return input;

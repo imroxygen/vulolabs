@@ -14,6 +14,8 @@ import { formatMoney } from '../../blocks/shared/money';
 import './customers-page.scss';
 import { ViewsMenu, useViewsConfig } from '../../components/ViewsMenu/ViewsMenu';
 import '../Products/products-page.scss';
+import { viewStore } from '../../lib/savedViews';
+import { SavedViewName } from '../../components/ViewsMenu/SavedViewName';
 
 /** Built-in views: each is a server-side filter (`view` on GET /customers). */
 const BUILT_IN_VIEWS: { id: string; label: string; hint: string }[] = [
@@ -32,71 +34,7 @@ interface SavedView {
 	params: { view: string; search: string };
 }
 
-const SAVED_VIEWS_STORAGE_KEY = 'vulocart_customers_saved_views';
-
-/** A saved view is a bookmark of this admin's own view + search, kept in their browser (same as the Products list). */
-function loadSavedViews(): SavedView[] {
-	try {
-		const raw = window.localStorage.getItem( SAVED_VIEWS_STORAGE_KEY );
-
-		return raw ? JSON.parse( raw ) : [];
-	} catch {
-		return [];
-	}
-}
-
-/**
- * Saves the customer list's saved filters in this browser; silently skipped when storage is unavailable.
- */
-function persistSavedViews( views: SavedView[] ) {
-	try {
-		window.localStorage.setItem( SAVED_VIEWS_STORAGE_KEY, JSON.stringify( views ) );
-	} catch {
-		// Storage unavailable - saved views just do not persist; not worth an error for a convenience.
-	}
-}
-
-/** Names the current view + search as a saved view. */
-function SavedViewName( { onClose, onSave }: { onClose: () => void; onSave: ( name: string ) => void } ) {
-	const [ name, setName ] = useState( '' );
-	const trimmed = name.trim();
-
-	return (
-		<PopupComponent
-			open
-			onClose={ onClose }
-			width={ 26 }
-			height="auto"
-			position="lightbox"
-			header={ { icon: 'plus', title: __( 'Save view', 'vulocart' ), description: __( 'Keeps the current view and search.', 'vulocart' ) } }
-			footer={
-				<ButtonInput
-					buttons={ [
-						{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
-						{ text: __( 'Save view', 'vulocart' ), icon: 'check', onClick: () => onSave( trimmed ), disabled: ! trimmed },
-					] }
-				/>
-			}
-		>
-			<div className="vulocart-qe">
-				<label className="vulocart-qe-field">
-					<span>{ __( 'View name', 'vulocart' ) }</span>
-					<input
-						type="text"
-						autoFocus
-						value={ name }
-						onChange={ ( event ) => setName( event.target.value ) }
-						onKeyDown={ ( event ) => {
-							if ( 'Enter' === event.key && trimmed ) {
-								onSave( trimmed );
-							}
-						} }
-					/>
-				</label>
-			</div>
-		</PopupComponent>
-	);
-}
+const store = viewStore< SavedView >( 'vulocart_customers_saved_views' );
 
 interface CustomerRow {
 	id: number;
@@ -274,7 +212,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 	const [ hasCriteria, setHasCriteria ] = useState( false );
 	const [ activeView, setActiveView ] = useState( '' );
 	const [ viewsConfig, setViewsConfig, restoreViews ] = useViewsConfig( 'vulocart_customers_views_config' );
-	const [ savedViews, setSavedViews ] = useState< SavedView[] >( loadSavedViews() );
+	const [ savedViews, setSavedViews ] = useState< SavedView[] >( store.load() );
 	const [ activeSaved, setActiveSaved ] = useState< string | null >( null );
 	const [ isNamingView, setIsNamingView ] = useState( false );
 	const [ searchOverride, setSearchOverride ] = useState< string | null >( null );
@@ -380,7 +318,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 		const next = [ ...savedViews.filter( ( view ) => view.name !== name ), { name, params } ];
 
 		setSavedViews( next );
-		persistSavedViews( next );
+		store.save( next );
 		setActiveSaved( name );
 		setIsNamingView( false );
 	};
@@ -389,7 +327,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 		const next = savedViews.filter( ( view ) => view.name !== name );
 
 		setSavedViews( next );
-		persistSavedViews( next );
+		store.save( next );
 
 		if ( activeSaved === name ) {
 			chooseView( '' );
@@ -415,7 +353,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 							title={ who }
 							href={ `admin.php?page=customers&action=view&id=${ row.id }` }
 							badges={
-								<span className={ `admin-badge ${ row.wp_user_id ? 'badge-active' : 'badge-pending' }` }>
+								<span className={ `admin-badge ${ row.wp_user_id ? 'badge-active' : 'badge-inactive' }` }>
 									{ row.wp_user_id ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) }
 								</span>
 							}
@@ -442,8 +380,8 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 
 				return (
 					<div className="vulocart-product-cell">
-						{ /* Customer rows carry no currency; the formatter falls back to USD, as the Dashboard does. */ }
-						<span className="vulocart-product-cell-title">{ formatMoney( Number( row.total_spent ) || 0, row.currency as string | null ) }</span>
+						{ /* Customer rows carry no currency: their total is in the store's. */ }
+						<span className="vulocart-product-cell-title">{ formatMoney( Number( row.total_spent ) || 0, ( row.currency as string | null ) || vulocartLocalizer.store_currency ) }</span>
 						<span className="desc">{ sprintf( /* translators: %d: number of orders. */ _n( '%d order', '%d orders', orders, 'vulocart' ), orders ) }</span>
 					</div>
 				);
@@ -512,7 +450,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 										onClick: () => downloadAllCSV( lastQuery.current ),
 									},
 									{
-										text: __( 'Add Customer', 'vulocart' ),
+										text: __( 'Add customer', 'vulocart' ),
 										icon: 'plus',
 										onClick: () => setIsAdding( true ),
 									},
@@ -607,7 +545,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 				/>
 			) }
 			{ editing && <CustomerQuickEdit customer={ editing } onClose={ () => setEditing( null ) } onSaved={ () => doRefreshTableData( lastQuery.current ) } /> }
-			{ isNamingView && <SavedViewName onClose={ () => setIsNamingView( false ) } onSave={ saveCurrentView } /> }
+			{ isNamingView && <SavedViewName description={ __( 'Keeps the current view and search.', 'vulocart' ) } onClose={ () => setIsNamingView( false ) } onSave={ saveCurrentView } /> }
 		</ContainerComponent>
 	);
 }

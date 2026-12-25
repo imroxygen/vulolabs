@@ -88,6 +88,18 @@ class Currency {
 	}
 
 	/**
+	 * A percentage of an amount, rounded to the currency's decimals.
+	 *
+	 * @param float       $amount   Amount.
+	 * @param float       $percent  Percentage, from 0 to 100.
+	 * @param string|null $currency ISO 4217 code; empty means the store currency.
+	 * @return float
+	 */
+	public static function percent_of( float $amount, float $percent, $currency = null ): float {
+		return self::round( $amount * $percent / 100, $currency );
+	}
+
+	/**
 	 * The upper-case code, or the store currency when none is given.
 	 *
 	 * @param string|null $currency ISO 4217 code.
@@ -97,7 +109,7 @@ class Currency {
 		$code = strtoupper( trim( (string) $currency ) );
 
 		if ( '' === $code ) {
-			$settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+			$settings = Utill::settings();
 			$code     = strtoupper( (string) $settings['default_currency'] );
 		}
 

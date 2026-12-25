@@ -15,8 +15,6 @@
 	--vc-border-soft: #f0f0f3;
 	--vc-surface: #fff;
 	--vc-surface-hover: #fbfbfc;
-	--vc-quiet: #f1f1f4;
-	--vc-lavender: #f0ebfe;
 	--vc-radius: 0.5rem;
 	--vc-radius-card: 14px;
 
@@ -569,7 +567,6 @@
 	// ⋮ / ✎ icon buttons: a 36px square with a hairline border, the same height as the buttons beside it.
 	.vulocart-more-button,
 	.vulocart-views-menu-button,
-	.vulocart-status-edit,
 	.title-right-section .popup-icon,
 	.table-action-wrapper .popup-icon {
 		display: inline-grid;
@@ -794,6 +791,13 @@
 		min-width: 16rem;
 		max-width: 36rem;
 		min-height: 0;
+
+		// As wide as the name, so a longer one is not cut off.
+		@supports (field-sizing: content) {
+			width: auto;
+			field-sizing: content;
+		}
+
 		margin: -1px 0 -1px -0.375rem;
 		padding: 0 0.375rem;
 		border: 1px solid transparent;
@@ -966,9 +970,127 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 }
 
+// The same for the main cell of a Pro list (Pro's RecordCell), whose table can come without a checkbox column.
+body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table:has(.vc-record) {
+	.admin-table-header .header-row .header-col:first-child:not(.select):not(.id):not(.drag):not(.expand),
+	.admin-table-header .header-row .header-col.select + .header-col:not(.select):not(.id):not(.drag):not(.expand),
+	.admin-table-body .admin-row .admin-column:first-child:not(.select):not(.id):not(.drag):not(.expand),
+	.admin-table-body .admin-row .admin-column.select + .admin-column:not(.select):not(.id):not(.drag):not(.expand) {
+		flex: 1.75 1 0;
+	}
+}
+
+// A status is a small coloured dot and a word, never a filled chip: green good, amber (an open dot) waiting, red wrong,
+// grey over. Lists write it as `.vc-status`; zyra's own cells write `.admin-badge`, which is drawn the same way here.
+.admin-main-wrapper.admin-main-wrapper {
+	.vc-status:is(.is-good, .is-wait, .is-bad, .is-off),
+	.admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive, .zyra-green, .zyra-yellow):not(.popup-icon) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		width: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1.4;
+		letter-spacing: 0;
+		text-transform: none;
+		white-space: nowrap;
+
+		&::before {
+			flex: none;
+			box-sizing: border-box;
+			width: 0.375rem;
+			height: 0.375rem;
+			border-radius: 50%;
+			background: currentColor;
+			content: "";
+		}
+	}
+
+	.vc-status.is-good,
+	.admin-badge:is(.badge-active, .zyra-green):not(.popup-icon) {
+		color: #12804a;
+	}
+
+	.vc-status.is-wait,
+	.admin-badge.badge-pending:not(.popup-icon) {
+		color: #b45309;
+
+		&::before {
+			border: 1.5px solid currentColor;
+			background: transparent;
+		}
+	}
+
+	.vc-status.is-bad,
+	.admin-badge.badge-danger:not(.popup-icon) {
+		color: #c02626;
+	}
+
+	.vc-status.is-off,
+	.admin-badge:is(.badge-inactive, .zyra-yellow):not(.popup-icon) {
+		color: #75747f;
+	}
+
+	// zyra colours its own badge names with `!important`.
+	.admin-badge:is(.zyra-green, .zyra-yellow):not(.popup-icon) {
+		padding: 0 !important;
+		background: none !important;
+	}
+
+	.admin-badge.zyra-green:not(.popup-icon) {
+		color: #12804a !important;
+	}
+
+	.admin-badge.zyra-yellow:not(.popup-icon) {
+		color: #75747f !important;
+	}
+
+	// zyra makes the badge of its InformationItemComponent a block, which would drop the dot.
+	.info-item .admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive):not(.popup-icon) {
+		display: inline-flex !important;
+	}
+
+	// The name of a row: ink, and purple only under the pointer.
+	:is(a, button).vc-record-title:not(:hover, :focus-visible),
+	.vc-record-title a:not(:hover, :focus-visible) {
+		color: #16151d;
+	}
+
+	// A plain tag (a type, a count): quiet grey.
+	.admin-badge:is(.badge-info, .blue, .zyra-blue):not(.popup-icon) {
+		margin: 0;
+		padding: 0.0625rem 0.4375rem;
+		border: 0;
+		border-radius: 0.375rem;
+		background: #f1f1f4;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0;
+		text-transform: none;
+		color: #55545f;
+	}
+
+	// Units or money that came in and went out.
+	.vc-plus {
+		color: #12804a;
+	}
+
+	.vc-minus {
+		color: #c02626;
+	}
+}
+
 // Page tabs of an engine screen (Inventory, AI, ...): the same underline tabs as a table's status tabs above.
 .admin-main-wrapper.admin-main-wrapper .vulocart-engine-tabs {
 	display: flex;
+	flex-shrink: 0;
+	width: 100%;
 	flex-wrap: wrap;
 	gap: 1.5rem;
 	margin: 0 0 1.25rem;
@@ -1086,25 +1208,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	padding: 1rem 1rem 1rem 1.5rem;
 }
 
-
-// Settings → Advanced → Debug log: the viewer takes the full width of the page.
-.admin-main-wrapper.admin-main-wrapper .vulocart-debug-log {
-	width: 100%;
-	padding: 1.25rem 0 0;
-
-	&__desc {
-		margin: 0 0 1rem;
-		font-size: 0.8125rem;
-		color: var(--vc-muted);
-	}
-
-	.section-log-container,
-	.log-container-wrapper {
-		width: 100%;
-		max-width: none;
-	}
-}
-
 // =============================================================================================================
 // Educube patterns: breadcrumbs, the settings panel, table row actions and status badges.
 // =============================================================================================================
@@ -1150,56 +1253,8 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		}
 	}
 
-
-	// A lifecycle status as a coloured dot and a word ("● Published"), the way Educube shows course and user status.
-	.vulocart-status-dot {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--vc-muted);
-		white-space: nowrap;
-
-		&::before {
-			content: '';
-			width: 0.4375rem;
-			height: 0.4375rem;
-			border-radius: 50%;
-			background: currentColor;
-		}
-
-		&.is-published,
-		&.is-active {
-			color: #12804a;
-		}
-
-		&.is-draft,
-		&.is-pending {
-			color: #b45309;
-		}
-
-		&.is-archived,
-		&.is-inactive {
-			color: #6e6d7a;
-		}
-	}
-
-	// A kind or category ("Physical", "Beginner"): a soft grey pill.
-	.admin-badge.vulocart-type-badge {
-		border-color: transparent;
-		background: #f0f0f4;
-		color: #4b4a57;
-		text-transform: capitalize;
-	}
-
-	.vulocart-product-entity {
-		min-width: 0;
-	}
-
 	// Stat labels ("Total spent", "Orders"): sentence case, like Educube's stat strip, not tiny uppercase.
-	.vulocart-cust-summary-label,
-	.vulocart-customer-stat-label {
+	.vulocart-cust-summary-label {
 		font-size: 0.8125rem;
 		font-weight: 500;
 		letter-spacing: 0;
@@ -1615,7 +1670,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 }
 
-
 // ---- Page titles: one type style on every screen (lists, settings, editors, the type chooser) ----
 // 26px bold in a neutral near-black with slightly tightened tracking, like Educube's page titles; the navy ink at 28px
 // read heavy. The description sits 4px under it in the muted body size.
@@ -1630,8 +1684,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		letter-spacing: -0.015em;
 	}
 
-	.title-section .typography-desc,
-	.vulocart-product-edit-subtitle {
+	.title-section .typography-desc {
 		margin: 0.25rem 0 0;
 		color: var(--vc-muted);
 		font-size: 0.875rem;

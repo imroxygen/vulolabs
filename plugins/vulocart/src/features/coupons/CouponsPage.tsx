@@ -1,11 +1,11 @@
 /* global vulocartLocalizer */
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import axios from 'axios';
 import { InformationItemComponent } from '@zyra/components';
 import { ResourceList } from '../../components/ResourceList/ResourceList';
 import { fetchAll } from '../../components/ResourceList/ListKit';
 import { formatWpLocalDateTime } from '../../services/formatWpDate';
+import { client } from '../../lib/client';
 
 type Coupon = {
 	id: number;
@@ -26,11 +26,6 @@ type Coupon = {
 
 /** Only the Subscriptions module of VuloCart Pro charges again after the first payment. */
 const HAS_SUBSCRIPTIONS = vulocartLocalizer.active_modules.includes( 'recurring-billing' );
-
-const client = axios.create( {
-	baseURL: `${ vulocartLocalizer.apiUrl }/${ vulocartLocalizer.restUrl }`,
-	headers: { 'X-WP-Nonce': vulocartLocalizer.nonce },
-} );
 
 /** Whether a coupon can be used today, as the list shows it. */
 const isExpired = ( row: Coupon ) => !! row.expires_at && new Date( row.expires_at.replace( ' ', 'T' ) ) < new Date();

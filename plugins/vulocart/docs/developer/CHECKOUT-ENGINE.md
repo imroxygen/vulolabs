@@ -65,7 +65,7 @@ In `single_page` mode every step is shown stacked with one "Place order" action;
 
 ### What the shopper (and the merchant) can change
 
-`options.ts` decides which steps and optional fields are shown: the site choice from Settings → Checkout (`checkout_steps`, `checkout_fields`) or an override set on a checkout block. Customer and Payment are always shown. `applyStepOptions()` limits and orders the steps; steps added by a module keep their place and Confirmation is never touched.
+`options.ts` decides which steps and optional fields are shown: the site choice from Settings → Checkout (`checkout_steps`, `checkout_fields`) or an override set on a checkout block. Customer and Payment are always shown. `applyStepOptions()` limits and orders the steps; steps added by a module keep their place and Confirmation is never touched. `visibleSteps()` then leaves out what this order does not need: Shipping when nothing ships, and Review when there is a Payment step, which takes over its extras and the Place order button. The block editor's preview uses the same functions.
 
 ## Sessions
 

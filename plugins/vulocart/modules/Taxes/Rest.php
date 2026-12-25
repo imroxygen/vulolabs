@@ -7,6 +7,7 @@
 
 namespace VuloCart\Taxes;
 
+use VuloCart\RestAPI\Routes;
 use VuloCart\Taxes\Application\Presets;
 
 defined( 'ABSPATH' ) || exit;
@@ -23,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * The route base.
@@ -44,94 +47,18 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        $ns    = VuloCart()->rest_namespace;
-        $admin = array( $this, 'can_manage' );
-
-        register_rest_route(
-            $ns,
-            '/taxes/rate',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_rate' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            $ns,
-            '/taxes/classes',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'list_classes' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_class' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $ns,
-            '/taxes/classes/(?P<slug>[a-z0-9-]+)',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'delete_class' ),
-                'permission_callback' => $admin,
-            )
-        );
-
-        register_rest_route(
-            $ns,
-            '/taxes/rates',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'list_rates' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_rate' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $ns,
-            '/taxes/rates/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_rate' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_rate' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $ns,
-            '/taxes/presets',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'list_presets' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'apply_preset' ),
-                    'permission_callback' => $admin,
-                ),
+                array( \WP_REST_Server::READABLE, '/taxes/rate', 'get_rate', '__return_true' ),
+                array( \WP_REST_Server::READABLE, '/taxes/classes', 'list_classes', 'can_manage' ),
+                array( \WP_REST_Server::CREATABLE, '/taxes/classes', 'create_class', 'can_manage' ),
+                array( \WP_REST_Server::DELETABLE, '/taxes/classes/(?P<slug>[a-z0-9-]+)', 'delete_class', 'can_manage' ),
+                array( \WP_REST_Server::READABLE, '/taxes/rates', 'list_rates', 'can_manage' ),
+                array( \WP_REST_Server::CREATABLE, '/taxes/rates', 'create_rate', 'can_manage' ),
+                array( \WP_REST_Server::EDITABLE, '/taxes/rates/(?P<id>\d+)', 'update_rate', 'can_manage' ),
+                array( \WP_REST_Server::DELETABLE, '/taxes/rates/(?P<id>\d+)', 'delete_rate', 'can_manage' ),
+                array( \WP_REST_Server::READABLE, '/taxes/presets', 'list_presets', 'can_manage' ),
+                array( \WP_REST_Server::CREATABLE, '/taxes/presets', 'apply_preset', 'can_manage' ),
             )
         );
     }

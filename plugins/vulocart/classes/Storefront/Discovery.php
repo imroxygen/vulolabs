@@ -7,6 +7,8 @@
 
 namespace VuloCart\Storefront;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -19,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Discovery {
+
+	use Routes;
 
 	/**
 	 * Block folders under `blocks/` this class owns.
@@ -61,16 +65,6 @@ class Discovery {
 		$shop = \VuloCart()->storefront->shop_url();
 
 		return $shop ? $shop : home_url( '/' );
-	}
-
-	/**
-	 * The product a block sits in.
-	 *
-	 * @param \WP_Block $block Block instance.
-	 * @return array<string, mixed>|null
-	 */
-	private function product_of( $block ) {
-		return isset( $block->context['vulocart/product'] ) ? $block->context['vulocart/product'] : null;
 	}
 
 	/**
@@ -149,7 +143,7 @@ class Discovery {
 	 * @return int
 	 */
 	private function columns( $attributes ): int {
-		$settings = wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS );
+		$settings = \VuloCart\Utill::settings();
 		$columns  = (int) ( ! empty( $attributes['columns'] ) ? $attributes['columns'] : $settings['listing_columns'] );
 
 		return max( 1, min( 6, $columns ? $columns : 4 ) );
@@ -164,7 +158,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function render_recently_viewed( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 		$count   = max( 1, min( 12, (int) ( isset( $attributes['count'] ) ? $attributes['count'] : 4 ) ) );
 
 		return sprintf(
@@ -187,7 +181,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function render_share( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -239,7 +233,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function add_after_purchase( $content, $parsed, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassAfterLastUsed
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 
 		if ( ! $product || has_block( 'vulocart/product-share' ) || ! apply_filters( 'vulocart_auto_product_share', true, $product ) ) {
 			return $content;
@@ -257,7 +251,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function add_compare_button( $content, $parsed, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassAfterLastUsed
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 
 		if ( ! $product || ! \VuloCart()->storefront->url_for_block( 'vulocart/product-compare' ) ) {
 			return $content;
@@ -276,10 +270,12 @@ class Discovery {
 	 * @return void
 	 */
 	public function register_routes(): void {
-		$namespace = \VuloCart()->rest_namespace;
-
-		register_rest_route( $namespace, '/storefront/cards', array( 'methods' => \WP_REST_Server::READABLE, 'callback' => array( $this, 'get_cards' ), 'permission_callback' => '__return_true' ) );
-		register_rest_route( $namespace, '/storefront/compare', array( 'methods' => \WP_REST_Server::READABLE, 'callback' => array( $this, 'get_compare' ), 'permission_callback' => '__return_true' ) );
+		$this->add_routes(
+			array(
+				array( \WP_REST_Server::READABLE, '/storefront/cards', 'get_cards', '__return_true' ),
+				array( \WP_REST_Server::READABLE, '/storefront/compare', 'get_compare', '__return_true' ),
+			)
+		);
 	}
 
 	/**

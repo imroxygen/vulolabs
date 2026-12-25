@@ -8,6 +8,9 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Review\Review as ReviewEntity;
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Paged;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,6 +30,9 @@ defined( 'ABSPATH' ) || exit;
  */
 class Reviews extends \WP_REST_Controller {
 
+    use AdminOnly;
+    use Routes;
+
     /**
      * REST base for this controller's routes.
      *
@@ -40,48 +46,14 @@ class Reviews extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => '__return_true',
-                ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item' ),
             )
         );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-    }
-
-    /**
-     * Checks whether the current user can moderate reviews.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -115,23 +87,20 @@ class Reviews extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page        = absint( $request->get_param( 'page' ) ? $request->get_param( 'page' ) : 1 );
-        $per_page    = absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 );
-        $status      = sanitize_key( (string) $request->get_param( 'status' ) );
+        $per_page   = Paged::size( $request );
+        $status     = sanitize_key( (string) $request->get_param( 'status' ) );
         $product_id = absint( $request->get_param( 'product_id' ) );
 
         $result = VuloCart()->review_service->list_reviews(
             array(
-                'page'        => $page,
-                'per_page'    => $per_page,
-                'status'      => $status,
+                'page'       => Paged::page( $request ),
+                'per_page'   => $per_page,
+                'status'     => $status,
                 'product_id' => $product_id,
             )
         );
 
-        $response = rest_ensure_response( array_map( array( $this, 'prepare_review_for_response' ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / max( 1, $per_page ) ) );
+        $response = Paged::response( array_map( array( $this, 'prepare_review_for_response' ), $result['data'] ), (int) $result['total'], $per_page );
 
         foreach ( VuloCart()->review_service->count_reviews_by_status() as $status_value => $count ) {
             $response->header( 'X-WP-Count-' . $status_value, (string) $count );

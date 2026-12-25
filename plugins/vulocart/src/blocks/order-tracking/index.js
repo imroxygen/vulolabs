@@ -1,24 +1,17 @@
 import { registerBlockType } from '@wordpress/blocks';
-import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
+import { Disabled } from '@wordpress/components';
+import { TrackingPreview } from './TrackingForm';
 
 registerBlockType( 'vulocart/order-tracking', {
 	edit: () => {
-		const blockProps = useBlockProps( {
-			style: {
-				border: '1px dashed #8c8f94',
-				padding: '24px',
-				textAlign: 'center',
-				color: '#50575e',
-			},
-		} );
+		const blockProps = useBlockProps();
 
 		return (
 			<div { ...blockProps }>
-				{ __(
-					'VuloCart Order Tracking - lets a guest look up their order by number + access token.',
-					'vulocart'
-				) }
+				<Disabled>
+					<TrackingPreview />
+				</Disabled>
 			</div>
 		);
 	},

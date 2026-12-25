@@ -1,14 +1,13 @@
 import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import type { AxiosInstance } from 'axios';
-import { __ } from '@wordpress/i18n';
-import { NoticeManager, PopupComponent } from '@zyra/components';
+import { NoticeManager } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 
 /**
- * Small shared pieces for the list pages built on `ResourceList` (coupons, shipping zones and rates): the page's
+ * Small shared pieces for the list pages built on `ResourceList`, Free's and Pro's: the page's
  * primary "Add New" button in the header's top-right, one card holding a searchable table, create/edit in a popup,
- * and a lightbox confirm before anything destructive. vulocart-pro has its own copy (its bundle is separate).
+ * and a lightbox confirm before anything destructive. vulocart-pro's bundle includes this file.
  */
 
 export interface HeaderButton {
@@ -63,50 +62,7 @@ export function notify( type: 'success' | 'error', message: string, key = 'vuloc
 	NoticeManager.add( { uniqueKey: key, type, position: 'float', message } );
 }
 
-interface ConfirmPopupProps {
-	open: boolean;
-	title: string;
-	message: string;
-	confirmText?: string;
-	onConfirm: () => void;
-	onCancel: () => void;
-}
-
-/** The lightbox confirmation used in place of `window.confirm()`. */
-export function ConfirmPopup( { open, title, message, confirmText, onConfirm, onCancel }: ConfirmPopupProps ) {
-	return (
-		<PopupComponent position="lightbox" open={ open } onClose={ onCancel } width={ 31.25 } height="auto">
-			<div className="popup-confirm">
-				<i className="popup-icon adminfont-suspended admin-badge zyra-red"></i>
-				<div className="title">{ title }</div>
-				<div className="desc">{ message }</div>
-				<ButtonInput
-					position="center"
-					buttons={ [
-						{ icon: 'close', text: __( 'Cancel', 'vulocart' ), color: 'red', onClick: onCancel },
-						{ icon: 'delete', text: confirmText ?? __( 'Delete', 'vulocart' ), onClick: onConfirm },
-					] }
-				/>
-			</div>
-		</PopupComponent>
-	);
-}
-
-/** Status → badge colour shared by the list pages. */
-export const STATUS_COLOR: Record< string, string > = {
-	active: 'green',
-	paid: 'green',
-	published: 'green',
-	past_due: 'red',
-	failed: 'red',
-	paused: 'yellow',
-	pending: 'yellow',
-	draft: 'yellow',
-	canceled: 'red',
-	cancelled: 'red',
-	refunded: 'blue',
-	inactive: 'yellow',
-};
+export { ConfirmPopup } from '../ConfirmPopup/ConfirmPopup';
 
 interface TableQuery {
 	paged?: number | string;

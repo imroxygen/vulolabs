@@ -7,6 +7,10 @@
 
 namespace VuloCart\Coupons;
 
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\CartToken;
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -22,6 +26,9 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
+    use Routes;
 
     /**
      * Codes that don't work one address may try in 15 minutes (apply()).
@@ -68,81 +75,17 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        $namespace = VuloCart()->rest_namespace;
-        $admin     = array( $this, 'admin_permissions_check' );
-
-        register_rest_route(
-            $namespace,
-            '/coupons',
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => $admin,
-                ),
+                array( \WP_REST_Server::READABLE, '/coupons', 'get_items' ),
+                array( \WP_REST_Server::CREATABLE, '/coupons', 'create_item' ),
+                array( \WP_REST_Server::EDITABLE, '/coupons/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/coupons/(?P<id>\d+)', 'delete_item' ),
+                array( \WP_REST_Server::READABLE, '/coupons/applied', 'applied', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/coupons/apply', 'apply', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/coupons/remove', 'remove', '__return_true' ),
             )
         );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/applied',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'applied' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/apply',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'apply' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/remove',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'remove' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-    }
-
-    /**
-     * Whether the current user can manage coupons.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -354,11 +297,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function delete_item( $request ) {
-        if ( ! $this->coupons->delete( absint( $request->get_param( 'id' ) ) ) ) {
-            return new \WP_Error( 'vulocart_coupon_not_found', esc_html__( 'No coupon exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( array( 'deleted' => true ) );
+        return $this->deleted( $this->coupons->delete( absint( $request->get_param( 'id' ) ) ), 'vulocart_coupon_not_found', __( 'No coupon exists with this id.', 'vulocart' ) );
     }
 
     /**
@@ -368,10 +307,7 @@ class Rest extends \WP_REST_Controller {
      * @return \VuloCart\Cart\Domain\Cart|\WP_Error
      */
     private function cart( $request ) {
-        $token = $request->get_header( 'X-Cart-Token' );
-        $token = $token ? $token : (string) $request->get_param( 'cart_token' );
-        $token = substr( (string) preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $token ), 0, 64 );
-        $cart  = '' !== $token ? VuloCart()->cart_service->find_cart( $token ) : null;
+        $cart = CartToken::cart( $request );
 
         if ( ! $cart || empty( $cart->items ) ) {
             return new \WP_Error( 'vulocart_empty_cart', esc_html__( 'Your cart is empty.', 'vulocart' ), array( 'status' => 400 ) );

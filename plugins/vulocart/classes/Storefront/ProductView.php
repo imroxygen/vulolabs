@@ -181,6 +181,8 @@ class ProductView {
 			'price_id'  => $default && isset( $default['id'] ) ? (string) $default['id'] : '',
 			'quick_add' => ! $unavailable && 1 === count( $buyable ) && in_array( $product->type, self::QUICK_ADD_TYPES, true ),
 			'cta'       => self::cta_label( (string) $product->type ),
+			// Text of a card's link to the product when it cannot be added from there; '' for the usual one.
+			'link_label' => '',
 			// Shown but not sellable: its subtype needs a module that is off (ProductTypes::purchase_block_reason()).
 			'unavailable' => $unavailable,
 			// Said instead of "In stock" when a module has something better to say ("Pre-order").

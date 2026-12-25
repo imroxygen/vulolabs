@@ -27,7 +27,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Application\ReviewService` | `classes/Application/ReviewService.php` | Where Review business logic lives - backs `classes/RestAPI/Controllers/Reviews.php` |
 | `VuloCart\Application\TermService` | `classes/Application/TermService.php` | Where Category/Brand/Collection business logic lives - backs `classes/RestAPI/Controllers/Terms.php`'s three taxonomy-scoped route sets |
 | `VuloCart\Currency` | `classes/Currency.php` | Decimals of a currency (0 for JPY, KRW and other zero-decimal currencies, 3 for BHD, KWD and others, else 2; filter `vulocart_currency_decimals`), `round()` to them, and `code()`, the store currency. Every total is rounded with it, and Stripe and PayPal amounts are converted with it. Also converts prices to the currency a shopper uses (see [EXTENSION-POINTS](EXTENSION-POINTS.md#other-currencies)) |
-| `VuloCart\Block` | `classes/Block.php` | Each `src/blocks/{name}/` folder is built into `assets/js/block/{name}/` (with its block.json copied alongside) |
+| `VuloCart\Block` | `classes/Block.php` | Each `src/blocks/{name}/` folder is built into `assets/js/block/{name}/` (with its block.json copied alongside). Gives the storefront (`vulocartFrontendData`) and the editor's previews (`vulocartEditorData`) their settings |
 | `VuloCart\Migration\MigratorInterface` (interface) | `classes/Migration/MigratorInterface.php` | One "move a store from another plugin" migrator: id, label, whether the plugin is active, its plugin files, its ordered `steps()`, `count()` per step and `migrate_batch( step, page )`. Same shape as VuloForm's and VuloPilot's migrators, in batches |
 | `VuloCart\Migration\AbstractMigrator` | `classes/Migration/AbstractMigrator.php` | The source-id → VuloCart-id mapping (table `vulocart_migration_map`, created on first use), skipping what was migrated before, per-record error reporting and the per-step `summary()`. A record left out on purpose is mapped to 0. Also what every migrator needs: `migrate_term()`, `write_order()` (date, refunds, exchange rate, customer, download links), `rest()`, `price_notices()` |
 | `VuloCart\Migration\WooCommerceMigrator` | `classes/Migration/WooCommerceMigrator.php` | Copies categories, tags, brands, products (variable ones with their variants), coupons, customers and orders from WooCommerce, reading through WooCommerce's API (posts or HPOS) and writing products and coupons through VuloCart's REST routes. `notices()` flags a different currency or tax-inclusive pricing |
@@ -68,7 +68,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\RestAPI\Controllers\Attributes` | `classes/RestAPI/Controllers/Attributes.php` | Backs the Products menu's "Attributes" admin page (`src/pages/Attributes/`) |
 | `VuloCart\RestAPI\Controllers\Checkout` | `classes/RestAPI/Controllers/Checkout.php` | VuloCart Checkout REST controller - the Checkout Engine's own routes |
 | `VuloCart\RestAPI\Controllers\Dashboard` | `classes/RestAPI/Controllers/Dashboard.php` | One read-only summary for the VuloCart → Dashboard page (`src/pages/Dashboard/`): sales figures for a date range (with the previous range for comparison), a daily series, what needs the merchant's attention, recent orders, top… |
-| `VuloCart\RestAPI\Controllers\Reports` | `classes/RestAPI/Controllers/Reports.php` | The sales report behind VuloCart → Reports: totals against the period before, a day/week/month series, top products, payment methods and coupons |
+| `VuloCart\RestAPI\Controllers\Reports` | `classes/RestAPI/Controllers/Reports.php` | The sales report behind VuloCart → Reports: totals against the period before, a day/week/month series, top products and those that lost sales, returning customers, payment methods and coupons. What the screen makes of it (the main reason, what to act on) is in `src/pages/Reports/insights.ts` |
 | `VuloCart\RestAPI\Controllers\Inventory` | `classes/RestAPI/Controllers/Inventory.php` | Backs the Products menu's "Inventory" admin page (`src/pages/Inventory/`) - a specialized, admin-only view over the existing `vulocart_products` table (Application\ProductService), not a new domain entity of its own:… |
 | `VuloCart\RestAPI\Controllers\Modules` | `classes/RestAPI/Controllers/Modules.php` | `GET` / `POST /vulocart/v1/modules`: reads and changes which modules are active |
 | `VuloCart\RestAPI\Controllers\ProductTypes` | `classes/RestAPI/Controllers/ProductTypes.php` | Product Types REST controller: backs the "Product Types" page of the Products menu (`src/pages/ProductTypes/`) |
@@ -88,6 +88,15 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Storefront\Storefront` | `classes/Storefront/Storefront.php` | The block-based shop: a Product Collection that queries the catalog and a set of small blocks (filters, template, image, title, price, summary, add to cart, pagination, no results) that a site editor can rearrange, restyle or… |
 | `VuloCart\Utill` | `classes/Utill.php` | Central registry of table names, option keys and setting defaults used across the plugin |
 | `VuloCart\VuloCart` | `classes/VuloCart.php` | Plugin bootstrap singleton: a plain-array container with magic `__get` / `__set`, created once by the global `VuloCart()` accessor |
+| `VuloCart\Infrastructure\Database\Table` (trait) | `classes/Infrastructure/Database/Table.php` | Reading and changing the rows of one table with an `id` column, for the class that owns it: `get_table()`, `find()`, `insert()`, `update()`, `delete()` and `count_rows()`. The class names its table in a `TABLE` constant (`Utill::TABLES[...]`) |
+| `VuloCart\Infrastructure\Database\CustomerRows` (trait) | `classes/Infrastructure/Database/CustomerRows.php` | Rows with a `customer_id`: listing and deleting what belongs to one customer. Goes with `Table` |
+| `VuloCart\Infrastructure\Database\Rows` | `classes/Infrastructure/Database/Rows.php` | The queries the repositories have in common: a page of rows, counts, the rows of one record |
+| `VuloCart\Infrastructure\Database\Schema` | `classes/Infrastructure/Database/Schema.php` | Whether a module's tables must be created or upgraded; asked before `dbDelta()` |
+| `VuloCart\RestAPI\AdminOnly` (trait) | `classes/RestAPI/AdminOnly.php` | The `permission_callback` of routes only administrators may use |
+| `VuloCart\RestAPI\Routes` (trait) | `classes/RestAPI/Routes.php` | Registers routes from a short list and answers requests to delete |
+| `VuloCart\RestAPI\Paged` | `classes/RestAPI/Paged.php` | Answers a list one page at a time, with its total headers |
+| `VuloCart\RestAPI\CartToken` | `classes/RestAPI/CartToken.php` | The cart a storefront request is about, from its `X-Cart-Token` header |
+| `VuloCart\Scheduled` (trait) | `classes/Scheduled.php` | A task WordPress runs again and again: scheduled on `init`, stopped with its module. The class sets `HOOK`, `EVERY` and `FIRST_RUN_IN` |
 
 ## `modules/Address`
 
@@ -186,6 +195,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Order\Install` | `modules/Order/Install.php` | Owns `vulocart_orders`/`vulocart_order_items` - same module-owned-table, version-gated activation-hook pattern VuloCart\Cart\Install and `vulocart-pro`'s `Passport\Util` already establish |
 | `VuloCart\Order\Module` | `modules/Order/Module.php` | An order is built from a cart, so this module is only available while the Cart module is active (see is_compatible()) |
 | `VuloCart\Order\Rest` | `modules/Order/Rest.php` | `POST /orders` (create from a cart) and `GET /orders/track` are public, because a guest placing an order and checking on it has no WordPress session |
+| `VuloCart\Order\Application\CheckoutTotal` | `modules/Order/Application/CheckoutTotal.php` | What a cart costs in the end: products, shipping, tax and other charges, less discounts. The Review step, the payment and the order all use it |
 
 ## `modules/Payment`
 
@@ -208,6 +218,8 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Payment\Install` | `modules/Payment/Install.php` | Owns `vulocart_payment_transactions` - the Payment Framework's own audit ledger, one row per gateway call (intent/authorize/capture/ refund/cancel/webhook), independent of `vulocart_orders` (a row can exist before an order… |
 | `VuloCart\Payment\Module` | `modules/Payment/Module.php` | Payment module: the payment framework and the built-in gateways (offline, Stripe, PayPal). Also copies the keys of vulocart-pro's old Stripe and PayPal modules into the new settings once (`adopt_pro_gateway_settings()`) |
 | `VuloCart\Payment\Rest` | `modules/Payment/Rest.php` | `GET /payment/methods` and `POST /payment/intent` are public: a guest at checkout has no WordPress session. `POST /payments/webhook/{gateway}` is public too, because the caller is the gateway's own server; the gateway's… |
+| `VuloCart\Payment\Gateways\JsonRequest` | `modules/Payment/Gateways/JsonRequest.php` | Sends a request to a payment provider that answers in JSON (Stripe, PayPal, and Razorpay in Pro) |
+| `VuloCart\Payment\Gateways\OfflineGateway` | `modules/Payment/Gateways/OfflineGateway.php` | Base class of payment methods that move no money themselves |
 
 ## `modules/ProductReviews`
 

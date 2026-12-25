@@ -30,6 +30,18 @@ export function setCheckoutOptions( override?: Partial< CheckoutOptions > ): voi
 export const hasCheckoutField = ( field: string ): boolean => current.fields.includes( field );
 
 /**
+ * The steps a shopper goes through. Confirmation comes after them. Review folds into Payment when both exist: the order
+ * summary beside the steps already shows what is being bought, so a separate "Review" page only repeated it; Payment then
+ * carries the extras and the Place order button. With nothing to ship (downloads, donations, e-gift cards) there is no
+ * Shipping step.
+ */
+export function visibleSteps< T extends { id: string } >( steps: T[], ships: boolean ): T[] {
+	const hasPayment = steps.some( ( step ) => 'payment' === step.id );
+
+	return steps.filter( ( step ) => 'confirmation' !== step.id && ! ( hasPayment && 'review' === step.id ) && ! ( ! ships && 'shipping' === step.id ) );
+}
+
+/**
  * The server's steps, limited and ordered by the chosen list. A step that is not one of the managed ones (added by a
  * module) keeps its place; Confirmation is never touched.
  */

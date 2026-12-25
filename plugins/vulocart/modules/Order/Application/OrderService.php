@@ -139,27 +139,6 @@ class OrderService {
     }
 
     /**
-     * Resolves an optional sibling module's own service off the main
-     * plugin container, without hard-failing when that module isn't
-     * active - `VuloCart()->$key`'s magic `__get()` throws for an unknown
-     * container key (VuloCart.php's own docblock), so this is how
-     * OrderService reaches for Shipping/Taxes/Payment the same
-     * "gracefully absent" way every other toggleable-module dependency in
-     * this codebase already works, without taking a hard constructor
-     * dependency on three more optional modules the way it does on Cart.
-     *
-     * @param string $key Container key, e.g. 'shipping_service'.
-     * @return mixed|null Null if no module registered that service.
-     */
-    private function resolve_optional_service( string $key ) {
-        try {
-            return VuloCart()->$key; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- magic __get(), not a real property.
-        } catch ( \Exception $e ) {
-            return null;
-        }
-    }
-
-    /**
      * Converts a cart into a placed order: snapshots every line item
      * (title, price, currency), computes shipping/tax via the Shipping/
      * Taxes modules when active (0.0 either way when they're not -
@@ -218,7 +197,7 @@ class OrderService {
      * @return \InvalidArgumentException What to throw instead.
      */
     private function with_payment_returned( \InvalidArgumentException $refusal, string $payment_id, string $cart_token ): \InvalidArgumentException {
-        $payment_service = '' !== $payment_id ? $this->resolve_optional_service( 'payment_service' ) : null;
+        $payment_service = '' !== $payment_id ? ( VuloCart()->payment_service ?? null ) : null;
 
         if ( ! $payment_service ) {
             return $refusal;
@@ -321,8 +300,9 @@ class OrderService {
             $shipping_address = null;
         }
 
-        $shipping_service = $this->resolve_optional_service( 'shipping_service' );
+        $shipping_service = VuloCart()->shipping_service ?? null;
         $shipping_cost    = 0.0;
+        $shipping_name    = '';
 
         if ( $shipping_service && $this->cart_service->needs_shipping( $cart ) ) {
             $shipping_context = $shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] );
@@ -333,45 +313,18 @@ class OrderService {
             }
 
             $shipping_cost = $shipping_method ? $shipping_service->calculate_cost( $shipping_method, $shipping_context ) : 0.0;
+            $shipping_name = $shipping_method ? $shipping_service->method_label( $shipping_method, $shipping_context ) : '';
         }
 
-        $tax_service = $this->resolve_optional_service( 'tax_service' );
-        $tax         = $tax_service
-            ? $tax_service->calculate_cart(
-                $cart,
-                $shipping_address,
-                $billing_address,
-                (float) $shipping_cost,
-                array(
-                    'cart_token'     => $cart_token,
-                    'customer_email' => $customer_email,
-                )
-            )
-            : array( 'amount' => 0.0 );
-        $tax_amount  = (float) $tax['amount'];
-
-        $payment_service        = $this->resolve_optional_service( 'payment_service' );
+        $payment_service        = VuloCart()->payment_service ?? null;
         $initial_payment_status = $payment_service ? $payment_service->get_initial_payment_status() : PaymentStatus::PENDING;
 
-        $charges = \VuloCart\Order\Domain\OrderCharges::for_cart( $cart );
-        $total   = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount + \VuloCart\Order\Domain\OrderCharges::total( $charges ), $cart->currency );
-
-        // Same `vulocart_order_total` filter, same $context shape, as
-        // Review\Application\OrderReviewService::build_summary()'s own
-        // preview computation - that method's own docblock explains why
-        // this is filter-resolved from the checkout session rather than a
-        // new parameter here.
-        $total = (float) apply_filters(
-            'vulocart_order_total',
-            $total,
-            array(
-                'cart_token'    => $cart_token,
-                'subtotal'      => $totals['subtotal'],
-                'shipping_cost' => $shipping_cost,
-                'tax_amount'    => $tax_amount,
-                'charges'       => $charges,
-            )
-        );
+        // The same sum the Review step showed.
+        $sum        = CheckoutTotal::of( $cart, (float) $totals['subtotal'], (float) $shipping_cost, $shipping_address, $billing_address, (string) $cart_token, $customer_email );
+        $tax        = $sum['tax'];
+        $tax_amount = (float) $tax['amount'];
+        $charges    = $sum['charges'];
+        $total      = $sum['total'];
 
         // Nothing to pay (a 100% coupon, a gift card covering it all): the order is paid as placed and no gateway is
         // asked to charge 0, which Stripe and PayPal refuse.
@@ -435,6 +388,10 @@ class OrderService {
         }
 
         $order->exchange_rate = self::exchange_rate( $cart->currency );
+
+        if ( '' !== $shipping_name ) {
+            $order->meta['shipping_label'] = $shipping_name;
+        }
 
         // The rates can change later; reports and invoices need those of the day.
         if ( isset( $tax['country'] ) ) {
@@ -630,7 +587,7 @@ class OrderService {
             );
         }
 
-        $payment_service = $this->resolve_optional_service( 'payment_service' );
+        $payment_service = VuloCart()->payment_service ?? null;
 
         if ( $payment_service && $order->payment_method ) {
             $result = $payment_service->refund_for_order( $order->payment_method, $order->gateway_transaction_id, $order->id, (float) $amount, (string) $order->currency );
@@ -920,6 +877,11 @@ class OrderService {
                 $value        = sanitize_text_field( (string) $fields[ $key ] );
                 $order->$key = '' === $value ? null : $value;
             }
+        }
+
+        // The name the shopper chose belongs to the method they chose.
+        if ( array_key_exists( 'shipping_method', $fields ) && is_array( $order->meta ) ) {
+            unset( $order->meta['shipping_label'] );
         }
 
         foreach ( array( 'shipping_address', 'billing_address' ) as $key ) {

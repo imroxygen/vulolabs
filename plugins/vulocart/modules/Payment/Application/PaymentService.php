@@ -80,15 +80,6 @@ class PaymentService {
     }
 
     /**
-     * Reads the stored settings option, defaults filled in.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_settings(): array {
-        return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
      * Every currently-usable payment method - backs `GET /payment/methods`,
      * the checkout wizard's own Payment step. A gateway with a `supports_currency()` method is left out for a currency
      * it cannot charge.
@@ -114,22 +105,6 @@ class PaymentService {
     }
 
     /**
-     * Whether a given method id is currently offered.
-     *
-     * @param string $method_id A candidate method id.
-     * @return bool
-     */
-    public function is_valid_method( string $method_id ): bool {
-        foreach ( $this->get_available_methods() as $method ) {
-            if ( $method['id'] === $method_id ) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
      * The payment status a new order starts at when no gateway ends up
      * running at all (Payment module inactive from the order's
      * perspective, or no payment method chosen) - the Payments tab's own
@@ -140,7 +115,7 @@ class PaymentService {
      * @return string
      */
     public function get_initial_payment_status(): string {
-        return (string) $this->get_settings()['default_payment_status'];
+        return (string) Utill::settings()['default_payment_status'];
     }
 
     /**
@@ -171,7 +146,7 @@ class PaymentService {
             isset( $extra['customer_email'] ) ? $extra['customer_email'] : null,
             isset( $extra['customer_name'] ) ? $extra['customer_name'] : null,
             isset( $extra['description'] ) ? $extra['description'] : '',
-            isset( $extra['capture_immediately'] ) ? $extra['capture_immediately'] : ( 'immediate' === $this->get_settings()['payment_capture_mode'] ),
+            isset( $extra['capture_immediately'] ) ? $extra['capture_immediately'] : ( 'immediate' === Utill::settings()['payment_capture_mode'] ),
             isset( $extra['save_payment_method'] ) ? $extra['save_payment_method'] : false,
             isset( $extra['saved_payment_method_ref'] ) ? $extra['saved_payment_method_ref'] : null,
             isset( $extra['payment_data'] ) ? $extra['payment_data'] : array(),
@@ -636,29 +611,7 @@ class PaymentService {
      * @return PaymentResult|null
      */
     public function capture_for_order( $payment_method, $gateway_transaction_id, int $order_id, $amount, string $currency, float $reference_amount = 0.0 ) {
-        $gateway = $payment_method ? $this->registry->get( $payment_method ) : null;
-
-        if ( ! $gateway ) {
-            return null;
-        }
-
-        $context = $this->build_context( null === $amount ? $reference_amount : (float) $amount, $currency, array( 'order_id' => $order_id ) );
-        $result  = $gateway->capture( (string) $gateway_transaction_id, $amount, $context );
-
-        $this->ledger->record(
-            array(
-                'order_id'               => $order_id,
-                'gateway'                => $payment_method,
-                'type'                   => 'capture',
-                'gateway_transaction_id' => $gateway_transaction_id,
-                'status'                 => $result->status,
-                'amount'                 => null === $amount ? $result->captured_amount : (float) $amount,
-                'currency'               => $currency,
-                'raw_response'           => $result->raw,
-            )
-        );
-
-        return $result;
+        return $this->settle( 'capture', $payment_method, $gateway_transaction_id, $order_id, $amount, $currency, $reference_amount );
     }
 
     /**
@@ -673,6 +626,22 @@ class PaymentService {
      * @return PaymentResult|null
      */
     public function refund_for_order( $payment_method, $gateway_transaction_id, int $order_id, $amount, string $currency, float $reference_amount = 0.0 ) {
+        return $this->settle( 'refund', $payment_method, $gateway_transaction_id, $order_id, $amount, $currency, $reference_amount );
+    }
+
+    /**
+     * Captures or refunds an order's payment, and writes it down.
+     *
+     * @param string      $action                 `capture` or `refund`, a method of the gateway.
+     * @param string|null $payment_method         Order's own `payment_method` value.
+     * @param string|null $gateway_transaction_id Order's own `gateway_transaction_id`.
+     * @param int         $order_id               Order id.
+     * @param float|null  $amount                 Amount; null for all of $reference_amount.
+     * @param string      $currency               ISO 4217 currency code.
+     * @param float       $reference_amount       What can be captured or refunded.
+     * @return PaymentResult|null Null when the order has no gateway.
+     */
+    private function settle( string $action, $payment_method, $gateway_transaction_id, int $order_id, $amount, string $currency, float $reference_amount ) {
         $gateway = $payment_method ? $this->registry->get( $payment_method ) : null;
 
         if ( ! $gateway ) {
@@ -680,16 +649,17 @@ class PaymentService {
         }
 
         $context = $this->build_context( null === $amount ? $reference_amount : (float) $amount, $currency, array( 'order_id' => $order_id ) );
-        $result  = $gateway->refund( (string) $gateway_transaction_id, $amount, $context );
+        $result  = $gateway->$action( (string) $gateway_transaction_id, $amount, $context );
+        $settled = 'capture' === $action ? $result->captured_amount : $result->refunded_amount;
 
         $this->ledger->record(
             array(
                 'order_id'               => $order_id,
                 'gateway'                => $payment_method,
-                'type'                   => 'refund',
+                'type'                   => $action,
                 'gateway_transaction_id' => $gateway_transaction_id,
                 'status'                 => $result->status,
-                'amount'                 => null === $amount ? $result->refunded_amount : (float) $amount,
+                'amount'                 => null === $amount ? $settled : (float) $amount,
                 'currency'               => $currency,
                 'raw_response'           => $result->raw,
             )
