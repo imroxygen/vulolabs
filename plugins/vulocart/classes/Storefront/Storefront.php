@@ -458,7 +458,7 @@ class Storefront {
 	 * @param \WP_Block $block Block instance.
 	 * @return array<string, mixed>|null
 	 */
-	private function product_of( $block ) {
+	public static function product_of( $block ) {
 		return isset( $block->context['vulocart/product'] ) ? $block->context['vulocart/product'] : null;
 	}
 
@@ -471,7 +471,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_image( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -545,7 +545,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_title( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -572,7 +572,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_price( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -611,7 +611,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_summary( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product || '' === $product['summary'] ) {
 			return '';
@@ -631,7 +631,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_add_to_cart( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $product ) {
@@ -838,7 +838,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_related( $attributes, $content, $block ) {
-		$current = $this->product_of( $block );
+		$current = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $current || ! $query ) {
@@ -963,7 +963,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_rating( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1005,7 +1005,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_reviews( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product || ! self::review_service() ) {
 			return '';
@@ -1110,7 +1110,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_breadcrumbs( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $product || ! $query ) {
@@ -1142,7 +1142,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_gallery( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1199,7 +1199,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_purchase( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $product ) {
@@ -1268,7 +1268,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_stock( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1304,7 +1304,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_trust( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1337,7 +1337,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_facts( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1454,7 +1454,7 @@ class Storefront {
 	 * @return string
 	 */
 	private function render_section( $key, $class, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';

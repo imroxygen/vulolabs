@@ -67,6 +67,31 @@
 		return cards;
 	}
 
+	/** Choices of whole numbers. */
+	function numbers( list ) {
+		return list.map( function ( n ) { return { label: String( n ), value: String( n ) }; } );
+	}
+
+	/** How many columns a list of products has. */
+	function columnsControl( props ) {
+		return el( SelectControl, {
+			label: __( 'Columns', 'vulocart' ),
+			value: String( props.attributes.columns ),
+			options: [ { label: __( 'Use the site setting', 'vulocart' ), value: '0' } ].concat( numbers( [ 2, 3, 4, 5, 6 ] ) ),
+			onChange: function ( v ) { props.setAttributes( { columns: Number( v ) } ); },
+		} );
+	}
+
+	/** How many products a list shows. */
+	function countControl( props ) {
+		return el( SelectControl, {
+			label: __( 'Products to show', 'vulocart' ),
+			value: String( props.attributes.count ),
+			options: numbers( [ 2, 3, 4, 5, 6, 8, 12 ] ),
+			onChange: function ( v ) { props.setAttributes( { count: Number( v ) } ); },
+		} );
+	}
+
 	registerBlockType( 'vulocart/product-collection', {
 		edit: function ( props ) {
 			var a = props.attributes;
@@ -114,14 +139,7 @@
 							onChange: function ( v ) { props.setAttributes( { layout: v } ); },
 						} ),
 						'list' !== a.layout &&
-							el( SelectControl, {
-								label: __( 'Columns', 'vulocart' ),
-								value: String( a.columns ),
-								options: [ { label: __( 'Use the site setting', 'vulocart' ), value: '0' } ].concat(
-									[ 2, 3, 4, 5, 6 ].map( function ( n ) { return { label: String( n ), value: String( n ) }; } )
-								),
-								onChange: function ( v ) { props.setAttributes( { columns: Number( v ) } ); },
-							} )
+							columnsControl( props )
 					)
 				),
 				el(
@@ -574,20 +592,8 @@
 							placeholder: __( 'You may also like', 'vulocart' ),
 							onChange: function ( v ) { props.setAttributes( { heading: v } ); },
 						} ),
-						el( SelectControl, {
-							label: __( 'Products to show', 'vulocart' ),
-							value: String( a.count ),
-							options: [ 2, 3, 4, 5, 6, 8, 12 ].map( function ( n ) { return { label: String( n ), value: String( n ) }; } ),
-							onChange: function ( v ) { props.setAttributes( { count: Number( v ) } ); },
-						} ),
-						el( SelectControl, {
-							label: __( 'Columns', 'vulocart' ),
-							value: String( a.columns ),
-							options: [ { label: __( 'Use the site setting', 'vulocart' ), value: '0' } ].concat(
-								[ 2, 3, 4, 5, 6 ].map( function ( n ) { return { label: String( n ), value: String( n ) }; } )
-							),
-							onChange: function ( v ) { props.setAttributes( { columns: Number( v ) } ); },
-						} ),
+						countControl( props ),
+						columnsControl( props ),
 						el( ToggleControl, {
 							label: __( 'Fill with newest products', 'vulocart' ),
 							help: __( 'When the category has too few other products, show the newest ones instead.', 'vulocart' ),
@@ -679,18 +685,8 @@
 					PanelBody,
 					{ title: __( 'Recently viewed', 'vulocart' ), initialOpen: true },
 					el( TextControl, { label: __( 'Heading', 'vulocart' ), value: a.heading, onChange: function ( v ) { props.setAttributes( { heading: v } ); } } ),
-					el( SelectControl, {
-						label: __( 'Products to show', 'vulocart' ),
-						value: String( a.count ),
-						options: [ 2, 3, 4, 5, 6, 8, 12 ].map( function ( n ) { return { label: String( n ), value: String( n ) }; } ),
-						onChange: function ( v ) { props.setAttributes( { count: Number( v ) } ); },
-					} ),
-					el( SelectControl, {
-						label: __( 'Columns', 'vulocart' ),
-						value: String( a.columns ),
-						options: [ { label: __( 'Use the site setting', 'vulocart' ), value: '0' } ].concat( [ 2, 3, 4, 5, 6 ].map( function ( n ) { return { label: String( n ), value: String( n ) }; } ) ),
-						onChange: function ( v ) { props.setAttributes( { columns: Number( v ) } ); },
-					} )
+					countControl( props ),
+					columnsControl( props )
 				)
 			);
 

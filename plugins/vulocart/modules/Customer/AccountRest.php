@@ -8,6 +8,7 @@
 namespace VuloCart\Customer;
 
 use VuloCart\Notifications\OrderSections;
+use VuloCart\RestAPI\Paged;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -215,23 +216,18 @@ class AccountRest extends \WP_REST_Controller {
      */
     public function get_orders( $request ) {
         $user     = wp_get_current_user();
-        $page     = max( 1, absint( $request->get_param( 'page' ) ) );
-        $per_page = min( 50, max( 1, absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 10 ) ) );
+        $per_page = Paged::size( $request, 10, 50 );
 
         $result = VuloCart()->order_service->list_orders(
             array(
-                'page'             => $page,
+                'page'             => Paged::page( $request ),
                 'per_page'         => $per_page,
                 'customer_user_id' => (int) $user->ID,
                 'customer_email'   => (string) $user->user_email,
             )
         );
 
-        $response = rest_ensure_response( array_map( fn( $order ) => $this->present( $order, false ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) max( 1, (int) ceil( $result['total'] / $per_page ) ) );
-
-        return $response;
+        return Paged::response( array_map( fn( $order ) => $this->present( $order, false ), $result['data'] ), (int) $result['total'], $per_page, 1 );
     }
 
     /**

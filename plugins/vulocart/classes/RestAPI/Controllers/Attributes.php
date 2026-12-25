@@ -174,13 +174,7 @@ class Attributes extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function delete_item( $request ) {
-        $deleted = VuloCart()->attribute_service->delete_attribute( absint( $request->get_param( 'id' ) ) );
-
-        if ( ! $deleted ) {
-            return new \WP_Error( 'vulocart_attribute_not_found', esc_html__( 'No attribute exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( array( 'deleted' => true ) );
+        return $this->deleted( VuloCart()->attribute_service->delete_attribute( absint( $request->get_param( 'id' ) ) ), 'vulocart_attribute_not_found', __( 'No attribute exists with this id.', 'vulocart' ) );
     }
 
     /**

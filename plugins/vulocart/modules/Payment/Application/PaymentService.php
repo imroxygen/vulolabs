@@ -611,29 +611,7 @@ class PaymentService {
      * @return PaymentResult|null
      */
     public function capture_for_order( $payment_method, $gateway_transaction_id, int $order_id, $amount, string $currency, float $reference_amount = 0.0 ) {
-        $gateway = $payment_method ? $this->registry->get( $payment_method ) : null;
-
-        if ( ! $gateway ) {
-            return null;
-        }
-
-        $context = $this->build_context( null === $amount ? $reference_amount : (float) $amount, $currency, array( 'order_id' => $order_id ) );
-        $result  = $gateway->capture( (string) $gateway_transaction_id, $amount, $context );
-
-        $this->ledger->record(
-            array(
-                'order_id'               => $order_id,
-                'gateway'                => $payment_method,
-                'type'                   => 'capture',
-                'gateway_transaction_id' => $gateway_transaction_id,
-                'status'                 => $result->status,
-                'amount'                 => null === $amount ? $result->captured_amount : (float) $amount,
-                'currency'               => $currency,
-                'raw_response'           => $result->raw,
-            )
-        );
-
-        return $result;
+        return $this->settle( 'capture', $payment_method, $gateway_transaction_id, $order_id, $amount, $currency, $reference_amount );
     }
 
     /**
@@ -648,6 +626,22 @@ class PaymentService {
      * @return PaymentResult|null
      */
     public function refund_for_order( $payment_method, $gateway_transaction_id, int $order_id, $amount, string $currency, float $reference_amount = 0.0 ) {
+        return $this->settle( 'refund', $payment_method, $gateway_transaction_id, $order_id, $amount, $currency, $reference_amount );
+    }
+
+    /**
+     * Captures or refunds an order's payment, and writes it down.
+     *
+     * @param string      $action                 `capture` or `refund`, a method of the gateway.
+     * @param string|null $payment_method         Order's own `payment_method` value.
+     * @param string|null $gateway_transaction_id Order's own `gateway_transaction_id`.
+     * @param int         $order_id               Order id.
+     * @param float|null  $amount                 Amount; null for all of $reference_amount.
+     * @param string      $currency               ISO 4217 currency code.
+     * @param float       $reference_amount       What can be captured or refunded.
+     * @return PaymentResult|null Null when the order has no gateway.
+     */
+    private function settle( string $action, $payment_method, $gateway_transaction_id, int $order_id, $amount, string $currency, float $reference_amount ) {
         $gateway = $payment_method ? $this->registry->get( $payment_method ) : null;
 
         if ( ! $gateway ) {
@@ -655,16 +649,17 @@ class PaymentService {
         }
 
         $context = $this->build_context( null === $amount ? $reference_amount : (float) $amount, $currency, array( 'order_id' => $order_id ) );
-        $result  = $gateway->refund( (string) $gateway_transaction_id, $amount, $context );
+        $result  = $gateway->$action( (string) $gateway_transaction_id, $amount, $context );
+        $settled = 'capture' === $action ? $result->captured_amount : $result->refunded_amount;
 
         $this->ledger->record(
             array(
                 'order_id'               => $order_id,
                 'gateway'                => $payment_method,
-                'type'                   => 'refund',
+                'type'                   => $action,
                 'gateway_transaction_id' => $gateway_transaction_id,
                 'status'                 => $result->status,
-                'amount'                 => null === $amount ? $result->refunded_amount : (float) $amount,
+                'amount'                 => null === $amount ? $settled : (float) $amount,
                 'currency'               => $currency,
                 'raw_response'           => $result->raw,
             )

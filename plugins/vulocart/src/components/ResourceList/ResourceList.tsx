@@ -1,4 +1,4 @@
-import { useEffect, useState } from '@wordpress/element';
+import { createContext, useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import type { AxiosInstance } from 'axios';
@@ -9,13 +9,21 @@ import { TableCard } from '../TableCard/TableCard';
 import './resource-list.scss';
 import { ConfirmPopup, downloadCsv, fetchAll, headerButtons, notify, useClientTable, useHeaderNode } from './ListKit';
 
+/**
+ * What opens the row that is being drawn: its details or its edit form. ResourceList sets it for a row's first cell, so
+ * that a click on the name does what people expect without every page saying so (Pro's RecordCell reads it).
+ */
+export const RowOpenContext = createContext< ( () => void ) | null >( null );
+
 export type FormValue = string | boolean | string[] | Array< Record< string, string > >;
 export type Form = Record< string, FormValue >;
 
 export interface FieldDef {
 	key: string;
 	label: string;
-	type: 'text' | 'number' | 'email' | 'textarea' | 'select' | 'multiselect' | 'toggle' | 'datetime';
+	type: 'text' | 'number' | 'email' | 'textarea' | 'select' | 'multiselect' | 'toggle' | 'date' | 'datetime' | 'custom';
+	/** The control of a `custom` field, whose value is text. */
+	render?: ( value: string, onChange: ( value: string ) => void ) => ReactNode;
 	/** Choices of a select; a function when they depend on the form (regions of the chosen countries). */
 	options?: { label: string; value: string }[] | ( ( form: Form ) => { label: string; value: string }[] );
 	/** A multiselect that also takes typed values (codes not in the list). */
@@ -33,12 +41,20 @@ export interface FieldDef {
 export interface RowAction< T > {
 	label: string;
 	icon: string;
-	color?: string;
+	/**
+	 * The row's next step, such as Approve: a button with words. Everything else is an icon with its name on hover, as on
+	 * Products; from five icons in a row on, most go in a "more" menu.
+	 */
+	primary?: boolean;
+	/** Always in the "more" menu, for steps that are seldom needed. */
+	menu?: boolean;
 	hidden?: ( row: T ) => boolean;
 	onClick: ( row: T, reload: () => void ) => void;
 }
 
-interface ResourceListProps< T > {
+export type ResourceRow = TableRow & { id: number | string };
+
+export interface ResourceListProps< T > {
 	client: AxiosInstance;
 	/** Collection endpoint, e.g. `/coupons`; a row lives at `${path}/${id}`. */
 	path: string;
@@ -88,6 +104,8 @@ interface ResourceListProps< T > {
 	 */
 	statusOf?: ( row: T ) => string;
 	statusLabels?: Record< string, string >;
+	/** Words a status that has no text in `statusLabels`; by default its key made readable. */
+	statusLabel?: ( status: string ) => string;
 	/** Dropdown filters above the table; `test` defaults to comparing `String( row[ key ] )` with the chosen value. */
 	filters?: { key: string; label: string; options: { label: string; value: string }[]; test?: ( row: T, value: string ) => boolean }[];
 	/** Extra bulk actions beside the built-in Delete; `onApply` gets the selected ids. */
@@ -103,10 +121,10 @@ interface ResourceListProps< T > {
 /**
  * One VuloForm-style list screen, driven by a description: the "Add" button in the header's top-right,
  * a searchable table in a card, create/edit in a popup, a lightbox confirm before delete, and an empty
- * state with its own button. The simple create/edit/delete pages (coupons, shipping zones and rates) are all this shape, so each
+ * state with its own button. The simple create/edit/delete pages, Free's and Pro's, are all this shape, so each
  * is a short description of its columns and fields instead of its own copy of the markup.
  */
-export function ResourceList< T extends TableRow & { id: number | string } >( props: ResourceListProps< T > ) {
+export function ResourceList< T extends ResourceRow >( props: ResourceListProps< T > ) {
 	const {
 		client,
 		path,
@@ -182,6 +200,10 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 		props.statusOf
 	);
 
+	// In the order the page names its statuses, so the same tab is always in the same place.
+	const statusOrder = Object.keys( props.statusLabels ?? {} );
+	const rank = ( status: string ) => ( statusOrder.includes( status ) ? statusOrder.indexOf( status ) : statusOrder.length );
+
 	const statusCounts: CategoryCount[] = props.statusOf
 		? [
 				{ value: 'all', label: __( 'All', 'vulocart' ), count: rows.length },
@@ -191,9 +213,9 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 						counts[ status ] = ( counts[ status ] ?? 0 ) + 1;
 						return counts;
 					}, {} )
-				).map( ( [ status, count ] ) => ( {
+				).sort( ( [ first ], [ second ] ) => rank( first ) - rank( second ) ).map( ( [ status, count ] ) => ( {
 					value: status,
-					label: props.statusLabels?.[ status ] ?? status.replace( /_/g, ' ' ).replace( /^./, ( letter ) => letter.toUpperCase() ),
+					label: props.statusLabels?.[ status ] ?? props.statusLabel?.( status ) ?? status.replace( /_/g, ' ' ).replace( /^./, ( letter ) => letter.toUpperCase() ),
 					count,
 				} ) ),
 		  ]
@@ -307,6 +329,10 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 	const renderControl = ( field: FieldDef ) => {
 		const value = form[ field.key ];
 
+		if ( 'custom' === field.type ) {
+			return field.render?.( String( value ?? '' ), ( next ) => setValue( field.key, next ) );
+		}
+
 		if ( 'toggle' === field.type ) {
 			return (
 				<MultiCheckboxInput
@@ -367,8 +393,9 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 		...rowActions.map( ( action ) => ( {
 			label: action.label,
 			icon: action.icon,
-			type: 'button',
-			color: action.color ?? 'text-blue',
+			type: action.primary ? 'button' : undefined,
+			menu: action.menu,
+			color: 'text-purple',
 			hidden: action.hidden,
 			onClick: ( row: T ) => action.onClick( row, load ),
 		} ) ),
@@ -376,8 +403,29 @@ export function ResourceList< T extends TableRow & { id: number | string } >( pr
 		...( canDelete ? [ { label: __( 'Delete', 'vulocart' ), icon: 'delete', hidden: 'function' === typeof canDelete ? ( row: T ) => ! canDelete( row ) : undefined, onClick: ( row: T ) => setDeleteTarget( row ) } ] : [] ),
 	];
 
+	/** What a click on a row's name opens: its details when it has them, else its edit form. */
+	const opener = ( row: T ) => {
+		const view = rowActions.find( ( action ) => 'eye' === action.icon && ! action.hidden?.( row ) );
+
+		if ( view ) {
+			return () => view.onClick( row, load );
+		}
+
+		return canEdit ? () => openEdit( row ) : null;
+	};
+
 	const headers = {
-		...Object.fromEntries( Object.entries( columns ).map( ( [ key, column ] ) => [ key, { ...column, render: ( row: T ) => column.render( row, load, () => openEdit( row ) ) } ] ) ),
+		...Object.fromEntries(
+			Object.entries( columns ).map( ( [ key, column ], index ) => [
+				key,
+				{
+					...column,
+					render: ( row: T ) => (
+						<RowOpenContext.Provider value={ 0 === index ? opener( row ) : null }>{ column.render( row, load, () => openEdit( row ) ) }</RowOpenContext.Provider>
+					),
+				},
+			] )
+		),
 		...( actions.length ? { actions: { label: __( 'Actions', 'vulocart' ), type: 'action', actions } } : {} ),
 	};
 

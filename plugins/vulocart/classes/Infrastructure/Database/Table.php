@@ -50,6 +50,37 @@ trait Table {
     }
 
     /**
+     * The row with a value in one of its columns.
+     *
+     * @param string     $column Column whose values are unique.
+     * @param int|string $value  Value to look for.
+     * @return array<string, mixed>|null Null when there is none.
+     */
+    protected function find_by( string $column, $value ): ?array {
+        global $wpdb;
+
+        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE %i = %s LIMIT 1', $this->get_table(), $column, $value ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+        return $row ? $row : null;
+    }
+
+    /**
+     * The rows, newest first.
+     *
+     * @param string|null $status Only those with this status.
+     * @return array<int, array<string, mixed>>
+     */
+    protected function newest( ?string $status = null ): array {
+        global $wpdb;
+
+        $query = null === $status
+            ? $wpdb->prepare( 'SELECT * FROM %i ORDER BY created_at DESC', $this->get_table() )
+            : $wpdb->prepare( 'SELECT * FROM %i WHERE status = %s ORDER BY created_at DESC', $this->get_table(), $status );
+
+        return (array) $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- prepared above.
+    }
+
+    /**
      * Adds a row.
      *
      * @param array<string, mixed> $data Values by column.

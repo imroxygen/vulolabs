@@ -7,6 +7,7 @@ import { getCountries, getStates, postcodeLabel, regionLabel, requiredAddressFie
 import { SelectField, TextField } from '../Field';
 import { hasCheckoutField } from '../options';
 import { cartNeedsShipping } from '../../shared/cart';
+import { ContinueButton, StepActions } from './StepActions';
 
 export interface AddressFields {
 	full_name: string;
@@ -212,16 +213,9 @@ function AddressStepView( props: Props ) {
 			{ error && <p className="vulocart-checkout-step-error">{ error }</p> }
 
 			{ 'multi_step' === mode && (
-				<div className="vulocart-checkout-step-actions">
-					{ ! isFirstStep && (
-						<button type="button" className="is-secondary" onClick={ goBack }>
-							{ __( 'Back', 'vulocart' ) }
-						</button>
-					) }
-					<button type="button" className="is-primary wp-element-button" onClick={ continueToNext }>
-						{ __( 'Continue', 'vulocart' ) }
-					</button>
-				</div>
+				<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>
+					<ContinueButton onClick={ continueToNext } />
+				</StepActions>
 			) }
 		</div>
 	);

@@ -1,13 +1,13 @@
 /* global vulocartLocalizer */
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import axios from 'axios';
 import type { ReactNode } from 'react';
 import { FilterComponent, NoticeManager } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../lib/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
 import './tax-rates-panel.scss';
+import { client } from '../../lib/client';
 
 interface TaxClass {
 	slug: string;
@@ -32,11 +32,6 @@ interface Preset {
 	note: string;
 	needs_state?: boolean;
 }
-
-const client = axios.create( {
-	baseURL: `${ vulocartLocalizer.apiUrl }/${ vulocartLocalizer.restUrl }`,
-	headers: { 'X-WP-Nonce': vulocartLocalizer.nonce },
-} );
 
 const GST_SLABS = [ '5', '12', '18', '28' ];
 

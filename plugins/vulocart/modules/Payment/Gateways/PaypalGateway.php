@@ -193,22 +193,7 @@ class PaypalGateway implements PaymentGatewayInterface {
             $args['body'] = wp_json_encode( $body );
         }
 
-        $response = wp_remote_request( $this->base_url() . $path, $args );
-
-        if ( is_wp_error( $response ) ) {
-            return array(
-                'success' => false,
-                'data'    => array( 'message' => $response->get_error_message() ),
-            );
-        }
-
-        $code = (int) wp_remote_retrieve_response_code( $response );
-        $data = json_decode( wp_remote_retrieve_body( $response ), true );
-
-        return array(
-            'success' => $code >= 200 && $code < 300,
-            'data'    => is_array( $data ) ? $data : array(),
-        );
+        return JsonRequest::send( $this->base_url() . $path, $args, static fn( $message ) => array( 'message' => $message ) );
     }
 
     /**

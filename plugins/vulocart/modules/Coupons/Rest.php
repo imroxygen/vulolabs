@@ -8,6 +8,7 @@
 namespace VuloCart\Coupons;
 
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\CartToken;
 use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
@@ -296,11 +297,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function delete_item( $request ) {
-        if ( ! $this->coupons->delete( absint( $request->get_param( 'id' ) ) ) ) {
-            return new \WP_Error( 'vulocart_coupon_not_found', esc_html__( 'No coupon exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( array( 'deleted' => true ) );
+        return $this->deleted( $this->coupons->delete( absint( $request->get_param( 'id' ) ) ), 'vulocart_coupon_not_found', __( 'No coupon exists with this id.', 'vulocart' ) );
     }
 
     /**
@@ -310,10 +307,7 @@ class Rest extends \WP_REST_Controller {
      * @return \VuloCart\Cart\Domain\Cart|\WP_Error
      */
     private function cart( $request ) {
-        $token = $request->get_header( 'X-Cart-Token' );
-        $token = $token ? $token : (string) $request->get_param( 'cart_token' );
-        $token = substr( (string) preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $token ), 0, 64 );
-        $cart  = '' !== $token ? VuloCart()->cart_service->find_cart( $token ) : null;
+        $cart = CartToken::cart( $request );
 
         if ( ! $cart || empty( $cart->items ) ) {
             return new \WP_Error( 'vulocart_empty_cart', esc_html__( 'Your cart is empty.', 'vulocart' ), array( 'status' => 400 ) );

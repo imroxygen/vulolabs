@@ -8,6 +8,7 @@
 namespace VuloCart\Payment;
 
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\CartToken;
 use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
@@ -66,7 +67,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_methods( $request ) {
-        $token = sanitize_text_field( (string) $request->get_header( 'X-Cart-Token' ) );
+        $token = CartToken::of( $request );
 
         /**
          * `vulocart_checkout_payment_methods` - the payment methods this shopper is offered. Leave out one they cannot
@@ -93,13 +94,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function create_intent( $request ) {
         $gateway_id = sanitize_key( (string) $request->get_param( 'gateway' ) );
-        $cart_token = $request->get_header( 'X-Cart-Token' );
-
-        if ( ! $cart_token ) {
-            $cart_token = (string) $request->get_param( 'cart_token' );
-        }
-
-        $cart_token = substr( preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $cart_token ), 0, 64 );
+        $cart_token = CartToken::of( $request );
 
         if ( '' === $cart_token ) {
             return new \WP_Error( 'vulocart_missing_cart_token', __( 'A cart_token (or X-Cart-Token header) is required.', 'vulocart' ), array( 'status' => 400 ) );

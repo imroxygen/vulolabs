@@ -140,11 +140,6 @@ class WPDBProductRepository implements ProductRepositoryInterface {
     public function paginate( array $args = array() ): array {
         global $wpdb;
 
-        $table    = $this->get_table();
-        $page     = max( 1, (int) ( isset( $args['page'] ) ? $args['page'] : 1 ) );
-        $per_page = max( 1, min( 100, (int) ( isset( $args['per_page'] ) ? $args['per_page'] : 20 ) ) );
-        $offset   = ( $page - 1 ) * $per_page;
-
         $where_clauses = array();
         $where_values  = array();
 
@@ -216,8 +211,6 @@ class WPDBProductRepository implements ProductRepositoryInterface {
             $where_values[]  = '%"catalog_visibility":"search_only"%';
         }
 
-        $where_sql = $where_clauses ? ( 'WHERE ' . implode( ' AND ', $where_clauses ) ) : '';
-
         // Whitelisted sort (never interpolates caller input): the storefront's sort control; the admin list keeps newest first.
         $order_by = array(
             'newest'     => 'id DESC',
@@ -229,26 +222,10 @@ class WPDBProductRepository implements ProductRepositoryInterface {
         );
         $order_sql = isset( $args['orderby'], $order_by[ $args['orderby'] ] ) ? $order_by[ $args['orderby'] ] : 'id DESC';
 
-        if ( $where_values ) {
-            $count_sql = $wpdb->prepare( "SELECT COUNT(*) FROM {$table} {$where_sql}", ...$where_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where_sql's %s count matches $where_values' size at runtime; the sniff can't see that statically.
-            $rows_sql  = $wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- same runtime-sized-array case as above.
-                "SELECT * FROM {$table} {$where_sql} ORDER BY {$order_sql} LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                ...array_merge( $where_values, array( $per_page, $offset ) )
-            );
-        } else {
-            $count_sql = "SELECT COUNT(*) FROM {$table}"; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-            $rows_sql  = $wpdb->prepare(
-                "SELECT * FROM {$table} ORDER BY {$order_sql} LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $per_page,
-                $offset
-            );
-        }
-
-        $total = (int) $wpdb->get_var( $count_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $rows  = $wpdb->get_results( $rows_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        list( $rows, $total ) = Rows::page( $this->get_table(), $args, $where_clauses, $where_values, $order_sql );
 
         return array(
-            'data'  => array_map( array( $this, 'hydrate' ), $rows ? $rows : array() ),
+            'data'  => array_map( array( $this, 'hydrate' ), $rows ),
             'total' => $total,
         );
     }
@@ -329,16 +306,6 @@ class WPDBProductRepository implements ProductRepositoryInterface {
      * @return array<string, int> Type value => count.
      */
     public function count_by_type(): array {
-        global $wpdb;
-
-        $rows = $wpdb->get_results( "SELECT type, COUNT(*) as total FROM {$this->get_table()} GROUP BY type", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- static SQL, no user input.
-
-        $counts = array();
-
-        foreach ( $rows ? $rows : array() as $row ) {
-            $counts[ $row['type'] ] = (int) $row['total'];
-        }
-
-        return $counts;
+        return Rows::count_by( $this->get_table(), 'type' );
     }
 }

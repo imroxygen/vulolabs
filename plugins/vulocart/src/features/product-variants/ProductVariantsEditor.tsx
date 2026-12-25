@@ -29,6 +29,7 @@ import {
 } from './variantsModel';
 import { getState, patchVariant, restructure, selectDefault, setState, shapeStyle, useVariantsState } from './variantsStore';
 import './product-variants.scss';
+import { client } from '../../lib/client';
 
 export interface EditorContext {
 	id: number | null;
@@ -40,11 +41,6 @@ export interface EditorContext {
 	addImages: ( items: MediaItem[] ) => void;
 	removeImage: ( id: number ) => void;
 }
-
-const client = axios.create( {
-	baseURL: `${ vulocartLocalizer.apiUrl }/${ vulocartLocalizer.restUrl }`,
-	headers: { 'X-WP-Nonce': vulocartLocalizer.nonce },
-} );
 
 const MAX_OPTIONS = 3;
 const DRAFT_KEY = ( id: number ) => `vulocart_variant_draft_${ id }`;

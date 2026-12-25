@@ -68,16 +68,6 @@ class Discovery {
 	}
 
 	/**
-	 * The product a block sits in.
-	 *
-	 * @param \WP_Block $block Block instance.
-	 * @return array<string, mixed>|null
-	 */
-	private function product_of( $block ) {
-		return isset( $block->context['vulocart/product'] ) ? $block->context['vulocart/product'] : null;
-	}
-
-	/**
 	 * Published, listed products for a list of ids, in the order given, as storefront views.
 	 *
 	 * @param int[] $ids Product ids.
@@ -168,7 +158,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function render_recently_viewed( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 		$count   = max( 1, min( 12, (int) ( isset( $attributes['count'] ) ? $attributes['count'] : 4 ) ) );
 
 		return sprintf(
@@ -191,7 +181,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function render_share( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -243,7 +233,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function add_after_purchase( $content, $parsed, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassAfterLastUsed
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 
 		if ( ! $product || has_block( 'vulocart/product-share' ) || ! apply_filters( 'vulocart_auto_product_share', true, $product ) ) {
 			return $content;
@@ -261,7 +251,7 @@ class Discovery {
 	 * @return string
 	 */
 	public function add_compare_button( $content, $parsed, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassAfterLastUsed
-		$product = $this->product_of( $block );
+		$product = Storefront::product_of( $block );
 
 		if ( ! $product || ! \VuloCart()->storefront->url_for_block( 'vulocart/product-compare' ) ) {
 			return $content;

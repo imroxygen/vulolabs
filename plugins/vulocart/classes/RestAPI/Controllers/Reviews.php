@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Review\Review as ReviewEntity;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
@@ -86,23 +87,20 @@ class Reviews extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page        = absint( $request->get_param( 'page' ) ? $request->get_param( 'page' ) : 1 );
-        $per_page    = absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 );
-        $status      = sanitize_key( (string) $request->get_param( 'status' ) );
+        $per_page   = Paged::size( $request );
+        $status     = sanitize_key( (string) $request->get_param( 'status' ) );
         $product_id = absint( $request->get_param( 'product_id' ) );
 
         $result = VuloCart()->review_service->list_reviews(
             array(
-                'page'        => $page,
-                'per_page'    => $per_page,
-                'status'      => $status,
+                'page'       => Paged::page( $request ),
+                'per_page'   => $per_page,
+                'status'     => $status,
                 'product_id' => $product_id,
             )
         );
 
-        $response = rest_ensure_response( array_map( array( $this, 'prepare_review_for_response' ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / max( 1, $per_page ) ) );
+        $response = Paged::response( array_map( array( $this, 'prepare_review_for_response' ), $result['data'] ), (int) $result['total'], $per_page );
 
         foreach ( VuloCart()->review_service->count_reviews_by_status() as $status_value => $count ) {
             $response->header( 'X-WP-Count-' . $status_value, (string) $count );

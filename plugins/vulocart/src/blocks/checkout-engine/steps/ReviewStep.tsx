@@ -6,6 +6,7 @@ import { formatMoney } from '../../shared/money';
 import type { AddressFields } from './AddressStep';
 import { EMPTY_ADDRESS } from './AddressStep';
 import { cartNeedsShipping } from '../../shared/cart';
+import { StepActions } from './StepActions';
 
 registerCheckoutStep( {
 	id: 'review',
@@ -61,12 +62,7 @@ function ReviewStepView( props: Props ) {
 				</div>
 			) ) }
 
-			<div className="vulocart-checkout-step-actions">
-				{ 'multi_step' === mode && ! isFirstStep && (
-					<button type="button" className="is-secondary" onClick={ goBack }>
-						{ __( 'Back', 'vulocart' ) }
-					</button>
-				) }
+			<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>
 				<button
 					type="button"
 					className="is-primary wp-element-button"
@@ -75,7 +71,7 @@ function ReviewStepView( props: Props ) {
 				>
 					{ summary ? `${ __( 'Place order', 'vulocart' )} · ${ formatMoney( summary.total, summary.currency ) }` : __( 'Place order', 'vulocart' ) }
 				</button>
-			</div>
+			</StepActions>
 		</div>
 	);
 }

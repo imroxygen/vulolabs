@@ -193,6 +193,15 @@ class Utill {
     }
 
     /**
+     * Whether customers get an email when their order's status changes.
+     *
+     * @return bool
+     */
+    public static function status_emails_on(): bool {
+        return ! empty( self::settings()['send_status_update_email'] );
+    }
+
+    /**
      * Whether VuloCart Pro is installed, active and licensed. Asks Pro through the `vulocart_is_data_populated` filter
      * (false when Pro is not present) instead of checking for the plugin directly.
      *

@@ -11,6 +11,8 @@ use VuloCart\Application\PriceCatalog;
 use VuloCart\Order\Domain\Order as OrderEntity;
 use VuloCart\Order\Domain\OrderItem;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\CartToken;
+use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
@@ -170,8 +172,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page               = absint( $request->get_param( 'page' ) ? $request->get_param( 'page' ) : 1 );
-        $per_page           = absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 );
+        $per_page           = Paged::size( $request );
         $payment_status     = sanitize_key( (string) $request->get_param( 'payment_status' ) );
         $fulfillment_status = sanitize_key( (string) $request->get_param( 'fulfillment_status' ) );
         $search             = sanitize_text_field( (string) $request->get_param( 'search' ) );
@@ -180,7 +181,7 @@ class Rest extends \WP_REST_Controller {
 
         $result = VuloCart()->order_service->list_orders(
             array(
-                'page'               => $page,
+                'page'               => Paged::page( $request ),
                 'per_page'           => $per_page,
                 'payment_status'     => $payment_status,
                 'fulfillment_status' => $fulfillment_status,
@@ -190,9 +191,7 @@ class Rest extends \WP_REST_Controller {
             )
         );
 
-        $response = rest_ensure_response( array_map( array( $this, 'prepare_order_for_response' ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / max( 1, $per_page ) ) );
+        $response = Paged::response( array_map( array( $this, 'prepare_order_for_response' ), $result['data'] ), (int) $result['total'], $per_page );
 
         foreach ( VuloCart()->order_service->count_orders_by_fulfillment_status() as $status => $count ) {
             $response->header( 'X-WP-Count-' . $status, (string) $count );
@@ -279,13 +278,7 @@ class Rest extends \WP_REST_Controller {
             );
         }
 
-        $cart_token = $request->get_header( 'X-Cart-Token' );
-
-        if ( ! $cart_token ) {
-            $cart_token = (string) $request->get_param( 'cart_token' );
-        }
-
-        $cart_token = substr( preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $cart_token ), 0, 64 );
+        $cart_token = CartToken::of( $request );
 
         if ( '' === $cart_token ) {
             return new \WP_Error(
@@ -650,22 +643,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function bulk_update_fulfillment_status( $request ) {
-        $ids = $request->get_param( 'ids' );
-
-        if ( ! is_array( $ids ) || empty( $ids ) ) {
-            return new \WP_Error( 'vulocart_missing_order_ids', esc_html__( 'No order ids were provided.', 'vulocart' ), array( 'status' => 400 ) );
-        }
-
-        $ids    = array_map( 'absint', $ids );
-        $status = sanitize_key( (string) $request->get_param( 'status' ) );
-
-        try {
-            $updated = VuloCart()->order_service->bulk_update_fulfillment_status( $ids, $status );
-        } catch ( \InvalidArgumentException $exception ) {
-            return new \WP_Error( 'vulocart_invalid_status', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
-        }
-
-        return rest_ensure_response( array( 'updated' => $updated ) );
+        return $this->change_many( $request, array( VuloCart()->order_service, 'bulk_update_fulfillment_status' ) );
     }
 
     /**
@@ -676,22 +654,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function bulk_update_payment_status( $request ) {
-        $ids = $request->get_param( 'ids' );
-
-        if ( ! is_array( $ids ) || empty( $ids ) ) {
-            return new \WP_Error( 'vulocart_missing_order_ids', esc_html__( 'No order ids were provided.', 'vulocart' ), array( 'status' => 400 ) );
-        }
-
-        $ids    = array_map( 'absint', $ids );
-        $status = sanitize_key( (string) $request->get_param( 'status' ) );
-
-        try {
-            $updated = VuloCart()->order_service->bulk_update_payment_status( $ids, $status );
-        } catch ( \InvalidArgumentException $exception ) {
-            return new \WP_Error( 'vulocart_invalid_status', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
-        }
-
-        return rest_ensure_response( array( 'updated' => $updated ) );
+        return $this->change_many( $request, array( VuloCart()->order_service, 'bulk_update_payment_status' ) );
     }
 
     /**
@@ -701,11 +664,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function delete_item( $request ) {
-        if ( ! VuloCart()->order_service->delete_order( absint( $request->get_param( 'id' ) ) ) ) {
-            return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( array( 'deleted' => true ) );
+        return $this->deleted( VuloCart()->order_service->delete_order( absint( $request->get_param( 'id' ) ) ), 'vulocart_order_not_found', __( 'Order not found.', 'vulocart' ) );
     }
 
     /**
@@ -722,5 +681,26 @@ class Rest extends \WP_REST_Controller {
         }
 
         return rest_ensure_response( array( 'deleted' => VuloCart()->order_service->bulk_delete( array_map( 'absint', $ids ) ) ) );
+    }
+
+    /**
+     * Gives the orders in the request's `ids` its `status`.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @param callable         $change  Changes them, from their ids and the status.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    private function change_many( $request, callable $change ) {
+        $ids = $request->get_param( 'ids' );
+
+        if ( ! is_array( $ids ) || empty( $ids ) ) {
+            return new \WP_Error( 'vulocart_missing_order_ids', esc_html__( 'No order ids were provided.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        try {
+            return rest_ensure_response( array( 'updated' => $change( array_map( 'absint', $ids ), sanitize_key( (string) $request->get_param( 'status' ) ) ) ) );
+        } catch ( \InvalidArgumentException $exception ) {
+            return new \WP_Error( 'vulocart_invalid_status', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
+        }
     }
 }

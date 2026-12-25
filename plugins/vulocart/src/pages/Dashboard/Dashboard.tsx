@@ -12,6 +12,7 @@ import { proLocked } from '../../components/Popup/ProSample';
 import Popup from '../../components/Popup/Popup';
 import { MigrationCard } from '../../components/Migration/MigrationCard';
 import './dashboard.scss';
+import { change as delta } from '../Reports/report';
 
 interface Period {
 	revenue: number;
@@ -129,15 +130,6 @@ const money = ( amount: number, currency: string, compact = false ): string => {
 	} catch {
 		return `${ amount.toFixed( 2 ) } ${ currency }`;
 	}
-};
-
-/** Change against the previous range, as a rounded percentage; null when there is nothing to compare with. */
-const delta = ( now: number, before: number ): number | null => {
-	if ( ! before ) {
-		return now ? null : 0;
-	}
-
-	return Math.round( ( ( now - before ) / before ) * 100 );
 };
 
 /** A `Y-m-d` day (site time) as a Date at local midnight. */

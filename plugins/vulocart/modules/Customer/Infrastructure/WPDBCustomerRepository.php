@@ -8,6 +8,7 @@
 namespace VuloCart\Customer\Infrastructure;
 
 use VuloCart\Customer\Domain\Customer;
+use VuloCart\Infrastructure\Database\Rows;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -112,11 +113,6 @@ class WPDBCustomerRepository {
     public function paginate( array $args = array() ): array {
         global $wpdb;
 
-        $table    = $this->get_table();
-        $page     = max( 1, (int) ( $args['page'] ?? 1 ) );
-        $per_page = max( 1, min( 100, (int) ( $args['per_page'] ?? 20 ) ) );
-        $offset   = ( $page - 1 ) * $per_page;
-
         $where  = array();
         $values = array();
 
@@ -137,19 +133,11 @@ class WPDBCustomerRepository {
             }
         }
 
-        $clause = $where ? ' WHERE ' . implode( ' AND ', $where ) : '';
-
-        $count_sql = "SELECT COUNT(*) FROM {$table}{$clause}"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $rows_sql  = "SELECT * FROM {$table}{$clause} ORDER BY id DESC LIMIT %d OFFSET %d"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-        $count_sql = $values ? $wpdb->prepare( $count_sql, $values ) : $count_sql; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-        $rows_sql  = $wpdb->prepare( $rows_sql, array_merge( $values, array( $per_page, $offset ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-
-        $rows = (array) $wpdb->get_results( $rows_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        list( $rows, $total ) = Rows::page( $this->get_table(), $args, $where, $values );
 
         return array(
             'data'  => array_map( array( $this, 'hydrate' ), $rows ),
-            'total' => (int) $wpdb->get_var( $count_sql ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            'total' => $total,
         );
     }
 

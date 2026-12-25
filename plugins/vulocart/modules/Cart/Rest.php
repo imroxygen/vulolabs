@@ -10,6 +10,7 @@ namespace VuloCart\Cart;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Cart\Domain\Cart as CartEntity;
 use VuloCart\Cart\Domain\CartItem;
+use VuloCart\RestAPI\CartToken;
 use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
@@ -72,13 +73,7 @@ class Rest extends \WP_REST_Controller {
      * @return string
      */
     private function resolve_token( \WP_REST_Request $request ): string {
-        $token = $request->get_header( 'X-Cart-Token' );
-
-        if ( ! $token ) {
-            $token = (string) $request->get_param( 'cart_token' );
-        }
-
-        $token = substr( preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $token ), 0, 64 );
+        $token = CartToken::of( $request );
 
         return '' !== $token ? $token : wp_generate_uuid4();
     }

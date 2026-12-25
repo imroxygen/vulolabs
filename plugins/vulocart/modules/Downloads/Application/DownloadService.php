@@ -74,7 +74,7 @@ class DownloadService {
 
             // A buyer who paid later (bank transfer marked paid) gets their links by email even when status update
             // emails are off; when they are on, that email already lists the downloads.
-            if ( $created && 'vulocart_order_payment_status_changed' === current_action() && ! $this->status_emails_on() ) {
+            if ( $created && 'vulocart_order_payment_status_changed' === current_action() && ! Utill::status_emails_on() ) {
                 $this->email_links( $order );
             }
 
@@ -100,17 +100,6 @@ class DownloadService {
         if ( $order && ! empty( $order->id ) ) {
             $wpdb->delete( $this->table(), array( 'order_id' => (int) $order->id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         }
-    }
-
-    /**
-     * Whether the store sends status update emails.
-     *
-     * @return bool
-     */
-    private function status_emails_on(): bool {
-        $settings = Utill::settings();
-
-        return ! empty( $settings['send_status_update_email'] );
     }
 
     /**
@@ -392,7 +381,7 @@ class DownloadService {
      * @param array<string, mixed> $grant Grant row.
      * @return string
      */
-    private function file_ref( array $grant ): string {
+    public static function file_ref( array $grant ): string {
         /**
          * `vulocart_download_file_ref` - the file, or URL, a buyer's download link delivers. Software Licensing answers
          * with the product's current file while the buyer's license is valid.
@@ -441,7 +430,7 @@ class DownloadService {
             'product_id'     => (int) $grant['product_id'],
             'kind'           => (string) $grant['kind'],
             'title'          => (string) $grant['title'],
-            'file_name'      => 'access' !== $grant['kind'] ? PrivateFiles::display_name( $this->file_ref( $grant ) ) : '',
+            'file_name'      => 'access' !== $grant['kind'] ? PrivateFiles::display_name( self::file_ref( $grant ) ) : '',
             'download_count' => (int) $grant['download_count'],
             'download_limit' => $limit,
             'remaining'      => null === $limit ? null : max( 0, $limit - (int) $grant['download_count'] ),
@@ -643,7 +632,7 @@ class DownloadService {
             $this->refuse( $reason, 403 );
         }
 
-        $target = PrivateFiles::resolve( $this->file_ref( $grant ) );
+        $target = PrivateFiles::resolve( self::file_ref( $grant ) );
 
         if ( ! $target ) {
             $this->refuse( __( 'This file is not available right now. Please contact the store.', 'vulocart' ), 404 );

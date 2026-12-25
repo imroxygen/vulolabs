@@ -367,6 +367,23 @@ class Order {
     }
 
     /**
+     * Who ordered, for another order of the same customer (OrderService::create_manual_order()).
+     *
+     * @return array<string, mixed>
+     */
+    public function customer(): array {
+        return array(
+            'email'            => $this->customer_email,
+            'name'             => $this->customer_name,
+            'phone'            => $this->customer_phone,
+            'user_id'          => $this->customer_user_id,
+            'billing_address'  => $this->billing_address,
+            'shipping_address' => $this->shipping_address,
+            'currency'         => $this->currency,
+        );
+    }
+
+    /**
      * Whether all of the money was given back. A partial refund has the same payment status; an order marked as
      * refunded by hand has no amount.
      *

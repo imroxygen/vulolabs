@@ -8,6 +8,7 @@
 namespace VuloCart\Customer;
 
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
@@ -268,17 +269,13 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page     = absint( $request->get_param( 'page' ) ? $request->get_param( 'page' ) : 1 );
-        $per_page = absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 );
+        $page     = Paged::page( $request );
+        $per_page = Paged::size( $request );
         $search   = $request->get_param( 'search' ) ? sanitize_text_field( (string) $request->get_param( 'search' ) ) : null;
 
         $result = VuloCart()->customer_service->list_customers( array( 'page' => $page, 'per_page' => $per_page, 'search' => $search, 'view' => sanitize_key( (string) $request->get_param( 'view' ) ) ) );
 
-        $response = rest_ensure_response( array_map( array( $this, 'prepare_for_response' ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / max( 1, $per_page ) ) );
-
-        return $response;
+        return Paged::response( array_map( array( $this, 'prepare_for_response' ), $result['data'] ), (int) $result['total'], $per_page );
     }
 
     /**
@@ -375,8 +372,8 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_customer_not_found', __( 'Customer not found.', 'vulocart' ), array( 'status' => 404 ) );
         }
 
-        $page     = absint( $request->get_param( 'page' ) ? $request->get_param( 'page' ) : 1 );
-        $per_page = absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 );
+        $page     = Paged::page( $request );
+        $per_page = Paged::size( $request );
 
         $result = VuloCart()->customer_service->get_order_history( $customer->email, $page, $per_page );
 
@@ -490,11 +487,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function delete_item( $request ) {
-        if ( ! VuloCart()->customer_service->delete_customer( absint( $request->get_param( 'id' ) ) ) ) {
-            return new \WP_Error( 'vulocart_customer_not_found', esc_html__( 'Customer not found.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( array( 'deleted' => true ) );
+        return $this->deleted( VuloCart()->customer_service->delete_customer( absint( $request->get_param( 'id' ) ) ), 'vulocart_customer_not_found', __( 'Customer not found.', 'vulocart' ) );
     }
 
     /**

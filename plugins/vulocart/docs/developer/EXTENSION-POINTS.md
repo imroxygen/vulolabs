@@ -209,6 +209,7 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | Filter | Purpose |
 |---|---|
 | `vulocart_order_edit_main_sections`, `vulocart_order_edit_sections` | Cards in the main and side columns of the order screen. Receives `{ id }` |
+| `vulocart_order_bulk_actions` | Bulk actions of the orders list: `{ label, value, onApply( ids, reload ) }` |
 | `vulocart_customer_detail_sections` | Cards on the customer page. Receives `{ id, customer }` |
 | `vulocart_settings_context` | Add settings tabs (a `require.context`) |
 | `vulocart_reports_views` | Add a view to VuloCart → Reports (`{ id, label, description, render }`), next to the sales report |

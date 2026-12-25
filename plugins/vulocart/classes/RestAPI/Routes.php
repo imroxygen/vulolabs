@@ -10,7 +10,7 @@ namespace VuloCart\RestAPI;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers REST routes from a short list. Free's and Pro's controllers use it.
+ * Registers REST routes from a short list, and answers requests to delete. Free's and Pro's controllers use it.
  *
  * @version 1.0.0
  * @author  VuloLabs
@@ -49,5 +49,17 @@ trait Routes {
                 )
             );
         }
+    }
+
+    /**
+     * Answers a request to delete something.
+     *
+     * @param bool   $deleted Whether it was there and is gone.
+     * @param string $code    Error code when it was not.
+     * @param string $message Error message when it was not.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    protected function deleted( bool $deleted, string $code, string $message ) {
+        return $deleted ? rest_ensure_response( array( 'deleted' => true ) ) : new \WP_Error( $code, esc_html( $message ), array( 'status' => 404 ) );
     }
 }

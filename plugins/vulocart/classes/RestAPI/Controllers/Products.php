@@ -10,6 +10,7 @@ namespace VuloCart\RestAPI\Controllers;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Domain\Product\ProductType;
+use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
@@ -522,11 +523,7 @@ class Products extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page_param     = $request->get_param( 'page' );
-        $per_page_param = $request->get_param( 'per_page' );
-
-        $page     = absint( $page_param ? $page_param : 1 );
-        $per_page = absint( $per_page_param ? $per_page_param : 20 );
+        $per_page = Paged::size( $request );
         $type     = sanitize_key( (string) $request->get_param( 'type' ) );
         $status   = sanitize_key( (string) $request->get_param( 'status' ) );
         $search   = sanitize_text_field( (string) $request->get_param( 'search' ) );
@@ -547,7 +544,7 @@ class Products extends \WP_REST_Controller {
 
         $result = VuloCart()->product_service->list_products(
             array(
-                'page'     => $page,
+                'page'     => Paged::page( $request ),
                 'per_page' => $per_page,
                 'type'     => $type,
                 'status'   => $status,
@@ -558,11 +555,7 @@ class Products extends \WP_REST_Controller {
             )
         );
 
-        $response = rest_ensure_response( array_map( array( $this, 'prepare_product_for_response' ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / max( 1, $per_page ) ) );
-
-        return $response;
+        return Paged::response( array_map( array( $this, 'prepare_product_for_response' ), $result['data'] ), (int) $result['total'], $per_page );
     }
 
     /**
@@ -650,27 +643,7 @@ class Products extends \WP_REST_Controller {
             return $invalid;
         }
 
-        if ( null !== $request->get_param( 'status' ) ) {
-            $data['status'] = sanitize_key( (string) $request->get_param( 'status' ) );
-        }
-
-        if ( null !== $request->get_param( 'price' ) ) {
-            $data['price'] = (float) $request->get_param( 'price' );
-        }
-
-        if ( null !== $request->get_param( 'currency' ) ) {
-            $data['currency'] = sanitize_text_field( (string) $request->get_param( 'currency' ) );
-        }
-
-        if ( is_array( $request->get_param( 'meta' ) ) ) {
-            $data['meta'] = $this->sanitize_product_meta( $request->get_param( 'meta' ), $type );
-
-            list( $column_price, $data['meta'] ) = PriceCatalog::reconcile( isset( $data['price'] ) ? $data['price'] : null, $data['meta'] );
-
-            if ( null !== $column_price ) {
-                $data['price'] = $column_price;
-            }
-        }
+        $data = $this->sale_fields( $request, $type ) + $data;
 
         try {
             $product = VuloCart()->product_service->create_product( $data );
@@ -747,6 +720,27 @@ class Products extends \WP_REST_Controller {
             return $invalid;
         }
 
+        $data = $this->sale_fields( $request, $data['type'] ?? $existing_product->type ) + $data;
+
+        try {
+            $product = VuloCart()->product_service->update_product( $id, $data );
+        } catch ( \VuloCart\Domain\Product\ProductRuleViolation $violation ) {
+            return self::rule_error( $violation );
+        }
+
+        return rest_ensure_response( $this->prepare_product_for_response( $product ) );
+    }
+
+    /**
+     * The status, price, currency and meta in a request to save a product.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @param string           $type    Type the product has once it is saved.
+     * @return array<string, mixed>
+     */
+    private function sale_fields( $request, string $type ): array {
+        $data = array();
+
         if ( null !== $request->get_param( 'status' ) ) {
             $data['status'] = sanitize_key( (string) $request->get_param( 'status' ) );
         }
@@ -760,8 +754,7 @@ class Products extends \WP_REST_Controller {
         }
 
         if ( is_array( $request->get_param( 'meta' ) ) ) {
-            $effective_type = isset( $data['type'] ) ? $data['type'] : $existing_product->type;
-            $data['meta']   = $this->sanitize_product_meta( $request->get_param( 'meta' ), $effective_type );
+            $data['meta'] = $this->sanitize_product_meta( $request->get_param( 'meta' ), $type );
 
             list( $column_price, $data['meta'] ) = PriceCatalog::reconcile( isset( $data['price'] ) ? $data['price'] : null, $data['meta'] );
 
@@ -770,13 +763,7 @@ class Products extends \WP_REST_Controller {
             }
         }
 
-        try {
-            $product = VuloCart()->product_service->update_product( $id, $data );
-        } catch ( \VuloCart\Domain\Product\ProductRuleViolation $violation ) {
-            return self::rule_error( $violation );
-        }
-
-        return rest_ensure_response( $this->prepare_product_for_response( $product ) );
+        return $data;
     }
 
     /**

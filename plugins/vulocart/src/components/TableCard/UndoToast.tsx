@@ -2,6 +2,7 @@ import { createPortal, useEffect, useRef, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useDockedPosition } from './useDockedPosition';
+import { typing } from './typing';
 
 type RowId = number;
 
@@ -18,13 +19,6 @@ type Options = {
 	/** The toast's wording for this many rows, e.g. "3 products deleted". */
 	// eslint-disable-next-line no-unused-vars -- a parameter name in a type signature, not a variable.
 	message: ( count: number ) => string;
-};
-
-/** True when a key press lands in a field, where Cmd/Ctrl+Z belongs to the field. */
-const typing = ( target: EventTarget | null ) => {
-	const element = target as HTMLElement | null;
-
-	return !! element && ( [ 'INPUT', 'TEXTAREA', 'SELECT' ].includes( element.tagName ) || element.isContentEditable );
 };
 
 /** The toast's box, docked under the list's table like the bulk bar it replaces. */

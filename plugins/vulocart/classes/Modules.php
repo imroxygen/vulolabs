@@ -274,23 +274,6 @@ class Modules {
     }
 
     /**
-     * Returns every discovered module's id that's currently available.
-     *
-     * @return array Ids of every discovered module that's currently available (file exists, is_compatible() passes).
-     */
-    public function get_available_modules(): array {
-        $available = array();
-
-        foreach ( $this->get_all_modules() as $id => $module ) {
-            if ( $this->is_module_available( $module ) ) {
-                $available[] = $id;
-            }
-        }
-
-        return $available;
-    }
-
-    /**
      * The companions map: card module => the modules that switch on and off with it. A single Modules-screen card
      * stands for the whole group (the free module plus the Pro modules that extend it, or one feature area made of
      * several modules), so toggling the card toggles all of them. An id that is not available - Pro not installed or

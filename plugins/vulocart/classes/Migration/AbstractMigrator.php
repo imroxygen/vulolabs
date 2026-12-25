@@ -678,4 +678,41 @@ abstract class AbstractMigrator implements MigratorInterface {
 
 		update_option( self::MAP_VERSION_OPTION, self::MAP_VERSION );
 	}
+
+	/**
+	 * VuloCart Pro modules a product needs before it can be bought.
+	 *
+	 * @param bool                             $bundle Whether it is a bundle.
+	 * @param array<int, array<string, mixed>> $prices Its prices.
+	 * @return string[] Names of those that are off.
+	 */
+	protected function missing_modules( bool $bundle, array $prices ): array {
+		$missing = array();
+
+		if ( $bundle && ! VuloCart()->modules->is_active( 'bundles' ) ) {
+			$missing[] = __( 'Bundles', 'vulocart' );
+		}
+
+		if ( array_diff( array_column( $prices, 'type' ), PriceCatalog::purchasable_types() ) ) {
+			$missing[] = __( 'Recurring Billing', 'vulocart' );
+		}
+
+		return $missing;
+	}
+
+	/**
+	 * The default price of a list.
+	 *
+	 * @param array<int, array<string, mixed>> $prices Prices.
+	 * @return array<string, mixed>
+	 */
+	protected static function default_of( array $prices ): array {
+		foreach ( $prices as $price ) {
+			if ( $price['is_default'] ) {
+				return $price;
+			}
+		}
+
+		return $prices[0];
+	}
 }

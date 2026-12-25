@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Product\Product;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
@@ -100,33 +101,30 @@ class Inventory extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page     = max( 1, absint( $request->get_param( 'page' ) ) );
-        $per_page = min( 100, absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 ) );
+        $per_page = Paged::size( $request, 20, 100 );
 
         $settings  = Utill::settings();
         $threshold = (int) $settings['low_stock_threshold'];
 
         $result = VuloCart()->product_service->list_products(
             array(
-                'page'     => $page,
+                'page'     => Paged::page( $request ),
                 'per_page' => $per_page,
                 'types'    => self::STOCK_TRACKED_TYPES,
                 'search'   => sanitize_text_field( (string) $request->get_param( 'search' ) ),
             )
         );
 
-        $response = rest_ensure_response(
+        return Paged::response(
             array_map(
                 function ( $product ) use ( $threshold ) {
                     return $this->prepare_inventory_item_for_response( $product, $threshold );
                 },
                 $result['data']
-            )
+            ),
+            (int) $result['total'],
+            $per_page
         );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / $per_page ) );
-
-        return $response;
     }
 
     /**
