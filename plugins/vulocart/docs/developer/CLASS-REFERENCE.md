@@ -88,6 +88,15 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Storefront\Storefront` | `classes/Storefront/Storefront.php` | The block-based shop: a Product Collection that queries the catalog and a set of small blocks (filters, template, image, title, price, summary, add to cart, pagination, no results) that a site editor can rearrange, restyle or… |
 | `VuloCart\Utill` | `classes/Utill.php` | Central registry of table names, option keys and setting defaults used across the plugin |
 | `VuloCart\VuloCart` | `classes/VuloCart.php` | Plugin bootstrap singleton: a plain-array container with magic `__get` / `__set`, created once by the global `VuloCart()` accessor |
+| `VuloCart\Infrastructure\Database\Table` (trait) | `classes/Infrastructure/Database/Table.php` | Reading and changing the rows of one table with an `id` column, for the class that owns it: `get_table()`, `find()`, `insert()`, `update()`, `delete()` and `count_rows()`. The class names its table in a `TABLE` constant (`Utill::TABLES[...]`) |
+| `VuloCart\Infrastructure\Database\CustomerRows` (trait) | `classes/Infrastructure/Database/CustomerRows.php` | Rows with a `customer_id`: listing and deleting what belongs to one customer. Goes with `Table` |
+| `VuloCart\Infrastructure\Database\Rows` | `classes/Infrastructure/Database/Rows.php` | The queries the repositories have in common: a page of rows, counts, the rows of one record |
+| `VuloCart\Infrastructure\Database\Schema` | `classes/Infrastructure/Database/Schema.php` | Whether a module's tables must be created or upgraded; asked before `dbDelta()` |
+| `VuloCart\RestAPI\AdminOnly` (trait) | `classes/RestAPI/AdminOnly.php` | The `permission_callback` of routes only administrators may use |
+| `VuloCart\RestAPI\Routes` (trait) | `classes/RestAPI/Routes.php` | Registers routes from a short list and answers requests to delete |
+| `VuloCart\RestAPI\Paged` | `classes/RestAPI/Paged.php` | Answers a list one page at a time, with its total headers |
+| `VuloCart\RestAPI\CartToken` | `classes/RestAPI/CartToken.php` | The cart a storefront request is about, from its `X-Cart-Token` header |
+| `VuloCart\Scheduled` (trait) | `classes/Scheduled.php` | A task WordPress runs again and again: scheduled on `init`, stopped with its module. The class sets `HOOK`, `EVERY` and `FIRST_RUN_IN` |
 
 ## `modules/Address`
 
@@ -186,6 +195,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Order\Install` | `modules/Order/Install.php` | Owns `vulocart_orders`/`vulocart_order_items` - same module-owned-table, version-gated activation-hook pattern VuloCart\Cart\Install and `vulocart-pro`'s `Passport\Util` already establish |
 | `VuloCart\Order\Module` | `modules/Order/Module.php` | An order is built from a cart, so this module is only available while the Cart module is active (see is_compatible()) |
 | `VuloCart\Order\Rest` | `modules/Order/Rest.php` | `POST /orders` (create from a cart) and `GET /orders/track` are public, because a guest placing an order and checking on it has no WordPress session |
+| `VuloCart\Order\Application\CheckoutTotal` | `modules/Order/Application/CheckoutTotal.php` | What a cart costs in the end: products, shipping, tax and other charges, less discounts. The Review step, the payment and the order all use it |
 
 ## `modules/Payment`
 
@@ -208,6 +218,8 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Payment\Install` | `modules/Payment/Install.php` | Owns `vulocart_payment_transactions` - the Payment Framework's own audit ledger, one row per gateway call (intent/authorize/capture/ refund/cancel/webhook), independent of `vulocart_orders` (a row can exist before an order… |
 | `VuloCart\Payment\Module` | `modules/Payment/Module.php` | Payment module: the payment framework and the built-in gateways (offline, Stripe, PayPal). Also copies the keys of vulocart-pro's old Stripe and PayPal modules into the new settings once (`adopt_pro_gateway_settings()`) |
 | `VuloCart\Payment\Rest` | `modules/Payment/Rest.php` | `GET /payment/methods` and `POST /payment/intent` are public: a guest at checkout has no WordPress session. `POST /payments/webhook/{gateway}` is public too, because the caller is the gateway's own server; the gateway's… |
+| `VuloCart\Payment\Gateways\JsonRequest` | `modules/Payment/Gateways/JsonRequest.php` | Sends a request to a payment provider that answers in JSON (Stripe, PayPal, and Razorpay in Pro) |
+| `VuloCart\Payment\Gateways\OfflineGateway` | `modules/Payment/Gateways/OfflineGateway.php` | Base class of payment methods that move no money themselves |
 
 ## `modules/ProductReviews`
 

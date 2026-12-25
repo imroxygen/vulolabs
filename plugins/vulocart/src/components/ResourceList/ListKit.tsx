@@ -1,7 +1,6 @@
 import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import type { AxiosInstance } from 'axios';
-import { __ } from '@wordpress/i18n';
 import { NoticeManager } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 
