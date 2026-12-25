@@ -10,6 +10,7 @@ namespace VuloCart\RestAPI\Controllers;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Domain\Product\ProductType;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -879,7 +880,7 @@ class Products extends \WP_REST_Controller {
             return null;
         }
 
-        $table = $wpdb->prefix . 'vulocart_products';
+        $table = $wpdb->prefix . Utill::TABLES['products'];
         $taken = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE sku = %s AND id <> %d LIMIT 1", $sku, (int) $exclude_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
         if ( $taken ) {

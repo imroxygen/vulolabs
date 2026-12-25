@@ -7,6 +7,8 @@
 
 namespace VuloCart\Payment;
 
+use VuloCart\RestAPI\AdminOnly;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -22,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * @var string
@@ -100,15 +104,6 @@ class Rest extends \WP_REST_Controller {
                 'permission_callback' => array( $this, 'admin_permissions_check' ),
             )
         );
-    }
-
-    /**
-     * Checks whether the current user can manage payments.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -251,7 +246,7 @@ class Rest extends \WP_REST_Controller {
             $gateway_id,
             $cart_token,
             $amount,
-            $cart->currency ? $cart->currency : (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['default_currency'],
+            $cart->currency ? $cart->currency : (string) \VuloCart\Utill::settings()['default_currency'],
             $customer_email,
             $payment_data
         );

@@ -84,7 +84,7 @@ class AccessPages {
 		$rows = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- cached in a transient below.
 			$wpdb->prepare(
 				'SELECT meta FROM %i WHERE type = %s AND meta LIKE %s',
-				$wpdb->prefix . \VuloCart\Utill::TABLES['product'],
+				$wpdb->prefix . \VuloCart\Utill::TABLES['products'],
 				'digital',
 				'%' . $wpdb->esc_like( '"access_url"' ) . '%'
 			)

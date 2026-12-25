@@ -7,6 +7,9 @@
 
 namespace VuloCart\Shipping;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -53,7 +56,7 @@ class Install {
     public static function zones_table(): string {
         global $wpdb;
 
-        return $wpdb->prefix . 'vulocart_shipping_zones';
+        return $wpdb->prefix . Utill::TABLES['shipping_zones'];
     }
 
     /**
@@ -64,7 +67,7 @@ class Install {
     public static function rates_table(): string {
         global $wpdb;
 
-        return $wpdb->prefix . 'vulocart_shipping_rates';
+        return $wpdb->prefix . Utill::TABLES['shipping_rates'];
     }
 
     /**
@@ -73,15 +76,11 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $zones   = self::zones_table();
         $rates   = self::rates_table();

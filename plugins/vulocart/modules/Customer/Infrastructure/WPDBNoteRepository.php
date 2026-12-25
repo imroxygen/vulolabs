@@ -7,6 +7,8 @@
 
 namespace VuloCart\Customer\Infrastructure;
 
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -29,7 +31,7 @@ class WPDBNoteRepository {
      */
     private function get_table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_customer_notes';
+        return $wpdb->prefix . Utill::TABLES['customer_notes'];
     }
 
     /**

@@ -63,15 +63,6 @@ class TaxService {
     }
 
     /**
-     * Reads the stored settings option, defaults filled in.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_settings(): array {
-        return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
      * Whether tax is being charged: any rate entered, or a flat fallback rate above 0.
      *
      * @return bool
@@ -86,7 +77,7 @@ class TaxService {
      * @return float
      */
     public function get_rate_percent(): float {
-        return (float) $this->get_settings()['default_tax_rate_percent'];
+        return (float) Utill::settings()['default_tax_rate_percent'];
     }
 
     /**
@@ -95,7 +86,7 @@ class TaxService {
      * @return bool
      */
     public function prices_include_tax(): bool {
-        return ! empty( $this->get_settings()['prices_include_tax'] );
+        return ! empty( Utill::settings()['prices_include_tax'] );
     }
 
     /**
@@ -121,7 +112,7 @@ class TaxService {
      * @return array{country: string, state: string, postcode: string}
      */
     public function destination( $shipping_address, $billing_address ): array {
-        $settings = $this->get_settings();
+        $settings = Utill::settings();
         $based_on = (string) $settings['tax_based_on'];
         $address  = 'billing' === $based_on ? $billing_address : $shipping_address;
 
@@ -385,7 +376,7 @@ class TaxService {
      * @return array
      */
     private function from_rates( array $context ): array {
-        $settings  = $this->get_settings();
+        $settings  = Utill::settings();
         $inclusive = (bool) $context['inclusive'];
         $has_rates = $this->rates->count() > 0;
         // Shipping is only taxed once real rates exist, so a store on the old flat rate keeps its old totals.

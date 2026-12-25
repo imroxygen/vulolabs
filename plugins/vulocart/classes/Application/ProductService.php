@@ -175,7 +175,7 @@ class ProductService {
         global $wpdb;
 
         $slug  = '' !== $slug ? $slug : 'product';
-        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['product'];
+        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['products'];
         $try   = $slug;
 
         for ( $n = 2; $n < 500; $n++ ) {

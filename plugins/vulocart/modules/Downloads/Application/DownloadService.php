@@ -52,7 +52,7 @@ class DownloadService {
     private function table(): string {
         global $wpdb;
 
-        return $wpdb->prefix . 'vulocart_download_grants';
+        return $wpdb->prefix . Utill::TABLES['download_grants'];
     }
 
     /**
@@ -108,7 +108,7 @@ class DownloadService {
      * @return bool
      */
     private function status_emails_on(): bool {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         return ! empty( $settings['send_status_update_email'] );
     }

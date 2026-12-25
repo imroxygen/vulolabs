@@ -8,6 +8,7 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Product\Product;
+use VuloCart\RestAPI\AdminOnly;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -28,6 +29,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Inventory extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * REST base for this controller's routes.
@@ -75,15 +78,6 @@ class Inventory extends \WP_REST_Controller {
     }
 
     /**
-     * Checks whether the current user can manage inventory.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
-    }
-
-    /**
      * Converts a domain Product into the Inventory REST response shape -
      * only the fields the Inventory list actually needs, not the full
      * shape `Products::prepare_product_for_response()` returns.
@@ -120,7 +114,7 @@ class Inventory extends \WP_REST_Controller {
         $page     = max( 1, absint( $request->get_param( 'page' ) ) );
         $per_page = min( 100, absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 ) );
 
-        $settings  = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings  = Utill::settings();
         $threshold = (int) $settings['low_stock_threshold'];
 
         $result = VuloCart()->product_service->list_products(
@@ -177,7 +171,7 @@ class Inventory extends \WP_REST_Controller {
 
         $product = VuloCart()->product_service->update_product( $id, array( 'meta' => $meta ) );
 
-        $settings  = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings  = Utill::settings();
         $threshold = (int) $settings['low_stock_threshold'];
 
         return rest_ensure_response( $this->prepare_inventory_item_for_response( $product, $threshold ) );

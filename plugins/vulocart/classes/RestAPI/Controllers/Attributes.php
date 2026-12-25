@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Attribute\ProductAttribute as AttributeEntity;
 use VuloCart\Domain\Attribute\AttributeValue;
+use VuloCart\RestAPI\AdminOnly;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +26,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Attributes extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * REST base for this controller's routes.
@@ -97,15 +100,6 @@ class Attributes extends \WP_REST_Controller {
                 'permission_callback' => array( $this, 'admin_permissions_check' ),
             )
         );
-    }
-
-    /**
-     * Checks whether the current user can manage attributes.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

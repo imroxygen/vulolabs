@@ -680,20 +680,20 @@ class Menu {
                 'is_data_populated' => VuloCart()->util->vulocart_is_data_populated(),
                 'tab_name'       => 'VuloCart',
                 'disabled_product_types' => array_values( array_unique( array_merge( \VuloCart\RestAPI\Controllers\ProductTypes::disabled_types(), \VuloCart\RestAPI\Controllers\ProductTypes::locked_types() ) ) ),
-                'ask_product_type' => ! empty( wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['ask_product_type'] ),
+                'ask_product_type' => ! empty( \VuloCart\Utill::settings()['ask_product_type'] ),
                 'version'        => VuloCart()->version,
                 'pro_version'    => defined( 'VULOCART_PRO_PLUGIN_VERSION' ) ? VULOCART_PRO_PLUGIN_VERSION : null,
                 // The store's own country: address forms in the admin start from it.
-                'store_country'  => (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['store_country'],
+                'store_country'  => (string) \VuloCart\Utill::settings()['store_country'],
                 // For totals that carry no currency of their own, such as what a customer spent.
-                'store_currency' => (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['default_currency'],
+                'store_currency' => (string) \VuloCart\Utill::settings()['default_currency'],
                 'active_plugins' => get_option( 'active_plugins', array() ),
                 'vulomail'       => \VuloCart\Integrations\VuloMail\Integration::get_admin_localize_data(),
                 'shop_url'       => defined( 'VULOCART_PRO_SHOP_URL' ) ? VULOCART_PRO_SHOP_URL : '',
                 'site_url'       => esc_url_raw( site_url() ),
                 'user_display_name' => wp_get_current_user()->display_name,
                 // Settings → Inventory: at or under this many units a tracked product reads "Low" in the lists.
-                'low_stock_threshold' => (int) ( wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['low_stock_threshold'] ?? 5 ),
+                'low_stock_threshold' => (int) ( \VuloCart\Utill::settings()['low_stock_threshold'] ?? 5 ),
                 // Settings → General date/time format (PHP `date()` syntax) and timezone as a minute offset from UTC;
                 // services/formatWpDate.ts formats every date the admin shows with them.
                 'date_format'        => get_option( 'date_format' ),

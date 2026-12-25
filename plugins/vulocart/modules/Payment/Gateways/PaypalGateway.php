@@ -48,7 +48,7 @@ class PaypalGateway implements PaymentGatewayInterface {
      * @return array{enabled: bool, client_id: string, client_secret: string, sandbox: bool, webhook_id: string}
      */
     public static function settings(): array {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         return array(
             'enabled'       => ! empty( $settings['enable_paypal'] ),

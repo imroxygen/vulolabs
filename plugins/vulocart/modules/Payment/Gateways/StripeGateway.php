@@ -58,7 +58,7 @@ class StripeGateway implements PaymentGatewayInterface {
      * @return array{enabled: bool, publishable_key: string, secret_key: string, webhook_secret: string}
      */
     public static function settings(): array {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         return array(
             'enabled'         => ! empty( $settings['enable_stripe'] ),

@@ -8,6 +8,7 @@
 namespace VuloCart\Customer\Infrastructure;
 
 use VuloCart\Customer\Domain\Customer;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +33,7 @@ class WPDBCustomerRepository {
      */
     private function get_table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_customers';
+        return $wpdb->prefix . Utill::TABLES['customers'];
     }
 
     /**
@@ -300,9 +301,9 @@ class WPDBCustomerRepository {
                     c.last_order_at = (SELECT MAX(o.created_at) FROM %i o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled'))
                 WHERE ( %d = 1 OR c.email = %s )",
                 $this->get_table(),
-                $wpdb->prefix . 'vulocart_orders',
-                $wpdb->prefix . 'vulocart_orders',
-                $wpdb->prefix . 'vulocart_orders',
+                $wpdb->prefix . Utill::TABLES['orders'],
+                $wpdb->prefix . Utill::TABLES['orders'],
+                $wpdb->prefix . Utill::TABLES['orders'],
                 null === $email ? 1 : 0,
                 (string) $email
             )

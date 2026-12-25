@@ -80,15 +80,6 @@ class PaymentService {
     }
 
     /**
-     * Reads the stored settings option, defaults filled in.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_settings(): array {
-        return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
      * Every currently-usable payment method - backs `GET /payment/methods`,
      * the checkout wizard's own Payment step. A gateway with a `supports_currency()` method is left out for a currency
      * it cannot charge.
@@ -124,7 +115,7 @@ class PaymentService {
      * @return string
      */
     public function get_initial_payment_status(): string {
-        return (string) $this->get_settings()['default_payment_status'];
+        return (string) Utill::settings()['default_payment_status'];
     }
 
     /**
@@ -155,7 +146,7 @@ class PaymentService {
             isset( $extra['customer_email'] ) ? $extra['customer_email'] : null,
             isset( $extra['customer_name'] ) ? $extra['customer_name'] : null,
             isset( $extra['description'] ) ? $extra['description'] : '',
-            isset( $extra['capture_immediately'] ) ? $extra['capture_immediately'] : ( 'immediate' === $this->get_settings()['payment_capture_mode'] ),
+            isset( $extra['capture_immediately'] ) ? $extra['capture_immediately'] : ( 'immediate' === Utill::settings()['payment_capture_mode'] ),
             isset( $extra['save_payment_method'] ) ? $extra['save_payment_method'] : false,
             isset( $extra['saved_payment_method_ref'] ) ? $extra['saved_payment_method_ref'] : null,
             isset( $extra['payment_data'] ) ? $extra['payment_data'] : array(),

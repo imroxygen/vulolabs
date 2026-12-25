@@ -7,6 +7,10 @@
 
 namespace VuloCart\ProductVariants;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Infrastructure\Database\Table;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -35,6 +39,15 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Util {
+
+    use Table;
+
+    /**
+     * The table's name, without the site's prefix.
+     *
+     * @var string
+     */
+    const TABLE = Utill::TABLES['product_variants'];
 
     /**
      * Version-gate option: maybe_create_table() runs only while the stored
@@ -78,7 +91,7 @@ class Util {
      */
     public function get_options_table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_product_variant_options';
+        return $wpdb->prefix . Utill::TABLES['product_variant_options'];
     }
 
     /**
@@ -88,17 +101,7 @@ class Util {
      */
     public function get_stock_log_table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_product_variant_stock_log';
-    }
-
-    /**
-     * Resolves the fully-prefixed table name.
-     *
-     * @return string
-     */
-    public function get_table(): string {
-        global $wpdb;
-        return $wpdb->prefix . 'vulocart_product_variants';
+        return $wpdb->prefix . Utill::TABLES['product_variant_stock_log'];
     }
 
     /**
@@ -108,15 +111,11 @@ class Util {
      * @return void
      */
     public function maybe_create_table(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $collate = $wpdb->get_charset_collate();
 
@@ -210,58 +209,6 @@ class Util {
             $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE product_id = %d ORDER BY id ASC", $product_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             ARRAY_A
         );
-    }
-
-    /**
-     * Finds one variant by id.
-     *
-     * @param int $id Variant id.
-     * @return array<string, mixed>|null
-     */
-    public function find( int $id ): ?array {
-        global $wpdb;
-
-        $row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-            $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE id = %d", $id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            ARRAY_A
-        );
-
-        return $row ? $row : null;
-    }
-
-    /**
-     * Updates a variant's own SKU/price/stock override.
-     *
-     * @param int                  $id   Variant id.
-     * @param array<string, mixed> $data Already-sanitized partial update.
-     * @return array<string, mixed>|null Null if no variant with this id exists.
-     */
-    public function update( int $id, array $data ): ?array {
-        if ( ! $this->find( $id ) ) {
-            return null;
-        }
-
-        global $wpdb;
-
-        $wpdb->update( $this->get_table(), $data, array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-
-        return $this->find( $id );
-    }
-
-    /**
-     * Deletes a variant.
-     *
-     * @param int $id Variant id.
-     * @return bool True if a variant was found and deleted.
-     */
-    public function delete( int $id ): bool {
-        if ( ! $this->find( $id ) ) {
-            return false;
-        }
-
-        global $wpdb;
-
-        return false !== $wpdb->delete( $this->get_table(), array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     /**

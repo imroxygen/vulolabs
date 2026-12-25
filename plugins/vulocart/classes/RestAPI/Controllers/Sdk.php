@@ -50,8 +50,7 @@ class Sdk extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_config() {
-        $saved    = get_option( Utill::SETTINGS_KEY, array() );
-        $settings = wp_parse_args( is_array( $saved ) ? $saved : array(), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
         $modules  = VuloCart()->modules;
 
         $pro_active = $modules->is_active( 'popup-checkout' )

@@ -8,6 +8,7 @@
 namespace VuloCart\Downloads;
 
 use VuloCart\Downloads\Application\PrivateFiles;
+use VuloCart\RestAPI\AdminOnly;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,6 +27,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * Rest constructor.
@@ -91,15 +94,6 @@ class Rest extends \WP_REST_Controller {
                 'permission_callback' => 'is_user_logged_in',
             )
         );
-    }
-
-    /**
-     * Only store admins manage files and grants.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

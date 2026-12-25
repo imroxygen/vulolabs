@@ -8,6 +8,8 @@
 namespace VuloCart\Migration;
 
 use VuloCart\Currency;
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -417,7 +419,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->update( $wpdb->prefix . 'vulocart_orders', $changes, array( 'id' => (int) $order->id ) );
+		$wpdb->update( $wpdb->prefix . Utill::TABLES['orders'], $changes, array( 'id' => (int) $order->id ) );
 
 		$order = $repository->find( (int) $order->id );
 
@@ -502,7 +504,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE sku = %s', $wpdb->prefix . \VuloCart\Utill::TABLES['product'], $sku ) );
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE sku = %s', $wpdb->prefix . \VuloCart\Utill::TABLES['products'], $sku ) );
 	}
 
 	/**
@@ -634,7 +636,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 	public static function map_table(): string {
 		global $wpdb;
 
-		return $wpdb->prefix . 'vulocart_migration_map';
+		return $wpdb->prefix . Utill::TABLES['migration_map'];
 	}
 
 	/**
@@ -651,13 +653,11 @@ abstract class AbstractMigrator implements MigratorInterface {
 
 		$checked = true;
 
-		if ( get_option( self::MAP_VERSION_OPTION ) === self::MAP_VERSION ) {
+		if ( ! Schema::is_behind( self::MAP_VERSION_OPTION, self::MAP_VERSION ) ) {
 			return;
 		}
 
 		global $wpdb;
-
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		$table   = self::map_table();
 		$collate = $wpdb->get_charset_collate();

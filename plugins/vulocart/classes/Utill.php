@@ -19,13 +19,38 @@ defined( 'ABSPATH' ) || exit;
 class Utill {
 
     /**
-     * Custom table names, keyed by short entity id. Only the core product table is listed here; each module (Cart,
-     * Order, ...) names its own tables in its own Install.php.
+     * Every table VuloCart Free creates, core and modules, keyed by its name without `vulocart_`. The site's prefix goes
+     * in front: `$wpdb->prefix . Utill::TABLES['orders']`. VuloCart Pro's are in its own Utill class.
      *
-     * @var array
+     * Install::uninstall() drops them all, so a new table is added here.
+     *
+     * @var array<string, string>
      */
     const TABLES = array(
-        'product' => 'vulocart_products',
+        'products'                  => 'vulocart_products',
+        'product_variants'          => 'vulocart_product_variants',
+        'product_variant_options'   => 'vulocart_product_variant_options',
+        'product_variant_stock_log' => 'vulocart_product_variant_stock_log',
+        'terms'                     => 'vulocart_terms',
+        'attributes'                => 'vulocart_attributes',
+        'attribute_values'          => 'vulocart_attribute_values',
+        'reviews'                   => 'vulocart_reviews',
+        'carts'                     => 'vulocart_carts',
+        'cart_items'                => 'vulocart_cart_items',
+        'checkout_sessions'         => 'vulocart_checkout_sessions',
+        'orders'                    => 'vulocart_orders',
+        'order_items'               => 'vulocart_order_items',
+        'payment_transactions'      => 'vulocart_payment_transactions',
+        'customers'                 => 'vulocart_customers',
+        'customer_addresses'        => 'vulocart_customer_addresses',
+        'customer_notes'            => 'vulocart_customer_notes',
+        'coupons'                   => 'vulocart_coupons',
+        'download_grants'           => 'vulocart_download_grants',
+        'shipping_zones'            => 'vulocart_shipping_zones',
+        'shipping_rates'            => 'vulocart_shipping_rates',
+        'tax_rates'                 => 'vulocart_tax_rates',
+        'ai_usage_log'              => 'vulocart_ai_usage_log',
+        'migration_map'             => 'vulocart_migration_map',
     );
 
     /**
@@ -155,6 +180,17 @@ class Utill {
         // What deleting the plugin does with the store's data: keep_data or delete_everything (Install::uninstall()).
         'keep_data_uninstall'           => 'keep_data',
     );
+
+    /**
+     * The saved settings, with the default for every key that was never saved.
+     *
+     * @return array
+     */
+    public static function settings(): array {
+        $saved = get_option( self::SETTINGS_KEY, array() );
+
+        return wp_parse_args( is_array( $saved ) ? $saved : array(), self::SETTINGS_DEFAULTS );
+    }
 
     /**
      * Whether VuloCart Pro is installed, active and licensed. Asks Pro through the `vulocart_is_data_populated` filter

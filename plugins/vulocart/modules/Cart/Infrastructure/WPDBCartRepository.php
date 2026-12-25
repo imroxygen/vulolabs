@@ -10,6 +10,7 @@ namespace VuloCart\Cart\Infrastructure;
 use VuloCart\Cart\Domain\Cart;
 use VuloCart\Cart\Domain\CartItem;
 use VuloCart\Cart\Domain\CartRepositoryInterface;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,7 +38,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      */
     private function get_carts_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_carts';
+        return $wpdb->prefix . Utill::TABLES['carts'];
     }
 
     /**
@@ -47,7 +48,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      */
     private function get_cart_items_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_cart_items';
+        return $wpdb->prefix . Utill::TABLES['cart_items'];
     }
 
     /**

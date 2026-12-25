@@ -10,6 +10,7 @@ namespace VuloCart\Order\Infrastructure;
 use VuloCart\Order\Domain\Order;
 use VuloCart\Order\Domain\OrderItem;
 use VuloCart\Order\Domain\OrderRepositoryInterface;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +45,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      */
     private function get_orders_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_orders';
+        return $wpdb->prefix . Utill::TABLES['orders'];
     }
 
     /**
@@ -54,7 +55,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      */
     private function get_order_items_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_order_items';
+        return $wpdb->prefix . Utill::TABLES['order_items'];
     }
 
     /**

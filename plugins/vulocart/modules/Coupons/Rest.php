@@ -7,6 +7,8 @@
 
 namespace VuloCart\Coupons;
 
+use VuloCart\RestAPI\AdminOnly;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -22,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * Codes that don't work one address may try in 15 minutes (apply()).
@@ -134,15 +138,6 @@ class Rest extends \WP_REST_Controller {
                 'permission_callback' => '__return_true',
             )
         );
-    }
-
-    /**
-     * Whether the current user can manage coupons.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

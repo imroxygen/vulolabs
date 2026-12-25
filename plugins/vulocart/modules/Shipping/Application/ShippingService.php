@@ -54,15 +54,6 @@ class ShippingService {
     }
 
     /**
-     * Reads the stored settings option, defaults filled in.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_settings(): array {
-        return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
      * Every shipping method currently offered, with its cost.
      *
      * @param array{shipping_address?: array<string, mixed>|null, cart_weight?: float, cart_subtotal?: float, currency?: string} $context Where it goes, its weight and subtotal, and the currency the subtotal is in and the costs are wanted in; each optional.
@@ -79,7 +70,7 @@ class ShippingService {
         $methods = $this->zone_methods( $context );
 
         if ( ! $methods ) {
-            $settings = $this->get_settings();
+            $settings = Utill::settings();
             $flat     = (float) $settings['flat_rate_shipping_cost'];
             $methods  = array(
                 $flat <= 0

@@ -64,7 +64,7 @@ final class VuloCart {
         // module. Off by default, toggled in Settings > Advanced > Logs.
         $this->container['logger']->set_advanced_resolver(
             function () {
-                $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+                $settings = Utill::settings();
 
                 return in_array( 'enable_debug_logging', (array) $settings['enable_debug_logging'], true );
             }

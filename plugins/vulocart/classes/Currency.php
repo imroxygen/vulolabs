@@ -97,7 +97,7 @@ class Currency {
 		$code = strtoupper( trim( (string) $currency ) );
 
 		if ( '' === $code ) {
-			$settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+			$settings = Utill::settings();
 			$code     = strtoupper( (string) $settings['default_currency'] );
 		}
 

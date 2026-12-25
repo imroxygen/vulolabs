@@ -53,7 +53,7 @@ class Block {
      * @return void
      */
     public function enqueue_frontend_config(): void {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         $config = $this->checkout_display( $settings ) + array(
             'apiUrl'               => untrailingslashit( esc_url_raw( rest_url() ) ),
@@ -173,7 +173,7 @@ class Block {
      * @return string One of page|popup|drawer|hosted|one_click.
      */
     public function resolve_checkout_delivery(): string {
-        $settings   = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings   = Utill::settings();
         $configured = (string) $settings['checkout_delivery'];
 
         // A delivery style only takes effect when the module that draws it is switched on.
@@ -353,7 +353,7 @@ class Block {
      * @return void
      */
     public function enqueue_editor_config(): void {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
         $account  = $this->rest_data( '/customer/me/account' );
 
         $config = array_merge(
@@ -452,7 +452,7 @@ class Block {
      * @return void
      */
     public function enqueue_storefront_bootstrap(): void {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         // The checkout engine's stylesheet: the engine runs on the Checkout page and, through vulocart-pro's popup,
         // drawer and embedded modes, on any page - the same reach as the bootstrap script below.

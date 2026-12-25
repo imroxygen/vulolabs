@@ -7,6 +7,7 @@
 
 namespace VuloCart\Shipping;
 
+use VuloCart\RestAPI\AdminOnly;
 use VuloCart\Shipping\Application\ZoneRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class ZonesRest extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * REST base for this controller's routes.
@@ -143,15 +146,6 @@ class ZonesRest extends \WP_REST_Controller {
                 ),
             )
         );
-    }
-
-    /**
-     * Whether the current user may manage shipping.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

@@ -34,14 +34,10 @@ defined( 'ABSPATH' ) || exit;
  * @version     1.0.0
  * @author      VuloLabs
  */
-class ManualGateway implements PaymentGatewayInterface {
+class ManualGateway extends OfflineGateway {
 
-    /**
-     * {@inheritDoc}
-     */
-    public function get_id(): string {
-        return 'manual';
-    }
+    const ID      = 'manual';
+    const SETTING = 'enable_manual_payment';
 
     /**
      * {@inheritDoc}
@@ -53,38 +49,8 @@ class ManualGateway implements PaymentGatewayInterface {
     /**
      * {@inheritDoc}
      */
-    public function is_configured(): bool {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-
-        return ! empty( $settings['enable_manual_payment'] );
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function supports_recurring(): bool {
-        return false;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function supports_partial_capture(): bool {
-        return false;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function supports_partial_refund(): bool {
-        return true;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
     public function authorize( PaymentContext $context ): PaymentResult {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
         $status   = (string) $settings['default_payment_status'];
 
         $is_paid = 'paid' === $status;
@@ -96,33 +62,5 @@ class ManualGateway implements PaymentGatewayInterface {
             $is_paid ? 0.0 : $context->amount,
             $is_paid ? $context->amount : 0.0
         );
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function capture( string $gateway_transaction_id, $amount, PaymentContext $context ): PaymentResult {
-        return new PaymentResult( true, PaymentResult::CAPTURED, null, 0.0, null === $amount ? $context->amount : (float) $amount );
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function refund( string $gateway_transaction_id, $amount, PaymentContext $context ): PaymentResult {
-        return new PaymentResult( true, PaymentResult::REFUNDED, null, 0.0, 0.0, null === $amount ? $context->amount : (float) $amount );
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function cancel( string $gateway_transaction_id, PaymentContext $context ): PaymentResult {
-        return new PaymentResult( true, PaymentResult::CANCELED );
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function handle_webhook( \WP_REST_Request $request ): PaymentResult {
-        return PaymentResult::failed( 'The manual gateway has no webhook.' );
     }
 }

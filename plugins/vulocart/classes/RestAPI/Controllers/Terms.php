@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Term\Taxonomy;
 use VuloCart\Domain\Term\Term as TermEntity;
+use VuloCart\RestAPI\AdminOnly;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Terms extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * URL segment => Taxonomy constant.
@@ -88,15 +91,6 @@ class Terms extends \WP_REST_Controller {
                 )
             );
         }
-    }
-
-    /**
-     * Checks whether the current user can manage categories/brands/collections.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

@@ -7,6 +7,9 @@
 
 namespace VuloCart\Ai;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -41,20 +44,16 @@ class Install {
 	 * @return void
 	 */
 	public function maybe_create_tables(): void {
-		if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+		if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
 			return;
 		}
 
 		global $wpdb;
 
-		if ( ! function_exists( 'dbDelta' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		}
-
 		$collate = $wpdb->get_charset_collate();
 
 		dbDelta(
-			"CREATE TABLE `{$wpdb->prefix}vulocart_ai_usage_log` (
+			"CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['ai_usage_log'] . "` (
 				`id`                 bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				`provider`           varchar(50) NOT NULL,
 				`model`              varchar(100) NOT NULL DEFAULT '',

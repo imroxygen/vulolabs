@@ -7,6 +7,9 @@
 
 namespace VuloCart\Customer\Infrastructure;
 
+use VuloCart\Infrastructure\Database\Table;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -25,15 +28,14 @@ defined( 'ABSPATH' ) || exit;
  */
 class WPDBAddressRepository {
 
+    use Table;
+
     /**
-     * Resolves the fully-prefixed table name.
+     * The table's name, without the site's prefix.
      *
-     * @return string
+     * @var string
      */
-    private function get_table(): string {
-        global $wpdb;
-        return $wpdb->prefix . 'vulocart_customer_addresses';
-    }
+    const TABLE = Utill::TABLES['customer_addresses'];
 
     /**
      * Every address belonging to a customer.
@@ -51,20 +53,6 @@ class WPDBAddressRepository {
     }
 
     /**
-     * Finds one address by id.
-     *
-     * @param int $id Address id.
-     * @return array<string, mixed>|null
-     */
-    public function find( int $id ): ?array {
-        global $wpdb;
-
-        $row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-        return $row ? $row : null;
-    }
-
-    /**
      * Clears an existing default-billing/default-shipping flag across
      * every one of a customer's own addresses - called before setting a
      * new default, so "default" always means exactly one row, never zero
@@ -78,39 +66,6 @@ class WPDBAddressRepository {
         global $wpdb;
 
         $wpdb->update( $this->get_table(), array( $column => 0 ), array( 'customer_id' => $customer_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-    }
-
-    /**
-     * Persists a new address.
-     *
-     * @param array<string, mixed> $data Already-sanitized fields, `customer_id` included.
-     * @return array<string, mixed> The created row.
-     */
-    public function insert( array $data ): array {
-        global $wpdb;
-
-        $wpdb->insert( $this->get_table(), $data ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-
-        return $this->find( (int) $wpdb->insert_id );
-    }
-
-    /**
-     * Updates an existing address.
-     *
-     * @param int                   $id   Address id.
-     * @param array<string, mixed> $data Already-sanitized partial update.
-     * @return array<string, mixed>|null Null if no address with this id exists.
-     */
-    public function update( int $id, array $data ): ?array {
-        if ( ! $this->find( $id ) ) {
-            return null;
-        }
-
-        global $wpdb;
-
-        $wpdb->update( $this->get_table(), $data, array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-
-        return $this->find( $id );
     }
 
     /**

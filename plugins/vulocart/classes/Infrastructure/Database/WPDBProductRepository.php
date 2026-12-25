@@ -44,7 +44,7 @@ class WPDBProductRepository implements ProductRepositoryInterface {
      */
     private function get_table() {
         global $wpdb;
-        return $wpdb->prefix . Utill::TABLES['product'];
+        return $wpdb->prefix . Utill::TABLES['products'];
     }
 
     /**

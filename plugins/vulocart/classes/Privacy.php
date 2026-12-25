@@ -114,9 +114,9 @@ class Privacy {
 				),
 			);
 
-			if ( $this->has_table( 'vulocart_customer_addresses' ) ) {
+			if ( $this->has_table( Utill::TABLES['customer_addresses'] ) ) {
 				$addresses = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-					$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}vulocart_customer_addresses WHERE customer_id = %d ORDER BY id ASC", (int) $customer['id'] ),
+					$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['customer_addresses'] . " WHERE customer_id = %d ORDER BY id ASC", (int) $customer['id'] ),
 					ARRAY_A
 				);
 
@@ -138,9 +138,9 @@ class Privacy {
 			}
 		}
 
-		if ( $this->has_table( 'vulocart_reviews' ) ) {
+		if ( $this->has_table( Utill::TABLES['reviews'] ) ) {
 			$reviews = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-				$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}vulocart_reviews WHERE customer_email = %s ORDER BY id ASC", $email ),
+				$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['reviews'] . " WHERE customer_email = %s ORDER BY id ASC", $email ),
 				ARRAY_A
 			);
 
@@ -163,9 +163,9 @@ class Privacy {
 			}
 		}
 
-		if ( $this->has_table( 'vulocart_download_grants' ) ) {
+		if ( $this->has_table( Utill::TABLES['download_grants'] ) ) {
 			$grants = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-				$wpdb->prepare( "SELECT id, order_id, title, download_count, last_download_at, expires_at FROM {$wpdb->prefix}vulocart_download_grants WHERE customer_email = %s ORDER BY id ASC", $email ),
+				$wpdb->prepare( "SELECT id, order_id, title, download_count, last_download_at, expires_at FROM {$wpdb->prefix}" . Utill::TABLES['download_grants'] . " WHERE customer_email = %s ORDER BY id ASC", $email ),
 				ARRAY_A
 			);
 
@@ -203,7 +203,7 @@ class Privacy {
 	public function export_orders( $email, $page = 1 ) {
 		global $wpdb;
 
-		if ( ! $this->has_table( 'vulocart_orders' ) ) {
+		if ( ! $this->has_table( Utill::TABLES['orders'] ) ) {
 			return array(
 				'data' => array(),
 				'done' => true,
@@ -213,7 +213,7 @@ class Privacy {
 		$page   = max( 1, (int) $page );
 		$orders = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
 			$wpdb->prepare(
-				"SELECT * FROM {$wpdb->prefix}vulocart_orders WHERE customer_email = %s ORDER BY id ASC LIMIT %d OFFSET %d",
+				"SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['orders'] . " WHERE customer_email = %s ORDER BY id ASC LIMIT %d OFFSET %d",
 				(string) $email,
 				self::ORDERS_PER_PAGE,
 				( $page - 1 ) * self::ORDERS_PER_PAGE
@@ -224,7 +224,7 @@ class Privacy {
 
 		foreach ( (array) $orders as $order ) {
 			$items = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-				$wpdb->prepare( "SELECT title, quantity FROM {$wpdb->prefix}vulocart_order_items WHERE order_id = %d ORDER BY id ASC", (int) $order['id'] ),
+				$wpdb->prepare( "SELECT title, quantity FROM {$wpdb->prefix}" . Utill::TABLES['order_items'] . " WHERE order_id = %d ORDER BY id ASC", (int) $order['id'] ),
 				ARRAY_A
 			);
 			$lines = array();
@@ -276,18 +276,18 @@ class Privacy {
 		$customer = $this->customer( $email );
 
 		if ( $customer ) {
-			foreach ( array( 'vulocart_customer_addresses', 'vulocart_customer_notes' ) as $table ) {
+			foreach ( array( Utill::TABLES['customer_addresses'], Utill::TABLES['customer_notes'] ) as $table ) {
 				if ( $this->has_table( $table ) ) {
 					$wpdb->delete( $wpdb->prefix . $table, array( 'customer_id' => (int) $customer['id'] ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
 				}
 			}
 
-			$removed = (bool) $wpdb->delete( $wpdb->prefix . 'vulocart_customers', array( 'id' => (int) $customer['id'] ), array( '%d' ) ) || $removed; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
+			$removed = (bool) $wpdb->delete( $wpdb->prefix . Utill::TABLES['customers'], array( 'id' => (int) $customer['id'] ), array( '%d' ) ) || $removed; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
 		}
 
-		if ( $this->has_table( 'vulocart_reviews' ) ) {
+		if ( $this->has_table( Utill::TABLES['reviews'] ) ) {
 			$changed = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
-				$wpdb->prefix . 'vulocart_reviews',
+				$wpdb->prefix . Utill::TABLES['reviews'],
 				array(
 					'customer_name'  => __( 'Anonymous', 'vulocart' ),
 					'customer_email' => null,
@@ -297,12 +297,12 @@ class Privacy {
 			$removed = $removed || $changed > 0;
 		}
 
-		if ( $this->has_table( 'vulocart_checkout_sessions' ) ) {
-			$changed = $wpdb->delete( $wpdb->prefix . 'vulocart_checkout_sessions', array( 'customer_email' => $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
+		if ( $this->has_table( Utill::TABLES['checkout_sessions'] ) ) {
+			$changed = $wpdb->delete( $wpdb->prefix . Utill::TABLES['checkout_sessions'], array( 'customer_email' => $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
 			$removed = $removed || $changed > 0;
 		}
 
-		if ( $this->has_table( 'vulocart_orders' ) ) {
+		if ( $this->has_table( Utill::TABLES['orders'] ) ) {
 			list( $anonymised, $kept ) = $this->erase_orders( $email );
 
 			$removed  = $removed || $anonymised > 0;
@@ -335,7 +335,7 @@ class Privacy {
 		global $wpdb;
 
 		$orders = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-			$wpdb->prepare( "SELECT id, fulfillment_status, payment_status FROM {$wpdb->prefix}vulocart_orders WHERE customer_email = %s", $email ),
+			$wpdb->prepare( "SELECT id, fulfillment_status, payment_status FROM {$wpdb->prefix}" . Utill::TABLES['orders'] . " WHERE customer_email = %s", $email ),
 			ARRAY_A
 		);
 
@@ -370,12 +370,12 @@ class Privacy {
 			// Through the order service, so its cache of the order is refreshed too; the account link is not part of it.
 			VuloCart()->order_service->anonymise( (int) $order['id'] );
 			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
-				$wpdb->prepare( "UPDATE {$wpdb->prefix}vulocart_orders SET customer_user_id = NULL WHERE id = %d", (int) $order['id'] )
+				$wpdb->prepare( "UPDATE {$wpdb->prefix}" . Utill::TABLES['orders'] . " SET customer_user_id = NULL WHERE id = %d", (int) $order['id'] )
 			);
 
-			if ( $this->has_table( 'vulocart_download_grants' ) ) {
+			if ( $this->has_table( Utill::TABLES['download_grants'] ) ) {
 				$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
-					$wpdb->prepare( "UPDATE {$wpdb->prefix}vulocart_download_grants SET customer_email = NULL, customer_user_id = NULL WHERE order_id = %d", (int) $order['id'] )
+					$wpdb->prepare( "UPDATE {$wpdb->prefix}" . Utill::TABLES['download_grants'] . " SET customer_email = NULL, customer_user_id = NULL WHERE order_id = %d", (int) $order['id'] )
 				);
 			}
 
@@ -420,12 +420,12 @@ class Privacy {
 	private function customer( $email ) {
 		global $wpdb;
 
-		if ( '' === $email || ! $this->has_table( 'vulocart_customers' ) ) {
+		if ( '' === $email || ! $this->has_table( Utill::TABLES['customers'] ) ) {
 			return null;
 		}
 
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}vulocart_customers WHERE email = %s", $email ),
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['customers'] . " WHERE email = %s", $email ),
 			ARRAY_A
 		);
 

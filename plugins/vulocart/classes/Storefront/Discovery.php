@@ -149,7 +149,7 @@ class Discovery {
 	 * @return int
 	 */
 	private function columns( $attributes ): int {
-		$settings = wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS );
+		$settings = \VuloCart\Utill::settings();
 		$columns  = (int) ( ! empty( $attributes['columns'] ) ? $attributes['columns'] : $settings['listing_columns'] );
 
 		return max( 1, min( 6, $columns ? $columns : 4 ) );

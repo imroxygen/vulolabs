@@ -9,6 +9,7 @@ namespace VuloCart\Infrastructure\Database;
 
 use VuloCart\Domain\Review\Review;
 use VuloCart\Domain\Review\ReviewRepositoryInterface;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +33,7 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
      */
     private function get_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_reviews';
+        return $wpdb->prefix . Utill::TABLES['reviews'];
     }
 
     /**

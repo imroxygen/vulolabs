@@ -80,7 +80,7 @@ class GatewayConfigRest extends \WP_REST_Controller {
      */
     public function paypal_config() {
         $gateway  = new PaypalGateway();
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         $config = array(
             'client_id' => $gateway->is_configured() ? PaypalGateway::settings()['client_id'] : '',

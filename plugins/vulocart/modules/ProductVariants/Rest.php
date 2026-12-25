@@ -451,7 +451,7 @@ class Rest extends \WP_REST_Controller {
     private function sku_taken( string $sku, int $product_id ): bool {
         global $wpdb;
 
-        $products = $wpdb->prefix . \VuloCart\Utill::TABLES['product'];
+        $products = $wpdb->prefix . \VuloCart\Utill::TABLES['products'];
 
         return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$products} WHERE sku = %s AND id <> %d", $sku, $product_id ) ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
             || (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->util->get_table()} WHERE sku = %s AND product_id <> %d", $sku, $product_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery

@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Application\ProductStock;
 use VuloCart\Order\Infrastructure\HeldCharges;
+use VuloCart\RestAPI\AdminOnly;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -39,6 +40,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Reports extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * REST base for this controller's routes.
@@ -100,15 +103,6 @@ class Reports extends \WP_REST_Controller {
     }
 
     /**
-     * Checks whether the current user can see the store's reports.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
-    }
-
-    /**
      * Builds the sales report.
      *
      * @param \WP_REST_Request $request Full request object.
@@ -139,10 +133,10 @@ class Reports extends \WP_REST_Controller {
             $interval = $days <= 62 ? 'day' : ( $days <= 182 ? 'week' : 'month' );
         }
 
-        $settings    = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings    = Utill::settings();
         $prev_to     = $from->modify( '-1 day' );
         $prev_from   = $prev_to->modify( '-' . ( $days - 1 ) . ' days' );
-        $orders      = $wpdb->prefix . 'vulocart_orders';
+        $orders      = $wpdb->prefix . Utill::TABLES['orders'];
         $has_orders  = $orders === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $orders ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
         $empty       = $this->empty_totals();
         $by_day      = $has_orders ? $this->daily( $from, $to, $timezone ) : array();
@@ -233,8 +227,8 @@ class Reports extends \WP_REST_Controller {
 
         list( $start, $end ) = $this->bounds( $from, $to );
 
-        $orders = $wpdb->prefix . 'vulocart_orders';
-        $items  = $wpdb->prefix . 'vulocart_order_items';
+        $orders = $wpdb->prefix . Utill::TABLES['orders'];
+        $items  = $wpdb->prefix . Utill::TABLES['order_items'];
         $where  = $this->sale_where();
 
         // The site's offset at the start of the range; CONVERT_TZ with a numeric offset needs no timezone tables.
@@ -417,8 +411,8 @@ class Reports extends \WP_REST_Controller {
         list( $prev_start, $end ) = $this->bounds( $prev_from, $to );
 
         $start  = $this->bounds( $from, $to )[0];
-        $orders = $wpdb->prefix . 'vulocart_orders';
-        $items  = $wpdb->prefix . 'vulocart_order_items';
+        $orders = $wpdb->prefix . Utill::TABLES['orders'];
+        $items  = $wpdb->prefix . Utill::TABLES['order_items'];
         $where  = $this->sale_where();
         $pick   = $slipping
             ? 'HAVING lost > 0 ORDER BY lost DESC, i.product_id'
@@ -482,7 +476,7 @@ class Reports extends \WP_REST_Controller {
 
         list( $start, $end ) = $this->bounds( $from, $to );
 
-        $orders = $wpdb->prefix . 'vulocart_orders';
+        $orders = $wpdb->prefix . Utill::TABLES['orders'];
         $where  = $this->sale_where();
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
@@ -526,7 +520,7 @@ class Reports extends \WP_REST_Controller {
     private function last_sale( \DateTimeImmutable $to, \DateTimeZone $timezone ): ?string {
         global $wpdb;
 
-        $orders = $wpdb->prefix . 'vulocart_orders';
+        $orders = $wpdb->prefix . Utill::TABLES['orders'];
         $where  = $this->sale_where();
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
@@ -548,7 +542,7 @@ class Reports extends \WP_REST_Controller {
 
         list( $start, $end ) = $this->bounds( $from, $to );
 
-        $orders = $wpdb->prefix . 'vulocart_orders';
+        $orders = $wpdb->prefix . Utill::TABLES['orders'];
         $where  = $this->sale_where();
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().
@@ -600,7 +594,7 @@ class Reports extends \WP_REST_Controller {
 
         list( $start, $end ) = $this->bounds( $from, $to );
 
-        $orders = $wpdb->prefix . 'vulocart_orders';
+        $orders = $wpdb->prefix . Utill::TABLES['orders'];
         $where  = $this->sale_where();
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- see daily().

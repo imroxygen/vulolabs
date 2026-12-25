@@ -9,6 +9,7 @@ namespace VuloCart\Ai;
 
 use VuloCart\AI\AiUsageLogUtil;
 use VuloCart\AI\VuloCloudConnection;
+use VuloCart\RestAPI\AdminOnly;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,6 +22,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+	use AdminOnly;
 
 	/**
 	 * @var string
@@ -94,15 +97,6 @@ class Rest extends \WP_REST_Controller {
 				'permission_callback' => array( $this, 'admin_permissions_check' ),
 			)
 		);
-	}
-
-	/**
-	 * Only administrators (manage_options) may use the AI connection routes.
-	 *
-	 * @return bool
-	 */
-	public function admin_permissions_check() {
-		return current_user_can( 'manage_options' );
 	}
 
 	/**

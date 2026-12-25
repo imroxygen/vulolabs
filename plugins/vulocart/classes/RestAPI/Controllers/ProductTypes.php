@@ -8,6 +8,7 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Product\ProductType;
+use VuloCart\RestAPI\AdminOnly;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +26,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class ProductTypes extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * REST base for this controller's routes.
@@ -415,15 +418,6 @@ class ProductTypes extends \WP_REST_Controller {
         update_option( self::DISABLED_OPTION, $disabled );
 
         return $this->get_items( $request );
-    }
-
-    /**
-     * Checks whether the current user can view the Product Types page.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

@@ -77,7 +77,7 @@ class Settings extends \WP_REST_Controller {
          *
          * @param array<string, mixed> $defaults Value by setting key.
          */
-        $settings = $this->get_stored_settings() + (array) apply_filters( 'vulocart_settings_defaults', array() );
+        $settings = Utill::settings() + (array) apply_filters( 'vulocart_settings_defaults', array() );
 
         // Customer and Payment are always part of checkout; a stored list (disabled boxes are never posted back) may
         // lack them, which would draw those two boxes unticked.
@@ -115,7 +115,7 @@ class Settings extends \WP_REST_Controller {
             $sanitized[ sanitize_key( (string) $key ) ] = $this->sanitize_field_value( $value );
         }
 
-        $updated = array_merge( $this->get_stored_settings(), $sanitized );
+        $updated = array_merge( Utill::settings(), $sanitized );
 
         update_option( Utill::SETTINGS_KEY, $updated );
 
@@ -155,16 +155,5 @@ class Settings extends \WP_REST_Controller {
         }
 
         return sanitize_text_field( (string) $value );
-    }
-
-    /**
-     * Returns the stored settings option, defaults filled in.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_stored_settings(): array {
-        $saved = get_option( Utill::SETTINGS_KEY, array() );
-
-        return wp_parse_args( is_array( $saved ) ? $saved : array(), Utill::SETTINGS_DEFAULTS );
     }
 }

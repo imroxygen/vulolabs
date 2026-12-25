@@ -10,6 +10,7 @@ namespace VuloCart\Order;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Order\Domain\Order as OrderEntity;
 use VuloCart\Order\Domain\OrderItem;
+use VuloCart\RestAPI\AdminOnly;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,6 +27,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * @var string
@@ -163,15 +166,6 @@ class Rest extends \WP_REST_Controller {
                 'permission_callback' => array( $this, 'admin_permissions_check' ),
             )
         );
-    }
-
-    /**
-     * Checks whether the current user can manage orders.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -374,7 +368,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function create_item( $request ) {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         if ( empty( $settings['guest_checkout_enabled'] ) && ! is_user_logged_in() ) {
             return new \WP_Error(

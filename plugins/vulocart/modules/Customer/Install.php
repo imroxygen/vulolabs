@@ -7,6 +7,9 @@
 
 namespace VuloCart\Customer;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -51,19 +54,15 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
 
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
-
         $collate = $wpdb->get_charset_collate();
 
-        $sql_customers = "CREATE TABLE `{$wpdb->prefix}vulocart_customers` (
+        $sql_customers = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['customers'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `email`          varchar(200) NOT NULL,
             `wp_user_id`     bigint(20) unsigned DEFAULT NULL,
@@ -85,7 +84,7 @@ class Install {
         // `is_default_billing` and `is_default_shipping` are for offering a saved address in the checkout's Address
         // step; for now the checkout copies the typed fields onto the order and does not read from this table (see
         // AddressService).
-        $sql_addresses = "CREATE TABLE `{$wpdb->prefix}vulocart_customer_addresses` (
+        $sql_addresses = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['customer_addresses'] . "` (
             `id`                  bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `customer_id`         bigint(20) unsigned NOT NULL,
             `label`               varchar(100) DEFAULT NULL,
@@ -110,7 +109,7 @@ class Install {
         // Admin-only, same "internal record about a customer" role
         // `Order`'s own admin-facing fields play - never shown to the
         // customer themselves.
-        $sql_notes = "CREATE TABLE `{$wpdb->prefix}vulocart_customer_notes` (
+        $sql_notes = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['customer_notes'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `customer_id`    bigint(20) unsigned NOT NULL,
             `author_user_id` bigint(20) unsigned DEFAULT NULL,

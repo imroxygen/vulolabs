@@ -7,6 +7,8 @@
 
 namespace VuloCart\Customer;
 
+use VuloCart\RestAPI\AdminOnly;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -21,6 +23,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
 
     /**
      * @var string
@@ -203,15 +207,6 @@ class Rest extends \WP_REST_Controller {
                 'permission_callback' => array( $this, 'admin_permissions_check' ),
             )
         );
-    }
-
-    /**
-     * Checks whether the current user can manage customers.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

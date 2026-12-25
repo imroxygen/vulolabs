@@ -249,7 +249,7 @@ class Storefront {
 			return '';
 		}
 
-		$settings = wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS );
+		$settings = \VuloCart\Utill::settings();
 		$per_page = max( 1, min( 48, (int) ( isset( $attributes['perPage'] ) ? $attributes['perPage'] : 12 ) ) );
 		$columns  = (int) ( ! empty( $attributes['columns'] ) ? $attributes['columns'] : $settings['listing_columns'] );
 		$columns  = max( 1, min( 6, $columns ? $columns : 4 ) );
@@ -845,7 +845,7 @@ class Storefront {
 			return '';
 		}
 
-		$settings = wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS );
+		$settings = \VuloCart\Utill::settings();
 		$count    = max( 1, min( 12, (int) ( isset( $attributes['count'] ) ? $attributes['count'] : 4 ) ) );
 		$columns  = (int) ( ! empty( $attributes['columns'] ) ? $attributes['columns'] : $settings['listing_columns'] );
 		$columns  = max( 1, min( 6, $columns ? $columns : 4 ) );
