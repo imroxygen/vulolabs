@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Product\ProductType;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,6 +29,7 @@ defined( 'ABSPATH' ) || exit;
 class ProductTypes extends \WP_REST_Controller {
 
     use AdminOnly;
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -368,23 +370,10 @@ class ProductTypes extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_items' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<type>[a-z_]+)',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'update_item' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<type>[a-z_]+)', 'update_item' ),
             )
         );
     }

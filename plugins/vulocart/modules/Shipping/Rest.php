@@ -7,6 +7,8 @@
 
 namespace VuloCart\Shipping;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -22,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -43,13 +47,9 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/shipping/methods',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_methods' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/shipping/methods', 'get_methods', '__return_true' ),
             )
         );
     }

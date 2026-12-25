@@ -7,6 +7,8 @@
 
 namespace VuloCart\Review\Application;
 
+use VuloCart\Order\Application\CheckoutTotal;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -27,22 +29,6 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class OrderReviewService {
-
-    /**
-     * Resolves an optional sibling module's own service off the main
-     * plugin container - same pattern Order\Application\OrderService::
-     * resolve_optional_service() uses.
-     *
-     * @param string $key Container key, e.g. 'shipping_service'.
-     * @return mixed|null Null if no module registered that service.
-     */
-    private function resolve_optional_service( string $key ) {
-        try {
-            return VuloCart()->$key; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- magic __get(), not a real property.
-        } catch ( \Exception $e ) {
-            return null;
-        }
-    }
 
     /**
      * Builds a full order preview for a cart plus in-progress checkout
@@ -67,7 +53,7 @@ class OrderReviewService {
         $payment_method = null,
         $customer_email = null
     ): array {
-        $cart_service = $this->resolve_optional_service( 'cart_service' );
+        $cart_service = VuloCart()->cart_service ?? null;
 
         if ( ! $cart_service ) {
             throw new \InvalidArgumentException( 'The Cart module is not active.' );
@@ -87,30 +73,13 @@ class OrderReviewService {
             $shipping_address = null;
         }
 
-        $shipping_service = $this->resolve_optional_service( 'shipping_service' );
+        $shipping_service = VuloCart()->shipping_service ?? null;
         $shipping_cost    = ( $shipping_service && $shipping_method ) ? $shipping_service->calculate_cost( $shipping_method, $shipping_service->context_for_cart( $cart, $shipping_address ? $shipping_address : $billing_address, (float) $totals['subtotal'] ) ) : 0.0;
 
-        $tax_service = $this->resolve_optional_service( 'tax_service' );
-        $tax         = $tax_service
-            ? $tax_service->calculate_cart(
-                $cart,
-                $shipping_address,
-                $billing_address,
-                (float) $shipping_cost,
-                array(
-                    'cart_token'     => $cart_token,
-                    'customer_email' => $customer_email,
-                )
-            )
-            : array(
-                'amount'    => 0.0,
-                'included'  => 0.0,
-                'inclusive' => false,
-                'lines'     => array(),
-            );
-        $tax_amount  = (float) $tax['amount'];
+        $sum = CheckoutTotal::of( $cart, (float) $totals['subtotal'], (float) $shipping_cost, $shipping_address, $billing_address, $cart_token, $customer_email );
+        $tax = $sum['tax'];
 
-        $payment_service = $this->resolve_optional_service( 'payment_service' );
+        $payment_service = VuloCart()->payment_service ?? null;
         $payment_status  = $payment_service ? $payment_service->get_initial_payment_status() : 'pending';
 
         $product_service = VuloCart()->product_service;
@@ -130,38 +99,6 @@ class OrderReviewService {
             );
         }
 
-        $charges = \VuloCart\Order\Domain\OrderCharges::for_cart( $cart );
-        $total   = \VuloCart\Currency::round( $totals['subtotal'] + $shipping_cost + $tax_amount + \VuloCart\Order\Domain\OrderCharges::total( $charges ), $cart->currency );
-
-        /**
-         * `vulocart_order_total` - the one place a cart's final total gets
-         * computed, shared by this preview and Order\Application\
-         * OrderService::create_from_cart()'s own real computation (same
-         * filter, same $context shape, called from both places so a
-         * discount always matches between what Review showed and what the
-         * order actually charges). vulocart-pro's Coupons/Gift Cards
-         * modules hook this - the applied code itself isn't a parameter
-         * here; a handler resolves it from the checkout session's own
-         * `meta` (`VuloCart()->checkout_service->get_session( $cart_token )`,
-         * set via `PATCH /checkout/sessions/{token}` when the shopper
-         * applies a code) rather than this method's signature growing a
-         * `$coupon_code` parameter Free itself has no concept of.
-         *
-         * @param float                                                                            $total   Pre-discount total.
-         * @param array{cart_token: string, subtotal: float, shipping_cost: float, tax_amount: float, charges: array} $context
-         */
-        $total = (float) apply_filters(
-            'vulocart_order_total',
-            $total,
-            array(
-                'cart_token'    => $cart_token,
-                'subtotal'      => $totals['subtotal'],
-                'shipping_cost' => $shipping_cost,
-                'tax_amount'    => $tax_amount,
-                'charges'       => $charges,
-            )
-        );
-
         return array(
             'currency'               => $cart->currency,
             'items'                  => $items,
@@ -172,14 +109,14 @@ class OrderReviewService {
             'payment_method'         => $payment_method,
             'initial_payment_status' => $payment_status,
             'subtotal'               => $totals['subtotal'],
-            'tax_amount'             => $tax_amount,
+            'tax_amount'             => (float) $tax['amount'],
             // Each tax on its own line (name, rate, amount), and - when prices include tax - the part of the total that is tax.
             'tax_lines'              => $tax['lines'],
             'tax_included'           => (float) $tax['included'],
             'prices_include_tax'     => (bool) $tax['inclusive'],
             // Added besides products, shipping and tax, e.g. a refundable deposit.
-            'charges'                => $charges,
-            'total'                  => $total,
+            'charges'                => $sum['charges'],
+            'total'                  => $sum['total'],
         );
     }
 }

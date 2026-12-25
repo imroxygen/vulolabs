@@ -7,6 +7,8 @@
 
 namespace VuloCart\Review;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -18,6 +20,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * @var string
@@ -37,13 +41,9 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/review/summary',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'get_summary' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::CREATABLE, '/review/summary', 'get_summary', '__return_true' ),
             )
         );
     }

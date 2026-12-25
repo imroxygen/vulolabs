@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Settings extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
      * REST base for this controller's routes.
      *
@@ -37,20 +40,10 @@ class Settings extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'permissions_check' ),
-                ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items', 'permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base, 'update_item', 'permissions_check' ),
             )
         );
     }

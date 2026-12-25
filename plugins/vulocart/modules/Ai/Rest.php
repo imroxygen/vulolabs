@@ -10,6 +10,7 @@ namespace VuloCart\Ai;
 use VuloCart\AI\AiUsageLogUtil;
 use VuloCart\AI\VuloCloudConnection;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,6 +25,7 @@ defined( 'ABSPATH' ) || exit;
 class Rest extends \WP_REST_Controller {
 
 	use AdminOnly;
+	use Routes;
 
 	/**
 	 * @var string
@@ -56,45 +58,12 @@ class Rest extends \WP_REST_Controller {
 	 * @return void
 	 */
 	public function register_routes(): void {
-		$namespace = VuloCart()->rest_namespace;
-
-		register_rest_route(
-			$namespace,
-			'/' . $this->rest_base,
+		$this->add_routes(
 			array(
-				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_status' ),
-				'permission_callback' => array( $this, 'admin_permissions_check' ),
-			)
-		);
-
-		register_rest_route(
-			$namespace,
-			'/' . $this->rest_base . '/broker-authorize-url',
-			array(
-				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_authorize_url' ),
-				'permission_callback' => array( $this, 'admin_permissions_check' ),
-			)
-		);
-
-		register_rest_route(
-			$namespace,
-			'/' . $this->rest_base . '/disconnect',
-			array(
-				'methods'             => \WP_REST_Server::CREATABLE,
-				'callback'            => array( $this, 'disconnect' ),
-				'permission_callback' => array( $this, 'admin_permissions_check' ),
-			)
-		);
-
-		register_rest_route(
-			$namespace,
-			'/ai/usage',
-			array(
-				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_usage' ),
-				'permission_callback' => array( $this, 'admin_permissions_check' ),
+				array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_status' ),
+				array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/broker-authorize-url', 'get_authorize_url' ),
+				array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base . '/disconnect', 'disconnect' ),
+				array( \WP_REST_Server::READABLE, '/ai/usage', 'get_usage' ),
 			)
 		);
 	}

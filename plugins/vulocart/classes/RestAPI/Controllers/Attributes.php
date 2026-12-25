@@ -10,6 +10,7 @@ namespace VuloCart\RestAPI\Controllers;
 use VuloCart\Domain\Attribute\ProductAttribute as AttributeEntity;
 use VuloCart\Domain\Attribute\AttributeValue;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,6 +29,7 @@ defined( 'ABSPATH' ) || exit;
 class Attributes extends \WP_REST_Controller {
 
     use AdminOnly;
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -42,62 +44,15 @@ class Attributes extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => '__return_true',
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => '__return_true',
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)/values',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'add_value' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/values/(?P<value_id>\d+)',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'delete_value' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'get_item', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base . '/(?P<id>\d+)/values', 'add_value' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/values/(?P<value_id>\d+)', 'delete_value' ),
             )
         );
     }

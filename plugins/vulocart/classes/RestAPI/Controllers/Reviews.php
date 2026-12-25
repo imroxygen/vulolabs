@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Review\Review as ReviewEntity;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,6 +30,7 @@ defined( 'ABSPATH' ) || exit;
 class Reviews extends \WP_REST_Controller {
 
     use AdminOnly;
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -43,37 +45,12 @@ class Reviews extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => '__return_true',
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item' ),
             )
         );
     }

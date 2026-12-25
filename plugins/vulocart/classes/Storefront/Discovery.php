@@ -7,6 +7,8 @@
 
 namespace VuloCart\Storefront;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -19,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Discovery {
+
+	use Routes;
 
 	/**
 	 * Block folders under `blocks/` this class owns.
@@ -276,10 +280,12 @@ class Discovery {
 	 * @return void
 	 */
 	public function register_routes(): void {
-		$namespace = \VuloCart()->rest_namespace;
-
-		register_rest_route( $namespace, '/storefront/cards', array( 'methods' => \WP_REST_Server::READABLE, 'callback' => array( $this, 'get_cards' ), 'permission_callback' => '__return_true' ) );
-		register_rest_route( $namespace, '/storefront/compare', array( 'methods' => \WP_REST_Server::READABLE, 'callback' => array( $this, 'get_compare' ), 'permission_callback' => '__return_true' ) );
+		$this->add_routes(
+			array(
+				array( \WP_REST_Server::READABLE, '/storefront/cards', 'get_cards', '__return_true' ),
+				array( \WP_REST_Server::READABLE, '/storefront/compare', 'get_compare', '__return_true' ),
+			)
+		);
 	}
 
 	/**

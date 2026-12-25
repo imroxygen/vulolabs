@@ -369,13 +369,7 @@ class CustomerService {
     }
 
     /**
-     * A customer's own order history, paginated - resolves Order's own
-     * repository via the main plugin container's optional-service
-     * resolution (same "gracefully absent" pattern `Order\Application\
-     * OrderService::resolve_optional_service()`'s own docblock
-     * establishes, applied here in the other direction: Customer reaching
-     * for Order, not Order reaching for an optional sibling), since
-     * Customer has no hard dependency on Order's own namespace.
+     * A customer's own order history, paginated. Empty while the Order module is off.
      *
      * @param string $email    Customer's own email.
      * @param int    $page     Page number.

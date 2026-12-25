@@ -11,6 +11,7 @@ use VuloCart\Application\PriceCatalog;
 use VuloCart\Order\Domain\Order as OrderEntity;
 use VuloCart\Order\Domain\OrderItem;
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -29,6 +30,7 @@ defined( 'ABSPATH' ) || exit;
 class Rest extends \WP_REST_Controller {
 
     use AdminOnly;
+    use Routes;
 
     /**
      * @var string
@@ -48,122 +50,21 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders',
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => '__return_true',
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/manual',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'create_manual_item' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/track',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'track_item' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/bulk-fulfillment-status',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_fulfillment_status' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/bulk-delete',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'bulk_delete' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/bulk-payment-status',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_payment_status' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/request-payment',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'request_payment' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/timeline',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_timeline' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/refund',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'refund_item' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/orders', 'get_items' ),
+                array( \WP_REST_Server::CREATABLE, '/orders', 'create_item', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/manual', 'create_manual_item' ),
+                array( \WP_REST_Server::READABLE, '/orders/track', 'track_item', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/orders/bulk-fulfillment-status', 'bulk_update_fulfillment_status' ),
+                array( \WP_REST_Server::DELETABLE, '/orders/bulk-delete', 'bulk_delete' ),
+                array( \WP_REST_Server::EDITABLE, '/orders/bulk-payment-status', 'bulk_update_payment_status' ),
+                array( \WP_REST_Server::READABLE, '/orders/(?P<id>\d+)', 'get_item' ),
+                array( \WP_REST_Server::EDITABLE, '/orders/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/orders/(?P<id>\d+)', 'delete_item' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/(?P<id>\d+)/request-payment', 'request_payment' ),
+                array( \WP_REST_Server::READABLE, '/orders/(?P<id>\d+)/timeline', 'get_timeline' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/(?P<id>\d+)/refund', 'refund_item' ),
             )
         );
     }
@@ -411,18 +312,9 @@ class Rest extends \WP_REST_Controller {
             );
         }
 
-        // Address module's own sanitizer, called defensively - same
-        // "checkout still works without an optional module active" rule
-        // OrderService::resolve_optional_service() follows, just resolved
-        // here since address *validation* (as opposed to shipping/tax/
-        // payment calculation) has to happen before create_from_cart()
-        // is even called, to return a 400 instead of a half-taken order.
-        $address_service  = null;
-        try {
-            $address_service = VuloCart()->address_service;
-        } catch ( \Exception $e ) {
-            $address_service = null;
-        }
+        // The Address module's own check, before the order: a wrong address is refused instead of half an order. The
+        // checkout works without that module.
+        $address_service = VuloCart()->address_service ?? null;
 
         $billing_address_param  = $request->get_param( 'billing_address' );
         $shipping_address_param = $request->get_param( 'shipping_address' );

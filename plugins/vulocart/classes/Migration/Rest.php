@@ -7,6 +7,7 @@
 
 namespace VuloCart\Migration;
 
+use VuloCart\RestAPI\Routes;
 use VuloLabs\PluginLifecycle\Deactivation;
 
 defined( 'ABSPATH' ) || exit;
@@ -25,6 +26,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+	use Routes;
 
 	/**
 	 * REST base.
@@ -53,13 +56,9 @@ class Rest extends \WP_REST_Controller {
 	 * @return void
 	 */
 	public function register_routes() {
-		register_rest_route(
-			VuloCart()->rest_namespace,
-			'/' . $this->rest_base . '/sources',
+		$this->add_routes(
 			array(
-				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_sources' ),
-				'permission_callback' => array( $this, 'permissions_check' ),
+				array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/sources', 'get_sources', 'permissions_check' ),
 			)
 		);
 

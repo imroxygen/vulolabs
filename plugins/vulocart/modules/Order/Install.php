@@ -119,7 +119,7 @@ class Install {
 
         // 1.1.0 added `stock_taken`. Orders paid before it are settled: a later payment event must not take their units.
         if ( '' !== $installed && version_compare( $installed, '1.1.0', '<' ) ) {
-            $wpdb->query( "UPDATE {$wpdb->prefix}" . Utill::TABLES['orders'] . " SET stock_taken = 1 WHERE payment_status IN ( 'paid', 'refunded' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->query( $wpdb->prepare( "UPDATE %i SET stock_taken = 1 WHERE payment_status IN ( 'paid', 'refunded' )", $wpdb->prefix . Utill::TABLES['orders'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
         }
 
         $sql_order_items = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['order_items'] . "` (

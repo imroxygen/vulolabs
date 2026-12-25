@@ -8,6 +8,7 @@
 namespace VuloCart\Shipping;
 
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 use VuloCart\Shipping\Application\ZoneRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -27,6 +28,7 @@ defined( 'ABSPATH' ) || exit;
 class ZonesRest extends \WP_REST_Controller {
 
     use AdminOnly;
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -59,91 +61,18 @@ class ZonesRest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        $namespace = VuloCart()->rest_namespace;
-        $admin     = array( $this, 'admin_permissions_check' );
-
-        register_rest_route(
-            $namespace,
-            '/shipping/zones',
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_zones' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'add_zone' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/shipping/zones/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_zone' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_zone' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/shipping/zones/(?P<id>\d+)/rates',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_zone_rates' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'add_rate' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/shipping/rates',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_rates' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'add_rate' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/shipping/rates/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_rate' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_rate' ),
-                    'permission_callback' => $admin,
-                ),
+                array( \WP_REST_Server::READABLE, '/shipping/zones', 'get_zones' ),
+                array( \WP_REST_Server::CREATABLE, '/shipping/zones', 'add_zone' ),
+                array( \WP_REST_Server::EDITABLE, '/shipping/zones/(?P<id>\d+)', 'update_zone' ),
+                array( \WP_REST_Server::DELETABLE, '/shipping/zones/(?P<id>\d+)', 'delete_zone' ),
+                array( \WP_REST_Server::READABLE, '/shipping/zones/(?P<id>\d+)/rates', 'get_zone_rates' ),
+                array( \WP_REST_Server::CREATABLE, '/shipping/zones/(?P<id>\d+)/rates', 'add_rate' ),
+                array( \WP_REST_Server::READABLE, '/shipping/rates', 'get_rates' ),
+                array( \WP_REST_Server::CREATABLE, '/shipping/rates', 'add_rate' ),
+                array( \WP_REST_Server::EDITABLE, '/shipping/rates/(?P<id>\d+)', 'update_rate' ),
+                array( \WP_REST_Server::DELETABLE, '/shipping/rates/(?P<id>\d+)', 'delete_rate' ),
             )
         );
     }

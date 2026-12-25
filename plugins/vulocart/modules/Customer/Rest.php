@@ -8,6 +8,7 @@
 namespace VuloCart\Customer;
 
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +26,7 @@ defined( 'ABSPATH' ) || exit;
 class Rest extends \WP_REST_Controller {
 
     use AdminOnly;
+    use Routes;
 
     /**
      * @var string
@@ -44,167 +46,27 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customer/me',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_current_customer' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customer/me/addresses',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_my_addresses' ),
-                    'permission_callback' => array( $this, 'logged_in_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'add_my_address' ),
-                    'permission_callback' => array( $this, 'logged_in_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customer/me/addresses/(?P<address_id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_my_address' ),
-                    'permission_callback' => array( $this, 'logged_in_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_my_address' ),
-                    'permission_callback' => array( $this, 'logged_in_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers/bulk-delete',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'bulk_delete' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers/(?P<id>\d+)/orders',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_orders' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers/(?P<id>\d+)/addresses',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_addresses' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'add_address' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers/(?P<id>\d+)/addresses/(?P<address_id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_address' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_address' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers/(?P<id>\d+)/notes',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_notes' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'add_note' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/customers/(?P<id>\d+)/notes/(?P<note_id>\d+)',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'delete_note' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/customer/me', 'get_current_customer', '__return_true' ),
+                array( \WP_REST_Server::READABLE, '/customer/me/addresses', 'get_my_addresses', 'logged_in_permissions_check' ),
+                array( \WP_REST_Server::CREATABLE, '/customer/me/addresses', 'add_my_address', 'logged_in_permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/customer/me/addresses/(?P<address_id>\d+)', 'update_my_address', 'logged_in_permissions_check' ),
+                array( \WP_REST_Server::DELETABLE, '/customer/me/addresses/(?P<address_id>\d+)', 'delete_my_address', 'logged_in_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/customers', 'get_items' ),
+                array( \WP_REST_Server::CREATABLE, '/customers', 'create_item' ),
+                array( \WP_REST_Server::DELETABLE, '/customers/bulk-delete', 'bulk_delete' ),
+                array( \WP_REST_Server::READABLE, '/customers/(?P<id>\d+)', 'get_item' ),
+                array( \WP_REST_Server::EDITABLE, '/customers/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/customers/(?P<id>\d+)', 'delete_item' ),
+                array( \WP_REST_Server::READABLE, '/customers/(?P<id>\d+)/orders', 'get_orders' ),
+                array( \WP_REST_Server::READABLE, '/customers/(?P<id>\d+)/addresses', 'get_addresses' ),
+                array( \WP_REST_Server::CREATABLE, '/customers/(?P<id>\d+)/addresses', 'add_address' ),
+                array( \WP_REST_Server::EDITABLE, '/customers/(?P<id>\d+)/addresses/(?P<address_id>\d+)', 'update_address' ),
+                array( \WP_REST_Server::DELETABLE, '/customers/(?P<id>\d+)/addresses/(?P<address_id>\d+)', 'delete_address' ),
+                array( \WP_REST_Server::READABLE, '/customers/(?P<id>\d+)/notes', 'get_notes' ),
+                array( \WP_REST_Server::CREATABLE, '/customers/(?P<id>\d+)/notes', 'add_note' ),
+                array( \WP_REST_Server::DELETABLE, '/customers/(?P<id>\d+)/notes/(?P<note_id>\d+)', 'delete_note' ),
             )
         );
     }

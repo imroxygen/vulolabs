@@ -8,6 +8,7 @@
 namespace VuloCart\Coupons;
 
 use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,6 +27,7 @@ defined( 'ABSPATH' ) || exit;
 class Rest extends \WP_REST_Controller {
 
     use AdminOnly;
+    use Routes;
 
     /**
      * Codes that don't work one address may try in 15 minutes (apply()).
@@ -72,70 +74,15 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        $namespace = VuloCart()->rest_namespace;
-        $admin     = array( $this, 'admin_permissions_check' );
-
-        register_rest_route(
-            $namespace,
-            '/coupons',
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => $admin,
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => $admin,
-                ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/applied',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'applied' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/apply',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'apply' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/coupons/remove',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'remove' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/coupons', 'get_items' ),
+                array( \WP_REST_Server::CREATABLE, '/coupons', 'create_item' ),
+                array( \WP_REST_Server::EDITABLE, '/coupons/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/coupons/(?P<id>\d+)', 'delete_item' ),
+                array( \WP_REST_Server::READABLE, '/coupons/applied', 'applied', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/coupons/apply', 'apply', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/coupons/remove', 'remove', '__return_true' ),
             )
         );
     }

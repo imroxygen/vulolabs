@@ -365,4 +365,20 @@ class Order {
 
         return '' === $label ? (string) $this->shipping_method : $label;
     }
+
+    /**
+     * Whether all of the money was given back. A partial refund has the same payment status; an order marked as
+     * refunded by hand has no amount.
+     *
+     * @return bool
+     */
+    public function is_fully_refunded(): bool {
+        if ( PaymentStatus::REFUNDED !== $this->payment_status ) {
+            return false;
+        }
+
+        $refunded = (float) $this->refunded_amount;
+
+        return $refunded <= 0 || $refunded >= (float) $this->total - 0.0005;
+    }
 }

@@ -10,6 +10,7 @@ namespace VuloCart\Cart;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Cart\Domain\Cart as CartEntity;
 use VuloCart\Cart\Domain\CartItem;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,6 +27,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * @var string
@@ -45,57 +48,14 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart',
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => '__return_true',
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'clear_cart' ),
-                    'permission_callback' => '__return_true',
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart/totals',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_totals' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart/items',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'add_item' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart/items/(?P<item_id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => '__return_true',
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'remove_item' ),
-                    'permission_callback' => '__return_true',
-                ),
+                array( \WP_REST_Server::READABLE, '/cart', 'get_item', '__return_true' ),
+                array( \WP_REST_Server::DELETABLE, '/cart', 'clear_cart', '__return_true' ),
+                array( \WP_REST_Server::READABLE, '/cart/totals', 'get_totals', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/cart/items', 'add_item', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/cart/items/(?P<item_id>\d+)', 'update_item', '__return_true' ),
+                array( \WP_REST_Server::DELETABLE, '/cart/items/(?P<item_id>\d+)', 'remove_item', '__return_true' ),
             )
         );
     }

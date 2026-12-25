@@ -116,7 +116,7 @@ class Privacy {
 
 			if ( $this->has_table( Utill::TABLES['customer_addresses'] ) ) {
 				$addresses = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-					$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['customer_addresses'] . " WHERE customer_id = %d ORDER BY id ASC", (int) $customer['id'] ),
+					$wpdb->prepare( 'SELECT * FROM %i WHERE customer_id = %d ORDER BY id ASC', $wpdb->prefix . Utill::TABLES['customer_addresses'], (int) $customer['id'] ),
 					ARRAY_A
 				);
 
@@ -140,7 +140,7 @@ class Privacy {
 
 		if ( $this->has_table( Utill::TABLES['reviews'] ) ) {
 			$reviews = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-				$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['reviews'] . " WHERE customer_email = %s ORDER BY id ASC", $email ),
+				$wpdb->prepare( 'SELECT * FROM %i WHERE customer_email = %s ORDER BY id ASC', $wpdb->prefix . Utill::TABLES['reviews'], $email ),
 				ARRAY_A
 			);
 
@@ -165,7 +165,7 @@ class Privacy {
 
 		if ( $this->has_table( Utill::TABLES['download_grants'] ) ) {
 			$grants = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-				$wpdb->prepare( "SELECT id, order_id, title, download_count, last_download_at, expires_at FROM {$wpdb->prefix}" . Utill::TABLES['download_grants'] . " WHERE customer_email = %s ORDER BY id ASC", $email ),
+				$wpdb->prepare( 'SELECT id, order_id, title, download_count, last_download_at, expires_at FROM %i WHERE customer_email = %s ORDER BY id ASC', $wpdb->prefix . Utill::TABLES['download_grants'], $email ),
 				ARRAY_A
 			);
 
@@ -213,7 +213,8 @@ class Privacy {
 		$page   = max( 1, (int) $page );
 		$orders = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
 			$wpdb->prepare(
-				"SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['orders'] . " WHERE customer_email = %s ORDER BY id ASC LIMIT %d OFFSET %d",
+				'SELECT * FROM %i WHERE customer_email = %s ORDER BY id ASC LIMIT %d OFFSET %d',
+				$wpdb->prefix . Utill::TABLES['orders'],
 				(string) $email,
 				self::ORDERS_PER_PAGE,
 				( $page - 1 ) * self::ORDERS_PER_PAGE
@@ -224,7 +225,7 @@ class Privacy {
 
 		foreach ( (array) $orders as $order ) {
 			$items = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-				$wpdb->prepare( "SELECT title, quantity FROM {$wpdb->prefix}" . Utill::TABLES['order_items'] . " WHERE order_id = %d ORDER BY id ASC", (int) $order['id'] ),
+				$wpdb->prepare( 'SELECT title, quantity FROM %i WHERE order_id = %d ORDER BY id ASC', $wpdb->prefix . Utill::TABLES['order_items'], (int) $order['id'] ),
 				ARRAY_A
 			);
 			$lines = array();
@@ -335,7 +336,7 @@ class Privacy {
 		global $wpdb;
 
 		$orders = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-			$wpdb->prepare( "SELECT id, fulfillment_status, payment_status FROM {$wpdb->prefix}" . Utill::TABLES['orders'] . " WHERE customer_email = %s", $email ),
+			$wpdb->prepare( 'SELECT id, fulfillment_status, payment_status FROM %i WHERE customer_email = %s', $wpdb->prefix . Utill::TABLES['orders'], $email ),
 			ARRAY_A
 		);
 
@@ -370,12 +371,12 @@ class Privacy {
 			// Through the order service, so its cache of the order is refreshed too; the account link is not part of it.
 			VuloCart()->order_service->anonymise( (int) $order['id'] );
 			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
-				$wpdb->prepare( "UPDATE {$wpdb->prefix}" . Utill::TABLES['orders'] . " SET customer_user_id = NULL WHERE id = %d", (int) $order['id'] )
+				$wpdb->prepare( 'UPDATE %i SET customer_user_id = NULL WHERE id = %d', $wpdb->prefix . Utill::TABLES['orders'], (int) $order['id'] )
 			);
 
 			if ( $this->has_table( Utill::TABLES['download_grants'] ) ) {
 				$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
-					$wpdb->prepare( "UPDATE {$wpdb->prefix}" . Utill::TABLES['download_grants'] . " SET customer_email = NULL, customer_user_id = NULL WHERE order_id = %d", (int) $order['id'] )
+					$wpdb->prepare( 'UPDATE %i SET customer_email = NULL, customer_user_id = NULL WHERE order_id = %d', $wpdb->prefix . Utill::TABLES['download_grants'], (int) $order['id'] )
 				);
 			}
 
@@ -425,7 +426,7 @@ class Privacy {
 		}
 
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request, rare.
-			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . Utill::TABLES['customers'] . " WHERE email = %s", $email ),
+			$wpdb->prepare( 'SELECT * FROM %i WHERE email = %s', $wpdb->prefix . Utill::TABLES['customers'], $email ),
 			ARRAY_A
 		);
 

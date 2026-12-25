@@ -9,6 +9,7 @@ namespace VuloCart\Payment;
 
 use VuloCart\Payment\Gateways\PaypalGateway;
 use VuloCart\Payment\Gateways\StripeGateway;
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class GatewayConfigRest extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
      * GatewayConfigRest constructor.
      */
@@ -37,23 +40,10 @@ class GatewayConfigRest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/payments/stripe/config',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'stripe_config' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/payments/paypal/config',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'paypal_config' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/payments/stripe/config', 'stripe_config', '__return_true' ),
+                array( \WP_REST_Server::READABLE, '/payments/paypal/config', 'paypal_config', '__return_true' ),
             )
         );
     }

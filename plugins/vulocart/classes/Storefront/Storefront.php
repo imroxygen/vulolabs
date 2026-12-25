@@ -932,11 +932,7 @@ class Storefront {
 	 * @return \VuloCart\Application\ReviewService|null
 	 */
 	private static function review_service() {
-		try {
-			return \VuloCart()->review_service;
-		} catch ( \Exception $e ) {
-			return null;
-		}
+		return \VuloCart()->review_service ?? null;
 	}
 
 	/**

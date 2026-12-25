@@ -10,6 +10,7 @@ namespace VuloCart\RestAPI\Controllers;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Domain\Product\ProductType;
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Products extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * REST base for this controller's routes.
@@ -204,99 +207,25 @@ class Products extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'get_items_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => array( $this, 'create_item_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => array( $this, 'get_items_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'create_item_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'create_item_permissions_check' ),
-                ),
-            )
-        );
-
-        // Bulk endpoints - the Products list screen's bulk-actions bar
-        // (src/pages/Products/ProductsList.tsx). Registered as their own
-        // routes rather than teaching update_item()/delete_item() to accept
-        // an array of ids, matching Order\Rest.php's own
-        // `orders/bulk-payment-status`/`orders/bulk-fulfillment-status`
-        // precedent (one route per bulk operation, same permission gate as
-        // the single-item mutation it bulk-applies).
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-status',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_status' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-price',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_price' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-stock',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_stock' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-delete',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'bulk_delete' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)/duplicate',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'duplicate_item' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items', 'get_items_permissions_check' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'get_item', 'get_items_permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item', 'create_item_permissions_check' ),
+                // Bulk endpoints - the Products list screen's bulk-actions bar
+                // (src/pages/Products/ProductsList.tsx). Registered as their own
+                // routes rather than teaching update_item()/delete_item() to accept
+                // an array of ids, matching Order\Rest.php's own
+                // `orders/bulk-payment-status`/`orders/bulk-fulfillment-status`
+                // precedent (one route per bulk operation, same permission gate as
+                // the single-item mutation it bulk-applies).
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-status', 'bulk_update_status', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-price', 'bulk_update_price', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-stock', 'bulk_update_stock', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/bulk-delete', 'bulk_delete', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base . '/(?P<id>\d+)/duplicate', 'duplicate_item', 'create_item_permissions_check' ),
             )
         );
     }
