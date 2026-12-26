@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { NoticeManager } from '@zyra/components';
-import Icon from '../components/Icon';
-import SetupPanel from '../components/SetupPanel';
-import SiteReset from '../components/SiteReset';
-import type { Settings as Values, StatusProps } from '../services/useStatus';
+import Icon from './Icon';
+import SetupPanel from './SetupPanel';
+import SiteReset from './SiteReset';
+import type { Settings as Values, StatusProps } from './useStatus';
 
 const INTERVALS = [
 	['hourly', __('Every hour', 'vuloreset')],
@@ -53,7 +53,7 @@ const Toggle = ({ id, label, desc, checked, onChange }: ToggleProps) => (
 
 /** The plugin's one screen: the saved setup, then when to reset and what. */
 const Settings = (props: StatusProps) => {
-	const { status, error, send } = props;
+	const { status, error, busy, send } = props;
 	const [values, setValues] = useState<Values | null>(null);
 	const pending = useRef<Partial<Values>>({});
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -133,7 +133,7 @@ const Settings = (props: StatusProps) => {
 					{error}
 				</div>
 			)}
-			{status?.last && !status.last.ok && (
+			{!busy && status?.last && !status.last.ok && (
 				<div className="vr-alert is-error">
 					<Icon name="warning" />
 					{sprintf(

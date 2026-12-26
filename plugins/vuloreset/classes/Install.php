@@ -42,7 +42,7 @@ class Install {
 	 * @return void
 	 */
 	public static function deactivate() {
-		Schedule\Scheduler::clear();
+		Scheduler::clear();
 	}
 
 	/**
@@ -51,16 +51,24 @@ class Install {
 	 * @return void
 	 */
 	public static function uninstall() {
-		Schedule\Scheduler::clear();
+		Scheduler::clear();
 
 		$state = ( new Store( VULORESET_DATA_DIR ) )->read();
 
-		foreach ( array( $state['snapshot'] ?? null, $state['job'] ?? null ) as $item ) {
-			if ( ! empty( $item['token'] ) ) {
-				Database::drop_by_token( $item['token'] );
-			}
+		// A missing or empty token is ignored.
+		Database::drop_by_token( $state['snapshot']['token'] ?? '' );
+		Database::drop_by_token( $state['pending'] ?? '' );
+
+		// Only what VuloReset made: the folder is configurable and may hold other things.
+		$made = array_merge(
+			(array) glob( VULORESET_DATA_DIR . '/copy-*' ),
+			(array) glob( VULORESET_DATA_DIR . '/state.*' )
+		);
+
+		foreach ( array_merge( $made, array( VULORESET_DATA_DIR . '/job.lock', VULORESET_DATA_DIR . '/index.php', VULORESET_DATA_DIR . '/.htaccess' ) ) as $path ) {
+			Files::delete( $path );
 		}
 
-		Files::delete( VULORESET_DATA_DIR );
+		@rmdir( VULORESET_DATA_DIR ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions
 	}
 }

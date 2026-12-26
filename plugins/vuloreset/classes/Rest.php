@@ -32,7 +32,6 @@ class Rest {
 			array( '/settings', \WP_REST_Server::CREATABLE, 'save_settings' ),
 			array( '/setup', \WP_REST_Server::CREATABLE, 'setup' ),
 			array( '/reset', \WP_REST_Server::CREATABLE, 'reset' ),
-			array( '/tick', \WP_REST_Server::CREATABLE, 'tick' ),
 			array( '/site-reset', \WP_REST_Server::CREATABLE, 'site_reset' ),
 		);
 
@@ -70,7 +69,6 @@ class Rest {
 	public function status() {
 		$state    = VuloReset()->store->read();
 		$snapshot = $state['snapshot'] ?? null;
-		$job      = $state['job'] ?? null;
 		$last     = $state['last'] ?? null;
 
 		return rest_ensure_response(
@@ -81,10 +79,6 @@ class Rest {
 					'tables'  => count( $snapshot['tables'] ),
 					'files'   => $snapshot['files']['count'],
 					'size'    => size_format( $snapshot['files']['bytes'], 1 ),
-				) : null,
-				'job'      => $job ? array(
-					'type'    => $job['type'],
-					'percent' => self::percent( $job, $snapshot ),
 				) : null,
 				'last'     => $last ? array_merge( $last, array( 'time' => self::date( $last['time'] ) ) ) : null,
 				'reset'    => self::date( $state['reset_time'] ?? 0 ),
@@ -109,16 +103,12 @@ class Rest {
 	}
 
 	/**
-	 * Saves the site as the copy to return to. Also makes the current user the owner.
+	 * Saves the site as the copy to return to.
 	 *
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function setup() {
-		if ( ! VuloReset()->access->owner() ) {
-			VuloReset()->store->update( array( 'owner' => get_current_user_id() ) );
-		}
-
-		return $this->start( 'setup' );
+		return $this->respond( VuloReset()->runner->setup() );
 	}
 
 	/**
@@ -127,7 +117,7 @@ class Rest {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function reset() {
-		return $this->start( 'reset' );
+		return $this->respond( VuloReset()->runner->restore() );
 	}
 
 	/**
@@ -141,32 +131,19 @@ class Rest {
 			return new \WP_Error( 'vuloreset_confirm', __( 'Type reset to confirm.', 'vuloreset' ), array( 'status' => 400 ) );
 		}
 
-		$done = ( new Reset\Site() )->run();
+		$done = ( new Site() )->run();
 
 		return is_wp_error( $done ) ? $done : rest_ensure_response( array( 'done' => true ) );
 	}
 
 	/**
-	 * Moves the running job forward.
+	 * The status after a save or restore, or why it did not start.
 	 *
-	 * @return \WP_REST_Response
-	 */
-	public function tick() {
-		VuloReset()->runner->tick( 10 );
-
-		return $this->status();
-	}
-
-	/**
-	 * Starts a job; the screen then calls /tick.
-	 *
-	 * @param string $type setup or reset.
+	 * @param true|\WP_Error $done What the runner answered.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
-	private function start( $type ) {
-		$started = VuloReset()->runner->start( $type );
-
-		return is_wp_error( $started ) ? $started : $this->status();
+	private function respond( $done ) {
+		return is_wp_error( $done ) ? $done : $this->status();
 	}
 
 	/**
@@ -177,26 +154,5 @@ class Rest {
 	 */
 	private static function date( $time ) {
 		return $time ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $time ) : '';
-	}
-
-	/**
-	 * Rough progress of a job.
-	 *
-	 * @param array      $job      Job.
-	 * @param array|null $snapshot Saved copy.
-	 * @return int
-	 */
-	private static function percent( array $job, $snapshot ) {
-		$tables = count( $job['tables'] ?? ( $snapshot['tables'] ?? array() ) );
-
-		$steps = array(
-			'check'  => 0,
-			'tables' => $tables ? (int) ( 70 * $job['index'] / $tables ) : 0,
-			'files'  => 75,
-			'commit' => 90,
-			'finish' => 95,
-		);
-
-		return $steps[ $job['step'] ] ?? 0;
 	}
 }

@@ -14,16 +14,27 @@ Keep demo sites clean. Save your finished setup once, and VuloReset puts the dat
 
 1. Prepare your demo: content, settings, users and roles.
 2. Go to VuloReset and click **Setup Done**.
-3. On the same screen, turn on automatic reset and choose how often.
+3. On the same screen, turn on automatic restore and choose how often.
 
-* Reset every hour, every 6 hours, daily, weekly, or every N hours.
-* Reset Now and Update Setup buttons.
+* Restore every hour, every 6 hours, daily, weekly, or every N hours.
+* Restore Setup and Update Setup buttons.
+* **Reset Site:** a separate button that makes the site a fresh WordPress install.
 * Only the administrator who activated the plugin can manage it. Other administrators cannot open, deactivate or delete it.
+* Demo users cannot edit the owner's account, switch VuloReset off, or change the site address or uploads path.
 * The live site is changed only in the last step, after everything has been prepared and checked.
 
 ### To change the demo later ###
 
-Click **Reset Now**, make your change (including plugin or theme updates), then click **Update Setup**.
+Click **Restore Setup**, make your change (including plugin or theme updates), then click **Update Setup**.
+
+### Reset Site ###
+
+Deletes all content, users and settings, like a new WordPress install: the default theme is turned on and every plugin but VuloReset is turned off. Your admin login, the site title, address and language, all files and the saved setup are kept. Automatic restore is switched off. Type `reset` to confirm.
+
+### For a safer demo ###
+
+* Add `define( 'DISALLOW_FILE_MODS', true );` to wp-config.php, so no one can install or edit plugins and themes.
+* Do not let demo users read email logs: a "lost password" email for your account would be visible there.
 
 ### Important ###
 

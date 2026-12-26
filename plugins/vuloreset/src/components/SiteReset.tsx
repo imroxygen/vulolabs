@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import Icon from './Icon';
-import { request, StatusProps } from '../services/useStatus';
+import { request, StatusProps } from './useStatus';
 
 /** The WP Reset style reset: a fresh WordPress install. Nothing to do with restoring the demo. */
-const SiteReset = ({ status }: StatusProps) => {
+const SiteReset = ({ status, busy }: StatusProps) => {
 	const [word, setWord] = useState('');
 	const [working, setWorking] = useState(false);
 	const [error, setError] = useState('');
@@ -62,9 +62,7 @@ const SiteReset = ({ status }: StatusProps) => {
 					<button
 						type="button"
 						className="vr-button is-danger"
-						disabled={
-							'reset' !== word || working || Boolean(status?.job)
-						}
+						disabled={'reset' !== word || working || null !== busy}
 						onClick={run}
 					>
 						{working

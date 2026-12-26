@@ -1,8 +1,8 @@
 /* global vuloresetAppLocalizer */
 import { HeaderComponent } from '@zyra/components';
 import Brand from './assets/images/brand-logo.svg';
-import Settings from './pages/Settings';
-import { useStatus } from './services/useStatus';
+import Settings from './components/Settings';
+import { useStatus } from './components/useStatus';
 
 const App = () => {
 	const status = useStatus();

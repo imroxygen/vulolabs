@@ -5,7 +5,7 @@
  * @package VuloReset
  */
 
-namespace VuloReset\Schedule;
+namespace VuloReset;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -64,24 +64,16 @@ class Scheduler {
 	}
 
 	/**
-	 * Continues a running job, or starts a due reset.
+	 * Restores when one is due.
 	 *
 	 * @return void
 	 */
 	public function check() {
-		$state = VuloReset()->store->read();
+		$next = VuloReset()->store->read()['next'] ?? 0;
 
-		if ( empty( $state['job'] ) ) {
-			if ( empty( $state['next'] ) || time() < $state['next'] ) {
-				return;
-			}
-
-			if ( true !== VuloReset()->runner->start( 'reset', 'schedule' ) ) {
-				return;
-			}
+		if ( $next && time() >= $next ) {
+			VuloReset()->runner->restore( 'schedule' );
 		}
-
-		VuloReset()->runner->tick( 20 );
 	}
 
 	/**

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import Icon from './Icon';
-import type { StatusProps } from '../services/useStatus';
+import type { StatusProps } from './useStatus';
 
 type Action = 'reset' | 'setup';
 
-/** The banner: where the site stands, the main buttons, progress and the last and next times. */
-const SetupPanel = ({ status, send }: StatusProps) => {
+/** The banner: where the site stands, the main buttons and the last and next times. */
+const SetupPanel = ({ status, busy, run }: StatusProps) => {
 	const [confirm, setConfirm] = useState<Action | null>(null);
 
 	if (!status) {
@@ -17,11 +17,11 @@ const SetupPanel = ({ status, send }: StatusProps) => {
 		);
 	}
 
-	const { copy, job, settings } = status;
+	const { copy, settings } = status;
 
-	const run = (action: Action) => {
+	const start = (action: Action) => {
 		setConfirm(null);
-		send(action, {});
+		run(action);
 	};
 
 	const questions = {
@@ -54,16 +54,19 @@ const SetupPanel = ({ status, send }: StatusProps) => {
 		),
 	};
 
-	if (job) {
+	if (busy) {
 		state = {
 			tone: 'busy',
 			icon: 'update',
 			badge: __('Working', 'vuloreset'),
 			title:
-				'setup' === job.type
+				'setup' === busy
 					? __('Saving your setup…', 'vuloreset')
 					: __('Restoring your setup…', 'vuloreset'),
-			text: __('Keep this page open to finish sooner.', 'vuloreset'),
+			text: __(
+				'This can take a minute. Keep this page open.',
+				'vuloreset'
+			),
 		};
 	} else if (copy && settings.auto_reset) {
 		state = {
@@ -144,7 +147,7 @@ const SetupPanel = ({ status, send }: StatusProps) => {
 						<h2>{state.title}</h2>
 						<p>{state.text}</p>
 					</div>
-					{!job && !confirm && (
+					{!busy && !confirm && (
 						<div className="vr-actions">
 							{copy ? (
 								<>
@@ -169,7 +172,7 @@ const SetupPanel = ({ status, send }: StatusProps) => {
 								<button
 									type="button"
 									className="vr-button is-primary is-large"
-									onClick={() => run('setup')}
+									onClick={() => start('setup')}
 								>
 									<Icon name="yes" />
 									{__('Setup Done', 'vuloreset')}
@@ -178,14 +181,8 @@ const SetupPanel = ({ status, send }: StatusProps) => {
 						</div>
 					)}
 				</div>
-				{job && (
-					<progress
-						className="vr-progress"
-						max={100}
-						value={job.percent}
-					/>
-				)}
-				{!job && !copy && (
+				{busy && <progress className="vr-progress" />}
+				{!busy && !copy && (
 					<ol className="vr-steps">
 						{steps.map((step, index) => (
 							<li
@@ -198,7 +195,7 @@ const SetupPanel = ({ status, send }: StatusProps) => {
 						))}
 					</ol>
 				)}
-				{!job && confirm && (
+				{!busy && confirm && (
 					<div
 						className="vr-confirm"
 						role="alertdialog"
@@ -219,7 +216,7 @@ const SetupPanel = ({ status, send }: StatusProps) => {
 							<button
 								type="button"
 								className="vr-button is-primary"
-								onClick={() => run(confirm)}
+								onClick={() => start(confirm)}
 							>
 								{questions[confirm].button}
 							</button>

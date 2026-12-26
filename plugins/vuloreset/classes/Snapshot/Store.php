@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.WP.AlternativeFunctions -- private state files; WP_Filesystem may be FTP-backed and cannot lock or rename atomically.
 
 /**
- * Everything VuloReset remembers: owner, settings, saved copy, running job and last result.
+ * Everything VuloReset remembers: owner, settings, saved copy and last result.
  *
  * It is a file and not an option, because a reset replaces the database. The file starts with a
  * PHP exit so that a web server can never print it.
@@ -71,15 +71,14 @@ class Store {
 	 * @return array
 	 */
 	public function read() {
-		$file = $this->directory . '/state.php';
+		$file  = $this->directory . '/state.php';
+		$state = null;
 
 		clearstatcache( true, $file );
 
-		if ( ! is_readable( $file ) ) {
-			return array();
+		if ( is_readable( $file ) ) {
+			$state = json_decode( substr( (string) file_get_contents( $file ), strlen( self::GUARD ) ), true );
 		}
-
-		$state = json_decode( substr( (string) file_get_contents( $file ), strlen( self::GUARD ) ), true );
 
 		return is_array( $state ) ? $state : array();
 	}
@@ -88,19 +87,17 @@ class Store {
 	 * Replaces the given top-level keys.
 	 *
 	 * @param array $changes Keys to replace.
-	 * @return array The new state.
+	 * @return void
 	 * @throws \RuntimeException If it cannot be written.
 	 */
 	public function update( array $changes ) {
 		$file      = $this->directory() . '/state.php';
-		$state     = array_merge( $this->read(), $changes );
 		$temporary = $file . '.' . bin2hex( random_bytes( 4 ) ) . '.php';
+		$state     = array_merge( $this->read(), $changes );
 
 		if ( false === file_put_contents( $temporary, self::GUARD . wp_json_encode( $state ) ) || ! rename( $temporary, $file ) ) {
 			throw new \RuntimeException( __( 'VuloReset could not save its settings. Check the disk space and permissions.', 'vuloreset' ) );
 		}
-
-		return $state;
 	}
 
 	/**

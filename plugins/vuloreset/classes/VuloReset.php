@@ -46,7 +46,7 @@ final class VuloReset {
 		register_deactivation_hook( $file, array( Install::class, 'deactivate' ) );
 		register_uninstall_hook( $file, array( Install::class, 'uninstall' ) );
 
-		add_filter( 'cron_schedules', array( Schedule\Scheduler::class, 'intervals' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- five minutes, to notice a due reset.
+		add_filter( 'cron_schedules', array( Scheduler::class, 'intervals' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- five minutes, to notice a due reset.
 		add_action( 'plugins_loaded', array( $this, 'init_plugin' ) );
 	}
 
@@ -71,14 +71,12 @@ final class VuloReset {
 		}
 
 		$this->container['store']     = new Snapshot\Store( VULORESET_DATA_DIR );
-		$this->container['settings']  = new Settings\Settings();
-		$this->container['access']    = new Security\Access();
-		$this->container['runner']    = new Jobs\Runner();
-		$this->container['scheduler'] = new Schedule\Scheduler();
+		$this->container['settings']  = new Settings();
+		$this->container['access']    = new Access();
+		$this->container['runner']    = new Runner();
+		$this->container['scheduler'] = new Scheduler();
 		$this->container['admin']     = new Admin();
 		$this->container['rest']      = new Rest();
-
-		do_action( 'vuloreset_loaded' );
 	}
 
 	/**
@@ -94,16 +92,6 @@ final class VuloReset {
 		}
 
 		throw new \Exception( sprintf( 'Call to unknown class %s.', esc_html( $key ) ) );
-	}
-
-	/**
-	 * Magic isset for the container.
-	 *
-	 * @param string $key Container key.
-	 * @return bool
-	 */
-	public function __isset( $key ) {
-		return array_key_exists( $key, $this->container );
 	}
 
 	/**

@@ -22,25 +22,44 @@ class Files {
 	 * The real uploads folder, checked to be safe to replace.
 	 *
 	 * @return string
-	 * @throws \RuntimeException If replacing it would take other things with it.
+	 * @throws \RuntimeException If it is not safe.
 	 */
 	public static function uploads() {
 		$uploads = wp_get_upload_dir();
 
-		wp_mkdir_p( $uploads['basedir'] );
+		return self::replaceable( $uploads['basedir'] );
+	}
 
-		$real = realpath( $uploads['basedir'] );
-		$real = $real ? untrailingslashit( wp_normalize_path( $real ) ) : '';
+	/**
+	 * A folder that a restore may replace, and delete the old contents of. The uploads path is a
+	 * database option, so it is not trusted: it must lie inside WordPress and hold nothing else.
+	 *
+	 * @param string $path Folder.
+	 * @return string The real path.
+	 * @throws \RuntimeException If it is not safe.
+	 */
+	public static function replaceable( $path ) {
+		$unusual    = __( 'The uploads folder is in an unusual place, so VuloReset will not replace it.', 'vuloreset' );
+		$configured = untrailingslashit( wp_normalize_path( (string) $path ) );
+		$roots      = array( untrailingslashit( wp_normalize_path( ABSPATH ) ), untrailingslashit( wp_normalize_path( WP_CONTENT_DIR ) ), self::real( ABSPATH ), self::real( WP_CONTENT_DIR ) );
 
-		$protected = array( ABSPATH, WP_CONTENT_DIR, WP_PLUGIN_DIR, get_theme_root(), VULORESET_DATA_DIR );
+		if ( false !== strpos( $configured . '/', '/../' ) || ! self::inside( $configured, $roots ) ) {
+			throw new \RuntimeException( $unusual );
+		}
 
-		foreach ( $protected as $path ) {
-			$path = realpath( $path ) ? realpath( $path ) : $path;
-			$path = untrailingslashit( wp_normalize_path( $path ) );
+		wp_mkdir_p( $configured );
 
-			// Unsafe when uploads is, or contains, one of these.
-			if ( '' === $real || 0 === strpos( $path . '/', $real . '/' ) ) {
-				throw new \RuntimeException( __( 'The uploads folder is in an unusual place, so VuloReset will not replace it.', 'vuloreset' ) );
+		$real = realpath( $configured ) ? self::real( $configured ) : '';
+		$code = array( self::real( WP_PLUGIN_DIR ), self::real( get_theme_root() ), self::real( WPMU_PLUGIN_DIR ), self::real( VULORESET_DATA_DIR ) );
+
+		if ( '' === $real || self::inside( $real, array_merge( $code, array( self::real( ABSPATH . 'wp-admin' ), self::real( ABSPATH . WPINC ) ) ) ) ) {
+			throw new \RuntimeException( $unusual );
+		}
+
+		// Nor may it contain WordPress, wp-content or any code.
+		foreach ( array_merge( $code, array( self::real( ABSPATH ), self::real( WP_CONTENT_DIR ) ) ) as $folder ) {
+			if ( self::inside( $folder, array( $real ) ) ) {
+				throw new \RuntimeException( $unusual );
 			}
 		}
 
@@ -48,16 +67,81 @@ class Files {
 	}
 
 	/**
-	 * Copies a folder, skipping files already copied, until done or out of time.
+	 * A path with links resolved, or as given when it does not exist.
 	 *
-	 * @param string $source   Source folder.
-	 * @param string $target   Target folder.
-	 * @param float  $deadline Stop when microtime(true) passes this.
-	 * @param int    $copied   Counts files copied by this call.
-	 * @return bool Whether the whole folder is copied.
+	 * @param string $path Path.
+	 * @return string
+	 */
+	private static function real( $path ) {
+		$real = realpath( $path );
+
+		return untrailingslashit( wp_normalize_path( $real ? $real : $path ) );
+	}
+
+	/**
+	 * Whether a path is one of the folders, or lies inside one.
+	 *
+	 * @param string   $path    Path.
+	 * @param string[] $folders Folders.
+	 * @return bool
+	 */
+	private static function inside( $path, array $folders ) {
+		foreach ( $folders as $folder ) {
+			if ( 0 === strpos( $path . '/', $folder . '/' ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether two folders hold the same files, by name, size and modification time.
+	 *
+	 * @param string $first  Folder.
+	 * @param string $second Folder.
+	 * @return bool
+	 */
+	public static function same( $first, $second ) {
+		$entries = @scandir( $first );
+
+		if ( false === $entries || @scandir( $second ) !== $entries ) {
+			return false;
+		}
+
+		foreach ( $entries as $entry ) {
+			if ( '.' === $entry || '..' === $entry ) {
+				continue;
+			}
+
+			$a = $first . '/' . $entry;
+			$b = $second . '/' . $entry;
+
+			if ( is_link( $a ) || is_link( $b ) ) {
+				$same = is_link( $a ) && is_link( $b ) && readlink( $a ) === readlink( $b );
+			} elseif ( is_dir( $a ) || is_dir( $b ) ) {
+				$same = is_dir( $a ) && is_dir( $b ) && self::same( $a, $b );
+			} else {
+				$same = filesize( $a ) === filesize( $b ) && filemtime( $a ) === filemtime( $b );
+			}
+
+			if ( ! $same ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Copies a folder. Modification times are kept, for same().
+	 *
+	 * @param string $source Source folder.
+	 * @param string $target Target folder.
+	 * @return void
 	 * @throws \RuntimeException If something cannot be copied.
 	 */
-	public static function copy( $source, $target, $deadline, &$copied = 0 ) {
+	public static function copy( $source, $target ) {
 		if ( ! is_dir( $target ) && ! wp_mkdir_p( $target ) ) {
 			throw new \RuntimeException( self::error( $target ) );
 		}
@@ -77,31 +161,15 @@ class Files {
 			$to   = $target . '/' . $entry;
 
 			if ( is_link( $from ) ) {
-				if ( ! is_link( $to ) && ! @symlink( readlink( $from ), $to ) ) {
+				if ( ! @symlink( readlink( $from ), $to ) ) {
 					throw new \RuntimeException( self::error( $from ) );
 				}
 			} elseif ( is_dir( $from ) ) {
-				if ( ! self::copy( $from, $to, $deadline, $copied ) ) {
-					return false;
-				}
-			} elseif ( ! is_file( $to ) || filesize( $to ) !== filesize( $from ) || filemtime( $to ) !== filemtime( $from ) ) {
-				if ( ! @copy( $from, $to ) ) {
-					throw new \RuntimeException( self::error( $from ) );
-				}
-
-				touch( $to, filemtime( $from ) );
-				clearstatcache( true, $to );
-
-				// Checked after a copy, so every call moves forward.
-				++$copied;
-
-				if ( microtime( true ) > $deadline ) {
-					return false;
-				}
+				self::copy( $from, $to );
+			} elseif ( ! @copy( $from, $to ) || ! touch( $to, filemtime( $from ) ) ) {
+				throw new \RuntimeException( self::error( $from ) );
 			}
 		}
-
-		return true;
 	}
 
 	/**

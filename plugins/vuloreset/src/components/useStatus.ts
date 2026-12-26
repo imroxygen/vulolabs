@@ -20,7 +20,6 @@ export interface Status {
 		files: number;
 		size: string;
 	} | null;
-	job: { type: 'setup' | 'reset'; percent: number } | null;
 	last: {
 		type: 'setup' | 'reset';
 		trigger: string;
@@ -61,10 +60,11 @@ export const request = async (
 	}
 };
 
-/** The plugin's state, and the calls that change it. A running job is driven from here. */
+/** The plugin's state, and the calls that change it. */
 export const useStatus = () => {
 	const [status, setStatus] = useState<Status | null>(null);
 	const [error, setError] = useState('');
+	const [busy, setBusy] = useState<'setup' | 'reset' | null>(null);
 
 	const send = useCallback(async (endpoint: string, data?: unknown) => {
 		try {
@@ -79,22 +79,21 @@ export const useStatus = () => {
 		}
 	}, []);
 
+	/** Saves or restores; the request answers when it is done. */
+	const run = useCallback(
+		async (action: 'setup' | 'reset') => {
+			setBusy(action);
+			await send(action, {});
+			setBusy(null);
+		},
+		[send]
+	);
+
 	useEffect(() => {
 		send('status');
 	}, [send]);
 
-	// Each answer is a new object, which schedules the next slice until the job is gone.
-	useEffect(() => {
-		if (!status?.job) {
-			return;
-		}
-
-		const timer = setTimeout(() => send('tick', {}), 800);
-
-		return () => clearTimeout(timer);
-	}, [status, send]);
-
-	return { status, error, send };
+	return { status, error, busy, send, run };
 };
 
 export type StatusProps = ReturnType<typeof useStatus>;

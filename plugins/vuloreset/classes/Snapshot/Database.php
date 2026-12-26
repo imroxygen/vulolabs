@@ -189,7 +189,7 @@ class Database {
 	public static function drop_by_token( $token, $kinds = 'sno' ) {
 		global $wpdb;
 
-		if ( ! preg_match( '/^[a-f0-9]{6}$/', (string) $token ) ) {
+		if ( ! preg_match( '/^[a-f0-9]{6,32}$/D', (string) $token ) ) {
 			return;
 		}
 

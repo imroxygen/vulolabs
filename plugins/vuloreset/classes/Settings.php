@@ -5,7 +5,7 @@
  * @package VuloReset
  */
 
-namespace VuloReset\Settings;
+namespace VuloReset;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -63,7 +63,7 @@ class Settings {
 			$settings['custom_hours'] = min( 720, max( 1, (int) $input['custom_hours'] ) );
 		}
 
-		if ( isset( $input['time'] ) && preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', (string) $input['time'] ) ) {
+		if ( isset( $input['time'] ) && preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/D', (string) $input['time'] ) ) {
 			$settings['time'] = $input['time'];
 		}
 

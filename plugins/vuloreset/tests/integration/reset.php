@@ -21,12 +21,7 @@ $check = function ( $ok, $what ) {
 };
 
 $run = function ( $type ) use ( $check ) {
-	$check( true === VuloReset()->runner->start( $type ), "$type starts" );
-
-	// Zero-second slices, so every step is resumed from the saved state.
-	for ( $i = 0; $i < 2000 && ! empty( VuloReset()->store->read()['job'] ); $i++ ) {
-		VuloReset()->runner->tick( 0 );
-	}
+	$check( true === ( 'setup' === $type ? VuloReset()->runner->setup() : VuloReset()->runner->restore() ), "$type runs" );
 
 	return VuloReset()->store->read();
 };
@@ -35,7 +30,7 @@ global $wpdb;
 
 $owner = get_users( array( 'role' => 'administrator', 'number' => 1 ) )[0]->ID;
 wp_set_current_user( $owner );
-VuloReset()->store->update( array( 'owner' => $owner, 'job' => null ) );
+VuloReset()->store->update( array( 'owner' => $owner ) );
 
 $uploads = wp_get_upload_dir()['basedir'];
 wp_mkdir_p( "$uploads/demo/deep" );
@@ -122,15 +117,12 @@ $check( abs( VuloReset()->store->read()['next'] - time() - 3600 ) < 5, 'next res
 VuloReset()->store->update( array( 'next' => time() - 1 ) );
 update_option( 'blogname', 'Due' );
 VuloReset()->scheduler->check();
-for ( $i = 0; $i < 50 && ! empty( VuloReset()->store->read()['job'] ); $i++ ) {
-	VuloReset()->scheduler->check();
-}
 wp_cache_flush();
 $check( 'Untouched' === get_option( 'blogname' ) && 'schedule' === VuloReset()->store->read()['last']['trigger'], 'due reset ran by itself' );
 
 $at = ( new DateTime( '2026-12-26 10:00', wp_timezone() ) )->getTimestamp(); // A Saturday.
 $next = function ( $interval, $day = 1 ) use ( $at ) {
-	return wp_date( 'Y-m-d H:i', VuloReset\Schedule\Scheduler::next_run( array( 'interval' => $interval, 'time' => '03:00', 'weekday' => $day, 'custom_hours' => 2 ), $at ) );
+	return wp_date( 'Y-m-d H:i', VuloReset\Scheduler::next_run( array( 'interval' => $interval, 'time' => '03:00', 'weekday' => $day, 'custom_hours' => 2 ), $at ) );
 };
 $check( '2026-12-27 03:00' === $next( 'daily' ), 'daily time' );
 $check( '2026-12-28 03:00' === $next( 'weekly' ), 'weekly time' );
@@ -142,6 +134,41 @@ wp_set_current_user( $other );
 $check( ! VuloReset()->access->can_manage(), 'other admin refused' );
 $check( ! current_user_can( 'deactivate_plugin', VuloReset()->plugin_base ), 'other admin cannot deactivate' );
 $check( 403 === rest_do_request( new WP_REST_Request( 'POST', '/vuloreset/v1/reset' ) )->get_status(), 'REST refused' );
+$check( ! current_user_can( 'edit_user', $owner ) && ! current_user_can( 'delete_user', $owner ) && ! current_user_can( 'promote_user', $owner ), 'other admin cannot touch the owner account' );
+$check( current_user_can( 'edit_user', $other ), 'other admin can still edit other accounts' );
+$address = get_option( 'siteurl' );
+update_option( 'siteurl', 'http://elsewhere.test' );
+update_option( 'upload_path', '/tmp/elsewhere' );
+update_option( 'active_plugins', '' );
+$check( get_option( 'siteurl' ) === $address && ! get_option( 'upload_path' ), 'other admin cannot change the address or uploads path' );
+$check( in_array( VuloReset()->plugin_base, (array) get_option( 'active_plugins' ), true ), 'other admin cannot switch VuloReset off' );
+wp_set_current_user( $owner );
+
+// A tampered uploads setting must not be what gets replaced.
+$victim = WP_CONTENT_DIR . '/vr-victim';
+wp_mkdir_p( $victim );
+file_put_contents( "$victim/precious.txt", 'keep me' );
+wp_set_current_user( 0 );
+update_option( 'upload_path', $victim );
+$state = $run( 'reset' );
+wp_cache_flush();
+$check( $state['last']['ok'] && file_exists( "$victim/precious.txt" ) && file_exists( "$uploads/demo/keep.txt" ), 'restore ignores a tampered uploads path: ' . $state['last']['message'] );
+unlink( "$victim/precious.txt" );
+rmdir( $victim );
+
+foreach ( array( ABSPATH, WP_CONTENT_DIR, WP_PLUGIN_DIR . '/x', ABSPATH . 'wp-includes', dirname( ABSPATH ) . '/neighbour', "$uploads/../.." ) as $bad ) {
+	try {
+		VuloReset\Snapshot\Files::replaceable( $bad );
+		$check( false, "unsafe folder accepted: $bad" );
+	} catch ( RuntimeException $e ) {
+		$check( true, "unsafe folder refused: $bad" );
+	}
+}
+
+VuloReset()->store->update( array( 'owner' => 0 ) );
+wp_set_current_user( $other );
+$check( ! VuloReset()->access->can_manage(), 'no owner recorded: a later admin cannot claim it' );
+VuloReset()->store->update( array( 'owner' => $owner ) );
 wp_set_current_user( $owner );
 $check( 200 === rest_do_request( new WP_REST_Request( 'GET', '/vuloreset/v1/status' ) )->get_status(), 'owner REST works' );
 
@@ -150,7 +177,7 @@ VuloReset()->settings->save( array( 'auto_reset' => true ) );
 $run( 'setup' );
 $before  = get_userdata( $owner );
 $saved   = VuloReset()->store->read()['snapshot'];
-$done    = ( new VuloReset\Reset\Site() )->run();
+$done    = ( new VuloReset\Site() )->run();
 wp_cache_flush();
 $fresh = get_user_by( 'login', $before->user_login );
 $check( true === $done, 'site reset ran' );
