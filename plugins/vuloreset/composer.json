@@ -1,0 +1,44 @@
+{
+    "name": "vulolabs/vuloreset",
+    "description": "VuloReset - Demo site reset for WordPress",
+    "type": "wordpress-plugin",
+    "homepage": "https://vulolabs.com/",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "VuloLabs",
+            "email": "contact@vulolabs.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "VuloReset\\": "classes/"
+        },
+        "classmap": [
+            "classes/"
+        ]
+    },
+    "require": {
+        "php": ">=8.0"
+    },
+    "config": {
+        "platform": {
+            "php": "8.0"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "dev-develop",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpcompatibility/phpcompatibility-wp": "dev-master"
+    },
+    "scripts": {
+        "phpcs": "vendor/bin/phpcs . --standard=../../phpcs.xml.dist -p -s",
+        "phpfix": "vendor/bin/phpcbf . --standard=../../phpcs.xml.dist -p",
+        "phpcs:report": "vendor/bin/phpcs . --standard=../../phpcs.xml.dist --report-file=phpreport.txt"
+    },
+    "prefer-stable": true
+}

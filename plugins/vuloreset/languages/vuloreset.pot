@@ -1,0 +1,412 @@
+# Copyright (c) 2026 VuloLabs Inc. All Rights Reserved.
+msgid ""
+msgstr ""
+"Project-Id-Version: VuloReset 1.0.0\n"
+"Report-Msgid-Bugs-To: https://vulolabs.com/contact/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-26T07:38:34+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: vuloreset\n"
+
+#. Plugin Name of the plugin
+#: vuloreset.php
+msgid "VuloReset"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: vuloreset.php
+msgid "https://vulolabs.com/"
+msgstr ""
+
+#. Description of the plugin
+#: vuloreset.php
+msgid "Keep demo sites clean. Save your finished setup once, and VuloReset puts the database and uploads back on a schedule."
+msgstr ""
+
+#. Author of the plugin
+#: vuloreset.php
+msgid "VuloLabs"
+msgstr ""
+
+#: classes/Admin.php:69
+msgid "Setup"
+msgstr ""
+
+#: classes/Install.php:28
+msgid "VuloReset does not support multisite."
+msgstr ""
+
+#: classes/Jobs/Runner.php:53
+msgid "There is no saved copy yet. Click Setup Done first."
+msgstr ""
+
+#: classes/Jobs/Runner.php:111
+msgid "The server stopped the work several times. PHP's time or memory limit is probably too low."
+msgstr ""
+
+#: classes/Jobs/Runner.php:280
+msgid "The saved copy is incomplete, so nothing was changed. Click Update Setup to save a new one."
+msgstr ""
+
+#: classes/Jobs/Runner.php:283
+msgid "The site address changed since the copy was saved, so nothing was changed. Click Update Setup."
+msgstr ""
+
+#: classes/Jobs/Runner.php:313
+#: classes/Jobs/Runner.php:321
+msgid "The uploads folder could not be replaced. Check the permissions of wp-content."
+msgstr ""
+
+#: classes/Jobs/Runner.php:441
+msgid "There is not enough free disk space."
+msgstr ""
+
+#: classes/Jobs/Runner.php:451
+msgid "A save or reset is already running."
+msgstr ""
+
+#: classes/Reset/Site.php:35
+msgid "A save or restore is already running."
+msgstr ""
+
+#: classes/Rest.php:59
+msgid "Only the owner of VuloReset can do this."
+msgstr ""
+
+#: classes/Rest.php:141
+msgid "Type reset to confirm."
+msgstr ""
+
+#: classes/Snapshot/Database.php:47
+msgid "VuloReset cannot work with this table prefix."
+msgstr ""
+
+#: classes/Snapshot/Database.php:61
+msgid "The database tables could not be listed."
+msgstr ""
+
+#. translators: %s: database error message.
+#: classes/Snapshot/Database.php:221
+#, php-format
+msgid "Database error: %s"
+msgstr ""
+
+#: classes/Snapshot/Files.php:43
+msgid "The uploads folder is in an unusual place, so VuloReset will not replace it."
+msgstr ""
+
+#. translators: %s: file name.
+#: classes/Snapshot/Files.php:172
+#, php-format
+msgid "Could not copy %s. Check the disk space and file permissions."
+msgstr ""
+
+#: classes/Snapshot/Store.php:57
+msgid "The folder for the saved copy could not be created. Check that wp-content is writable."
+msgstr ""
+
+#: classes/Snapshot/Store.php:100
+msgid "VuloReset could not save its settings. Check the disk space and permissions."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Loading…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Restore the saved setup now?"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Everything added or changed since the setup was saved will be removed, and other users will be logged out."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Yes, restore now"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Replace the saved setup?"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The site as it is now becomes the new setup, including anything demo users have added. To keep it clean: Restore Setup, make your change, then Update Setup."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Yes, update setup"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Not set up"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Finish your setup"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Prepare the demo the way visitors should find it: content, settings, users and roles. Then click Setup Done."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Working"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Saving your setup…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Restoring your setup…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Keep this page open to finish sooner."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Auto restore on"
+msgstr ""
+
+#. translators: %s: time span, e.g. "15 hours".
+#: assets/js/index.js:1
+#, js-format
+msgid "Next restore in %s"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Next restore is due"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your demo goes back to the moment you saved it, by itself."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Auto restore off"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your setup is saved"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Turn on automatic restore below, or restore by hand whenever you like."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Prepare your demo"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Click Setup Done"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose a schedule"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Setup saved"
+msgstr ""
+
+#. translators: 1: tables, 2: files, 3: size.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$d tables · %2$d files · %3$s"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Last restore"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Not yet"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Next restore"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Not scheduled"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Restore Setup"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Update Setup"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Setup Done"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Cancel"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Something went wrong. Reload the page and try again."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Reset site"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Make this a fresh WordPress site. All posts, pages, products, orders, other users and settings are deleted. The default theme is turned on and other plugins are turned off. Your admin login, the site title and all files are kept."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your saved setup is kept, so Restore Setup can bring the demo back. Automatic restore is switched off."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "You have no saved setup, so this cannot be undone."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Type reset to confirm"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Resetting…"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Reset Site"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Every hour"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Every 6 hours"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Daily"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Weekly"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sunday"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Monday"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Tuesday"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Wednesday"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Thursday"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Friday"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Saturday"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Settings saved."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Settings could not be saved."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "To change the demo later: Restore Setup, make your change, then Update Setup."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Plugin and theme files are not restored."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A restore runs when someone visits the site, so it can be a little late."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This is not a backup. Use it on demo sites only."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Demo reset"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Save your finished demo once, then choose when VuloReset puts it back."
+msgstr ""
+
+#. translators: 1: date and time, 2: error message.
+#: assets/js/index.js:1
+#, js-format
+msgid "The last attempt failed on %1$s: %2$s"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "WP-Cron is turned off on this site. Automatic resets only happen if your server runs wp-cron.php."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Schedule"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Restore automatically"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Put the saved setup back on a timer."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "How often"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Hours between restores"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Day"
+msgstr ""
+
+#. translators: %s: timezone name.
+#: assets/js/index.js:1
+#, js-format
+msgid "Time (%s)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Good to know"
+msgstr ""

@@ -1,0 +1,55 @@
+=== VuloReset – Demo Site Reset ===
+Contributors: vulolabs
+Tags: demo, reset, restore, sandbox, database reset
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 8.0
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Keep demo sites clean. Save your finished setup once, and VuloReset puts the database and uploads back on a schedule.
+
+== Description ==
+
+1. Prepare your demo: content, settings, users and roles.
+2. Go to VuloReset and click **Setup Done**.
+3. On the same screen, turn on automatic restore and choose how often.
+
+* Restore every hour, every 6 hours, daily, weekly, or every N hours.
+* Restore Setup and Update Setup buttons.
+* **Reset Site:** a separate button that makes the site a fresh WordPress install.
+* Only the administrator who activated the plugin can manage it. Other administrators cannot open, deactivate or delete it.
+* The live site is changed only in the last step, after everything has been prepared and checked.
+
+= To change the demo later =
+
+Click **Restore Setup**, make your change (including plugin or theme updates), then click **Update Setup**.
+
+= Reset Site =
+
+Deletes all content, users and settings, like a new WordPress install: the default theme is turned on and every plugin but VuloReset is turned off. Your admin login, the site title, address and language, all files and the saved setup are kept. Automatic restore is switched off. Type `reset` to confirm.
+
+= Important =
+
+* Use it only on demo sites. A reset permanently removes everything added after the setup was saved.
+* It is not a backup: the saved copy is in the same database and server as the site.
+* The database (tables with this site's prefix) and the uploads folder are reset. Plugin and theme files are not.
+* Demo users other than the owner are logged out at each reset.
+* Automatic resets use WP-Cron, which runs when someone visits the site, so a reset can be a few minutes late or wait for the next visit. For exact times, have your server call wp-cron.php every few minutes.
+* Turn off real email and use payment test mode on demo sites.
+* The disk needs room for two extra copies of the uploads folder while resetting.
+* Multisite is not supported.
+
+= If the owner account is lost =
+
+Add `define( 'VULORESET_OWNER_ID', 1 );` to wp-config.php, with the ID of your administrator account.
+
+== Source Code ==
+
+The admin app under `assets/js/` is compiled with webpack from `src/`: https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloreset
+
+== Changelog ==
+
+= 1.0.0 =
+* First release.
