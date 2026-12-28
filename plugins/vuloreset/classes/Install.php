@@ -58,6 +58,9 @@ class Install {
 		// A missing or empty token is ignored.
 		Database::drop_by_token( $state['snapshot']['token'] ?? '' );
 		Database::drop_by_token( $state['pending'] ?? '' );
+		// Left only if the server stopped a site reset halfway.
+		global $wpdb;
+		Database::drop_by_token( substr( md5( $wpdb->base_prefix . 'site' ), 0, 12 ), 'b' );
 
 		// Only what VuloReset made: the folder is configurable and may hold other things.
 		$made = array_merge(

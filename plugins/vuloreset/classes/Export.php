@@ -244,6 +244,8 @@ class Export {
 					'siteurl' => get_option( 'siteurl' ),
 					'home'    => get_option( 'home' ),
 					'path'    => untrailingslashit( wp_normalize_path( ABSPATH ) ),
+					// The installer asks for this user's password.
+					'owner'   => VuloReset()->access->owner(),
 				),
 			)
 		);

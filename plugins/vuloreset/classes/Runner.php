@@ -292,6 +292,10 @@ class Runner {
 
 		// Live path => whether it was there before.
 		$done = array();
+		// Visitors get WordPress's maintenance page instead of a half-swapped site. WordPress
+		// ignores the file after ten minutes, should the server stop us here.
+		$notice = ABSPATH . '.maintenance';
+		$shown  = ! file_exists( $notice ) && @file_put_contents( $notice, '<?php $upgrading = ' . time() . ';' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 
 		try {
 			foreach ( $changes as $path => $prepared ) {
@@ -302,6 +306,10 @@ class Runner {
 		} catch ( \Throwable $error ) {
 			$this->undo( $done );
 			throw $error;
+		} finally {
+			if ( $shown ) {
+				unlink( $notice ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			}
 		}
 
 		// PHP may still hold the compiled code of the replaced files.

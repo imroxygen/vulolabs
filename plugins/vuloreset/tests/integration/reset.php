@@ -221,6 +221,22 @@ VuloReset()->store->update( array( 'owner' => $owner ) );
 wp_set_current_user( $owner );
 $check( 200 === rest_do_request( new WP_REST_Request( 'GET', '/vuloreset/v1/status' ) )->get_status(), 'owner REST works' );
 
+// A site reset that fails leaves the site as it was.
+update_option( 'blogname', 'Before failed reset' );
+$users = count( get_users() );
+$fail  = function () {
+	throw new RuntimeException( 'broken on purpose' );
+};
+add_action( 'wp_install', $fail );
+$done = ( new VuloReset\Site() )->run();
+remove_action( 'wp_install', $fail );
+wp_cache_flush();
+$check( is_wp_error( $done ), 'failed site reset reported' );
+$check( 'Before failed reset' === get_option( 'blogname' ) && count( get_users() ) === $users && get_role( 'demo_role' ), 'failed site reset undone' );
+$check( ! $wpdb->get_col( "SHOW TABLES LIKE '\\_vrb%'" ), 'no tables left over' );
+$check( false !== strpos( $wpdb->get_row( "SHOW CREATE TABLE {$wpdb->prefix}vr_child", ARRAY_N )[1], 'FOREIGN KEY' ), 'foreign key kept after failed site reset' );
+$check( ! file_exists( ABSPATH . '.maintenance' ), 'maintenance page removed' );
+
 // Reset Site: a fresh install that keeps the login and the saved setup.
 VuloReset()->settings->save( array( 'auto_reset' => true ) );
 $run( 'setup' );

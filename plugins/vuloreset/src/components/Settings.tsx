@@ -315,7 +315,7 @@ const Settings = (props: StatusProps) => {
 					</p>
 					<p className="vr-muted">
 						{__(
-							'To run it elsewhere: unzip into an empty folder on your server, open install.php and enter an empty database. Keep the zip private: it holds all users and data.',
+							'To run it elsewhere: unzip into an empty folder on your server, open its address and enter an empty database and your admin login. Keep the zip private: it holds all users and data.',
 							'vuloreset'
 						)}
 					</p>

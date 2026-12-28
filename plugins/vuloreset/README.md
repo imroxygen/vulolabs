@@ -29,11 +29,11 @@ Click **Restore Setup**, make your change (including plugin or theme updates), t
 
 ### Reset Site ###
 
-Deletes all content, users and settings, like a new WordPress install: the default theme is turned on and every plugin but VuloReset is turned off. Your admin login, the site title, address and language, all files and the saved setup are kept. Automatic restore is switched off. Type `reset` to confirm.
+Deletes all content, users and settings, like a new WordPress install: the default theme is turned on and every plugin but VuloReset is turned off. Your admin login, the site title, address and language, all files and the saved setup are kept. Automatic restore is switched off. If the reset fails, the database is put back as it was. Type `reset` to confirm.
 
 ### Download the full site ###
 
-**Download zip** packs WordPress, wp-content and the database, as the site is now. Unzip it into an empty folder of a PHP and MySQL server (for example on your own computer), open `install.php` and enter an empty database. The site address is changed to the new one, and you log in as before. Keep the zip private: it holds all users and data.
+**Download zip** packs WordPress, wp-content and the database, as the site is now. Unzip it into an empty folder of a PHP and MySQL server (for example on your own computer), open its address and enter an empty database and the username and password of the VuloReset owner. The site address is changed to the new one, and you log in as before. Keep the zip private: it holds all users and data.
 
 ### For a safer demo ###
 

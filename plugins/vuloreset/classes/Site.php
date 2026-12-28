@@ -49,6 +49,7 @@ class Site {
 	 * Does the reset.
 	 *
 	 * @return void
+	 * @throws \Throwable On failure, with the database put back.
 	 */
 	private function install() {
 		global $wpdb;
@@ -65,6 +66,17 @@ class Site {
 		$tables  = Database::site_tables();
 
 		Runner::allow_long_run();
+
+		// A copy of every table first, so that a reset which fails halfway can be undone.
+		$token = substr( md5( $wpdb->base_prefix . 'site' ), 0, 12 );
+		$keys  = array();
+
+		Database::drop_by_token( $token, 'b' );
+
+		foreach ( $tables as $index => $table ) {
+			Database::copy( $table, Database::name( 'b', $token, $index ) );
+			$keys[ $table ] = Database::foreign_keys( $table );
+		}
 
 		// Other plugins react to the new install before their own tables exist; keep that quiet.
 		ob_start();
@@ -99,6 +111,8 @@ class Site {
 				wp_set_auth_cookie( $user_id, true );
 			}
 
+			activate_plugin( VuloReset()->plugin_base );
+
 			// Auto restore is switched off, or the schedule would bring the old demo back over the new site.
 			VuloReset()->store->update(
 				array(
@@ -108,11 +122,52 @@ class Site {
 				)
 			);
 
-			activate_plugin( VuloReset()->plugin_base );
+			Database::drop_by_token( $token, 'b' );
+		} catch ( \Throwable $error ) {
+			$this->put_back( $tables, $keys, $token );
+			wp_set_current_user( $user->ID );
+
+			throw $error;
 		} finally {
 			$wpdb->suppress_errors( $suppressed );
 			remove_filter( 'pre_wp_mail', '__return_false' );
 			ob_end_clean();
+		}
+	}
+
+	/**
+	 * Puts the tables copied before the reset back.
+	 *
+	 * @param string[] $tables Table names.
+	 * @param array    $keys   Table => foreign keys, which the copies lack.
+	 * @param string   $token  Token of the copies.
+	 * @return void
+	 * @throws \RuntimeException If a table cannot be put back. The copies are kept then.
+	 */
+	private function put_back( array $tables, array $keys, $token ) {
+		global $wpdb;
+
+		Database::run( 'SET FOREIGN_KEY_CHECKS = 0' );
+
+		foreach ( $tables as $index => $table ) {
+			$copy = Database::name( 'b', $token, $index );
+
+			// Never drop a table without its copy in hand.
+			if ( Database::exists( $copy ) ) {
+				Database::run( "DROP TABLE IF EXISTS `{$table}`" );
+				Database::run( "RENAME TABLE `{$copy}` TO `{$table}`" );
+			}
+		}
+
+		// On again first, as in a restore: MariaDB refuses some keys while the checks are off.
+		Database::run( 'SET FOREIGN_KEY_CHECKS = 1' );
+		wp_cache_flush();
+		unset( $GLOBALS['wp_roles'] );
+
+		foreach ( $keys as $table => $definitions ) {
+			foreach ( $definitions as $definition ) {
+				Database::run( "ALTER TABLE `{$table}` ADD {$definition}" );
+			}
 		}
 	}
 }

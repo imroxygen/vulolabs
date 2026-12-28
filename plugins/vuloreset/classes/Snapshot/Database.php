@@ -16,14 +16,15 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Copies tables inside the same database, and swaps the copies in with one RENAME TABLE.
  *
- * Copies are named `_vr{kind}{token}_{number}`: kind `s` saved, `n` being prepared, `o` replaced.
+ * Copies are named `_vr{kind}{token}_{number}`: kind `s` saved, `n` being prepared, `o` replaced,
+ * `b` kept while a site reset runs.
  */
 class Database {
 
 	/**
 	 * The name of a copy.
 	 *
-	 * @param string $kind  s, n or o.
+	 * @param string $kind  s, n, o or b.
 	 * @param string $token Token of the saved copy or job.
 	 * @param int    $index Table number.
 	 * @return string
@@ -183,10 +184,10 @@ class Database {
 	 * Drops every copy carrying a token.
 	 *
 	 * @param string $token Token.
-	 * @param string $kinds Which kinds, from "sno".
+	 * @param string $kinds Which kinds, from "snob".
 	 * @return void
 	 */
-	public static function drop_by_token( $token, $kinds = 'sno' ) {
+	public static function drop_by_token( $token, $kinds = 'snob' ) {
 		global $wpdb;
 
 		if ( ! preg_match( '/^[a-f0-9]{6,32}$/D', (string) $token ) ) {
