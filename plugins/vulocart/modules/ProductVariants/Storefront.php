@@ -7,7 +7,6 @@
 
 namespace VuloCart\ProductVariants;
 
-use VuloCart\Currency;
 use VuloCart\Storefront\ProductView;
 
 defined( 'ABSPATH' ) || exit;
@@ -67,13 +66,11 @@ class Storefront {
             return $view;
         }
 
-        $range = $this->util->price_range( (int) $product->id );
+        $range = $this->util->price_range( (int) $product->id, $product );
 
         $view['quick_add'] = false;
 
         if ( $range ) {
-            $range['min']    = Currency::for_product( (float) $range['min'], $product, true );
-            $range['max']    = Currency::for_product( (float) $range['max'], $product, true );
             $currency        = $product->currency ? $product->currency : ProductView::default_currency();
             $view['current'] = ProductView::money( $range['min'], $currency );
             $view['amount']  = (float) $range['min'];
@@ -134,12 +131,27 @@ class Storefront {
                 continue;
             }
 
-            $variants[] = array(
-                'id'        => (int) $row['id'],
-                'values'    => (array) json_decode( (string) $row['attribute_values'], true ),
-                'price'     => ProductView::money( Currency::for_product( (float) Util::effective_price( $row ), $product, true ), $currency ),
-                'available' => Util::is_sellable( $row ),
-                'left'      => null === $row['stock_quantity'] ? null : (int) $row['stock_quantity'],
+            $left = Util::for_sale( $row )['stock_quantity'];
+
+            /**
+             * `vulocart_variant_choice` - what the picker knows of a variant. Add `note`, a sentence shown when it is chosen,
+             * or `cta`, the text of the add button while it is.
+             *
+             * @param array<string, mixed>             $choice  `id`, `values`, `price`, `available`, `left`.
+             * @param array<string, mixed>             $row     Variant row.
+             * @param \VuloCart\Domain\Product\Product $product Its product.
+             */
+            $variants[] = apply_filters(
+                'vulocart_variant_choice',
+                array(
+                    'id'        => (int) $row['id'],
+                    'values'    => (array) json_decode( (string) $row['attribute_values'], true ),
+                    'price'     => ProductView::money( Util::price_for( $row, $product ), $currency ),
+                    'available' => Util::is_sellable( $row ),
+                    'left'      => null === $left ? null : (int) $left,
+                ),
+                $row,
+                $product
             );
         }
 
@@ -175,6 +187,7 @@ class Storefront {
 				</label>
 			<?php endforeach; ?>
 			<p class="vulocart-variant-picker__status" aria-live="polite"></p>
+			<p class="vulocart-notice vulocart-variant-picker__note" aria-live="polite" hidden></p>
 			<input type="hidden" name="variant_id" data-vulocart-item-field data-vulocart-item-required="<?php esc_attr_e( 'Choose an option first.', 'vulocart' ); ?>" />
 		</div>
         <?php

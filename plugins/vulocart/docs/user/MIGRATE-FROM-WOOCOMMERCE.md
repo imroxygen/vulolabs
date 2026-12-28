@@ -30,7 +30,7 @@ Your order history, customer list and best sellers come with you, so the Dashboa
 |---|---|
 | **Categories**, with their parents and descriptions | Categories. A category VuloCart already has (same slug) is reused. WooCommerce's *Uncategorized* is not copied |
 | **Tags**, **Brands** (WooCommerce 9.6 and later) | Tags, Brands |
-| **Simple products** | Physical products: title, slug (so the URL stays the same where it is free), SKU, regular and sale price, stock, stock status, featured flag, catalog visibility, categories, tags, brand, image and gallery, weight and dimensions, shipping class, tax status and tax class. Published products stay published; drafts, pending and private ones become drafts |
+| **Simple products** | Physical products: title, slug (so the URL stays the same where it is free), SKU, regular and sale price, stock, stock status, featured flag, catalog visibility, categories, tags, brand, image and gallery, weight and dimensions (converted to kg and inches), shipping class, tax status and tax class. Published products stay published; drafts, pending and private ones become drafts |
 | **Downloadable products** | Digital downloads with the file, download limit and expiry |
 | **Variable products** | Physical products with options: every attribute used for variations becomes an option, every variation a variant with its price, sale price, stock, SKU, weight and image. A variation set to *Any* value fills every combination with that value. Combinations with no variation are turned off. The default variation is kept |
 | **Coupons** | Coupons: code, percentage or fixed amount, minimum spend, usage limit, how often it was used, expiry date, *Individual use only*, and the products and categories it is limited to |

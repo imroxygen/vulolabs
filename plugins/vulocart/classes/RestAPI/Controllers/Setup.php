@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\RestAPI\Routes;
 use VuloCart\Setup as SetupService;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Setup extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
      * REST base for this controller's routes.
      *
@@ -39,13 +42,9 @@ class Setup extends \WP_REST_Controller {
     public function register_routes() {
         $namespace = VuloCart()->rest_namespace;
 
-        register_rest_route(
-            $namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_state' ),
-                'permission_callback' => array( $this, 'permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_state', 'permissions_check' ),
             )
         );
 
@@ -69,13 +68,9 @@ class Setup extends \WP_REST_Controller {
             )
         );
 
-        register_rest_route(
-            $namespace,
-            '/' . $this->rest_base . '/done',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'finish' ),
-                'permission_callback' => array( $this, 'permissions_check' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base . '/done', 'finish', 'permissions_check' ),
             )
         );
     }

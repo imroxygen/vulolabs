@@ -9,6 +9,7 @@ namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Domain\Checkout\CheckoutMode;
 use VuloCart\Domain\Checkout\CheckoutSession;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,46 +38,20 @@ defined( 'ABSPATH' ) || exit;
  */
 class Checkout extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
      * Registers this controller's REST routes.
      *
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/checkout/steps',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_steps' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/checkout/sessions',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'create_session' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/checkout/sessions/(?P<token>[a-zA-Z0-9_-]+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_session' ),
-                    'permission_callback' => '__return_true',
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_session' ),
-                    'permission_callback' => '__return_true',
-                ),
+                array( \WP_REST_Server::READABLE, '/checkout/steps', 'get_steps', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/checkout/sessions', 'create_session', '__return_true' ),
+                array( \WP_REST_Server::READABLE, '/checkout/sessions/(?P<token>[a-zA-Z0-9_-]+)', 'get_session', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/checkout/sessions/(?P<token>[a-zA-Z0-9_-]+)', 'update_session', '__return_true' ),
             )
         );
     }

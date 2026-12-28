@@ -7,6 +7,9 @@
 
 namespace VuloCart\Coupons;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -51,7 +54,7 @@ class Install {
     public static function table(): string {
         global $wpdb;
 
-        return $wpdb->prefix . 'vulocart_coupons';
+        return $wpdb->prefix . Utill::TABLES['coupons'];
     }
 
     /**
@@ -60,15 +63,11 @@ class Install {
      * @return void
      */
     public function maybe_create_table(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $table   = self::table();
         $collate = $wpdb->get_charset_collate();

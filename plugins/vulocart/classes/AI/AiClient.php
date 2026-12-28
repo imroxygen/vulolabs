@@ -60,6 +60,15 @@ class AiClient {
 	}
 
 	/**
+	 * Whether AI can be used now: the Ai module is on and the store is connected.
+	 *
+	 * @return bool
+	 */
+	public static function is_ready(): bool {
+		return isset( VuloCart()->ai_client ) && VuloCart()->ai_client->is_configured();
+	}
+
+	/**
 	 * Sends a system + user message and returns the reply text.
 	 *
 	 * @param string          $feature      Short label for the usage log/credit history.

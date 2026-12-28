@@ -7,6 +7,8 @@
 
 namespace VuloCart\Payment\Infrastructure;
 
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -33,7 +35,7 @@ class WPDBTransactionLedger {
      */
     private function get_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_payment_transactions';
+        return $wpdb->prefix . Utill::TABLES['payment_transactions'];
     }
 
     /**

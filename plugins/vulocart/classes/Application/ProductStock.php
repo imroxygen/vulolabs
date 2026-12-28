@@ -17,7 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * - Add to cart, quantity changes, payment and checkout refuse more units than are left, counting every cart line of
  *   the product. "Available on backorder", and a tracked product with no quantity entered, have no limit.
  * - A paid order takes its units off stock once, whether it was paid when placed or later (cash on delivery, a bank
- *   transfer, a webhook). Nothing is held before payment, and a refund does not put units back.
+ *   transfer, a webhook). Nothing is held before payment, and a refund does not put units back:
+ *   whoever finds the goods fit to sell again calls `put_back()`.
  *
  * A line can stand for several products (vulocart-pro's bundles): `cart_item_lines()` says which, so a bundle and a loose
  * unit of the same product in one cart share what is left.
@@ -396,5 +397,50 @@ class ProductStock {
         if ( ! $taken ) {
             VuloCart()->product_service->reduce_stock( $product_id, $quantity );
         }
+    }
+
+    /**
+     * Puts units of an order line back into stock: the product, its variant, or each product inside a bundle. The caller
+     * makes sure it happens once.
+     *
+     * @param \VuloCart\Order\Domain\Order     $order    The order.
+     * @param \VuloCart\Order\Domain\OrderItem $item     The order line.
+     * @param int                              $quantity Units of the line that came back.
+     * @return bool Whether any stock changed; false when none of it is counted.
+     */
+    public static function put_back( $order, $item, int $quantity ): bool {
+        $changed = false;
+
+        // Not `OrderService::stock_lines()`: that says what payment takes, which is nothing for a pre-order.
+        foreach ( self::cart_item_lines( $item, $quantity ) as $line ) {
+            /**
+             * `vulocart_return_product_stock` - return true when you put the units back into your own stock records, so
+             * VuloCart leaves the product's stock count alone. The counterpart of `vulocart_take_product_stock`.
+             *
+             * @param bool                             $returned   Whether something put them back already.
+             * @param int                              $product_id Product id.
+             * @param int                              $quantity   Units that came back.
+             * @param \VuloCart\Order\Domain\Order     $order      The order.
+             * @param \VuloCart\Order\Domain\OrderItem $item       The order line.
+             */
+            $done = apply_filters( 'vulocart_return_product_stock', false, $line['product_id'], $line['quantity'], $order, $item );
+            $done = $done || VuloCart()->product_service->add_stock( $line['product_id'], $line['quantity'] );
+
+            if ( $line['variant_id'] ) {
+                /**
+                 * `vulocart_return_variant_stock` - puts units back into a variant's stock. Answered by the Product
+                 * Variants module, which keeps it.
+                 *
+                 * @param bool $returned   Whether the variant's stock changed.
+                 * @param int  $variant_id Variant id.
+                 * @param int  $quantity   Units that came back.
+                 */
+                $done = apply_filters( 'vulocart_return_variant_stock', false, $line['variant_id'], $line['quantity'] ) || $done;
+            }
+
+            $changed = $changed || $done;
+        }
+
+        return $changed;
     }
 }

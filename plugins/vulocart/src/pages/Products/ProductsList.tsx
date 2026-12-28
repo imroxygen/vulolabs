@@ -17,6 +17,8 @@ import './products-page.scss';
 import './products-list.scss';
 import { ViewsMenu, useViewsConfig } from '../../components/ViewsMenu/ViewsMenu';
 import { PRODUCT_TYPE_OPTIONS } from './typeProfiles';
+import { viewStore } from '../../lib/savedViews';
+import { SavedViewName } from '../../components/ViewsMenu/SavedViewName';
 
 const STOCK_STATUS_OPTIONS = [
 	{ label: __('In stock', 'vulocart'), value: 'in_stock' },
@@ -132,38 +134,7 @@ const BUILT_IN_VIEWS: {
 	},
 ];
 
-const SAVED_VIEWS_STORAGE_KEY = 'vulocart_products_saved_views';
-
-/**
- * Reads/writes named filter presets to `localStorage` - deliberately not a
- * new DB table/REST endpoint: a "saved view" here is just a bookmark of
- * this admin's own status/type/category/search combo, scoped to their own
- * browser, the same low-stakes tradeoff a browser bookmark already is. If
- * cross-device/shared saved views are ever wanted, that's a real new
- * entity (Suppliers/Pricing-Rules-shaped, `classes/Domain/...` + REST),
- * not this.
- */
-function loadSavedViews(): SavedView[] {
-	try {
-		const raw = window.localStorage.getItem(SAVED_VIEWS_STORAGE_KEY);
-		return raw ? JSON.parse(raw) : [];
-	} catch {
-		return [];
-	}
-}
-
-/**
- * Saves the product list's saved filters in this browser; silently skipped when storage is unavailable.
- */
-function persistSavedViews(views: SavedView[]) {
-	try {
-		window.localStorage.setItem(SAVED_VIEWS_STORAGE_KEY, JSON.stringify(views));
-	} catch {
-		// localStorage unavailable (private browsing, quota) - saved views
-		// just don't persist across reloads; not worth surfacing an error
-		// for a convenience feature.
-	}
-}
+const store = viewStore< SavedView >( 'vulocart_products_saved_views' );
 
 /**
  * "Quick edit" - the handful of things changed most often, in a popup over the list: name, status, SKU, price and sale
@@ -358,61 +329,6 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 						{error}
 					</p>
 				)}
-			</div>
-		</PopupComponent>
-	);
-}
-
-/** Names the current filters as a saved view - a lightbox in place of `window.prompt()`. */
-function SavedViewName({ onClose, onSave }: { onClose: () => void; onSave: (name: string) => void }) {
-	const [name, setName] = useState('');
-	const trimmed = name.trim();
-
-	return (
-		<PopupComponent
-			open
-			onClose={onClose}
-			width={26}
-			height="auto"
-			position="lightbox"
-			header={{
-				icon: 'plus',
-				title: __('Save view', 'vulocart'),
-				description: __('Keeps the current status, type, category and search.', 'vulocart'),
-			}}
-			footer={
-				<ButtonInput
-					buttons={[
-						{
-							text: __('Cancel', 'vulocart'),
-							color: 'purple',
-							onClick: onClose,
-						},
-						{
-							text: __('Save view', 'vulocart'),
-							icon: 'check',
-							onClick: () => onSave(trimmed),
-							disabled: !trimmed,
-						},
-					]}
-				/>
-			}
-		>
-			<div className="vulocart-qe">
-				<label className="vulocart-qe-field">
-					<span>{__('View name', 'vulocart')}</span>
-					<input
-						type="text"
-						autoFocus
-						value={name}
-						onChange={(event) => setName(event.target.value)}
-						onKeyDown={(event) => {
-							if ('Enter' === event.key && trimmed) {
-								onSave(trimmed);
-							}
-						}}
-					/>
-				</label>
 			</div>
 		</PopupComponent>
 	);
@@ -701,7 +617,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 	const [quickEditRow, setQuickEditRow] = useState<QuickEditRow | null>(null);
 	const [bulkEditIds, setBulkEditIds] = useState<number[]>([]);
 	const [isNamingView, setIsNamingView] = useState(false);
-	const [savedViews, setSavedViews] = useState<SavedView[]>(loadSavedViews());
+	const [savedViews, setSavedViews] = useState<SavedView[]>(store.load());
 	const [activeView, setActiveView] = useState<string>(initialView);
 	const [layout, setLayout] = useState<'list' | 'grid'>(readLayout);
 	const [viewsConfig, setViewsConfig, restoreViews] = useViewsConfig('vulocart_products_views_config');
@@ -1106,7 +1022,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 		const params = buildQueryParams(lastQuery, false) as unknown as SavedView['params'];
 		const next = [...savedViews.filter((view) => view.name !== name), { name, params }];
 		setSavedViews(next);
-		persistSavedViews(next);
+		store.save(next);
 		setIsNamingView(false);
 		activeRef.current = `saved:${name}`;
 		setActiveView(`saved:${name}`);
@@ -1115,7 +1031,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 	const deleteSavedView = (name: string) => {
 		const next = savedViews.filter((view) => view.name !== name);
 		setSavedViews(next);
-		persistSavedViews(next);
+		store.save(next);
 		if (activeView === `saved:${name}`) {
 			pickView('all');
 		}
@@ -1352,7 +1268,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 
 			{undoToast}
 
-			{isNamingView && <SavedViewName onClose={() => setIsNamingView(false)} onSave={saveCurrentView} />}
+			{isNamingView && <SavedViewName description={ __( 'Keeps the current status, type, category and search.', 'vulocart' ) } onClose={() => setIsNamingView(false)} onSave={saveCurrentView} />}
 
 			{applyFilters('vulocart_product_list_overlay', null) as ReactNode}
 

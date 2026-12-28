@@ -170,7 +170,10 @@ export function getCheckoutStep( id: string ): CheckoutStepDefinition | undefine
 	return registry.get( id );
 }
 
-/** Adds extra content (for example an order note field) to an existing checkout step. */
+/**
+ * Adds extra content (for example an order note field) to an existing checkout step. The step id `checkout` stands for
+ * the whole checkout: that content shows above the steps, whichever one is open.
+ */
 export function registerCheckoutStepExtension( stepId: string, extension: CheckoutStepExtension ): void {
 	extensions.set( stepId, [ ...( extensions.get( stepId ) || [] ), extension ] );
 }

@@ -7,6 +7,9 @@
 
 namespace VuloCart\Downloads;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -49,22 +52,18 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $collate = $wpdb->get_charset_collate();
 
         // `item_file` is unique: each file of a line's product is granted once, and granting again (a second "paid" event) is a no-op.
         // `file_ref` is the product's file at the time of purchase: a `vulocart-private://` reference or a URL.
         // `file_key` is '' for the product's own file, and the file's key for one a module added (`vulocart_digital_files`).
-        $sql = "CREATE TABLE {$wpdb->prefix}vulocart_download_grants (
+        $sql = "CREATE TABLE {$wpdb->prefix}" . Utill::TABLES['download_grants'] . " (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             order_id bigint(20) unsigned NOT NULL,
             order_item_id bigint(20) unsigned NOT NULL,
@@ -94,7 +93,7 @@ class Install {
 
         // Until 1.1.0 a line had one grant at most, and until 1.2.0 one for each product. dbDelta() adds keys but never
         // drops one.
-        $table = $wpdb->prefix . 'vulocart_download_grants';
+        $table = $wpdb->prefix . Utill::TABLES['download_grants'];
 
         foreach ( array( 'order_item_id', 'item_product' ) as $old_key ) {
             if ( $wpdb->get_var( $wpdb->prepare( 'SHOW INDEX FROM %i WHERE Key_name = %s', $table, $old_key ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery

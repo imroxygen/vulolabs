@@ -112,7 +112,7 @@ class Mailer {
      * @return string
      */
     public static function from_email(): string {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         return sanitize_email( (string) $settings['notification_from_email'] );
     }

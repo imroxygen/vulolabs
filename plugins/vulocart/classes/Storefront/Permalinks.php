@@ -140,7 +140,7 @@ class Permalinks {
 
 		global $wpdb;
 
-		$table = $wpdb->prefix . Utill::TABLES['product'];
+		$table = $wpdb->prefix . Utill::TABLES['products'];
 		$id    = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one indexed lookup per product page view.
 			$wpdb->prepare( "SELECT id FROM {$table} WHERE slug = %s ORDER BY id ASC LIMIT 1", sanitize_title( (string) $wp->query_vars[ self::QUERY_VAR ] ) ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table name.
 		);

@@ -8,6 +8,7 @@
 namespace VuloCart\Customer;
 
 use VuloCart\Notifications\OrderSections;
+use VuloCart\RestAPI\Paged;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -93,29 +94,33 @@ class AccountRest extends \WP_REST_Controller {
     /**
      * The account's tabs, in order.
      *
-     * @return array<int, array{id: string, label: string}>
+     * @return array<int, array{id: string, label: string, icon: string}>
      */
     public static function tabs(): array {
         $tabs = array(
             array(
                 'id'    => 'orders',
                 'label' => __( 'Orders', 'vulocart' ),
+                'icon'  => 'package',
             ),
             array(
                 'id'    => 'downloads',
                 'label' => __( 'Downloads', 'vulocart' ),
+                'icon'  => 'download',
             ),
             array(
                 'id'    => 'addresses',
                 'label' => __( 'Addresses', 'vulocart' ),
+                'icon'  => 'map-pin',
             ),
         );
 
         /**
          * `vulocart_account_tabs` - the customer account's tabs. Add `{ id, label }`; the tab's content comes from
-         * `vulocart_account_tab_{id}` (or a browser renderer registered for that id).
+         * `vulocart_account_tab_{id}` (or a browser renderer registered for that id). An optional `icon` names one of
+         * the icons in src/blocks/account/Icon.tsx; a tab without one gets a folder.
          *
-         * @param array<int, array{id: string, label: string}> $tabs    Tabs so far.
+         * @param array<int, array{id: string, label: string, icon?: string}> $tabs Tabs so far.
          * @param \WP_User                                     $user    The signed-in customer.
          */
         $tabs  = apply_filters( 'vulocart_account_tabs', $tabs, wp_get_current_user() );
@@ -126,6 +131,7 @@ class AccountRest extends \WP_REST_Controller {
                 $clean[] = array(
                     'id'    => sanitize_key( (string) $tab['id'] ),
                     'label' => sanitize_text_field( (string) $tab['label'] ),
+                    'icon'  => sanitize_key( (string) ( $tab['icon'] ?? '' ) ),
                 );
             }
         }
@@ -210,23 +216,18 @@ class AccountRest extends \WP_REST_Controller {
      */
     public function get_orders( $request ) {
         $user     = wp_get_current_user();
-        $page     = max( 1, absint( $request->get_param( 'page' ) ) );
-        $per_page = min( 50, max( 1, absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 10 ) ) );
+        $per_page = Paged::size( $request, 10, 50 );
 
         $result = VuloCart()->order_service->list_orders(
             array(
-                'page'             => $page,
+                'page'             => Paged::page( $request ),
                 'per_page'         => $per_page,
                 'customer_user_id' => (int) $user->ID,
                 'customer_email'   => (string) $user->user_email,
             )
         );
 
-        $response = rest_ensure_response( array_map( fn( $order ) => $this->present( $order, false ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) max( 1, (int) ceil( $result['total'] / $per_page ) ) );
-
-        return $response;
+        return Paged::response( array_map( fn( $order ) => $this->present( $order, false ), $result['data'] ), (int) $result['total'], $per_page, 1 );
     }
 
     /**
@@ -275,6 +276,7 @@ class AccountRest extends \WP_REST_Controller {
                 'subtotal' => round( (float) $item->unit_price * (int) $item->quantity, 2 ),
                 'currency' => $item->currency,
                 'details'  => \VuloCart\Cart\Rest::line_details( $item->meta ),
+                'image'    => \VuloCart\Cart\Rest::product_image_url( VuloCart()->product_service->get_product( (int) $item->product_id ) ),
             );
         }
 
@@ -288,12 +290,14 @@ class AccountRest extends \WP_REST_Controller {
             'shipping_cost'      => (float) $order->shipping_cost,
             'tax_amount'         => (float) $order->tax_amount,
             'charges'            => \VuloCart\Order\Domain\OrderCharges::of_order( $order ),
+            'discount_total'     => \VuloCart\Order\Domain\OrderCharges::discount( $order ),
             'total'              => (float) $order->total,
             'item_count'         => array_sum( wp_list_pluck( $items, 'quantity' ) ),
             'items'              => $items,
         );
 
         if ( $with_sections ) {
+            $out['shipping_label']   = $order->shipping_label();
             $out['billing_address']  = $order->billing_address;
             $out['shipping_address'] = $order->shipping_address;
             $out['sections']         = OrderSections::for_order( $order, 'account' );

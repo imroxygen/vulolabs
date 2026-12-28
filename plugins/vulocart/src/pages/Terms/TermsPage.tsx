@@ -265,7 +265,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 						</a>
 						{ row.description ? <div className="desc">{ row.description }</div> : null }
 						<div className="vulocart-product-cell-tags">
-							<span className={ `admin-badge ${ ( row.product_count ?? 0 ) > 0 ? 'badge-active' : 'badge-inactive' }` }>
+							<span className="admin-badge badge-info">
 								{ sprintf(
 									/* translators: %d: number of products. */
 									_n( '%d product', '%d products', row.product_count ?? 0, 'vulocart' ),
@@ -274,7 +274,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 							</span>
 							<span className="desc">{ row.slug }</span>
 							{ parent ? (
-								<span className="admin-badge badge-pending">
+								<span className="desc">
 									{ /* translators: %s: parent category name. */ sprintf( __( 'In %s', 'vulocart' ), parent ) }
 								</span>
 							) : null }

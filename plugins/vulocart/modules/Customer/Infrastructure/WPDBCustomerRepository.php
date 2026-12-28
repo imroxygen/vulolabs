@@ -8,6 +8,8 @@
 namespace VuloCart\Customer\Infrastructure;
 
 use VuloCart\Customer\Domain\Customer;
+use VuloCart\Infrastructure\Database\Rows;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +34,7 @@ class WPDBCustomerRepository {
      */
     private function get_table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_customers';
+        return $wpdb->prefix . Utill::TABLES['customers'];
     }
 
     /**
@@ -86,20 +88,6 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Finds one customer by their linked WP user id.
-     *
-     * @param int $wp_user_id A candidate WP user id.
-     * @return Customer|null
-     */
-    public function find_by_wp_user_id( int $wp_user_id ): ?Customer {
-        global $wpdb;
-
-        $row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE wp_user_id = %d", $wp_user_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-        return $row ? $this->hydrate( $row ) : null;
-    }
-
-    /**
      * The built-in customer views the list offers, each a fixed WHERE fragment (never user input). `high_value`
      * takes the spend threshold as its one placeholder.
      *
@@ -125,11 +113,6 @@ class WPDBCustomerRepository {
     public function paginate( array $args = array() ): array {
         global $wpdb;
 
-        $table    = $this->get_table();
-        $page     = max( 1, (int) ( $args['page'] ?? 1 ) );
-        $per_page = max( 1, min( 100, (int) ( $args['per_page'] ?? 20 ) ) );
-        $offset   = ( $page - 1 ) * $per_page;
-
         $where  = array();
         $values = array();
 
@@ -150,19 +133,11 @@ class WPDBCustomerRepository {
             }
         }
 
-        $clause = $where ? ' WHERE ' . implode( ' AND ', $where ) : '';
-
-        $count_sql = "SELECT COUNT(*) FROM {$table}{$clause}"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $rows_sql  = "SELECT * FROM {$table}{$clause} ORDER BY id DESC LIMIT %d OFFSET %d"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-        $count_sql = $values ? $wpdb->prepare( $count_sql, $values ) : $count_sql; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-        $rows_sql  = $wpdb->prepare( $rows_sql, array_merge( $values, array( $per_page, $offset ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-
-        $rows = (array) $wpdb->get_results( $rows_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        list( $rows, $total ) = Rows::page( $this->get_table(), $args, $where, $values );
 
         return array(
             'data'  => array_map( array( $this, 'hydrate' ), $rows ),
-            'total' => (int) $wpdb->get_var( $count_sql ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            'total' => $total,
         );
     }
 
@@ -314,9 +289,9 @@ class WPDBCustomerRepository {
                     c.last_order_at = (SELECT MAX(o.created_at) FROM %i o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled'))
                 WHERE ( %d = 1 OR c.email = %s )",
                 $this->get_table(),
-                $wpdb->prefix . 'vulocart_orders',
-                $wpdb->prefix . 'vulocart_orders',
-                $wpdb->prefix . 'vulocart_orders',
+                $wpdb->prefix . Utill::TABLES['orders'],
+                $wpdb->prefix . Utill::TABLES['orders'],
+                $wpdb->prefix . Utill::TABLES['orders'],
                 null === $email ? 1 : 0,
                 (string) $email
             )

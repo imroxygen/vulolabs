@@ -4,8 +4,9 @@
 	"title": "VuloCart Order Tracking",
 	"category": "widgets",
 	"icon": "search",
-	"description": "Lets a guest look up their own order's status using the order number and access token they were given at checkout.",
+	"description": "Lets a customer look up an order with the order number and access token from their order email: its status, products and totals, and how to pay it while it is unpaid.",
 	"editorScript": "file:./index.js",
+	"editorStyle": "vulocart-account",
 	"viewScript": "file:./view.js",
 	"textdomain": "vulocart",
 	"supports": {

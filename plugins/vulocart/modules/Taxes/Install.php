@@ -7,6 +7,9 @@
 
 namespace VuloCart\Taxes;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -48,21 +51,17 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
 
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
-
         $collate = $wpdb->get_charset_collate();
 
         // An empty `country`/`state`/`postcode` means "any". `priority` stacks taxes: within one priority the most
         // specific match wins, and every priority that matches adds its rate (a federal and a regional tax).
-        $sql = "CREATE TABLE `{$wpdb->prefix}vulocart_tax_rates` (
+        $sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['tax_rates'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `tax_class`  varchar(64) NOT NULL DEFAULT 'standard',
             `country`    varchar(2) NOT NULL DEFAULT '',

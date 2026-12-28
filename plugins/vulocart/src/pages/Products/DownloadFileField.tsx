@@ -5,7 +5,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { TextInput } from '@zyra/inputs';
+import { ButtonInput, TextInput } from '@zyra/inputs';
 import { errorMessageOf, showErrorToast, showToast } from '../../lib/rest-errors';
 
 /**
@@ -63,9 +63,7 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 					<i className="adminfont-lock" aria-hidden="true" />
 					<strong>{ fileName }</strong>
 					<span>{ __( 'Stored privately', 'vulocart' ) }</span>
-					<button type="button" className="admin-btn btn-red" onClick={ () => onChange( '' ) }>
-						{ __( 'Remove', 'vulocart' ) }
-					</button>
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Remove', 'vulocart' ), color: 'red', onClick: () => onChange( '' ) } } />
 				</p>
 			) : (
 				<TextInput
@@ -88,9 +86,7 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 					}
 				} }
 			/>
-			<button type="button" className="admin-btn btn-purple" disabled={ uploading } onClick={ () => input.current?.click() }>
-				{ uploading ? __( 'Uploading…', 'vulocart' ) : isPrivate ? __( 'Replace file', 'vulocart' ) : __( 'Upload file', 'vulocart' ) }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: uploading ? __( 'Uploading…', 'vulocart' ) : isPrivate ? __( 'Replace file', 'vulocart' ) : __( 'Upload file', 'vulocart' ), color: 'purple', onClick: () => input.current?.click(), disabled: uploading } } />
 			{ /* `vulocart_download_file_sources`: more places a file can come from (Pro's file storage). */ }
 			{ applyFilters( 'vulocart_download_file_sources', null, { value, onChange } ) as ReactNode }
 		</div>

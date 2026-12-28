@@ -23,7 +23,8 @@
 	}
 }
 
-.vcm-icon {
+// Two classes: the icon font sets `display: block` on every icon.
+.vcm .vcm-icon {
 	display: grid;
 	flex: none;
 	place-items: center;
@@ -33,11 +34,11 @@
 	background: #e6dcf5;
 	color: var(--vcd-accent);
 	font-size: 1.125rem;
+}
 
-	.is-done & {
-		background: #e3f4ea;
-		color: var(--vcd-good);
-	}
+.vcm.is-done .vcm-icon {
+	background: #e3f4ea;
+	color: var(--vcd-good);
 }
 
 .vcm-main {

@@ -210,7 +210,7 @@ class Templates {
      * @return bool
      */
     private static function is_on( array $email ): bool {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         return $email['required'] || ! empty( $settings[ $email['setting'] ] );
     }

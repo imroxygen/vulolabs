@@ -192,4 +192,39 @@ class Test_Tax extends TestCase {
 		$service->update_payment_status( $other, 'refunded' );
 		$this->assertSame( array( 80.0 ), $amounts( $other ) );
 	}
+
+	/**
+	 * A module can have a line taxed as several products: the price is shared, and there is still one result per line.
+	 */
+	public function test_a_line_taxed_as_several_products() {
+		$this->tax_rate(
+			array(
+				'country' => 'US',
+				'rate'    => 20,
+				'name'    => 'VAT',
+			)
+		);
+		$plain  = $this->product( 10 );
+		$exempt = $this->product( 10, array( 'meta' => array( 'tax_status' => 'none' ) ) );
+		$box    = $this->product( 9.99 );
+		$share  = static fn( $product, $share ) => array(
+			'product_id' => $product->id,
+			'share'      => $share,
+			'label'      => 'Part ' . $share,
+			'ships'      => true,
+		);
+
+		add_filter( 'vulocart_tax_item_split', static fn( $split, $item ) => (int) $item->product_id === (int) $box->id ? array( $share( $plain, 1 ), $share( $exempt, 1 ), $share( $plain, 1 ) ) : $split, 10, 2 );
+
+		$order = $this->place_order( $this->cart( array( array( $box, 1 ), array( $plain, 1 ) ) ) );
+		$items = $order->meta['tax']['items'];
+
+		// 6.66 of the 9.99 at 20%, and the other line's 10.
+		$this->assertSame( 3.33, (float) $order->tax_amount );
+		$this->assertCount( 2, $items );
+		$this->assertSame( array( 'Part 1, Part 1', 'Part 1' ), array_column( $items[0]['split'], 'label' ) );
+		$this->assertEqualsWithDelta( 9.99, $items[0]['net'], 0.0001 );
+		$this->assertEqualsWithDelta( 1.332, $items[0]['tax'], 0.0001 );
+		$this->assertArrayNotHasKey( 'split', $items[1] );
+	}
 }

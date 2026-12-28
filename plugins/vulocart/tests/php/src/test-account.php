@@ -88,6 +88,44 @@ class Test_Account extends TestCase {
 	}
 
 	/**
+	 * The state and the postcode are only required in the countries that use them.
+	 */
+	public function test_state_and_postcode_follow_the_country() {
+		$this->as_customer();
+
+		$cases = array(
+			array( 'DE', '', '10115', 201 ),
+			array( 'NL', '', '', 400 ),
+			array( 'HK', '', '', 201 ),
+			array( 'AE', 'DU', '', 201 ),
+			array( 'AE', '', '', 400 ),
+			array( 'US', '', '10001', 400 ),
+		);
+
+		foreach ( $cases as list( $country, $state, $postcode, $expected ) ) {
+			$address = array(
+				'country'  => $country,
+				'state'    => $state,
+				'postcode' => $postcode,
+			);
+
+			list( $status, $saved ) = $this->rest( 'POST', '/customer/me/addresses', $this->saved( $address ) );
+			$this->assertSame( $expected, $status, $country );
+
+			$service = VuloCart()->address_service;
+			$this->assertSame( 201 === $expected, $service->validate( $service->sanitize( $this->saved( $address ) ) ), $country );
+
+			// An edit is judged by the country of the saved address.
+			if ( 'DE' === $country ) {
+				list( $status ) = $this->rest( 'PATCH', '/customer/me/addresses/' . $saved['id'], array( 'state' => '' ) );
+				$this->assertSame( 200, $status );
+				list( $status ) = $this->rest( 'PATCH', '/customer/me/addresses/' . $saved['id'], array( 'postcode' => '' ) );
+				$this->assertSame( 400, $status );
+			}
+		}
+	}
+
+	/**
 	 * Nobody can edit or delete someone else's address.
 	 */
 	public function test_other_customers_addresses_untouchable() {
@@ -133,6 +171,66 @@ class Test_Account extends TestCase {
 		$erased = VuloCart()->order_service->get_order( $order->id );
 		$this->assertEmpty( $erased->customer_email );
 		$this->assertSame( 24.0, (float) $erased->total, 'The sale itself stays.' );
+	}
+
+	/**
+	 * An order shows its buyer what the page needs: pictures, what a coupon took off and where the bill goes. A guest
+	 * with the order's token sees the same picture.
+	 */
+	public function test_order_shows_pictures_and_discount() {
+		$image = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		$mug   = $this->product( 12, array( 'meta' => array( 'featured_image' => array( 'id' => $image ) ) ) );
+		$order = $this->place_order( $this->cart( array( array( $mug, 2 ), array( $this->product( 5 ), 1 ) ) ) );
+
+		global $wpdb;
+		$wpdb->update( $wpdb->prefix . 'vulocart_orders', array( 'total' => 19 ), array( 'id' => $order->id ) );
+
+		wp_set_current_user( self::factory()->user->create( array( 'user_email' => 'buyer@example.test' ) ) );
+		list( $status, $shown ) = $this->rest( 'GET', '/customer/me/orders/' . $order->order_number );
+
+		$this->assertSame( 200, $status );
+		$this->assertSame( array( wp_get_attachment_image_url( $image, 'thumbnail' ), null ), array_column( $shown['items'], 'image' ) );
+		$this->assertSame( 10.0, (float) $shown['discount_total'] );
+		$this->assertArrayHasKey( 'shipping_label', $shown );
+
+		list( , $list ) = $this->rest( 'GET', '/customer/me/orders' );
+		$this->assertNotEmpty( $list[0]['items'][0]['image'] );
+
+		wp_set_current_user( 0 );
+		list( , $tracked ) = $this->rest(
+			'GET',
+			'/orders/track',
+			array(
+				'order_number' => $order->order_number,
+				'access_token' => $order->access_token,
+			)
+		);
+		$this->assertSame( $shown['items'][0]['image'], $tracked['items'][0]['image'] );
+	}
+
+	/**
+	 * Every tab says which icon it has; a module's tab may leave it out.
+	 */
+	public function test_tabs_carry_an_icon() {
+		$this->as_customer();
+
+		$add = fn( $tabs ) => array_merge(
+			$tabs,
+			array(
+				array(
+					'id'    => 'plain',
+					'label' => 'Plain',
+				),
+			)
+		);
+
+		add_filter( 'vulocart_account_tabs', $add );
+		list( , $account ) = $this->rest( 'GET', '/customer/me/account' );
+		remove_filter( 'vulocart_account_tabs', $add );
+
+		$icons = array_column( $account['tabs'], 'icon', 'id' );
+		$this->assertSame( 'package', $icons['orders'] );
+		$this->assertSame( '', $icons['plain'] );
 	}
 
 	/**

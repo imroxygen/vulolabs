@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 import Popup, { type ProFeature } from './Popup';
 import './pro-sample.scss';
 
@@ -53,9 +54,7 @@ export function ProSample( { children, feature, text, cta }: ProSampleProps ) {
 					{ __( 'Pro', 'vulocart' ) }
 				</span>
 				<p>{ text }</p>
-				<button type="button" className="vulocart-engine-button" onClick={ () => setOpen( true ) }>
-					{ cta }
-				</button>
+				<ButtonInput wrapperClass="is-inline" buttons={ { text: cta, color: 'purple', onClick: () => setOpen( true ) } } />
 			</div>
 
 			{ open && (

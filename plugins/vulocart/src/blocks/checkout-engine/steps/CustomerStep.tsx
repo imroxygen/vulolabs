@@ -5,6 +5,7 @@ import { client } from '../../shared/cart';
 import { registerCheckoutStep } from '../registry';
 import { TextField } from '../Field';
 import { hasCheckoutField } from '../options';
+import { ContinueButton, StepActions } from './StepActions';
 
 /**
  * The Customer step - email/name/phone. Prefills from `/customer/me` for
@@ -129,16 +130,9 @@ function CustomerStepView( { data, update, mode, goNext, goBack, isFirstStep }: 
 			{ error && <p className="vulocart-checkout-step-error">{ error }</p> }
 
 			{ 'multi_step' === mode && (
-				<div className="vulocart-checkout-step-actions">
-					{ ! isFirstStep && (
-						<button type="button" className="is-secondary" onClick={ goBack }>
-							{ __( 'Back', 'vulocart' ) }
-						</button>
-					) }
-					<button type="button" className="is-primary wp-element-button" onClick={ continueToNext }>
-						{ __( 'Continue', 'vulocart' ) }
-					</button>
-				</div>
+				<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>
+					<ContinueButton onClick={ continueToNext } />
+				</StepActions>
 			) }
 		</div>
 	);

@@ -7,6 +7,10 @@ interface ConfirmPopupProps {
 	title: string;
 	message: string;
 	confirmText?: string;
+	/** Icon of the confirm button; a bin by default. */
+	confirmIcon?: string;
+	/** Text of the other button, when "Cancel" could be misread. */
+	cancelText?: string;
 	onConfirm: () => void;
 	onCancel: () => void;
 }
@@ -14,7 +18,7 @@ interface ConfirmPopupProps {
 /**
  * Lightbox confirmation, used instead of `window.confirm()`. It uses the shared popup markup and classes.
  */
-export function ConfirmPopup( { open, title, message, confirmText, onConfirm, onCancel }: ConfirmPopupProps ) {
+export function ConfirmPopup( { open, title, message, confirmText, confirmIcon = 'delete', cancelText, onConfirm, onCancel }: ConfirmPopupProps ) {
 	return (
 		<PopupComponent position="lightbox" open={ open } onClose={ onCancel } width={ 31.25 } height="auto">
 			<div className="popup-confirm">
@@ -24,8 +28,8 @@ export function ConfirmPopup( { open, title, message, confirmText, onConfirm, on
 				<ButtonInput
 					position="center"
 					buttons={ [
-						{ icon: 'close', text: __( 'Cancel', 'vulocart' ), color: 'red', onClick: onCancel },
-						{ icon: 'delete', text: confirmText ?? __( 'Delete', 'vulocart' ), onClick: onConfirm },
+						{ icon: 'close', text: cancelText ?? __( 'Cancel', 'vulocart' ), color: 'red', onClick: onCancel },
+						{ icon: confirmIcon, text: confirmText ?? __( 'Delete', 'vulocart' ), onClick: onConfirm },
 					] }
 				/>
 			</div>

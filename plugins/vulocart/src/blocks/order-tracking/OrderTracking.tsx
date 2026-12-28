@@ -1,121 +1,80 @@
-/* global vulocartFrontendData */
-import { useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import axios from 'axios';
-import { OrderSections, type OrderSection } from '../shared/OrderSections';
-
-interface OrderItem {
-	id: number;
-	title: string;
-	quantity: number;
-	unit_price: number;
-	currency: string | null;
-	subtotal: number;
-}
-
-interface OrderDetail {
-	order_number: string;
-	status: string;
-	total: number;
-	currency: string | null;
-	created_at: string;
-	items: OrderItem[];
-	sections?: OrderSection[];
-}
-
-const client = axios.create( { baseURL: `${ vulocartFrontendData.apiUrl }/${ vulocartFrontendData.restUrl }` } );
+import { client } from '../account/client';
+import { OrderDetail, type AccountOrder } from '../account/Orders';
+import { AccountBox } from '../account/parts';
+import { TrackingForm } from './TrackingForm';
 
 /**
- * The frontend half of `GET /orders/track` (modules/Order/Rest.php,
- * public - an order number alone is guessable/sequential, the
- * access_token is the real authorization check). Same "deliberately plain
- * axios/useState, no zyra" tradeoff as src/blocks/checkout/Checkout.tsx -
- * this is a public storefront block with no wp-admin context.
+ * The order tracking page (`vulocart/order-tracking` block): `GET /orders/track` for an order number with its access
+ * token (a number alone can be guessed). The form and the order are the account page's, in its stylesheet, so an
+ * unpaid order can be paid here as well.
  */
 export function OrderTracking() {
 	const [ orderNumber, setOrderNumber ] = useState( '' );
 	const [ accessToken, setAccessToken ] = useState( '' );
-	const [ order, setOrder ] = useState< OrderDetail | null >( null );
+	const [ order, setOrder ] = useState< AccountOrder | null >( null );
 	const [ error, setError ] = useState< string | null >( null );
 	const [ isLoading, setIsLoading ] = useState( false );
+	const content = useRef< HTMLDivElement >( null );
+	const isFirst = useRef( true );
+	const isFound = !! order;
 
 	const trackOrder = () => {
-		if ( ! orderNumber || ! accessToken ) {
-			return;
-		}
-
 		setIsLoading( true );
 		setError( null );
-		setOrder( null );
-
 		client
-			.get< OrderDetail >( '/orders/track', {
-				params: { order_number: orderNumber, access_token: accessToken },
-			} )
+			.get< AccountOrder >( '/orders/track', { params: { order_number: orderNumber.trim(), access_token: accessToken.trim() } } )
 			.then( ( response ) => setOrder( response.data ) )
-			.catch( () => {
-				setError( __( 'No order found with that order number and access token.', 'vulocart' ) );
-			} )
+			.catch( ( failure ) =>
+				setError(
+					axios.isAxiosError( failure ) && 404 === failure.response?.status
+						? __( 'No order found with that order number and access token.', 'vulocart' )
+						: __( 'Your order could not be loaded. Please try again.', 'vulocart' )
+				)
+			)
 			.finally( () => setIsLoading( false ) );
 	};
 
+	// The order takes the form's place, and the other way round: reading goes on there, also with a screen reader.
+	useEffect( () => {
+		if ( isFirst.current ) {
+			isFirst.current = false;
+			return;
+		}
+
+		content.current?.focus();
+	}, [ isFound ] );
+
+	const lookUpAnother = () => {
+		setOrder( null );
+		setError( null );
+		setOrderNumber( '' );
+		setAccessToken( '' );
+	};
+
 	return (
-		<div style={ { maxWidth: '480px' } }>
-			<h3>{ __( 'Track Your Order', 'vulocart' ) }</h3>
-
-			<div style={ { display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' } }>
-				<input
-					type="text"
-					placeholder={ __( 'Order number (e.g. VC-000042)', 'vulocart' ) }
-					value={ orderNumber }
-					onChange={ ( event ) => setOrderNumber( event.target.value ) }
-				/>
-				<input
-					type="text"
-					placeholder={ __( 'Access token', 'vulocart' ) }
-					value={ accessToken }
-					onChange={ ( event ) => setAccessToken( event.target.value ) }
-				/>
+		<AccountBox>
+			<div ref={ content } className="vulocart-account-content" tabIndex={ -1 }>
+				{ order ? (
+					<OrderDetail
+						order={ order }
+						back={ { href: window.location.href, label: __( 'Find another order', 'vulocart' ), onClick: lookUpAnother } }
+						onPaid={ trackOrder }
+					/>
+				) : (
+					<TrackingForm
+						orderNumber={ orderNumber }
+						accessToken={ accessToken }
+						isLoading={ isLoading }
+						error={ error }
+						onOrderNumber={ setOrderNumber }
+						onAccessToken={ setAccessToken }
+						onSubmit={ trackOrder }
+					/>
+				) }
 			</div>
-
-			<button
-				type="button"
-				disabled={ ! orderNumber || ! accessToken || isLoading }
-				onClick={ trackOrder }
-			>
-				{ isLoading ? __( 'Checking…', 'vulocart' ) : __( 'Track Order', 'vulocart' ) }
-			</button>
-
-			{ error && <p style={ { color: '#dc2626' } }>{ error }</p> }
-
-			{ order && (
-				<div
-					style={ {
-						marginTop: '16px',
-						border: '1px solid #e5e7eb',
-						borderRadius: '8px',
-						padding: '16px',
-					} }
-				>
-					<p>
-						{ __( 'Order', 'vulocart' ) } <strong>{ order.order_number }</strong>
-					</p>
-					<p>
-						{ __( 'Status:', 'vulocart' ) } <strong>{ order.status }</strong>
-					</p>
-					<ul>
-						{ order.items.map( ( item ) => (
-							<li key={ item.id }>
-								{ item.title } x{ item.quantity } - { item.subtotal } { item.currency }
-							</li>
-						) ) }
-					</ul>
-					<p style={ { fontWeight: 700 } }>
-						{ __( 'Total:', 'vulocart' ) } { order.total } { order.currency }
-					</p>
-					<OrderSections sections={ order.sections } />
-				</div>
-			) }
-		</div>
+		</AccountBox>
 	);
 }

@@ -8,6 +8,7 @@
 namespace VuloCart\Cart\Application;
 
 use VuloCart\Currency;
+use VuloCart\RestAPI\CartToken;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -61,9 +62,7 @@ class ShopperCurrency {
             return $response;
         }
 
-        $token = $request->get_header( 'X-Cart-Token' );
-        $token = $token ? $token : $request->get_param( 'cart_token' );
-        $token = is_scalar( $token ) ? substr( (string) preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $token ), 0, 64 ) : '';
+        $token = CartToken::of( $request );
 
         if ( '' !== $token ) {
             $cart = VuloCart()->cart_service->find_cart( $token );

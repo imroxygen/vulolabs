@@ -3,6 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
+import { ButtonInput } from '@zyra/inputs';
 import './migration.scss';
 
 interface Step {
@@ -21,6 +22,8 @@ interface Source {
 	migrated: number;
 	/** Settings to change before migrating (currency, tax). */
 	notices: string[];
+	/** What stops working once the old plugin is deactivated. */
+	keep: string[];
 	/** The old plugin's basename while it is active, else ''. */
 	plugin_file: string;
 }
@@ -51,7 +54,7 @@ const messageOf = ( error: unknown ) =>
 	( axios.isAxiosError( error ) && ( error.response?.data as { message?: string } | undefined )?.message ) || __( 'The request failed. Check your connection and try again.', 'vulocart' );
 
 /**
- * VuloCart → Dashboard: offers to copy another store plugin's data (WooCommerce) into VuloCart, then to deactivate
+ * VuloCart → Dashboard: offers to copy another store plugin's data (WooCommerce, Easy Digital Downloads, SureCart) into VuloCart, then to deactivate
  * that plugin. The same flow as VuloForm's "Bring your forms into VuloForm" banner, except that a store is migrated
  * step by step (categories, products, coupons, customers, orders) and each step in batches, so this card drives
  * `POST /migration/run` until every step is done and shows how far it got.
@@ -132,7 +135,8 @@ export function MigrationCard() {
 			.finally( () => setIsDeactivating( false ) );
 	};
 
-	const source = sources.find( ( item ) => item.count > 0 || ( item.migrated > 0 && item.plugin_file ) );
+	// With two old plugins, first the one that still holds something.
+	const source = sources.find( ( item ) => item.count > 0 ) || sources.find( ( item ) => item.migrated > 0 && item.plugin_file );
 
 	if ( deactivated && ! source ) {
 		return (
@@ -154,6 +158,7 @@ export function MigrationCard() {
 
 	const pending = source.steps.filter( ( step ) => left( step ) > 0 );
 	const isComplete = 0 === source.count;
+	const notices = [ ...( isComplete ? [] : source.notices ), ...source.keep ];
 	const percent = running && running.total ? Math.round( ( running.done / running.total ) * 100 ) : 0;
 
 	return (
@@ -166,8 +171,11 @@ export function MigrationCard() {
 							<h2 id="vcm-title">{ __( 'Migration complete', 'vulocart' ) }</h2>
 							<p className="vcm-text">
 								{ sprintf(
-									/* translators: %s: plugin name, e.g. WooCommerce. */
-									__( 'Your %s store is in VuloCart too. Check a few products and orders, then you can deactivate it.', 'vulocart' ),
+									source.keep.length > 0
+										? /* translators: %s: plugin name, e.g. WooCommerce. */
+										  __( 'Your %s store is in VuloCart too. Check a few products and orders.', 'vulocart' )
+										: /* translators: %s: plugin name, e.g. WooCommerce. */
+										  __( 'Your %s store is in VuloCart too. Check a few products and orders, then you can deactivate it.', 'vulocart' ),
 									source.label
 								) }
 							</p>
@@ -193,9 +201,9 @@ export function MigrationCard() {
 						</>
 					) }
 
-					{ ! isComplete && source.notices.length > 0 && (
+					{ notices.length > 0 && (
 						<ul className="vcm-notices">
-							{ source.notices.map( ( notice ) => (
+							{ notices.map( ( notice ) => (
 								<li key={ notice }>
 									<i className="adminfont-error" aria-hidden="true" />
 									{ notice }
@@ -226,14 +234,10 @@ export function MigrationCard() {
 				<div className="vcm-actions">
 					{ isComplete ? (
 						source.plugin_file && (
-							<button type="button" className="vcd-btn is-quiet" disabled={ isDeactivating } onClick={ () => deactivate( source ) }>
-								{ isDeactivating ? __( 'Deactivating…', 'vulocart' ) : sprintf( /* translators: %s: plugin name. */ __( 'Deactivate %s', 'vulocart' ), source.label ) }
-							</button>
+							<ButtonInput wrapperClass="is-inline" buttons={ { text: isDeactivating ? __( 'Deactivating…', 'vulocart' ) : sprintf( /* translators: %s: plugin name. */ __( 'Deactivate %s', 'vulocart' ), source.label ), color: 'purple', onClick: () => deactivate( source ), disabled: isDeactivating } } />
 						)
 					) : (
-						<button type="button" className="vcd-btn is-primary" disabled={ !! running } onClick={ () => migrate( source ) }>
-							{ running ? __( 'Migrating…', 'vulocart' ) : report?.failed ? __( 'Continue', 'vulocart' ) : __( 'Migrate now', 'vulocart' ) }
-						</button>
+						<ButtonInput wrapperClass="is-inline" buttons={ { text: running ? __( 'Migrating…', 'vulocart' ) : report?.failed ? __( 'Continue', 'vulocart' ) : __( 'Migrate now', 'vulocart' ), onClick: () => migrate( source ), disabled: !! running } } />
 					) }
 				</div>
 			</div>

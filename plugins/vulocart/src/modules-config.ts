@@ -343,6 +343,26 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
+			id: 'auctions',
+			settingsLink: '?page=orders&view=auctions',
+			icon: 'price',
+			name: __( 'Auctions', 'vulocart' ),
+			desc: __(
+				'Sells a product to whoever bids most: the product page shows the current bid and the time left, and the winner pays through your normal checkout.',
+				'vulocart'
+			),
+			proModule: true,
+			category: 'sales-marketing',
+			freeFeatures: [],
+			proFeatures: [
+				__( 'Reserve price, buy now price and automatic bidding', 'vulocart' ),
+				__( 'Extra time after late bids', 'vulocart' ),
+				__( 'Guests can bid once they confirm their email address', 'vulocart' ),
+				__( 'Emails when someone is outbid, wins or has to pay', 'vulocart' ),
+				__( 'Offer the item to the next bidder when a winner does not pay', 'vulocart' ),
+			],
+		},
+		{
 			id: 'memberships',
 			settingsLink: '?page=customers&view=memberships',
 			icon: 'membership',
@@ -398,6 +418,9 @@ const MODULES_CATALOG: {
 			freeFeatures: [],
 			proFeatures: [
 				__( 'Fixed sets, and mix & match boxes with a set number of items', 'vulocart' ),
+				__( 'Your own price, or a percentage off what the products cost', 'vulocart' ),
+				__( 'Optional products customers can add', 'vulocart' ),
+				__( 'Bundles that repeat every month, and tax per product', 'vulocart' ),
 				__( 'Sold out as soon as a product inside runs out', 'vulocart' ),
 				__( 'Customers choose size or colour of the products inside', 'vulocart' ),
 				__( 'Downloads inside a bundle are delivered too', 'vulocart' ),
@@ -434,6 +457,8 @@ const MODULES_CATALOG: {
 				__( 'Your own questions, answered after checkout', 'vulocart' ),
 				__( 'A private page per order with messages, files and deliveries', 'vulocart' ),
 				__( 'Customers approve the work or ask for changes, up to the number you include', 'vulocart' ),
+				__( 'Take a part of the price at checkout and the rest when the work is ready', 'vulocart' ),
+				__( 'Send a price when somebody asks for one, or ask for more along the way', 'vulocart' ),
 				__( 'See what is due, overdue and waiting for the customer', 'vulocart' ),
 			],
 		},

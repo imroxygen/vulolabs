@@ -78,7 +78,7 @@ The simple stock list of the free plugin.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/inventory` | Admin | Lists every product of a stock-trackable type |
+| GET | `/inventory` | Admin | Lists the products of a stock-trackable type, at most 100 per page (`X-WP-Total`, `X-WP-TotalPages`) |
 | PUT / PATCH | `/inventory/{id}` | Admin | Quick-updates one product's stock fields |
 
 ## Product types
@@ -104,7 +104,7 @@ The sales report behind VuloCart → Reports (`RestAPI\Controllers\Reports`).
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `series`, `products` (top 50), `payment_methods` and `coupons` |
+| GET | `/reports/sales` | Admin | Sales for `from`–`to` (`Y-m-d`, site timezone, inclusive; default the last 30 days, at most 731 days) by `interval` (`day`, `week`, `month`; chosen from the length when left out). Returns `totals` (orders, items, gross, discounts, shipping, tax, total, refunds, net, average_order), the same for the `previous` period of equal length, `today`, `series` (each with `previous_net`, the same days in the period before), `products` (top 50, with `previous_quantity`, `previous_sales` and `stock`, null when stock is not counted), `slipping` (the 5 products that lost the most sales, same shape), `customers` (`buyers`, `returning`, `returning_share` as a percentage of product sales), `payment_methods`, `coupons` (with `sales`, the product sales of their orders) and `last_sale` (a date, only when these dates have no sales) |
 
 A sale is an order with `payment_status` paid or refunded that is not a draft or cancelled, counted on the day it was placed. Refunds count against their order.
 
@@ -114,11 +114,13 @@ Copying another store plugin's data into VuloCart (`Migration\Rest`, `classes/Mi
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/migration/sources` | Admin | The store plugins found active, each with `id`, `label`, `steps` (`[{id, label, total, migrated}]`, in the order they must run), `count` (records not migrated yet), `migrated`, `notices` (settings to change first, such as a different currency) and `plugin_file` (its basename while active) |
-| POST | `/migration/run` | Admin | Migrates one batch: `source` (e.g. `woocommerce`), `step` (e.g. `products`), `page` (from 1). Returns `{migrated, skipped, warnings, errors, done, next_page}`. Call it with `next_page` until `done`, step after step. A record migrated before is skipped, so any batch can be run again |
+| GET | `/migration/sources` | Admin | The store plugins found active, each with `id`, `label`, `steps` (`[{id, label, total, migrated}]`, in the order they must run), `count` (records not migrated yet), `migrated`, `notices` (settings to change first, such as a different currency), `keep` (why the old plugin should stay active, such as running subscriptions; empty when nothing needs it) and `plugin_file` (its basename while active) |
+| POST | `/migration/run` | Admin | Migrates one batch: `source` (`woocommerce`, `edd` or `surecart`), `step` (e.g. `products`), `page` (from 1). Returns `{migrated, skipped, warnings, errors, done, next_page}`. Call it with `next_page` until `done`, step after step. A record migrated before is skipped, so any batch can be run again. Answers 502 when the list could not be read (SureCart's servers did not answer): stop and try later |
 | POST | `/migration/deactivate-source` | Admin, `activate_plugins` | Deactivates the source plugin (`source`) |
 
-Order responses carry `migrated_from` (`{source, order_number}`) for an order copied from WooCommerce, else `null`.
+Order responses carry `migrated_from` (`{source, order_number}`) for an order copied from another plugin (`source` is `woocommerce`, `edd` or `surecart`), else `null`.
+
+`POST /products` refuses a type that needs VuloCart Pro while Pro is not active, except as a draft written by a migrator (`AbstractMigrator::is_writing()`), so a migrated bundle is there when Pro is.
 
 ## Settings
 
@@ -317,7 +319,7 @@ Customer records, address book and notes.
 | POST | `/customer/me/addresses` | Logged in | Adds a saved address for the logged-in requester |
 | PUT / PATCH | `/customer/me/addresses/{address_id}` | Logged in | Updates one of the logged-in requester's own saved addresses |
 | DELETE | `/customer/me/addresses/{address_id}` | Logged in | Deletes one of the logged-in requester's own saved addresses |
-| GET | `/customer/me/account` | Logged in | The account's tabs (filter `vulocart_account_tabs`) |
+| GET | `/customer/me/account` | Logged in | The customer's name and email, and the account's tabs with their icons (filter `vulocart_account_tabs`) |
 | GET | `/customer/me/account/{tab}` | Logged in | One module tab's content, as sections (filter `vulocart_account_tab_{tab}`) |
 | GET | `/customer/me/orders` | Logged in | The customer's orders, newest first, including guest orders with the account's email |
 | GET | `/customer/me/orders/{order_number}` | Logged in | One of those orders with its sections and, while it is unpaid, `payment` |
@@ -336,7 +338,7 @@ Customer records, address book and notes.
 | POST | `/customers/{id}/notes` | Admin | Adds an internal note about a customer - admin only |
 | DELETE | `/customers/{id}/notes/{note_id}` | Admin | Deletes a note - admin only |
 
-A saved address needs a name, address line, city, region, postcode and country: adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`. An address id that is not the requester's own returns 404.
+A saved address needs a name, address line, city and country, plus the region and postcode in the countries that use them (`AddressService::required_fields()`): adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`. An address id that is not the requester's own returns 404.
 
 ## Address module
 

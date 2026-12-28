@@ -4,6 +4,7 @@ import { client } from '../../shared/cart';
 import { registerCheckoutStep, getPaymentMethodRenderer, getCheckoutStepExtensions, isPaymentMethodReady } from '../registry';
 import { formatMoney } from '../../shared/money';
 import type { CheckoutStepContext } from '../registry';
+import { StepActions } from './StepActions';
 
 interface PaymentMethod {
 	id: string;
@@ -24,7 +25,7 @@ type Props = CheckoutStepContext;
  * Payment step: lists the enabled payment methods and, for online gateways, renders the gateway's own payment widget.
  */
 function PaymentStepView( props: Props ) {
-	const { data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder, isPlacingOrder } = props;
+	const { cartToken, data, update, mode, goNext, goBack, isFirstStep, isLastStep, summary, onPlaceOrder, isPlacingOrder } = props;
 	const [ methods, setMethods ] = useState< PaymentMethod[] >( [] );
 	const [ isLoading, setIsLoading ] = useState( true );
 
@@ -32,7 +33,7 @@ function PaymentStepView( props: Props ) {
 
 	useEffect( () => {
 		client
-			.get< PaymentMethod[] >( '/payment/methods' )
+			.get< PaymentMethod[] >( '/payment/methods', { headers: { 'X-Cart-Token': cartToken } } )
 			.then( ( response ) => {
 				setMethods( response.data );
 
@@ -97,12 +98,7 @@ function PaymentStepView( props: Props ) {
 			) }
 
 			{ ( 'multi_step' === mode || isLastStep ) && (
-				<div className="vulocart-checkout-step-actions">
-					{ 'multi_step' === mode && ! isFirstStep && (
-						<button type="button" className="is-secondary" onClick={ goBack }>
-							{ __( 'Back', 'vulocart' ) }
-						</button>
-					) }
+				<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>
 					{ ( ! selectedRenderer || ready ) && (
 						<button
 							type="button"
@@ -117,7 +113,7 @@ function PaymentStepView( props: Props ) {
 								: __( 'Continue', 'vulocart' ) }
 						</button>
 					) }
-				</div>
+				</StepActions>
 			) }
 		</div>
 	);

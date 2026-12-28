@@ -1,6 +1,6 @@
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { TextAreaInput, TextInput } from '@zyra/inputs';
+import { ButtonInput, TextAreaInput, TextInput } from '@zyra/inputs';
 import type { ReactNode } from 'react';
 
 export interface SpecRow {
@@ -30,10 +30,7 @@ export function ContentBlock( { title, hint, action, onAdd, addLabel, children }
 				</div>
 				<div className="vulocart-content-block-actions">
 					{ onAdd && (
-						<button type="button" className="vulocart-add-link" onClick={ onAdd }>
-							<i className="adminfont-plus" aria-hidden="true" />
-							{ addLabel || __( 'Add', 'vulocart' ) }
-						</button>
+						<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: addLabel || __( 'Add', 'vulocart' ), color: 'text-purple', onClick: onAdd } } />
 					) }
 					{ action }
 				</div>

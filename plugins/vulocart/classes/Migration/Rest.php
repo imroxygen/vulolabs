@@ -7,6 +7,7 @@
 
 namespace VuloCart\Migration;
 
+use VuloCart\RestAPI\Routes;
 use VuloLabs\PluginLifecycle\Deactivation;
 
 defined( 'ABSPATH' ) || exit;
@@ -25,6 +26,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+	use Routes;
 
 	/**
 	 * REST base.
@@ -53,13 +56,9 @@ class Rest extends \WP_REST_Controller {
 	 * @return void
 	 */
 	public function register_routes() {
-		register_rest_route(
-			VuloCart()->rest_namespace,
-			'/' . $this->rest_base . '/sources',
+		$this->add_routes(
 			array(
-				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_sources' ),
-				'permission_callback' => array( $this, 'permissions_check' ),
+				array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/sources', 'get_sources', 'permissions_check' ),
 			)
 		);
 
@@ -142,7 +141,12 @@ class Rest extends \WP_REST_Controller {
 			return new \WP_Error( 'vulocart_unknown_migration_step', esc_html__( 'Unknown migration step.', 'vulocart' ), array( 'status' => 400 ) );
 		}
 
-		return rest_ensure_response( $migrator->migrate_batch( $step, max( 1, (int) $request->get_param( 'page' ) ) ) );
+		try {
+			return rest_ensure_response( $migrator->migrate_batch( $step, max( 1, (int) $request->get_param( 'page' ) ) ) );
+		} catch ( \RuntimeException $e ) {
+			// The list itself could not be read: stop here, so the next steps do not miss what this one should have brought.
+			return new \WP_Error( 'vulocart_migration_source_unreachable', $e->getMessage(), array( 'status' => 502 ) );
+		}
 	}
 
 	/**

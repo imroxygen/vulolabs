@@ -30,7 +30,7 @@ In the checkout's order summary there is a **Have a coupon code?** link. The sho
 
 - The order screen shows the codes next to the discount ("Discount · SUMMER10, VIP5").
 - **Used** on the coupon list counts each order placed with the code.
-- **VuloCart → Reports** lists every code used in the dates you pick, with its orders and the discount given.
+- **VuloCart → Reports** lists every code used in the dates you pick, with its orders, what sold with it and the discount given.
 
 ## Settings explained
 

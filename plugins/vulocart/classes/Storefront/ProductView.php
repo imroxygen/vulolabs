@@ -181,6 +181,8 @@ class ProductView {
 			'price_id'  => $default && isset( $default['id'] ) ? (string) $default['id'] : '',
 			'quick_add' => ! $unavailable && 1 === count( $buyable ) && in_array( $product->type, self::QUICK_ADD_TYPES, true ),
 			'cta'       => self::cta_label( (string) $product->type ),
+			// Text of a card's link to the product when it cannot be added from there; '' for the usual one.
+			'link_label' => '',
 			// Shown but not sellable: its subtype needs a module that is off (ProductTypes::purchase_block_reason()).
 			'unavailable' => $unavailable,
 			// Said instead of "In stock" when a module has something better to say ("Pre-order").
@@ -306,13 +308,15 @@ class ProductView {
 				'regular' => $current < $regular ? self::money( $regular, $currency ) : '',
 				'billing' => self::billing_text( $price ),
 				'default' => ! empty( $price['is_default'] ),
+				// `amount` as a number, for a module that takes something off it.
+				'value'   => $current,
 			);
 
 			/**
 			 * `vulocart_product_price_row` - one of the prices a shopper chooses from on the product page, e.g. to
 			 * show what a member pays.
 			 *
-			 * @param array<string, mixed> $row     `id`, `label`, `amount`, `regular` (crossed out, or ''), `billing`, `default`.
+			 * @param array<string, mixed> $row     `id`, `label`, `amount`, `regular` (crossed out, or ''), `billing`, `default`, `value` (`amount` as a number).
 			 * @param array<string, mixed> $price   The stored price.
 			 * @param Product              $product The product.
 			 */

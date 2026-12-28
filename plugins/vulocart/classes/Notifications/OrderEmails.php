@@ -38,18 +38,6 @@ class OrderEmails {
     }
 
     /**
-     * Reads the stored settings option, defaults filled in - a small,
-     * local copy of RestAPI\Controllers\Settings::get_stored_settings()
-     * rather than a shared helper, since that method is `private` on a
-     * REST controller with a different lifecycle/responsibility.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_settings(): array {
-        return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
      * Renders a line-item list as plain text for the email body, each line followed by what modules print under it
      * (`vulocart_order_email_item_lines`, OrderSections::item_lines()).
      *
@@ -142,7 +130,7 @@ class OrderEmails {
             return;
         }
 
-        $settings = $this->get_settings();
+        $settings = Utill::settings();
 
         if ( empty( $settings['send_order_confirmation_email'] ) ) {
             return;
@@ -228,7 +216,7 @@ class OrderEmails {
             return;
         }
 
-        $settings = $this->get_settings();
+        $settings = Utill::settings();
 
         if ( empty( $settings['send_status_update_email'] ) ) {
             return;
@@ -263,7 +251,7 @@ class OrderEmails {
             return false;
         }
 
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         $lines = array();
 

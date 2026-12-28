@@ -7,6 +7,8 @@
 
 namespace VuloCart\Order;
 
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -73,7 +75,7 @@ class Install {
         //
         // `status` is kept next to `payment_status` and `fulfillment_status` (see Order.php) for older code that
         // reads it, but nothing in this plugin reads it.
-        $sql_orders = "CREATE TABLE `{$wpdb->prefix}vulocart_orders` (
+        $sql_orders = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['orders'] . "` (
             `id`                 bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `order_number`       varchar(32) NOT NULL,
             `access_token`       varchar(64) NOT NULL,
@@ -117,10 +119,10 @@ class Install {
 
         // 1.1.0 added `stock_taken`. Orders paid before it are settled: a later payment event must not take their units.
         if ( '' !== $installed && version_compare( $installed, '1.1.0', '<' ) ) {
-            $wpdb->query( "UPDATE {$wpdb->prefix}vulocart_orders SET stock_taken = 1 WHERE payment_status IN ( 'paid', 'refunded' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->query( $wpdb->prepare( "UPDATE %i SET stock_taken = 1 WHERE payment_status IN ( 'paid', 'refunded' )", $wpdb->prefix . Utill::TABLES['orders'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
         }
 
-        $sql_order_items = "CREATE TABLE `{$wpdb->prefix}vulocart_order_items` (
+        $sql_order_items = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['order_items'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `order_id`   bigint(20) unsigned NOT NULL,
             `product_id`   bigint(20) unsigned NOT NULL,

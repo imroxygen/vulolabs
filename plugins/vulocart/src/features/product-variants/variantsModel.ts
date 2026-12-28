@@ -146,8 +146,6 @@ export function syncVariants( options: Option[], variants: Record< string, Varia
 	return next;
 }
 
-export const hasPrice = ( variant: Variant ) => '' !== variant.price;
-
 /** What the shopper pays: the sale price when set and lower, otherwise the price. */
 export function effectivePrice( variant: Variant ): number {
 	return '' !== variant.salePrice && Number( variant.salePrice ) < Number( variant.price ) ? Number( variant.salePrice ) : Number( variant.price );

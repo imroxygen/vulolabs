@@ -78,10 +78,6 @@ $ai-muted: #6b7280;
 		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 	}
 
-	.vulocart-ai-card--locked {
-		padding: 0.25rem 1rem 1rem;
-	}
-
 	.vulocart-ai-card-head {
 		display: flex;
 		align-items: flex-start;
@@ -138,65 +134,6 @@ $ai-muted: #6b7280;
 		}
 	}
 
-	// Quiet text buttons in a card header or body ("New chat", "View all", ...).
-	.vulocart-ai-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		min-height: 0;
-		padding: 0.25rem 0.5rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: transparent;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: $ai-primary;
-		cursor: pointer;
-
-		&:hover:not(:disabled) {
-			background: #f4eefb;
-			color: $ai-primary;
-		}
-	}
-
-	.vulocart-ai-button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.375rem;
-		min-height: 2.375rem;
-		padding: 0 1rem;
-		border: 0;
-		border-radius: 0.5rem;
-		background: $ai-primary;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: #fff;
-		cursor: pointer;
-
-		&:hover:not(:disabled) {
-			background: #3f0687;
-			color: #fff;
-		}
-
-		&:disabled {
-			opacity: 0.55;
-			cursor: not-allowed;
-		}
-
-		&.is-secondary {
-			border: 1px solid #dcdfea;
-			background: #fff;
-			color: #374151;
-
-			&:hover:not(:disabled) {
-				border-color: $ai-primary;
-				background: #fff;
-				color: $ai-primary;
-			}
-		}
-	}
-
 	// `.vulocart-ai-card` in front: outranks the frame's generic field rule (its margin and min-height).
 	.vulocart-ai-card .vulocart-ai-textarea,
 	.vulocart-ai-card .vulocart-ai-input {
@@ -227,12 +164,6 @@ $ai-muted: #6b7280;
 		gap: 0.5rem;
 
 		.vulocart-ai-input,
-		.vulocart-ai-button {
-			box-sizing: border-box;
-			height: 2.375rem;
-			min-height: 0;
-		}
-
 		.vulocart-ai-input {
 			flex: 1;
 			min-width: 0;
@@ -568,10 +499,6 @@ $ai-muted: #6b7280;
 		border-radius: 0.75rem;
 		background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.85) 60%);
 		text-align: center;
-
-		.vulocart-ai-button {
-			box-shadow: 0 6px 18px rgba(80, 40, 160, 0.22);
-		}
 	}
 
 	.vulocart-ai-sample-tag {

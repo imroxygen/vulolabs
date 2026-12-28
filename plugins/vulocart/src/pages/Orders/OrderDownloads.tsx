@@ -4,6 +4,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { CardComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 import { errorMessageOf, showErrorToast, showToast } from '../../lib/rest-errors';
 
 /** One buyer's link to a digital product of this order (modules/Downloads, `GET /orders/{id}/downloads`). */
@@ -79,15 +80,11 @@ export function OrderDownloads( { orderId }: { orderId: number } ) {
 									.join( ' · ' ) }
 							</small>
 						</div>
-						<button type="button" className="vc-order-btn" disabled={ null !== busy } onClick={ () => reset( grant ) }>
-							{ busy === `reset-${ grant.id }` ? __( 'Resetting…', 'vulocart' ) : __( 'Reset', 'vulocart' ) }
-						</button>
+						<ButtonInput wrapperClass="is-inline" buttons={ { text: busy === `reset-${ grant.id }` ? __( 'Resetting…', 'vulocart' ) : __( 'Reset', 'vulocart' ), color: 'purple', onClick: () => reset( grant ), disabled: null !== busy } } />
 					</li>
 				) ) }
 			</ul>
-			<button type="button" className="vc-order-btn" disabled={ null !== busy } onClick={ resend }>
-				{ 'resend' === busy ? __( 'Sending…', 'vulocart' ) : __( 'Email links to customer', 'vulocart' ) }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: 'resend' === busy ? __( 'Sending…', 'vulocart' ) : __( 'Email links to customer', 'vulocart' ), color: 'purple', onClick: resend, disabled: null !== busy } } />
 		</CardComponent>
 	);
 }

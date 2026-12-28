@@ -6,7 +6,7 @@ import { InventoryPage } from '../Inventory/InventoryPage';
 import { inventoryExtraViews } from '../Products/extraViews';
 
 interface InventoryEngineProps {
-	/** `overview`|`stock`|`warehouses`|`purchase-orders`|`transfers`|`reservations`|`suppliers`|`history` (vulocart-pro's own Inventory module) - anything else shows the first one. */
+	/** `overview`|`stock`|`warehouses`|`restock`|`purchase-orders`|`transfers`|`reservations`|`suppliers`|`waitlists`|`history` (vulocart-pro's own Inventory module) - anything else shows the first one. */
 	view: string | null;
 }
 
@@ -20,7 +20,7 @@ const views: Record< string, EngineView > = {
 		module: moduleId,
 	},
 	stock: {
-		title: __( 'Stock Levels', 'vulocart' ),
+		title: __( 'Stock levels', 'vulocart' ),
 		description: __( 'Stock for every physical, rental, bundle and gift card product.', 'vulocart' ),
 		icon: 'store-inventory',
 		module: moduleId,
@@ -32,9 +32,16 @@ const views: Record< string, EngineView > = {
 		module: moduleId,
 		pro: true,
 	},
+	restock: {
+		title: __( 'Restock', 'vulocart' ),
+		description: __( 'What to order again, how much and by when, from recent sales and delivery times.', 'vulocart' ),
+		icon: 'store-inventory',
+		module: moduleId,
+		pro: true,
+	},
 	...inventoryExtraViews,
 	'purchase-orders': {
-		title: __( 'Purchase Orders', 'vulocart' ),
+		title: __( 'Purchase orders', 'vulocart' ),
 		description: __( 'Order stock from suppliers and receive it into a warehouse.', 'vulocart' ),
 		icon: 'cart',
 		module: moduleId,
@@ -55,7 +62,7 @@ const views: Record< string, EngineView > = {
 		pro: true,
 	},
 	history: {
-		title: __( 'Inventory History', 'vulocart' ),
+		title: __( 'Inventory history', 'vulocart' ),
 		description: __( 'Every stock-affecting event across every product and warehouse, most recent first.', 'vulocart' ),
 		icon: 'store-inventory',
 		module: moduleId,

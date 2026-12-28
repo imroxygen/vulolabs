@@ -9,6 +9,7 @@ namespace VuloCart\Payment;
 
 use VuloCart\Payment\Gateways\PaypalGateway;
 use VuloCart\Payment\Gateways\StripeGateway;
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class GatewayConfigRest extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
      * GatewayConfigRest constructor.
      */
@@ -37,23 +40,10 @@ class GatewayConfigRest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/payments/stripe/config',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'stripe_config' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/payments/paypal/config',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'paypal_config' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/payments/stripe/config', 'stripe_config', '__return_true' ),
+                array( \WP_REST_Server::READABLE, '/payments/paypal/config', 'paypal_config', '__return_true' ),
             )
         );
     }
@@ -80,14 +70,20 @@ class GatewayConfigRest extends \WP_REST_Controller {
      */
     public function paypal_config() {
         $gateway  = new PaypalGateway();
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
-        return rest_ensure_response(
-            array(
-                'client_id' => $gateway->is_configured() ? PaypalGateway::settings()['client_id'] : '',
-                'currency'  => strtoupper( (string) $settings['default_currency'] ),
-                'intent'    => 'manual' === $settings['payment_capture_mode'] ? 'authorize' : 'capture',
-            )
+        $config = array(
+            'client_id' => $gateway->is_configured() ? PaypalGateway::settings()['client_id'] : '',
+            'currency'  => strtoupper( (string) $settings['default_currency'] ),
+            'intent'    => 'manual' === $settings['payment_capture_mode'] ? 'authorize' : 'capture',
         );
+
+        /**
+         * `vulocart_paypal_config` - what the checkout's PayPal button is loaded with. `user_id_token` lets PayPal keep
+         * the buyer's account for later payments.
+         *
+         * @param array<string, string> $config `client_id`, `currency` (the store's), `intent`.
+         */
+        return rest_ensure_response( apply_filters( 'vulocart_paypal_config', $config ) );
     }
 }

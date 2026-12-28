@@ -52,7 +52,7 @@ class DownloadService {
     private function table(): string {
         global $wpdb;
 
-        return $wpdb->prefix . 'vulocart_download_grants';
+        return $wpdb->prefix . Utill::TABLES['download_grants'];
     }
 
     /**
@@ -74,7 +74,7 @@ class DownloadService {
 
             // A buyer who paid later (bank transfer marked paid) gets their links by email even when status update
             // emails are off; when they are on, that email already lists the downloads.
-            if ( $created && 'vulocart_order_payment_status_changed' === current_action() && ! $this->status_emails_on() ) {
+            if ( $created && 'vulocart_order_payment_status_changed' === current_action() && ! Utill::status_emails_on() ) {
                 $this->email_links( $order );
             }
 
@@ -100,17 +100,6 @@ class DownloadService {
         if ( $order && ! empty( $order->id ) ) {
             $wpdb->delete( $this->table(), array( 'order_id' => (int) $order->id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         }
-    }
-
-    /**
-     * Whether the store sends status update emails.
-     *
-     * @return bool
-     */
-    private function status_emails_on(): bool {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-
-        return ! empty( $settings['send_status_update_email'] );
     }
 
     /**
@@ -166,7 +155,7 @@ class DownloadService {
         }
 
         $limit = 'access' !== $kind ? absint( $details['download_limit'] ?? 0 ) : 0;
-        $days  = 'access' !== $kind ? absint( $details['download_expiry_days'] ?? 0 ) : 0;
+        $days  = absint( $details[ 'access' === $kind ? 'validity_days' : 'download_expiry_days' ] ?? 0 );
 
         return array(
             'kind'  => $kind,
@@ -179,6 +168,7 @@ class DownloadService {
 
     /**
      * Every file in an order: those of the lines that are downloads, and of the downloads inside a line (a bundle's).
+     * A line's `meta.delivers` names products whose files go with it: a migrated order keeps what its buyer got there.
      *
      * @param object $order Order\Domain\Order.
      * @return array<int, array{item: object, product_id: int, title: string, file: array{key: string, name: string, ref: string}, delivery: array<string, mixed>}>
@@ -187,7 +177,10 @@ class DownloadService {
         $found = array();
 
         foreach ( (array) $order->items as $item ) {
-            foreach ( array_unique( array_column( VuloCart()->order_service->stock_lines( $item, $order ), 'product_id' ) ) as $product_id ) {
+            $inside      = is_array( $item->meta ) ? array_map( 'absint', (array) ( $item->meta['delivers'] ?? array() ) ) : array();
+            $product_ids = array_merge( array_column( VuloCart()->order_service->stock_lines( $item, $order ), 'product_id' ), $inside );
+
+            foreach ( array_unique( $product_ids ) as $product_id ) {
                 $product  = VuloCart()->product_service->get_product( $product_id );
                 $delivery = $this->delivery_for( $product, $item );
 
@@ -299,6 +292,20 @@ class DownloadService {
     }
 
     /**
+     * Stops the links of single order lines, for one that was refunded while the rest of the order was not.
+     *
+     * @param int[] $order_item_ids Order line ids.
+     * @return void
+     */
+    public function revoke_lines( array $order_item_ids ): void {
+        global $wpdb;
+
+        foreach ( $order_item_ids as $id ) {
+            $wpdb->update( $this->table(), array( 'revoked' => 1 ), array( 'order_item_id' => (int) $id ), array( '%d' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        }
+    }
+
+    /**
      * One grant by id.
      *
      * @param int $id Grant id.
@@ -374,7 +381,7 @@ class DownloadService {
      * @param array<string, mixed> $grant Grant row.
      * @return string
      */
-    private function file_ref( array $grant ): string {
+    public static function file_ref( array $grant ): string {
         /**
          * `vulocart_download_file_ref` - the file, or URL, a buyer's download link delivers. Software Licensing answers
          * with the product's current file while the buyer's license is valid.
@@ -397,7 +404,7 @@ class DownloadService {
         }
 
         if ( ! empty( $grant['expires_at'] ) && strtotime( $grant['expires_at'] . ' UTC' ) < time() ) {
-            return __( 'This download link has expired.', 'vulocart' );
+            return 'access' === $grant['kind'] ? __( 'Your access has ended.', 'vulocart' ) : __( 'This download link has expired.', 'vulocart' );
         }
 
         if ( null !== $grant['download_limit'] && (int) $grant['download_count'] >= (int) $grant['download_limit'] ) {
@@ -423,7 +430,7 @@ class DownloadService {
             'product_id'     => (int) $grant['product_id'],
             'kind'           => (string) $grant['kind'],
             'title'          => (string) $grant['title'],
-            'file_name'      => 'access' !== $grant['kind'] ? PrivateFiles::display_name( $this->file_ref( $grant ) ) : '',
+            'file_name'      => 'access' !== $grant['kind'] ? PrivateFiles::display_name( self::file_ref( $grant ) ) : '',
             'download_count' => (int) $grant['download_count'],
             'download_limit' => $limit,
             'remaining'      => null === $limit ? null : max( 0, $limit - (int) $grant['download_count'] ),
@@ -462,8 +469,12 @@ class DownloadService {
         }
 
         if ( ! empty( $grant['expires_at'] ) ) {
-            /* translators: %s: date the link expires. */
-            $parts[] = sprintf( __( 'expires %s', 'vulocart' ), wp_date( get_option( 'date_format' ), strtotime( $grant['expires_at'] . ' UTC' ) ) );
+            $date    = wp_date( get_option( 'date_format' ), strtotime( $grant['expires_at'] . ' UTC' ) );
+            $parts[] = 'access' === $grant['kind']
+                /* translators: %s: date the access ends. */
+                ? sprintf( __( 'until %s', 'vulocart' ), $date )
+                /* translators: %s: date the link expires. */
+                : sprintf( __( 'expires %s', 'vulocart' ), $date );
         }
 
         return implode( ' · ', $parts );
@@ -621,7 +632,7 @@ class DownloadService {
             $this->refuse( $reason, 403 );
         }
 
-        $target = PrivateFiles::resolve( $this->file_ref( $grant ) );
+        $target = PrivateFiles::resolve( self::file_ref( $grant ) );
 
         if ( ! $target ) {
             $this->refuse( __( 'This file is not available right now. Please contact the store.', 'vulocart' ), 404 );

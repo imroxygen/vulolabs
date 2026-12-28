@@ -7,6 +7,8 @@
 
 namespace VuloCart\ProductVariants;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -23,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * Route base.
@@ -55,50 +59,13 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        $ns    = VuloCart()->rest_namespace;
-        $admin = array( $this, 'permissions_check' );
-
-        register_rest_route(
-            $ns,
-            '/products/(?P<id>\d+)/variant-setup',
+        $this->add_routes(
             array(
-                array(
-					'methods'             => \WP_REST_Server::READABLE,
-					'callback'            => array( $this, 'get_setup' ),
-					'permission_callback' => $admin,
-				),
-                array(
-					'methods'             => \WP_REST_Server::EDITABLE,
-					'callback'            => array( $this, 'save_setup' ),
-					'permission_callback' => $admin,
-				),
-            )
-        );
-
-        register_rest_route(
-            $ns,
-            '/products/(?P<id>\d+)/product-variants',
-            array(
-				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_items' ),
-				'permission_callback' => $admin,
-            )
-        );
-
-        register_rest_route(
-            $ns,
-            '/product-variants/(?P<id>\d+)',
-            array(
-                array(
-					'methods'             => \WP_REST_Server::EDITABLE,
-					'callback'            => array( $this, 'update_item' ),
-					'permission_callback' => $admin,
-				),
-                array(
-					'methods'             => \WP_REST_Server::DELETABLE,
-					'callback'            => array( $this, 'delete_item' ),
-					'permission_callback' => $admin,
-				),
+                array( \WP_REST_Server::READABLE, '/products/(?P<id>\d+)/variant-setup', 'get_setup', 'permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/products/(?P<id>\d+)/variant-setup', 'save_setup', 'permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/products/(?P<id>\d+)/product-variants', 'get_items', 'permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/product-variants/(?P<id>\d+)', 'update_item', 'permissions_check' ),
+                array( \WP_REST_Server::DELETABLE, '/product-variants/(?P<id>\d+)', 'delete_item', 'permissions_check' ),
             )
         );
     }
@@ -451,7 +418,7 @@ class Rest extends \WP_REST_Controller {
     private function sku_taken( string $sku, int $product_id ): bool {
         global $wpdb;
 
-        $products = $wpdb->prefix . \VuloCart\Utill::TABLES['product'];
+        $products = $wpdb->prefix . \VuloCart\Utill::TABLES['products'];
 
         return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$products} WHERE sku = %s AND id <> %d", $sku, $product_id ) ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
             || (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->util->get_table()} WHERE sku = %s AND product_id <> %d", $sku, $product_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery

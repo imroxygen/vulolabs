@@ -7,6 +7,9 @@
 
 namespace VuloCart\Cart;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -56,15 +59,11 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $collate = $wpdb->get_charset_collate();
 
@@ -74,7 +73,7 @@ class Install {
         // table rather than a JSON column on the cart row so quantity
         // updates/deletes on one line item don't require rewriting the
         // whole cart.
-        $sql_carts = "CREATE TABLE `{$wpdb->prefix}vulocart_carts` (
+        $sql_carts = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['carts'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `token`      varchar(64) NOT NULL,
             `currency`   varchar(10) DEFAULT NULL,
@@ -87,7 +86,7 @@ class Install {
 
         dbDelta( $sql_carts );
 
-        $sql_cart_items = "CREATE TABLE `{$wpdb->prefix}vulocart_cart_items` (
+        $sql_cart_items = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['cart_items'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `cart_id`    bigint(20) unsigned NOT NULL,
             `product_id`   bigint(20) unsigned NOT NULL,

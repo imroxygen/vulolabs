@@ -4,7 +4,7 @@ The tables the free plugin creates. Core tables are created by `classes/Install.
 
 Data that is not in a table: settings (`vulocart_settings`), the list of active modules, product permalink structure, switched-off product types and **tax classes** (a small option, see `Taxes\Application\RateRepository`). See [SETTINGS-SYSTEM](SETTINGS-SYSTEM.md#storage).
 
-All table names below are shown without the WordPress table prefix (`$wpdb->prefix`, usually `wp_`).
+The names are kept in one list, `Utill::TABLES`; code never writes a table name itself. All table names below are shown without the WordPress table prefix (`$wpdb->prefix`, usually `wp_`).
 
 | Table | Area | Created by | Purpose |
 |---|---|---|---|

@@ -9,6 +9,7 @@ namespace VuloCart\Infrastructure\Database;
 
 use VuloCart\Domain\Review\Review;
 use VuloCart\Domain\Review\ReviewRepositoryInterface;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +33,7 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
      */
     private function get_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_reviews';
+        return $wpdb->prefix . Utill::TABLES['reviews'];
     }
 
     /**
@@ -80,13 +81,6 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
      * @return array{data: Review[], total: int}
      */
     public function paginate( array $args = array() ): array {
-        global $wpdb;
-
-        $table    = $this->get_table();
-        $page     = max( 1, (int) ( isset( $args['page'] ) ? $args['page'] : 1 ) );
-        $per_page = max( 1, min( 100, (int) ( isset( $args['per_page'] ) ? $args['per_page'] : 20 ) ) );
-        $offset   = ( $page - 1 ) * $per_page;
-
         $where_clauses = array();
         $where_values  = array();
 
@@ -100,29 +94,10 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
             $where_values[]  = (string) $args['status'];
         }
 
-        $where_sql = $where_clauses ? 'WHERE ' . implode( ' AND ', $where_clauses ) : '';
-
-        if ( $where_values ) {
-            $count_sql = $wpdb->prepare( "SELECT COUNT(*) FROM {$table} {$where_sql}", ...$where_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where_sql's %d/%s count matches $where_values' size at runtime; the sniff can't see that statically.
-            // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where_sql's own placeholder count varies (0, 1, or 2) and is included in $where_values' size at runtime; the sniff only sees the literal string's 2 placeholders statically.
-            $rows_sql = $wpdb->prepare(
-                "SELECT * FROM {$table} {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                ...array_merge( $where_values, array( $per_page, $offset ) )
-            );
-        } else {
-            $count_sql = "SELECT COUNT(*) FROM {$table}"; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-            $rows_sql  = $wpdb->prepare(
-                "SELECT * FROM {$table} ORDER BY id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $per_page,
-                $offset
-            );
-        }
-
-        $total = (int) $wpdb->get_var( $count_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $rows  = $wpdb->get_results( $rows_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        list( $rows, $total ) = Rows::page( $this->get_table(), $args, $where_clauses, $where_values );
 
         return array(
-            'data'  => array_map( array( $this, 'hydrate' ), $rows ? $rows : array() ),
+            'data'  => array_map( array( $this, 'hydrate' ), $rows ),
             'total' => $total,
         );
     }
@@ -190,17 +165,7 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
      * @return array<string, int> Status value => count.
      */
     public function count_by_status(): array {
-        global $wpdb;
-
-        $rows = $wpdb->get_results( "SELECT status, COUNT(*) as total FROM {$this->get_table()} GROUP BY status", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- static SQL, no user input.
-
-        $counts = array();
-
-        foreach ( $rows ? $rows : array() as $row ) {
-            $counts[ $row['status'] ] = (int) $row['total'];
-        }
-
-        return $counts;
+        return Rows::count_by( $this->get_table(), 'status' );
     }
 
     /**

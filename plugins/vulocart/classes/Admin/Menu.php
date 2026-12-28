@@ -174,8 +174,8 @@ class Menu {
 
         add_submenu_page(
             'orders',
-            __( 'All Orders', 'vulocart' ),
-            __( 'All Orders', 'vulocart' ),
+            __( 'All orders', 'vulocart' ),
+            __( 'All orders', 'vulocart' ),
             'manage_options',
             'orders',
             array( $this, 'render_orders_admin_page' )
@@ -183,8 +183,8 @@ class Menu {
 
         add_submenu_page(
             'orders',
-            __( 'Add New', 'vulocart' ),
-            __( 'Add New', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
             'manage_options',
             'orders&action=add',
             array( $this, 'render_orders_admin_page' )
@@ -214,8 +214,8 @@ class Menu {
 
         add_submenu_page(
             'products',
-            __( 'All Products', 'vulocart' ),
-            __( 'All Products', 'vulocart' ),
+            __( 'All products', 'vulocart' ),
+            __( 'All products', 'vulocart' ),
             'manage_options',
             'products',
             array( $this, 'render_products_admin_page' )
@@ -223,8 +223,8 @@ class Menu {
 
         add_submenu_page(
             'products',
-            __( 'Add New', 'vulocart' ),
-            __( 'Add New', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
             'manage_options',
             'products&action=add',
             array( $this, 'render_products_admin_page' )
@@ -236,7 +236,7 @@ class Menu {
             'brands'         => __( 'Brands', 'vulocart' ),
             'tags'           => __( 'Tags', 'vulocart' ),
             'attributes'     => __( 'Attributes', 'vulocart' ),
-            'product-types' => __( 'Product Types', 'vulocart' ),
+            'product-types' => __( 'Product types', 'vulocart' ),
         );
 
         foreach ( $sub_views as $slug => $label ) {
@@ -274,8 +274,8 @@ class Menu {
 
         add_submenu_page(
             'customers',
-            __( 'All Customers', 'vulocart' ),
-            __( 'All Customers', 'vulocart' ),
+            __( 'All customers', 'vulocart' ),
+            __( 'All customers', 'vulocart' ),
             'manage_options',
             'customers',
             array( $this, 'render_customers_admin_page' )
@@ -283,8 +283,8 @@ class Menu {
 
         add_submenu_page(
             'customers',
-            __( 'Add New Customer', 'vulocart' ),
-            __( 'Add New', 'vulocart' ),
+            __( 'Add new customer', 'vulocart' ),
+            __( 'Add new', 'vulocart' ),
             'manage_options',
             'customers&action=add',
             array( $this, 'render_customers_admin_page' )
@@ -431,11 +431,11 @@ class Menu {
 
         $items = array(
             'marketing'                          => __( 'Coupons', 'vulocart' ),
-            'marketing&view=pricing-rules'       => __( 'Pricing Rules', 'vulocart' ),
-            'marketing&view=order-bumps'         => __( 'Order Bumps', 'vulocart' ),
-            'marketing&view=gift-cards'          => __( 'Gift Cards', 'vulocart' ),
-            'marketing&view=abandoned-checkouts' => __( 'Cart Abandoned', 'vulocart' ),
-            'marketing&view=checkout-links'      => __( 'Payment Links', 'vulocart' ),
+            'marketing&view=pricing-rules'       => __( 'Pricing rules', 'vulocart' ),
+            'marketing&view=order-bumps'         => __( 'Order bumps', 'vulocart' ),
+            'marketing&view=gift-cards'          => __( 'Gift cards', 'vulocart' ),
+            'marketing&view=abandoned-checkouts' => __( 'Cart abandoned', 'vulocart' ),
+            'marketing&view=checkout-links'      => __( 'Payment links', 'vulocart' ),
             'marketing&view=affiliates'          => __( 'Affiliates', 'vulocart' ),
         );
 
@@ -637,7 +637,7 @@ class Menu {
         $asset = require $asset_file;
 
         // webpack's splitChunks puts every node_modules dependency the entry uses (react-router-dom, zyra,
-        // @tanstack/react-query, axios, clsx) into a separate vendors.js. index.js expects that chunk to be
+        // @tanstack/react-query, axios) into a separate vendors.js. index.js expects that chunk to be
         // registered first; without it, index.js runs without an error but renders nothing.
         $vendors_asset_file = VuloCart()->plugin_path . 'assets/js/vendors.asset.php';
         $vendors_asset      = file_exists( $vendors_asset_file ) ? require $vendors_asset_file : array(
@@ -680,18 +680,20 @@ class Menu {
                 'is_data_populated' => VuloCart()->util->vulocart_is_data_populated(),
                 'tab_name'       => 'VuloCart',
                 'disabled_product_types' => array_values( array_unique( array_merge( \VuloCart\RestAPI\Controllers\ProductTypes::disabled_types(), \VuloCart\RestAPI\Controllers\ProductTypes::locked_types() ) ) ),
-                'ask_product_type' => ! empty( wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['ask_product_type'] ),
+                'ask_product_type' => ! empty( \VuloCart\Utill::settings()['ask_product_type'] ),
                 'version'        => VuloCart()->version,
                 'pro_version'    => defined( 'VULOCART_PRO_PLUGIN_VERSION' ) ? VULOCART_PRO_PLUGIN_VERSION : null,
                 // The store's own country: address forms in the admin start from it.
-                'store_country'  => (string) wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['store_country'],
+                'store_country'  => (string) \VuloCart\Utill::settings()['store_country'],
+                // For totals that carry no currency of their own, such as what a customer spent.
+                'store_currency' => (string) \VuloCart\Utill::settings()['default_currency'],
                 'active_plugins' => get_option( 'active_plugins', array() ),
                 'vulomail'       => \VuloCart\Integrations\VuloMail\Integration::get_admin_localize_data(),
                 'shop_url'       => defined( 'VULOCART_PRO_SHOP_URL' ) ? VULOCART_PRO_SHOP_URL : '',
                 'site_url'       => esc_url_raw( site_url() ),
                 'user_display_name' => wp_get_current_user()->display_name,
                 // Settings → Inventory: at or under this many units a tracked product reads "Low" in the lists.
-                'low_stock_threshold' => (int) ( wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['low_stock_threshold'] ?? 5 ),
+                'low_stock_threshold' => (int) ( \VuloCart\Utill::settings()['low_stock_threshold'] ?? 5 ),
                 // Settings → General date/time format (PHP `date()` syntax) and timezone as a minute offset from UTC;
                 // services/formatWpDate.ts formats every date the admin shows with them.
                 'date_format'        => get_option( 'date_format' ),

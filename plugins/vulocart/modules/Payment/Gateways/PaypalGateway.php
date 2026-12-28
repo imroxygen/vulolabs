@@ -48,7 +48,7 @@ class PaypalGateway implements PaymentGatewayInterface {
      * @return array{enabled: bool, client_id: string, client_secret: string, sandbox: bool, webhook_id: string}
      */
     public static function settings(): array {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         return array(
             'enabled'       => ! empty( $settings['enable_paypal'] ),
@@ -116,7 +116,7 @@ class PaypalGateway implements PaymentGatewayInterface {
      *
      * @return string
      */
-    private function base_url(): string {
+    protected function base_url(): string {
         return self::settings()['sandbox'] ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
     }
 
@@ -125,7 +125,7 @@ class PaypalGateway implements PaymentGatewayInterface {
      *
      * @return string|null Null when PayPal refused the credentials or could not be reached.
      */
-    private function access_token() {
+    protected function access_token() {
         $settings  = self::settings();
         $cache_key = 'vulocart_paypal_token_' . md5( $settings['client_id'] . ( $settings['sandbox'] ? 'sandbox' : 'live' ) );
         $cached    = get_transient( $cache_key );
@@ -164,12 +164,13 @@ class PaypalGateway implements PaymentGatewayInterface {
     /**
      * A JSON request to PayPal's API.
      *
-     * @param string                    $method HTTP method.
-     * @param string                    $path   Path under the API host.
-     * @param array<string, mixed>|null $body   JSON body, or null for none.
+     * @param string                    $method  HTTP method.
+     * @param string                    $path    Path under the API host.
+     * @param array<string, mixed>|null $body    JSON body, or null for none.
+     * @param array<string, string>     $headers More headers, such as `PayPal-Request-Id`.
      * @return array{success: bool, data: array<string, mixed>}
      */
-    private function request( string $method, string $path, $body = null ): array {
+    protected function request( string $method, string $path, $body = null, array $headers = array() ): array {
         $token = $this->access_token();
 
         if ( ! $token ) {
@@ -181,7 +182,7 @@ class PaypalGateway implements PaymentGatewayInterface {
 
         $args = array(
             'method'  => $method,
-            'headers' => array(
+            'headers' => $headers + array(
                 'Authorization' => 'Bearer ' . $token,
                 'Content-Type'  => 'application/json',
             ),
@@ -192,22 +193,7 @@ class PaypalGateway implements PaymentGatewayInterface {
             $args['body'] = wp_json_encode( $body );
         }
 
-        $response = wp_remote_request( $this->base_url() . $path, $args );
-
-        if ( is_wp_error( $response ) ) {
-            return array(
-                'success' => false,
-                'data'    => array( 'message' => $response->get_error_message() ),
-            );
-        }
-
-        $code = (int) wp_remote_retrieve_response_code( $response );
-        $data = json_decode( wp_remote_retrieve_body( $response ), true );
-
-        return array(
-            'success' => $code >= 200 && $code < 300,
-            'data'    => is_array( $data ) ? $data : array(),
-        );
+        return JsonRequest::send( $this->base_url() . $path, $args, static fn( $message ) => array( 'message' => $message ) );
     }
 
     /**
@@ -222,7 +208,7 @@ class PaypalGateway implements PaymentGatewayInterface {
      * @param string $currency ISO 4217 code.
      * @return array{currency_code: string, value: string}
      */
-    private function money( float $amount, string $currency ): array {
+    protected function money( float $amount, string $currency ): array {
         $code     = strtoupper( $currency );
         $decimals = in_array( $code, self::WHOLE_UNITS, true ) ? 0 : \VuloCart\Currency::decimals( $code );
 
@@ -255,14 +241,17 @@ class PaypalGateway implements PaymentGatewayInterface {
         $result = $this->request(
             'POST',
             '/v2/checkout/orders',
-            array(
-                'intent'         => $context->capture_immediately ? 'CAPTURE' : 'AUTHORIZE',
-                'purchase_units' => array(
-                    array(
-                        'custom_id' => $context->order_id ? (string) $context->order_id : null,
-                        'amount'    => $this->money( $context->amount, $context->currency ),
+            $this->order_body(
+                array(
+                    'intent'         => $context->capture_immediately ? 'CAPTURE' : 'AUTHORIZE',
+                    'purchase_units' => array(
+                        array(
+                            'custom_id' => $context->order_id ? (string) $context->order_id : null,
+                            'amount'    => $this->money( $context->amount, $context->currency ),
+                        ),
                     ),
                 ),
+                $context
             )
         );
 
@@ -276,13 +265,24 @@ class PaypalGateway implements PaymentGatewayInterface {
     }
 
     /**
+     * What a new PayPal order is made of. Pro adds that the buyer's PayPal account is kept for renewals.
+     *
+     * @param array<string, mixed> $body    Fields of the order.
+     * @param PaymentContext       $context What is being paid.
+     * @return array<string, mixed>
+     */
+    protected function order_body( array $body, PaymentContext $context ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- for a class that extends this one.
+        return $body;
+    }
+
+    /**
      * Converts a PayPal order response into a `PaymentResult`. A PayPal order is `COMPLETED` once it was processed, also
      * when the money was declined or is still clearing, so the capture or authorization under it decides.
      *
      * @param array{success: bool, data: array<string, mixed>} $result A `request()` result.
      * @return PaymentResult
      */
-    private function order_response_to_result( array $result ): PaymentResult {
+    protected function order_response_to_result( array $result ): PaymentResult {
         if ( ! $result['success'] ) {
             $message = isset( $result['data']['message'] ) ? (string) $result['data']['message'] : __( 'The PayPal payment could not be completed.', 'vulocart' );
 

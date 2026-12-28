@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { registerCheckoutStep } from '../registry';
 import { formatMoney } from '../../shared/money';
+import { ContinueButton, StepActions } from './StepActions';
 
 interface ShippingMethod {
 	id: string;
@@ -66,16 +67,9 @@ function ShippingStepView( { data, update, currency, mode, goNext, goBack, isFir
 			) ) }
 
 			{ 'multi_step' === mode && (
-				<div className="vulocart-checkout-step-actions">
-					{ ! isFirstStep && (
-						<button type="button" className="is-secondary" onClick={ goBack }>
-							{ __( 'Back', 'vulocart' ) }
-						</button>
-					) }
-					<button type="button" className="is-primary wp-element-button" disabled={ isLoading || ! selected } onClick={ goNext }>
-						{ __( 'Continue', 'vulocart' ) }
-					</button>
-				</div>
+				<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>
+					<ContinueButton disabled={ isLoading || ! selected } onClick={ goNext } />
+				</StepActions>
 			) }
 		</div>
 	);

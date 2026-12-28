@@ -2,7 +2,7 @@
 
 ## What VuloCart does
 
-VuloCart turns your WordPress site into an online store. You add products, shoppers add them to a cart, check out and pay, and you manage the orders, customers and stock from the WordPress admin. VuloCart keeps its own data, so it does not need WooCommerce. Moving from WooCommerce? VuloCart copies your store over from the Dashboard: see [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md).
+VuloCart turns your WordPress site into an online store. You add products, shoppers add them to a cart, check out and pay, and you manage the orders, customers and stock from the WordPress admin. VuloCart keeps its own data, so it does not need WooCommerce. Moving from WooCommerce, Easy Digital Downloads or SureCart? VuloCart copies your store over from the Dashboard: see [MIGRATE-FROM-WOOCOMMERCE](MIGRATE-FROM-WOOCOMMERCE.md), [MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS](MIGRATE-FROM-EASY-DIGITAL-DOWNLOADS.md) or [MIGRATE-FROM-SURECART](MIGRATE-FROM-SURECART.md).
 
 ## Why use it
 
@@ -69,7 +69,7 @@ Until a product has a price and is **Published**, shoppers cannot buy it.
 | Menu | What is in it |
 |---|---|
 | **VuloCart → Dashboard** | Today's takings, your to-do list, latest orders and sales figures |
-| **VuloCart → Reports** | Sales for any dates by day, week or month, top products, payment methods and coupons, with CSV export |
+| **VuloCart → Reports** | How your sales changed for any dates, why, and what to act on, with products, returning customers, coupons, payment methods and CSV export |
 | **VuloCart → Reviews** | Product reviews waiting for you (appears while the Product Reviews module is on) |
 | **VuloCart → Inventory / Shipment / AI / Workflows / Webhooks / Emails** | Screens that need VuloCart Pro; without it they show a preview with sample data |
 | **VuloCart → Settings** | General, Checkout, Payments, Shipping & Tax, Integrations, Advanced and Modules (and Licensing with VuloCart Pro) |

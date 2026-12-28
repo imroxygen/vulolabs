@@ -4,6 +4,10 @@
 
 The setup wizard creates the Shop, Cart, Checkout and My account pages. If you skipped that step or deleted a page, press **Start setup** on the Dashboard while it is still offered, or create the pages yourself and insert the **Shop page**, **Cart page** and **Checkout page** patterns (category *VuloCart*). See [CHECKOUT](CHECKOUT.md).
 
+## The editor says a VuloCart block is not supported
+
+WordPress did not find the block when the editor opened, for example because the plugin was being updated at that moment or is switched off. Check under **Plugins** that VuloCart is active, then reload the editor. Your page is not damaged. Do not choose *Keep as HTML* and do not delete the block.
+
 ## A product does not appear in the shop
 
 A product is shown only when it is **Published**. Check on the product list that its status is Published, not Draft or Archived. A product with **No price** cannot be bought and shows "Cannot be bought yet".

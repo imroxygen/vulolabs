@@ -58,7 +58,7 @@ class StripeGateway implements PaymentGatewayInterface {
      * @return array{enabled: bool, publishable_key: string, secret_key: string, webhook_secret: string}
      */
     public static function settings(): array {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         return array(
             'enabled'         => ! empty( $settings['enable_stripe'] ),
@@ -174,22 +174,7 @@ class StripeGateway implements PaymentGatewayInterface {
             $args['body'] = http_build_query( $body, '', '&' );
         }
 
-        $response = wp_remote_request( 'https://api.stripe.com/v1/' . $path, $args );
-
-        if ( is_wp_error( $response ) ) {
-            return array(
-                'success' => false,
-                'data'    => array( 'error' => array( 'message' => $response->get_error_message() ) ),
-            );
-        }
-
-        $code = (int) wp_remote_retrieve_response_code( $response );
-        $data = json_decode( wp_remote_retrieve_body( $response ), true );
-
-        return array(
-            'success' => $code >= 200 && $code < 300,
-            'data'    => is_array( $data ) ? $data : array(),
-        );
+        return JsonRequest::send( 'https://api.stripe.com/v1/' . $path, $args, static fn( $message ) => array( 'error' => array( 'message' => $message ) ) );
     }
 
     /**

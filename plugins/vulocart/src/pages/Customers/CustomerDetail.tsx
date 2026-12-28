@@ -88,9 +88,8 @@ const daysAgo = ( timestamp: string ) => {
 	return 1 === days ? __( 'Yesterday', 'vulocart' ) : sprintf( /* translators: %d: number of days. */ __( '%d days ago', 'vulocart' ), days );
 };
 
-/** Formats a number with two decimals; empty values count as 0.00. */
-/** An amount in the store's money format ($40.00); the currency falls back to USD, as the Dashboard does. */
-const money = ( value: number | null | undefined, currency?: string | null ) => formatMoney( Number( value || 0 ), currency );
+/** An amount in the store's money format ($40.00); a total without a currency of its own is in the store's. */
+const money = ( value: number | null | undefined, currency?: string | null ) => formatMoney( Number( value || 0 ), currency || vulocartLocalizer.store_currency );
 
 /**
  * The single-customer admin page. Same shell as the product edit page
@@ -402,6 +401,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 									{
 										icon: 'plus',
 										text: __( 'Add address', 'vulocart' ),
+										color: 'purple',
 										onClick: () => setShowAddressForm( true ),
 									},
 								] }
@@ -438,7 +438,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 
 					<CardComponent titleIcon="document" title={ __( 'Notes', 'vulocart' ) } desc={ __( 'Internal only - customers never see these.', 'vulocart' ) }>
 						<TextAreaInput name="note" value={ noteText } onChange={ ( value ) => setNoteText( String( value ) ) } />
-						<ButtonInput buttons={ [ { icon: 'plus', text: __( 'Add note', 'vulocart' ), onClick: addNote } ] } />
+						<ButtonInput buttons={ [ { icon: 'plus', text: __( 'Add note', 'vulocart' ), color: 'purple', onClick: addNote } ] } />
 
 						{ notes.length > 0 && (
 							<ul className="vulocart-customer-notes">

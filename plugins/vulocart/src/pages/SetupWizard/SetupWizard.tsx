@@ -278,7 +278,7 @@ const SetupWizard = () => {
 					items={ [
 						{ icon: 'add-product', title: __( 'Add products', 'vulocart' ), desc: __( 'A name, a price and a photo are enough to start.', 'vulocart' ) },
 						{ icon: 'storefront', title: __( 'Place a test order', 'vulocart' ), desc: __( 'Go through the checkout as a customer and check the email you get.', 'vulocart' ) },
-						{ icon: 'migration', title: __( 'Moving from WooCommerce?', 'vulocart' ), desc: __( 'The Dashboard offers to copy your products, customers and orders.', 'vulocart' ) },
+						{ icon: 'migration', title: __( 'Moving from another plugin?', 'vulocart' ), desc: __( 'The Dashboard offers to copy your products, customers and orders from WooCommerce, Easy Digital Downloads or SureCart.', 'vulocart' ) },
 					] }
 				/>
 			),

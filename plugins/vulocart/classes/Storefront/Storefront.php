@@ -249,7 +249,7 @@ class Storefront {
 			return '';
 		}
 
-		$settings = wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS );
+		$settings = \VuloCart\Utill::settings();
 		$per_page = max( 1, min( 48, (int) ( isset( $attributes['perPage'] ) ? $attributes['perPage'] : 12 ) ) );
 		$columns  = (int) ( ! empty( $attributes['columns'] ) ? $attributes['columns'] : $settings['listing_columns'] );
 		$columns  = max( 1, min( 6, $columns ? $columns : 4 ) );
@@ -458,7 +458,7 @@ class Storefront {
 	 * @param \WP_Block $block Block instance.
 	 * @return array<string, mixed>|null
 	 */
-	private function product_of( $block ) {
+	public static function product_of( $block ) {
 		return isset( $block->context['vulocart/product'] ) ? $block->context['vulocart/product'] : null;
 	}
 
@@ -471,7 +471,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_image( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -545,7 +545,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_title( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -572,7 +572,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_price( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -611,7 +611,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_summary( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product || '' === $product['summary'] ) {
 			return '';
@@ -631,7 +631,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_add_to_cart( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $product ) {
@@ -661,6 +661,7 @@ class Storefront {
 
 		$label = in_array( $product['type'], array( 'physical', 'digital' ), true ) ? __( 'Select options', 'vulocart' ) : $product['cta'];
 		$label = 'bundle' === $product['type'] ? __( 'View bundle', 'vulocart' ) : $label;
+		$label = empty( $product['link_label'] ) ? $label : $product['link_label'];
 
 		return sprintf( '<div %s><a class="wp-element-button vulocart-add__button" href="%s">%s</a></div>', $wrapper, esc_url( $product['url'] ), esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
@@ -837,14 +838,14 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_related( $attributes, $content, $block ) {
-		$current = $this->product_of( $block );
+		$current = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $current || ! $query ) {
 			return '';
 		}
 
-		$settings = wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS );
+		$settings = \VuloCart\Utill::settings();
 		$count    = max( 1, min( 12, (int) ( isset( $attributes['count'] ) ? $attributes['count'] : 4 ) ) );
 		$columns  = (int) ( ! empty( $attributes['columns'] ) ? $attributes['columns'] : $settings['listing_columns'] );
 		$columns  = max( 1, min( 6, $columns ? $columns : 4 ) );
@@ -931,11 +932,7 @@ class Storefront {
 	 * @return \VuloCart\Application\ReviewService|null
 	 */
 	private static function review_service() {
-		try {
-			return \VuloCart()->review_service;
-		} catch ( \Exception $e ) {
-			return null;
-		}
+		return \VuloCart()->review_service ?? null;
 	}
 
 	/**
@@ -966,7 +963,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_rating( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1008,7 +1005,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_reviews( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product || ! self::review_service() ) {
 			return '';
@@ -1113,7 +1110,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_breadcrumbs( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $product || ! $query ) {
@@ -1145,7 +1142,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_gallery( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1202,7 +1199,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_purchase( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 		$query   = $this->query_of( $block );
 
 		if ( ! $product ) {
@@ -1271,7 +1268,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_stock( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1307,7 +1304,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_trust( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1340,7 +1337,7 @@ class Storefront {
 	 * @return string
 	 */
 	public function render_facts( $attributes, $content, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1457,7 +1454,7 @@ class Storefront {
 	 * @return string
 	 */
 	private function render_section( $key, $class, $block ) {
-		$product = $this->product_of( $block );
+		$product = self::product_of( $block );
 
 		if ( ! $product ) {
 			return '';
@@ -1781,7 +1778,7 @@ class Storefront {
 	 * @return string
 	 */
 	public static function account_markup() {
-		return '<!-- wp:vulocart/account --><div class="wp-block-vulocart-account"><div class="vulocart-account-block"></div></div><!-- /wp:vulocart/account -->';
+		return '<!-- wp:vulocart/account {"align":"wide"} --><div class="wp-block-vulocart-account alignwide"><div class="vulocart-account-block"></div></div><!-- /wp:vulocart/account -->';
 	}
 
 	/**
@@ -1797,8 +1794,8 @@ class Storefront {
 	}
 
 	/**
-	 * Registers the Shop, Cart and Checkout page templates (block themes): the theme's header and footer around the
-	 * page's layout.
+	 * Registers the Shop, Cart, Checkout and My account page templates (block themes): the theme's header and footer
+	 * around the page's layout. WordPress picks each for the page with that slug.
 	 *
 	 * @return void
 	 */
@@ -1822,6 +1819,12 @@ class Storefront {
 				'title'       => __( 'Checkout', 'vulocart' ),
 				'description' => __( 'The theme header and footer around the checkout.', 'vulocart' ),
 				'markup'      => self::checkout_markup( true ),
+			),
+			// The page's own content, so what the owner added around the account stays; only given the wide measure.
+			'page-my-account' => array(
+				'title'       => __( 'My account', 'vulocart' ),
+				'description' => __( 'The theme header and footer around the customer account, at the theme\'s wide width.', 'vulocart' ),
+				'markup'      => self::title_markup( true ) . '<!-- wp:post-content {"align":"wide","layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size, 72rem)"}} /-->',
 			),
 		);
 

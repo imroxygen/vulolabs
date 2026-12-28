@@ -6,6 +6,7 @@ import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../modul
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 import UpgradeToPro from '../Popup/UpgradeToPro';
 import LockedPreview from './LockedPreview';
 import { previewFor, type PagePreview } from './previews';
@@ -183,17 +184,15 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 		<div>
 			<UpgradeToPro feature={ { title: view.title, description: view.description, icon: view.icon } } />
 			{ preview && (
-				<a className="vulocart-engine-link" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
+				<a className="admin-btn btn-text-purple" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
 					{ __( 'See pricing', 'vulocart' ) }
 				</a>
 			) }
 		</div>
 	) : (
 		<div>
-			<button type="button" className="vulocart-engine-button" disabled={ busy } onClick={ activate }>
-				{ busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ) }
-			</button>
-			<a className="vulocart-engine-link" href={ `${ settingsUrl }modules` }>
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ), onClick: activate, disabled: busy } } />
+			<a className="admin-btn btn-text-purple" href={ `${ settingsUrl }modules` }>
 				{ __( 'Manage modules', 'vulocart' ) }
 			</a>
 		</div>

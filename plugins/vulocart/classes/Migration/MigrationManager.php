@@ -31,6 +31,8 @@ class MigrationManager {
 	 */
 	const MIGRATOR_CLASSES = array(
 		WooCommerceMigrator::class,
+		EddMigrator::class,
+		SureCartMigrator::class,
 	);
 
 	/**
@@ -72,7 +74,7 @@ class MigrationManager {
 	/**
 	 * Every migrator whose plugin is active, with its steps and what is left: the migration screen's list.
 	 *
-	 * @return array<int, array{id: string, label: string, steps: array, count: int, migrated: int, notices: string[], plugin_file: string}>
+	 * @return array<int, array{id: string, label: string, steps: array, count: int, migrated: int, notices: string[], keep: string[], plugin_file: string}>
 	 */
 	public function list_sources(): array {
 		$sources = array();
@@ -99,6 +101,8 @@ class MigrationManager {
 				'count'       => $left,
 				'migrated'    => $done,
 				'notices'     => method_exists( $migrator, 'notices' ) ? $migrator->notices() : array(),
+				// What stops working once the plugin is deactivated.
+				'keep'        => method_exists( $migrator, 'reasons_to_keep' ) ? $migrator->reasons_to_keep() : array(),
 				// '' when none of the migrator's basenames is an active plugin.
 				'plugin_file' => Deactivation::first_active( $migrator->plugin_files() ),
 			);

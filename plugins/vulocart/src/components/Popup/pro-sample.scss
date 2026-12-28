@@ -69,13 +69,6 @@
 	}
 }
 
-.vc-sample-hint {
-	display: block;
-	margin-top: 0.125rem;
-	font-size: 0.75rem;
-	color: #6b7280;
-}
-
 // "Sample data", top right over the header row.
 .vc-sample-label {
 	position: absolute;
@@ -106,89 +99,12 @@
 		color: #4b4a57;
 	}
 
-	// The one action: the brand's filled button, wherever the sample sits (settings, dashboard, engine pages).
-	.vulocart-engine-button {
-		display: inline-flex;
-		flex: none;
-		align-items: center;
-		min-height: 2.25rem;
-		margin: 0;
-		padding: 0 1rem;
-		border: 0;
-		border-radius: 0.5rem;
-		background: var(--vc-primary, #5007aa);
-		box-shadow: none;
-		font: inherit;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: #fff;
-		cursor: pointer;
-
-		&:hover {
-			background: #3f0588;
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--vc-primary, #5007aa);
-			outline-offset: 2px;
-		}
-	}
-
 	@media (max-width: 782px) {
 		flex-wrap: wrap;
 
 		p {
 			flex-basis: 100%;
 			order: -1;
-		}
-	}
-}
-
-// Sample metric tiles (Dashboard → Store insights): one strip of figures split by hairlines.
-.vc-sample-tiles {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-
-	> div {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-		padding: 1.125rem 1.25rem;
-		border-left: 1px solid #eef0f6;
-
-		&:first-child {
-			border-left: 0;
-		}
-	}
-
-	span {
-		font-size: 0.75rem;
-		font-weight: 500;
-		color: #6b7280;
-	}
-
-	strong {
-		font-size: 1.375rem;
-		font-weight: 700;
-		line-height: 1.2;
-		letter-spacing: -0.01em;
-		color: #1f1b3e;
-	}
-
-	small {
-		font-size: 0.75rem;
-		color: #6b7280;
-	}
-
-	@media (max-width: 900px) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-
-		> div:nth-child(odd) {
-			border-left: 0;
-		}
-
-		> div:nth-child(n + 3) {
-			border-top: 1px solid #eef0f6;
 		}
 	}
 }

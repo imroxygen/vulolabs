@@ -109,7 +109,7 @@ class Test_Uninstall extends TestCase {
 			static fn( $table ) => 0 !== strpos( $table, $wpdb->prefix . 'vulocart_pro_' )
 		);
 		$this->assertNotEmpty( $existing );
-		$this->assertSame( array(), array_values( array_diff( $existing, $dropped ) ), 'A table is missing from Install::ALL_TABLES.' );
+		$this->assertSame( array(), array_values( array_diff( $existing, $dropped ) ), 'A table is missing from Utill::TABLES.' );
 
 		$this->assertFalse( get_option( 'vulocart_settings' ) );
 		$this->assertFalse( get_option( 'vulocart_version' ) );

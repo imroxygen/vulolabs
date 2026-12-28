@@ -3,6 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
+import { ButtonInput } from '@zyra/inputs';
 import { fetchInventory, openInventoryTab, setTracking, type InventoryItem } from '../Inventory/inventory';
 import { StockAdjust } from '../Inventory/InventoryPage';
 import { showToast } from '../../lib/rest-errors';
@@ -123,18 +124,14 @@ export function InventoryOverview() {
 				: sprintf( /* translators: %d: number of products. */ __( '%d are sold out, so shoppers cannot buy them.', 'vulocart' ), soldOut.length )
 			: __( 'They are running low. Restock before they sell out.', 'vulocart' );
 		focusAction = (
-			<button type="button" className="vulocart-inv-btn is-primary" onClick={ () => setRestocking( queue[ 0 ] ) }>
-				{ sprintf( /* translators: %s: product name. */ __( 'Restock %s', 'vulocart' ), queue[ 0 ].title ) }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %s: product name. */ __( 'Restock %s', 'vulocart' ), queue[ 0 ].title ), onClick: () => setRestocking( queue[ 0 ] ) } } />
 		);
 	} else if ( untracked.length ) {
 		tone = 'warn';
 		headline = sprintf( /* translators: %d: number of products. */ _n( '%d product sells without a stock count', '%d products sell without a stock count', untracked.length, 'vulocart' ), untracked.length );
 		detail = __( 'They never sell out, so you can sell more than you have. Track their stock to be told before they run out.', 'vulocart' );
 		focusAction = (
-			<button type="button" className="vulocart-inv-btn is-primary" disabled={ tracking.length > 0 } onClick={ () => track( untracked ) }>
-				{ sprintf( /* translators: %d: number of products. */ _n( 'Track stock for %d product', 'Track stock for all %d', untracked.length, 'vulocart' ), untracked.length ) }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %d: number of products. */ _n( 'Track stock for %d product', 'Track stock for all %d', untracked.length, 'vulocart' ), untracked.length ), onClick: () => track( untracked ), disabled: tracking.length > 0 } } />
 		);
 	}
 
@@ -193,9 +190,7 @@ export function InventoryOverview() {
 											{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 										</span>
 									</a>
-									<button type="button" className="vulocart-inv-btn" disabled={ tracking.includes( item.id ) } onClick={ () => track( [ item ] ) }>
-										{ tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track stock', 'vulocart' ) }
-									</button>
+									<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track stock', 'vulocart' ), color: 'purple', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
 								</li>
 							) ) }
 						</ul>
@@ -256,10 +251,7 @@ export function InventoryOverview() {
 												{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 											</span>
 										</a>
-										<button type="button" className={ `vulocart-inv-btn${ out ? ' is-primary' : '' }` } onClick={ () => setRestocking( item ) }>
-											<i className="adminfont-plus" aria-hidden="true" />
-											{ __( 'Restock', 'vulocart' ) }
-										</button>
+										<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: __( 'Restock', 'vulocart' ), color: 'purple', onClick: () => setRestocking( item ) } } />
 									</li>
 								);
 							} ) }
@@ -323,16 +315,12 @@ export function InventoryOverview() {
 								{ untracked.slice( 0, UNTRACKED_LIMIT ).map( ( item ) => (
 									<li key={ item.id }>
 										<a href={ `admin.php?page=products&action=edit&id=${ item.id }` }>{ item.title }</a>
-										<button type="button" className="vulocart-inv-btn is-small" disabled={ tracking.includes( item.id ) } onClick={ () => track( [ item ] ) }>
-											{ tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track', 'vulocart' ) }
-										</button>
+										<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
 									</li>
 								) ) }
 							</ul>
 							{ untracked.length > UNTRACKED_LIMIT && (
-								<button type="button" className="vulocart-inv-btn" disabled={ tracking.length > 0 } onClick={ () => track( untracked ) }>
-									{ sprintf( /* translators: %d: number of products. */ __( 'Track all %d', 'vulocart' ), untracked.length ) }
-								</button>
+								<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %d: number of products. */ __( 'Track all %d', 'vulocart' ), untracked.length ), color: 'purple', onClick: () => track( untracked ), disabled: tracking.length > 0 } } />
 							) }
 						</section>
 					) }

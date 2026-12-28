@@ -122,6 +122,37 @@ class PrivateFiles {
      * @return array{ref: string, name: string, size: int}|\WP_Error
      */
     public static function store_upload( array $file ) {
+        return self::store( $file, true );
+    }
+
+    /**
+     * Moves a file this site downloaded itself (a migration) into the private folder. The same types are allowed as
+     * for an upload.
+     *
+     * @param string $path Temporary file.
+     * @param string $name What it is called.
+     * @return array{ref: string, name: string, size: int}|\WP_Error The temporary file is still there after an error.
+     */
+    public static function store_file( string $path, string $name ) {
+        return self::store(
+            array(
+                'name'     => $name,
+                'tmp_name' => $path,
+                'error'    => 0,
+                'size'     => (int) filesize( $path ),
+            ),
+            false
+        );
+    }
+
+    /**
+     * Checks a file and moves it into the private folder.
+     *
+     * @param array<string, mixed> $file     Shaped like a `$_FILES` entry.
+     * @param bool                 $uploaded Whether it must have come with the request.
+     * @return array{ref: string, name: string, size: int}|\WP_Error
+     */
+    private static function store( array $file, bool $uploaded ) {
         if ( empty( $file['tmp_name'] ) || ! empty( $file['error'] ) ) {
             return new \WP_Error( 'vulocart_upload_failed', __( 'The file could not be uploaded.', 'vulocart' ), array( 'status' => 400 ) );
         }
@@ -162,7 +193,7 @@ class PrivateFiles {
         $file['name'] = $name;
 
         add_filter( 'upload_dir', $dir_filter );
-        $moved = wp_handle_upload( $file, array( 'test_form' => false ) );
+        $moved = $uploaded ? wp_handle_upload( $file, array( 'test_form' => false ) ) : wp_handle_sideload( $file, array( 'test_form' => false ) );
         remove_filter( 'upload_dir', $dir_filter );
 
         if ( is_array( $moved ) && ! empty( $moved['error'] ) ) {

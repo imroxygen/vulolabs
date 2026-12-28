@@ -86,7 +86,7 @@ function SampleSlot( { tool }: { tool: AiTool } ) {
 			</div>
 			<div className="vulocart-ai-sample-cta">
 				<span className="vulocart-ai-sample-tag">{ __( 'Sample data', 'vulocart' ) }</span>
-				<button type="button" className="vulocart-ai-button" disabled={ busy } onClick={ activate }>
+				<button type="button" className="admin-btn btn-purple-bg" disabled={ busy } onClick={ activate }>
 					<i className="adminfont-ai" aria-hidden="true" />{ ' ' }
 					{ busy
 						? __( 'Turning on…', 'vulocart' )
@@ -162,7 +162,7 @@ export function AiEngine( { view }: AiEngineProps ) {
 	const status =
 		null === connected ? null : (
 			<a
-				className={ `vulocart-ai-status ${ connected ? 'is-online' : 'is-offline' }` }
+				className={ `admin-btn btn-purple vulocart-ai-status ${ connected ? 'is-online' : 'is-offline' }` }
 				href={ `${ vulocartLocalizer.adminUrl }admin.php?page=vulocart#&tab=settings&subtab=integrations` }
 				title={ connected ? __( 'Connected to VuloCloud AI', 'vulocart' ) : __( 'Connect VuloCloud AI in Settings → Integrations', 'vulocart' ) }
 			>

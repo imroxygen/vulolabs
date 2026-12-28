@@ -87,6 +87,8 @@ class Checkout {
      * @return \WP_Error|null
      */
     private function stock_problem( array $variant, int $quantity ) {
+        $variant = Util::for_sale( $variant );
+
         if ( null === $variant['price'] || empty( $variant['enabled'] ) ) {
             return new \WP_Error( 'vulocart_variant_unavailable', __( 'That option is not available.', 'vulocart' ) );
         }
@@ -201,17 +203,21 @@ class Checkout {
 
         $details = isset( $extra['details'] ) && is_array( $extra['details'] ) ? $extra['details'] : array();
 
-        foreach ( (array) json_decode( (string) $variant['attribute_values'], true ) as $name => $value ) {
+        $options = (array) json_decode( (string) $variant['attribute_values'], true );
+
+        foreach ( $options as $name => $value ) {
             $details[] = array(
 				'label' => (string) $name,
 				'value' => (string) $value,
 			);
         }
 
-        $extra['variant_id']    = (int) $variant['id'];
-        $extra['variant_price'] = Currency::for_product( (float) Util::effective_price( $variant ), $product, true );
-        $extra['item_key']      = 'variant-' . (int) $variant['id'];
-        $extra['details']       = $details;
+        $extra['variant_id'] = (int) $variant['id'];
+        // In words, e.g. "Red, XL", for lists without room for the details.
+        $extra['variant_options'] = implode( ', ', array_map( 'strval', $options ) );
+        $extra['variant_price']   = Util::price_for( $variant, $product );
+        $extra['item_key']        = 'variant-' . (int) $variant['id'];
+        $extra['details']         = $details;
 
         if ( $variant['sku'] ) {
             $extra['variant_sku'] = (string) $variant['sku'];
@@ -238,9 +244,8 @@ class Checkout {
     public function change_currency( $meta, $product, $price, $from, $to ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed
         if ( isset( $meta['variant_price'] ) ) {
             $variant = $product ? $this->util->find( (int) ( $meta['variant_id'] ?? 0 ) ) : null;
-            $amount  = $variant ? Util::effective_price( $variant ) : null;
 
-            $meta['variant_price'] = null === $amount ? Currency::convert_price( (float) $meta['variant_price'], $from, $to ) : Currency::for_product( $amount, $product, true );
+            $meta['variant_price'] = $variant && null !== $variant['price'] ? Util::price_for( $variant, $product ) : Currency::convert_price( (float) $meta['variant_price'], $from, $to );
         }
 
         return $meta;

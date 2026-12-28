@@ -8,6 +8,8 @@
 namespace VuloCart\Downloads;
 
 use VuloCart\Downloads\Application\PrivateFiles;
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,6 +29,9 @@ defined( 'ABSPATH' ) || exit;
  */
 class Rest extends \WP_REST_Controller {
 
+    use AdminOnly;
+    use Routes;
+
     /**
      * Rest constructor.
      */
@@ -42,43 +47,12 @@ class Rest extends \WP_REST_Controller {
     public function register_routes(): void {
         $namespace = VuloCart()->rest_namespace;
 
-        register_rest_route(
-            $namespace,
-            '/downloads/upload',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'upload' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/orders/(?P<id>\d+)/downloads',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_order_downloads' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/orders/(?P<id>\d+)/downloads/resend',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'resend' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            $namespace,
-            '/downloads/grants/(?P<id>\d+)/reset',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'reset' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
+                array( \WP_REST_Server::CREATABLE, '/downloads/upload', 'upload' ),
+                array( \WP_REST_Server::READABLE, '/orders/(?P<id>\d+)/downloads', 'get_order_downloads' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/(?P<id>\d+)/downloads/resend', 'resend' ),
+                array( \WP_REST_Server::CREATABLE, '/downloads/grants/(?P<id>\d+)/reset', 'reset' ),
             )
         );
 
@@ -91,15 +65,6 @@ class Rest extends \WP_REST_Controller {
                 'permission_callback' => 'is_user_logged_in',
             )
         );
-    }
-
-    /**
-     * Only store admins manage files and grants.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**

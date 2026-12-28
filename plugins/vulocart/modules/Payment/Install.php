@@ -7,6 +7,9 @@
 
 namespace VuloCart\Payment;
 
+use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -54,15 +57,11 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        if ( ! Schema::is_behind( self::TABLE_SCHEMA_VERSION_OPTION, self::TABLE_SCHEMA_VERSION ) ) {
             return;
         }
 
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $collate = $wpdb->get_charset_collate();
 
@@ -74,7 +73,7 @@ class Install {
         // right row/order without the gateway ever knowing this table
         // exists. `raw_response` is admin-visible-only audit data, never
         // returned to the storefront.
-        $sql = "CREATE TABLE `{$wpdb->prefix}vulocart_payment_transactions` (
+        $sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['payment_transactions'] . "` (
             `id`                     bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `order_id`               bigint(20) unsigned DEFAULT NULL,
             `cart_token`             varchar(64) DEFAULT NULL,

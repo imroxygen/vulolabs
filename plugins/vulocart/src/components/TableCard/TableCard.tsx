@@ -6,6 +6,7 @@ import { CalendarInput, SelectInput } from '@zyra/inputs';
 import { RowActions, type RowAction } from './RowActions';
 import { BulkBar } from './BulkBar';
 import './table-card.scss';
+import { typing } from './typing';
 
 type ZyraProps = ComponentProps< typeof ZyraTableCard >;
 type Filter = NonNullable< ZyraProps[ 'filters' ] >[ number ];
@@ -179,13 +180,6 @@ const withRowActions = ( headers: ZyraProps[ 'headers' ] ): ZyraProps[ 'headers'
 			];
 		} )
 	) as ZyraProps[ 'headers' ];
-
-/** True when a key press lands in a field, where "/" is just a character. */
-const typing = ( target: EventTarget | null ) => {
-	const element = target as HTMLElement | null;
-
-	return !! element && ( [ 'INPUT', 'TEXTAREA', 'SELECT' ].includes( element.tagName ) || element.isContentEditable );
-};
 
 /**
  * zyra's TableCard, laid out as one card: search and filter pills in a toolbar at the top, the rows, and the pager

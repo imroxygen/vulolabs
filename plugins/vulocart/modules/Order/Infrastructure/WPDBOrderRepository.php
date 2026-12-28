@@ -7,9 +7,11 @@
 
 namespace VuloCart\Order\Infrastructure;
 
+use VuloCart\Infrastructure\Database\Rows;
 use VuloCart\Order\Domain\Order;
 use VuloCart\Order\Domain\OrderItem;
 use VuloCart\Order\Domain\OrderRepositoryInterface;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +46,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      */
     private function get_orders_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_orders';
+        return $wpdb->prefix . Utill::TABLES['orders'];
     }
 
     /**
@@ -54,7 +56,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      */
     private function get_order_items_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_order_items';
+        return $wpdb->prefix . Utill::TABLES['order_items'];
     }
 
     /**
@@ -127,17 +129,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      * @return OrderItem[]
      */
     private function load_items( $order_id ) {
-        global $wpdb;
-
-        $rows = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT * FROM {$this->get_order_items_table()} WHERE order_id = %d ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $order_id
-            ),
-            ARRAY_A
-        );
-
-        return array_map( array( $this, 'hydrate_item' ), $rows ? $rows : array() );
+        return array_map( array( $this, 'hydrate_item' ), Rows::of( $this->get_order_items_table(), 'order_id', (int) $order_id ) );
     }
 
     /**
@@ -215,11 +207,6 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
     public function paginate( array $args = array() ): array {
         global $wpdb;
 
-        $table    = $this->get_orders_table();
-        $page     = max( 1, (int) ( isset( $args['page'] ) ? $args['page'] : 1 ) );
-        $per_page = max( 1, min( 100, (int) ( isset( $args['per_page'] ) ? $args['per_page'] : 20 ) ) );
-        $offset   = ( $page - 1 ) * $per_page;
-
         $where_clauses = array();
         $where_values  = array();
 
@@ -263,35 +250,10 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
             $where_values[]  = $like;
         }
 
-        $where_sql = $where_clauses ? 'WHERE ' . implode( ' AND ', $where_clauses ) : '';
-
-        if ( $where_values ) {
-            $count_sql = $wpdb->prepare( "SELECT COUNT(*) FROM {$table} {$where_sql}", ...$where_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where_sql's %s count matches $where_values' size at runtime; the sniff can't see that statically.
-            // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where_sql's own %s/%d count varies (0 to 7 placeholders depending on which filters are active) and is included in $where_values' size at runtime; the sniff only sees the literal string's 2 placeholders statically.
-            $rows_sql = $wpdb->prepare(
-                "SELECT * FROM {$table} {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                ...array_merge( $where_values, array( $per_page, $offset ) )
-            );
-        } else {
-            $count_sql = "SELECT COUNT(*) FROM {$table}"; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-            $rows_sql  = $wpdb->prepare(
-                "SELECT * FROM {$table} ORDER BY id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $per_page,
-                $offset
-            );
-        }
-
-        $total = (int) $wpdb->get_var( $count_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $rows  = $wpdb->get_results( $rows_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-
-        $orders = array();
-
-        foreach ( $rows ? $rows : array() as $row ) {
-            $orders[] = $this->hydrate_order( $row, $this->load_items( (int) $row['id'] ) );
-        }
+        list( $rows, $total ) = Rows::page( $this->get_orders_table(), $args, $where_clauses, $where_values );
 
         return array(
-            'data'  => $orders,
+            'data'  => array_map( fn( $row ) => $this->hydrate_order( $row, $this->load_items( (int) $row['id'] ) ), $rows ),
             'total' => $total,
         );
     }
@@ -305,20 +267,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      * @return array<string, int> Status value => count.
      */
     public function count_by_fulfillment_status(): array {
-        global $wpdb;
-
-        $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-            "SELECT fulfillment_status, COUNT(*) as total FROM {$this->get_orders_table()} GROUP BY fulfillment_status", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- static SQL, no user input.
-            ARRAY_A
-        );
-
-        $counts = array();
-
-        foreach ( $rows ? $rows : array() as $row ) {
-            $counts[ $row['fulfillment_status'] ] = (int) $row['total'];
-        }
-
-        return $counts;
+        return Rows::count_by( $this->get_orders_table(), 'fulfillment_status' );
     }
 
     /**

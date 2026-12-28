@@ -100,6 +100,33 @@ Rules the code follows:
 
 `EventDispatcher::dispatch( 'product_created', $payload )` fires the action `vulocart_product_created` with the payload array. A listener should react (send a webhook, clear a cache); it must not contain the rule that decided the event. The events are listed in [EXTENSION-POINTS](EXTENSION-POINTS.md#events).
 
+## Shared code
+
+Look here before you write a query, a route or a request: most of it exists. Pro uses these classes and files too, so a change to one changes both plugins, and both are tested and released together.
+
+| For | Use |
+|---|---|
+| The name of a table | `Utill::TABLES`, the only list of table names. A class that owns one says `const TABLE = Utill::TABLES['...'];` |
+| Rows of one table | The traits `Infrastructure\Database\Table` and `CustomerRows`; repositories use `Rows` |
+| Creating or upgrading tables | `Infrastructure\Database\Schema` |
+| REST routes | The traits `RestAPI\Routes` and `AdminOnly`, and the classes `Paged` (lists) and `CartToken` (the shopper's cart) |
+| A repeating task | The trait `Scheduled` |
+| Settings | `Utill::settings()`: saved settings over their defaults |
+| A percentage of a price | `Currency::percent_of()` |
+| What a cart costs | `Order\Application\CheckoutTotal` |
+| Whether an order was refunded in full | `Order::is_fully_refunded()` |
+| A payment provider's JSON API | `Payment\Gateways\JsonRequest` |
+
+In JavaScript:
+
+| For | Use |
+|---|---|
+| Admin requests | `client` in `src/lib/client.ts` |
+| Storefront requests | `client` in `src/blocks/shared/cart.ts`; `shopperClient.ts` and `cartToken.ts` beside it are what Pro builds its own from |
+| List pages | `components/ResourceList` (`ResourceList`, and `ListKit` for the header button, search and confirm popup) and `components/TableCard` |
+| Saved views | `src/lib/savedViews.ts` |
+| Buttons of a checkout step | `StepActions` and `ContinueButton` in `checkout-engine/steps/StepActions.tsx` |
+
 ## Modules
 
 A module is a folder under `modules/` that contains a `Module.php` (class `VuloCart\{Folder}\Module`). Everything else is optional: `Install.php`, `Rest.php`, `Application/`, `Domain/`, `Infrastructure/`, `src/`.
@@ -133,6 +160,7 @@ The complete list is in [REST-API](REST-API.md).
 - `vulocartLocalizer` (printed by `Menu::enqueue_admin_script()`) carries the REST URL, nonce, active modules, formats and the Pro flag `data_populated`.
 - Settings screens are described declaratively in `src/settings/*.ts` and drawn by zyra's `InputRenderer`. See [SETTINGS-SYSTEM](SETTINGS-SYSTEM.md).
 - Pro adds its screens through `@wordpress/hooks` filters (`vulocart_product_edit_sections`, `vulocart_ai_view`, ...). Free reads them with `applyFilters()`. The full list is in [EXTENSION-POINTS](EXTENSION-POINTS.md#javascript-filters).
+- `window.vulocartAdminKit` (`src/components/adminKit.ts`) hands Pro the components that must be the same copy as Free's: `ResourceList`, `RowOpenContext`, `TableCard` and `CollapsibleCard`.
 - `src/index.tsx` renders on `DOMContentLoaded` so Pro's bundle has already registered its filters.
 
 ## Storefront

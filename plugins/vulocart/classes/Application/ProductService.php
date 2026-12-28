@@ -64,7 +64,7 @@ class ProductService {
     /**
      * Returns a page of products, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, type?: string, status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller.
+     * @param array{page?: int, per_page?: int, type?: string, types?: string[], status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller. At most 100 per page; all_products() goes through every product.
      * @return array{data: Product[], total: int}
      */
     public function list_products( $args = array() ) {
@@ -73,6 +73,16 @@ class ProductService {
         $result['data'] = array_map( array( Currency::class, 'localize' ), $result['data'] );
 
         return $result;
+    }
+
+    /**
+     * Goes through every product, newest first, for a figure about the whole catalog. Amounts are as stored, not in a
+     * shopper's currency.
+     *
+     * @return \Generator<int, Product>
+     */
+    public function all_products(): \Generator {
+        return $this->repository->all();
     }
 
     /**
@@ -92,7 +102,14 @@ class ProductService {
      * @throws ProductRuleViolation If the product would get a subtype whose module is off.
      */
     public function create_product( $data ) {
-        $this->guard_subtype( (string) $data['type'], isset( $data['meta'] ) ? $data['meta'] : array(), null );
+        $meta = isset( $data['meta'] ) && is_array( $data['meta'] ) ? $data['meta'] : array();
+
+        // An import or an API client may not name a kind. Without one, the editor would open the product as Variable.
+        if ( 'physical' === $data['type'] && empty( $meta['subtype'] ) ) {
+            $meta['subtype'] = 'standard';
+        }
+
+        $this->guard_subtype( (string) $data['type'], $meta, null );
 
         $product = new Product(
             null,
@@ -103,7 +120,7 @@ class ProductService {
             isset( $data['status'] ) ? $data['status'] : 'draft',
             isset( $data['price'] ) ? (float) $data['price'] : null,
             isset( $data['currency'] ) ? $data['currency'] : null,
-            isset( $data['meta'] ) ? $data['meta'] : array()
+            $meta
         );
 
         $product = $this->repository->insert( $product );
@@ -158,7 +175,7 @@ class ProductService {
         global $wpdb;
 
         $slug  = '' !== $slug ? $slug : 'product';
-        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['product'];
+        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['products'];
         $try   = $slug;
 
         for ( $n = 2; $n < 500; $n++ ) {
@@ -359,6 +376,29 @@ class ProductService {
      * @return bool Whether the stock changed.
      */
     public function reduce_stock( int $id, int $units ): bool {
+        return $this->change_stock( $id, -$units );
+    }
+
+    /**
+     * Puts units back into a product's own stock. A product that was sold out can be bought again. Does nothing when its
+     * stock is not counted.
+     *
+     * @param int $id    Product id.
+     * @param int $units Units that came back.
+     * @return bool Whether the stock changed.
+     */
+    public function add_stock( int $id, int $units ): bool {
+        return $units > 0 && $this->change_stock( $id, $units );
+    }
+
+    /**
+     * Changes a product's own stock count, never below 0, and the status that follows from it.
+     *
+     * @param int $id    Product id.
+     * @param int $delta Units added, or taken when negative.
+     * @return bool Whether the stock is counted.
+     */
+    private function change_stock( int $id, int $delta ): bool {
         global $wpdb;
 
         // Stock is part of the product's JSON meta, so two orders paid at the same moment take turns here; otherwise
@@ -374,11 +414,15 @@ class ProductService {
                 return false;
             }
 
-            $left                             = max( 0, (int) $quantity - $units );
+            $left                            = max( 0, (int) $quantity + $delta );
             $product->meta['stock_quantity'] = $left;
+            $status                          = $product->meta['stock_status'] ?? '';
 
-            if ( 0 === $left && 'backorder' !== ( $product->meta['stock_status'] ?? '' ) ) {
+            if ( 0 === $left && 'backorder' !== $status ) {
                 $product->meta['stock_status'] = 'out_of_stock';
+            } elseif ( $delta > 0 && (int) $quantity <= 0 && 'out_of_stock' === $status ) {
+                // Not when units were left: then the store itself took it out of sale.
+                $product->meta['stock_status'] = 'in_stock';
             }
 
             $product = $this->repository->update( $product );

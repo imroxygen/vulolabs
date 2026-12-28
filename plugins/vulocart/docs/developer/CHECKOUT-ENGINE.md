@@ -41,7 +41,7 @@ Because the callback is registered by the module's own `Module.php`, a module th
 `registry.ts` keeps its lists and exposes them on `window.vulocartCheckoutEngine`, so a separate bundle (vulocart-pro's storefront scripts) can use them without importing the module. The file is bundled into both `storefront.js` and the checkout block's `view.js`; whichever runs second reuses the first one's lists (`stores`), so nothing registered in between is lost:
 
 - `registerCheckoutStep( { id, render } )` maps a step id to a component. `render( context )` receives a `CheckoutStepContext`.
-- `registerCheckoutStepExtension( stepId, fn )` adds content inside an existing step (vulocart-pro's order notes and gift cards use the `review` step). The coupon field is not an extension: `OrderSummary` shows `CouponField` while the Coupons module is on (`vulocartFrontendData.couponsEnabled`), and it dispatches `vulocart:checkout-refresh` so the summary re-prices. An extension that changes the cart itself (vulocart-pro's order bumps) sends it as a `CustomEvent`: `detail: { pending: true }` before its request, which holds the pay and "Place order" buttons, then `detail: { cart }` with the new `CartResponse`, or no detail if the request failed.
+- `registerCheckoutStepExtension( stepId, fn )` adds content inside an existing step (vulocart-pro's order notes and gift cards use the `review` step). The step id `checkout` shows it above the steps, whichever one is open. The coupon field is not an extension: `OrderSummary` shows `CouponField` while the Coupons module is on (`vulocartFrontendData.couponsEnabled`), and it dispatches `vulocart:checkout-refresh` so the summary re-prices. An extension that changes the cart itself (vulocart-pro's order bumps) sends it as a `CustomEvent`: `detail: { pending: true }` before its request, which holds the pay and "Place order" buttons, then `detail: { cart }` with the new `CartResponse`, or no detail if the request failed.
 - `registerOrderPlacedHandler( fn )` runs after `POST /orders` succeeds and the order has an id. Handlers run in parallel and never delay the confirmation screen.
 - `registerPaymentMethodRenderer( methodId, fn )` supplies the widget of an online gateway for the Payment step.
 
@@ -65,7 +65,7 @@ In `single_page` mode every step is shown stacked with one "Place order" action;
 
 ### What the shopper (and the merchant) can change
 
-`options.ts` decides which steps and optional fields are shown: the site choice from Settings → Checkout (`checkout_steps`, `checkout_fields`) or an override set on a checkout block. Customer and Payment are always shown. `applyStepOptions()` limits and orders the steps; steps added by a module keep their place and Confirmation is never touched.
+`options.ts` decides which steps and optional fields are shown: the site choice from Settings → Checkout (`checkout_steps`, `checkout_fields`) or an override set on a checkout block. Customer and Payment are always shown. `applyStepOptions()` limits and orders the steps; steps added by a module keep their place and Confirmation is never touched. `visibleSteps()` then leaves out what this order does not need: Shipping when nothing ships, and Review when there is a Payment step, which takes over its extras and the Place order button. The block editor's preview uses the same functions.
 
 ## Sessions
 
