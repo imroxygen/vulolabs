@@ -142,11 +142,14 @@ class Export {
 			$this->add_folder( $zip, $root . '/' . $folder, $folder, array() );
 		}
 
-		foreach ( (array) glob( $root . '/{index.php,xmlrpc.php,wp-*.php,.htaccess}', GLOB_BRACE ) as $file ) {
+		foreach ( (array) glob( $root . '/{xmlrpc.php,wp-*.php,.htaccess}', GLOB_BRACE ) as $file ) {
 			if ( 'wp-config.php' !== basename( $file ) && is_file( $file ) ) {
 				$zip->addFile( $file, basename( $file ) );
 			}
 		}
+
+		// WordPress's index.php, which first sends a visitor of a new copy to the installer.
+		$zip->addFile( __DIR__ . '/index.tpl', 'index.php' );
 	}
 
 	/**
