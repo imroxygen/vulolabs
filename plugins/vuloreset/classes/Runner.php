@@ -107,7 +107,7 @@ class Runner {
 	}
 
 	/**
-	 * Copies the tables and files. The previous copy goes only once the new one is recorded.
+	 * Copies the tables and files. The previous copy goes only once the new one is complete.
 	 *
 	 * @return void
 	 * @throws \Throwable On failure, with nothing of the new copy left.
@@ -115,14 +115,19 @@ class Runner {
 	private function save() {
 		$store = VuloReset()->store;
 		$state = $store->read();
-		// Unguessable: it also names the folder of the saved files, inside wp-content.
+		// Unguessable, as it names the folder of the saved files, inside wp-content.
 		$token  = bin2hex( random_bytes( 16 ) );
+		$old    = $state['snapshot'] ?? null;
 		$path   = Files::uploads();
 		$tables = Database::site_tables();
 		$keys   = array();
 
-		// Noted before copying, so that what a killed save left behind can be removed.
+		// What a killed save left behind.
 		$this->discard( $state['pending'] ?? '' );
+		Database::drop( 't' );
+		Database::drop( 'o' );
+
+		// Noted before copying, so that it can be removed if this save is killed too.
 		$store->update( array( 'pending' => $token ) );
 
 		$folder = $store->directory() . '/copy-' . $token;
@@ -130,8 +135,8 @@ class Runner {
 		try {
 			$this->require_space( Files::measure( $path )['bytes'] + Content::bytes() );
 
-			foreach ( $tables as $index => $table ) {
-				Database::copy( $table, Database::name( 's', $token, $index ) );
+			foreach ( $tables as $table ) {
+				Database::copy( $table, Database::name( 't', $table ) );
 
 				$found = Database::foreign_keys( $table );
 
@@ -143,28 +148,63 @@ class Runner {
 			Files::copy( $path, $folder . '/uploads' );
 			Content::save( $folder );
 
+			$snapshot = array(
+				'token'        => $token,
+				'created'      => time(),
+				'site_url'     => get_option( 'siteurl' ),
+				'owner'        => VuloReset()->access->owner(),
+				'path'         => $path,
+				'content'      => true,
+				'tables'       => $tables,
+				'foreign_keys' => $keys,
+				'files'        => Files::measure( $folder ),
+			);
+
+			// Refused by a restore if the server stops between here and the end.
+			$store->update( array( 'snapshot' => $snapshot + array( 'unfinished' => true ) ) );
+
+			try {
+				$this->keep( $tables );
+			} catch ( \Throwable $error ) {
+				$store->update( array( 'snapshot' => $old ) );
+				throw $error;
+			}
+
 			$store->update(
 				array(
 					'pending'  => '',
-					'snapshot' => array(
-						'token'        => $token,
-						'created'      => time(),
-						'site_url'     => get_option( 'siteurl' ),
-						'owner'        => VuloReset()->access->owner(),
-						'path'         => $path,
-						'content'      => true,
-						'tables'       => $tables,
-						'foreign_keys' => $keys,
-						'files'        => Files::measure( $folder ),
-					),
+					'snapshot' => $snapshot,
 				)
 			);
 		} catch ( \Throwable $error ) {
+			Database::drop( 't' );
 			$this->discard( $token );
 			throw $error;
 		}
 
-		$this->discard( $state['snapshot']['token'] ?? '' );
+		Database::drop( 'o' );
+		$this->discard( $old['token'] ?? '' );
+	}
+
+	/**
+	 * Gives the tables just copied the saved names, in place of the previous ones.
+	 *
+	 * @param string[] $tables Tables that were copied.
+	 * @return void
+	 * @throws \RuntimeException If it fails. The previous ones are kept then.
+	 */
+	private function keep( array $tables ) {
+		$moves = array();
+
+		foreach ( Database::copies( 's' ) as $name => $saved ) {
+			$moves[ $saved ] = '_vro_' . $name;
+		}
+
+		foreach ( $tables as $table ) {
+			$moves[ Database::name( 't', $table ) ] = Database::name( 's', $table );
+		}
+
+		Database::rename( $moves );
 	}
 
 	/**
@@ -174,8 +214,6 @@ class Runner {
 	 * @throws \RuntimeException On failure.
 	 */
 	private function put_back() {
-		global $wpdb;
-
 		$snapshot = VuloReset()->store->read()['snapshot'];
 		$folder   = VuloReset()->store->directory() . '/copy-' . $snapshot['token'];
 
@@ -184,11 +222,10 @@ class Runner {
 		// The uploads folder as it was at setup; the current setting is not trusted.
 		$live    = Files::replaceable( $snapshot['path'] );
 		$staging = $live . '.vuloreset-new';
-		// Per install, so sites sharing a database do not collide.
-		$token = substr( md5( $wpdb->base_prefix ), 0, 12 );
 
 		// Leftovers of a restore that was killed.
-		Database::drop_by_token( $token, 'no' );
+		Database::drop( 'n' );
+		Database::drop( 'o' );
 		Files::delete( $staging );
 		Files::delete( $live . '.vuloreset-old' );
 		Content::clean();
@@ -199,8 +236,8 @@ class Runner {
 		$changes = array();
 
 		try {
-			foreach ( array_keys( $snapshot['tables'] ) as $index ) {
-				Database::copy( Database::name( 's', $snapshot['token'], $index ), Database::name( 'n', $token, $index ) );
+			foreach ( $snapshot['tables'] as $table ) {
+				Database::copy( Database::name( 's', $table ), Database::name( 'n', $table ) );
 			}
 
 			// Nothing uploaded or removed since the setup: no need to copy everything again.
@@ -211,11 +248,12 @@ class Runner {
 
 			Content::prepare( $folder, $changes );
 
-			$this->commit( $snapshot, $token, $changes );
+			$this->commit( $snapshot, $changes );
 		} finally {
 			// The replaced tables, or what was prepared and not used. "-old" files are not
 			// removed here: after a failure they may be the only copy of the live ones.
-			Database::drop_by_token( $token, 'no' );
+			Database::drop( 'n' );
+			Database::drop( 'o' );
 
 			foreach ( array_filter( $changes ) as $prepared ) {
 				Files::delete( $prepared );
@@ -248,12 +286,16 @@ class Runner {
 	private function check_copy( array $snapshot, $folder ) {
 		$damaged = __( 'The saved copy is incomplete, so nothing was changed. Click Update Setup to save a new one.', 'vuloreset' );
 
+		if ( ! empty( $snapshot['unfinished'] ) ) {
+			throw new \RuntimeException( $damaged );
+		}
+
 		if ( get_option( 'siteurl' ) !== $snapshot['site_url'] ) {
 			throw new \RuntimeException( __( 'The site address changed since the copy was saved, so nothing was changed. Click Update Setup.', 'vuloreset' ) );
 		}
 
-		foreach ( array_keys( $snapshot['tables'] ) as $index ) {
-			if ( ! Database::exists( Database::name( 's', $snapshot['token'], $index ) ) ) {
+		foreach ( $snapshot['tables'] as $table ) {
+			if ( ! Database::exists( Database::name( 's', $table ) ) ) {
 				throw new \RuntimeException( $damaged );
 			}
 		}
@@ -271,19 +313,23 @@ class Runner {
 	/**
 	 * Swaps the prepared files and tables in.
 	 *
-	 * @param array  $snapshot Saved copy.
-	 * @param string $token    Token of the prepared tables.
-	 * @param array  $changes  Live path => prepared path, empty to remove.
+	 * @param array $snapshot Saved copy.
+	 * @param array $changes  Live path => prepared path, empty to remove.
 	 * @return void
 	 * @throws \Throwable On failure, with the live site as it was.
 	 */
-	private function commit( array $snapshot, $token, array $changes ) {
+	private function commit( array $snapshot, array $changes ) {
 		global $wpdb;
 
-		$tables = array();
+		$moves = array();
 
-		foreach ( $snapshot['tables'] as $index => $table ) {
-			$tables[ $table ] = Database::name( 'n', $token, $index );
+		// Every live table moves out, also those added since the copy was saved.
+		foreach ( Database::site_tables() as $table ) {
+			$moves[ $table ] = Database::name( 'o', $table );
+		}
+
+		foreach ( $snapshot['tables'] as $table ) {
+			$moves[ Database::name( 'n', $table ) ] = $table;
 		}
 
 		// The owner stays logged in; everyone else is logged out.
@@ -302,7 +348,7 @@ class Runner {
 				$this->replace( $path, $prepared, $done );
 			}
 
-			Database::swap( $tables, $token );
+			Database::rename( $moves );
 		} catch ( \Throwable $error ) {
 			$this->undo( $done );
 			throw $error;
@@ -388,14 +434,13 @@ class Runner {
 	}
 
 	/**
-	 * Removes a saved copy.
+	 * Removes the saved files of a copy.
 	 *
-	 * @param string $token Token of the copy, or empty.
+	 * @param string $token Folder of its files, or empty.
 	 * @return void
 	 */
 	private function discard( $token ) {
 		if ( $token ) {
-			Database::drop_by_token( $token );
 			Files::delete( VuloReset()->store->directory() . '/copy-' . $token );
 		}
 	}

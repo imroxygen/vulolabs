@@ -42,6 +42,10 @@ $wpdb->query( "CREATE TABLE {$wpdb->prefix}vr_parent (id INT PRIMARY KEY) ENGINE
 $wpdb->query( "CREATE TABLE {$wpdb->prefix}vr_child (id INT PRIMARY KEY, parent INT, twice INT AS (parent * 2) STORED, FOREIGN KEY (parent) REFERENCES {$wpdb->prefix}vr_parent (id) ON DELETE CASCADE) ENGINE=InnoDB" );
 $wpdb->query( "INSERT INTO {$wpdb->prefix}vr_parent VALUES (0), (5)" );
 $wpdb->query( "INSERT INTO {$wpdb->prefix}vr_child (id, parent) VALUES (1, 5)" );
+// Its copy name would be over 64 characters.
+$long = $wpdb->prefix . 'vr_' . str_repeat( 'l', 55 );
+$wpdb->query( "DROP TABLE IF EXISTS `$long`, _vrn_{$wpdb->prefix}shop_posts" );
+$wpdb->query( "CREATE TABLE `$long` (v INT)" );
 // Another WordPress sharing the database.
 $wpdb->query( "CREATE TABLE {$wpdb->prefix}shop_options (v INT)" );
 $wpdb->query( "CREATE TABLE {$wpdb->prefix}shop_posts (v INT)" );
@@ -66,6 +70,11 @@ $state = $run( 'setup' );
 $check( ! empty( $state['snapshot'] ) && $state['last']['ok'], 'copy saved' );
 $check( ! in_array( "{$wpdb->prefix}shop_posts", $state['snapshot']['tables'], true ), 'other install left out of the copy' );
 $token = $state['snapshot']['token'];
+$db    = VuloReset\Snapshot\Database::class;
+$check( $db::exists( "_vrs_{$wpdb->posts}" ), 'copy carries the table name' );
+$check( 64 === strlen( $db::name( 's', $long ) ) && $db::exists( $db::name( 's', $long ) ), 'long table name copied' );
+// What a restore of the other install would have prepared.
+$wpdb->query( "CREATE TABLE _vrn_{$wpdb->prefix}shop_posts (v INT)" );
 
 // Demo users make a mess.
 update_option( 'blogname', 'Hacked' );
@@ -111,7 +120,9 @@ $check( ! file_exists( "$uploads/demo/junk.txt" ), 'junk file gone' );
 $check( ! file_exists( "$uploads.vuloreset-old" ) && ! file_exists( "$uploads.vuloreset-new" ), 'no leftover folders' );
 $check( is_plugin_active( VuloReset()->plugin_base ), 'plugin still active' );
 $check( (bool) get_user_meta( $owner, 'session_tokens', true ), 'owner stays logged in' );
-$check( ! $wpdb->get_col( "SHOW TABLES LIKE '\\_vr_{$state['snapshot']['token']}%'" ) === false, 'saved tables kept' );
+$check( $db::exists( "_vrs_{$wpdb->posts}" ), 'saved tables kept' );
+$check( $db::exists( "_vrn_{$wpdb->prefix}shop_posts" ), 'copies of the other install left alone' );
+$check( ! $db::exists( "_vrn_{$wpdb->posts}" ) && ! $db::exists( "_vro_{$wpdb->posts}" ), 'no working tables left over' );
 
 $check( "<?php\n// v1\n" === file_get_contents( "$plugins/vr-keep/vr-keep.php" ), 'changed plugin restored' );
 $check( file_exists( "$plugins/vr-gone/vr-gone.php" ), 'deleted plugin back' );
@@ -154,11 +165,27 @@ wp_cache_flush();
 $check( empty( $state['last']['ok'] ), 'failed swap reported' );
 $check( "<?php\n// before failure\n" === file_get_contents( "$plugins/vr-keep/vr-keep.php" ) && is_dir( "$plugins/vr-late" ) && ! glob( "$plugins/*.vuloreset-*" ), 'failed swap leaves the files as they were' );
 
-// Updating the setup replaces the old copy.
+// A failed update keeps the previous copy.
+$rows  = $wpdb->get_var( "SELECT option_value FROM _vrs_{$wpdb->options} WHERE option_name = 'blogname'" );
+$break = function ( $query ) {
+	return 0 === strpos( $query, 'RENAME TABLE' ) ? 'RENAME TABLE vr_no_such TO vr_other' : $query;
+};
+add_filter( 'query', $break );
+$wpdb->suppress_errors( true );
+$state = $run( 'setup' );
+$wpdb->suppress_errors( false );
+remove_filter( 'query', $break );
+$check( empty( $state['last']['ok'] ) && $token === $state['snapshot']['token'] && empty( $state['snapshot']['unfinished'] ), 'failed update keeps the previous details' );
+$check( $rows === $wpdb->get_var( "SELECT option_value FROM _vrs_{$wpdb->options} WHERE option_name = 'blogname'" ) && ! $db::copies( 't' ), 'failed update keeps the previous tables' );
+
+// Updating the setup refreshes the same tables.
+$wpdb->query( "DROP TABLE IF EXISTS `$long`" );
 $state = $run( 'setup' );
 $check( $state['last']['ok'], 'a successful save replaces the old error' );
-$check( $token !== $state['snapshot']['token'] && ! is_dir( VULORESET_DATA_DIR . "/copy-$token" ), 'old copy removed' );
-$check( ! $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( "_vrs{$token}_" ) . '%' ) ), 'old copy tables removed' );
+$check( $token !== $state['snapshot']['token'] && ! is_dir( VULORESET_DATA_DIR . "/copy-$token" ), 'old files removed' );
+$check( 'Untouched' === $wpdb->get_var( "SELECT option_value FROM _vrs_{$wpdb->options} WHERE option_name = 'blogname'" ), 'same table holds the new data' );
+$check( count( $db::copies( 's' ) ) === count( $state['snapshot']['tables'] ) && ! $db::exists( $db::name( 's', $long ) ), 'one saved table for each site table' );
+$check( ! $db::copies( 't' ) && ! $db::copies( 'o' ), 'no temporary tables after an update' );
 
 // Schedule.
 VuloReset()->settings->save( array( 'auto_reset' => true, 'interval' => 'hourly' ) );
@@ -253,7 +280,7 @@ $check( null === get_post( $post ) || 'Original post' !== get_post( $post )->pos
 $check( array( VuloReset()->plugin_base ) === array_values( get_option( 'active_plugins' ) ), 'only VuloReset active' );
 $check( VuloReset()->access->owner() === $fresh->ID, 'still the owner' );
 $check( false === VuloReset()->settings->all()['auto_reset'] && 0 === VuloReset()->store->read()['next'], 'auto restore off' );
-$check( VuloReset\Snapshot\Database::exists( VuloReset\Snapshot\Database::name( 's', $saved['token'], 0 ) ), 'saved setup kept' );
+$check( $db::exists( "_vrs_{$wpdb->posts}" ), 'saved setup kept' );
 $check( file_exists( "$uploads/demo/keep.txt" ), 'files kept' );
 $state = $run( 'reset' );
 wp_cache_flush();

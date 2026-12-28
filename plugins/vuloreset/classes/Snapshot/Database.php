@@ -16,21 +16,22 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Copies tables inside the same database, and swaps the copies in with one RENAME TABLE.
  *
- * Copies are named `_vr{kind}{token}_{number}`: kind `s` saved, `n` being prepared, `o` replaced,
- * `b` kept while a site reset runs.
+ * A copy carries the table's own name after `_vr{kind}_`, such as `_vrs_wp_posts`. Kinds: `s` saved,
+ * `t` being saved, `n` being restored, `o` replaced, `b` kept while a site reset runs.
  */
 class Database {
 
 	/**
-	 * The name of a copy.
+	 * The name of a copy. A name over MySQL's 64 characters is cut, with a hash to keep it unique.
 	 *
-	 * @param string $kind  s, n, o or b.
-	 * @param string $token Token of the saved copy or job.
-	 * @param int    $index Table number.
+	 * @param string $kind  s, t, n, o or b.
+	 * @param string $table Table being copied.
 	 * @return string
 	 */
-	public static function name( $kind, $token, $index ) {
-		return '_vr' . $kind . $token . '_' . (int) $index;
+	public static function name( $kind, $table ) {
+		$name = '_vr' . $kind . '_' . $table;
+
+		return strlen( $name ) <= 64 ? $name : substr( $name, 0, 55 ) . '_' . substr( md5( $table ), 0, 8 );
 	}
 
 	/**
@@ -62,14 +63,28 @@ class Database {
 			throw new \RuntimeException( __( 'The database tables could not be listed.', 'vuloreset' ) );
 		}
 
-		// Another install, e.g. `wp_shop_` beside `wp_`: it has its own options and posts tables.
+		return self::without_others( $tables, $tables );
+	}
+
+	/**
+	 * Leaves out the tables of another install, e.g. `wp_shop_` beside `wp_`: it has its own options
+	 * and posts tables.
+	 *
+	 * @param string[] $names Table names to filter, without any copy head.
+	 * @param string[] $live  Live tables, to recognise other installs by.
+	 * @return string[]
+	 */
+	private static function without_others( array $names, array $live ) {
+		global $wpdb;
+
+		$prefix = $wpdb->base_prefix;
 		$others = array();
 
-		foreach ( $tables as $table ) {
+		foreach ( $live as $table ) {
 			if ( 'options' === substr( $table, -7 ) ) {
 				$other = substr( $table, 0, -7 );
 
-				if ( $other !== $prefix && in_array( $other . 'posts', $tables, true ) ) {
+				if ( $other !== $prefix && 0 === strpos( $other, $prefix ) && in_array( $other . 'posts', $live, true ) ) {
 					$others[] = $other;
 				}
 			}
@@ -77,10 +92,10 @@ class Database {
 
 		return array_values(
 			array_filter(
-				$tables,
-				function ( $table ) use ( $others ) {
+				$names,
+				function ( $name ) use ( $others ) {
 					foreach ( $others as $other ) {
-						if ( 0 === strpos( $table, $other ) ) {
+						if ( 0 === strpos( $name, $other ) ) {
 							return false;
 						}
 					}
@@ -150,25 +165,17 @@ class Database {
 	}
 
 	/**
-	 * Puts prepared tables in place of the live ones, all in one statement.
+	 * Renames tables, all in one statement: either every table moves or none does.
 	 *
-	 * @param array  $tables Live name => prepared name.
-	 * @param string $token  Token naming the replaced tables.
+	 * @param array $moves Current name => new name, in the order to run them.
 	 * @return void
-	 * @throws \RuntimeException If the swap fails. Nothing has changed then.
+	 * @throws \RuntimeException If it fails. Nothing has changed then.
 	 */
-	public static function swap( array $tables, $token ) {
-		$live    = self::site_tables();
+	public static function rename( array $moves ) {
 		$renames = array();
-		$index   = 0;
 
-		// Tables added since the copy was saved go too.
-		foreach ( $live as $table ) {
-			$renames[] = "`{$table}` TO `" . self::name( 'o', $token, $index++ ) . '`';
-		}
-
-		foreach ( $tables as $table => $prepared ) {
-			$renames[] = "`{$prepared}` TO `{$table}`";
+		foreach ( $moves as $from => $to ) {
+			$renames[] = "`{$from}` TO `{$to}`";
 		}
 
 		self::run( 'SET FOREIGN_KEY_CHECKS = 0' );
@@ -181,27 +188,48 @@ class Database {
 	}
 
 	/**
-	 * Drops every copy carrying a token.
+	 * This site's copies of one kind. Copies of another install in the database are left out.
 	 *
-	 * @param string $token Token.
-	 * @param string $kinds Which kinds, from "snob".
-	 * @return void
+	 * @param string $kind s, t, n, o or b.
+	 * @return array<string, string> Name after the head => the copy's table.
 	 */
-	public static function drop_by_token( $token, $kinds = 'snob' ) {
+	public static function copies( $kind ) {
 		global $wpdb;
 
-		if ( ! preg_match( '/^[a-f0-9]{6,32}$/D', (string) $token ) ) {
-			return;
+		$head  = '_vr' . $kind . '_';
+		$list  = function ( $start ) use ( $wpdb ) {
+			return $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $start ) . '%' ) );
+		};
+		$names = array();
+
+		foreach ( $list( $head . $wpdb->base_prefix ) as $table ) {
+			$names[] = substr( $table, strlen( $head ) );
 		}
+
+		$copies = array();
+
+		foreach ( self::without_others( $names, $list( $wpdb->base_prefix ) ) as $name ) {
+			$copies[ $name ] = $head . $name;
+		}
+
+		return $copies;
+	}
+
+	/**
+	 * Drops this site's copies of one kind.
+	 *
+	 * @param string $kind s, t, n, o or b.
+	 * @return void
+	 */
+	public static function drop( $kind ) {
+		global $wpdb;
+
+		$copies = self::copies( $kind );
 
 		$wpdb->query( 'SET FOREIGN_KEY_CHECKS = 0' );
 
-		foreach ( str_split( $kinds ) as $kind ) {
-			$like = $wpdb->esc_like( '_vr' . $kind . $token . '_' ) . '%';
-
-			foreach ( $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $like ) ) as $table ) {
-				$wpdb->query( "DROP TABLE IF EXISTS `{$table}`" );
-			}
+		foreach ( $copies as $table ) {
+			$wpdb->query( "DROP TABLE IF EXISTS `{$table}`" );
 		}
 
 		$wpdb->query( 'SET FOREIGN_KEY_CHECKS = 1' );

@@ -68,13 +68,12 @@ class Site {
 		Runner::allow_long_run();
 
 		// A copy of every table first, so that a reset which fails halfway can be undone.
-		$token = substr( md5( $wpdb->base_prefix . 'site' ), 0, 12 );
-		$keys  = array();
+		$keys = array();
 
-		Database::drop_by_token( $token, 'b' );
+		Database::drop( 'b' );
 
-		foreach ( $tables as $index => $table ) {
-			Database::copy( $table, Database::name( 'b', $token, $index ) );
+		foreach ( $tables as $table ) {
+			Database::copy( $table, Database::name( 'b', $table ) );
 			$keys[ $table ] = Database::foreign_keys( $table );
 		}
 
@@ -122,9 +121,9 @@ class Site {
 				)
 			);
 
-			Database::drop_by_token( $token, 'b' );
+			Database::drop( 'b' );
 		} catch ( \Throwable $error ) {
-			$this->put_back( $tables, $keys, $token );
+			$this->put_back( $tables, $keys );
 			wp_set_current_user( $user->ID );
 
 			throw $error;
@@ -140,17 +139,14 @@ class Site {
 	 *
 	 * @param string[] $tables Table names.
 	 * @param array    $keys   Table => foreign keys, which the copies lack.
-	 * @param string   $token  Token of the copies.
 	 * @return void
 	 * @throws \RuntimeException If a table cannot be put back. The copies are kept then.
 	 */
-	private function put_back( array $tables, array $keys, $token ) {
-		global $wpdb;
-
+	private function put_back( array $tables, array $keys ) {
 		Database::run( 'SET FOREIGN_KEY_CHECKS = 0' );
 
-		foreach ( $tables as $index => $table ) {
-			$copy = Database::name( 'b', $token, $index );
+		foreach ( $tables as $table ) {
+			$copy = Database::name( 'b', $table );
 
 			// Never drop a table without its copy in hand.
 			if ( Database::exists( $copy ) ) {
