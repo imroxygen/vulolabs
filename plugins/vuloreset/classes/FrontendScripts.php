@@ -50,6 +50,13 @@ class FrontendScripts {
 				'apiUrl'            => untrailingslashit( get_rest_url() ),
 				'restUrl'           => VuloReset()->rest_namespace,
 				'nonce'             => wp_create_nonce( 'wp_rest' ),
+				'downloadUrl'       => add_query_arg(
+					array(
+						'action'   => Export::ACTION,
+						'_wpnonce' => wp_create_nonce( Export::ACTION ),
+					),
+					admin_url( 'admin-post.php' )
+				),
 				'version'           => VuloReset()->version,
 				// zyra's header and settings components read these on every VuloLabs screen.
 				'active_plugins'    => array(),

@@ -77,6 +77,7 @@ final class VuloReset {
 		$this->container['scheduler'] = new Scheduler();
 		$this->container['admin']     = new Admin();
 		$this->container['rest']      = new Rest();
+		$this->container['export']    = new Export();
 	}
 
 	/**

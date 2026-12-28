@@ -1,0 +1,276 @@
+<?php
+/**
+ * Full site download class file.
+ *
+ * @package VuloReset
+ */
+
+namespace VuloReset;
+
+use VuloReset\Snapshot\Database;
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL -- streams large files; table names come from the server's own list.
+
+/**
+ * Packs the whole site, as it is now, into one zip: WordPress, wp-content, the database and an
+ * installer (install.php) that sets it up on another server.
+ */
+class Export {
+
+	const ACTION = 'vuloreset_download';
+
+	/**
+	 * Constructor.
+	 */
+	public function __construct() {
+		add_action( 'admin_post_' . self::ACTION, array( $this, 'download' ) );
+	}
+
+	/**
+	 * Sends the zip to the owner.
+	 *
+	 * @return void
+	 */
+	public function download() {
+		if ( ! VuloReset()->access->can_manage() ) {
+			wp_die( esc_html__( 'Only the owner of VuloReset can do this.', 'vuloreset' ), '', array( 'response' => 403 ) );
+		}
+
+		check_admin_referer( self::ACTION );
+
+		$store = VuloReset()->store;
+
+		if ( ! $store->lock() ) {
+			wp_die( esc_html__( 'A save or restore is already running.', 'vuloreset' ), '', array( 'back_link' => true ) );
+		}
+
+		ignore_user_abort( true );
+		wp_raise_memory_limit( 'admin' );
+
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged
+		}
+
+		$zip   = $store->directory() . '/export-' . bin2hex( random_bytes( 16 ) ) . '.zip';
+		$error = '';
+
+		try {
+			$this->build( $zip );
+
+			while ( ob_get_level() ) {
+				ob_end_clean();
+			}
+
+			$name = sanitize_file_name( wp_parse_url( home_url(), PHP_URL_HOST ) . '-full-' . wp_date( 'Y-m-d' ) . '.zip' );
+
+			nocache_headers();
+			header( 'Content-Type: application/zip' );
+			header( 'Content-Disposition: attachment; filename="' . $name . '"' );
+			header( 'Content-Length: ' . filesize( $zip ) );
+
+			// A browser that stops the download must still reach the clean-up below.
+			readfile( $zip );
+		} catch ( \Throwable $failure ) {
+			$error = $failure->getMessage();
+		}
+
+		if ( file_exists( $zip ) ) {
+			unlink( $zip );
+		}
+
+		$store->unlock();
+
+		if ( $error ) {
+			wp_die( esc_html( $error ), '', array( 'back_link' => true ) );
+		}
+
+		exit;
+	}
+
+	/**
+	 * Writes the zip.
+	 *
+	 * @param string $target Zip file.
+	 * @return void
+	 * @throws \RuntimeException On failure.
+	 */
+	public function build( $target ) {
+		if ( ! class_exists( '\ZipArchive' ) ) {
+			throw new \RuntimeException( esc_html__( 'PHP\'s zip extension is needed for the download.', 'vuloreset' ) );
+		}
+
+		$zip = new \ZipArchive();
+
+		if ( true !== $zip->open( $target, \ZipArchive::CREATE | \ZipArchive::OVERWRITE ) ) {
+			throw new \RuntimeException( esc_html__( 'The zip could not be created. Check the permissions of wp-content.', 'vuloreset' ) );
+		}
+
+		// Unguessable, as it holds the whole database until the installer removes it.
+		$folder = 'vuloreset-install-' . bin2hex( random_bytes( 16 ) );
+		$dump   = $target . '.data';
+
+		try {
+			$this->dump( $dump );
+			$this->add_core( $zip );
+			$this->add_folder( $zip, untrailingslashit( WP_CONTENT_DIR ), 'wp-content', array() );
+
+			$zip->addFile( $dump, $folder . '/database.jsonl' );
+			$zip->addFile( __DIR__ . '/installer.tpl', 'install.php' );
+
+			if ( ! $zip->close() ) {
+				throw new \RuntimeException( esc_html__( 'The zip could not be written. Check the disk space.', 'vuloreset' ) );
+			}
+		} finally {
+			if ( file_exists( $dump ) ) {
+				unlink( $dump );
+			}
+		}
+	}
+
+	/**
+	 * Adds WordPress itself. Only its own files, and never wp-config.php with its passwords.
+	 *
+	 * @param \ZipArchive $zip Zip.
+	 * @return void
+	 */
+	private function add_core( \ZipArchive $zip ) {
+		$root = untrailingslashit( ABSPATH );
+
+		foreach ( array( 'wp-admin', WPINC ) as $folder ) {
+			$this->add_folder( $zip, $root . '/' . $folder, $folder, array() );
+		}
+
+		foreach ( (array) glob( $root . '/{index.php,xmlrpc.php,wp-*.php,.htaccess}', GLOB_BRACE ) as $file ) {
+			if ( 'wp-config.php' !== basename( $file ) && is_file( $file ) ) {
+				$zip->addFile( $file, basename( $file ) );
+			}
+		}
+	}
+
+	/**
+	 * Adds a folder. Links are followed, so the copy has the real files.
+	 *
+	 * @param \ZipArchive $zip     Zip.
+	 * @param string      $folder  Folder.
+	 * @param string      $name    Its name in the zip.
+	 * @param array       $parents Real paths above, to stop a link that loops.
+	 * @return void
+	 * @throws \RuntimeException If it cannot be read.
+	 */
+	private function add_folder( \ZipArchive $zip, $folder, $name, array $parents ) {
+		$real    = realpath( $folder );
+		$entries = $real ? scandir( $folder ) : false;
+
+		if ( false === $entries ) {
+			/* translators: %s: folder name. */
+			throw new \RuntimeException( esc_html( sprintf( __( 'Could not read %s. Check the file permissions.', 'vuloreset' ), $name ) ) );
+		}
+
+		if ( isset( $parents[ $real ] ) ) {
+			return;
+		}
+
+		$parents[ $real ] = true;
+		$zip->addEmptyDir( $name );
+
+		// Not part of the demo, or tied to this server.
+		$skip = array( '.', '..', '.git', 'node_modules' );
+
+		if ( 'wp-content' === $name ) {
+			$skip = array_merge( $skip, array( basename( VULORESET_DATA_DIR ), 'cache', 'upgrade', 'upgrade-temp-backup', 'object-cache.php', 'advanced-cache.php', 'db.php' ) );
+		}
+
+		foreach ( array_diff( $entries, $skip ) as $entry ) {
+			$path = $folder . '/' . $entry;
+
+			if ( '.log' === substr( $entry, -4 ) || realpath( $path ) === realpath( VULORESET_DATA_DIR ) ) {
+				continue;
+			}
+
+			if ( is_dir( $path ) ) {
+				$this->add_folder( $zip, $path, $name . '/' . $entry, $parents );
+			} elseif ( is_file( $path ) ) {
+				$zip->addFile( $path, $name . '/' . $entry );
+			}
+		}
+	}
+
+	/**
+	 * Writes the database, one JSON value per line. Text is base64, so any bytes survive.
+	 *
+	 * @param string $file File.
+	 * @return void
+	 * @throws \RuntimeException On failure.
+	 */
+	private function dump( $file ) {
+		global $wpdb;
+
+		$handle = fopen( $file, 'w' );
+		$write  = function ( array $line ) use ( $handle ) {
+			if ( ! $handle || false === fwrite( $handle, wp_json_encode( $line ) . "\n" ) ) {
+				throw new \RuntimeException( esc_html__( 'The database could not be written. Check the disk space.', 'vuloreset' ) );
+			}
+		};
+
+		$write(
+			array(
+				'site' => array(
+					'prefix'  => $wpdb->base_prefix,
+					'siteurl' => get_option( 'siteurl' ),
+					'home'    => get_option( 'home' ),
+					'path'    => untrailingslashit( wp_normalize_path( ABSPATH ) ),
+				),
+			)
+		);
+
+		foreach ( Database::site_tables() as $table ) {
+			$create  = $wpdb->get_row( "SHOW CREATE TABLE `{$table}`", ARRAY_N );
+			$columns = array();
+
+			foreach ( $wpdb->get_results( "SHOW COLUMNS FROM `{$table}`" ) as $column ) {
+				if ( ! preg_match( '/\b(VIRTUAL|STORED) GENERATED\b/i', $column->Extra ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+					$columns[] = $column->Field; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+				}
+			}
+
+			$write(
+				array(
+					'table'   => $table,
+					'create'  => $create[1],
+					'columns' => $columns,
+				)
+			);
+
+			$list   = '`' . implode( '`, `', $columns ) . '`';
+			$offset = 0;
+
+			do {
+				$rows = $wpdb->get_results( "SELECT {$list} FROM `{$table}` LIMIT {$offset}, 500", ARRAY_N );
+
+				if ( $wpdb->last_error ) {
+					throw new \RuntimeException( esc_html( $wpdb->last_error ) );
+				}
+
+				foreach ( $rows as $row ) {
+					$write(
+						array(
+							'row' => array_map(
+								function ( $value ) {
+									return null === $value ? null : base64_encode( $value ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+								},
+								$row
+							),
+						)
+					);
+				}
+
+				$offset += 500;
+				$found   = count( $rows );
+			} while ( 500 === $found );
+		}
+
+		fclose( $handle );
+	}
+}

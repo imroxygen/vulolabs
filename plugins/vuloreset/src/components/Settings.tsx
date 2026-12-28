@@ -1,3 +1,4 @@
+/* global vuloresetAppLocalizer */
 import { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { NoticeManager } from '@zyra/components';
@@ -300,6 +301,32 @@ const Settings = (props: StatusProps) => {
 					</aside>
 				</div>
 			)}
+
+			<section className="vr-card">
+				<div className="vr-card-head">
+					<h3>{__('Download full site', 'vuloreset')}</h3>
+				</div>
+				<div className="vr-card-body">
+					<p>
+						{__(
+							'One zip with WordPress, plugins, themes, uploads and the database, as the site is now. For a clean demo, click Restore Setup first.',
+							'vuloreset'
+						)}
+					</p>
+					<p className="vr-muted">
+						{__(
+							'To run it elsewhere: unzip into an empty folder on your server, open install.php and enter an empty database. Keep the zip private: it holds all users and data.',
+							'vuloreset'
+						)}
+					</p>
+					<a
+						className="vr-button is-primary"
+						href={vuloresetAppLocalizer.downloadUrl}
+					>
+						{__('Download zip', 'vuloreset')}
+					</a>
+				</div>
+			</section>
 
 			{status && <SiteReset {...props} />}
 		</div>
