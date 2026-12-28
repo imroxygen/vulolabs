@@ -74,18 +74,32 @@ function install( array $input, $data, $url ) {
 		}
 	}
 
-	$table   = '';
-	$columns = '';
+	// Many rows per statement and one commit at the end: far faster than a row at a time.
+	$limit = min( 1048576, (int) ( $db->query( 'SELECT @@max_allowed_packet' )->fetch_row()[0] / 2 ) );
+	$rows  = array();
+	$size  = 0;
+	$head  = '';
+	$flush = function () use ( $db, &$rows, &$size, &$head ) {
+		if ( $rows ) {
+			$db->query( $head . implode( ', ', $rows ) );
+			$rows = array();
+			$size = 0;
+		}
+	};
+
+	$db->autocommit( false );
 
 	while ( false !== ( $line = fgets( $handle ) ) ) {
 		$line = json_decode( $line, true );
 
 		if ( isset( $line['table'] ) ) {
+			$flush();
 			$table   = str_replace( '`', '``', $line['table'] );
 			$columns = '`' . implode( '`, `', $line['columns'] ) . '`';
 
 			$db->query( "DROP TABLE IF EXISTS `{$table}`" );
 			$db->query( $line['create'] );
+			$head = "INSERT INTO `{$table}` ({$columns}) VALUES ";
 			continue;
 		}
 
@@ -106,8 +120,18 @@ function install( array $input, $data, $url ) {
 			}
 		}
 
-		$db->query( "INSERT INTO `{$table}` ({$columns}) VALUES (" . implode( ', ', $values ) . ')' );
+		$row = '(' . implode( ', ', $values ) . ')';
+
+		if ( $size + strlen( $row ) > $limit ) {
+			$flush();
+		}
+
+		$rows[] = $row;
+		$size  += strlen( $row );
 	}
+
+	$flush();
+	$db->commit();
 
 	fclose( $handle );
 	write_config( $input, $prefix );

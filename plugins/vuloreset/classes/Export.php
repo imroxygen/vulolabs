@@ -21,6 +21,9 @@ class Export {
 
 	const ACTION = 'vuloreset_download';
 
+	// Already compressed: deflating them again costs time and saves next to nothing.
+	const STORED = '/\.(jpe?g|png|gif|webp|avif|mp3|mp4|m4a|mov|webm|ogg|zip|gz|tgz|bz2|xz|7z|rar|woff2?|pdf)$/i';
+
 	/**
 	 * Constructor.
 	 */
@@ -51,6 +54,11 @@ class Export {
 
 		if ( function_exists( 'set_time_limit' ) ) {
 			@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged
+		}
+
+		// Left by a download the server stopped. The lock means none is running now.
+		foreach ( (array) glob( $store->directory() . '/export-*' ) as $left ) {
+			unlink( $left );
 		}
 
 		$zip   = $store->directory() . '/export-' . bin2hex( random_bytes( 16 ) ) . '.zip';
@@ -195,8 +203,24 @@ class Export {
 			if ( is_dir( $path ) ) {
 				$this->add_folder( $zip, $path, $name . '/' . $entry, $parents );
 			} elseif ( is_file( $path ) ) {
-				$zip->addFile( $path, $name . '/' . $entry );
+				$this->add_file( $zip, $path, $name . '/' . $entry );
 			}
+		}
+	}
+
+	/**
+	 * Adds one file, compressing it only when that helps.
+	 *
+	 * @param \ZipArchive $zip  Zip.
+	 * @param string      $path File.
+	 * @param string      $name Its name in the zip.
+	 * @return void
+	 */
+	private function add_file( \ZipArchive $zip, $path, $name ) {
+		$zip->addFile( $path, $name );
+
+		if ( preg_match( self::STORED, $name ) ) {
+			$zip->setCompressionName( $name, \ZipArchive::CM_STORE );
 		}
 	}
 
@@ -246,34 +270,53 @@ class Export {
 				)
 			);
 
-			$list   = '`' . implode( '`, `', $columns ) . '`';
-			$offset = 0;
-
-			do {
-				$rows = $wpdb->get_results( "SELECT {$list} FROM `{$table}` LIMIT {$offset}, 500", ARRAY_N );
-
-				if ( $wpdb->last_error ) {
-					throw new \RuntimeException( esc_html( $wpdb->last_error ) );
-				}
-
-				foreach ( $rows as $row ) {
-					$write(
-						array(
-							'row' => array_map(
-								function ( $value ) {
-									return null === $value ? null : base64_encode( $value ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
-								},
-								$row
-							),
-						)
-					);
-				}
-
-				$offset += 500;
-				$found   = count( $rows );
-			} while ( 500 === $found );
+			$this->dump_rows( $table, $columns, $write );
 		}
 
 		fclose( $handle );
+	}
+
+	/**
+	 * Writes a table's rows, read one at a time so a big table needs no more memory than a small one.
+	 *
+	 * @param string   $table   Table.
+	 * @param string[] $columns Columns.
+	 * @param callable $write   Writes one line.
+	 * @return void
+	 * @throws \RuntimeException If the table cannot be read.
+	 */
+	private function dump_rows( $table, array $columns, callable $write ) {
+		global $wpdb;
+
+		// wpdb keeps a whole result in memory, so this one query goes to the connection itself.
+		// phpcs:disable WordPress.DB.RestrictedFunctions
+		$list   = '`' . implode( '`, `', $columns ) . '`';
+		$result = mysqli_query( $wpdb->dbh, "SELECT {$list} FROM `{$table}`", MYSQLI_USE_RESULT );
+
+		if ( ! $result ) {
+			throw new \RuntimeException( esc_html( mysqli_error( $wpdb->dbh ) ) );
+		}
+
+		try {
+			while ( $row = mysqli_fetch_row( $result ) ) { // phpcs:ignore WordPress.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+				$write(
+					array(
+						'row' => array_map(
+							function ( $value ) {
+								return null === $value ? null : base64_encode( (string) $value ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+							},
+							$row
+						),
+					)
+				);
+			}
+
+			if ( mysqli_errno( $wpdb->dbh ) ) {
+				throw new \RuntimeException( esc_html( mysqli_error( $wpdb->dbh ) ) );
+			}
+		} finally {
+			mysqli_free_result( $result );
+		}
+		// phpcs:enable WordPress.DB.RestrictedFunctions
 	}
 }
