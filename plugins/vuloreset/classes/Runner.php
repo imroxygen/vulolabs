@@ -263,7 +263,7 @@ class Runner {
 			throw new \RuntimeException( __( 'The saved copy has no plugins and themes in it, so nothing was changed. Click Update Setup.', 'vuloreset' ) );
 		}
 
-		if ( empty( $snapshot['path'] ) || ! is_dir( $folder ) || Files::measure( $folder ) !== $snapshot['files'] ) {
+		if ( ! is_dir( $folder ) || Files::measure( $folder ) !== $snapshot['files'] ) {
 			throw new \RuntimeException( $damaged );
 		}
 	}
@@ -317,7 +317,6 @@ class Runner {
 			@opcache_reset();
 		}
 
-		wp_cache_flush();
 		$wpdb->delete( $wpdb->usermeta, array( 'meta_key' => 'session_tokens' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		wp_cache_flush();
 

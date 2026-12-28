@@ -47,15 +47,6 @@ final class VuloReset {
 		register_uninstall_hook( $file, array( Install::class, 'uninstall' ) );
 
 		add_filter( 'cron_schedules', array( Scheduler::class, 'intervals' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- five minutes, to notice a due reset.
-		add_action( 'plugins_loaded', array( $this, 'init_plugin' ) );
-	}
-
-	/**
-	 * Boots once every active plugin has loaded.
-	 *
-	 * @return void
-	 */
-	public function init_plugin() {
 		add_action( 'init', array( $this, 'init_classes' ), 0 );
 	}
 

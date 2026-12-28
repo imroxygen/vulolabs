@@ -8,7 +8,6 @@ declare global {
 		version: string;
 		active_plugins: string[];
 		is_data_populated: boolean;
-		active_modules: string[];
 	};
 }
 

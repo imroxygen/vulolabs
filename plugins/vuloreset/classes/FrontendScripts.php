@@ -61,7 +61,6 @@ class FrontendScripts {
 				// zyra's header and settings components read these on every VuloLabs screen.
 				'active_plugins'    => array(),
 				'is_data_populated' => false,
-				'active_modules'    => array(),
 			)
 		);
 	}
