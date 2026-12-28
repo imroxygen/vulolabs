@@ -203,6 +203,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
 		$done = true;
 
 		unlink( $found[0] );
+		is_file( dirname( $found[0] ) . '/.htaccess' ) && unlink( dirname( $found[0] ) . '/.htaccess' );
 		rmdir( dirname( $found[0] ) );
 		unlink( __FILE__ );
 	} catch ( Throwable $failure ) {

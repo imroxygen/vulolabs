@@ -49,10 +49,8 @@ class Settings {
 	public function save( array $input ) {
 		$settings = $this->all();
 
-		foreach ( array( 'auto_reset' ) as $key ) {
-			if ( array_key_exists( $key, $input ) ) {
-				$settings[ $key ] = rest_sanitize_boolean( $input[ $key ] );
-			}
+		if ( array_key_exists( 'auto_reset', $input ) ) {
+			$settings['auto_reset'] = rest_sanitize_boolean( $input['auto_reset'] );
 		}
 
 		if ( in_array( $input['interval'] ?? null, self::INTERVALS, true ) ) {

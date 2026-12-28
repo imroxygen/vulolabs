@@ -62,6 +62,7 @@ class Install {
 		// Only what VuloReset made: the folder is configurable and may hold other things.
 		$made = array_merge(
 			(array) glob( VULORESET_DATA_DIR . '/copy-*' ),
+			(array) glob( VULORESET_DATA_DIR . '/export-*' ),
 			(array) glob( VULORESET_DATA_DIR . '/state.*' )
 		);
 

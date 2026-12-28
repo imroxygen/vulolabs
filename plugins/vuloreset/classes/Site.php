@@ -64,11 +64,7 @@ class Site {
 		$home    = get_option( 'home' );
 		$tables  = Database::site_tables();
 
-		ignore_user_abort( true );
-
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-		}
+		Runner::allow_long_run();
 
 		// Other plugins react to the new install before their own tables exist; keep that quiet.
 		ob_start();

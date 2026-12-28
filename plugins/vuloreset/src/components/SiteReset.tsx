@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import Icon from './Icon';
 import { request, StatusProps } from './useStatus';
 
-/** The WP Reset style reset: a fresh WordPress install. Nothing to do with restoring the demo. */
+/** Turns the site into a fresh WordPress install. Nothing to do with restoring the demo. */
 const SiteReset = ({ status, busy }: StatusProps) => {
 	const [word, setWord] = useState('');
 	const [working, setWorking] = useState(false);

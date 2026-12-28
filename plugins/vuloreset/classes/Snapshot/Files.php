@@ -169,31 +169,33 @@ class Files {
 	}
 
 	/**
-	 * Counts the files in a folder and their bytes.
+	 * Counts the files and bytes of a file or folder. Links are not counted.
 	 *
-	 * @param string $directory Folder.
+	 * @param string $path File or folder.
 	 * @return array{count: int, bytes: int}
 	 */
-	public static function measure( $directory ) {
+	public static function measure( $path ) {
 		$total = array(
 			'count' => 0,
 			'bytes' => 0,
 		);
 
-		foreach ( is_dir( $directory ) ? (array) scandir( $directory ) : array() as $entry ) {
-			$path = $directory . '/' . $entry;
+		if ( is_link( $path ) ) {
+			return $total;
+		}
 
-			if ( '.' === $entry || '..' === $entry || is_link( $path ) ) {
-				continue;
-			}
+		if ( is_file( $path ) ) {
+			return array(
+				'count' => 1,
+				'bytes' => (int) filesize( $path ),
+			);
+		}
 
-			if ( is_dir( $path ) ) {
-				$inner           = self::measure( $path );
+		foreach ( is_dir( $path ) ? (array) scandir( $path ) : array() as $entry ) {
+			if ( '.' !== $entry && '..' !== $entry ) {
+				$inner           = self::measure( $path . '/' . $entry );
 				$total['count'] += $inner['count'];
 				$total['bytes'] += $inner['bytes'];
-			} else {
-				++$total['count'];
-				$total['bytes'] += (int) filesize( $path );
 			}
 		}
 

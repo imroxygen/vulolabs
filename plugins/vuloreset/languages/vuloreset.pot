@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T08:47:14+00:00\n"
+"POT-Creation-Date: 2026-12-28T06:51:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vuloreset\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: vuloreset.php
-msgid "Keep demo sites clean. Save your finished setup once, and VuloReset puts the database and uploads back on a schedule."
+msgid "Keep demo sites clean. Save your finished setup once, and VuloReset puts the database, plugins, themes and uploads back on a schedule."
 msgstr ""
 
 #. Author of the plugin
@@ -38,45 +38,84 @@ msgstr ""
 msgid "Setup"
 msgstr ""
 
-#: classes/Install.php:28
-msgid "VuloReset does not support multisite."
-msgstr ""
-
+#: classes/Export.php:41
 #: classes/Rest.php:58
 msgid "Only the owner of VuloReset can do this."
+msgstr ""
+
+#: classes/Export.php:49
+#: classes/Runner.php:78
+#: classes/Site.php:35
+msgid "A save or restore is already running."
+msgstr ""
+
+#: classes/Export.php:104
+msgid "PHP's zip extension is needed for the download."
+msgstr ""
+
+#: classes/Export.php:110
+msgid "The zip could not be created. Check the permissions of wp-content."
+msgstr ""
+
+#: classes/Export.php:127
+msgid "The zip could not be written. Check the disk space."
+msgstr ""
+
+#. translators: %s: folder name.
+#: classes/Export.php:175
+#: classes/Snapshot/Content.php:58
+#, php-format
+msgid "Could not read %s. Check the file permissions."
+msgstr ""
+
+#: classes/Export.php:236
+msgid "The database could not be written. Check the disk space."
+msgstr ""
+
+#: classes/Install.php:28
+msgid "VuloReset does not support multisite."
 msgstr ""
 
 #: classes/Rest.php:131
 msgid "Type reset to confirm."
 msgstr ""
 
-#: classes/Runner.php:57
-#: classes/Site.php:35
-msgid "A save or restore is already running."
-msgstr ""
-
-#: classes/Runner.php:62
+#: classes/Runner.php:83
 msgid "There is no saved copy yet. Click Setup Done first."
 msgstr ""
 
-#: classes/Runner.php:76
+#: classes/Runner.php:92
 msgid "Not finished. If this stays, the server stopped it: PHP's time or memory limit is probably too low."
 msgstr ""
 
-#: classes/Runner.php:218
+#: classes/Runner.php:249
 msgid "The saved copy is incomplete, so nothing was changed. Click Update Setup to save a new one."
 msgstr ""
 
-#: classes/Runner.php:221
+#: classes/Runner.php:252
 msgid "The site address changed since the copy was saved, so nothing was changed. Click Update Setup."
 msgstr ""
 
-#: classes/Runner.php:253
-msgid "The uploads folder could not be replaced. Check the permissions of wp-content."
+#: classes/Runner.php:263
+msgid "The saved copy has no plugins and themes in it, so nothing was changed. Click Update Setup."
 msgstr ""
 
-#: classes/Runner.php:359
+#. translators: %s: file or folder name.
+#: classes/Runner.php:345
+#, php-format
+msgid "%s could not be replaced. Check the permissions of wp-content."
+msgstr ""
+
+#: classes/Runner.php:431
 msgid "There is not enough free disk space."
+msgstr ""
+
+#: classes/Snapshot/Content.php:125
+msgid "The saved copy could not be written. Check the disk space and permissions."
+msgstr ""
+
+#: classes/Snapshot/Content.php:170
+msgid "A folder in wp-content could not be created. Check the permissions."
 msgstr ""
 
 #: classes/Snapshot/Database.php:47
@@ -98,16 +137,16 @@ msgid "The uploads folder is in an unusual place, so VuloReset will not replace 
 msgstr ""
 
 #. translators: %s: file name.
-#: classes/Snapshot/Files.php:240
+#: classes/Snapshot/Files.php:238
 #, php-format
 msgid "Could not copy %s. Check the disk space and file permissions."
 msgstr ""
 
-#: classes/Snapshot/Store.php:57
+#: classes/Snapshot/Store.php:60
 msgid "The folder for the saved copy could not be created. Check that wp-content is writable."
 msgstr ""
 
-#: classes/Snapshot/Store.php:99
+#: classes/Snapshot/Store.php:102
 msgid "VuloReset could not save its settings. Check the disk space and permissions."
 msgstr ""
 
@@ -120,7 +159,7 @@ msgid "Restore the saved setup now?"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Everything added or changed since the setup was saved will be removed, and other users will be logged out."
+msgid "Everything added or changed since the setup was saved, including plugins and themes, will be removed, and other users will be logged out."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -344,7 +383,7 @@ msgid "To change the demo later: Restore Setup, make your change, then Update Se
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Plugin and theme files are not restored."
+msgid "Plugins and themes are restored too: ones added later are removed, updates are undone."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -405,4 +444,20 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Good to know"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Download full site"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "One zip with WordPress, plugins, themes, uploads and the database, as the site is now. For a clean demo, click Restore Setup first."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "To run it elsewhere: unzip into an empty folder on your server, open install.php and enter an empty database. Keep the zip private: it holds all users and data."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Download zip"
 msgstr ""

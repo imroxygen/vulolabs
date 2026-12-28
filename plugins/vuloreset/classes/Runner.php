@@ -26,6 +26,20 @@ defined( 'ABSPATH' ) || exit;
 class Runner {
 
 	/**
+	 * Lets a long job finish, even if the browser leaves.
+	 *
+	 * @return void
+	 */
+	public static function allow_long_run() {
+		ignore_user_abort( true );
+		wp_raise_memory_limit( 'admin' );
+
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+		}
+	}
+
+	/**
 	 * Saves the site as the setup to return to.
 	 *
 	 * @return true|\WP_Error True when it ran; how it went is the last result.
@@ -54,7 +68,13 @@ class Runner {
 	private function run( $type, $trigger ) {
 		$store = VuloReset()->store;
 
-		if ( ! $store->lock() ) {
+		try {
+			$locked = $store->lock();
+		} catch ( \RuntimeException $error ) {
+			return new \WP_Error( 'vuloreset_failed', $error->getMessage(), array( 'status' => 500 ) );
+		}
+
+		if ( ! $locked ) {
 			return new \WP_Error( 'vuloreset_busy', __( 'A save or restore is already running.', 'vuloreset' ), array( 'status' => 409 ) );
 		}
 
@@ -63,12 +83,7 @@ class Runner {
 			return new \WP_Error( 'vuloreset_no_copy', __( 'There is no saved copy yet. Click Setup Done first.', 'vuloreset' ), array( 'status' => 400 ) );
 		}
 
-		ignore_user_abort( true );
-		wp_raise_memory_limit( 'admin' );
-
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-		}
+		self::allow_long_run();
 
 		$message = '';
 

@@ -103,13 +103,7 @@ class Content {
 
 		foreach ( self::roots() as $live ) {
 			foreach ( self::entries( $live, $live ) as $entry ) {
-				$path = $live . '/' . $entry;
-
-				if ( is_dir( $path ) && ! is_link( $path ) ) {
-					$bytes += Files::measure( $path )['bytes'];
-				} elseif ( is_file( $path ) ) {
-					$bytes += (int) filesize( $path );
-				}
+				$bytes += Files::measure( $live . '/' . $entry )['bytes'];
 			}
 		}
 

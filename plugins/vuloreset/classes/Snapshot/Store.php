@@ -23,6 +23,9 @@ class Store {
 
 	const GUARD = "<?php exit; ?>\n";
 
+	// Closes a folder to web requests on Apache.
+	const DENY = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n";
+
 	/**
 	 * Data directory.
 	 *
@@ -59,7 +62,7 @@ class Store {
 
 		if ( ! file_exists( $this->directory . '/index.php' ) ) {
 			file_put_contents( $this->directory . '/index.php', "<?php\n// Silence is golden.\n" );
-			file_put_contents( $this->directory . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n" );
+			file_put_contents( $this->directory . '/.htaccess', self::DENY );
 		}
 
 		return $this->directory;

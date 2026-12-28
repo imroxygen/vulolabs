@@ -244,4 +244,19 @@ wp_cache_flush();
 $check( $state['last']['ok'] && get_post( $post ) && get_option( 'blogname' ), 'Restore Setup brings the demo back: ' . $state['last']['message'] );
 $check( VuloReset()->access->owner() === $owner, 'owner restored with it' );
 
+// The full site download.
+$file = VuloReset()->store->directory() . '/export-test.zip';
+VuloReset()->export->build( $file );
+$zip = new ZipArchive();
+$zip->open( $file );
+$names = array();
+for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+	$names[] = $zip->getNameIndex( $i );
+}
+$zip->close();
+unlink( $file );
+$check( in_array( 'install.php', $names, true ) && in_array( 'index.php', $names, true ) && preg_grep( '#^vuloreset-install-[a-f0-9]+/database\.jsonl$#', $names ), 'download has the installer and database' );
+$check( preg_grep( '#^vuloreset-install-[a-f0-9]+/\.htaccess$#', $names ), 'database file closed to the web' );
+$check( ! in_array( 'wp-config.php', $names, true ) && ! preg_grep( '#^wp-content/vuloreset-data#', $names ), 'no passwords file or saved copy in the download' );
+
 WP_CLI::success( 'All checks passed.' );

@@ -49,12 +49,7 @@ class Export {
 			wp_die( esc_html__( 'A save or restore is already running.', 'vuloreset' ), '', array( 'back_link' => true ) );
 		}
 
-		ignore_user_abort( true );
-		wp_raise_memory_limit( 'admin' );
-
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged
-		}
+		Runner::allow_long_run();
 
 		// Left by a download the server stopped. The lock means none is running now.
 		foreach ( (array) glob( $store->directory() . '/export-*' ) as $left ) {
@@ -125,6 +120,7 @@ class Export {
 			$this->add_folder( $zip, untrailingslashit( WP_CONTENT_DIR ), 'wp-content', array() );
 
 			$zip->addFile( $dump, $folder . '/database.jsonl' );
+			$zip->addFromString( $folder . '/.htaccess', Snapshot\Store::DENY );
 			$zip->addFile( __DIR__ . '/installer.tpl', 'install.php' );
 
 			if ( ! $zip->close() ) {
@@ -298,7 +294,7 @@ class Export {
 		}
 
 		try {
-			while ( $row = mysqli_fetch_row( $result ) ) { // phpcs:ignore WordPress.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+			while ( $row = mysqli_fetch_row( $result ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
 				$write(
 					array(
 						'row' => array_map(
