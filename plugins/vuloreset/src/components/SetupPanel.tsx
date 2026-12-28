@@ -28,7 +28,7 @@ const SetupPanel = ({ status, busy, run }: StatusProps) => {
 		reset: {
 			title: __('Restore the saved setup now?', 'vuloreset'),
 			text: __(
-				'Everything added or changed since the setup was saved will be removed, and other users will be logged out.',
+				'Everything added or changed since the setup was saved, including plugins and themes, will be removed, and other users will be logged out.',
 				'vuloreset'
 			),
 			button: __('Yes, restore now', 'vuloreset'),

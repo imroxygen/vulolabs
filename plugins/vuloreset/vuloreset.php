@@ -2,7 +2,7 @@
 /**
  * Plugin Name: VuloReset
  * Plugin URI: https://vulolabs.com/
- * Description: Keep demo sites clean. Save your finished setup once, and VuloReset puts the database and uploads back on a schedule.
+ * Description: Keep demo sites clean. Save your finished setup once, and VuloReset puts the database, plugins, themes and uploads back on a schedule.
  * Version: 1.0.0
  * Author: VuloLabs
  * Author URI: https://vulolabs.com/

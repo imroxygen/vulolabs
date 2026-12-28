@@ -107,7 +107,10 @@ const Settings = (props: StatusProps) => {
 			'To change the demo later: Restore Setup, make your change, then Update Setup.',
 			'vuloreset'
 		),
-		__('Plugin and theme files are not restored.', 'vuloreset'),
+		__(
+			'Plugins and themes are restored too: ones added later are removed, updates are undone.',
+			'vuloreset'
+		),
 		__(
 			'A restore runs when someone visits the site, so it can be a little late.',
 			'vuloreset'

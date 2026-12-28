@@ -3,7 +3,7 @@
  * End-to-end test on a real site: save, change everything, reset, compare.
  *
  * Run with `wp eval-file tests/integration/reset.php` on a THROWAWAY site: it rewrites the database
- * and the uploads folder.
+ * and wp-content.
  *
  * @package VuloReset
  */
@@ -51,6 +51,17 @@ $post = wp_insert_post( array( 'post_title' => 'Original post', 'post_status' =>
 
 add_role( 'demo_role', 'Demo role', array( 'read' => true ) );
 
+$plugins = WP_PLUGIN_DIR;
+$themes  = get_theme_root();
+foreach ( array( "$plugins/vr-keep", "$plugins/vr-gone", "$themes/vr-theme", WPMU_PLUGIN_DIR ) as $folder ) {
+	wp_mkdir_p( $folder );
+}
+file_put_contents( "$plugins/vr-keep/vr-keep.php", "<?php\n// v1\n" );
+file_put_contents( "$plugins/vr-gone/vr-gone.php", "<?php\n// stays\n" );
+file_put_contents( "$themes/vr-theme/style.css", '/* v1 */' );
+file_put_contents( WP_CONTENT_DIR . '/vr-dropin.txt', 'v1' );
+$untouched = fileinode( "$themes/vr-theme" );
+
 $state = $run( 'setup' );
 $check( ! empty( $state['snapshot'] ) && $state['last']['ok'], 'copy saved' );
 $check( ! in_array( "{$wpdb->prefix}shop_posts", $state['snapshot']['tables'], true ), 'other install left out of the copy' );
@@ -68,6 +79,17 @@ file_put_contents( "$uploads/demo/keep.txt", 'vandalised' );
 unlink( "$uploads/demo/deep/two.txt" );
 file_put_contents( "$uploads/demo/junk.txt", 'junk' );
 WP_Session_Tokens::get_instance( $owner )->create( time() + 3600 );
+// ...and with the code.
+file_put_contents( "$plugins/vr-keep/vr-keep.php", "<?php\n// version two\n" );
+VuloReset\Snapshot\Files::delete( "$plugins/vr-gone" );
+wp_mkdir_p( "$plugins/vr-added" );
+file_put_contents( "$plugins/vr-added/vr-added.php", "<?php\n" );
+wp_mkdir_p( "$themes/vr-added-theme" );
+file_put_contents( WPMU_PLUGIN_DIR . '/vr-backdoor.php', "<?php\n" );
+file_put_contents( WP_CONTENT_DIR . '/vr-dropin.txt', 'changed' );
+wp_mkdir_p( WP_CONTENT_DIR . '/cache' );
+file_put_contents( WP_CONTENT_DIR . '/cache/vr-page.html', 'cached' );
+file_put_contents( VuloReset()->plugin_path . 'vr-own.txt', 'mine' );
 
 $state = $run( 'reset' );
 wp_cache_flush();
@@ -91,6 +113,18 @@ $check( is_plugin_active( VuloReset()->plugin_base ), 'plugin still active' );
 $check( (bool) get_user_meta( $owner, 'session_tokens', true ), 'owner stays logged in' );
 $check( ! $wpdb->get_col( "SHOW TABLES LIKE '\\_vr_{$state['snapshot']['token']}%'" ) === false, 'saved tables kept' );
 
+$check( "<?php\n// v1\n" === file_get_contents( "$plugins/vr-keep/vr-keep.php" ), 'changed plugin restored' );
+$check( file_exists( "$plugins/vr-gone/vr-gone.php" ), 'deleted plugin back' );
+$check( ! file_exists( "$plugins/vr-added" ) && ! file_exists( "$themes/vr-added-theme" ), 'added plugin and theme gone' );
+$check( ! file_exists( WPMU_PLUGIN_DIR . '/vr-backdoor.php' ), 'added must-use plugin gone' );
+$check( 'v1' === file_get_contents( WP_CONTENT_DIR . '/vr-dropin.txt' ), 'wp-content file restored' );
+clearstatcache();
+$check( $untouched === fileinode( "$themes/vr-theme" ), 'unchanged theme not touched' );
+$check( file_exists( WP_CONTENT_DIR . '/cache/vr-page.html' ) && file_exists( VuloReset()->plugin_path . 'vr-own.txt' ), 'cache and VuloReset left alone' );
+$left = array_merge( glob( "$plugins/*.vuloreset-*" ), glob( "$themes/*.vuloreset-*" ), glob( WP_CONTENT_DIR . '/*.vuloreset-*' ), glob( WPMU_PLUGIN_DIR . '/*.vuloreset-*' ) );
+$check( ! $left, 'no leftovers: ' . implode( ', ', $left ) );
+unlink( VuloReset()->plugin_path . 'vr-own.txt' );
+
 // A second reset works from the same copy.
 update_option( 'blogname', 'Again' );
 $state = $run( 'reset' );
@@ -99,11 +133,26 @@ $check( ! empty( $state['last']['ok'] ) && 'Golden demo' === get_option( 'blogna
 
 // A damaged copy changes nothing.
 update_option( 'blogname', 'Untouched' );
-file_put_contents( VULORESET_DATA_DIR . "/copy-$token/demo/extra.txt", 'x' );
+file_put_contents( VULORESET_DATA_DIR . "/copy-$token/uploads/demo/extra.txt", 'x' );
 $state = $run( 'reset' );
 wp_cache_flush();
 $check( empty( $state['last']['ok'] ) && 'Untouched' === get_option( 'blogname' ), 'damaged copy refused' );
-unlink( VULORESET_DATA_DIR . "/copy-$token/demo/extra.txt" );
+unlink( VULORESET_DATA_DIR . "/copy-$token/uploads/demo/extra.txt" );
+
+// A table swap that fails puts the files back.
+file_put_contents( "$plugins/vr-keep/vr-keep.php", "<?php\n// before failure\n" );
+wp_mkdir_p( "$plugins/vr-late" );
+$break = function ( $query ) {
+	return 0 === strpos( $query, 'RENAME TABLE' ) ? 'RENAME TABLE vr_no_such TO vr_other' : $query;
+};
+add_filter( 'query', $break );
+$wpdb->suppress_errors( true );
+$state = $run( 'reset' );
+$wpdb->suppress_errors( false );
+remove_filter( 'query', $break );
+wp_cache_flush();
+$check( empty( $state['last']['ok'] ), 'failed swap reported' );
+$check( "<?php\n// before failure\n" === file_get_contents( "$plugins/vr-keep/vr-keep.php" ) && is_dir( "$plugins/vr-late" ) && ! glob( "$plugins/*.vuloreset-*" ), 'failed swap leaves the files as they were' );
 
 // Updating the setup replaces the old copy.
 $state = $run( 'setup' );
@@ -145,7 +194,7 @@ $check( in_array( VuloReset()->plugin_base, (array) get_option( 'active_plugins'
 wp_set_current_user( $owner );
 
 // A tampered uploads setting must not be what gets replaced.
-$victim = WP_CONTENT_DIR . '/vr-victim';
+$victim = WP_CONTENT_DIR . '/cache/vr-victim'; // Outside what a restore syncs.
 wp_mkdir_p( $victim );
 file_put_contents( "$victim/precious.txt", 'keep me' );
 wp_set_current_user( 0 );

@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Keep demo sites clean. Save your finished setup once, and VuloReset puts the database and uploads back on a schedule.
+Keep demo sites clean. Save your finished setup once, and VuloReset puts the database, plugins, themes and uploads back on a schedule.
 
 == Description ==
 
@@ -40,11 +40,12 @@ Deletes all content, users and settings, like a new WordPress install: the defau
 
 * Use it only on demo sites. A reset permanently removes everything added after the setup was saved.
 * It is not a backup: the saved copy is in the same database and server as the site.
-* The database (tables with this site's prefix) and the uploads folder are reset. Plugin and theme files are not.
+* Restored: the database (tables with this site's prefix) and wp-content, including plugins, themes, must-use plugins, uploads, languages and drop-ins. Anything added there after the setup is removed, and updates are undone.
+* Not restored: WordPress core files, wp-config.php, files outside wp-content, caches, log files and VuloReset itself.
 * Demo users other than the owner are logged out at each reset.
 * Automatic resets use WP-Cron, which runs when someone visits the site, so a reset can be a few minutes late or wait for the next visit. For exact times, have your server call wp-cron.php every few minutes.
 * Turn off real email and use payment test mode on demo sites.
-* The disk needs room for two extra copies of the uploads folder while resetting.
+* The disk needs room for the saved copy of wp-content, plus the files being replaced during a restore.
 * Multisite is not supported.
 
 = If the owner account is lost =

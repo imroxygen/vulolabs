@@ -96,36 +96,29 @@ class Files {
 	}
 
 	/**
-	 * Whether two folders hold the same files, by name, size and modification time.
+	 * Whether two files or folders are the same, by name, size and modification time.
 	 *
-	 * @param string $first  Folder.
-	 * @param string $second Folder.
+	 * @param string $first  File or folder.
+	 * @param string $second File or folder.
 	 * @return bool
 	 */
 	public static function same( $first, $second ) {
-		$entries = @scandir( $first );
+		if ( is_link( $first ) || is_link( $second ) ) {
+			return is_link( $first ) && is_link( $second ) && readlink( $first ) === readlink( $second );
+		}
+
+		if ( ! is_dir( $first ) && ! is_dir( $second ) ) {
+			return is_file( $first ) && is_file( $second ) && filesize( $first ) === filesize( $second ) && filemtime( $first ) === filemtime( $second );
+		}
+
+		$entries = is_dir( $first ) && is_dir( $second ) ? @scandir( $first ) : false;
 
 		if ( false === $entries || @scandir( $second ) !== $entries ) {
 			return false;
 		}
 
 		foreach ( $entries as $entry ) {
-			if ( '.' === $entry || '..' === $entry ) {
-				continue;
-			}
-
-			$a = $first . '/' . $entry;
-			$b = $second . '/' . $entry;
-
-			if ( is_link( $a ) || is_link( $b ) ) {
-				$same = is_link( $a ) && is_link( $b ) && readlink( $a ) === readlink( $b );
-			} elseif ( is_dir( $a ) || is_dir( $b ) ) {
-				$same = is_dir( $a ) && is_dir( $b ) && self::same( $a, $b );
-			} else {
-				$same = filesize( $a ) === filesize( $b ) && filemtime( $a ) === filemtime( $b );
-			}
-
-			if ( ! $same ) {
+			if ( '.' !== $entry && '..' !== $entry && ! self::same( $first . '/' . $entry, $second . '/' . $entry ) ) {
 				return false;
 			}
 		}
@@ -134,14 +127,30 @@ class Files {
 	}
 
 	/**
-	 * Copies a folder. Modification times are kept, for same().
+	 * Copies a file, link or folder. Modification times are kept, for same().
 	 *
-	 * @param string $source Source folder.
-	 * @param string $target Target folder.
+	 * @param string $source Source.
+	 * @param string $target Target.
 	 * @return void
 	 * @throws \RuntimeException If something cannot be copied.
 	 */
 	public static function copy( $source, $target ) {
+		if ( is_link( $source ) ) {
+			if ( ! @symlink( readlink( $source ), $target ) ) {
+				throw new \RuntimeException( self::error( $source ) );
+			}
+
+			return;
+		}
+
+		if ( ! is_dir( $source ) ) {
+			if ( ! @copy( $source, $target ) || ! touch( $target, filemtime( $source ) ) ) {
+				throw new \RuntimeException( self::error( $source ) );
+			}
+
+			return;
+		}
+
 		if ( ! is_dir( $target ) && ! wp_mkdir_p( $target ) ) {
 			throw new \RuntimeException( self::error( $target ) );
 		}
@@ -153,21 +162,8 @@ class Files {
 		}
 
 		foreach ( $entries as $entry ) {
-			if ( '.' === $entry || '..' === $entry ) {
-				continue;
-			}
-
-			$from = $source . '/' . $entry;
-			$to   = $target . '/' . $entry;
-
-			if ( is_link( $from ) ) {
-				if ( ! @symlink( readlink( $from ), $to ) ) {
-					throw new \RuntimeException( self::error( $from ) );
-				}
-			} elseif ( is_dir( $from ) ) {
-				self::copy( $from, $to );
-			} elseif ( ! @copy( $from, $to ) || ! touch( $to, filemtime( $from ) ) ) {
-				throw new \RuntimeException( self::error( $from ) );
+			if ( '.' !== $entry && '..' !== $entry ) {
+				self::copy( $source . '/' . $entry, $target . '/' . $entry );
 			}
 		}
 	}

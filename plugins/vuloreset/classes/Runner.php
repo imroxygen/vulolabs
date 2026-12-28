@@ -7,6 +7,7 @@
 
 namespace VuloReset;
 
+use VuloReset\Snapshot\Content;
 use VuloReset\Snapshot\Database;
 use VuloReset\Snapshot\Files;
 
@@ -19,8 +20,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Saves the copy ("setup") and puts it back ("reset").
  *
- * A restore prepares everything beside the live site first. The live database and uploads are only
- * touched at the end, by a rename of each.
+ * The copy holds the database tables, the uploads and the rest of wp-content. A restore prepares
+ * everything beside the live site first. The live site is only touched at the end, by renames.
  */
 class Runner {
 
@@ -91,7 +92,7 @@ class Runner {
 	}
 
 	/**
-	 * Copies the tables and uploads. The previous copy goes only once the new one is recorded.
+	 * Copies the tables and files. The previous copy goes only once the new one is recorded.
 	 *
 	 * @return void
 	 * @throws \Throwable On failure, with nothing of the new copy left.
@@ -112,7 +113,7 @@ class Runner {
 		$folder = $store->directory() . '/copy-' . $token;
 
 		try {
-			$this->require_space( Files::measure( $path )['bytes'] );
+			$this->require_space( Files::measure( $path )['bytes'] + Content::bytes() );
 
 			foreach ( $tables as $index => $table ) {
 				Database::copy( $table, Database::name( 's', $token, $index ) );
@@ -124,7 +125,8 @@ class Runner {
 				}
 			}
 
-			Files::copy( $path, $folder );
+			Files::copy( $path, $folder . '/uploads' );
+			Content::save( $folder );
 
 			$store->update(
 				array(
@@ -135,6 +137,7 @@ class Runner {
 						'site_url'     => get_option( 'siteurl' ),
 						'owner'        => VuloReset()->access->owner(),
 						'path'         => $path,
+						'content'      => true,
 						'tables'       => $tables,
 						'foreign_keys' => $keys,
 						'files'        => Files::measure( $folder ),
@@ -173,8 +176,12 @@ class Runner {
 		Database::drop_by_token( $token, 'no' );
 		Files::delete( $staging );
 		Files::delete( $live . '.vuloreset-old' );
+		Content::clean();
 
 		$this->require_space( $snapshot['files']['bytes'] );
+
+		// Live path => what was prepared to replace it, empty to remove it.
+		$changes = array();
 
 		try {
 			foreach ( array_keys( $snapshot['tables'] ) as $index ) {
@@ -182,16 +189,22 @@ class Runner {
 			}
 
 			// Nothing uploaded or removed since the setup: no need to copy everything again.
-			if ( ! Files::same( $folder, $live ) ) {
-				Files::copy( $folder, $staging );
+			if ( ! Files::same( $folder . '/uploads', $live ) ) {
+				$changes[ $live ] = $staging;
+				Files::copy( $folder . '/uploads', $staging );
 			}
 
-			$this->commit( $snapshot, $token, $live );
+			Content::prepare( $folder, $changes );
+
+			$this->commit( $snapshot, $token, $changes );
 		} finally {
-			// The replaced tables, or what was prepared and not used. "-old" uploads are not
+			// The replaced tables, or what was prepared and not used. "-old" files are not
 			// removed here: after a failure they may be the only copy of the live ones.
 			Database::drop_by_token( $token, 'no' );
-			Files::delete( $staging );
+
+			foreach ( array_filter( $changes ) as $prepared ) {
+				Files::delete( $prepared );
+			}
 		}
 
 		// Added last: the replaced tables held the same constraint names.
@@ -201,7 +214,10 @@ class Runner {
 			}
 		}
 
-		Files::delete( $live . '.vuloreset-old' );
+		foreach ( array_keys( $changes ) as $path ) {
+			Files::delete( $path . '.vuloreset-old' );
+		}
+
 		VuloReset()->store->update( array( 'reset_time' => time() ) );
 	}
 
@@ -227,43 +243,27 @@ class Runner {
 			}
 		}
 
+		// A copy saved without plugins and themes would remove them all.
+		if ( empty( $snapshot['content'] ) ) {
+			throw new \RuntimeException( __( 'The saved copy has no plugins and themes in it, so nothing was changed. Click Update Setup.', 'vuloreset' ) );
+		}
+
 		if ( empty( $snapshot['path'] ) || ! is_dir( $folder ) || Files::measure( $folder ) !== $snapshot['files'] ) {
 			throw new \RuntimeException( $damaged );
 		}
 	}
 
 	/**
-	 * Swaps the prepared uploads and tables in.
+	 * Swaps the prepared files and tables in.
 	 *
 	 * @param array  $snapshot Saved copy.
 	 * @param string $token    Token of the prepared tables.
-	 * @param string $live     Uploads folder.
+	 * @param array  $changes  Live path => prepared path, empty to remove.
 	 * @return void
-	 * @throws \RuntimeException On failure, with the live site as it was.
-	 * @throws \Throwable A failed table swap, after the uploads are put back.
+	 * @throws \Throwable On failure, with the live site as it was.
 	 */
-	private function commit( array $snapshot, $token, $live ) {
+	private function commit( array $snapshot, $token, array $changes ) {
 		global $wpdb;
-
-		$staging = $live . '.vuloreset-new';
-		$old     = $live . '.vuloreset-old';
-		$changed = is_dir( $staging );
-
-		if ( $changed ) {
-			$blocked = __( 'The uploads folder could not be replaced. Check the permissions of wp-content.', 'vuloreset' );
-
-			if ( ! @rename( $live, $old ) ) {
-				throw new \RuntimeException( $blocked );
-			}
-
-			// A visitor may have made WordPress create the folder again in between.
-			Files::delete( $live );
-
-			if ( ! @rename( $staging, $live ) ) {
-				@rename( $old, $live );
-				throw new \RuntimeException( $blocked );
-			}
-		}
 
 		$tables = array();
 
@@ -275,15 +275,23 @@ class Runner {
 		$user     = get_userdata( VuloReset()->access->owner() );
 		$sessions = $user ? get_user_meta( $user->ID, 'session_tokens', true ) : '';
 
+		// Live path => whether it was there before.
+		$done = array();
+
 		try {
-			Database::swap( $tables, $token );
-		} catch ( \Throwable $error ) {
-			if ( $changed ) {
-				Files::delete( $live );
-				@rename( $old, $live );
+			foreach ( $changes as $path => $prepared ) {
+				$this->replace( $path, $prepared, $done );
 			}
 
+			Database::swap( $tables, $token );
+		} catch ( \Throwable $error ) {
+			$this->undo( $done );
 			throw $error;
+		}
+
+		// PHP may still hold the compiled code of the replaced files.
+		if ( function_exists( 'opcache_reset' ) ) {
+			@opcache_reset();
 		}
 
 		wp_cache_flush();
@@ -305,6 +313,55 @@ class Runner {
 		if ( ! in_array( VuloReset()->plugin_base, $active, true ) ) {
 			$active[] = VuloReset()->plugin_base;
 			update_option( 'active_plugins', $active );
+		}
+	}
+
+	/**
+	 * Moves a live file or folder aside and the prepared one into its place.
+	 *
+	 * @param string $live     Live path.
+	 * @param string $prepared Prepared path, empty to only remove.
+	 * @param array  $done     Notes what was touched, for undo().
+	 * @return void
+	 * @throws \RuntimeException If it cannot be moved.
+	 */
+	private function replace( $live, $prepared, array &$done ) {
+		/* translators: %s: file or folder name. */
+		$blocked = sprintf( __( '%s could not be replaced. Check the permissions of wp-content.', 'vuloreset' ), basename( $live ) );
+		$existed = file_exists( $live ) || is_link( $live );
+
+		$done[ $live ] = $existed;
+
+		if ( $existed && ! @rename( $live, $live . '.vuloreset-old' ) ) {
+			throw new \RuntimeException( $blocked );
+		}
+
+		if ( $prepared ) {
+			// A visitor may have made WordPress create the folder again in between.
+			Files::delete( $live );
+
+			if ( ! @rename( $prepared, $live ) ) {
+				throw new \RuntimeException( $blocked );
+			}
+		}
+	}
+
+	/**
+	 * Puts back what replace() moved.
+	 *
+	 * @param array $done Live path => whether it was there before.
+	 * @return void
+	 */
+	private function undo( array $done ) {
+		foreach ( array_reverse( $done, true ) as $live => $existed ) {
+			$old = $live . '.vuloreset-old';
+
+			if ( ! $existed ) {
+				Files::delete( $live );
+			} elseif ( file_exists( $old ) || is_link( $old ) ) {
+				Files::delete( $live );
+				@rename( $old, $live );
+			}
 		}
 	}
 
