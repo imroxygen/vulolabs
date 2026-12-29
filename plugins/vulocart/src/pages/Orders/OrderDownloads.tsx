@@ -5,9 +5,9 @@ import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { errorMessageOf, showErrorToast, showToast } from '../../lib/rest-errors';
+import { errorMessageOf, showErrorToast, showToast } from '../../services/rest-errors';
 
-/** One buyer's link to a digital product of this order (modules/Downloads, `GET /orders/{id}/downloads`). */
+/** One buyer's link to a digital product of this order (classes/Downloads, `GET /orders/{id}/downloads`). */
 interface Grant {
 	id: number;
 	title: string;

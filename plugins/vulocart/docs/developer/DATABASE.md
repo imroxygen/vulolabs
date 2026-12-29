@@ -14,17 +14,17 @@ The names are kept in one list, `Utill::TABLES`; code never writes a table name 
 | `vulocart_attribute_values` | Catalog | Core | The values of an attribute (Red, Blue, ...). |
 | `vulocart_reviews` | Catalog | Core | Customer product reviews and their moderation status. Kept when the Product Reviews module is switched off. |
 | `vulocart_checkout_sessions` | Checkout | Core | One row per started checkout, identified by the cart token. Used to find abandoned checkouts. |
-| `vulocart_orders` | Orders | Order module | One row per order, with its payment and fulfillment status, addresses and totals. |
-| `vulocart_order_items` | Orders | Order module | The line items of an order. A fixed record once the order is placed. |
-| `vulocart_payment_transactions` | Payments | Payment module | Ledger of every payment attempt, capture, void and refund for an order. |
+| `vulocart_orders` | Orders | Core (`classes/Order`) | One row per order, with its payment and fulfillment status, addresses and totals. |
+| `vulocart_order_items` | Orders | Core (`classes/Order`) | The line items of an order. A fixed record once the order is placed. |
+| `vulocart_payment_transactions` | Payments | Core (`classes/Payment`) | Ledger of every payment attempt, capture, void and refund for an order. |
 | `vulocart_ai_usage_log` | AI | AI module | Log of every AI request: feature, tokens and whether it succeeded. |
 | `vulocart_tax_rates` | Tax | Taxes module | Tax rates by country, state and postcode, per tax class and priority. |
-| `vulocart_carts` | Cart | Cart module | One row per cart, identified by an opaque token. |
-| `vulocart_cart_items` | Cart | Cart module | The items in a cart, with the price at the time they were added. |
-| `vulocart_download_grants` | Orders | Downloads module | A buyer's own link to a file or access page of a paid order, with its limit, count and expiry. |
-| `vulocart_customers` | Customers | Customer module | Customer records with running order totals. |
-| `vulocart_customer_addresses` | Customers | Customer module | A customer's address book. |
-| `vulocart_customer_notes` | Customers | Customer module | Private notes the store team keeps on a customer. |
+| `vulocart_carts` | Cart | Core (`classes/Cart`) | One row per cart, identified by an opaque token. |
+| `vulocart_cart_items` | Cart | Core (`classes/Cart`) | The items in a cart, with the price at the time they were added. |
+| `vulocart_download_grants` | Orders | Core (`classes/Downloads`) | A buyer's own link to a file or access page of a paid order, with its limit, count and expiry. |
+| `vulocart_customers` | Customers | Core (`classes/Customer`) | Customer records with running order totals. |
+| `vulocart_customer_addresses` | Customers | Core (`classes/Customer`) | A customer's address book. |
+| `vulocart_customer_notes` | Customers | Core (`classes/Customer`) | Private notes the store team keeps on a customer. |
 | `vulocart_shipping_zones` | Shipping | Shipping module | Shipping zones: `countries` and `regions` (`US:NY`) as JSON arrays, and a `priority`. |
 | `vulocart_shipping_rates` | Shipping | Shipping module | A zone's rates: `base_cost`, weight band (`min_weight`, `max_weight` null for no limit), `cost_per_weight_unit`, `free_shipping_threshold` (null for never). |
 | `vulocart_coupons` | Marketing | Coupons module | Coupon codes (unique, upper case): `amount_type` percentage or fixed, `amount`, `min_subtotal`, `usage_limit`, `times_used`, `expires_at`, `is_active`, `individual_use` (never combined with another code), and the limits `product_ids` (JSON array of product ids) and `categories` (JSON array of category slugs); NULL means no limit. `payments`: how many payments of a subscription it lowers. Schema 1.2.0. |

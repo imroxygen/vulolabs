@@ -7,8 +7,6 @@
 
 namespace VuloCart\AI;
 
-use VuloCart\AI\Exceptions\AIProviderException;
-
 defined( 'ABSPATH' ) || exit;
 
 /**

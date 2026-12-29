@@ -19,7 +19,7 @@ export const productsExtraViews: Record< string, EngineView > = {
 /**
  * Pages that aren't about products - promotions, cart recovery and checkout setup. They live in the Marketing menu
  * (MarketingEngine.tsx), one submenu each, filled in through `vulocart_marketing_view`: Coupons by this plugin
- * (src/features), the rest by vulocart-pro.
+ * (modules/Coupons/src), the rest by vulocart-pro.
  */
 export const storeExtraViews: Record< string, EngineView > = {
 	coupons: {

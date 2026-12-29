@@ -359,7 +359,7 @@ class Test_WooCommerce_Migration extends TestCase {
 		$this->migrate();
 
 		$id    = self::target( 'orders', $this->wc['order'] );
-		$order = VuloCart()->service_container->make( \VuloCart\Order\Domain\OrderRepositoryInterface::class )->find( $id );
+		$order = VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class )->find( $id );
 
 		$this->assertSame( 'paid', $order->payment_status );
 		$this->assertSame( 'completed', $order->fulfillment_status );

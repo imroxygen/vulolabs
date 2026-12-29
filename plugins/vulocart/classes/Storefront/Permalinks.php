@@ -59,19 +59,30 @@ class Permalinks {
 	}
 
 	/**
-	 * The shop page's path, e.g. `shop-test`; empty when there is none or it is the front page.
+	 * The shop page's path, e.g. `shop-test`. Empty, so products use `?product=12`, when there is no shop page, it is
+	 * the front page, WordPress uses plain permalinks (`/?page_id=5`), or the shop is not a page (the rewrite rule finds
+	 * it by `pagename`).
 	 *
 	 * @return string
 	 */
 	private static function shop_path(): string {
+		static $paths = array();
+
 		$url  = \VuloCart()->storefront->shop_url();
 		$home = home_url( '/' );
 
-		if ( '' === $url || 0 !== strpos( $url, $home ) ) {
-			return '';
+		if ( ! isset( $paths[ $url ] ) ) {
+			$path = '';
+
+			if ( '' !== $url && 0 === strpos( $url, $home ) && false === strpos( $url, '?' ) && get_option( 'permalink_structure' ) ) {
+				$path = trim( substr( $url, strlen( $home ) ), '/' );
+				$path = '' !== $path && get_page_by_path( $path ) ? $path : '';
+			}
+
+			$paths[ $url ] = $path;
 		}
 
-		return trim( (string) strtok( substr( $url, strlen( $home ) ), '?' ), '/' );
+		return $paths[ $url ];
 	}
 
 	/**
@@ -289,7 +300,7 @@ class Permalinks {
 		echo '<p class="description">' . esc_html__( 'Old ?product=123 links keep working and send visitors to the new address.', 'vulocart' ) . '</p>';
 
 		if ( '' === self::shop_path() ) {
-			echo '<p class="description">' . esc_html__( 'No shop page was found (or it is the front page), so plain links are used for now.', 'vulocart' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'No shop page was found, it is the front page, or WordPress uses plain permalinks, so plain links are used for now.', 'vulocart' ) . '</p>';
 		}
 	}
 }

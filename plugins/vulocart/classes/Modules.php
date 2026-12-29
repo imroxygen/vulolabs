@@ -55,10 +55,8 @@ class Modules {
     private $container = array();
 
     /**
-     * Modules the cart and checkout cannot work without. They have no card on the Modules screen and cannot be
-     * switched off. Review is one of them: whether the checkout shows its Review step is a setting (Settings →
-     * Checkout → Steps shown), not a module. Shipping and Taxes are real options - a store may not need them - so
-     * they keep a card.
+     * Parts of the store that used to be modules and now live in `classes/` (VuloCart::init_classes() boots them).
+     * They are always on, so is_active() answers true for them; code that still asks keeps working.
      */
     const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review', 'downloads' );
 
@@ -162,8 +160,6 @@ class Modules {
      * Instantiates every active, available module: the boot step. Active module ids that no longer resolve to a real,
      * available module (a renamed folder, a deactivated Pro plugin) are dropped from the stored list.
      *
-     * Core modules are always added,.
-     *
      * @return void
      */
     public function load_active_modules() {
@@ -172,15 +168,6 @@ class Modules {
         }
 
         $active_modules = $this->get_active_modules();
-
-        // Cart, checkout and its steps are the store itself, not options: they are always on.
-        $missing_core = array_diff( self::CORE_MODULE_IDS, $active_modules );
-
-        if ( $missing_core ) {
-            $active_modules       = array_values( array_merge( $active_modules, $missing_core ) );
-            $this->active_modules = $active_modules;
-            update_option( Utill::ACTIVE_MODULES_DB_KEY, $active_modules );
-        }
 
         // A card stands for its module plus the companions that extend it (Shipping → Shipment, Taxes → Stripe Tax and
         // business tax IDs): keep them on together, so a store that switched the card on before the companion existed,
@@ -250,7 +237,7 @@ class Modules {
      * Checks whether a discovered module is still usable.
      *
      * A module can define a static `is_compatible()` method; when it returns false the module is not available (for
-     * example Order is unavailable while Cart is off).
+     * example a module that needs another one).
      *
      * @param array $module One get_all_modules() entry.
      * @return bool False if the module's file vanished, or its own static
@@ -275,27 +262,15 @@ class Modules {
 
     /**
      * The companions map: card module => the modules that switch on and off with it. A single Modules-screen card
-     * stands for the whole group (the free module plus the Pro modules that extend it, or one feature area made of
-     * several modules), so toggling the card toggles all of them. An id that is not available - Pro not installed or
-     * not licensed - is simply dropped by the loader.
+     * stands for the whole group (a module plus the modules another plugin adds to extend it), so toggling the card
+     * toggles all of them. An id that is not available is simply dropped by the loader.
      *
-     * Filter `vulocart_module_companions` lets a plugin add to the map.
+     * Free modules have no companions of their own; a plugin adds its own through `vulocart_module_companions`.
      *
      * @return array<string, string[]>
      */
     public function get_companion_map(): array {
-        return (array) apply_filters(
-            'vulocart_module_companions',
-            array(
-                'shipping'    => array( 'fulfillment' ),
-                'taxes'       => array( 'stripe-tax', 'tax-ids' ),
-                'bulk-editor' => array( 'csv-import', 'product-templates' ),
-                'mcp'         => array( 'mcp-server' ),
-                'coupons'     => array( 'gift-cards', 'pricing-rules', 'abandoned-checkout', 'checkout-links', 'upsells', 'order-bumps' ),
-                'inventory'   => array( 'suppliers', 'stock-alerts' ),
-                'ai'          => array( 'catalog-ai', 'checkout-ai', 'support-ai', 'vector-search' ),
-            )
-        );
+        return (array) apply_filters( 'vulocart_module_companions', array() );
     }
 
     /**
@@ -373,6 +348,6 @@ class Modules {
      * @return bool
      */
     public function is_active( $module_id ) {
-        return in_array( $module_id, $this->get_active_modules(), true );
+        return in_array( $module_id, self::CORE_MODULE_IDS, true ) || in_array( $module_id, $this->get_active_modules(), true );
     }
 }

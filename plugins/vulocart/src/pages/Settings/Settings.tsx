@@ -35,7 +35,7 @@ function resolveRegionFields( modal: Field[], values: Record< string, unknown > 
 
 /**
  * Settings screen. Settings are one flat option (`Utill::SETTINGS_KEY`). `getTemplateData()`
- * (services/templateService.ts) scans `src/settings/*.ts` for the tabs.
+ * (services/templateService.ts) scans `src/components/Settings/*.ts` for the tabs.
  */
 // Tabs with no autosaved fields (Licensing has its own Activate button, Logs only reads), where "Changes save
 // automatically" in the header would be untrue.
@@ -86,7 +86,7 @@ const Settings = () => {
 		// module exists - same "compose-many, filter-context-routed"
 		// shape `vulocart_product_edit_sections` already establishes.
 		// Applied here (at render time), not inside the tab's own static
-		// `src/settings/*.ts` file - those are collected via a
+		// `src/components/Settings/*.ts` file - those are collected via a
 		// `require.context` that runs eagerly on script load, before a
 		// separately-enqueued Pro bundle has necessarily executed its own
 		// `addFilter()` call; by the time this component renders, every

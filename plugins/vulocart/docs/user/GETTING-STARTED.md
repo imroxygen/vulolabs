@@ -29,7 +29,7 @@ This page covers what you only need once: requirements, installing, your first s
 
 | Requirement | Minimum |
 |---|---|
-| WordPress | 6.6 |
+| WordPress | 6.4 (6.7 or newer to get the block-template storefront pages on a block theme) |
 | PHP | 8.0 |
 | Pretty permalinks | Recommended, so product pages get readable addresses |
 | WooCommerce | Not needed |
@@ -71,7 +71,7 @@ Until a product has a price and is **Published**, shoppers cannot buy it.
 | **VuloCart → Dashboard** | Today's takings, your to-do list, latest orders and sales figures |
 | **VuloCart → Reports** | How your sales changed for any dates, why, and what to act on, with products, returning customers, coupons, payment methods and CSV export |
 | **VuloCart → Reviews** | Product reviews waiting for you (appears while the Product Reviews module is on) |
-| **VuloCart → Inventory / Shipment / AI / Workflows / Webhooks / Emails** | Screens that need VuloCart Pro; without it they show a preview with sample data |
+| **Products → Inventory**, **VuloCart → Shipment / AI / Workflows / Webhooks / Emails** | Screens that need VuloCart Pro; without it they show a preview with sample data |
 | **VuloCart → Settings** | General, Checkout, Payments, Shipping & Tax, Integrations, Advanced and Modules (and Licensing with VuloCart Pro) |
 | **Products** | All products, Add New, Categories, Collections, Brands, Tags, Attributes, Product Types |
 | **Orders** | All orders and Add New (for orders you take by phone or email) |

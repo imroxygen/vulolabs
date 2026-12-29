@@ -688,7 +688,7 @@ class Test_SureCart_Migration extends TestCase {
 	 * The VuloCart product a SureCart one became.
 	 *
 	 * @param string $id SureCart id.
-	 * @return \VuloCart\Domain\Product\Product
+	 * @return \VuloCart\Product\Product
 	 */
 	private function product_of( string $id ) {
 		return VuloCart()->product_service->get_product( (int) SureCartMigrator::map_get( 'surecart', 'products', $id ) );
@@ -698,10 +698,10 @@ class Test_SureCart_Migration extends TestCase {
 	 * The VuloCart order a SureCart one became.
 	 *
 	 * @param string $id SureCart id.
-	 * @return \VuloCart\Order\Domain\Order|null
+	 * @return \VuloCart\Order\Order|null
 	 */
 	private function order_of( string $id ) {
-		return VuloCart()->service_container->make( \VuloCart\Order\Domain\OrderRepositoryInterface::class )->find( (int) SureCartMigrator::map_get( 'surecart', 'orders', $id ) );
+		return VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class )->find( (int) SureCartMigrator::map_get( 'surecart', 'orders', $id ) );
 	}
 
 	/**
@@ -711,7 +711,7 @@ class Test_SureCart_Migration extends TestCase {
 	 * @return string
 	 */
 	private function contents( string $ref ): string {
-		$file = \VuloCart\Downloads\Application\PrivateFiles::resolve( $ref );
+		$file = \VuloCart\Downloads\PrivateFiles::resolve( $ref );
 
 		return $file ? (string) file_get_contents( $file['path'] ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	}

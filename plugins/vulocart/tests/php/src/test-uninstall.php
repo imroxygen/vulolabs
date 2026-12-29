@@ -8,7 +8,7 @@
 namespace VuloCart\Tests;
 
 use VuloCart\AI\VuloCloudConnection;
-use VuloCart\Downloads\Application\PrivateFiles;
+use VuloCart\Downloads\PrivateFiles;
 use VuloCart\Install;
 use VuloLabs\Engagement\Engagement;
 
@@ -80,6 +80,27 @@ class Test_Uninstall extends TestCase {
 	public function test_data_is_kept_by_default() {
 		$this->assertSame( array(), $this->uninstall() );
 		$this->assertNotFalse( get_option( 'vulocart_settings' ) );
+	}
+
+	/**
+	 * Usage-tracking state describes the install, not the store, so it goes even when the store's data stays -
+	 * otherwise a deleted plugin leaves a VuloCloud connection behind and keeps reporting.
+	 *
+	 * @return void
+	 */
+	public function test_usage_tracking_state_goes_even_when_data_is_kept() {
+		update_option( 'vulocart_vulocloud_connection', array( 'site_id' => 'leftover' ) );
+		update_option( 'vulocart_engagement_activated_at', time() );
+		update_option( 'vulocart_engagement_setup_dispatched', 1 );
+		set_transient( 'vulocart_vulocloud_verification_token', 'leftover' );
+
+		$this->uninstall();
+
+		$this->assertNotFalse( get_option( 'vulocart_settings' ), 'The store\'s own data must still be kept.' );
+		$this->assertFalse( get_option( 'vulocart_vulocloud_connection' ) );
+		$this->assertFalse( get_option( 'vulocart_engagement_activated_at' ) );
+		$this->assertFalse( get_option( 'vulocart_engagement_setup_dispatched' ) );
+		$this->assertFalse( get_transient( 'vulocart_vulocloud_verification_token' ) );
 	}
 
 	/**

@@ -23,7 +23,11 @@ export interface PaymentField {
 	desc?: string;
 	settingDescription?: string;
 	options?: { key?: string; label: string; value: string }[];
-	dependent?: string;
+	/**
+	 * `{ key, value }`: shown in the Configure popup only while setting `key` has `value` (a mode's own keys). Pro's
+	 * gateways pass a plain key, which the popup ignores.
+	 */
+	dependent?: string | { key: string; value: string };
 	[ key: string ]: unknown;
 }
 
@@ -63,25 +67,62 @@ const paymentsFields: PaymentField[] = [
 		options: [ { key: 'enable_stripe', label: '', value: 'enable_stripe' } ],
 	},
 	{
+		key: 'stripe_mode',
+		type: 'choice-toggle',
+		label: __( 'Mode', 'vulocart' ),
+		settingDescription: __( 'Sandbox uses your Stripe test keys, so no real money moves. Switch to Live to take real payments.', 'vulocart' ),
+		options: [
+			{ key: 'live', label: __( 'Live', 'vulocart' ), value: 'live' },
+			{ key: 'sandbox', label: __( 'Sandbox', 'vulocart' ), value: 'sandbox' },
+		],
+	},
+	{
 		key: 'stripe_publishable_key',
 		type: 'text',
-		label: __( 'Publishable key', 'vulocart' ),
-		settingDescription: __( 'Stripe Dashboard → Developers → API keys. Starts with pk_live_ (or pk_test_ for testing).', 'vulocart' ),
+		label: __( 'Live publishable key', 'vulocart' ),
+		settingDescription: __( 'Stripe Dashboard → Developers → API keys. Starts with pk_live_.', 'vulocart' ),
+		dependent: { key: 'stripe_mode', value: 'live' },
 	},
 	{
 		key: 'stripe_secret_key',
 		type: 'password',
-		label: __( 'Secret key', 'vulocart' ),
-		settingDescription: __( 'From the same page. Starts with sk_live_ (or sk_test_). Use the test pair while you try the checkout.', 'vulocart' ),
+		label: __( 'Live secret key', 'vulocart' ),
+		settingDescription: __( 'From the same page. Starts with sk_live_.', 'vulocart' ),
+		dependent: { key: 'stripe_mode', value: 'live' },
 	},
 	{
 		key: 'stripe_webhook_secret',
 		type: 'password',
-		label: __( 'Webhook signing secret', 'vulocart' ),
+		label: __( 'Live webhook signing secret', 'vulocart' ),
 		settingDescription: __(
 			'Add a webhook endpoint in Stripe pointing at /wp-json/vulocart/v1/payments/webhook/stripe on your site, with the payment_intent events, and paste its signing secret (whsec_…). It keeps orders up to date when a payment finishes after checkout.',
 			'vulocart'
 		),
+		dependent: { key: 'stripe_mode', value: 'live' },
+	},
+	{
+		key: 'stripe_test_publishable_key',
+		type: 'text',
+		label: __( 'Test publishable key', 'vulocart' ),
+		settingDescription: __( 'Stripe Dashboard → Developers → API keys, with Test mode on. Starts with pk_test_.', 'vulocart' ),
+		dependent: { key: 'stripe_mode', value: 'sandbox' },
+	},
+	{
+		key: 'stripe_test_secret_key',
+		type: 'password',
+		label: __( 'Test secret key', 'vulocart' ),
+		settingDescription: __( 'From the same page. Starts with sk_test_.', 'vulocart' ),
+		dependent: { key: 'stripe_mode', value: 'sandbox' },
+	},
+	{
+		key: 'stripe_test_webhook_secret',
+		type: 'password',
+		label: __( 'Test webhook signing secret', 'vulocart' ),
+		settingDescription: __(
+			'The signing secret (whsec_…) of the same webhook endpoint, added in Stripe with Test mode on. Test and live endpoints have different secrets.',
+			'vulocart'
+		),
+		dependent: { key: 'stripe_mode', value: 'sandbox' },
 	},
 	{
 		key: 'payments-section-paypal',
@@ -98,32 +139,61 @@ const paymentsFields: PaymentField[] = [
 		options: [ { key: 'enable_paypal', label: '', value: 'enable_paypal' } ],
 	},
 	{
-		key: 'paypal_sandbox',
-		type: 'checkbox',
-		look: 'toggle',
-		label: __( 'Sandbox mode', 'vulocart' ),
-		settingDescription: __( 'Use PayPal’s test environment, with sandbox credentials. Turn off to take real payments.', 'vulocart' ),
-		options: [ { key: 'paypal_sandbox', label: '', value: 'paypal_sandbox' } ],
+		key: 'paypal_mode',
+		type: 'choice-toggle',
+		label: __( 'Mode', 'vulocart' ),
+		settingDescription: __( 'Sandbox uses PayPal’s test environment with your sandbox credentials, so no real money moves. Switch to Live to take real payments.', 'vulocart' ),
+		options: [
+			{ key: 'live', label: __( 'Live', 'vulocart' ), value: 'live' },
+			{ key: 'sandbox', label: __( 'Sandbox', 'vulocart' ), value: 'sandbox' },
+		],
+	},
+	// Sandbox before live: Pro's "Charge renewals automatically" goes after paypal_webhook_id, so it stays last in both modes.
+	{
+		key: 'paypal_test_client_id',
+		type: 'text',
+		label: __( 'Sandbox client ID', 'vulocart' ),
+		settingDescription: __( 'PayPal Developer Dashboard → Apps & Credentials, with Sandbox selected → your app.', 'vulocart' ),
+		dependent: { key: 'paypal_mode', value: 'sandbox' },
+	},
+	{
+		key: 'paypal_test_client_secret',
+		type: 'password',
+		label: __( 'Sandbox client secret', 'vulocart' ),
+		dependent: { key: 'paypal_mode', value: 'sandbox' },
+	},
+	{
+		key: 'paypal_test_webhook_id',
+		type: 'text',
+		label: __( 'Sandbox webhook ID', 'vulocart' ),
+		settingDescription: __(
+			'The ID of the same webhook, added to your sandbox app. Sandbox and live apps have different webhooks.',
+			'vulocart'
+		),
+		dependent: { key: 'paypal_mode', value: 'sandbox' },
 	},
 	{
 		key: 'paypal_client_id',
 		type: 'text',
-		label: __( 'Client ID', 'vulocart' ),
-		settingDescription: __( 'PayPal Developer Dashboard → Apps & Credentials → your app.', 'vulocart' ),
+		label: __( 'Live client ID', 'vulocart' ),
+		settingDescription: __( 'PayPal Developer Dashboard → Apps & Credentials, with Live selected → your app.', 'vulocart' ),
+		dependent: { key: 'paypal_mode', value: 'live' },
 	},
 	{
 		key: 'paypal_client_secret',
 		type: 'password',
-		label: __( 'Client secret', 'vulocart' ),
+		label: __( 'Live client secret', 'vulocart' ),
+		dependent: { key: 'paypal_mode', value: 'live' },
 	},
 	{
 		key: 'paypal_webhook_id',
 		type: 'text',
-		label: __( 'Webhook ID', 'vulocart' ),
+		label: __( 'Live webhook ID', 'vulocart' ),
 		settingDescription: __(
 			'Add a webhook in your PayPal app pointing at /wp-json/vulocart/v1/payments/webhook/paypal on your site, and paste its ID. It keeps orders up to date when a payment finishes after checkout.',
 			'vulocart'
 		),
+		dependent: { key: 'paypal_mode', value: 'live' },
 	},
 	{
 		key: 'payments-section-manual',
@@ -166,10 +236,45 @@ const paymentsFields: PaymentField[] = [
 		options: [ { key: 'enable_bank_transfer', label: '', value: 'enable_bank_transfer' } ],
 	},
 	{
+		key: 'bank_transfer_account_name',
+		type: 'text',
+		label: __( 'Account name', 'vulocart' ),
+		settingDescription: __( 'Who the account belongs to, as the bank knows it.', 'vulocart' ),
+	},
+	{
+		key: 'bank_transfer_bank_name',
+		type: 'text',
+		label: __( 'Bank name', 'vulocart' ),
+	},
+	{
+		key: 'bank_transfer_account_number',
+		type: 'text',
+		label: __( 'Account number', 'vulocart' ),
+	},
+	{
+		key: 'bank_transfer_routing_number',
+		type: 'text',
+		label: __( 'Sort code / routing number', 'vulocart' ),
+		settingDescription: __( 'Sort code, routing number, IFSC or BSB, whichever your bank uses.', 'vulocart' ),
+	},
+	{
+		key: 'bank_transfer_iban',
+		type: 'text',
+		label: __( 'IBAN', 'vulocart' ),
+	},
+	{
+		key: 'bank_transfer_bic',
+		type: 'text',
+		label: __( 'BIC / SWIFT', 'vulocart' ),
+	},
+	{
 		key: 'bank_transfer_instructions',
 		type: 'textarea',
-		label: __( 'Payment instructions', 'vulocart' ),
-		settingDescription: __( 'Shown to the buyer after they order: account number, bank name and the reference to use.', 'vulocart' ),
+		label: __( 'Other instructions', 'vulocart' ),
+		settingDescription: __(
+			'The buyer sees these details on the thank-you page and in the order email, with their order number as the payment reference. Leave a field empty to hide it.',
+			'vulocart'
+		),
 	},
 	{
 		key: 'payments-section-cod',

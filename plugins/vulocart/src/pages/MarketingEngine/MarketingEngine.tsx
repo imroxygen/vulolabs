@@ -8,8 +8,8 @@ interface MarketingEngineProps {
 
 /**
  * The Marketing menu. Free registers one submenu item per page (Coupons, Pricing Rules, Gift Cards, Cart Abandoned,
- * Payment Links - Admin\Menu::add_marketing_menu()) and owns the frame; each page is filled through
- * `vulocart_marketing_view`: Coupons by this plugin's Coupons module (src/features), the others by vulocart-pro modules.
+ * Payment Links - Admin::add_marketing_menu()) and owns the frame; each page is filled through
+ * `vulocart_marketing_view`: Coupons by this plugin's Coupons module (modules/Coupons/src), the others by vulocart-pro modules.
  * Without the module - off, or for a Pro page Pro missing or unlicensed - the page shows its sample-data preview and
  * what it takes to turn it on.
  */

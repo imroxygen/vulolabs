@@ -1,0 +1,17 @@
+/*
+ * Sinatra.
+ *
+ * Sinatra colours every link in the content area with its accent blue, excusing only its own button classes:
+ * `.content-area a:not(.si-btn):not(.wp-block-button__link)`. A link drawn as a button (Add to cart on a card that
+ * links to the product, Browse the shop) is not on that list, so its label came out blue on the button's own dark
+ * fill. That selector carries three classes, so these put the button's own text colour back with four.
+ *
+ * Loaded only while Sinatra (or a child of it) is the active theme.
+ */
+
+.vulocart-collection .vulocart-add a.vulocart-add__button.wp-element-button,
+.vulocart-product-details .vulocart-add a.vulocart-add__button.wp-element-button,
+.vulocart-cart .vulocart-cart__empty a.vulocart-cart__button.wp-element-button,
+.vulocart-cart .vulocart-cart-summary a.vulocart-cart__button.wp-element-button {
+	color: var(--vc-on-accent, #fff);
+}

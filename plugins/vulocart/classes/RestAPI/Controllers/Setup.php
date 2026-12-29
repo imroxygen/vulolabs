@@ -8,7 +8,7 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\RestAPI\Routes;
-use VuloCart\Setup as SetupService;
+use VuloCart\SetupWizard as SetupService;
 
 defined( 'ABSPATH' ) || exit;
 

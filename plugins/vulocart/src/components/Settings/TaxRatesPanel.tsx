@@ -4,10 +4,10 @@ import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import { FilterComponent, NoticeManager } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { showErrorToast, errorMessageOf } from '../../lib/rest-errors';
+import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
 import './tax-rates-panel.scss';
-import { client } from '../../lib/client';
+import { client } from '../../services/client';
 
 interface TaxClass {
 	slug: string;

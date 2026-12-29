@@ -1,5 +1,5 @@
 /**
- * Option dropdowns on a Variable product's page (markup from ProductVariants/Storefront.php). When every option has
+ * Option dropdowns on a Variable product's page (markup from ProductVariants/Frontend.php). When every option has
  * a value it finds that variant, shows its price (or that it is sold out) and writes its id into the hidden field
  * Free's add-to-cart script sends as item_data.variant_id. The server checks the variant and its stock again.
  */

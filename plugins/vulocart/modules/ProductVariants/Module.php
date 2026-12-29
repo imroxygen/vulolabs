@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * - Editor: fills the product editor's "Variants" card (`vulocart_product_variants_section`), new or saved product alike, and saves
  *   through `PUT /products/{id}/variant-setup` once the product is saved (`vulocart_product_after_save`).
- * - Storefront: option dropdowns on the product page and "From" prices on cards (`Storefront`).
+ * - Frontend: option dropdowns on the product page and price ranges ("$10 – $30") on cards and the product page (`Frontend`).
  * - Cart and checkout: the chosen variant's price and stock (`Checkout`).
  *
  * Has no admin page of its own, because variants only exist inside a product.
@@ -33,6 +33,6 @@ class Module {
         $util = new Util();
         new Rest( $util );
         new Checkout( $util );
-        new Storefront( $util );
+        new Frontend( $util );
     }
 }

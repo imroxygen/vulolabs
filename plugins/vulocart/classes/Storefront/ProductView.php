@@ -7,8 +7,8 @@
 
 namespace VuloCart\Storefront;
 
-use VuloCart\Application\PriceCatalog;
-use VuloCart\Domain\Product\Product;
+use VuloCart\Product\PriceCatalog;
+use VuloCart\Product\Product;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -52,17 +52,90 @@ class ProductView {
 	);
 
 	/**
-	 * Formats an amount for display: symbol, thousands separator and the currency's decimals.
+	 * Formats an amount for display: symbol, thousands separator and the currency's decimals, as Settings → General
+	 * sets them (an empty setting follows the site language).
 	 *
 	 * @param float       $amount   Amount.
 	 * @param string|null $currency ISO code; null uses the store default.
 	 * @return string
 	 */
 	public static function money( $amount, $currency = null ) {
-		$currency = strtoupper( (string) ( $currency ? $currency : self::default_currency() ) );
-		$number   = number_format_i18n( (float) $amount, \VuloCart\Currency::decimals( $currency ) );
+		global $wp_locale;
 
-		return isset( self::SYMBOLS[ $currency ] ) ? self::SYMBOLS[ $currency ] . $number : $number . ' ' . $currency;
+		$currency = strtoupper( (string) ( $currency ? $currency : self::default_currency() ) );
+		$decimals = \VuloCart\Currency::decimals( $currency );
+		$format   = self::price_format();
+
+		if ( '' === $format['thousand'] && '' === $format['decimal'] ) {
+			$number = number_format_i18n( abs( (float) $amount ), $decimals );
+		} else {
+			$locale = isset( $wp_locale ) ? $wp_locale->number_format : array();
+			$number = number_format(
+				abs( (float) $amount ),
+				$decimals,
+				'' !== $format['decimal'] ? $format['decimal'] : ( $locale['decimal_point'] ?? '.' ),
+				'' !== $format['thousand'] ? $format['thousand'] : ( $locale['thousands_sep'] ?? ',' )
+			);
+		}
+
+		$sign = (float) $amount < 0 && 0.0 !== round( (float) $amount, $decimals ) ? '-' : '';
+
+		if ( '' === $format['position'] ) {
+			return $sign . ( isset( self::SYMBOLS[ $currency ] ) ? self::SYMBOLS[ $currency ] . $number : $number . ' ' . $currency );
+		}
+
+		$symbol = isset( self::SYMBOLS[ $currency ] ) ? trim( self::SYMBOLS[ $currency ] ) : $currency;
+
+		switch ( $format['position'] ) {
+			case 'right':
+				return $sign . $number . $symbol;
+			case 'right_space':
+				return $sign . $number . ' ' . $symbol;
+			case 'left_space':
+				return $sign . $symbol . ' ' . $number;
+			default:
+				return $sign . $symbol . $number;
+		}
+	}
+
+	/**
+	 * Where the currency symbol goes and the separators, from Settings → General; '' follows the site language. The
+	 * storefront and admin scripts get the same (`priceFormat`) for src/blocks/shared/money.ts.
+	 *
+	 * @return array{position: string, thousand: string, decimal: string}
+	 */
+	public static function price_format(): array {
+		$settings = \VuloCart\Utill::settings();
+		$position = (string) $settings['currency_position'];
+
+		return array(
+			'position' => in_array( $position, array( 'left', 'right', 'left_space', 'right_space' ), true ) ? $position : '',
+			'thousand' => (string) $settings['thousand_separator'],
+			'decimal'  => (string) $settings['decimal_separator'],
+		);
+	}
+
+	/**
+	 * A product's price as the shop shows it: with or without tax (Settings → Tax → Display), as the Taxes module
+	 * works it out; as entered while that module is off.
+	 *
+	 * @param float   $amount  The price as entered.
+	 * @param Product $product The product.
+	 * @return float
+	 */
+	public static function shown_price( float $amount, Product $product ): float {
+		$tax = function_exists( 'VuloCart' ) && isset( VuloCart()->tax_service ) ? VuloCart()->tax_service : null;
+
+		return $tax ? $tax->shown_price( $amount, (int) $product->id, 'shop', $product->currency ) : $amount;
+	}
+
+	/**
+	 * The text shown after a price in the shop (Settings → Tax → Display), or ''. Only while the Taxes module is on.
+	 *
+	 * @return string
+	 */
+	public static function price_suffix(): string {
+		return function_exists( 'VuloCart' ) && isset( VuloCart()->tax_service ) ? trim( (string) \VuloCart\Utill::settings()['price_display_suffix'] ) : '';
 	}
 
 	/**
@@ -134,13 +207,13 @@ class ProductView {
 		$default = $buyable ? $buyable[0] : null;
 
 		if ( $default ) {
-			$regular = (float) ( isset( $default['amount'] ) ? $default['amount'] : 0 );
-			$current = Product::price_amount( $default );
-			$amounts = array_map( array( Product::class, 'price_amount' ), $buyable );
+			$regular = self::shown_price( (float) ( isset( $default['amount'] ) ? $default['amount'] : 0 ), $product );
+			$current = self::shown_price( Product::price_amount( $default ), $product );
+			$amounts = array_map( static fn( $price ) => self::shown_price( Product::price_amount( $price ), $product ), $buyable );
 			$from    = count( array_unique( $amounts ) ) > 1;
 			$lowest  = min( $amounts );
 		} else {
-			$regular = null === $product->price ? 0.0 : (float) $product->price;
+			$regular = null === $product->price ? 0.0 : self::shown_price( (float) $product->price, $product );
 			$current = $regular;
 			$from    = false;
 			$lowest  = $regular;
@@ -148,7 +221,7 @@ class ProductView {
 
 		$has_price = $default ? true : null !== $product->price;
 		$on_sale   = $has_price && ! $from && $regular > 0 && $current < $regular;
-		$sold_out  = \VuloCart\Application\ProductStock::is_sold_out( $product );
+		$sold_out  = \VuloCart\Product\ProductStock::is_sold_out( $product );
 		$image     = isset( $meta['featured_image'] ) && is_array( $meta['featured_image'] ) ? $meta['featured_image'] : null;
 
 		$unavailable = null !== \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product );
@@ -176,6 +249,8 @@ class ProductView {
 			// `current` as a number, for a module that takes something off it.
 			'amount'    => $from ? $lowest : $current,
 			'per'       => $per,
+			// Settings → Tax → Display: text after the price, e.g. "incl. VAT".
+			'suffix'    => self::price_suffix(),
 			'sold_out'  => $sold_out,
 			'featured'  => ! empty( $meta['featured'] ),
 			'price_id'  => $default && isset( $default['id'] ) ? (string) $default['id'] : '',
@@ -249,6 +324,27 @@ class ProductView {
 	}
 
 	/**
+	 * The product's weight in the unit the merchant works in, with that unit ("5 lb"). Stored in kg.
+	 *
+	 * @param array<string, mixed> $meta Product meta.
+	 * @return string Empty when the product has no weight.
+	 */
+	private static function weight_text( array $meta ): string {
+		if ( ! isset( $meta['weight'] ) || '' === (string) $meta['weight'] ) {
+			return '';
+		}
+
+		if ( ! is_numeric( $meta['weight'] ) ) {
+			return (string) $meta['weight'];
+		}
+
+		$per_kg = \VuloCart\Utill::KG_PER_WEIGHT_UNIT;
+		$unit   = isset( $meta['weight_unit'] ) && isset( $per_kg[ $meta['weight_unit'] ] ) ? $meta['weight_unit'] : 'kg';
+
+		return round( (float) $meta['weight'] / $per_kg[ $unit ], 3 ) . ' ' . $unit;
+	}
+
+	/**
 	 * The view-model plus everything a product page shows: gallery, description, specifications, FAQs, stock and
 	 * every price the shopper can pick.
 	 *
@@ -299,8 +395,8 @@ class ProductView {
 				continue;
 			}
 
-			$regular  = (float) ( isset( $price['amount'] ) ? $price['amount'] : 0 );
-			$current  = Product::price_amount( $price );
+			$regular  = self::shown_price( (float) ( isset( $price['amount'] ) ? $price['amount'] : 0 ), $product );
+			$current  = self::shown_price( Product::price_amount( $price ), $product );
 			$row      = array(
 				'id'      => (string) $price['id'],
 				'label'   => ! empty( $price['label'] ) ? (string) $price['label'] : __( 'Standard', 'vulocart' ),
@@ -431,7 +527,7 @@ class ProductView {
 					'refund'       => isset( $meta['refund_policy'] ) ? (string) $meta['refund_policy'] : '',
 					'cancellation' => isset( $meta['cancellation_policy'] ) ? (string) $meta['cancellation_policy'] : '',
 				),
-				'weight'      => isset( $meta['weight'] ) ? (string) $meta['weight'] : '',
+				'weight'      => self::weight_text( $meta ),
 				'dimensions'  => array_filter( array( isset( $meta['length'] ) ? (string) $meta['length'] : '', isset( $meta['width'] ) ? (string) $meta['width'] : '', isset( $meta['height'] ) ? (string) $meta['height'] : '' ) ),
 				'backorder'   => isset( $meta['stock_status'] ) && 'backorder' === $meta['stock_status'],
 			)

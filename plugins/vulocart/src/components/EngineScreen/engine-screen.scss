@@ -267,7 +267,7 @@ $engine-muted: #6b7280;
 	}
 }
 
-// Unhandled REST failures (src/lib/rest-errors.ts).
+// Unhandled REST failures (src/services/rest-errors.ts).
 .vulocart-toast {
 	position: fixed;
 	right: 1.5rem;
@@ -525,7 +525,7 @@ $engine-muted: #6b7280;
 	}
 }
 
-// Its look is the shared Pro tag (app/design-system.scss); this is the fallback before that sheet loads.
+// Its look is the shared Pro tag (styles/design-system.scss); this is the fallback before that sheet loads.
 .vulocart-engine-pro-tag {
 	display: inline-flex;
 	align-items: center;

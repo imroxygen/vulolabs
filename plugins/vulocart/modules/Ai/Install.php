@@ -7,7 +7,7 @@
 
 namespace VuloCart\Ai;
 
-use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Database\Schema;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Ai module Install class - owns `vulocart_ai_provider_configs`
  * (one row per BYOK provider, `credentials` always encrypted,
- * classes/AI/Services/CredentialEncryption.php) and `vulocart_ai_usage_log`
+ * classes/AI/CredentialEncryption.php) and `vulocart_ai_usage_log`
  * (insert-only call log, classes/AI/AiUsageLogUtil.php). Same
  * version-gated dbDelta shape as vulocart-pro's own module Install
  * classes (Fulfillment\Install's own docblock).

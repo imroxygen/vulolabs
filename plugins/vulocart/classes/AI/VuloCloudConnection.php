@@ -7,8 +7,6 @@
 
 namespace VuloCart\AI;
 
-use VuloCart\AI\Services\CredentialEncryption;
-
 defined( 'ABSPATH' ) || exit;
 
 /**

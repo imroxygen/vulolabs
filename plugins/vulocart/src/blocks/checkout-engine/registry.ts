@@ -28,6 +28,17 @@ export interface CheckoutSummary {
 	/** Charged besides products, shipping and tax, e.g. a refundable deposit. */
 	charges?: { id: string; label: string; amount: number }[];
 	total: number;
+	/** The amounts with or without tax when Settings → Tax → Display shows them other than entered (OrderReviewService::display()). */
+	display?: {
+		inclusive: boolean;
+		/** Each line's amount, by cart item id. */
+		items: Record< string, number >;
+		subtotal: number;
+		shipping_cost: number;
+		tax_amount: number;
+		tax_lines: { name: string; rate: number; amount: number }[];
+		tax_included: number;
+	} | null;
 }
 
 export interface CheckoutStepContext {
@@ -59,9 +70,17 @@ export interface CheckoutStepContext {
 	isLastStep: boolean;
 }
 
+/** One line of what a finished step holds ("Contact", "jo@example.com"). */
+export interface CheckoutStepSummaryLine {
+	label: string;
+	value: string;
+}
+
 export interface CheckoutStepDefinition {
 	id: string;
 	render: ( context: CheckoutStepContext ) => ReactNode;
+	/** In multi-step mode, what the shopper filled in here, listed above the later steps with a "Change" link. A step without it (or with no lines) is not listed. */
+	summarize?: ( context: CheckoutStepContext ) => CheckoutStepSummaryLine[];
 }
 
 /**

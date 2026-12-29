@@ -7,7 +7,7 @@
 
 namespace VuloCart\Tests;
 
-use VuloCart\Setup;
+use VuloCart\SetupWizard;
 
 /**
  * Setup and its routes.
@@ -61,17 +61,17 @@ class Test_Setup extends TestCase {
 	 * A new store opens the wizard; activating VuloCart again, or several plugins at once, does not.
 	 */
 	public function test_opens_for_a_new_store_only() {
-		Setup::on_activation();
-		$this->assertFalse( get_option( Setup::REDIRECT_OPTION ), 'This store already runs.' );
+		SetupWizard::on_activation();
+		$this->assertFalse( get_option( SetupWizard::REDIRECT_OPTION ), 'This store already runs.' );
 
 		delete_option( 'vulocart_modules_seeded' );
 		delete_option( 'vulocart_settings' );
 		$_GET['activate-multi'] = 'true';
-		Setup::on_activation();
+		SetupWizard::on_activation();
 		unset( $_GET['activate-multi'] );
-		$this->assertFalse( get_option( Setup::REDIRECT_OPTION ) );
+		$this->assertFalse( get_option( SetupWizard::REDIRECT_OPTION ) );
 
-		Setup::on_activation();
-		$this->assertNotEmpty( get_option( Setup::REDIRECT_OPTION ) );
+		SetupWizard::on_activation();
+		$this->assertNotEmpty( get_option( SetupWizard::REDIRECT_OPTION ) );
 	}
 }

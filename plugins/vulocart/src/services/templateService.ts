@@ -1,11 +1,11 @@
 import { applyFilters } from '@wordpress/hooks';
 
 /**
- * Settings tab discovery: scans the `../settings` folder with `require.context` and builds the tree of settings
+ * Settings tab discovery: scans the `../components/Settings` folder with `require.context` and builds the tree of settings
  * folders and tabs. `vulocart_settings_context` lets vulocart-pro add settings tabs of its own.
  */
 const contexts: Record< string, any > = {
-	settings: require.context( '../settings', true, /\.ts$/ ),
+	settings: require.context( '../components/Settings', true, /\.ts$/ ),
 };
 
 type SettingNode = {
@@ -80,11 +80,14 @@ const importAll = ( inpContext: any ): SettingNode[] => {
 			currentFolder = folderObject.content;
 		} );
 
-		if ( fileName !== 'FolderPriority.ts' ) {
+		const content = inpContext( key ).default;
+
+		// The tabs sit beside their panels; a helper such as paymentsFields.ts has no `id` and is not a tab.
+		if ( fileName !== 'FolderPriority.ts' && 'string' === typeof content?.id ) {
 			currentFolder.push( {
 				name: fileName!.replace( '.ts', '' ),
 				type: 'file',
-				content: inpContext( key ).default,
+				content,
 			} );
 		}
 	} );

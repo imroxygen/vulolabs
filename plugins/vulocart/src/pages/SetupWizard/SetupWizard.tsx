@@ -7,7 +7,7 @@ import { FormGroupComponent, FormGroupWrapperComponent, NoticeManager, SetupOver
 import { ButtonInput, MultiCheckboxInput, SelectInput, TextInput } from '@zyra/inputs';
 import PaymentsPanel from '../../components/Settings/PaymentsPanel';
 import { getCountries, getStates } from '../../blocks/shared/geo';
-import { CURRENCIES, currencyLabel } from '../../lib/currencies';
+import { CURRENCIES, currencyLabel } from '../../services/currencies';
 import './setup-wizard.scss';
 
 type StepId = 'store' | 'payments' | 'shipping' | 'pages' | 'done';

@@ -18,6 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *   the cart's weight, those rates are offered.
  * - **Flat rate**: everywhere else (and before the address is known), the Shipping tab's flat rate; 0 shows as
  *   "Free shipping". So checkout always has at least one method.
+ * - **Local pickup**: when switched on, offered next to those (`pickup_method()`).
  *
  * `vulocart_shipping_methods` can add more (vulocart-pro's carriers add live quotes). The cost is always worked out
  * again on the server when the order is placed, from the method id and the same context (`context_for_cart()`).
@@ -27,6 +28,11 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class ShippingService {
+
+    /**
+     * The local pickup method's id.
+     */
+    const PICKUP = 'local_pickup';
 
     /**
      * Zones and rates.
@@ -87,6 +93,12 @@ class ShippingService {
             );
         }
 
+        $pickup = self::pickup_method();
+
+        if ( $pickup ) {
+            $methods[] = $pickup;
+        }
+
         /**
          * Filters the shipping methods offered for a cart (vulocart-pro's carriers add live quotes here).
          *
@@ -100,6 +112,29 @@ class ShippingService {
         }
 
         return $methods;
+    }
+
+    /**
+     * Local pickup (Settings → Shipping & Tax → Shipping), offered wherever the order would go, or null while it is
+     * off. `details` says where and when to collect; tax on a pickup order is worked out for the store's address.
+     *
+     * @return array{id: string, label: string, cost: float, details: string}|null
+     */
+    public static function pickup_method(): ?array {
+        $settings = Utill::settings();
+
+        if ( empty( $settings['local_pickup_enabled'] ) ) {
+            return null;
+        }
+
+        $label = trim( (string) $settings['local_pickup_label'] );
+
+        return array(
+            'id'      => self::PICKUP,
+            'label'   => '' !== $label ? $label : __( 'Local pickup', 'vulocart' ),
+            'cost'    => max( 0.0, (float) $settings['local_pickup_cost'] ),
+            'details' => (string) $settings['local_pickup_details'],
+        );
     }
 
     /**
@@ -148,9 +183,9 @@ class ShippingService {
      * `meta.weight`, times the quantity) and its subtotal. The order, the Review step and the payment intent all build it here, so a zone or
      * weight rate costs the same in all three.
      *
-     * @param \VuloCart\Cart\Domain\Cart $cart             The cart.
-     * @param array<string, mixed>|null  $shipping_address Where it goes, if known.
-     * @param float                      $cart_subtotal    The cart's subtotal.
+     * @param \VuloCart\Cart\Cart       $cart             The cart.
+     * @param array<string, mixed>|null $shipping_address Where it goes, if known.
+     * @param float                     $cart_subtotal    The cart's subtotal.
      * @return array{shipping_address?: array<string, mixed>, cart_weight: float, cart_subtotal: float, currency: string}
      */
     public function context_for_cart( $cart, $shipping_address, float $cart_subtotal ): array {

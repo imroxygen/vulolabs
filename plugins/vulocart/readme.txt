@@ -2,7 +2,7 @@
 Contributors: vulolabs
 Tags: ecommerce, commerce, headless commerce, rest api, cart
 Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vulocartwporg
-Requires at least: 6.6
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.0.0
@@ -80,7 +80,7 @@ It is kept, so reinstalling picks up where you left off. To remove it, choose "D
 
 = Usage diagnostics (optional) =
 
-With your opt-in, we share basic diagnostics (site name and URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, server and hosting type, WordPress folder path) with VuloCloud (VuloLabs) to improve VuloCart. No customer, order or payment data is collected. Nothing is sent without consent.
+With your opt-in, we share basic diagnostics (site name and URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, server and hosting type, WordPress folder path) with VuloCloud (VuloLabs) to improve VuloCart. No customer, order or payment data is collected. Nothing is sent without consent. Deleting the plugin removes this connection and its stored tokens, whatever you chose under Settings → Advanced for your store's own data.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 
@@ -104,7 +104,22 @@ The admin app, storefront blocks and SDK under `assets/js/` (`index.js`, `vendor
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart/docs/user)
 
+== Screenshots ==
+
+1. The VuloCart dashboard: today's takings, what needs doing and the latest orders
+2. Products, with type, stock, category and price in one list
+3. Orders, filtered by status and payment
+4. The shop page, taking its colours, fonts and page width from the active theme
+5. A product page, with gallery, price, stock and add to cart
+6. The cart, with quantity steppers and an order summary
+7. Checkout: customer, address, shipping and payment in four steps
+
 == Changelog ==
 
+= 1.0.0 - 2026-12-28 =
+* Added - First release.
+
+== Upgrade Notice ==
+
 = 1.0.0 =
-* First release.
+First release.

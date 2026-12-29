@@ -6,7 +6,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { EngineScreen, ModuleRequired, type EngineView } from '../../components/EngineScreen/EngineScreen';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../modules-config';
+import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../components/Modules';
 import './ai-engine.scss';
 import { AI_SAMPLES } from './AiSamples';
 

@@ -104,7 +104,7 @@ class Rest extends \WP_REST_Controller {
      * The product, or a 404.
      *
      * @param int $product_id Product id.
-     * @return \VuloCart\Domain\Product\Product|\WP_Error
+     * @return \VuloCart\Product\Product|\WP_Error
      */
     private function product( int $product_id ) {
         $product = VuloCart()->product_service->get_product( $product_id );

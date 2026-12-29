@@ -15,6 +15,8 @@ export interface EditorData {
 	steps: Array< { id: string; label: string } >;
 	paymentMethods: Array< { id: string; label: string } >;
 	accountTabs: Array< { id: string; label: string; icon?: string } >;
+	/** Whether the account page offers "Create an account". */
+	canSignUp: boolean;
 }
 
 const FALLBACK: EditorData = {
@@ -28,6 +30,7 @@ const FALLBACK: EditorData = {
 	steps: [],
 	paymentMethods: [],
 	accountTabs: [],
+	canSignUp: false,
 };
 
 /** The store's data for a preview, with a sensible value for anything the server left out. */

@@ -7,9 +7,9 @@
 
 namespace VuloCart\Migration;
 
-use VuloCart\Application\PriceCatalog;
-use VuloCart\Domain\Term\Taxonomy;
-use VuloCart\Downloads\Application\PrivateFiles;
+use VuloCart\Product\PriceCatalog;
+use VuloCart\Catalog\Taxonomy;
+use VuloCart\Downloads\PrivateFiles;
 
 defined( 'ABSPATH' ) || exit;
 

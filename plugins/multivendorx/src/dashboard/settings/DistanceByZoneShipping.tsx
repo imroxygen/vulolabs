@@ -400,7 +400,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 					{addShipping && selectedZone && (
 						<PopupComponent
 							open={addShipping}
-							width={32}
+							width="70%"
 							height="90%"
 							onClose={handleClosePopup}
 							className="popup-drawer"

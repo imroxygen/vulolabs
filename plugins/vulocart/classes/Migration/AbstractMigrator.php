@@ -8,7 +8,7 @@
 namespace VuloCart\Migration;
 
 use VuloCart\Currency;
-use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Database\Schema;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -330,7 +330,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 	 * @param array<int, array<string, mixed>> $items    Lines: `product_id` (0 when not in VuloCart), `title`, `quantity`, `unit_price`, `meta`,
 	 *                                                   and `refunded` for a line whose files the buyer lost.
 	 * @param string[]                         $warnings By reference.
-	 * @return \VuloCart\Order\Domain\Order
+	 * @return \VuloCart\Order\Order
 	 */
 	protected function write_order( array $data, array $items, array &$warnings ) {
 		global $wpdb;
@@ -359,7 +359,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 		$paid   = in_array( $data['payment_status'], array( 'paid', 'refunded' ), true );
 		$total  = (float) $data['total'];
 
-		$order = new \VuloCart\Order\Domain\Order(
+		$order = new \VuloCart\Order\Order(
 			null,
 			null,
 			wp_generate_uuid4(),
@@ -397,13 +397,13 @@ abstract class AbstractMigrator implements MigratorInterface {
 		$rate                 = (float) $data['exchange_rate'] > 0 ? (float) $data['exchange_rate'] : Currency::rate( $data['currency'] );
 		$order->exchange_rate = $rate > 0 ? $rate : 1.0;
 
-		$repository = VuloCart()->service_container->make( \VuloCart\Order\Domain\OrderRepositoryInterface::class );
+		$repository = VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class );
 		$order      = $repository->insert( $order );
 
 		$refunded = array();
 
 		foreach ( $items as $item ) {
-			$line = $repository->insert_item( new \VuloCart\Order\Domain\OrderItem( null, $order->id, (int) $item['product_id'], $item['title'], $item['quantity'], $item['unit_price'], $data['currency'], $item['meta'] ) );
+			$line = $repository->insert_item( new \VuloCart\Order\OrderItem( null, $order->id, (int) $item['product_id'], $item['title'], $item['quantity'], $item['unit_price'], $data['currency'], $item['meta'] ) );
 
 			if ( ! empty( $item['refunded'] ) ) {
 				$refunded[] = (int) $line->id;

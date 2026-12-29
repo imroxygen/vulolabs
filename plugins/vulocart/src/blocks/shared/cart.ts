@@ -24,6 +24,9 @@ export interface CartItem {
 	unit_price: number;
 	currency: string | null;
 	subtotal: number;
+	/** The unit price and line amount as the cart shows them: with or without tax (Settings → Tax → Display). */
+	shown_unit_price?: number;
+	shown_subtotal?: number;
 	/** Which price the line was bought at (null for a line from before products had several prices). */
 	price?: {
 		id: string;
@@ -45,7 +48,17 @@ export interface CartResponse {
 	currency: string | null;
 	item_count: number;
 	items: CartItem[];
-	totals: { currency: string | null; item_count: number; subtotal: number; total: number };
+	totals: {
+		currency: string | null;
+		item_count: number;
+		subtotal: number;
+		total: number;
+		/** As the cart shows them: with or without tax (Settings → Tax → Display). */
+		shown_subtotal?: number;
+		shown_total?: number;
+		/** `incl` or `excl` when the cart shows prices other than entered, '' otherwise. */
+		tax_display?: '' | 'incl' | 'excl';
+	};
 	/** False when nothing in the cart is shipped (downloads, donations, e-gift cards): no shipping address or method. */
 	needs_shipping?: boolean;
 }

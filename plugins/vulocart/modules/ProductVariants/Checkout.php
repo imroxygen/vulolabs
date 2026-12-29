@@ -7,10 +7,10 @@
 
 namespace VuloCart\ProductVariants;
 
-use VuloCart\Application\ProductStock;
+use VuloCart\Product\ProductStock;
 use VuloCart\Currency;
-use VuloCart\Domain\Product\Product;
-use VuloCart\Order\Domain\PaymentStatus;
+use VuloCart\Product\Product;
+use VuloCart\Order\PaymentStatus;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -265,17 +265,17 @@ class Checkout {
             return $unit_price;
         }
 
-        /** This filter is documented in Cart\Application\CartService::add_item(). */
+        /** This filter is documented in Cart\CartService::add_item(). */
         return (float) apply_filters( 'vulocart_product_effective_price', (float) $meta['variant_price'], $product );
     }
 
     /**
      * Raising a variant line's quantity is checked against its stock.
      *
-     * @param \WP_Error|null                 $error    Earlier refusal.
-     * @param \VuloCart\Cart\Domain\CartItem $item     The line.
-     * @param int                            $quantity Requested quantity.
-     * @param string                         $token    Cart token.
+     * @param \WP_Error|null          $error    Earlier refusal.
+     * @param \VuloCart\Cart\CartItem $item     The line.
+     * @param int                     $quantity Requested quantity.
+     * @param string                  $token    Cart token.
      * @return \WP_Error|null
      */
     public function validate_quantity( $error, $item, $quantity, $token ) {
@@ -297,8 +297,8 @@ class Checkout {
     /**
      * Before payment and before the order: every variant line still exists and has the stock.
      *
-     * @param \WP_Error|null             $error Earlier refusal.
-     * @param \VuloCart\Cart\Domain\Cart $cart  The cart.
+     * @param \WP_Error|null      $error Earlier refusal.
+     * @param \VuloCart\Cart\Cart $cart  The cart.
      * @return \WP_Error|null
      */
     public function validate_cart( $error, $cart ) {
@@ -329,7 +329,7 @@ class Checkout {
     /**
      * Once an order is paid, its variant units come off stock (once per order).
      *
-     * @param array{order: \VuloCart\Order\Domain\Order} $payload Event payload.
+     * @param array{order: \VuloCart\Order\Order} $payload Event payload.
      * @return void
      */
     public function take_stock( $payload ) {

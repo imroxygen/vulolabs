@@ -3,7 +3,7 @@ import { applyFilters } from '@wordpress/hooks';
 
 /**
  * A product's prices as the editor holds them: every number a string (it is a form), `is_default` on exactly one.
- * Saved as `meta.prices` (see classes/Application/PriceCatalog.php for the stored shape and the PHP side of the
+ * Saved as `meta.prices` (see classes/Product/PriceCatalog.php for the stored shape and the PHP side of the
  * price-type registry).
  */
 export interface EditablePrice {

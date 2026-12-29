@@ -9,7 +9,7 @@ namespace VuloCart\Tests;
 
 use VuloCart\Notifications\Html;
 use VuloCart\Notifications\Mailer;
-use VuloCart\Order\Domain\PaymentStatus;
+use VuloCart\Order\PaymentStatus;
 use VuloCart\Utill;
 use VuloMail\Templates\Registry;
 

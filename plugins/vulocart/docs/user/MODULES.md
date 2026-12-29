@@ -31,7 +31,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Product Variants** | Variable products: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image; option picker on the product page; "From" prices on cards | - |
+| **Product Variants** | Variable products: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image; option picker on the product page; price ranges on cards | - |
 | **Product tools** | - | Bulk edit, CSV import, product templates |
 | **Digital Product Passport** | - | EU Digital Product Passport per product, public page with a QR code |
 | **Inventory** | - | Warehouses, purchase orders, transfers, reservations, batch/serial tracking, history, forecasting, suppliers, back-in-stock alerts |

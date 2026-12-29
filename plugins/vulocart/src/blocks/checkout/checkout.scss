@@ -3,7 +3,20 @@
 .vulocart-checkout-block {
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--vc-muted: color-mix(in srgb, currentColor 78%, transparent);
+	// Never `currentColor`: in `background` it resolves to the `color` set beside it - a white button on white.
+	--vc-accent: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #32373c));
+	--vc-on-accent: var(--wp--preset--color--base, var(--wp--preset--color--background, #fff));
+	// The pole opposite the page background, which is the direction a fill moves on hover. Never `currentColor`: a
+	// custom property resolves that against whatever element uses it, and on a filled button that is its own label.
+	--vc-ink: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #111));
+
+	// A link drawn as a button never wants the theme's link underline. The one place this block overrules a theme
+	// outright: the underline is hygiene, not design, and themes write these rules at a specificity no sane
+	// selector reaches (OceanWP's is `.single-post:not(.elementor-page) .entry-content a:not(…):not(…)`).
+	:is(.vulocart-checkout-empty__button, .wp-element-button) {
+		text-decoration: none !important;
+	}
 }
 
 .vulocart-checkout-notice {
@@ -18,6 +31,10 @@
 
 .vulocart-checkout-notice-link {
 	font-weight: 600;
+
+	+ .vulocart-checkout-notice-link {
+		margin-left: 1.25rem;
+	}
 }
 
 .vulocart-checkout-empty {
@@ -42,6 +59,26 @@
 	.wp-element-button {
 		border-radius: 999px;
 		text-decoration: none;
+	}
+}
+
+// The fallback look for "Browse the shop" when the theme has no button design of its own: targets our own class,
+// not `.wp-element-button` directly - matching that core class would tie, at equal (zero) specificity, against
+// core's own `:where(.wp-element-button)` default, a tie core can win regardless of source order.
+// `applyThemeTokens()` (ref on .vulocart-checkout-empty) gives --vc-accent / --vc-on-accent the theme's real
+// button colours even when the theme doesn't style `.wp-element-button` directly (a classic theme styling its
+// own `button` class instead).
+// The hover is written out too: a state the theme has a rule for and this stylesheet does not stays the theme's, and
+// Sinatra recolours a hovered button's label to its own near-black - invisible on this fill.
+body:not(.vulocart-theme-buttons) .vulocart-checkout-empty__button {
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
+
+	&:hover,
+	&:focus,
+	&:active {
+		background: color-mix(in srgb, var(--vc-accent) 88%, var(--vc-ink));
+		color: var(--vc-on-accent);
 	}
 }
 

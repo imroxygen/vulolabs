@@ -1,14 +1,14 @@
 # Copyright (c) 2026 MultiVendorX Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: MultiVendorX 5.1.3\n"
+"Project-Id-Version: MultiVendorX 5.1.4\n"
 "Report-Msgid-Bugs-To: https://multivendorx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T11:24:53+00:00\n"
+"POT-Creation-Date: 2026-12-26T05:59:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dc-woocommerce-multi-vendor\n"
@@ -178,7 +178,7 @@ msgstr ""
 
 #: classes/Admin.php:178
 #: classes/Admin.php:179
-#: classes/MultiVendorX.php:248
+#: classes/MultiVendorX.php:250
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Upgrade to Pro"
@@ -378,36 +378,36 @@ msgid "Your cart has products from various stores. They’ll be processed and sh
 msgstr ""
 
 #. translators: %s: Current user display name
-#: classes/Frontend.php:678
+#: classes/Frontend.php:720
 #, php-format
 msgid " %s you're one step away from setting up your store. Fill in your business information below to get started."
 msgstr ""
 
-#: classes/Frontend.php:703
+#: classes/Frontend.php:745
 msgid "Create your account"
 msgstr ""
 
-#: classes/Frontend.php:704
+#: classes/Frontend.php:746
 msgid "Start by setting up a free account. If you already have one, just sign in."
 msgstr ""
 
-#: classes/Frontend.php:706
+#: classes/Frontend.php:748
 msgid "Already have an account"
 msgstr ""
 
-#: classes/Frontend.php:707
+#: classes/Frontend.php:749
 msgid "New here? Sign up"
 msgstr ""
 
-#: classes/Frontend.php:825
+#: classes/Frontend.php:867
 msgid "Manage your store"
 msgstr ""
 
-#: classes/Frontend.php:827
+#: classes/Frontend.php:869
 msgid "To view orders, manage products, and access your full store settings, visit your store dashboard."
 msgstr ""
 
-#: classes/Frontend.php:830
+#: classes/Frontend.php:872
 msgid "Go to store dashboard"
 msgstr ""
 
@@ -595,41 +595,41 @@ msgstr ""
 msgid "Every minute"
 msgstr ""
 
-#: classes/Migration/LegacyPluginDeactivation.php:78
-msgid "MultiVendorX migration complete"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:79
-msgid "Your order and commission data has been migrated to MultiVendorX. The previous marketplace plugin is still active - deactivate it now?"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:85
-msgid "Deactivate now"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:94
-msgid "Not now"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:111
-msgid "You do not have permission to do this."
-msgstr ""
-
-#: classes/MultiVendorX.php:243
+#: classes/MultiVendorX.php:245
 msgid "View WooCommerce documentation"
 msgstr ""
 
-#: classes/MultiVendorX.php:243
+#: classes/MultiVendorX.php:245
 msgid "Docs"
 msgstr ""
 
-#: classes/MultiVendorX.php:244
+#: classes/MultiVendorX.php:246
 msgid "Visit community forums"
 msgstr ""
 
-#: classes/MultiVendorX.php:244
+#: classes/MultiVendorX.php:246
 #: assets/js/index.js:5
 msgid "Support"
+msgstr ""
+
+#: classes/MultiVendorX.php:274
+msgid "MultiVendorX migration complete"
+msgstr ""
+
+#: classes/MultiVendorX.php:275
+msgid "Your order and commission data has been migrated to MultiVendorX. The previous marketplace plugin is still active - deactivate it now?"
+msgstr ""
+
+#: classes/MultiVendorX.php:276
+msgid "Deactivate now"
+msgstr ""
+
+#: classes/MultiVendorX.php:277
+msgid "Not now"
+msgstr ""
+
+#: classes/MultiVendorX.php:278
+msgid "You do not have permission to do this."
 msgstr ""
 
 #: classes/Notifications/Notifications.php:154
@@ -1313,10 +1313,10 @@ msgstr ""
 #: modules/MarketplaceCompliance/Rest.php:200
 #: modules/MarketplaceRefund/Rest.php:93
 #: modules/StoreReview/Rest.php:128
-#: modules/StoreReview/Rest.php:291
-#: modules/StoreReview/Rest.php:350
-#: modules/StoreReview/Rest.php:457
-#: modules/StoreReview/Rest.php:574
+#: modules/StoreReview/Rest.php:298
+#: modules/StoreReview/Rest.php:357
+#: modules/StoreReview/Rest.php:464
+#: modules/StoreReview/Rest.php:581
 #: modules/StoreShipping/Rest.php:116
 #: modules/StoreShipping/Rest.php:151
 #: modules/StoreShipping/Rest.php:246
@@ -1364,11 +1364,11 @@ msgstr ""
 #: modules/MarketplaceCompliance/Rest.php:187
 #: modules/MarketplaceCompliance/Rest.php:251
 #: modules/MarketplaceRefund/Rest.php:277
-#: modules/StoreReview/Rest.php:279
-#: modules/StoreReview/Rest.php:331
-#: modules/StoreReview/Rest.php:443
-#: modules/StoreReview/Rest.php:562
-#: modules/StoreReview/Rest.php:620
+#: modules/StoreReview/Rest.php:286
+#: modules/StoreReview/Rest.php:338
+#: modules/StoreReview/Rest.php:450
+#: modules/StoreReview/Rest.php:569
+#: modules/StoreReview/Rest.php:627
 #: modules/StoreShipping/Rest.php:139
 #: modules/StoreShipping/Rest.php:234
 #: modules/StoreShipping/Rest.php:283
@@ -1405,6 +1405,23 @@ msgstr ""
 msgid "Products"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: classes/RestAPI/Controllers/Dashboard.php:126
 #: assets/js/block/marketplace-coupons/index.js:1
 #: assets/js/block/marketplace-coupons/view.js:1
@@ -1662,25 +1679,25 @@ msgstr ""
 msgid "Withdrawal request submitted successfully."
 msgstr ""
 
-#: classes/RestAPI/Rest.php:523
+#: classes/RestAPI/Rest.php:534
 msgid "You can only manage items that belong to your store."
 msgstr ""
 
 #. translators: 1: refund id, 2: date, 3: user
-#: classes/RestAPI/Rest.php:730
+#: classes/RestAPI/Rest.php:760
 #, php-format
 msgid "Refund #%1$s - %2$s by %3$s"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:733
+#: classes/RestAPI/Rest.php:763
 msgid "system"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:927
+#: classes/RestAPI/Rest.php:957
 msgid "Variation SKU is not generated!"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:967
+#: classes/RestAPI/Rest.php:997
 msgid "SKU is not generated!"
 msgstr ""
 
@@ -1824,7 +1841,7 @@ msgstr ""
 msgid "Answer text."
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:131
+#: modules/CustomerQueries/Abilities.php:138
 msgid "Question not found."
 msgstr ""
 
@@ -1866,7 +1883,7 @@ msgid "Invalid visibility value"
 msgstr ""
 
 #: modules/CustomerQueries/Rest.php:378
-#: modules/StoreReview/Rest.php:524
+#: modules/StoreReview/Rest.php:531
 msgid "No valid fields to update"
 msgstr ""
 
@@ -2481,7 +2498,7 @@ msgid "Review not found."
 msgstr ""
 
 #: modules/StoreReview/Ajax.php:53
-#: modules/StoreReview/Rest.php:366
+#: modules/StoreReview/Rest.php:373
 msgid "Missing required fields."
 msgstr ""
 
@@ -2490,17 +2507,17 @@ msgid "Invalid store."
 msgstr ""
 
 #: modules/StoreReview/Ajax.php:62
-#: modules/StoreReview/Rest.php:374
+#: modules/StoreReview/Rest.php:381
 msgid "You have already reviewed this store."
 msgstr ""
 
 #: modules/StoreReview/Ajax.php:68
-#: modules/StoreReview/Rest.php:384
+#: modules/StoreReview/Rest.php:391
 msgid "Please wait a moment before submitting another review."
 msgstr ""
 
 #: modules/StoreReview/Ajax.php:74
-#: modules/StoreReview/Rest.php:395
+#: modules/StoreReview/Rest.php:402
 msgid "Only verified buyers can review this store."
 msgstr ""
 
@@ -2513,6 +2530,23 @@ msgid "Anonymous"
 msgstr ""
 
 #. translators: %s is the rating value out of 5.
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: modules/StoreReview/Ajax.php:137
 #: modules/StoreReview/Widgets/StoreRating.php:302
 #: templates/store/store-banner-info.php:144
@@ -2522,6 +2556,23 @@ msgstr ""
 msgid "Rated %s out of 5"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: modules/StoreReview/Ajax.php:143
 #: modules/StoreReview/Widgets/StoreRating.php:308
 #: templates/store/store-banner-info.php:149
@@ -2557,37 +2608,37 @@ msgstr ""
 msgid "Leave a Review"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:321
+#: modules/StoreReview/Rest.php:328
 msgid "You are not allowed to view this review."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:426
+#: modules/StoreReview/Rest.php:433
 msgid "Review could not be created."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:472
-#: modules/StoreReview/Rest.php:589
+#: modules/StoreReview/Rest.php:479
+#: modules/StoreReview/Rest.php:596
 msgid "Invalid review ID"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:482
-#: modules/StoreReview/Rest.php:599
+#: modules/StoreReview/Rest.php:489
+#: modules/StoreReview/Rest.php:606
 msgid "Review not found"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:490
+#: modules/StoreReview/Rest.php:497
 msgid "You are not allowed to manage this review."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:515
+#: modules/StoreReview/Rest.php:522
 msgid "Invalid status value"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:610
+#: modules/StoreReview/Rest.php:617
 msgid "Failed to delete review"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:632
+#: modules/StoreReview/Rest.php:639
 #: assets/js/index.js:1
 msgid "Guest"
 msgstr ""
@@ -2967,6 +3018,23 @@ msgstr ""
 msgid "Follow Store"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: assets/js/block/follow-store/view.js:1
 msgid "Unfollow Store"
 msgstr ""
@@ -3057,6 +3125,23 @@ msgstr ""
 msgid "Ascending"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: assets/js/block/marketplace-products/index.js:1
 #: assets/js/block/marketplace-products/view.js:1
 msgid "Loading products..."
@@ -3187,6 +3272,23 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: assets/js/block/marketplace-stores/index.js:1
 #: assets/js/block/marketplace-stores/view.js:1
 #: assets/js/index.js:1
@@ -3278,6 +3380,23 @@ msgstr ""
 msgid "Product Categories"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: assets/js/block/registration-form/index.js:1
 #: assets/js/block/registration-form/view.js:1
 msgid "Your store could not be registered. Please try again."
@@ -3310,6 +3429,23 @@ msgstr ""
 msgid "Select Your Store"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
 msgid "Choose what kind of marketplace you are building"
@@ -3975,6 +4111,23 @@ msgstr ""
 msgid "Great quality t-shirt, fits perfectly and the material is super comfortable! Highly recommended."
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: assets/js/block/store-review/view.js:1
 msgid "Loading reviews…"
 msgstr ""
@@ -4090,6 +4243,23 @@ msgstr ""
 msgid "Add to cart"
 msgstr ""
 
+#. translators: %d: page number.
+#. translators: %s: field label.
+#. translators: %d: number of choices.
+#. translators: %s: field label, such as Quantity.
+#. translators: 1: parts shown, 2: parts available.
+#. translators: %d: number of fields in one row.
+#. translators: %s: name of a notification or webhook.
+#. translators: 1: a rule such as: Subject is "Sales". 2: "a message" or "another page".
+#. translators: 1: a rule such as: Subject is "Sales". 2: number of further rules.
+#. translators: %s: the site's admin email address.
+#. translators: 1: email address, 2: phone number.
+#. translators: %s: phone number or placeholder.
+#. translators: 1: number of exceptions. 2: the most a form can have.
+#. translators: %d: number of the exception.
+#. translators: %s: name of the exception, such as: Exception 1.
+#. translators: %s: web address.
+#. translators: %d: number of problems.
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "All Stores"
@@ -7853,6 +8023,22 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Order notes"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Visitor location statistics send a visitor’s IP address to a third-party geolocation service. Disabled by default."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Visitor Analytics"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Visitor location tracking"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "When enabled, a visitor’s IP address is sent to ip-api.com to determine their approximate location for store visitor statistics. Off by default."
 msgstr ""
 
 #: assets/js/index.js:1

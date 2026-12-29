@@ -3,7 +3,7 @@ import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import type { CartResponse } from '../shared/cart';
 import { formatMoney } from '../shared/money';
-import { billingText } from '../../lib/priceText';
+import { billingText } from '../../services/priceText';
 import type { CheckoutSummary } from './registry';
 import { CouponField } from './CouponField';
 
@@ -30,16 +30,20 @@ export function OrderSummary( { cart, summary, hasShipping, cartToken }: OrderSu
 	}
 
 	const currency = summary?.currency ?? cart.totals.currency ?? cart.currency;
-	const subtotal = summary?.subtotal ?? cart.totals.subtotal;
-	const shipping = summary?.shipping_cost ?? 0;
-	const tax = summary?.tax_amount ?? 0;
-	const total = summary?.total ?? cart.totals.total;
+	// With or without tax, as Settings → Tax → Display shows cart prices; as entered when `display` is absent.
+	const shown = summary?.display ?? null;
+	const subtotal = shown?.subtotal ?? summary?.subtotal ?? cart.totals.shown_subtotal ?? cart.totals.subtotal;
+	const shipping = shown?.shipping_cost ?? summary?.shipping_cost ?? 0;
+	const tax = shown?.tax_amount ?? summary?.tax_amount ?? 0;
+	const total = summary?.total ?? cart.totals.shown_total ?? cart.totals.total;
 	const charges = summary?.charges ?? [];
 	const charged = charges.reduce( ( sum, charge ) => sum + charge.amount, 0 );
-	const discount = summary ? Math.max( 0, Math.round( ( summary.subtotal + summary.shipping_cost + summary.tax_amount + charged - summary.total ) * 100 ) / 100 ) : 0;
+	const discount = summary ? Math.max( 0, Math.round( ( subtotal + shipping + tax + charged - summary.total ) * 100 ) / 100 ) : 0;
 	// Tax-inclusive prices already contain these amounts, so they are shown under the total instead of added to it.
-	const taxLines = summary?.prices_include_tax ? [] : summary?.tax_lines ?? [];
-	const taxIncluded = summary?.prices_include_tax ? summary.tax_included ?? 0 : 0;
+	const inclusive = shown ? shown.inclusive : summary?.prices_include_tax;
+	const taxLines = inclusive ? [] : shown?.tax_lines ?? summary?.tax_lines ?? [];
+	const taxIncluded = inclusive ? shown?.tax_included ?? summary?.tax_included ?? 0 : 0;
+	const lineAmount = ( item: CartResponse[ 'items' ][ number ] ) => shown?.items?.[ item.id ] ?? item.shown_subtotal ?? item.subtotal;
 	const count = cart.items.reduce( ( sum, item ) => sum + item.quantity, 0 );
 
 	return (
@@ -79,7 +83,7 @@ export function OrderSummary( { cart, summary, hasShipping, cartToken }: OrderSu
 										</small>
 									) ) }
 								</span>
-								<strong>{ formatMoney( item.subtotal, item.currency ?? currency ) }</strong>
+								<strong>{ formatMoney( lineAmount( item ), item.currency ?? currency ) }</strong>
 							</li>
 						);
 					} ) }

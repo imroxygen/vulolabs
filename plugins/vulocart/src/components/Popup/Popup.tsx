@@ -2,7 +2,7 @@
 import React from 'react';
 import { ButtonInput } from '@zyra/inputs';
 import { __, sprintf } from '@wordpress/i18n';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../modules-config';
+import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../Modules';
 import './Popup.scss';
 
 /** The page or feature the upgrade was asked from, shown first in the Pro popup. */

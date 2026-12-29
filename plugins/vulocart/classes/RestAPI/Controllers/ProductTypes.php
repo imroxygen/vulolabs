@@ -7,7 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Domain\Product\ProductType;
+use VuloCart\Product\ProductType;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Routes;
 
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Product Types REST controller: backs the "Product Types" page of the Products menu (`src/pages/ProductTypes/`).
  *
  * A product type is not a merchant-created record. The list is a closed, PHP-registered set
- * (Domain\Product\ProductType) that drives per-type behaviour in the editor (`TYPE_FIELD_CONFIG`) and in
+ * (Product\ProductType) that drives per-type behaviour in the editor (`TYPE_FIELD_CONFIG`) and in
  * Controllers\Products (`TYPE_DETAIL_FIELDS`). The page shows the real number of products per type and lets an admin
  * switch a type off, which only stops it being offered when creating a product; the option
  * `vulocart_disabled_product_types` stores the switched-off types.
@@ -42,7 +42,7 @@ class ProductTypes extends \WP_REST_Controller {
      * One short, merchant-facing description per ProductType constant -
      * same hand-maintained-list convention every other small, stable
      * lookup table in this codebase already uses (e.g.
-     * src/modules-config.ts's module descriptions).
+     * src/components/Modules/index.ts's module descriptions).
      *
      * @var array<string, string>
      */
@@ -267,7 +267,7 @@ class ProductTypes extends \WP_REST_Controller {
      * off (nothing would deliver it: no subscription renews, no booking is held), or its subtype needs a module that
      * is off (a product with options while Product Variants is off would sell without its options).
      *
-     * @param \VuloCart\Domain\Product\Product $product The product.
+     * @param \VuloCart\Product\Product $product The product.
      * @return string|null Shopper-facing reason.
      */
     public static function purchase_block_reason( $product ) {

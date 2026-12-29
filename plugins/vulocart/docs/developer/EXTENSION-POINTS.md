@@ -39,6 +39,8 @@ Every hook, filter and JavaScript slot that vulocart-pro and third parties use t
 
 vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, `threshold`), `vulocart_pro_shipment_delivered` (`shipment`) and `vulocart_pro_ai_event` (`event`, `order_id`, `data`); the Workflow Builder listens to them.
 
+Two plain actions (not dispatched events) report stock going down: `vulocart_product_stock_changed( $product, $quantity_taken, $left )` after `ProductService::change_stock()`, and `vulocart_variant_stock_changed( $variant_row_before, $before, $after )` after the Product Variants module takes units. Free's `Notifications\StoreEmails` sends the low and out-of-stock emails from them.
+
 ## Checkout, payment, shipping and tax
 
 | Hook | Type | Arguments | Purpose |
@@ -51,7 +53,7 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_checkout_payment_methods` | filter | `[{id, label, supports_recurring}]`, `$cart` or null | Leave out a payment method this shopper cannot use (an empty wallet, a cart that is paid later). The gateway must still refuse it |
 | `vulocart_offline_payment_methods` | filter | `string[]` | Ids of the payment methods that take no money online, so an existing order cannot be paid with them |
 | `vulocart_order_payment_offer` | filter | `$offer`, `$order` | Change how an unpaid order can be paid online, or add a `note` for the customer (Pro: the card is kept for renewals) |
-| `vulocart_address_country_rules` | filter | `{state, no_postcode}` | Which countries need a state or region in an address, and which have no postcodes |
+| `vulocart_address_country_rules` | filter | `{state, no_postcode, postcode}` | Which countries need a state or region in an address, which have no postcodes, and each country's postcode format (`postcode`: country code => a regular expression without delimiters, which PHP and the checkout's JavaScript both run) |
 | `vulocart_shipping_methods` | filter | `$methods`, `$context` | Add or change shipping methods. `$context` may hold `shipping_address` (`country`, and `state`, `city`, `postcode` once entered), `cart_weight`, `cart_subtotal`. The chosen method's `label` is kept on the order as `shipping_label` |
 | `vulocart_return_product_stock` | filter | `false`, `$product_id`, `$quantity`, `$order`, `$item` | Return true when you put returned units back into your own stock records, so Free leaves the product's count alone |
 | `vulocart_return_variant_stock` | filter | `false`, `$variant_id`, `$quantity` | Puts returned units back into a variant's stock. The Product Variants module answers it |
@@ -64,6 +66,8 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_order_total` | filter | `$total`, `$context` | Change an order's total (the Coupons module; gift cards with Pro). Used by order creation, the Review summary and the payment intent alike, so all three agree. A total of 0 or less places the order as paid with payment method `free` and no gateway call; `POST /payment/intent` refuses it (`vulocart_nothing_to_pay`) |
 | `vulocart_privacy_erase_order_data` | filter | `false` | Whether Tools → Erase Personal Data also anonymises the person's finished orders (completed, cancelled, refunded or failed): name, email, phone, account link, addresses, and the email on their download links. Off by default, so orders stay for the store's records |
 | `vulocart_order_timeline` | filter | `$events`, `$order_id` | Add entries to an order's timeline |
+| `vulocart_generate_sku` | filter | `$generate`, `$product` | Return false to leave a product saved without a SKU without one |
+| `vulocart_generated_sku` | filter | `$sku`, `$product` | Change the SKU made for a product (keep it unique) |
 | `vulocart_product_effective_price` | filter | `$price`, `$product` | Change the price a product is added to the cart at |
 | `vulocart_add_to_cart_validation` | filter | `null`, `$product`, `$price`, `$quantity`, `$item_data`, `$cart_token` | Return a `WP_Error` to refuse a line; its message is shown to the shopper (409). `$item_data` is the request's `item_data` (a booking's chosen slot) |
 | `vulocart_cart_item_meta` | filter | `[]`, `$product`, `$price`, `$quantity`, `$item_data`, `$cart_token` | Extra meta for a new line. `item_key` keeps it apart from other lines of the same product and price; `details` (`{label, value}[]`) is shown under the line in the cart, checkout and order; `price_label` replaces the price's own name (empty hides it) |
@@ -82,9 +86,9 @@ vulocart-pro also fires `vulocart_pro_inventory_low` (`product_id`, `quantity`, 
 | `vulocart_price_types` | filter | `array<id, {label}>` | Declare more price types |
 | `vulocart_purchasable_price_types` | filter | `string[]` | Say which price types the cart will sell |
 | `vulocart_customer_high_value_threshold` | filter | `500` | Amount above which a customer counts as high value |
-| `item_data` / `data-vulocart-item-field` | markup | inputs inside `.vulocart-purchase` | `blocks/view.js` sends every `[data-vulocart-item-field]` input in the purchase block as `item_data[name]`, leaving out checkboxes and radios that are not ticked; one with `data-vulocart-item-required="message"` must be filled first. A 409 refusal is shown under the button and fires `vulocart:add-refused` |
+| `item_data` / `data-vulocart-item-field` | markup | inputs inside `.vulocart-purchase` | `public/js/view.js` sends every `[data-vulocart-item-field]` input in the purchase block as `item_data[name]`, leaving out checkboxes and radios that are not ticked; one with `data-vulocart-item-required="message"` must be filled first. A 409 refusal is shown under the button and fires `vulocart:add-refused` |
 | `window.vulocartRequest( path, options )` | JS function | REST path, `fetch()` options | Sends a store request as the signed-in shopper (REST nonce, and again as a guest if it has expired). Use it for cart requests, or member prices and products are lost. Script handle `vulocart-storefront-launch` |
-| `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current` and the same as a number in `amount`, `from`, `quick_add`, `sold_out`, `cta`). `link_label` is the text of a card's link to a product that cannot be added from there ("Bid now"). `availability` is said instead of "In stock" ("Pre-order"); `stock_qty` replaces the count behind "Only 3 left" |
+| `vulocart_product_view` | filter | `$view`, `$product` | Adjust a product card's data (`current` and the same as a number in `amount`, both as Settings → Tax → Display shows them, `suffix`, `from`, `quick_add`, `sold_out`, `cta`). `link_label` is the text of a card's link to a product that cannot be added from there ("Bid now"). `availability` is said instead of "In stock" ("Pre-order"); `stock_qty` replaces the count behind "Only 3 left" |
 | `vulocart_product_localized` | filter | `$product`, `$currency` | A product copy with its amounts in a shopper's currency; change prices the store set itself |
 | `vulocart_variant_price` | filter | `$price`, `$row`, `$product` | What a variant costs in the product's currency |
 | `vulocart_product_price_row` | filter | `$row`, `$price`, `$product` | One of the prices a shopper chooses from on the product page: `amount`, `regular` (crossed out, or empty), `label`, `billing`, and `value` (`amount` as a number) |
@@ -140,13 +144,25 @@ Every place a buyer sees an order (the order emails, the checkout's confirmation
 
 ## Customer account
 
-The `vulocart/account` block. Routes are in `modules/Customer/AccountRest.php`.
+The `vulocart/account` block. Routes are in `classes/Customer/AccountRest.php`.
 
 | Hook | Type | Arguments | Purpose |
 |---|---|---|---|
 | `vulocart_account_tabs` | filter | `[{id, label, icon?}]`, `$user` | Add a tab to the account (Subscriptions, Bookings, Licenses...). Free has `orders`, `downloads` and `addresses`. `icon` is a name from `src/blocks/account/Icon.tsx` (`calendar`, `gift`, `key`, `repeat`...); a tab without one gets a folder |
 | `vulocart_account_tab_{id}` | filter | `$sections`, `$user` | A tab's content, as sections (same shape as an order's), served by `GET /customer/me/account/{id}` |
 | `window.vulocartAccountTabs[id]` | browser | `( { tab, client, customer } ) => ReactNode` | A richer screen for a tab instead of its sections. The page already shows the tab's label as a heading. To match the page use its classes: `vulocart-account-card`, `-list`, `-status is-good\|is-waiting\|is-bad\|is-off`, `-action`, `-primary wp-element-button`, `-empty`, `-error`. `client` is axios with the shopper's REST nonce. Set it before or after the account script loads: `( window.vulocartAccountTabs = window.vulocartAccountTabs \|\| {} ).subscriptions = render` |
+
+## Storefront theming
+
+How the shop and product pages take the active theme's design. See [STOREFRONT-BLOCKS](STOREFRONT-BLOCKS.md#theme-integration).
+
+| Hook | Type | Arguments | Purpose |
+|---|---|---|---|
+| `vulocart_template_path` | filter | `'vulocart'` | The folder, under the theme, that holds template overrides |
+| `vulocart_locate_template` | filter | `$file`, `$name` | The file a storefront template resolves to (`''` when none exists) |
+| `vulocart_classic_shop_wrapper` | filter | `'vulocart-classic'` or `''` | The class the shop and product page get under a classic theme. Return `''` to manage the width yourself |
+| `vulocart_theme_styles_buttons` | filter | `bool` (the theme declares its own `styles.elements.button`) | Whether the theme's button design replaces the storefront's default buttons |
+| `vulocart_theme_compat_slugs` | filter | `string[]`, most specific first | The theme names a `templates/compat/` file is looked up under |
 
 ## vulocart-pro hooks
 
@@ -158,7 +174,7 @@ The `vulocart/account` block. Routes are in `modules/Customer/AccountRest.php`.
 | `vulocart_pro_address_autocomplete_provider` | filter | Supply an address lookup provider (default: none) |
 | `vulocart_pro_document_store` | filter | Seller details printed on invoices and packing slips |
 | `vulocart_pro_force_storefront_script` | filter | Load the Pro storefront script on a request that has no checkout block |
-| `vulocart_pro_sdk_bundle_url` | filter | URL of the Pro SDK bundle |
+| `vulocart_sdk_config` | filter | The `GET /sdk/config` answer: a plugin turns its `features` on and sets `proActive` and `proSdkUrl` |
 | `vulocart_pro_license_grace_period_days` | filter | Days a licence stays valid after a failed server check |
 | `vulocart_stripe_tax_failed` | action | Stripe Tax could not be used and the built-in rates were applied |
 
@@ -192,10 +208,10 @@ Menus built on `EngineScreen` resolve their pages through `vulocart_{engine}_vie
 | `vulocart_product_preview` | Parts of the editor's live preview a module supplies: `{ media?, badge?, body? }`. Receives `{ id, type, subtype, currency, images }` |
 | `vulocart_product_checklist` | Setup progress items (`{key, label, desc, done}`); a module may adjust them. Receives `{ id, type, subtype }` |
 | `vulocart_product_type_details` | A module's own card in place of the type's details card, or null for the standard fields. Receives `{ id, type, subtype, details, isNew, onChange }`; `onChange` merges a patch into the saved `type_details`. Pro's Bookings answers it for the Booking type; without it, VuloCart shows a sample of that card |
-| `vulocart_product_type_details_after` | Cards placed directly under the type's own details card (Booking Details), for settings that belong with it. Receives `{ id, type, subtype }`; `id` is null on a new product |
+| `vulocart_product_type_details_after` | Cards placed directly under the type's own details card (Booking Details), for settings that belong with it. Receives `{ id, type, subtype, onDirty }`; `id` is null on a new product. A card that keeps its own data calls `onDirty()` on an edit and saves on `vulocart_product_after_save` |
 | `vulocart_product_type_detail_field` | A module's own input for one field of the type's details card, or null for the plain one. Receives `{ field, type, subtype, value, prices, onChange }` (Pro's product list of a bundle, and its files of a digital product) |
 | `vulocart_product_pending_sections` | Descriptors of "coming" sections shown as notices |
-| `vulocart_product_variants_section` | The Variants card's body (single winner). The Product Variants module's editor (`src/features/product-variants/`) answers it while the module is on |
+| `vulocart_product_variants_section` | The Variants card's body (single winner). The Product Variants module's editor (`modules/ProductVariants/src/`) answers it while the module is on |
 | `vulocart_product_pricing_section`, `vulocart_product_inventory_section` | Content inside the pricing and inventory cards |
 | `vulocart_product_organization_fields` | Extra fields in the Organization card |
 | `vulocart_product_price_types` | Price types the editor offers |

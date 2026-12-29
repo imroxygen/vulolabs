@@ -17,8 +17,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * A page the SDK runs on may be on another domain (a landing page, a Next.js app, plain HTML) and never receives the
  * config that WordPress prints inline for its own pages, so it asks for it over REST instead. The response has one
- * flag per feature, so the SDK offers the Buy Button, Embedded Cart and basic Embedded Checkout on every install and
- * turns on each Pro delivery mode only when that module is active.
+ * flag per feature: the Buy Button, Embedded Cart and basic Embedded Checkout on every install, plus what other
+ * plugins add through `vulocart_sdk_config`.
  *
  * @class       Sdk class
  * @version     1.0.0
@@ -42,48 +42,32 @@ class Sdk extends \WP_REST_Controller {
     }
 
     /**
-     * Returns the SDK's own bootstrap config: where to call, what
-     * currency to render, and which Pro delivery modes (if any) it
-     * should lazy-load its `sdk-pro.js` companion bundle for.
+     * Returns the SDK's own bootstrap config: where to call, what currency to render and which features it offers.
      *
      * @return \WP_REST_Response
      */
     public function get_config() {
         $settings = Utill::settings();
-        $modules  = VuloCart()->modules;
 
-        $pro_active = $modules->is_active( 'popup-checkout' )
-            || $modules->is_active( 'checkout-links' )
-            || $modules->is_active( 'hosted-checkout' );
+        $config = array(
+            'siteUrl'   => home_url( '/' ),
+            'restUrl'   => rest_url( VuloCart()->rest_namespace ),
+            'currency'  => $settings['default_currency'],
+            'proActive' => false,
+            'proSdkUrl' => null,
+            'features'  => array(
+                'buyButton'        => true,
+                'embeddedCart'     => true,
+                'embeddedCheckout' => true,
+            ),
+        );
 
         /**
-         * `vulocart_pro_sdk_bundle_url` - vulocart-pro's own bootstrap
-         * (registered once vulocart-pro is loaded) fills this in with the
-         * URL to its `assets/js/sdk-pro.js` build. Null (and therefore no
-         * lazy-load attempt at all) on an install with no Pro plugin, or
-         * with Pro installed but no SDK-facing module actually active.
+         * Filters the SDK config. A plugin that adds delivery modes turns its features on here, and sets `proActive`
+         * and `proSdkUrl` when the SDK should load its bundle.
          *
-         * @param string|null $url Defaults to null.
+         * @param array $config The config above.
          */
-        $pro_sdk_url = $pro_active ? apply_filters( 'vulocart_pro_sdk_bundle_url', null ) : null;
-
-        return rest_ensure_response(
-            array(
-                'siteUrl'    => home_url( '/' ),
-                'restUrl'    => rest_url( VuloCart()->rest_namespace ),
-                'currency'   => $settings['default_currency'],
-                'proActive'  => $pro_active,
-                'proSdkUrl'  => $pro_sdk_url,
-                'features'   => array(
-                    'buyButton'        => true,
-                    'embeddedCart'     => true,
-                    'embeddedCheckout' => true,
-                    'popupCheckout'    => $modules->is_active( 'popup-checkout' ),
-                    'drawerCheckout'   => $modules->is_active( 'drawer-checkout' ),
-                    'checkoutLinks'    => $modules->is_active( 'checkout-links' ),
-                    'hostedCheckout'   => $modules->is_active( 'hosted-checkout' ),
-                ),
-            )
-        );
+        return rest_ensure_response( (array) apply_filters( 'vulocart_sdk_config', $config ) );
     }
 }

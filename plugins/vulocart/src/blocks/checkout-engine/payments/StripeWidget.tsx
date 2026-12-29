@@ -13,7 +13,7 @@ interface StripeCardElement {
 
 interface StripeInstance {
 	elements: () => { create: ( type: 'card' ) => StripeCardElement };
-	createPaymentMethod: ( args: { type: 'card'; card: StripeCardElement } ) => Promise< { paymentMethod?: { id: string }; error?: { message: string } } >;
+	createPaymentMethod: ( args: { type: 'card'; card: StripeCardElement; billing_details?: Record< string, unknown > } ) => Promise< { paymentMethod?: { id: string }; error?: { message: string } } >;
 	confirmCardPayment: ( clientSecret: string ) => Promise< { paymentIntent?: { id: string; status: string }; error?: { message: string } } >;
 }
 
@@ -24,6 +24,27 @@ declare global {
 }
 
 let stripeJs: Promise< void > | null = null;
+
+/** The buyer's name, email and billing address as Stripe keeps them on the card, leaving out what was not given. */
+function billingDetails( { data }: CheckoutStepContext ): Record< string, unknown > {
+	const billing = ( data.billingAddress as Record< string, string | undefined > ) || {};
+	const filled = ( fields: Record< string, unknown > ) => Object.fromEntries( Object.entries( fields ).filter( ( [ , value ] ) => value ) );
+	const address = filled( {
+		line1: billing.address_1,
+		line2: billing.address_2,
+		city: billing.city,
+		state: billing.state,
+		postal_code: billing.postcode,
+		country: billing.country,
+	} );
+
+	return filled( {
+		name: ( data.customerName as string ) || billing.full_name,
+		email: data.customerEmail,
+		phone: ( data.customerPhone as string ) || billing.phone,
+		address: Object.keys( address ).length ? address : undefined,
+	} );
+}
 
 /**
  * Loads Stripe.js once per page. Stripe requires it to be loaded from js.stripe.com (it is what keeps card details
@@ -105,7 +126,7 @@ export function StripeWidget( context: CheckoutStepContext ) {
 		setError( null );
 
 		stripe.current
-			.createPaymentMethod( { type: 'card', card: card.current } )
+			.createPaymentMethod( { type: 'card', card: card.current, billing_details: billingDetails( context ) } )
 			.then( ( { paymentMethod, error: cardError } ) => {
 				if ( cardError || ! paymentMethod ) {
 					throw new Error( cardError?.message || __( 'Check the card details and try again.', 'vulocart' ) );

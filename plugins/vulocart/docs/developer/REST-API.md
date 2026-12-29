@@ -33,7 +33,8 @@ Catalog products. Reading is public; changing is admin only.
 | PUT / PATCH | `/products/bulk-price` | Admin | Bulk-sets price and/or sale price across several products - "Bulk Price Update" |
 | PUT / PATCH | `/products/bulk-stock` | Admin | Bulk-sets stock status and/or stock quantity across several products - "Bulk Inventory Update" |
 | DELETE | `/products/bulk-delete` | Admin | Bulk-deletes products |
-| POST | `/products/{id}/duplicate` | Admin | Copies a product into a new draft: same type, price, currency and details, the title ending in "(Copy)", and no SKU (a SKU is unique to one product) |
+| POST | `/products/{id}/duplicate` | Admin | Copies a product into a new draft: same type, price, currency and details, the title ending in "(Copy)", and a SKU of its own made from that title (a SKU is unique to one product) |
+| GET | `/products/sku-suggestion` | Admin | `title`, optional `id`: the SKU a product with that name gets when saved without one (`{ sku }`, empty for an empty title) |
 
 ## Categories, brands, collections and tags
 
@@ -200,7 +201,7 @@ Bootstrap call of `@vulocart/sdk`.
 |---|---|---|---|
 | GET | `/sdk/config` | Public | Returns the SDK's own bootstrap config: where to call, what currency to render, and which Pro delivery modes |
 
-## Cart module
+## Cart
 
 Guest and customer carts. Public; the cart token (`X-Cart-Token` header) is the access control.
 
@@ -213,34 +214,36 @@ Guest and customer carts. Public; the cart token (`X-Cart-Token` header) is the 
 | PUT / PATCH | `/cart/items/{item_id}` | Public | Sets a line item's quantity |
 | DELETE | `/cart/items/{item_id}` | Public | Removes one line item from a cart |
 
-## Order module
+Each item carries `shown_unit_price` and `shown_subtotal`, and the totals `shown_subtotal`, `shown_total` and `tax_display`: the amounts as Settings → Tax → Display → **Prices in the cart and checkout** shows them. `tax_display` is `incl` or `excl` only when that differs from how prices are entered, else `''` (and the `shown_*` amounts equal the plain ones). What the buyer pays is still `total`.
+
+## Order
 
 Placing, tracking and managing orders.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/orders` | Admin | Lists orders, paginated - admin only |
-| POST | `/orders` | Public | Creates an order from a cart. When nothing in the cart ships, the billing address needs only a country (for tax). 409 when the order is refused or its payment fails: the cart is kept, a payment already made is returned, and `data.pay_again` says whether to pay again |
+| POST | `/orders` | Public | Creates an order from a cart. When nothing in the cart ships, the billing address needs only a country (for tax). 400 `vulocart_invalid_billing_address` or `vulocart_invalid_shipping_address` when an address misses a required field or its postcode does not fit the country. 400 `vulocart_country_not_sold` for a billing country outside Settings → General → **Where you sell**, and `vulocart_country_not_shipped` for a shipping country outside it when the cart ships (`AddressService::country_allowed()`). 409 when the order is refused or its payment fails: the cart is kept, a payment already made is returned, and `data.pay_again` says whether to pay again |
 | POST | `/orders/manual` | Admin | Creates a draft order directly from a merchant-picked item list - admin only |
 | GET | `/orders/track` | Public | The guest order-tracking lookup: order number + access token, both required. An unpaid order has `payment`: how to pay it online |
 | PUT / PATCH | `/orders/bulk-fulfillment-status` | Admin | Transitions many orders to the same fulfillment status in one request: backs the admin grid's bulk-action dropdown |
 | DELETE | `/orders/bulk-delete` | Admin | Permanently deletes several orders |
 | PUT / PATCH | `/orders/bulk-payment-status` | Admin | Transitions many orders to the same payment status in one request: same reasoning as bulk_update_fulfillment_status() |
-| GET | `/orders/{id}` | Admin | Fetches one order by id - admin only |
+| GET | `/orders/{id}` | Admin | Fetches one order by id - admin only. With `access_token` and `account_url` (the link to it on the account page), which the order list leaves out; so do the order's update, manual-create, request-payment and refund responses |
 | PUT / PATCH | `/orders/{id}` | Admin | Updates an order's payment and/or fulfillment status - admin only |
 | DELETE | `/orders/{id}` | Admin | Permanently deletes one order |
 | POST | `/orders/{id}/request-payment` | Admin | Emails the customer a request to pay - admin only |
 | GET | `/orders/{id}/timeline` | Admin | Everything that has happened to an order, oldest first: it was placed, each payment-ledger event, and whatever other modules add through `vulocart_order_timeline` (shipments, for one) |
 | POST | `/orders/{id}/refund` | Admin | Refunds an order through its gateway, at most what is still refundable. 409 with the reason, and no change, when nothing was refunded |
 
-## Payment module
+## Payment
 
 Payment methods, payment intents, webhooks and order payment actions.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/payment/methods` | Public | Returns every currently-available payment method |
-| POST | `/payment/intent` | Public | Creates a payment intent against a cart. A second request whose `payment_data` names a started payment (`payment_intent_id`, `order_id` or `razorpay_order_id`) finishes it for its original amount and needs no address or shipping method; 409 `vulocart_unknown_payment` when it was not started for this cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment. With an order's pay token (`payment.token`) as `X-Cart-Token` it pays that order |
+| POST | `/payment/intent` | Public | Creates a payment intent against a cart. A second request whose `payment_data` names a started payment (`payment_intent_id`, `order_id` or `razorpay_order_id`) finishes it for its original amount and needs no address or shipping method; 409 `vulocart_unknown_payment` when it was not started for this cart. 400 `vulocart_nothing_to_pay` when the total is 0: place the order without a payment. 400 `vulocart_invalid_billing_address` or `vulocart_invalid_shipping_address`, before anything is charged, when a postcode does not fit its country, and `vulocart_country_not_sold` / `vulocart_country_not_shipped` as for `POST /orders`. With an order's pay token (`payment.token`) as `X-Cart-Token` it pays that order |
 | POST | `/payments/webhook/{gateway}` | Public | Dispatches an inbound gateway webhook - public, see class docblock for why |
 | GET | `/payments/stripe/config` | Public | `{ publishable_key }` for Stripe.js; empty unless Stripe is configured |
 | GET | `/payments/paypal/config` | Public | `{ client_id, currency, intent }` for the PayPal SDK; `intent` is `capture` or `authorize` from the capture mode |
@@ -254,7 +257,7 @@ Shipping methods offered at checkout.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| GET | `/shipping/methods` | Public | Returns every currently-available shipping method |
+| GET | `/shipping/methods` | Public | Returns every currently-available shipping method. With local pickup on, one has the id `local_pickup` (`ShippingService::PICKUP`) and a `details` text; an order with it is taxed for the store address |
 | GET, POST | `/shipping/zones` | Admin | Lists zones, highest priority first; creates one (`name`, `countries`, optional `regions`, `priority`) |
 | PATCH, DELETE | `/shipping/zones/{id}` | Admin | Updates a zone; deletes it with its rates |
 | GET, POST | `/shipping/zones/{id}/rates` | Admin | Lists one zone's rates; creates a rate in it |
@@ -273,7 +276,7 @@ Shipping methods offered at checkout.
 
 An order keeps its codes in `meta.coupons` (`[{code, discount, amount_type, amount, payments, shares}]`, where `shares` is the part of the coupon each order line got; vulocart-pro reads the last four for renewals); the order response has `coupons`, and `coupon` (the first) for older clients. Orders placed before several codes were possible have `meta.coupon` instead, read the same way (`Coupons\Discounts::order_coupons()`).
 
-## Downloads module
+## Downloads
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
@@ -308,13 +311,14 @@ Tax rate lookup and tax class / rate management.
 | GET | `/taxes/presets` | Admin | The ready-made rate sets |
 | POST | `/taxes/presets` | Admin | Applies a preset: replaces the standard-class rates with the preset's |
 
-## Customer module
+## Customer
 
 Customer records, address book and notes.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
 | GET | `/customer/me` | Public | Returns the checkout wizard's Customer step prefill values |
+| POST | `/customer/register` | Public | The account page's "Create an account" (`email`, `name`), while Settings → Checkout allows it. Creates a subscriber with a random password and emails a link to set one (email `account_created`); never signs in, as a signed-in customer sees every order with their email. An email that has an account gets a link to set a new password (`account_exists`), with the same answer, `{ sent: true }`. Five tries an hour from one IP address, then 429 |
 | GET | `/customer/me/addresses` | Logged in | Lists the logged-in requester's own saved addresses |
 | POST | `/customer/me/addresses` | Logged in | Adds a saved address for the logged-in requester |
 | PUT / PATCH | `/customer/me/addresses/{address_id}` | Logged in | Updates one of the logged-in requester's own saved addresses |
@@ -338,25 +342,25 @@ Customer records, address book and notes.
 | POST | `/customers/{id}/notes` | Admin | Adds an internal note about a customer - admin only |
 | DELETE | `/customers/{id}/notes/{note_id}` | Admin | Deletes a note - admin only |
 
-A saved address needs a name, address line, city and country, plus the region and postcode in the countries that use them (`AddressService::required_fields()`): adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`. An address id that is not the requester's own returns 404.
+A saved address needs a name, address line, city and country, plus the region and postcode in the countries that use them (`AddressService::required_fields()`): adding one without them, or clearing one of them in an update, returns 400 `vulocart_invalid_address`, as does a postcode that does not fit the country (`AddressService::is_valid_postcode()`). An address id that is not the requester's own returns 404.
 
-## Address module
+## Address
 
 Address validation for the checkout.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| POST | `/address/validate` | Public | Sanitizes and validates a posted address bag |
+| POST | `/address/validate` | Public | Sanitizes and validates a posted address bag: `missing_fields` lists the empty required fields, `invalid_fields` a postcode that does not fit the country |
 
-## Review module (checkout step)
+## Review (checkout step)
 
 Order summary for the checkout Review step.
 
 | Method | Route | Access | What it does |
 |---|---|---|---|
-| POST | `/review/summary` | Public | Builds and returns a full order preview for the current cart plus in-progress checkout selections |
+| POST | `/review/summary` | Public | Builds and returns a full order preview for the current cart plus in-progress checkout selections. `display` is null unless the cart display (Settings → Tax → Display) differs from how prices are entered; then it holds `inclusive`, `items` (cart item id => line amount), `subtotal`, `shipping_cost`, `tax_amount` (0 when inclusive), `tax_lines` and `tax_included` to show instead |
 
-## Confirmation module
+## Confirmation
 
 Order confirmation data for the checkout Confirmation step.
 

@@ -7,9 +7,9 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Application\PriceCatalog;
-use VuloCart\Domain\Product\Product;
-use VuloCart\Domain\Product\ProductType;
+use VuloCart\Product\PriceCatalog;
+use VuloCart\Product\Product;
+use VuloCart\Product\ProductType;
 use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
@@ -212,6 +212,7 @@ class Products extends \WP_REST_Controller {
             array(
                 array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items', 'get_items_permissions_check' ),
                 array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/sku-suggestion', 'suggest_sku', 'create_item_permissions_check' ),
                 array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'get_item', 'get_items_permissions_check' ),
                 array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item', 'create_item_permissions_check' ),
                 array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item', 'create_item_permissions_check' ),
@@ -261,7 +262,7 @@ class Products extends \WP_REST_Controller {
                     'meta'     => $meta,
                 )
             );
-        } catch ( \VuloCart\Domain\Product\ProductRuleViolation $violation ) {
+        } catch ( \VuloCart\Product\ProductRuleViolation $violation ) {
             return self::rule_error( $violation );
         }
 
@@ -647,7 +648,7 @@ class Products extends \WP_REST_Controller {
 
         try {
             $product = VuloCart()->product_service->create_product( $data );
-        } catch ( \VuloCart\Domain\Product\ProductRuleViolation $violation ) {
+        } catch ( \VuloCart\Product\ProductRuleViolation $violation ) {
             return self::rule_error( $violation );
         }
 
@@ -659,9 +660,9 @@ class Products extends \WP_REST_Controller {
 
     /**
      * Updates an existing product - backs the Products table's inline cell
-     * editing (title/sku/status/price) in src/app/routes/ProductsPage.tsx.
+     * editing (title/sku/status/price) in src/pages/Products/ProductsList.tsx.
      * Only ever touches the fields actually present on the request, via
-     * Application\ProductService::update_product()'s own partial-update
+     * Product\ProductService::update_product()'s own partial-update
      * semantics - a cell edit for one field never clobbers the others.
      *
      * @param \WP_REST_Request $request Full request object.
@@ -724,7 +725,7 @@ class Products extends \WP_REST_Controller {
 
         try {
             $product = VuloCart()->product_service->update_product( $id, $data );
-        } catch ( \VuloCart\Domain\Product\ProductRuleViolation $violation ) {
+        } catch ( \VuloCart\Product\ProductRuleViolation $violation ) {
             return self::rule_error( $violation );
         }
 
@@ -769,11 +770,28 @@ class Products extends \WP_REST_Controller {
     /**
      * A refused product write as a REST error.
      *
-     * @param \VuloCart\Domain\Product\ProductRuleViolation $violation The refusal.
+     * @param \VuloCart\Product\ProductRuleViolation $violation The refusal.
      * @return \WP_Error
      */
     private static function rule_error( $violation ) {
         return new \WP_Error( 'vulocart_product_subtype_needs_module', $violation->getMessage(), array( 'status' => 403 ) );
+    }
+
+    /**
+     * `GET /products/sku-suggestion?title=…&id=…`: the SKU the product gets if it is saved without one, so the editor
+     * can show it in the empty SKU field.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @return \WP_REST_Response
+     */
+    public function suggest_sku( $request ) {
+        $title = sanitize_text_field( (string) $request->get_param( 'title' ) );
+
+        return rest_ensure_response(
+            array(
+                'sku' => '' === trim( $title ) ? '' : VuloCart()->product_service->suggest_sku( $title, absint( $request->get_param( 'id' ) ) ),
+            )
+        );
     }
 
     /**
@@ -816,7 +834,7 @@ class Products extends \WP_REST_Controller {
      * sale price, stock management, delivery method, package dimensions,
      * policies, simple related/add-on product lists (comma-separated ids,
      * no picker UI yet), featured/catalog-visibility flags, category/tag/
-     * brand/collection references (real DB-backed Domain\Term\Term slugs -
+     * brand/collection references (real DB-backed Catalog\Term slugs -
      * classes/RestAPI/Controllers/Terms.php - stored by slug in this meta
      * bag rather than a join table, same tradeoff WPDBTermRepository::
      * count_products_for_term()'s own docblock explains), and featured
@@ -850,6 +868,11 @@ class Products extends \WP_REST_Controller {
             }
         }
 
+        // The unit the weight is shown and typed in; `weight` itself is always kg.
+        if ( isset( $meta['weight_unit'] ) && isset( Utill::KG_PER_WEIGHT_UNIT[ $meta['weight_unit'] ] ) ) {
+            $sanitized['weight_unit'] = $meta['weight_unit'];
+        }
+
         if ( isset( $meta['subtype'] ) && isset( self::SUBTYPES[ $type ] ) && in_array( $meta['subtype'], self::SUBTYPES[ $type ], true ) ) {
             $sanitized['subtype'] = $meta['subtype'];
         }
@@ -876,7 +899,7 @@ class Products extends \WP_REST_Controller {
             }
         }
 
-        // The price list (Application\PriceCatalog explains the shape and which types exist).
+        // The price list (Product\PriceCatalog explains the shape and which types exist).
         if ( isset( $meta['prices'] ) ) {
             $prices = PriceCatalog::sanitize( $meta['prices'] );
 
@@ -917,7 +940,7 @@ class Products extends \WP_REST_Controller {
             $sanitized['categories'] = array_values( array_map( 'sanitize_key', $meta['categories'] ) );
         }
 
-        // Domain\Term\Taxonomy::TAG - same slug-in-meta reference as
+        // Catalog\Taxonomy::TAG - same slug-in-meta reference as
         // categories/brand/collections just below (Taxonomy::TAG's own
         // docblock explains the freetext-to-taxonomy promotion and its
         // backward-compat tradeoff).
@@ -925,7 +948,7 @@ class Products extends \WP_REST_Controller {
             $sanitized['tags'] = array_values( array_map( 'sanitize_key', $meta['tags'] ) );
         }
 
-        // Brand/Collections - Domain\Term\Taxonomy::BRAND/COLLECTION,
+        // Brand/Collections - Catalog\Taxonomy::BRAND/COLLECTION,
         // referenced by slug the same way `categories`/`tags` already are
         // above (WPDBTermRepository::count_products_for_term()'s own
         // docblock explains why a slug-in-meta reference, not a join

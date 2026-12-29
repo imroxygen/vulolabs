@@ -78,14 +78,27 @@ class Utill {
     const SETTINGS_KEY = 'vulocart_settings';
 
     /**
+     * Kilograms in one of each weight unit a product can be edited in. Weights are always stored in kg; a product's
+     * `meta.weight_unit` is only the unit it is shown and typed in (src/services/weight.ts converts in the editor).
+     *
+     * @var array<string, float>
+     */
+    const KG_PER_WEIGHT_UNIT = array(
+        'kg' => 1.0,
+        'g'  => 0.001,
+        'lb' => 0.45359237,
+        'oz' => 0.028349523125,
+    );
+
+    /**
      * Every known setting key and its default, so a missing or never-saved key still has a sensible value. Grouped by
-     * the Settings tabs (src/settings/*.ts).
+     * the Settings tabs (src/components/Settings/*.ts).
      *
      * On/off toggle fields (`type: 'checkbox', look: 'toggle'`) are stored as an array, not a boolean: the array
      * holds the one selected option's value when on and is empty when off. Every toggle default follows that shape.
      *
      * Most values are read by Shipping\Application\ShippingService, Taxes\Application\TaxService,
-     * Payment\Application\PaymentService and Order\Application\OrderService::create_from_cart(), which use them to
+     * Payment\PaymentService and Order\OrderService::create_from_cart(), which use them to
      * work out the shipping cost, tax amount and initial payment status on the server. Checkout options (guest
      * checkout, terms, phone number) are sent to the checkout block by Block::enqueue_frontend_config() and checked
      * again on the server by Order\Rest::create_item().
@@ -99,6 +112,18 @@ class Utill {
     const SETTINGS_DEFAULTS = array(
         // General.
         'default_currency'              => 'USD',
+        // How prices are written (Storefront\ProductView::money(), src/blocks/shared/money.ts). `auto` and empty
+        // separators follow the site language.
+        'currency_position'             => 'auto',
+        'thousand_separator'            => '',
+        'decimal_separator'             => '',
+        // Where the store sells (billing country): all, specific (selling_countries) or all_except (selling_countries_except).
+        'selling_locations'             => 'all',
+        'selling_countries'             => array(),
+        'selling_countries_except'      => array(),
+        // Where it ships: selling (the same countries), all, or specific (shipping_countries).
+        'shipping_locations'            => 'selling',
+        'shipping_countries'            => array(),
         // Store location (Settings → General). Country and state are also what tax falls back to.
         'store_address'                 => '',
         'store_city'                    => '',
@@ -111,6 +136,8 @@ class Utill {
 
         // Catalog.
         'low_stock_threshold'           => 5,
+        // Sold-out products are left out of the shop's lists; their own page still opens.
+        'hide_out_of_stock'             => array(),
         // Adding a product starts on the "What are you selling?" screen; off = pick the type on the product page.
         'ask_product_type'              => array( 'ask_product_type' ),
 
@@ -119,13 +146,14 @@ class Utill {
 
         // Checkout.
         'guest_checkout_enabled'        => array( 'guest_checkout_enabled' ),
+        'account_registration_enabled'  => array( 'account_registration_enabled' ),
         'require_terms_acceptance'      => array(),
         'checkout_terms_url'            => '',
         // Whether the checkout asks for a phone number: hidden, optional or required.
         'checkout_phone'                => 'optional',
-        // Domain\Checkout\CheckoutMode::free() - which of the two free
+        // Checkout\CheckoutMode::free() - which of the two free
         // delivery modes Checkout.tsx mounts CheckoutEngine in.
-        'checkout_mode'                 => \VuloCart\Domain\Checkout\CheckoutMode::MULTI_STEP,
+        'checkout_mode'                 => \VuloCart\Checkout\CheckoutMode::MULTI_STEP,
 
         // Where "Proceed to checkout" / "Buy now" lead: page, or (VuloCart Pro) popup, drawer, hosted, one_click.
         'checkout_delivery'             => 'page',
@@ -142,21 +170,41 @@ class Utill {
         'enable_manual_payment'         => array( 'enable_manual_payment' ),
         'default_payment_status'        => 'pending',
         'enable_bank_transfer'          => array(),
+        'bank_transfer_account_name'    => '',
+        'bank_transfer_bank_name'       => '',
+        'bank_transfer_account_number'  => '',
+        'bank_transfer_routing_number'  => '',
+        'bank_transfer_iban'            => '',
+        'bank_transfer_bic'             => '',
         'bank_transfer_instructions'    => '',
         'enable_cash_on_delivery'       => array(),
         'enable_stripe'                 => array(),
+        // `live` or `sandbox`: which key set below StripeGateway uses.
+        'stripe_mode'                   => 'live',
         'stripe_publishable_key'        => '',
         'stripe_secret_key'             => '',
         'stripe_webhook_secret'         => '',
+        'stripe_test_publishable_key'   => '',
+        'stripe_test_secret_key'        => '',
+        'stripe_test_webhook_secret'    => '',
         'enable_paypal'                 => array(),
-        'paypal_sandbox'                => array(),
+        // `live` or `sandbox`: which credentials below PaypalGateway uses.
+        'paypal_mode'                   => 'live',
         'paypal_client_id'              => '',
         'paypal_client_secret'          => '',
         'paypal_webhook_id'             => '',
+        'paypal_test_client_id'         => '',
+        'paypal_test_client_secret'     => '',
+        'paypal_test_webhook_id'        => '',
         'payment_capture_mode'          => 'immediate',
 
         // Shipping.
         'flat_rate_shipping_cost'       => 0,
+        // Local pickup, offered next to the other shipping methods. The label falls back to "Local pickup".
+        'local_pickup_enabled'          => array(),
+        'local_pickup_label'            => '',
+        'local_pickup_cost'             => 0,
+        'local_pickup_details'          => '',
 
         // Taxes.
         'default_tax_rate_percent'      => 0,
@@ -166,11 +214,20 @@ class Utill {
         'tax_shipping'                  => array( 'tax_shipping' ),
         'store_country'                 => '',
         'store_state'                   => '',
+        // Prices in the shop and in the cart/checkout: incl or excl tax; `auto` shows them as they are entered.
+        'tax_display_shop'              => 'auto',
+        'tax_display_cart'              => 'auto',
+        // Text after a price in the shop, e.g. "incl. VAT".
+        'price_display_suffix'          => '',
 
         // Email.
         'send_order_confirmation_email' => array( 'send_order_confirmation_email' ),
         'send_status_update_email'      => array( 'send_status_update_email' ),
         'notification_from_email'       => '',
+        // Emails to the store itself (Notifications\StoreEmails): any of new_order, low_stock, out_of_stock.
+        'store_emails'                  => array( 'new_order', 'low_stock', 'out_of_stock' ),
+        // Where they go: one or more addresses, comma-separated; '' is the site's admin email.
+        'store_email_recipient'         => '',
 
         // MCP.
         'mcp_api_key'                   => '',

@@ -7,7 +7,7 @@
 
 namespace VuloCart\Shipping;
 
-use VuloCart\Infrastructure\Database\Schema;
+use VuloCart\Database\Schema;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;

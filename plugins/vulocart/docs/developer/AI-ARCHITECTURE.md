@@ -10,7 +10,7 @@ Code: `classes/AI/` (core classes) and `modules/Ai/` (module wiring, routes, tab
 |---|---|
 | `AI\VuloCloudConnection` | The site's connection: the connect flow, the encrypted credential, status and `execute()` |
 | `AI\ConnectBrokerCallbackHandler` | The `admin-post` endpoint VuloCloud sends the browser back to after approval |
-| `AI\Services\CredentialEncryption` | AES-256-CBC encryption of the stored secret, keyed from `wp_salt('auth')` |
+| `AI\CredentialEncryption` | AES-256-CBC encryption of the stored secret, keyed from `wp_salt('auth')` |
 | `AI\AiClient` | The one entry point features call: `VuloCart()->ai_client` |
 | `AI\AiUsageLogUtil` | Reads and writes `vulocart_ai_usage_log` |
 | `Ai\Rest` | Connection and usage routes (admin only) |
@@ -38,7 +38,7 @@ if ( $ai && $ai->is_configured() ) {
 
 - The first argument of every call is a **feature name** (`catalog.description`, `support.merchant`, ...). It is written to the usage log, so the admin can see what the credits were spent on.
 - `prompt()` returns the reply text; `prompt_json()` expects JSON and returns the decoded array.
-- A failure throws `AI\Exceptions\AIProviderException`. Features catch it and show the message.
+- A failure throws `AI\AIProviderException`. Features catch it and show the message.
 - `generate_image()` and `embed()` are **not available** through VuloCloud AI yet: they log a failed attempt and throw `AIProviderException`. Features built on them (AI product images in Catalog AI, Vector Search) therefore report that the capability is not available until the gateway offers it.
 - `VuloCart()->ai_client` only exists while the **AI module** is active. Code outside the module must check for it.
 

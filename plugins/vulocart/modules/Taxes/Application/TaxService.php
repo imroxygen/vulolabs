@@ -122,17 +122,90 @@ class TaxService {
         }
 
         if ( 'store' === $based_on || ! is_array( $address ) || empty( $address['country'] ) ) {
-            $address = array(
-                'country'  => (string) $settings['store_country'],
-                'state'    => (string) $settings['store_state'],
-                'postcode' => (string) $settings['store_postcode'],
-            );
+            return $this->store_destination();
         }
 
         return array(
             'country'  => strtoupper( (string) ( $address['country'] ?? '' ) ),
             'state'    => strtoupper( (string) ( $address['state'] ?? '' ) ),
             'postcode' => strtoupper( trim( (string) ( $address['postcode'] ?? '' ) ) ),
+        );
+    }
+
+    /**
+     * Whether prices are shown with tax (`incl`) or without (`excl`) in the shop or the cart and checkout
+     * (Settings → Tax → Display). Without a choice they are shown as they are entered.
+     *
+     * @param string $where `shop` or `cart`.
+     * @return string `incl` or `excl`.
+     */
+    public function display_mode( string $where ): string {
+        $chosen = (string) ( Utill::settings()[ 'cart' === $where ? 'tax_display_cart' : 'tax_display_shop' ] ?? '' );
+
+        if ( in_array( $chosen, array( 'incl', 'excl' ), true ) ) {
+            return $chosen;
+        }
+
+        return $this->prices_include_tax() ? 'incl' : 'excl';
+    }
+
+    /**
+     * The tax rate of a product at a destination, all stacked taxes added up (`20.0` for 20%); 0 when it is not taxed.
+     *
+     * @param int                        $product_id  Product id.
+     * @param array<string, string>|null $destination Country, state, postcode; the store's address when null.
+     * @return float
+     */
+    public function product_rate( int $product_id, ?array $destination = null ): float {
+        $taxed = $this->taxed_as( $product_id );
+
+        if ( ! $taxed['taxable'] ) {
+            return 0.0;
+        }
+
+        $matched = $this->rates->count() > 0 ? $this->match( $taxed['tax_class'], $destination ?? $this->store_destination(), false ) : $this->flat_rate();
+
+        return (float) array_sum( array_column( $matched, 'rate' ) );
+    }
+
+    /**
+     * A price as the shop or cart shows it: with tax added, or taken out, when that is not how it was entered. The tax
+     * is the store address's: before checkout nobody knows where the order goes.
+     *
+     * @param float       $amount     The price as entered.
+     * @param int         $product_id Product id.
+     * @param string      $where      `shop` or `cart`.
+     * @param string|null $currency   Currency the amount is in, for rounding.
+     * @return float
+     */
+    public function shown_price( float $amount, int $product_id, string $where = 'shop', $currency = null ): float {
+        $incl = 'incl' === $this->display_mode( $where );
+
+        if ( $incl === $this->prices_include_tax() || ! $this->is_enabled() ) {
+            return $amount;
+        }
+
+        $rate = $this->product_rate( $product_id ) / 100;
+
+        if ( $rate <= 0 ) {
+            return $amount;
+        }
+
+        return \VuloCart\Currency::round( $incl ? $amount * ( 1 + $rate ) : $amount / ( 1 + $rate ), $currency );
+    }
+
+    /**
+     * The store's own address (Settings → General), as a destination.
+     *
+     * @return array{country: string, state: string, postcode: string}
+     */
+    public function store_destination(): array {
+        $settings = Utill::settings();
+
+        return array(
+            'country'  => strtoupper( (string) $settings['store_country'] ),
+            'state'    => strtoupper( (string) $settings['store_state'] ),
+            'postcode' => strtoupper( trim( (string) $settings['store_postcode'] ) ),
         );
     }
 
@@ -144,13 +217,14 @@ class TaxService {
      * @param array<string, mixed>|null $billing_address  Billing address, if any.
      * @param float                     $shipping_cost    Shipping charged on the order.
      * @param array<string, mixed>      $extra            Anything a provider or exemption handler may want (cart token, customer email).
+     *                                                     `pickup` true: collected at the store, so taxed for the store's address.
      * @return array{amount: float, included: float, inclusive: bool, lines: array<int, array{name: string, rate: float, amount: float}>, source: string, country: string, state: string, items: array, shipping: array|null}
      *         `items` (one per cart line, in the same order) and `shipping` say what was taxed: `net` (without tax, after
      *         discounts), `tax`, and `rates` with the name, rate and amount of each tax. A provider may leave them out.
      *         A line whose products are taxed in different ways has the same for each part in `split`.
      */
     public function calculate_cart( $cart, $shipping_address = null, $billing_address = null, float $shipping_cost = 0.0, array $extra = array() ): array {
-        $destination = $this->destination( $shipping_address, $billing_address );
+        $destination = empty( $extra['pickup'] ) ? $this->destination( $shipping_address, $billing_address ) : $this->store_destination();
         $inclusive   = $this->prices_include_tax();
         $items       = array();
         $splits      = array();

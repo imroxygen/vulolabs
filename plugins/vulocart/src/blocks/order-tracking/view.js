@@ -1,7 +1,8 @@
-import { render } from '../../lib/render';
+import { onReady } from '../../services/onReady';
+import { render } from '../../services/render';
 import { OrderTracking } from './OrderTracking';
 
-window.addEventListener( 'DOMContentLoaded', () => {
+onReady( () => {
 	document.querySelectorAll( '.vulocart-order-tracking-block' ).forEach( ( placeholder ) => {
 		const container = document.createElement( 'div' );
 		placeholder.appendChild( container );
