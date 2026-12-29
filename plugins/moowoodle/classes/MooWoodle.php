@@ -63,7 +63,7 @@ final class MooWoodle {
         $this->services['is_dev']             = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->services['plugin_base']        = plugin_basename( $file );
         $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
-        $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
+        $this->services['log_cleanup']        = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
 
         // "Advanced" log level: off by default, toggled in Settings > Logs.
         $this->services['logger']->set_advanced_resolver(
@@ -149,24 +149,24 @@ final class MooWoodle {
 			$this->services['admin'] = new Admin();
 		}
 
-		$this->services['util']             = new Util();
-        $this->services['setting']          = new Setting();
+		$this->services['util']    = new Util();
+        $this->services['setting'] = new Setting();
         // Keep the daily-logs retention sweep scheduled even for a site that was already active
         // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
         $this->services['log_cleanup']->schedule();
-		$this->services['rest']             = new Rest();
-        $this->services['abilities']        = new Abilities();
-		$this->services['course']           = new Core\Course();
-		$this->services['category']         = new Core\Category();
-		$this->services['product']          = new Core\Product();
-        $this->services['external_service'] = new ExternalService();
-		$this->services['enrollment']       = new Enrollment();
-        $this->services['block']            = new Block();
-        $this->services['frontendscripts']  = new FrontendScripts();
-        $this->services['endpoint']         = new Endpoint();
+		$this->services['rest']                = new Rest();
+        $this->services['abilities']           = new Abilities();
+		$this->services['course']              = new Core\Course();
+		$this->services['category']            = new Core\Category();
+		$this->services['product']             = new Core\Product();
+        $this->services['external_service']    = new ExternalService();
+		$this->services['enrollment']          = new Enrollment();
+        $this->services['block']               = new Block();
+        $this->services['frontendscripts']     = new FrontendScripts();
+        $this->services['endpoint']            = new Endpoint();
         $this->services['engagement_provider'] = new EngagementProvider();
-        $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
-        $this->services['cron']             = new Cron();
+        $this->services['vulomailTemplates']   = new Integrations\VuloMail\Templates();
+        $this->services['cron']                = new Cron();
     }
 
     /**
