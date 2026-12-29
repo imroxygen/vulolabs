@@ -83,6 +83,10 @@ class Admin {
 				'name'   => __( 'Cohorts', 'moowoodle' ) . $pro_sticker,
 				'subtab' => '',
 			),
+			'company'         => array(
+				'name'   => __( 'Company', 'moowoodle' ) . $pro_sticker,
+				'subtab' => '',
+			),
 			'enrolments'      => array(
 				'name'   => __( 'Enrolments', 'moowoodle' ) . $pro_sticker,
 				'subtab' => '',
