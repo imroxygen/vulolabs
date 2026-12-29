@@ -103,7 +103,6 @@ final class VuloForm {
 		$this->container['frontend']    = new Frontend\Frontend();
 		$this->container['privacy']     = new Security\Privacy();
 		$this->container['modules']     = new Modules();
-		$this->container['social_login'] = new SocialLogin\SocialLogin();
 
 		// Extension modules hook into everything above, so they load before the first request is handled.
 		$this->container['modules']->load_active_modules();
