@@ -146,7 +146,7 @@ const Company: React.FC = () => {
 								feature={{
 									title: __('Companies', 'moowoodle'),
 									description: __(
-										'Companies come from your IOMAD site. Sync them to list every company here, link it to a product and enroll company users in one purchase.',
+										'Companies come from your IOMAD site. Sync them to list every company and its licences here, link each company to a product and enroll company users in one purchase.',
 										'moowoodle'
 									),
 									icon: 'company',
@@ -186,7 +186,7 @@ const Company: React.FC = () => {
 							feature={{
 								title: __('Companies', 'moowoodle'),
 								description: __(
-									'Sync IOMAD™ companies, link them to products and enroll company users in one purchase.',
+									'Sync IOMAD™ companies and company licences, link companies to products and enroll company users in one purchase.',
 									'moowoodle'
 								),
 								icon: 'company',
