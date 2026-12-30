@@ -189,10 +189,10 @@ const sections: Section[] = [
 		],
 	},
 	{
-		title: __('Manage IOMAD companies and departments', 'moowoodle'),
+		title: __('Manage IOMAD companies and company licences', 'moowoodle'),
 		features: [
 			{
-				name: __('IOMAD company and department synchronization', 'moowoodle'),
+				name: __('IOMAD company synchronization', 'moowoodle'),
 				free: false,
 				pro: true,
 			},
@@ -321,7 +321,7 @@ const FreeVsProTab: React.FC = () => {
 					</h2>
 					<p>
 						{__(
-							'Keep every course, product and enrollment you have today. Pro adds automation, Single Sign-On, IOMAD company and department management, and new ways to sell.',
+							'Keep every course, product and enrollment you have today. Pro adds automation, Single Sign-On, IOMAD company and company licence management, and new ways to sell.',
 							'moowoodle'
 						)}
 					</p>
