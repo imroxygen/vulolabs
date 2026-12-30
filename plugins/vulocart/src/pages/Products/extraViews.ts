@@ -32,7 +32,7 @@ export const storeExtraViews: Record< string, EngineView > = {
 		title: __( 'Pricing rules', 'vulocart' ),
 		description: __( 'Automatic discounts. When several rules match, the lowest price wins.', 'vulocart' ),
 		icon: 'price',
-		module: 'pricing-rules',
+		module: 'marketing',
 		pro: true,
 	},
 	'order-bumps': {
@@ -52,14 +52,14 @@ export const storeExtraViews: Record< string, EngineView > = {
 		title: __( 'Cart abandoned', 'vulocart' ),
 		description: __( 'Checkout sessions that were started but never resulted in an order.', 'vulocart' ),
 		icon: 'cart',
-		module: 'abandoned-checkout',
+		module: 'marketing',
 		pro: true,
 	},
 	'checkout-links': {
 		title: __( 'Payment links', 'vulocart' ),
 		description: __( 'Links that open checkout with products already in the cart.', 'vulocart' ),
 		icon: 'link',
-		module: 'checkout-links',
+		module: 'marketing',
 		pro: true,
 	},
 	affiliates: {

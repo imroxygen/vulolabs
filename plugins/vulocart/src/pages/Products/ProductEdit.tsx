@@ -1874,7 +1874,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 						{ pricingSection ??
 							( isEditMode && (
 								<ProModuleHint
-									module="pricing-rules"
+									module="marketing"
 									title={ __( 'Pricing rules', 'vulocart' ) }
 									description={ __( 'Automatic percentage or fixed discounts for this product, its category or the whole store.', 'vulocart' ) }
 								/>

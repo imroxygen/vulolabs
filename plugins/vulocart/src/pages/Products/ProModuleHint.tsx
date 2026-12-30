@@ -7,7 +7,7 @@ import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../compo
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 
 interface ProModuleHintProps {
-	/** Module id (`Modules::camel_to_kebab()` of the folder), e.g. `pricing-rules`. */
+	/** Module id (`Modules::camel_to_kebab()` of the folder), e.g. `marketing`. */
 	module: string;
 	title: string;
 	description: string;

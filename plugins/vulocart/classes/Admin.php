@@ -353,7 +353,7 @@ class Admin {
     /**
      * Registers AI as a single submenu of VuloCart. The page slug is `ai`, and
      * `&view=catalog|checkout|support|search` selects a tab on the same page. The free plugin owns the frame; each
-     * tab is a vulocart-pro module (CatalogAi, CheckoutAi, SupportAi, VectorSearch) plugged into `vulocart_ai_view`.
+     * tab is a tool of vulocart-pro's AI module plugged into `vulocart_ai_view`.
      *
      * @return void
      */

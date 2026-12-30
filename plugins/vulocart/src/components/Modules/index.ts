@@ -40,15 +40,8 @@ export const MODULE_CARD_OF: Record< string, string > = {
 	fulfillment: 'shipping',
 	'tax-ids': 'taxes',
 	'gift-cards': 'coupons',
-	'pricing-rules': 'coupons',
-	'abandoned-checkout': 'coupons',
-	'checkout-links': 'coupons',
-	upsells: 'coupons',
+	marketing: 'coupons',
 	'stock-alerts': 'inventory',
-	'catalog-ai': 'ai',
-	'checkout-ai': 'ai',
-	'support-ai': 'ai',
-	'vector-search': 'ai',
 	'mcp-server': 'mcp',
 };
 
