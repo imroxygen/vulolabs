@@ -12,7 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Imports forms from Forminator. A form is a `forminator_forms` post; its definition (a PHP array
  * with `fields`, `settings`, `notifications`, `behaviors`) lives in the `forminator_form_meta`
- * postmeta. Notification shape wasn't confirmed, so notifications are reported, not guessed at.
+ * postmeta. Notifications (`recipients`, `email-subject`, `email-editor`) were confirmed against
+ * Forminator 1.59; one that routes by the answers is reported, not guessed at.
  * Safe to re-run, like the other migrators.
  */
 class ForminatorMigrator extends AbstractMigrator {
@@ -89,6 +90,15 @@ class ForminatorMigrator extends AbstractMigrator {
 	/**
 	 * @inheritDoc
 	 */
+	protected function embed_blocks() {
+		return array(
+			'forminator/forms' => array( 'module_id' ),
+		);
+	}
+
+	/**
+	 * @inheritDoc
+	 */
 	public function list_available(): array {
 		if ( ! $this->is_active() ) {
 			return array();
@@ -111,7 +121,7 @@ class ForminatorMigrator extends AbstractMigrator {
 
 			$available[] = array(
 				'source_id'        => $post->ID,
-				'title'            => $post->post_title ? $post->post_title : __( '(untitled form)', 'vuloform' ),
+				'title'            => self::form_name( $post, $data, __( '(untitled form)', 'vuloform' ) ),
 				'status'           => $post->post_status,
 				'field_count'      => count( (array) ( $data['fields'] ?? array() ) ),
 				'already_migrated' => null !== self::map_get( $this->get_id(), $post->ID ),
@@ -142,7 +152,7 @@ class ForminatorMigrator extends AbstractMigrator {
 			return 0;
 		}
 
-		$title  = $post->post_title ? $post->post_title : __( 'Untitled form', 'vuloform' );
+		$title  = self::form_name( $post, $data, __( 'Untitled form', 'vuloform' ) );
 		$fields = array();
 
 		foreach ( (array) ( $data['fields'] ?? array() ) as $raw_field ) {
@@ -157,9 +167,10 @@ class ForminatorMigrator extends AbstractMigrator {
 			}
 		}
 
-		$schema = array(
+		$placeholders = self::assign_keys( $fields );
+		$schema       = array(
 			'fields'   => $fields,
-			'settings' => $this->migrate_settings( (array) $data, $title, $errors ),
+			'settings' => $this->migrate_settings( (array) $data, $placeholders, $title, $errors ),
 		);
 
 		$status = 'publish' === $post->post_status ? 'published' : 'draft';
@@ -205,6 +216,7 @@ class ForminatorMigrator extends AbstractMigrator {
 
 		$field = array(
 			'id'          => 'f_frm' . sanitize_key( (string) ( $raw['element_id'] ?? '' ) ),
+			'source_ref'  => (string) ( $raw['element_id'] ?? '' ),
 			'type'        => $type,
 			'label'       => $label,
 			'description' => (string) ( $raw['description'] ?? '' ),
@@ -275,12 +287,13 @@ class ForminatorMigrator extends AbstractMigrator {
 	}
 
 	/**
-	 * @param array    $data   Decoded `forminator_form_meta`.
-	 * @param string   $title  Source form title, for compatibility notes.
-	 * @param string[] $errors Compatibility notes, by reference.
+	 * @param array                 $data         Decoded `forminator_form_meta`.
+	 * @param array<string, string> $placeholders Field element id => VuloForm placeholder.
+	 * @param string                $title        Source form title, for compatibility notes.
+	 * @param string[]              $errors       Compatibility notes, by reference.
 	 * @return array A VuloForm `settings` object (Schema::sanitize() rebuilds/validates it on save).
 	 */
-	private function migrate_settings( array $data, string $title, array &$errors ): array {
+	private function migrate_settings( array $data, array $placeholders, string $title, array &$errors ): array {
 		$settings = (array) ( $data['settings'] ?? array() );
 		$out      = array();
 
@@ -289,23 +302,66 @@ class ForminatorMigrator extends AbstractMigrator {
 		$behaviour = (string) ( $behaviors['submission-behaviour'] ?? $settings['submission-behaviour'] ?? '' );
 		$redirect  = (string) ( $behaviors['redirect-url'] ?? $settings['redirect-url'] ?? '' );
 
+		// Forminator's macros: `{email-1}` for a field, `{all_fields}`, `{form_name}` and the like.
+		$unknown = array();
+		$known   = $placeholders + array(
+			'all_fields'           => '{all_fields}',
+			'all_non_empty_fields' => '{all_fields}',
+			'form_name'            => '{form_title}',
+			'site_title'           => '{site_name}',
+			'site_url'             => '{site_url}',
+			'admin_email'          => '{admin_email}',
+		);
+		$convert = self::converter( '/\{([a-z0-9_-]+)\}/', $known, $unknown );
+
 		if ( ! empty( $message ) || ! empty( $redirect ) ) {
 			$out['confirmation'] = array(
 				'type'         => 'behaviour-redirect' === $behaviour ? 'redirect' : 'message',
-				'message'      => $message,
+				'message'      => $convert( $message ),
 				'redirect_url' => $redirect,
 			);
 		}
 
-		if ( ! empty( $data['notifications'] ) ) {
-			$errors[] = sprintf(
-				/* translators: %s: form title. */
-				__( '"%s": email notifications were found but could not be migrated automatically (Forminator\'s notification format is not publicly documented); add them again under this form\'s Notifications tab.', 'vuloform' ),
-				$title
+		foreach ( array_values( (array) ( $data['notifications'] ?? array() ) ) as $index => $notification ) {
+			$notification = (array) $notification;
+			$name         = (string) ( $notification['label'] ?? '' );
+
+			if ( 'routing' === ( $notification['email-recipients'] ?? 'default' ) ) {
+				self::report_routed( $title, $name, $errors );
+				continue;
+			}
+
+			$out['notifications'][] = self::email_notification(
+				'frm_notification_' . $index,
+				$name,
+				true,
+				array(
+					'to'       => $convert( $notification['recipients'] ?? '' ),
+					'subject'  => $convert( $notification['email-subject'] ?? '' ),
+					'message'  => $convert( $notification['email-editor'] ?? '' ),
+					'reply_to' => $convert( $notification['replyto-email'] ?? '' ),
+				),
+				$placeholders
 			);
 		}
 
+		self::report_placeholders( $title, $unknown, $errors );
+
 		return $out;
+	}
+
+	/**
+	 * Forminator keeps a form's name in its settings; the post title is a slug of it.
+	 *
+	 * @param \WP_Post $post     Form post.
+	 * @param array    $data     Decoded `forminator_form_meta`.
+	 * @param string   $fallback Name for a form that has none.
+	 * @return string
+	 */
+	private static function form_name( $post, array $data, string $fallback ): string {
+		$name = trim( (string) ( $data['settings']['formName'] ?? '' ) );
+
+		return '' !== $name ? $name : ( $post->post_title ? (string) $post->post_title : $fallback );
 	}
 
 	/**

@@ -213,7 +213,7 @@ if ( ! class_exists( 'VuloformTestFluentCollection', false ) ) {
 		}
 
 		public function get() {
-			return new VuloformTestFluentCollection( array_map( static fn( $row ) => (object) $row, $this->rows ) );
+			return new VuloformTestFluentCollection( $this->matching() );
 		}
 
 		public function find( $id ) {
@@ -227,17 +227,24 @@ if ( ! class_exists( 'VuloformTestFluentCollection', false ) ) {
 		}
 
 		public function first() {
-			foreach ( $this->rows as $row ) {
-				foreach ( $this->wheres as $key => $value ) {
-					if ( ( $row[ $key ] ?? null ) !== $value ) {
-						continue 2;
+			return $this->matching()[0] ?? null;
+		}
+
+		private function matching() {
+			$rows = array_filter(
+				$this->rows,
+				function ( $row ) {
+					foreach ( $this->wheres as $key => $value ) {
+						if ( (string) ( $row[ $key ] ?? '' ) !== (string) $value ) {
+							return false;
+						}
 					}
+
+					return true;
 				}
+			);
 
-				return (object) $row;
-			}
-
-			return null;
+			return array_map( static fn( $row ) => (object) $row, array_values( $rows ) );
 		}
 	}
 
