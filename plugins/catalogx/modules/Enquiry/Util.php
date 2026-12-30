@@ -140,14 +140,17 @@ class Util {
 
         $where_sql = $conditions ? ' WHERE ' . implode( ' AND ', $conditions ) : '';
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        return $wpdb->get_results(
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- plugin's own table; $where_sql is built only from placeholder conditions, one value each.
+        $rows = $wpdb->get_results(
             $wpdb->prepare(
                 'SELECT * FROM %i' . $where_sql . ' ORDER BY date DESC',
                 $table_name,
                 ...$values
             )
-        ) ?? array();
+        );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
+        return $rows ?? array();
     }
 
 }

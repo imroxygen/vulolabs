@@ -135,7 +135,7 @@ class Rest {
             );
 
             if ( 'tax_query' === $config[ $type ]['query'] ) {
-                $query['tax_query'] = array(
+                $query['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- only on the WooCommerce products REST list, which needs shop-manager access.
                     array(
                         'taxonomy' => $config[ $type ]['taxonomy'],
                         'field'    => 'term_id',

@@ -49,7 +49,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -86,7 +86,7 @@ jobs:
           echo "wporg_slug=$WPORG_SLUG" >> $GITHUB_OUTPUT
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.versions.outputs.node_version }}
 
@@ -151,7 +151,7 @@ jobs:
           find plugins/${{ github.event.inputs.plugin }}/release -name "*.zip"
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: plugin-zip-${{ github.event.inputs.plugin }}
           path: plugins/${{ github.event.inputs.plugin }}/release/*.zip
@@ -163,10 +163,10 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download ZIP
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: plugin-zip-${{ needs.build.outputs.plugin_slug }}
           path: release
@@ -199,7 +199,7 @@ jobs:
           sudo apt-get install -y subversion rsync unzip
 
       - name: Download ZIP
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: plugin-zip-${{ needs.build.outputs.plugin_slug }}
           path: release

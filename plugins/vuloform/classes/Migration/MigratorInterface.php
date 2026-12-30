@@ -47,6 +47,15 @@ interface MigratorInterface {
 	public function migrate( array $source_ids = array(), bool $overwrite = false ): array;
 
 	/**
+	 * Points the site's embeds of every form migrated from this source (shortcodes, blocks, widgets,
+	 * Elementor) at the VuloForm forms. `migrate()` already does this; it is run again before the
+	 * source plugin is deactivated, to catch embeds added since.
+	 *
+	 * @return array{posts_updated: int, references_updated: int}
+	 */
+	public function update_embeds(): array;
+
+	/**
 	 * Candidate plugin basenames (`folder/file.php`, as `get_plugins()` keys them) for the source
 	 * plugin, so the migration screen can offer to deactivate it once nothing is left to migrate.
 	 * More than one when the plugin ships under different folder names (e.g. a lite vs. paid build).

@@ -10,14 +10,15 @@ otherwise touches, the source plugin's own data.
 | Class | Role |
 | --- | --- |
 | `MigratorInterface` | The contract: `get_id()`, `get_label()`, `list_available()`, `migrate()`. |
-| `AbstractMigrator` | Implements `migrate()` and shortcode rewriting once; a concrete migrator only supplies what differs between source plugins. |
+| `AbstractMigrator` | Implements `migrate()` and embed rewriting once; a concrete migrator only supplies what differs between source plugins. Keeps source-id → VuloForm-form-id in the `vuloform_migration_map` option (`MAP_OPTION`), so re-running a migration updates rather than duplicates a form. |
 | `MigrationManager` | Registry (`MIGRATOR_CLASSES`); `list_sources()` for the migration screen's source list. |
-| `MigrationMap` | Persists source-id → VuloForm-form-id, in the `vuloform_migration_map` option, so re-running a migration updates rather than duplicates a form. |
-| `ShortcodeReplacer` | Rewrites a source plugin's embed shortcode to `[vuloform id="M"]` site-wide, after migrating. |
+| `EmbedReplacer` | After migrating, points the source plugin's embeds at the new forms site-wide - see [Embeds](#embeds). |
 | `WpFormsMigrator`, `ForminatorMigrator`, `GravityFormsMigrator`, `ContactForm7Migrator`, `NinjaFormsMigrator`, `FormidableMigrator`, `FluentFormsMigrator` | One per source plugin. |
 
 `Rest\Migration` exposes this at `GET /migration/sources` (detected plugins with a found-forms
-count) and `POST /migration/run` (`{ source, ids?, overwrite? }`).
+count), `POST /migration/run` (`{ source, form_ids?, overwrite? }`) and
+`POST /migration/deactivate-source` (`{ source }`), which updates the embeds again before switching
+the source plugin off. Both POST routes answer with `posts_updated`/`references_updated`.
 
 ## `AbstractMigrator`
 
@@ -32,6 +33,7 @@ class MyPluginMigrator extends AbstractMigrator {
 
 	protected function is_active() { /* is the source plugin installed/active right now? */ }
 	protected function shortcode_tags() { return array( 'my_plugin_form' ); } // more than one for an alias, e.g. Gravity Forms' `gravityform`/`gravityforms`
+	protected function embed_blocks() { return array( 'my-plugin/form' => array( 'formId' ) ); } // optional: its block(s) and the attribute holding the form id
 	protected function migrate_one( $source_id, ?int $existing_form_id, array &$errors ) {
 		// Build one VuloForm schema from one source form, create or update it, return its id (0 on failure).
 	}
@@ -40,8 +42,38 @@ class MyPluginMigrator extends AbstractMigrator {
 
 `AbstractMigrator::migrate()` handles, identically for every migrator: skip-if-already-migrated
 (unless `$overwrite`), recording the mapping, one error message per failed source form (built from
-`get_label()`, not hand-typed per migrator), and rewriting shortcodes afterwards via
-`replace_shortcodes()` (itself built from `list_available()` + `MigrationMap` + `shortcode_tags()`).
+`get_label()`, not hand-typed per migrator), and rewriting embeds afterwards via
+`update_embeds()`, which hands `EmbedReplacer` the map of every form ever migrated from this
+source. A migrated form that `Schema::problems()` would refuse to publish (no field to fill in, a
+choice field with no choices, ...) is saved as a draft, with the problems as a note.
+
+## Embeds
+
+Migrating a form is not enough if the pages still show the old one. `EmbedReplacer` rewrites, for
+every migrated form:
+
+| Where | What |
+| --- | --- |
+| `post_content` of every post type and status except revisions and trash (pages, posts, reusable blocks, block-theme templates) | Shortcodes from `shortcode_tags()` → `[vuloform id="M"]`; blocks from `embed_blocks()` → `<!-- wp:vuloform/form {"formId":M} /-->` (keeping `align` and `className`) |
+| `widget_text`, `widget_custom_html`, `widget_block` options | The same |
+| Elementor's `_elementor_data` post meta | Shortcodes inside any widget setting; `_elementor_element_cache` is deleted so Elementor renders afresh |
+
+An embed whose form is not in the map is left exactly as it was, as is an escaped `[[tag]]`.
+`shortcode_id_attrs()` (default `id`) lists the shortcode attributes that can name the form, and
+`reference_aliases()` adds other values that name one: Contact Form 7's hash (its shortcode has used
+`id="1a2b3c4"` since 5.8) and Formidable's form key. Post content is saved through
+`wp_update_post()` with kses switched off for the call, so nothing but the embed changes.
+
+Not rewritten: page-builder widgets that are the source plugin's own (Elementor's WPForms widget and
+the like, which store the form id in their own settings), and builders that keep content outside
+these places. Those forms are migrated; the page needs its form picked again.
+
+It runs after every migration and again from the "Deactivate it" button, just before the source
+plugin goes off, so embeds added after the migration are caught too. The forms to point at come from
+the stored map, not the source plugin, so it works with the source plugin inactive (except
+Formidable keys, which need Formidable's API); a VuloForm form deleted since is skipped. The admin
+screen sends one source at a time, since two requests running at once could each save a page over the
+other's change.
 
 ## Writing `migrate_one()`
 
@@ -53,6 +85,27 @@ the house rule across every migrator. Settings a migrator genuinely cannot trans
 (Gravity Forms' and Fluent Forms' routing-based notification "send to", which can target a field's
 own answer rather than a fixed address) are reported the same way instead of being guessed at.
 
+### Placeholders in notifications
+
+Every source plugin has its own placeholder syntax (`[your-email]`, `{field_id="3"}`,
+`{field:email}`, `{inputs.email}`, `[25]`, `{email-1}`), and VuloForm's `Formatter::fill()` only
+understands `{field_key}`, `{all_fields}`, `{form_title}`, `{site_name}`, `{site_url}` and `{admin_email}` - anything
+else becomes empty, and a `to` that ends up empty skips the email. So a migrator converts them:
+
+- give each field a `source_ref` (the name or names the source's placeholders use for it), then call
+  `self::assign_keys( $fields )`, which sets each field's `key` with `Schema::claim_key()` (the
+  rule the saved form uses) and returns `source_ref => '{key}'`;
+- add the source's own site/form tags to that map and build a converter with
+  `self::converter( $regex, $known, $unknown )`; run `to`, `subject`, `message`, the reply-to and
+  the confirmation message through it. A placeholder it does not know is left as written and
+  collected; `self::report_placeholders()` turns those into one note per form;
+- build each email with `self::email_notification()`: an empty `to` becomes `{admin_email}`, and
+  the reply-to is kept only when it converted to exactly one field's placeholder.
+
+A notification whose recipient is chosen from the answers (routing) is reported with
+`self::report_routed()` and not migrated.
+Gravity Forms' notifications are still only reported: its source could not be checked.
+
 `VuloForm()->forms->update()`/`create()` are called directly; the returned schema still goes
 through `Schema::sanitize()` inside `FormRepository`, so a migrator never has to fully trust its
 own output.
@@ -63,11 +116,13 @@ WPForms, Forminator, Contact Form 7, Ninja Forms, Formidable and Fluent Forms ar
 wp.org/SVN, so their migrators are built against (and where practical verified against) that public
 source. **Gravity Forms is not** - it has no free tier and isn't on wp.org - so
 `GravityFormsMigrator` is built against `GFAPI`'s own long-documented, stable public object shape
-instead, and says so in its own class doc comment. Fluent Forms is also not on wp.org as a plain
-plugin the same way; its migrator is built from its publicly shared developer docs/snippets rather
-than a source read, and says so too. Treat any future migrator the same way: state plainly in the
-class doc comment whether field mappings were confirmed against source, or are built from docs
-only, so the next person touching it knows how much to trust an assumption before changing it.
+instead, and says so in its own class doc comment. The field, action and notification shapes of
+WPForms, Forminator, Contact Form 7, Ninja Forms, Formidable and Fluent Forms were last checked by
+migrating real forms on a test site (December 2026: WPForms Lite 2.0.6, Forminator 1.59.1, Contact
+Form 7 6.2.7, Ninja Forms 3.16.4, Formidable 7.3, Fluent Forms 7.0.1). Treat any future migrator the
+same way: state plainly in the class doc comment whether field mappings were confirmed against
+source, or are built from docs only, so the next person touching it knows how much to trust an
+assumption before changing it.
 
 ## Adding a migrator
 
