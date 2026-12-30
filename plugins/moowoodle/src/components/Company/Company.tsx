@@ -103,8 +103,10 @@ const Company: React.FC = () => {
 	const defaultTableProps = {
 		headers,
 		hideHeader: true,
-		rows: dummyCompanies,
-		totalRows: dummyCompanies.length,
+		rows: moowoodleAppLocalizer.is_data_populated ? [] : dummyCompanies,
+		totalRows: moowoodleAppLocalizer.is_data_populated
+			? 0
+			: dummyCompanies.length,
 		search: {
 			placeholder: __('Search...', 'moowoodle'),
 		},
@@ -146,7 +148,7 @@ const Company: React.FC = () => {
 								feature={{
 									title: __('Companies', 'moowoodle'),
 									description: __(
-										'Companies come from your IOMAD site. Sync them to list every company here, link it to a product and enroll company users in one purchase.',
+										'Companies come from your IOMAD-enabled Moodle site. Sync them to list every company here, link companies to products, and enroll company users with a single purchase.',
 										'moowoodle'
 									),
 									icon: 'company',
@@ -167,7 +169,7 @@ const Company: React.FC = () => {
 											className="mw-locked-link"
 											href="#&tab=settings&subtab=connection-access"
 										>
-											{__('Connect IOMAD™', 'moowoodle')}
+											{__('Check IOMAD setup', 'moowoodle')}
 										</a>
 									</>
 								}
@@ -186,7 +188,7 @@ const Company: React.FC = () => {
 							feature={{
 								title: __('Companies', 'moowoodle'),
 								description: __(
-									'Sync IOMAD™ companies, link them to products and enroll company users in one purchase.',
+									'Sync IOMAD™ companies and company licences, link companies to products and enroll company users in one purchase.',
 									'moowoodle'
 								),
 								icon: 'company',

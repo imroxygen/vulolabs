@@ -90,9 +90,9 @@ export const PRO_FEATURES = [
 	},
 	{
 		icon: 'company',
-		name: __('IOMAD Company & Department Sync', 'moowoodle'),
+		name: __('IOMAD Company & Company Licence Sync', 'moowoodle'),
 		desc: __(
-			'Synchronize IOMAD companies and departments with WooCommerce and WordPress.',
+			'Synchronize IOMAD companies and company licences with WooCommerce and WordPress.',
 			'moowoodle'
 		),
 	},
@@ -209,7 +209,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 				<h2>{__('Your students will love this', 'moowoodle')}</h2>
 				<p>
 					{__(
-						'Bulk course sync, group and classroom enrollment, Single Sign-On, subscriptions, and IOMAD company and department management.',
+						'Bulk course sync, group and classroom enrollment, Single Sign-On, subscriptions, and IOMAD company and company licence management.',
 						'moowoodle'
 					)}
 				</p>
