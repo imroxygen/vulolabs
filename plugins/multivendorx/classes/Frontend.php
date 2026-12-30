@@ -729,17 +729,9 @@ class Frontend {
 			wc_get_template( 'myaccount/form-login.php' );
 			$login_form = ob_get_clean();
 
-			// `wc_get_template( 'myaccount/form-login.php' )` renders a real `<form>`, but this whole
-			// block is itself content of one VuloForm field, inside VuloForm's own `<form>`
-			// (`LoginField::render()`) -- nested `<form>` elements are invalid HTML, and a browser's
-			// parser closes the OUTER form early as soon as it hits this inner form's closing tag, which
-			// breaks VuloForm's page-break/multi-page navigation (everything after that point, including
-			// further pages and the Prev/Next/Submit buttons, ends up outside the real form element).
-			// Unwrapped to a plain `.multivendorx-login-form` `<div>` instead --
-			// `self::add_registration_login_form_script()` is what makes clicking inside it still
-			// actually submit the login.
-			$login_form = (string) preg_replace( '/<form\b[^>]*>/i', '<div class="multivendorx-login-form">', $login_form, 1 );
-			$login_form = (string) preg_replace( '/<\/form>/i', '</div>', $login_form, 1 );
+			// Unwrap the login and register forms: nested in VuloForm's <form>, they break its pages.
+			$login_form = (string) preg_replace( '/<form\b[^>]*>/i', '<div class="multivendorx-login-form">', $login_form );
+			$login_form = (string) preg_replace( '/<\/form>/i', '</div>', $login_form );
             $login_form = (string) preg_replace( '/<input[^>]*\bname=(["\'])_wp_http_referer\1[^>]*>/i', '', $login_form );
 			?>
 			<div class="multivendorx-registration woocommerce">
