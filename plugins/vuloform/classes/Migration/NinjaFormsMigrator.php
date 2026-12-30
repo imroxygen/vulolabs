@@ -10,9 +10,10 @@ namespace VuloForm\Migration;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Imports forms from Ninja Forms, through its own extension API (`Ninja_Forms()->form( $id )`,
- * `->get_fields()`, `->get_actions()`) rather than querying its `nf3_*` tables directly. Safe to
- * re-run, like the other migrators.
+ * Imports forms from Ninja Forms, through its own extension API rather than querying its `nf3_*`
+ * tables directly: `Ninja_Forms()->form( $id )->get()` gives the form's settings, and the factory's
+ * `->get_fields()` and `->get_actions()` its fields and actions. Safe to re-run, like the other
+ * migrators.
  */
 class NinjaFormsMigrator extends AbstractMigrator {
 
@@ -82,9 +83,17 @@ class NinjaFormsMigrator extends AbstractMigrator {
 	 * @inheritDoc
 	 */
 	protected function shortcode_tags() {
-		// Ninja Forms' classic embed shortcode is `[ninja_form id=123]`; the Gutenberg block it also
-		// ships is not a shortcode and is out of scope for the shortcode rewrite pass.
-		return array( 'ninja_form' );
+		// `[ninja_form id=123]`, with the two aliases Ninja Forms also registers.
+		return array( 'ninja_form', 'ninja_forms', 'ninja_forms_display_form' );
+	}
+
+	/**
+	 * @inheritDoc
+	 */
+	protected function embed_blocks() {
+		return array(
+			'ninja-forms/form' => array( 'formID' ),
+		);
 	}
 
 	/**
@@ -122,7 +131,8 @@ class NinjaFormsMigrator extends AbstractMigrator {
 	 */
 	protected function migrate_one( $form_id, ?int $existing_form_id, array &$errors ) {
 		$form_id = (int) $form_id;
-		$form    = Ninja_Forms()->form( $form_id )->get();
+		$factory = Ninja_Forms()->form( $form_id );
+		$form    = $factory->get();
 
 		if ( ! $form ) {
 			$errors[] = sprintf(
@@ -138,7 +148,7 @@ class NinjaFormsMigrator extends AbstractMigrator {
 		$title  = ! empty( $title ) ? $title : __( 'Untitled form', 'vuloform' );
 		$fields = array();
 
-		foreach ( $form->get_fields() as $raw_field ) {
+		foreach ( $factory->get_fields() as $raw_field ) {
 			$field = $this->migrate_field( $raw_field, $errors, $title );
 
 			if ( $field ) {
@@ -146,9 +156,10 @@ class NinjaFormsMigrator extends AbstractMigrator {
 			}
 		}
 
-		$schema = array(
+		$placeholders = self::assign_keys( $fields );
+		$schema       = array(
 			'fields'   => $fields,
-			'settings' => $this->migrate_settings( $form, $title, $errors ),
+			'settings' => $this->migrate_settings( $factory->get_actions(), $placeholders, $title, $errors ),
 		);
 
 		if ( $existing_form_id ) {
@@ -198,11 +209,13 @@ class NinjaFormsMigrator extends AbstractMigrator {
 
 		$field = array(
 			'id'          => 'f_nf' . sanitize_key( ! empty( $key ) ? $key : (string) $raw->get_id() ),
+			'key'         => $key,
+			'source_ref'  => $key,
 			'type'        => $type,
 			'label'       => $label,
-			'description' => (string) $raw->get_setting( 'desc' ),
+			'description' => (string) $raw->get_setting( 'desc_text' ),
 			'placeholder' => (string) $raw->get_setting( 'placeholder' ),
-			'required'    => (bool) $raw->get_setting( 'req' ),
+			'required'    => (bool) $raw->get_setting( 'required' ),
 			'default'     => (string) $raw->get_setting( 'default' ),
 		);
 
@@ -234,26 +247,50 @@ class NinjaFormsMigrator extends AbstractMigrator {
 	}
 
 	/**
-	 * @param \NF_Database_Models_Form $form   Ninja Forms form.
-	 * @param string                   $title  Source form title, for compatibility notes.
-	 * @param string[]                 $errors Compatibility notes, by reference.
+	 * @param array                 $actions      The form's actions, from `form( $id )->get_actions()`.
+	 * @param array<string, string> $placeholders Field key => VuloForm placeholder.
+	 * @param string                $title        Source form title, for compatibility notes.
+	 * @param string[]              $errors       Compatibility notes, by reference.
 	 * @return array A VuloForm `settings` object (Schema::sanitize() rebuilds/validates it on save).
 	 */
-	private function migrate_settings( $form, string $title, array &$errors ): array {
-		$out = array();
+	private function migrate_settings( array $actions, array $placeholders, string $title, array &$errors ): array {
+		$out     = array();
+		$unknown = array();
+		$known   = array();
 
-		foreach ( $form->get_actions() as $index => $action ) {
+		foreach ( $placeholders as $key => $placeholder ) {
+			$known[ 'field:' . $key ] = $placeholder;
+		}
+
+		$known += array(
+			'system:admin_email' => '{admin_email}',
+			'wp:admin_email'     => '{admin_email}',
+			'wp:site_title'      => '{site_name}',
+			'wp:site_url'        => '{site_url}',
+			'form:title'         => '{form_title}',
+			'all_fields_table'   => '{all_fields}',
+			'all_fields'         => '{all_fields}',
+			'fields_table'       => '{all_fields}',
+		);
+
+		$convert = self::converter( '/\{([a-z_]+(?::[a-z0-9_-]+)?)\}/i', $known, $unknown );
+
+		foreach ( array_values( $actions ) as $index => $action ) {
 			$action_type = (string) $action->get_setting( 'type' );
+			$active      = $action->get_setting( 'active' );
 
 			if ( 'email' === $action_type ) {
-				$out['notifications'][] = array(
-					'id'      => 'nf_notification_' . $index,
-					'name'    => (string) $action->get_setting( 'label' ),
-					'enabled' => null === $action->get_setting( 'active' ) || (bool) $action->get_setting( 'active' ),
-					'channel' => 'email',
-					'to'      => (string) ( $action->get_setting( 'email_to' ) ?: get_option( 'admin_email' ) ),
-					'subject' => (string) $action->get_setting( 'email_subject' ),
-					'message' => (string) ( $action->get_setting( 'email_message' ) ?: '{all_fields}' ),
+				$out['notifications'][] = self::email_notification(
+					'nf_notification_' . $index,
+					(string) $action->get_setting( 'label' ),
+					null === $active || '' === $active || (bool) $active,
+					array(
+						'to'       => $convert( $action->get_setting( 'to' ) ),
+						'subject'  => $convert( $action->get_setting( 'email_subject' ) ),
+						'message'  => $convert( $action->get_setting( 'email_message' ) ),
+						'reply_to' => $convert( $action->get_setting( 'reply_to' ) ),
+					),
+					$placeholders
 				);
 			} elseif ( 'redirect' === $action_type ) {
 				$out['confirmation'] = array(
@@ -264,7 +301,7 @@ class NinjaFormsMigrator extends AbstractMigrator {
 			} elseif ( 'successmessage' === $action_type && empty( $out['confirmation'] ) ) {
 				$out['confirmation'] = array(
 					'type'         => 'message',
-					'message'      => (string) $action->get_setting( 'success_message' ),
+					'message'      => $convert( $action->get_setting( 'success_msg' ) ),
 					'redirect_url' => '',
 				);
 			} elseif ( 'save' !== $action_type && ! empty( $action_type ) ) {
@@ -276,6 +313,8 @@ class NinjaFormsMigrator extends AbstractMigrator {
 				);
 			}
 		}
+
+		self::report_placeholders( $title, $unknown, $errors );
 
 		return $out;
 	}

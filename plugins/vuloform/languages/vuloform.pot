@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T12:15:23+00:00\n"
+"POT-Creation-Date: 2026-12-30T08:11:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vuloform\n"
@@ -1185,13 +1185,13 @@ msgid "%s (copy)"
 msgstr ""
 
 #: classes/Forms/FormRepository.php:248
-#: classes/Migration/ContactForm7Migrator.php:155
-#: classes/Migration/FluentFormsMigrator.php:141
-#: classes/Migration/FormidableMigrator.php:137
-#: classes/Migration/ForminatorMigrator.php:145
-#: classes/Migration/GravityFormsMigrator.php:156
-#: classes/Migration/NinjaFormsMigrator.php:138
-#: classes/Migration/WpFormsMigrator.php:133
+#: classes/Migration/ContactForm7Migrator.php:177
+#: classes/Migration/FluentFormsMigrator.php:179
+#: classes/Migration/FormidableMigrator.php:171
+#: classes/Migration/ForminatorMigrator.php:155
+#: classes/Migration/GravityFormsMigrator.php:165
+#: classes/Migration/NinjaFormsMigrator.php:148
+#: classes/Migration/WpFormsMigrator.php:142
 msgid "Untitled form"
 msgstr ""
 
@@ -4346,39 +4346,57 @@ msgid "Remove"
 msgstr ""
 
 #. translators: %s: source plugin name.
-#: classes/Migration/AbstractMigrator.php:58
+#: classes/Migration/AbstractMigrator.php:60
 #, php-format
 msgid "%s is not installed, so there is nothing to migrate."
 msgstr ""
 
 #. translators: 1: source plugin name, 2: source form id.
-#: classes/Migration/AbstractMigrator.php:87
+#: classes/Migration/AbstractMigrator.php:90
 #, php-format
 msgid "%1$s form #%2$s could not be created in VuloForm."
 msgstr ""
 
 #. translators: 1: source plugin name, 2: source form id, 3: error message.
-#: classes/Migration/AbstractMigrator.php:95
+#: classes/Migration/AbstractMigrator.php:98
 #, php-format
 msgid "%1$s form #%2$s: %3$s"
+msgstr ""
+
+#. translators: 1: form title, 2: what stops it from being published.
+#: classes/Migration/AbstractMigrator.php:142
+#, php-format
+msgid "\"%1$s\" was saved as a draft: %2$s"
+msgstr ""
+
+#. translators: 1: form title, 2: comma-separated placeholders.
+#: classes/Migration/AbstractMigrator.php:233
+#, php-format
+msgid "\"%1$s\": these placeholders in its notifications or confirmation message have no VuloForm equivalent and were left as written: %2$s. Replace them in the form's settings."
+msgstr ""
+
+#. translators: 1: form title, 2: notification name.
+#: classes/Migration/AbstractMigrator.php:251
+#, php-format
+msgid "\"%1$s\": the notification \"%2$s\" picks its recipient from the answers, which VuloForm does not do; it was not migrated. Add it again under this form's Notifications tab."
 msgstr ""
 
 #: classes/Migration/ContactForm7Migrator.php:74
 msgid "Contact Form 7"
 msgstr ""
 
-#: classes/Migration/ContactForm7Migrator.php:125
-#: classes/Migration/FluentFormsMigrator.php:111
-#: classes/Migration/FormidableMigrator.php:107
-#: classes/Migration/ForminatorMigrator.php:114
-#: classes/Migration/GravityFormsMigrator.php:126
-#: classes/Migration/NinjaFormsMigrator.php:107
-#: classes/Migration/WpFormsMigrator.php:102
+#: classes/Migration/ContactForm7Migrator.php:147
+#: classes/Migration/FluentFormsMigrator.php:149
+#: classes/Migration/FormidableMigrator.php:141
+#: classes/Migration/ForminatorMigrator.php:124
+#: classes/Migration/GravityFormsMigrator.php:135
+#: classes/Migration/NinjaFormsMigrator.php:116
+#: classes/Migration/WpFormsMigrator.php:111
 msgid "(untitled form)"
 msgstr ""
 
 #. translators: %d: Contact Form 7 form id.
-#: classes/Migration/ContactForm7Migrator.php:148
+#: classes/Migration/ContactForm7Migrator.php:170
 #, php-format
 msgid "Contact Form 7 form #%d could not be read."
 msgstr ""
@@ -4390,57 +4408,65 @@ msgstr ""
 #. translators: 1: form title, 2: Gravity Forms field type.
 #. translators: 1: form title, 2: Ninja Forms field type.
 #. translators: 1: form title, 2: WPForms field type.
-#: classes/Migration/ContactForm7Migrator.php:207
-#: classes/Migration/FluentFormsMigrator.php:207
-#: classes/Migration/FormidableMigrator.php:189
-#: classes/Migration/ForminatorMigrator.php:196
-#: classes/Migration/GravityFormsMigrator.php:205
-#: classes/Migration/NinjaFormsMigrator.php:189
-#: classes/Migration/WpFormsMigrator.php:185
+#: classes/Migration/ContactForm7Migrator.php:230
+#: classes/Migration/FluentFormsMigrator.php:282
+#: classes/Migration/FormidableMigrator.php:224
+#: classes/Migration/ForminatorMigrator.php:207
+#: classes/Migration/GravityFormsMigrator.php:214
+#: classes/Migration/NinjaFormsMigrator.php:200
+#: classes/Migration/WpFormsMigrator.php:195
 #, php-format
 msgid "\"%1$s\": the \"%2$s\" field type is not supported yet and was skipped."
 msgstr ""
 
 #. translators: 1: form title, 2: field name.
-#: classes/Migration/ContactForm7Migrator.php:244
+#: classes/Migration/ContactForm7Migrator.php:269
 #, php-format
 msgid "\"%1$s\": the \"%2$s\" dropdown allows multiple selections in Contact Form 7; it migrated as a single-choice dropdown."
 msgstr ""
 
 #. translators: 1: form title, 2: field name.
-#: classes/Migration/ContactForm7Migrator.php:269
+#: classes/Migration/ContactForm7Migrator.php:294
 #, php-format
 msgid "\"%1$s\": the slider control on \"%2$s\" is not available in VuloForm; it migrated as a plain number field with the same min/max."
 msgstr ""
 
-#: classes/Migration/ContactForm7Migrator.php:292
-msgid "Mail (1)"
+#. translators: %d: 1 or 2, CF7's mail number.
+#: classes/Migration/ContactForm7Migrator.php:339
+#, php-format
+msgid "Mail (%d)"
 msgstr ""
 
-#: classes/Migration/FluentFormsMigrator.php:70
+#: classes/Migration/FluentFormsMigrator.php:100
 msgid "Fluent Forms"
 msgstr ""
 
 #. translators: %d: Fluent Forms form id.
-#: classes/Migration/FluentFormsMigrator.php:134
+#: classes/Migration/FluentFormsMigrator.php:172
 #, php-format
 msgid "Fluent Forms form #%d could not be read."
 msgstr ""
 
-#: classes/Migration/FluentFormsMigrator.php:209
-#: classes/Migration/GravityFormsMigrator.php:207
+#: classes/Migration/FluentFormsMigrator.php:284
+#: classes/Migration/GravityFormsMigrator.php:216
 msgid "(unknown)"
 msgstr ""
 
-#: classes/Migration/FluentFormsMigrator.php:263
-#: classes/Migration/NinjaFormsMigrator.php:226
+#. translators: 1: form title, 2: field label.
+#: classes/Migration/FluentFormsMigrator.php:318
+#, php-format
+msgid "\"%1$s\": the slider control on \"%2$s\" is not available in VuloForm; it migrated as a plain number field."
+msgstr ""
+
+#: classes/Migration/FluentFormsMigrator.php:359
+#: classes/Migration/NinjaFormsMigrator.php:239
 msgid "I agree"
 msgstr ""
 
-#. translators: %s: form title.
-#: classes/Migration/FluentFormsMigrator.php:302
+#. translators: 1: form title, 2: sub-field label.
+#: classes/Migration/FluentFormsMigrator.php:395
 #, php-format
-msgid "\"%s\": email notifications were found but could not be migrated automatically (Fluent Forms can route a notification to a field's answer, which has no safe automatic translation); add them again under this form's Notification Settings."
+msgid "\"%1$s\": VuloForm has no \"%2$s\" part, so it was left out of the migrated field."
 msgstr ""
 
 #: classes/Migration/FormidableMigrator.php:69
@@ -4448,44 +4474,38 @@ msgid "Formidable Forms"
 msgstr ""
 
 #. translators: %d: Formidable form id.
-#: classes/Migration/FormidableMigrator.php:130
+#: classes/Migration/FormidableMigrator.php:164
 #, php-format
 msgid "Formidable form #%d could not be read."
 msgstr ""
 
 #. translators: %s: form title.
-#: classes/Migration/FormidableMigrator.php:278
+#: classes/Migration/FormidableMigrator.php:331
 #, php-format
 msgid "\"%s\": email notifications could not be read from this Formidable version and were not migrated; add them again under this form's Notifications tab."
 msgstr ""
 
-#: classes/Migration/ForminatorMigrator.php:71
+#: classes/Migration/ForminatorMigrator.php:72
 msgid "Forminator"
 msgstr ""
 
 #. translators: %d: Forminator form id.
-#: classes/Migration/ForminatorMigrator.php:138
+#: classes/Migration/ForminatorMigrator.php:148
 #, php-format
 msgid "Forminator form #%d could not be read."
 msgstr ""
 
 #. translators: 1: form title, 2: field label.
-#: classes/Migration/ForminatorMigrator.php:258
+#: classes/Migration/ForminatorMigrator.php:270
 #, php-format
 msgid "\"%1$s\": the prefix (Mr/Mrs/...) part of \"%2$s\" is not supported and was dropped."
 msgstr ""
 
 #. translators: 1: form title, 2: field label.
-#: classes/Migration/ForminatorMigrator.php:267
-#: classes/Migration/WpFormsMigrator.php:264
+#: classes/Migration/ForminatorMigrator.php:279
+#: classes/Migration/WpFormsMigrator.php:275
 #, php-format
 msgid "\"%1$s\": the middle-name part of \"%2$s\" is not supported; the field migrated with first/last name only."
-msgstr ""
-
-#. translators: %s: form title.
-#: classes/Migration/ForminatorMigrator.php:303
-#, php-format
-msgid "\"%s\": email notifications were found but could not be migrated automatically (Forminator's notification format is not publicly documented); add them again under this form's Notifications tab."
 msgstr ""
 
 #: classes/Migration/GravityFormsMigrator.php:90
@@ -4493,35 +4513,35 @@ msgid "Gravity Forms"
 msgstr ""
 
 #. translators: %d: Gravity Forms form id.
-#: classes/Migration/GravityFormsMigrator.php:149
+#: classes/Migration/GravityFormsMigrator.php:158
 #, php-format
 msgid "Gravity Forms form #%d could not be read."
 msgstr ""
 
 #. translators: 1: form title, 2: field label.
-#: classes/Migration/GravityFormsMigrator.php:272
+#: classes/Migration/GravityFormsMigrator.php:281
 #, php-format
 msgid "\"%1$s\": conditional logic on \"%2$s\" uses a different rule engine and was not migrated; rebuild it under this field's Logic tab."
 msgstr ""
 
 #. translators: %s: form title.
-#: classes/Migration/GravityFormsMigrator.php:344
+#: classes/Migration/GravityFormsMigrator.php:353
 #, php-format
 msgid "\"%s\": email notifications were found but could not be migrated automatically (Gravity Forms can route a notification to a field's answer, which has no safe automatic translation); add them again under this form's Notifications tab."
 msgstr ""
 
-#: classes/Migration/NinjaFormsMigrator.php:71
+#: classes/Migration/NinjaFormsMigrator.php:72
 msgid "Ninja Forms"
 msgstr ""
 
 #. translators: %d: Ninja Forms form id.
-#: classes/Migration/NinjaFormsMigrator.php:130
+#: classes/Migration/NinjaFormsMigrator.php:140
 #, php-format
 msgid "Ninja Forms form #%d could not be read."
 msgstr ""
 
 #. translators: 1: form title, 2: Ninja Forms action type.
-#: classes/Migration/NinjaFormsMigrator.php:273
+#: classes/Migration/NinjaFormsMigrator.php:310
 #, php-format
 msgid "\"%1$s\": the \"%2$s\" action is not supported yet and was skipped."
 msgstr ""
@@ -4531,19 +4551,19 @@ msgid "WPForms"
 msgstr ""
 
 #. translators: %d: WPForms form id.
-#: classes/Migration/WpFormsMigrator.php:126
+#: classes/Migration/WpFormsMigrator.php:135
 #, php-format
 msgid "WPForms form #%d could not be read."
 msgstr ""
 
 #. translators: 1: form title, 2: field label.
-#: classes/Migration/WpFormsMigrator.php:232
+#: classes/Migration/WpFormsMigrator.php:243
 #, php-format
 msgid "\"%1$s\": the slider control on \"%2$s\" is not available in VuloForm; it migrated as a plain number field with the same min/max/step."
 msgstr ""
 
 #. translators: 1: form title, 2: field label.
-#: classes/Migration/WpFormsMigrator.php:245
+#: classes/Migration/WpFormsMigrator.php:256
 #, php-format
 msgid "\"%1$s\": the word limit on \"%2$s\" is not supported; only character limits migrate."
 msgstr ""
@@ -4631,17 +4651,17 @@ msgstr ""
 msgid "Please enable JavaScript to use this form."
 msgstr ""
 
-#: classes/Rest/Migration.php:58
-#: classes/Rest/Migration.php:80
+#: classes/Rest/Migration.php:59
+#: classes/Rest/Migration.php:78
 msgid "Unknown migration source."
 msgstr ""
 
-#: classes/Rest/Migration.php:73
-msgid "You are not allowed to deactivate plugins."
+#: classes/Rest/Migration.php:84
+msgid "That plugin is already inactive."
 msgstr ""
 
-#: classes/Rest/Migration.php:90
-msgid "That plugin is already inactive."
+#: classes/Rest/Migration.php:88
+msgid "You are not allowed to deactivate plugins."
 msgstr ""
 
 #: classes/Rest/Overview.php:159
@@ -5418,6 +5438,14 @@ msgstr ""
 #: assets/js/index.js:1
 msgid "Nov 9, 6:30 pm"
 msgstr ""
+
+#. translators: %d: number of pages, posts or widgets updated.
+#: assets/js/index.js:1
+#, js-format
+msgid "%d page now shows the VuloForm form instead of the old one."
+msgid_plural "%d pages now show the VuloForm forms instead of the old ones."
+msgstr[0] ""
+msgstr[1] ""
 
 #: assets/js/index.js:1
 msgid "Published"
