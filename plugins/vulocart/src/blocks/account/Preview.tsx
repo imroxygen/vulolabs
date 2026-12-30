@@ -25,12 +25,12 @@ const order = ( number: string, daysAgo: number, count: number, status: [ string
  * orders, or what somebody who is not signed in sees.
  */
 export function AccountPreview( { asGuest }: { asGuest: boolean } ) {
-	const { accountTabs, currency } = editorData();
+	const { accountTabs, currency, canSignUp } = editorData();
 
 	if ( asGuest ) {
 		return (
 			<AccountBox>
-				<GuestCards loginUrl="#" number="" token="" />
+				<GuestCards loginUrl="#" number="" token="" signUp={ canSignUp ? {} : undefined } />
 			</AccountBox>
 		);
 	}

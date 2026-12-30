@@ -104,7 +104,7 @@ class Rest extends \WP_REST_Controller {
      * The product, or a 404.
      *
      * @param int $product_id Product id.
-     * @return \VuloCart\Domain\Product\Product|\WP_Error
+     * @return \VuloCart\Product\Product|\WP_Error
      */
     private function product( int $product_id ) {
         $product = VuloCart()->product_service->get_product( $product_id );
@@ -506,13 +506,44 @@ class Rest extends \WP_REST_Controller {
             $data['stock_status']   = null !== $data['stock_quantity'] && 0 === $data['stock_quantity'] ? 'out_of_stock' : 'in_stock';
         }
 
-        if ( null !== $request->get_param( 'sku' ) ) {
-            $data['sku'] = $this->text( $request->get_param( 'sku' ) );
+        $current = $this->util->find( absint( $request->get_param( 'id' ) ) );
+
+        if ( ! $current ) {
+            return new \WP_Error( 'vulocart_variant_not_found', esc_html__( 'No variant exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
         }
 
-        $row = $this->util->update( absint( $request->get_param( 'id' ) ), $data );
+        if ( null !== $request->get_param( 'sku' ) ) {
+            $data['sku'] = $this->text( $request->get_param( 'sku' ) );
+
+            if ( null !== $data['sku'] && ( $this->sku_taken( $data['sku'], (int) $current['product_id'] ) || $this->sku_on_sibling( $data['sku'], $current ) ) ) {
+                /* translators: %s: SKU. */
+                return $this->invalid( sprintf( __( 'The SKU %s is already in use.', 'vulocart' ), $data['sku'] ) );
+            }
+        }
+
+        $row = $this->util->update( (int) $current['id'], $data );
+
+        // Listings and "From" prices read the product's own price: the lowest of its variants that are on.
+        $range = $row && ( array_key_exists( 'price', $data ) || array_key_exists( 'sale_price', $data ) ) ? $this->util->price_range( (int) $row['product_id'] ) : null;
+
+        if ( $range ) {
+            VuloCart()->product_service->update_product( (int) $row['product_id'], array( 'price' => $range['min'] ) );
+        }
 
         return $row ? rest_ensure_response( $this->prepare_for_response( $row ) ) : new \WP_Error( 'vulocart_variant_not_found', esc_html__( 'No variant exists with this id.', 'vulocart' ), array( 'status' => 404 ) );
+    }
+
+    /**
+     * Whether another variant of the same product has a SKU.
+     *
+     * @param string               $sku     SKU.
+     * @param array<string, mixed> $variant The variant being changed.
+     * @return bool
+     */
+    private function sku_on_sibling( string $sku, array $variant ): bool {
+        global $wpdb;
+
+        return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->util->get_table()} WHERE sku = %s AND product_id = %d AND id <> %d", $sku, (int) $variant['product_id'], (int) $variant['id'] ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
     }
 
     /**

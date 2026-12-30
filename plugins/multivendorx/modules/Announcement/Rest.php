@@ -153,6 +153,11 @@ class Rest extends \WP_REST_Controller {
                 'no_found_rows'  => false,
             );
 
+            // The list returns full content, so it leaves out password-protected announcements for non-admins.
+            if ( ! $is_admin ) {
+                $args['has_password'] = false;
+            }
+
             if ( $store_id > 0 ) {
                 $args['meta_query'] = array(// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
                     'relation' => 'OR',
@@ -175,23 +180,22 @@ class Rest extends \WP_REST_Controller {
 				return get_transient( Utill::MULTIVENDORX_TRANSIENT_KEYS['announcement_transient'] . $store_id );
 			}
 
-            foreach ( array( 'any', 'publish', 'pending', 'draft' ) as $status ) {
+            // Non-admins can only read published posts, so that is all they count.
+            $statuses = $is_admin ? array( 'any', 'publish', 'pending', 'draft' ) : array( 'publish' );
+
+            foreach ( $statuses as $status ) {
                 $args['post_status'] = $status;
 
-                $query = new \WP_Query( $args );
-                $count = (int) $query->found_posts;
+                $count = (int) ( new \WP_Query( $args ) )->found_posts;
 
-                if ( 'any' === $status ) {
+                if ( 'any' !== $status ) {
+                    $response->header( 'X-WP-Status-' . ucfirst( $status ), $count );
+                }
+
+                // The total is every status for an admin, and the published count for anyone else.
+                if ( 'any' === $status || ! $is_admin ) {
                     $response->header( 'X-WP-Total', $count );
-                    $response->header(
-                        'X-WP-TotalPages',
-                        (int) ceil( $count / $limit )
-                    );
-                } else {
-                    $response->header(
-                        'X-WP-Status-' . ucfirst( $status ),
-                        $count
-                    );
+                    $response->header( 'X-WP-TotalPages', (int) ceil( $count / $limit ) );
                 }
             }
 
@@ -292,6 +296,17 @@ class Rest extends \WP_REST_Controller {
                 return new \WP_Error(
                     'rest_forbidden',
                     __( 'You are not allowed to view this announcement.', 'dc-woocommerce-multi-vendor' ),
+                    array( 'status' => 403 )
+                );
+            }
+
+            // A password-protected announcement needs its password, as core's REST posts route requires.
+            if ( '' !== $post->post_password
+                && ! Utill::current_user_has_capability( array( 'manage_options' ) )
+                && ! hash_equals( $post->post_password, (string) $request->get_param( 'password' ) ) ) {
+                return new \WP_Error(
+                    'rest_post_incorrect_password',
+                    __( 'Incorrect post password.', 'dc-woocommerce-multi-vendor' ),
                     array( 'status' => 403 )
                 );
             }

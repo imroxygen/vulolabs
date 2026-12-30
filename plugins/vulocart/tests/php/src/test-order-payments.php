@@ -8,7 +8,7 @@
 namespace VuloCart\Tests;
 
 /**
- * Payment\Application\OrderPayments, with Stripe answered here.
+ * Payment\OrderPayments, with Stripe answered here.
  */
 class Test_Order_Payments extends TestCase {
 
@@ -133,7 +133,7 @@ class Test_Order_Payments extends TestCase {
 	/**
 	 * An order the store wrote for a customer, with the payment asked for.
 	 *
-	 * @return \VuloCart\Order\Domain\Order
+	 * @return \VuloCart\Order\Order
 	 */
 	private function invoice() {
 		$order = VuloCart()->order_service->create_manual_order(
@@ -196,7 +196,7 @@ class Test_Order_Payments extends TestCase {
 	 * The order now.
 	 *
 	 * @param object $order Order.
-	 * @return \VuloCart\Order\Domain\Order
+	 * @return \VuloCart\Order\Order
 	 */
 	private function stored( $order ) {
 		return VuloCart()->order_service->get_order( (int) $order->id );

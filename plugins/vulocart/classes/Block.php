@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Each `src/blocks/{name}/` folder is built into `assets/js/block/{name}/` (with its block.json copied alongside).
  * This class `glob()`s that built directory at runtime instead of listing blocks by hand, so a new block folder is
- * picked up after a build with no PHP change.
+ * picked up after a build with no PHP change. The storefront's server-rendered blocks are left to Storefront.
  *
  * @class       Block class
  * @version     1.0.0
@@ -41,6 +41,8 @@ class Block {
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_storefront_bootstrap' ), 21 );
         add_action( 'save_post', array( $this, 'clear_block_page_url_cache' ) );
         add_action( 'deleted_post', array( $this, 'clear_block_page_url_cache' ) );
+        // The cached URLs are permalinks, which change with Settings → Permalinks.
+        add_action( 'permalink_structure_changed', array( $this, 'clear_block_page_url_cache' ) );
     }
 
     /**
@@ -60,14 +62,21 @@ class Block {
             'restUrl'              => VuloCart()->rest_namespace,
             'compareUrl'           => VuloCart()->storefront->url_for_block( 'vulocart/product-compare' ),
             'compareLabel'         => __( 'Compare', 'vulocart' ),
-            // Checkout tab settings (src/settings/Checkout.ts) - real
+            // Checkout tab settings (src/components/Settings/Checkout.ts) - real
             // storefront behavior now, not just saved-and-unread values:
             // src/blocks/checkout/Checkout.tsx enforces both client-side,
             // and Order\Rest::create_item() enforces guestCheckoutEnabled
             // again server-side (a client-side-only check isn't real
             // enforcement against a direct API call).
             'guestCheckoutEnabled' => ! empty( $settings['guest_checkout_enabled'] ),
-            'addressRules'         => \VuloCart\Address\Application\AddressService::country_rules(),
+            // The account page's "Create an account" form (Customer\Registration), for somebody not signed in.
+            'canSignUp'            => ! is_user_logged_in() && ! empty( $settings['account_registration_enabled'] ),
+            'addressRules'         => \VuloCart\Checkout\AddressService::country_rules(),
+            // Settings → General → Where you sell; Order\Rest::create_item() refuses the rest.
+            'allowedCountries'     => array(
+                'billing'  => \VuloCart\Checkout\AddressService::allowed_countries( 'billing' ),
+                'shipping' => \VuloCart\Checkout\AddressService::allowed_countries( 'shipping' ),
+            ),
             'checkoutTermsUrl'     => (string) $settings['checkout_terms_url'],
             // Where "Proceed to checkout" / "Buy now" lead: the Checkout page (`page`), or one of vulocart-pro's
             // delivery styles (popup, drawer, hosted page, one-click). Pro answers the filter; Free alone is `page`.
@@ -113,7 +122,7 @@ class Block {
          * `window.vulocartCheckoutEngine`'s own registrants -
          * `src/blocks/checkout-engine/registry.ts`'s own docblock on why
          * a *storefront* Pro bundle, distinct from the wp-admin one
-         * `VuloCartPro::enqueue_admin_script()` already handles, is
+         * `VuloCartPro\Admin::enqueue_admin_script()` already handles, is
          * needed at all) without this class knowing vulocart-pro exists.
          * A registrant is expected to call `has_block('vulocart/checkout')`
          * itself before actually enqueueing anything, same as this method
@@ -164,7 +173,7 @@ class Block {
          */
         $mode = (string) apply_filters( 'vulocart_checkout_mode', $configured );
 
-        return in_array( $mode, \VuloCart\Domain\Checkout\CheckoutMode::free(), true ) ? $mode : \VuloCart\Domain\Checkout\CheckoutMode::MULTI_STEP;
+        return in_array( $mode, \VuloCart\Checkout\CheckoutMode::free(), true ) ? $mode : \VuloCart\Checkout\CheckoutMode::MULTI_STEP;
     }
 
     /**
@@ -278,8 +287,8 @@ class Block {
     }
 
     /**
-     * Scans `assets/js/block/` for built block folders containing a
-     * `block.json`.
+     * Scans `assets/js/block/` for built block folders containing a `block.json`, except the server-rendered
+     * storefront blocks, which Storefront and Discovery register with their render callbacks.
      *
      * @return array<int, array{name: string, path: string}>
      */
@@ -297,9 +306,10 @@ class Block {
         }
 
         $folders = glob( $block_base_path . '*', GLOB_ONLYDIR );
+        $skip    = Storefront\Storefront::server_rendered_blocks();
 
         foreach ( $folders as $folder ) {
-            if ( file_exists( $folder . '/block.json' ) ) {
+            if ( file_exists( $folder . '/block.json' ) && ! in_array( basename( $folder ), $skip, true ) ) {
                 $this->blocks[] = array(
                     'name' => basename( $folder ),
                     'path' => $folder,
@@ -363,6 +373,7 @@ class Block {
                 'steps'          => $this->rest_data( '/checkout/steps' ),
                 'paymentMethods' => $this->rest_data( '/payment/methods' ),
                 'accountTabs'    => $account['tabs'] ?? array(),
+                'canSignUp'      => ! empty( $settings['account_registration_enabled'] ),
             )
         );
 
@@ -394,12 +405,14 @@ class Block {
         return array(
             'requireTermsAcceptance' => ! empty( $settings['require_terms_acceptance'] ),
             'requirePhoneNumber'     => 'required' === $settings['checkout_phone'],
-            // Domain\Checkout\CheckoutMode::free(): the checkout engine gets it as its `mode` and knows nothing of this setting.
+            // Checkout\CheckoutMode::free(): the checkout engine gets it as its `mode` and knows nothing of this setting.
             'checkoutMode'           => $this->resolve_checkout_mode( (string) $settings['checkout_mode'] ),
             'checkoutSteps'          => $this->checkout_list( $settings['checkout_steps'], array( 'customer', 'address', 'shipping', 'payment', 'review' ), array( 'customer', 'payment' ) ),
             'checkoutFields'         => $this->checkout_list( array_merge( (array) $settings['checkout_fields'], 'hidden' === $settings['checkout_phone'] ? array() : array( 'phone' ) ), array( 'name', 'phone', 'address_2' ), array() ),
             // The order summary's coupon field, while the Coupons module ("Marketing" card) is on.
             'couponsEnabled'         => VuloCart()->modules->is_active( 'coupons' ),
+            // Settings → General currency position and separators, for src/blocks/shared/money.ts.
+            'priceFormat'            => \VuloCart\Storefront\ProductView::price_format(),
         );
     }
 
@@ -409,7 +422,7 @@ class Block {
      * `src/blocks/checkout/Checkout.tsx`) ends up in `vendors.js`, and the generated `.asset.php` only lists
      * WordPress script handles, so `register_block_type()` would enqueue the view script without it. The block would
      * then silently fail to mount, with no error in the console. The admin bundle needs the same chunk (see
-     * Admin\Menu::enqueue_admin_script()).
+     * FrontendScripts::admin_load_scripts()).
      *
      * @return void
      */

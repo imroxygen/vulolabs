@@ -3,7 +3,7 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { ButtonInput } from '@zyra/inputs';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../modules-config';
+import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../components/Modules';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 
 interface ProModuleHintProps {

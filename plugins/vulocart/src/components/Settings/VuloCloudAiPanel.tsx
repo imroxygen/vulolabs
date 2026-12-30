@@ -23,7 +23,7 @@ const nonceHeaders = { headers: { 'X-WP-Nonce': vulocartLocalizer.nonce } };
 /**
  * Settings → Integrations, VuloCloud AI section. AI is served by VuloCloud: connect this site once and requests run
  * on the connected Organization's AI key and credits; there is no provider or API key to enter here. VuloCloud
- * redirects back to this URL with `connect_status=connected|error` (classes/AI/ConnectBrokerCallbackHandler.php).
+ * redirects back to this URL with `connect_status=connected|error` (classes/AI/VuloCloudConnection.php).
  */
 const VuloCloudAiPanel = () => {
 	const [ status, setStatus ] = useState< VuloCloudStatus >( {

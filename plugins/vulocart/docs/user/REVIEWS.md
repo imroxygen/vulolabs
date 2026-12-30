@@ -23,7 +23,7 @@ The Dashboard counts the reviews waiting for you and links here ("Moderate").
 
 ## What shoppers see
 
-On each product page, under the description, shoppers see the average rating with a breakdown by stars, the latest approved reviews and a **Write a review** form (name, rating, optional email, headline and text). Shops and cards show the stars too. A new review shows a thank-you message and waits in your queue. In the page editor, the **Product Reviews** block lets you change the heading, how many reviews to show and switch the form off.
+On each product page, under the description, shoppers see the average rating with a breakdown by stars, the latest approved reviews and a **Write a review** form (rating, headline, text and up to 5 photos or videos, 10 MB each). Only shoppers who are logged in can write a review; visitors see a **Log in to write a review** button instead, and the review carries the account's name and email. Shops and cards show the stars too. A new review shows a thank-you message and waits in your queue, with its photos and videos shown next to it. Deleting a review deletes its photos and videos from the Media Library. In the page editor, the **Product Reviews** block lets you change the heading, how many reviews to show and switch the form off.
 
 ## Related products
 

@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react';
-import { useEffect, useRef } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyThemeTokens } from '../checkout-engine/themeTokens';
 import { formatMoney } from '../shared/money';
@@ -263,6 +263,65 @@ export function AccountShell( { customer, tabs, active, hrefOf, onChoose, signOu
 	);
 }
 
+export interface SignUpProps {
+	busy?: boolean;
+	error?: string | null;
+	/** The address the link to set a password went to, once it is sent. */
+	sentTo?: string | null;
+	/** `website` is a field people never see; only a bot fills it. */
+	onSubmit?: ( details: { name: string; email: string; website: string } ) => void;
+}
+
+/** "Create an account": a name and an email address, then a note to look for the link to set a password. */
+function SignUpCard( { busy = false, error, sentTo, onSubmit }: SignUpProps ) {
+	const [ name, setName ] = useState( '' );
+	const [ email, setEmail ] = useState( '' );
+	const [ website, setWebsite ] = useState( '' );
+
+	return (
+		<section>
+			<Icon name="user-plus" size={ 24 } />
+			<h2>{ __( 'Create an account', 'vulocart' ) }</h2>
+			{ sentTo ? (
+				<p className="vulocart-account-sent" role="status">
+					<Icon name="check" size={ 18 } />
+					<span>
+						{ sprintf( /* translators: %s: email address. */ __( 'Check your inbox: we sent a link to %s. Open it to set your password, then sign in.', 'vulocart' ), sentTo ) }
+					</span>
+				</p>
+			) : (
+				<>
+					<p>{ __( 'New here? We email you a link to set your password.', 'vulocart' ) }</p>
+					<form
+						className="vulocart-account-find"
+						onSubmit={ ( event ) => {
+							event.preventDefault();
+							onSubmit?.( { name: name.trim(), email: email.trim(), website } );
+						} }
+					>
+						<label>
+							<span>{ __( 'Name', 'vulocart' ) }</span>
+							<input type="text" required autoComplete="name" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
+						</label>
+						<label>
+							<span>{ __( 'Email address', 'vulocart' ) }</span>
+							<input type="email" required autoComplete="email" value={ email } onChange={ ( event ) => setEmail( event.target.value ) } />
+						</label>
+						<label className="vulocart-account-trap" aria-hidden="true">
+							<span>Website</span>
+							<input type="text" tabIndex={ -1 } autoComplete="off" value={ website } onChange={ ( event ) => setWebsite( event.target.value ) } />
+						</label>
+						{ error && <ErrorText>{ error }</ErrorText> }
+						<button type="submit" className="vulocart-account-action" disabled={ busy }>
+							{ busy ? __( 'Creating…', 'vulocart' ) : __( 'Create account', 'vulocart' ) }
+						</button>
+					</form>
+				</>
+			) }
+		</section>
+	);
+}
+
 interface GuestCardsProps {
 	/** Where to sign in, or empty when they are. */
 	loginUrl?: string;
@@ -273,10 +332,12 @@ interface GuestCardsProps {
 	onNumber?: ( value: string ) => void;
 	onToken?: ( value: string ) => void;
 	onFind?: () => void;
+	/** The "Create an account" card, when the store lets shoppers make one. */
+	signUp?: SignUpProps;
 }
 
-/** What somebody who is not signed in sees: a way in, and a way to one order without an account. */
-export function GuestCards( { loginUrl, number, token, busy = false, error, onNumber, onToken, onFind }: GuestCardsProps ) {
+/** What somebody who is not signed in sees: a way in, a way to make an account, and a way to one order without one. */
+export function GuestCards( { loginUrl, number, token, busy = false, error, onNumber, onToken, onFind, signUp }: GuestCardsProps ) {
 	return (
 		<div className="vulocart-account-guest">
 			{ loginUrl && (
@@ -289,6 +350,7 @@ export function GuestCards( { loginUrl, number, token, busy = false, error, onNu
 					</a>
 				</section>
 			) }
+			{ signUp && <SignUpCard { ...signUp } /> }
 			<section>
 				<Icon name="search" size={ 24 } />
 				<h2>{ __( 'Find an order', 'vulocart' ) }</h2>

@@ -8,17 +8,18 @@ import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellCompone
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
-import { downloadCSV } from '../../lib/utils';
+import { downloadCSV } from '../../services/utils';
 import './orders-page.scss';
 import '../Products/products-page.scss';
 import { formatWpDate } from '../../services/formatWpDate';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 import { formatMoney as formatAmount } from '../../blocks/shared/money';
+import { errorMessageOf, showToast } from '../../services/rest-errors';
 
 /**
- * The 6 statuses Order\Domain\FulfillmentStatus::all() declares
- * (modules/Order/Domain/FulfillmentStatus.php) - duplicated here the same
- * way ProductEdit.tsx duplicates VuloCart\Domain\Product\ProductType's list
+ * The 6 statuses Order\FulfillmentStatus::all() declares
+ * (classes/Order/FulfillmentStatus.php) - duplicated here the same
+ * way ProductEdit.tsx duplicates VuloCart\Product\ProductType's list
  * rather than fetching it: small, stable, hand-maintained.
  */
 const FULFILLMENT_STATUS_OPTIONS = [
@@ -31,7 +32,7 @@ const FULFILLMENT_STATUS_OPTIONS = [
 ];
 
 /**
- * Order\Domain\PaymentStatus::all() (modules/Order/Domain/PaymentStatus.php).
+ * Order\PaymentStatus::all() (classes/Order/PaymentStatus.php).
  */
 const PAYMENT_STATUS_OPTIONS = [
 	{ label: __( 'Pending', 'vulocart' ), value: 'pending' },
@@ -159,7 +160,7 @@ interface ExtraBulkAction {
 interface OrdersListProps {
 	/**
 	 * `draft`/`refunds`, from the "Draft Orders"/"Refunds" submenus
-	 * (classes/Admin/Menu.php's `add_orders_menu()`) - seeds the initial
+	 * (classes/Admin.php's `add_orders_menu()`) - seeds the initial
 	 * "saved view" tab rather than the user having to click it after the
 	 * page loads.
 	 */
@@ -286,7 +287,25 @@ export function OrdersList( { filter }: OrdersListProps ) {
 				{ ids: selectedIds, status },
 				{ headers: { 'X-WP-Nonce': vulocartLocalizer.nonce } }
 			)
-			.then( () => doRefreshTableData( lastQuery.current ) );
+			.then( ( response ) => {
+				const updated = Number( response.data?.updated ) || 0;
+				const label = ( 'payment' === field ? PAYMENT_STATUS_OPTIONS : FULFILLMENT_STATUS_OPTIONS ).find( ( option ) => option.value === status )?.label ?? status;
+
+				showToast(
+					updated ? 'success' : 'error',
+					updated
+						? sprintf(
+								/* translators: 1: number of orders, 2: "Payment" or "Fulfillment", 3: status. */
+								_n( '%1$d order updated: %2$s is now %3$s.', '%1$d orders updated: %2$s is now %3$s.', updated, 'vulocart' ),
+								updated,
+								'payment' === field ? __( 'Payment', 'vulocart' ) : __( 'Fulfillment', 'vulocart' ),
+								label
+						  )
+						: __( 'No orders were changed.', 'vulocart' )
+				);
+				doRefreshTableData( lastQuery.current );
+			} )
+			.catch( ( error ) => showToast( 'error', errorMessageOf( error ) ) );
 	};
 
 	const confirmDelete = () => {
@@ -299,7 +318,13 @@ export function OrdersList( { filter }: OrdersListProps ) {
 				? axios.delete( getApiLink( vulocartLocalizer, `orders/${ ids[ 0 ] }` ), { headers } )
 				: axios.delete( getApiLink( vulocartLocalizer, 'orders/bulk-delete' ), { headers, data: { ids } } );
 
-		request.then( () => doRefreshTableData( lastQuery.current ) );
+		request
+			.then( () => {
+				/* translators: %d: number of orders. */
+				showToast( 'success', sprintf( _n( '%d order deleted.', '%d orders deleted.', ids.length, 'vulocart' ), ids.length ) );
+				doRefreshTableData( lastQuery.current );
+			} )
+			.catch( ( error ) => showToast( 'error', errorMessageOf( error ) ) );
 	};
 
 	/** What a CSV export holds, in plain columns - the table below merges several of these into one cell. */
@@ -474,13 +499,16 @@ export function OrdersList( { filter }: OrdersListProps ) {
 						},
 					] }
 					bulkActions={ [
+						// One "Fulfillment" and one "Payment" menu on the bulk bar.
 						...FULFILLMENT_STATUS_OPTIONS.map( ( option ) => ( {
-							label: __( 'Fulfillment:', 'vulocart' ) + ' ' + option.label,
+							label: option.label,
 							value: `fulfillment:${ option.value }`,
+							group: __( 'Fulfillment', 'vulocart' ),
 						} ) ),
 						...PAYMENT_STATUS_OPTIONS.map( ( option ) => ( {
-							label: __( 'Payment:', 'vulocart' ) + ' ' + option.label,
+							label: option.label,
 							value: `payment:${ option.value }`,
+							group: __( 'Payment', 'vulocart' ),
 						} ) ),
 						...extraActions.map( ( { label, value } ) => ( { label, value } ) ),
 						{ label: __( 'Delete', 'vulocart' ), value: 'delete:confirm' },

@@ -1,6 +1,6 @@
 import { ContainerComponent, NavigatorHeaderComponent, ModuleGridComponent } from '@zyra/components';
 import { __ } from '@wordpress/i18n';
-import modulesConfig from '../../modules-config';
+import modulesConfig from '../Modules';
 
 /**
  * Settings → Modules sub-tab. `hideSettingHeader: true` in `settings/Modules.ts` skips the generic tab header of

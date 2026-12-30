@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The shopper tools around a product: recently viewed, sharing and comparison. (Upsells and back-in-stock alerts are
- * vulocart-pro modules that build on `views_for()` and `cards_html()`.) Each is a block (registered here, drawn in PHP, enhanced by blocks/view.js) and the public routes the
+ * vulocart-pro modules that build on `views_for()` and `cards_html()`.) Each is a block (registered here, drawn in PHP, enhanced by public/js/view.js) and the public routes the
  * script needs.
  *
  * @class       Discovery class
@@ -25,7 +25,7 @@ class Discovery {
 	use Routes;
 
 	/**
-	 * Block folders under `blocks/` this class owns.
+	 * Block folders under `src/blocks/` this class owns.
 	 */
 	const BLOCKS = array(
 		'product-recently-viewed' => 'render_recently_viewed',
@@ -49,7 +49,7 @@ class Discovery {
 	 * @return void
 	 */
 	public function register_blocks(): void {
-		$dir = dirname( __DIR__, 2 ) . '/blocks/';
+		$dir = Storefront::blocks_dir();
 
 		foreach ( self::BLOCKS as $name => $callback ) {
 			register_block_type( $dir . $name, array( 'render_callback' => array( $this, $callback ) ) );
@@ -211,7 +211,7 @@ class Discovery {
 	}
 
 	/**
-	 * Compare page: an empty shell that blocks/view.js fills with the table of the products the shopper ticked.
+	 * Compare page: an empty shell that public/js/view.js fills with the table of the products the shopper ticked.
 	 *
 	 * @return string
 	 */
@@ -306,7 +306,7 @@ class Discovery {
 
 		$rows = array(
 			__( 'Price', 'vulocart' )        => static function ( $view ) {
-				return $view['has_price'] ? ( ( $view['from'] ? __( 'From ', 'vulocart' ) : '' ) . $view['current'] ) : '—';
+				return $view['has_price'] ? ( ! empty( $view['to'] ) ? $view['current'] . ' – ' . $view['to'] : ( ( $view['from'] ? __( 'From ', 'vulocart' ) : '' ) . $view['current'] ) ) : '—';
 			},
 			__( 'Availability', 'vulocart' ) => static function ( $view ) {
 				if ( $view['sold_out'] ) {

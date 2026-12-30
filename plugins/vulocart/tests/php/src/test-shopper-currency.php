@@ -9,7 +9,7 @@
 namespace VuloCart\Tests;
 
 use VuloCart\Currency;
-use VuloCart\Order\Domain\PaymentStatus;
+use VuloCart\Order\PaymentStatus;
 
 /**
  * Currency conversion through the cart, the order and the reports.

@@ -281,7 +281,9 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'invalid_id', __( 'Invalid ID', 'dc-woocommerce-multi-vendor' ), array( 'status' => 400 ) );
         }
 
-        $question = reset( Util::query_questions( array( 'id' => $id ) ) );
+        $questions = Util::query_questions( array( 'id' => $id ) );
+
+        $question  = reset( $questions );
         if ( ! $question ) {
             return new \WP_Error( 'not_found', __( 'Question not found', 'dc-woocommerce-multi-vendor' ), array( 'status' => 404 ) );
         }
@@ -327,7 +329,8 @@ class Rest extends \WP_REST_Controller {
                 );
             }
             // Fetch the question.
-            $question = reset( Util::query_questions( array( 'id' => $id ) ) );
+            $questions = Util::query_questions( array( 'id' => $id ) );
+            $question  = reset( $questions );
 
             if ( ! $question ) {
                 return new \WP_Error(
@@ -451,7 +454,8 @@ class Rest extends \WP_REST_Controller {
         }
 
         // Fetch the question.
-        $question = reset( Util::query_questions( array( 'id' => $id ) ) );
+        $questions = Util::query_questions( array( 'id' => $id ) );
+        $question  = reset( $questions );
         if ( ! $question ) {
             return new \WP_Error(
                 'not_found',

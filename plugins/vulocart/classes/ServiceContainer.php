@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * It is separate from the plugin's own `VuloCart::$container` array, which only holds config values and eagerly built
  * services (a service locator). This class is the seam that makes the storage engine replaceable:
- * VuloCart::init_classes() binds each `Domain\...RepositoryInterface` to a closure that builds the
- * `Infrastructure\Database\WPDB...Repository`, and the application services only ask this container for the
+ * VuloCart::init_classes() binds each `...RepositoryInterface` (for example `Product\ProductRepositoryInterface`) to a closure that builds the
+ * `WPDB...Repository` beside it, and the application services only ask this container for the
  * interface, never `new` the concrete repository. Switching to another storage engine is a one-line change to that
  * binding.
  *

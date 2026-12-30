@@ -91,10 +91,10 @@ if ( '' !== $vulocart_surecart && file_exists( $vulocart_surecart ) ) {
 tests_add_filter(
 	'muplugins_loaded',
 	static function () use ( $vulocart_root ) {
-		// The modules a new store gets, plus Downloads; not AI or MCP, which talk to other services.
+		// The modules a new store gets; not AI or MCP, which talk to other services.
 		update_option(
 			'vulocart_all_active_module_list',
-			array( 'cart', 'order', 'customer', 'address', 'shipping', 'taxes', 'payment', 'review', 'confirmation', 'coupons', 'product-variants', 'product-reviews', 'downloads' )
+			array( 'shipping', 'taxes', 'coupons', 'product-variants', 'product-reviews' )
 		);
 		update_option( 'vulocart_modules_seeded', true );
 

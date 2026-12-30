@@ -286,8 +286,9 @@ class Commissions extends \WP_REST_Controller {
         }
 
         try {
-            $id         = absint( $request->get_param( 'id' ) );
-            $commission = reset( CommissionUtil::get_commission_information( array( 'ID' => $id ) ) );
+            $id          = absint( $request->get_param( 'id' ) );
+            $commissions = CommissionUtil::get_commission_information( array( 'ID' => $id ) );
+            $commission  = reset( $commissions );
 
             if ( ! $commission ) {
                 return new \WP_Error(

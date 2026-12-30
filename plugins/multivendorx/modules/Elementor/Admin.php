@@ -107,7 +107,7 @@ class Admin {
         $elementor_template_id = $this->get_elementor_template();
 
         if ( $elementor_template_id ) {
-            do_action( 'elementor/post/render', $elementor_template_id );
+            do_action( 'elementor/post/render', $elementor_template_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Elementor hook.
         }
     }
 

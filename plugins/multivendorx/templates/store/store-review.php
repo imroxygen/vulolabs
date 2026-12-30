@@ -13,21 +13,21 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$store_id               = $args['store_id'] ?? 0;
-$is_logged_in           = is_user_logged_in();
-$user                   = MultiVendorX()->current_user;
-$parameters             = MultiVendorX()->setting->get_setting( 'ratings_parameters', array() );
-$review_status          = '';
-$is_verified_buyer      = 0;
-$storereview            = MultiVendorX()->setting->get_setting( 'is_store_review_verified', array() );
-$is_verified_buyer_only = reset( $storereview ) ?? false;
+$multivendorx_store_id               = $args['store_id'] ?? 0;
+$multivendorx_is_logged_in           = is_user_logged_in();
+$multivendorx_user                   = MultiVendorX()->current_user;
+$multivendorx_parameters             = MultiVendorX()->setting->get_setting( 'ratings_parameters', array() );
+$multivendorx_review_status          = '';
+$multivendorx_is_verified_buyer      = 0;
+$multivendorx_storereview            = MultiVendorX()->setting->get_setting( 'is_store_review_verified', array() );
+$multivendorx_is_verified_buyer_only = reset( $multivendorx_storereview ) ?? false;
 
-if ( $is_logged_in && $store_id ) {
-    $review_status = \MultiVendorX\StoreReview\Util::get_user_review_status( $store_id, $user->ID );
+if ( $multivendorx_is_logged_in && $multivendorx_store_id ) {
+    $multivendorx_review_status = \MultiVendorX\StoreReview\Util::get_user_review_status( $multivendorx_store_id, $multivendorx_user->ID );
 
     // If setting is enabled, check if user is verified buyer.
-    if ( $is_verified_buyer_only ) {
-        $is_verified_buyer = \MultiVendorX\StoreReview\Util::is_verified_buyer( $store_id, $user->ID );
+    if ( $multivendorx_is_verified_buyer_only ) {
+        $multivendorx_is_verified_buyer = \MultiVendorX\StoreReview\Util::is_verified_buyer( $multivendorx_store_id, $multivendorx_user->ID );
     }
 }
 ?>
@@ -36,18 +36,18 @@ if ( $is_logged_in && $store_id ) {
     <div id="avg-rating"></div>
 
     <div id="review-form-wrapper">
-        <?php if ( ! $is_logged_in ) : ?>
+        <?php if ( ! $multivendorx_is_logged_in ) : ?>
             <div class="woocommerce-info">
                 <?php esc_html_e( 'Please login to submit a review.', 'dc-woocommerce-multi-vendor' ); ?>
             </div>
 
-            <?php elseif ( 'pending' === $review_status || 'rejected' === $review_status ) : ?>
+            <?php elseif ( 'pending' === $multivendorx_review_status || 'rejected' === $multivendorx_review_status ) : ?>
             <div class="woocommerce-info">
                 <?php esc_html_e( 'You have already submitted a review for this store.', 'dc-woocommerce-multi-vendor' ); ?>
             </div>
 
-        <?php elseif ( empty( $review_status ) ) : ?>
-            <?php if ( $is_verified_buyer_only && ! $is_verified_buyer ) : ?>
+        <?php elseif ( empty( $multivendorx_review_status ) ) : ?>
+            <?php if ( $multivendorx_is_verified_buyer_only && ! $multivendorx_is_verified_buyer ) : ?>
                 <div class="woocommerce-info">
                     <?php esc_html_e( 'Only verified buyers can leave a review for this store.', 'dc-woocommerce-multi-vendor' ); ?>
                 </div>
@@ -68,14 +68,14 @@ if ( $is_logged_in && $store_id ) {
                         <textarea id="review_content" name="review_content"></textarea>
                     </div>
 
-                    <?php if ( ! empty( $parameters ) && is_array( $parameters ) ) : ?>
+                    <?php if ( ! empty( $multivendorx_parameters ) && is_array( $multivendorx_parameters ) ) : ?>
                         <?php
-                        foreach ( $parameters as $param ) :
-                            $param_value = is_array( $param ) ? ( $param['title'] ?? '' ) : $param;
-                            if ( empty( $param_value ) ) {
+                        foreach ( $multivendorx_parameters as $multivendorx_param ) :
+                            $multivendorx_param_value = is_array( $multivendorx_param ) ? ( $multivendorx_param['title'] ?? '' ) : $multivendorx_param;
+                            if ( empty( $multivendorx_param_value ) ) {
                                 continue;
                             }
-                            $param_key = sanitize_title( $param_value );
+                            $multivendorx_param_key = sanitize_title( $multivendorx_param_value );
                             ?>
 
                             <div class="rating stars" data-selected="0">
@@ -84,8 +84,8 @@ if ( $is_logged_in && $store_id ) {
                                 <i class="dashicons-star-empty dashicons" data-value="3"></i>
                                 <i class="dashicons-star-empty dashicons" data-value="4"></i>
                                 <i class="dashicons-star-empty dashicons" data-value="5"></i>
-                                <span class="title"><?php echo esc_html( $param_value ); ?></span>
-                                <input type="hidden" name="rating[<?php echo esc_attr( $param_value ); ?>]" value="0" class="multivendorx-rating-select" />
+                                <span class="title"><?php echo esc_html( $multivendorx_param_value ); ?></span>
+                                <input type="hidden" name="rating[<?php echo esc_attr( $multivendorx_param_value ); ?>]" value="0" class="multivendorx-rating-select" />
                             </div>
 
                         <?php endforeach; ?>

@@ -7,6 +7,8 @@ interface ShippingMethod {
 	id: string;
 	label: string;
 	cost: number;
+	/** Local pickup: where and when to collect. */
+	details?: string;
 }
 
 registerCheckoutStep( {
@@ -23,6 +25,17 @@ registerCheckoutStep( {
 				isFirstStep={ isFirstStep }
 			/>
 		);
+	},
+	summarize( { data, cart } ) {
+		const method = ( ( data.shippingMethods as ShippingMethod[] | undefined ) || [] ).find( ( candidate ) => candidate.id === data.selectedShippingMethod );
+
+		if ( ! method ) {
+			return [];
+		}
+
+		const cost = Number( method.cost ) > 0 ? formatMoney( Number( method.cost ), cart?.totals.currency ?? null ) : __( 'Free', 'vulocart' );
+
+		return [ { label: __( 'Shipping', 'vulocart' ), value: `${ method.label } · ${ cost }` } ];
 	},
 } );
 
@@ -65,6 +78,10 @@ function ShippingStepView( { data, update, currency, mode, goNext, goBack, isFir
 					</span>
 				</label>
 			) ) }
+
+			{ methods.find( ( method ) => method.id === selected )?.details && (
+				<p className="vulocart-checkout-pickup-details">{ methods.find( ( method ) => method.id === selected )?.details }</p>
+			) }
 
 			{ 'multi_step' === mode && (
 				<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>

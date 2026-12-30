@@ -11,18 +11,18 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$store_page = get_page_by_path( 'store' );
+$multivendorx_store_page = get_page_by_path( 'store' );
 
-if ( $store_page && ! empty( $store_page->post_content ) ) {
-    echo wp_kses_post( do_blocks( $store_page->post_content ) );
+if ( $multivendorx_store_page && ! empty( $multivendorx_store_page->post_content ) ) {
+    echo wp_kses_post( do_blocks( $multivendorx_store_page->post_content ) );
 } else {
     // Fallback (unlikely, page should have content).
-    $block_template_path = MultiVendorX()->plugin_path . 'templates/store/store.html';
+    $multivendorx_block_template_path = MultiVendorX()->plugin_path . 'templates/store/store.html';
 
     // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-    $blocks_html = file_exists( $block_template_path ) ? file_get_contents( $block_template_path ) : '';
+    $multivendorx_blocks_html = file_exists( $multivendorx_block_template_path ) ? file_get_contents( $multivendorx_block_template_path ) : '';
 
-    echo wp_kses_post( do_blocks( $blocks_html ) );
+    echo wp_kses_post( do_blocks( $multivendorx_blocks_html ) );
 }
 
 get_footer();

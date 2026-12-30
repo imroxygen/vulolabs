@@ -65,8 +65,8 @@ export default function TaxFields( { status, taxClass, taxCode, onChange }: Prop
 					</FormGroupComponent>
 				) }
 			</div>
-			{ /* Only when a tax provider (vulocart-pro's Stripe Tax) is switched on: it decides rates from this code. */ }
-			{ 'none' !== status && vulocartLocalizer.active_modules.includes( 'stripe-tax' ) && (
+			{ /* Only with vulocart-pro's Stripe module, whose Stripe Tax decides rates from this code. */ }
+			{ 'none' !== status && vulocartLocalizer.active_modules.includes( 'stripe' ) && (
 				<FormGroupComponent label={ __( 'Stripe tax code', 'vulocart' ) } htmlFor="vulocart-product-tax-code">
 					<TextInput
 						id="vulocart-product-tax-code"

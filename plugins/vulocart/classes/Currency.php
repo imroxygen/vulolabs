@@ -7,7 +7,7 @@
 
 namespace VuloCart;
 
-use VuloCart\Domain\Product\Product;
+use VuloCart\Product\Product;
 
 defined( 'ABSPATH' ) || exit;
 

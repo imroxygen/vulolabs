@@ -102,7 +102,7 @@ class Rest extends \WP_REST_Controller {
 
 			// Get active WPML languages.
 			$languages = apply_filters(
-                'wpml_active_languages',
+                'wpml_active_languages', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
                 null,
                 array(
 					'skip_missing' => 0,
@@ -226,7 +226,7 @@ class Rest extends \WP_REST_Controller {
 
 			// Create translated product.
 			$new_product_id = apply_filters(
-				'wpml_copy_post_to_language',
+				'wpml_copy_post_to_language', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
 				$product_id,
 				$lang_code,
 				false

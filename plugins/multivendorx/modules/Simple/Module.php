@@ -38,7 +38,7 @@ class Module {
         // Init helper classes.
         $this->init_classes();
 
-        do_action( 'load_premium_simple_module' );
+        do_action( 'multivendorx_load_premium_simple_module' );
     }
 
     /**

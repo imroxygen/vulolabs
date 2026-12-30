@@ -1,26 +1,33 @@
-# Modules in the Free Plugin
+# Store Core and Modules in the Free Plugin
 
-The 15 modules of the free plugin live in `modules/`. How modules are discovered and loaded is in [ARCHITECTURE](ARCHITECTURE.md#modules). For each module this page lists what it does, what it registers and which tables it owns.
+`modules/` holds only the 7 modules a merchant can switch on and off from the Modules screen. The cart, orders and the checkout steps are the store itself: they live in `classes/`, beside the catalog, and `VuloCart::init_classes()` boots them before the modules. How modules are discovered and loaded is in [ARCHITECTURE](ARCHITECTURE.md#modules). For each part this page lists what it does, what it registers and which tables it owns.
 
-| Module id | Core? | Registers on the container | Tables |
-|---|---|---|---|
-| `cart` | yes | `cart_service` | `vulocart_carts`, `vulocart_cart_items` |
-| `order` | yes | `order_service` | `vulocart_orders`, `vulocart_order_items` |
-| `customer` | yes | `customer_service` | `vulocart_customers`, `vulocart_customer_addresses`, `vulocart_customer_notes` |
-| `address` | yes | `address_service` | none |
-| `payment` | yes | `payment_service`, `order_payments` | `vulocart_payment_transactions` |
-| `review` | yes | `order_review_service` | none |
-| `confirmation` | yes | none | none |
-| `shipping` | no | `shipping_service` | `vulocart_shipping_zones`, `vulocart_shipping_rates` |
-| `taxes` | no | `tax_service` | `vulocart_tax_rates` |
-| `product-reviews` | no | `review_service` | uses the core `vulocart_reviews` |
-| `mcp` | no | none | none |
-| `ai` | no | `ai_client` | `vulocart_ai_usage_log` |
-| `coupons` | no | none | `vulocart_coupons` |
-| `product-variants` | no | none | `vulocart_product_variants`, `vulocart_product_variant_options`, `vulocart_product_variant_stock_log` |
-| `downloads` | yes | `download_service` | `vulocart_download_grants` |
+**Store core** (`classes/`, always on; each part is wired up by one class: `Cart\CartManager`, `Order\OrderManager`, `Customer\CustomerManager`, `Payment\PaymentManager`, `Downloads\DownloadsManager`, and `Checkout\AddressStep`, `Checkout\ReviewStep`, `Checkout\ConfirmationStep`):
 
-"Core" modules are listed in `Modules::CORE_MODULE_IDS`: they have no card on the Modules screen and are always on.
+| Folder | Registers on the container | Tables |
+|---|---|---|
+| `Cart` | `cart_service` | `vulocart_carts`, `vulocart_cart_items` |
+| `Order` | `order_service` | `vulocart_orders`, `vulocart_order_items` |
+| `Customer` | `customer_service` | `vulocart_customers`, `vulocart_customer_addresses`, `vulocart_customer_notes` |
+| `Checkout` (Address step) | `address_service` | none |
+| `Payment` | `payment_service`, `order_payments` | `vulocart_payment_transactions` |
+| `Checkout` (Review step) | `order_review_service` | none |
+| `Checkout` (Confirmation step) | none | none |
+| `Downloads` | `download_service` | `vulocart_download_grants` |
+
+They used to be modules. Their old ids stay in `Modules::CORE_MODULE_IDS`, so `VuloCart()->modules->is_active( 'order' )` still answers true.
+
+**Modules** (`modules/{Folder}/Module.php`, each with a card):
+
+| Module id | Registers on the container | Tables |
+|---|---|---|
+| `shipping` | `shipping_service` | `vulocart_shipping_zones`, `vulocart_shipping_rates` |
+| `taxes` | `tax_service` | `vulocart_tax_rates` |
+| `product-reviews` | `review_service` | uses the core `vulocart_reviews` |
+| `mcp` | none | none |
+| `ai` | `ai_client` | `vulocart_ai_usage_log` |
+| `coupons` | none | `vulocart_coupons` |
+| `product-variants` | none | `vulocart_product_variants`, `vulocart_product_variant_options`, `vulocart_product_variant_stock_log` |
 
 ## Cart
 
@@ -36,7 +43,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 
 ## Order
 
-**Purpose.** Orders and their line items. Requires the Cart module (`Module::is_compatible()`); the service is created on `vulocart_loaded`.
+**Purpose.** Orders and their line items. The service is created on `vulocart_loaded`, once the cart service and the modules exist.
 
 - `OrderService::create_from_cart()` turns a cart into an order in one call. It snapshots each line (title, price, currency), computes the shipping cost and tax on the server (never taken from the client), applies the `vulocart_order_total` filter, clears the cart, then asks the Payment module to charge. If no payment module or method is involved the payment status stays at the default from Settings → Payments.
 - An order has two independent statuses. **Payment status**: `pending`, `paid`, `failed`, `refunded`. **Fulfillment status**: `draft`, `pending`, `processing`, `shipped`, `completed`, `cancelled`. `draft` is an order an admin created by hand (`create_manual_order()`).
@@ -44,7 +51,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - Money fields: `subtotal`, `shipping_cost`, `tax_amount`, `total`, plus `authorized_amount`, `captured_amount` and `refunded_amount` for the payment lifecycle. All are in the order's `currency`; `exchange_rate` leads back to the store currency, in which reports add them up.
 - Events: `order_created`, `order_payment_status_changed`, `order_fulfillment_status_changed`, `order_refunded`, `order_deleted`. The `vulocart_order_timeline` filter lets modules add entries to the order timeline.
 - Refunds go through `refund_order_via_gateway()`, which asks the order's gateway first and then records the amount.
-- Routes: `/orders` (public create, admin list), `/orders/track`, `/orders/manual`, `/orders/{id}` and its sub-routes, bulk routes. See [REST-API](REST-API.md#order-module).
+- Routes: `/orders` (public create, admin list), `/orders/track`, `/orders/manual`, `/orders/{id}` and its sub-routes, bulk routes. See [REST-API](REST-API.md#order).
 
 ## Customer
 
@@ -53,6 +60,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - Listens to `vulocart_order_created` and finds or creates the customer by email (`find_or_create_by_email()`), then updates `total_orders`, `total_spent` and `last_order_at`.
 - Totals are refreshed when an order's payment or fulfillment status changes or the order is deleted, so a refund or a cancellation is reflected. `maybe_backfill_totals()` recomputes all totals once for stores that counted the old way.
 - A signed-in buyer's name, email and remembered phone prefill the checkout (`resolve_current()`).
+- A checkout order (one with a cart token) by a signed-in buyer saves its complete billing and shipping addresses to the address book of the account's email (`remember_addresses()`): a place already saved is not added again, and an address becomes the default only while there is none. Orders made in the admin, renewals and migrations save nothing. The Address step prefills the defaults from `/customer/me/addresses`, which first fills an empty address book from the account's latest orders, once per account (`import_order_addresses()`, user meta `vulocart_addresses_imported`), for orders placed before addresses were saved.
 - Adds the Customer step to the checkout through `vulocart_checkout_steps`.
 - Deleting a customer removes their addresses and notes; their orders are kept because they are sales records.
 - Events: `customer_created`, `customer_deleted`.
@@ -64,7 +72,8 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 
 - `AddressService::FIELDS` is the fixed shape of an address: `full_name`, `phone`, `address_1`, `address_2`, `city`, `state`, `postcode`, `country`. `sanitize()` always returns exactly these keys.
 - `required_fields( $country )` lists the ones `validate()` insists on: name, address line, city and country everywhere, the state in `STATE_COUNTRIES`, and the postcode outside `NO_POSTCODE_COUNTRIES`. The filter `vulocart_address_country_rules` changes both lists, for the checkout too. `address_2` and `phone` are optional.
-- `POST /address/validate` lets the Address step warn about a missing field early. The saved address is checked again by `Order\Rest::create_item()`.
+- `is_valid_postcode( $postcode, $country )` checks a postcode against its country's format in `POSTCODE_FORMATS`: a regular expression that PHP and the checkout both read, matched after `normalize_postcode()` (capitals, single spaces, full-width characters and Arabic-Indic digits written in ASCII). `validate()` refuses a postcode that does not fit. An empty postcode, or one for a country without a format, passes. The same filter changes the formats (`postcode`, by country code). The address keeps the postcode as typed.
+- `POST /address/validate` lets the Address step warn early about a missing field (`missing_fields`) or a postcode that does not fit (`invalid_fields`). The saved address is checked again by `Order\Rest::create_item()`.
 - Adds the Address step to the checkout.
 
 ## Shipping
@@ -80,7 +89,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - `calculate_cost()` resolves the chosen method id to a cost when the order is created. An unknown id gives 0.0 instead of an error, so an order is never lost over a stale selection.
 - Adds the Shipping step to the checkout.
 - Routes: `GET /shipping/methods` (public; optional `cart_token`, `country`, `state`), and the admin zone and rate routes of `ZonesRest` ([REST-API](REST-API.md#shipping-module)).
-- Admin UI: `src/features/shipping/` fills Settings → Shipping & Tax → Zones (`vulocart_settings_panel_shipping-zones`) and the zone rates under the flat rate (`vulocart_shipping_rates`).
+- Admin UI: `modules/Shipping/src/` fills Settings → Shipping & Tax → Zones (`vulocart_settings_panel_shipping-zones`) and the zone rates under the flat rate (`vulocart_shipping_rates`).
 
 ## Taxes
 
@@ -133,7 +142,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - `CouponRepository` owns `vulocart_coupons`. `problem( $row, $subtotal )` says why a code cannot be used (inactive, expired, used up, below the minimum); `discount()` is a percentage (at most 100) or a fixed amount, never more than the subtotal.
 - `POST /coupons/apply` (public, `X-Cart-Token`) checks the code against the cart and adds it to the checkout session's codes, up to five; `POST /coupons/remove` takes one or all off.
 - `Discounts` takes the discount off on `vulocart_order_total`, which the Review summary, the payment intent and order creation all apply, so every total agrees. On `vulocart_order_created` it records `meta.coupons` on the order (code, discount, and what vulocart-pro needs to lower later payments of a subscription: `amount_type`, `amount`, `payments`, `shares`), counts the uses and clears the session's codes.
-- Admin routes `GET|POST /coupons`, `PATCH|DELETE /coupons/{id}` back Marketing → Coupons (`src/features/coupons/`). The checkout's order summary shows the coupon field (`CouponField.tsx`) while the module is on (`vulocartFrontendData.couponsEnabled`).
+- Admin routes `GET|POST /coupons`, `PATCH|DELETE /coupons/{id}` back Marketing → Coupons (`modules/Coupons/src/`). The checkout's order summary shows the coupon field (`CouponField.tsx`) while the module is on (`vulocartFrontendData.couponsEnabled`).
 - The discount comes off the products, not shipping; tax is worked out on the discounted price (`vulocart_tax_items`).
 - Coupons were vulocart-pro's until 2026-12-23. `Install` copies `vulocart_pro_coupons` once, ids included, into an empty table.
 
@@ -144,8 +153,8 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - `Util` owns the tables: `vulocart_product_variants` (one row per combination, keyed by `variant_key`, the option value ids joined with `|`), `vulocart_product_variant_options` (the product's options in the merchant's order, as JSON) and `vulocart_product_variant_stock_log` (orders whose stock was already taken). At most 3 options and 250 variants.
 - `Rest`: `GET|PUT /products/{id}/variant-setup` (the whole setup; rows whose key still exists keep their id), `GET /products/{id}/product-variants`, `PATCH|DELETE /product-variants/{id}`. Saving sets the product's price to its lowest variant price.
 - `Checkout`: adding a Variable product needs `item_data.variant_id`; the line gets the variant's price (after `vulocart_product_effective_price`), its options as `details`, and `variant_weight` for shipping. Quantity changes and order creation re-check stock; a paid order takes stock once (`record_sale()`).
-- `Storefront`: "From" prices and no quick add on cards (`vulocart_product_view`); one dropdown per option inside the purchase block (`render_block_vulocart/product-purchase`, `storefront/variant-picker.js`).
-- Admin UI: `src/features/product-variants/` fills `vulocart_product_variants_section`, `vulocart_product_preview` and `vulocart_product_checklist` while the module is on.
+- `Storefront`: price ranges and no quick add on cards (`vulocart_product_view` gets `to` / `to_amount`, the highest price, which `Storefront::render_price()` shows as "lowest – highest"); one dropdown per option inside the purchase block (`render_block_vulocart/product-purchase`, `storefront/variant-picker.js`).
+- Admin UI: `modules/ProductVariants/src/` fills `vulocart_product_variants_section`, `vulocart_product_preview` and `vulocart_product_checklist` while the module is on.
 - The subtype is locked while the module is off (`ProductTypes::SUBTYPE_MODULES`): existing Variable products cannot be bought, nothing is deleted.
 - Variants were vulocart-pro's until 2026-12-23. `Util::adopt_pro_tables()` copies the three `vulocart_pro_product_variant*` tables once, ids included, so carts and orders that name a variant id keep pointing at it.
 
@@ -158,7 +167,7 @@ The 15 modules of the free plugin live in `modules/`. How modules are discovered
 - `PrivateFiles` keeps uploads in `uploads/vulocart-downloads/`, closed to direct requests on Apache, LiteSpeed and IIS. Nginx needs a rule of its own.
 - `AccessPages` locks an Online access page of this site to buyers.
 - Software & keys needs vulocart-pro's Software Licensing, several files its Digital Files. The filters are in [EXTENSION-POINTS](EXTENSION-POINTS.md#what-the-buyer-receives-with-an-order).
-- Routes: [REST-API](REST-API.md#downloads-module).
+- Routes: [REST-API](REST-API.md#downloads).
 
 ## MCP
 
@@ -176,8 +185,9 @@ The module has no code beyond its constructor. The server itself is vulocart-pro
 
 ## Adding a module
 
-1. Create `modules/MyModule/Module.php` in namespace `VuloCart\MyModule` (or, in a plugin, a folder registered through `vulocart_module_sources`).
+1. Create `modules/MyModule/Module.php` (a part every store needs belongs in `classes/` instead) in namespace `VuloCart\MyModule` (or, in a plugin, a folder registered through `vulocart_module_sources`).
 2. Do the wiring in the constructor. If you need another module's service, either declare `is_compatible()` and wire on `vulocart_loaded`, or resolve the service only when it exists.
 3. Create tables from `Install.php` on `vulocart_activated_module_my-module` with a schema version option.
-4. Add a card to `src/modules-config.ts` whose `id` equals the kebab-case folder name. A card whose id has no folder switches itself back off.
+4. Add a card to `src/components/Modules/index.ts` whose `id` equals the kebab-case folder name. A card whose id has no folder switches itself back off.
 5. If the module should switch together with another card, add it to the companions map through `vulocart_module_companions`.
+6. Admin pages go in `modules/MyModule/src/index.tsx`, which `addFilter()`s into the app's slots. `src/index.tsx` loads it only while the module is on.

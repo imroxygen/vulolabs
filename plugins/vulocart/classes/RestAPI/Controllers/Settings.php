@@ -59,6 +59,20 @@ class Settings extends \WP_REST_Controller {
     }
 
     /**
+     * Settings typed in a textarea, whose line breaks are kept.
+     *
+     * @var string[]
+     */
+    const MULTILINE_KEYS = array( 'bank_transfer_instructions', 'local_pickup_details' );
+
+    /**
+     * Number separators, where a space is a real choice: kept as typed, up to three characters.
+     *
+     * @var string[]
+     */
+    const SEPARATOR_KEYS = array( 'thousand_separator', 'decimal_separator' );
+
+    /**
      * Returns the stored settings, merged over the defaults.
      *
      * @param \WP_REST_Request $request Full request object.
@@ -105,7 +119,14 @@ class Settings extends \WP_REST_Controller {
         $sanitized = array();
 
         foreach ( $fields as $key => $value ) {
-            $sanitized[ sanitize_key( (string) $key ) ] = $this->sanitize_field_value( $value );
+            $key = sanitize_key( (string) $key );
+
+            if ( in_array( $key, self::SEPARATOR_KEYS, true ) && is_scalar( $value ) ) {
+                $sanitized[ $key ] = mb_substr( (string) preg_replace( '/[<>&"\'\r\n\t]/', '', (string) $value ), 0, 3 );
+                continue;
+            }
+
+            $sanitized[ $key ] = in_array( $key, self::MULTILINE_KEYS, true ) && is_scalar( $value ) ? sanitize_textarea_field( (string) $value ) : $this->sanitize_field_value( $value );
         }
 
         $updated = array_merge( Utill::settings(), $sanitized );
@@ -130,7 +151,7 @@ class Settings extends \WP_REST_Controller {
     /**
      * Sanitizes one posted field value, array-aware.
      *
-     * `type: 'checkbox', look: 'toggle'` fields (src/settings/*.ts) post an
+     * `type: 'checkbox', look: 'toggle'` fields (src/components/Settings/*.ts) post an
      * array (zyra's MultiCheckboxInput - the selected option's own value
      * when on, `[]` when off; Utill::SETTINGS_DEFAULTS' docblock explains
      * why this isn't a literal bool). Casting an array straight to string

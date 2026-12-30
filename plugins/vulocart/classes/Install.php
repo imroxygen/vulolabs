@@ -70,7 +70,7 @@ class Install {
 
         $collate = $wpdb->get_charset_collate();
 
-        // One table covers every product type in Domain\Product\ProductType: the `type` column tells physical,
+        // One table covers every product type in Product\ProductType: the `type` column tells physical,
         // digital, subscription and so on apart, and `meta` / `passport` are JSON columns rather than fixed columns
         // per type, because the list of types is expected to grow.
         $sql_products = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['products'] . "` (
@@ -98,7 +98,7 @@ class Install {
 
     /**
      * Creates `vulocart_terms` (Categories/Brands/Collections -
-     * Domain\Term\Taxonomy's own docblock explains the shared-table
+     * Catalog\Taxonomy's own docblock explains the shared-table
      * design), `vulocart_attributes`/`vulocart_attribute_values`, and
      * `vulocart_reviews`.
      *
@@ -153,6 +153,38 @@ class Install {
 
         dbDelta( $sql_attribute_values );
 
+        self::create_reviews_table();
+    }
+
+    /**
+     * Option holding the version of the reviews table, and that version. Bump it with a change to the table.
+     *
+     * @var string
+     */
+    const REVIEWS_TABLE_VERSION_OPTION = 'vulocart_review_table_version';
+
+    /**
+     * See REVIEWS_TABLE_VERSION_OPTION.
+     *
+     * @var string
+     */
+    const REVIEWS_TABLE_VERSION = '1.1.0';
+
+    /**
+     * Creates or updates `vulocart_reviews` when its version is behind (also from the ProductReviews module on each
+     * load, so a site that already had the table gets `user_id` and `media`).
+     *
+     * @return void
+     */
+    public static function create_reviews_table() {
+        global $wpdb;
+
+        if ( ! \VuloCart\Database\Schema::is_behind( self::REVIEWS_TABLE_VERSION_OPTION, self::REVIEWS_TABLE_VERSION ) ) {
+            return;
+        }
+
+        $collate = $wpdb->get_charset_collate();
+
         $sql_reviews = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['reviews'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `product_id`       bigint(20) unsigned NOT NULL,
@@ -162,21 +194,26 @@ class Install {
             `title`          varchar(200) DEFAULT NULL,
             `content`        text DEFAULT NULL,
             `status`         varchar(20) NOT NULL DEFAULT 'pending',
+            `user_id`        bigint(20) unsigned DEFAULT NULL,
+            `media`          longtext DEFAULT NULL,
             `created_at`     timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
             `updated_at`     timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`),
             KEY `idx_product_id` (`product_id`),
-            KEY `idx_status` (`status`)
+            KEY `idx_status` (`status`),
+            KEY `idx_user_id` (`user_id`)
         ) $collate;";
 
         dbDelta( $sql_reviews );
+
+        update_option( self::REVIEWS_TABLE_VERSION_OPTION, self::REVIEWS_TABLE_VERSION );
     }
 
     /**
      * Creates `vulocart_checkout_sessions` - the Checkout Engine's own
-     * session-tracking table (Domain\Checkout\CheckoutSession's own
+     * session-tracking table (Checkout\CheckoutSession's own
      * docblock). `UNIQUE KEY idx_cart_token` since a session is always
-     * one-per-cart (Application\CheckoutService::start_session()'s own
+     * one-per-cart (Checkout\CheckoutService::start_session()'s own
      * find-or-create semantics rely on that).
      *
      * @return void
@@ -209,13 +246,25 @@ class Install {
     }
 
     /**
-     * Uninstall routine (register_uninstall_hook). Keeps everything unless Settings → Advanced says "Delete
-     * everything", so deleting the plugin by accident never destroys a store. VuloCart Pro's own tables and options,
-     * and the Shop, Cart, Checkout and My account pages, are left alone.
+     * Uninstall routine (register_uninstall_hook, wired in VuloCart::__construct). Keeps the store's own data unless
+     * Settings → Advanced says "Delete everything", so deleting the plugin by accident never destroys a store.
+     * VuloCart Pro's own tables and options, and the Shop, Cart, Checkout and My account pages, are left alone.
+     *
+     * Usage-tracking state is the exception: the VuloCloud connection, the verification token and the activation
+     * flags the shared Engagement framework keeps under this plugin's id go whatever the setting says, because they
+     * describe the install rather than the store, and keeping them would leave a deleted plugin reporting. This
+     * matches what the sibling plugins do from their own uninstall.php.
+     *
+     * Note for anyone tempted to add an uninstall.php here to match them: WordPress runs uninstall.php *instead of*
+     * a registered uninstall hook, so adding that file would silently disable everything below it.
      *
      * @return void
      */
     public static function uninstall() {
+        if ( class_exists( \VuloLabs\Engagement\Engagement::class ) ) {
+            \VuloLabs\Engagement\Engagement::uninstall_plugin_data( 'vulocart' );
+        }
+
         $settings = get_option( Utill::SETTINGS_KEY, array() );
 
         if ( ! is_array( $settings ) || 'delete_everything' !== ( $settings['keep_data_uninstall'] ?? 'keep_data' ) ) {
@@ -224,7 +273,7 @@ class Install {
 
         global $wpdb;
 
-        \VuloCart\Downloads\Application\PrivateFiles::delete_all();
+        \VuloCart\Downloads\PrivateFiles::delete_all();
 
         foreach ( Utill::TABLES as $table ) {
             // Table identifiers can't be prepared placeholders; the names are constants (Utill::TABLES).
@@ -247,14 +296,10 @@ class Install {
             delete_option( $option );
         }
 
-        delete_metadata( 'user', 0, \VuloCart\Customer\Application\CustomerService::PHONE_USER_META_KEY, '', true );
+        delete_metadata( 'user', 0, \VuloCart\Customer\CustomerService::PHONE_USER_META_KEY, '', true );
 
-        foreach ( array( \VuloCart\Cart\Application\CartCleanupScheduler::HOOK, \VuloCart\Payment\Application\AbandonedPayments::CRON_HOOK ) as $hook ) {
+        foreach ( array( \VuloCart\Cart\CartCleanupScheduler::HOOK, \VuloCart\Payment\AbandonedPayments::CRON_HOOK ) as $hook ) {
             wp_clear_scheduled_hook( $hook );
-        }
-
-        if ( class_exists( \VuloLabs\Engagement\Engagement::class ) ) {
-            \VuloLabs\Engagement\Engagement::uninstall_plugin_data( 'vulocart' );
         }
     }
 }

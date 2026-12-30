@@ -45,7 +45,7 @@ class Frontend {
 				'limit'      => 1,
 				'paginate'   => true,
 				'return'     => 'ids',
-				'meta_query' => array(
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- only store orders carry this meta.
 					array(
 						'key'     => 'multivendorx_store_id',
 						'compare' => 'EXISTS',
@@ -322,7 +322,7 @@ class Frontend {
             array(
                 'cust-request-refund-nonce' => FILTER_SANITIZE_FULL_SPECIAL_CHARS,
                 'refund_product'            => array(
-                    'filter' => FILTER_SANITIZE_FULL_SPECIAL_CHARS,
+                    'filter' => FILTER_SANITIZE_NUMBER_INT,
                     'flags'  => FILTER_REQUIRE_ARRAY,
                 ),
                 'refund_reason_option'      => FILTER_SANITIZE_FULL_SPECIAL_CHARS,
@@ -331,9 +331,7 @@ class Frontend {
             )
         );
 
-        $nonce_value = $refund_request_input['cust-request-refund-nonce'] ?? '';
-
-        if ( ! wp_verify_nonce( $nonce_value, 'customer_request_refund' ) ) {
+        if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( (string) ( $refund_request_input['cust-request-refund-nonce'] ?? '' ) ) ), 'customer_request_refund' ) ) {
             return;
         }
 
@@ -363,7 +361,7 @@ class Frontend {
         $reason_option            = wc_clean( $refund_request_input['refund_reason_option'] ?? '' );
         $refund_reason_other      = wc_clean( $refund_request_input['refund_reason_other'] ?? '' );
         $refund_request_addi_info = wc_clean( $refund_request_input['refund_request_addi_info'] ?? '' );
-        $refund_product           = array_map( 'wc_clean', (array) ( $refund_request_input['refund_product'] ?? array() ) );
+        $refund_product           = array_values( array_filter( array_map( 'absint', (array) ( $refund_request_input['refund_product'] ?? array() ) ) ) );
 
         // Build refund reason.
         $refund_reason_options = MultiVendorX()->setting->get_setting( 'refund_reasons', array() );

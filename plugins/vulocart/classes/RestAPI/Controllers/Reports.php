@@ -7,8 +7,8 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Application\ProductStock;
-use VuloCart\Order\Infrastructure\HeldCharges;
+use VuloCart\Product\ProductStock;
+use VuloCart\Order\HeldCharges;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\Utill;
 

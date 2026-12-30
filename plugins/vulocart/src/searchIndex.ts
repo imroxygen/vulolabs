@@ -1,7 +1,7 @@
 /* global vulocartLocalizer */
 import { __ } from '@wordpress/i18n';
 import { getTemplateData } from './services/templateService';
-import MODULES_CATALOG, { isModuleCatalogEntry } from './modules-config';
+import MODULES_CATALOG, { isModuleCatalogEntry } from './components/Modules';
 import paymentsFields from './components/Settings/paymentsFields';
 
 /**

@@ -13,20 +13,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-$store_slug = get_query_var( MultiVendorX()->setting->get_setting( 'store_url', 'store' ) );
-if ( empty( $store_slug ) ) {
+$multivendorx_store_slug = get_query_var( MultiVendorX()->setting->get_setting( 'store_url', 'store' ) );
+if ( empty( $multivendorx_store_slug ) ) {
     wp_safe_redirect( wc_get_page_permalink( 'shop' ) );
     exit();
 }
 
-$store = MultiVendorX\Store\Store::get_store( $store_slug, 'slug' );
-if ( ! $store || ! is_object( $store ) ) {
+$multivendorx_store = MultiVendorX\Store\Store::get_store( $multivendorx_store_slug, 'slug' );
+if ( ! $multivendorx_store || ! is_object( $multivendorx_store ) ) {
     wp_safe_redirect( wc_get_page_permalink( 'shop' ) );
     exit;
 }
 
-$store_id = $store->get_id();
-if ( ! $store_id ) {
+$multivendorx_store_id = $multivendorx_store->get_id();
+if ( ! $multivendorx_store_id ) {
     wp_safe_redirect( wc_get_page_permalink( 'shop' ) );
     exit();
 }
@@ -45,14 +45,14 @@ get_header( 'shop' );
         <?php
         // Store banner & vendor info.
         do_action( 'multivendorx_archive_description' );
-        MultiVendorX()->util->get_template( 'store/store-banner-info.php', array( 'store_id' => $store_id ) );
-        do_action( 'multivendorx_after_store_banner', $store_id );
+        MultiVendorX()->util->get_template( 'store/store-banner-info.php', array( 'store_id' => $multivendorx_store_id ) );
+        do_action( 'multivendorx_after_store_banner', $multivendorx_store_id );
         ?>
     </header>
     
     <?php
     // Tabs and content with sidebar - now handled in store-tabs.php.
-    MultiVendorX()->util->get_template( 'store/store-tabs.php', array( 'store_id' => $store_id ) );
+    MultiVendorX()->util->get_template( 'store/store-tabs.php', array( 'store_id' => $multivendorx_store_id ) );
     ?>
 
 <?php

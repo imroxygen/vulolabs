@@ -1,0 +1,7 @@
+== Changelog ==
+----------------------------------------------------------------------------------------------
+= 1.0.0 - 2026-12-28 =
+* Added - First release: products, cart, checkout, orders, customers, shipping, taxes, payments and downloads, built on the `vulocart/v1` REST API.
+* Added - Storefront blocks for the shop, single product, cart, checkout, order tracking and customer account, which take their colours, fonts and page width from the active theme.
+* Added - Block and classic theme support, with theme template overrides from a `/vulocart/` folder in the theme or child theme.
+* Added - Setup wizard, admin screens for the catalogue, orders and customers, and migration from WooCommerce, EDD and SureCart.

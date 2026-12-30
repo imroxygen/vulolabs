@@ -13,7 +13,7 @@ import {
 	SectionComponent,
 	SettingRowComponent,
 } from '@zyra/components';
-import { ButtonInput, MultiCheckboxInput, SelectInput, TextAreaInput, TextInput } from '@zyra/inputs';
+import { ButtonInput, MultiCheckboxInput, SelectInput, TextAreaInput, TextInput, ToggleInput } from '@zyra/inputs';
 import paymentsFields, { type PaymentField } from './paymentsFields';
 import './payments-panel.scss';
 
@@ -102,6 +102,19 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 	// Everything but the method's own enable switch - a second toggle (e.g. sandbox mode) is a setting.
 	const configFields = ( group: Group ) => group.fields.filter( ( field ) => field !== toggleField( group ) );
 
+	// A `dependent` field shows while the draft's controlling value matches; a choice left empty counts as its first option.
+	const isShown = ( field: PaymentField, group: Group ) => {
+		if ( ! field.dependent || 'object' !== typeof field.dependent ) {
+			return true;
+		}
+
+		const { key, value } = field.dependent;
+		const controller = group.fields.find( ( other ) => other.key === key );
+		const current = draft[ key ] || controller?.options?.[ 0 ]?.value;
+
+		return current === value;
+	};
+
 	const toggleMethod = ( group: Group ) => {
 		const field = toggleField( group );
 		const next = isOn( values[ field.key ] ) ? [] : [ field.key ];
@@ -154,6 +167,17 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 			);
 		}
 
+		if ( 'choice-toggle' === field.type ) {
+			return (
+				<ToggleInput
+					fieldkey={ field.key }
+					options={ field.options ?? [] }
+					value={ String( value || field.options?.[ 0 ]?.value || '' ) }
+					onChange={ ( next ) => onChange( Array.isArray( next ) ? next[ 0 ] ?? '' : next ) }
+				/>
+			);
+		}
+
 		if ( 'textarea' === field.type ) {
 			return <TextAreaInput name={ field.key } value={ String( value ?? '' ) } onChange={ ( next ) => onChange( next as string ) } />;
 		}
@@ -178,6 +202,11 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 	const rows = methodGroups.map( ( group ) => {
 		const on = isOn( values[ toggleField( group ).key ] );
 		const hasConfig = configFields( group ).length > 0;
+		// A Live/Sandbox mode choice (Stripe, PayPal), or a Pro gateway's `*_sandbox` switch (Authorize.Net).
+		const sandbox = configFields( group ).some( ( field ) =>
+			( 'choice-toggle' === field.type && 'sandbox' === values[ field.key ] ) ||
+			( isToggle( field ) && field.key.endsWith( '_sandbox' ) && isOn( values[ field.key ] ) )
+		);
 
 		return {
 			icon: `${ group.icon } ${ on ? 'green' : 'blue' }`,
@@ -185,6 +214,7 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 				<span style={ { display: 'inline-flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' } }>
 					{ group.title }
 					<BadgeComponent color={ on ? 'green' : 'yellow' } text={ on ? __( 'Enabled', 'vulocart' ) : __( 'Disabled', 'vulocart' ) } />
+					{ sandbox && <BadgeComponent color="yellow" text={ __( 'Sandbox', 'vulocart' ) } /> }
 				</span>
 			),
 			desc: group.desc,
@@ -271,7 +301,7 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 			>
 				<div className="vulocart-pay-form">
 					{ editing &&
-						configFields( editing ).map( ( field ) => {
+						configFields( editing ).filter( ( field ) => isShown( field, editing ) ).map( ( field ) => {
 							const onChange = ( next: unknown ) => setDraft( ( current ) => ( { ...current, [ field.key ]: next } ) );
 
 							// A switch (e.g. sandbox mode) reads as a row: the text on the left, the switch on the right.

@@ -119,6 +119,15 @@ class Templates {
                     'keep'     => 'text',
                     'required' => true,
                 ),
+                // Without its link the shopper cannot set a password, so it cannot be switched off.
+                'account_created'    => array(
+                    'title'    => __( 'New account', 'vulocart' ),
+                    'when'     => __( 'When a shopper creates an account on the account page: the link to set their password.', 'vulocart' ),
+                    'group'    => __( 'Accounts', 'vulocart' ),
+                    'about'    => array( 'name', 'link' ),
+                    'keep'     => 'link',
+                    'required' => true,
+                ),
             )
         );
 

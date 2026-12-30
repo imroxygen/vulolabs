@@ -55,7 +55,7 @@ class Ajax {
         }
 
         $user_id    = MultiVendorX()->current_user_id;
-        $question   = sanitize_textarea_field( filter_input( INPUT_POST, 'question', FILTER_UNSAFE_RAW ) );
+        $question   = Utill::filter_input_text( INPUT_POST, 'question', 'sanitize_textarea_field' );
         $product_id = filter_input( INPUT_POST, 'product_id', FILTER_VALIDATE_INT );
 
         if ( empty( $question ) || ! $product_id ) {
@@ -102,8 +102,7 @@ class Ajax {
         check_ajax_referer( 'multivendorx-customer-queries-frontend-script', 'nonce' );
 
         $product_id = filter_input( INPUT_POST, 'product_id', FILTER_VALIDATE_INT );
-        $search_raw = filter_input( INPUT_POST, 'search', FILTER_UNSAFE_RAW );
-        $search     = sanitize_text_field( $search_raw );
+        $search     = Utill::filter_input_text( INPUT_POST, 'search' );
 
         if ( ! $product_id ) {
             wp_send_json_error( array( 'html' => '<li>Invalid product ID.</li>' ) );
@@ -167,7 +166,7 @@ class Ajax {
 
         $user_id    = MultiVendorX()->current_user_id;
         $queries_id = filter_input( INPUT_POST, 'queries_id', FILTER_VALIDATE_INT );
-        $type       = ( filter_input( INPUT_POST, 'type', FILTER_UNSAFE_RAW ) === 'up' ) ? 1 : -1;
+        $type       = ( 'up' === filter_input( INPUT_POST, 'type', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) ? 1 : -1;
 
         if ( ! $queries_id ) {
             wp_send_json_error( array( 'message' => 'Invalid question ID.' ) );

@@ -3,7 +3,7 @@ export {};
 /**
  * VuloCart's own admin-page localizer - deliberately not a generic shared name
  * (a different plugin's shape, react-frontend.md documents it for
- * shared-platform plugins). See classes/Admin/Menu.php's wp_localize_script()
+ * shared-platform plugins). See classes/FrontendScripts.php's localize_scripts()
  * call for where this comes from.
  *
  * `apiUrl` is the bare REST root and `restUrl` is the `vulocart/v1`
@@ -29,6 +29,8 @@ interface VuloCartLocalizer {
 	/** The store's own country code (Settings → General), the default for admin address forms. */
 	store_country?: string;
 	store_currency?: string;
+	/** Settings → General currency position and separators (src/blocks/shared/money.ts). */
+	price_format?: import( './blocks/shared/money' ).PriceFormat;
 	active_plugins: string[];
 	/** The VuloMail plugin: whether it is active, and where to get it or edit the emails (Integrations\VuloMail\Integration). */
 	vulomail: { installed: boolean; can_activate: boolean; plugin_url: string; templates_url: string };
@@ -56,9 +58,9 @@ interface VuloCartLocalizer {
  *
  * `guestCheckoutEnabled`/`requireTermsAcceptance`/`requirePhoneNumber`/
  * `checkoutTermsUrl`/`isLoggedIn` are the Settings screen's Commerce/
- * Checkout tab (src/settings/Commerce/Checkout.ts) made real: src/blocks/
+ * Checkout tab (src/components/Settings/Checkout.ts) made real: src/blocks/
  * checkout/Checkout.tsx enforces both client-side (also enforced again
- * server-side by modules/Order/Rest.php's `create_item()` for
+ * server-side by classes/Order/Rest.php's `create_item()` for
  * `guestCheckoutEnabled`/`requirePhoneNumber` - a client-only check isn't
  * real enforcement against a direct API call).
  * `checkoutPageUrl`/`shopPageUrl` are auto-discovered (`Block.php`'s
@@ -69,8 +71,10 @@ interface VuloCartFrontendData {
 	apiUrl: string;
 	restUrl: string;
 	guestCheckoutEnabled: boolean;
-	/** Countries that need a state, and countries without postcodes (AddressService::country_rules()). */
-	addressRules?: { state: string[]; no_postcode: string[] };
+	/** Whether the account page offers a guest "Create an account" (Settings → Checkout). */
+	canSignUp?: boolean;
+	/** Countries that need a state, countries without postcodes, and postcode formats by country (AddressService::country_rules()). */
+	addressRules?: { state: string[]; no_postcode: string[]; postcode?: Record< string, string > };
 	requireTermsAcceptance: boolean;
 	requirePhoneNumber: boolean;
 	checkoutTermsUrl: string;
@@ -86,7 +90,7 @@ interface VuloCartFrontendData {
 	accountPageUrl?: string | null;
 	/** REST nonce for the signed-in shopper's own requests; empty for a guest. */
 	restNonce?: string;
-	/** `single_page`|`multi_step` - Domain\Checkout\CheckoutMode::free()'s own two values, read by Checkout.tsx to pick which mode it mounts CheckoutEngine in. */
+	/** `single_page`|`multi_step` - Checkout\CheckoutMode::free()'s own two values, read by Checkout.tsx to pick which mode it mounts CheckoutEngine in. */
 	checkoutMode: string;
 	/** `page` or a vulocart-pro style: popup, drawer, hosted, one_click. */
 	checkoutDelivery: string;
@@ -96,6 +100,10 @@ interface VuloCartFrontendData {
 	checkoutFields: string[];
 	/** Whether the order summary offers a coupon field (the Coupons module is on). */
 	couponsEnabled?: boolean;
+	/** Settings → General currency position and separators (src/blocks/shared/money.ts). */
+	priceFormat?: import( './blocks/shared/money' ).PriceFormat;
+	/** The countries a billing and a shipping address may be in (AddressService::allowed_countries()). */
+	allowedCountries?: Record< 'billing' | 'shipping', { only: string[] | null; except: string[] } >;
 	homeUrl: string;
 	userEmail: string;
 	/** The WordPress session: a signed-in user's details with a sign-out link, or just a login link for a guest. */

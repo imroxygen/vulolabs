@@ -33,7 +33,7 @@ const DEFAULT_ORDER = 2;
 const resolve = < T, >( value: Value< T > | undefined, row: Row ) => ( 'function' === typeof value ? ( value as ( row: Row ) => T )( row ) : value );
 
 /**
- * A row's actions, in zyra's own markup (so the table styles in app.scss apply unchanged), with a different overflow
+ * A row's actions, in zyra's own markup (so the table styles in styles/admin.scss apply unchanged), with a different overflow
  * rule: zyra always shows two icons and puts the rest behind "more"; here every icon shows while there are at most
  * four, and only a fifth one sends all but the first two into the menu. Worded actions (`type: 'button'`) come first,
  * and the icons follow in the order of ICON_ORDER, whatever order the page lists them in.

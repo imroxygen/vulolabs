@@ -218,8 +218,9 @@ class Rest extends \WP_REST_Controller {
             }
 
             // Fetch the report.
-            $report = reset( Util::get_report_abuse_information( array( 'id' => $id ) ) );
-            if ( ! $report ) {
+            $reports = Util::get_report_abuse_information( array( 'id' => $id ) );
+            $report  = reset( $reports );
+            if ( ! $report || (int) $report['ID'] !== $id ) {
                 return new \WP_Error(
                     'not_found',
                     __( 'Report not found', 'dc-woocommerce-multi-vendor' ),

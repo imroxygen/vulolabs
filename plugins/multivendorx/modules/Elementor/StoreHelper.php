@@ -8,6 +8,7 @@
 namespace MultiVendorX\Elementor;
 
 use MultiVendorX\Store\StoreUtil;
+use MultiVendorX\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -81,11 +82,11 @@ trait StoreHelper {
 	 * @return string Empty string when the parameter is absent.
 	 */
 	private function get_request_param( $key ) {
-		$value = filter_input( INPUT_POST, $key, FILTER_UNSAFE_RAW );
-		if ( null === $value || false === $value ) {
-			$value = filter_input( INPUT_GET, $key, FILTER_UNSAFE_RAW );
+		$value = Utill::filter_input_text( INPUT_POST, $key );
+		if ( '' === $value ) {
+			$value = Utill::filter_input_text( INPUT_GET, $key );
 		}
 
-		return is_string( $value ) ? sanitize_text_field( $value ) : '';
+		return $value;
 	}
 }

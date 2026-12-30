@@ -39,7 +39,7 @@ Filters inside vendored/third-party files, and calls that just re-fire a WC/WP/t
 |---|---|---|---|
 | `multivendorx_submenus` | `classes/Admin.php:80` | The admin submenu tab array before registration | See [../admin/dashboard.md](../admin/dashboard.md) |
 | `multivendorx_module_sources` | `classes/Modules.php:89` | The array of `{path, namespace}` module-source registrations | **The** filter every Pro plugin uses to register its `modules/` dir — see `.claude/rules/module-architecture.md` |
-| `dashboard_other_endpoints` | `classes/RestAPI/Controllers/Dashboard.php:64` | The "other" (non-base) dashboard endpoint registry | **Naming note**: missing the `multivendorx_` prefix entirely. See [../frontend/store-dashboard.md](../frontend/store-dashboard.md) |
+| `multivendorx_dashboard_other_endpoints` | `classes/RestAPI/Controllers/Dashboard.php` | The "other" (non-base) dashboard endpoint registry | Renamed from `dashboard_other_endpoints` in 5.1.5; the old name still fires, with a deprecation notice. See [../frontend/store-dashboard.md](../frontend/store-dashboard.md) |
 | `multivendorx_dashboard_menu` | `classes/RestAPI/Controllers/Dashboard.php:261` | The final assembled dashboard menu/endpoint list, post-processing step | Can be bypassed entirely by a saved "Menu Manager" setting — see [../frontend/store-dashboard.md](../frontend/store-dashboard.md) |
 
 ## Scripts & Localization
@@ -51,8 +51,8 @@ Filters inside vendored/third-party files, and calls that just re-fire a WC/WP/t
 | `multivendorx_initialize_blocks` | `classes/Block.php:89` | The discovered Gutenberg block list before registration | |
 | `multivendorx_register_scripts` | `classes/FrontendScripts.php:98` | The frontend script-registration array (handle → src/deps) | |
 | `multivendorx_register_styles` | `classes/FrontendScripts.php:128` | The frontend style-registration array | |
-| `admin_multivendorx_register_scripts` | `classes/FrontendScripts.php:186` | Admin-side script registration | **Naming note**: prefix order reversed (`admin_multivendorx_` not `multivendorx_admin_`) |
-| `admin_multivendorx_register_styles` | `classes/FrontendScripts.php:215` | Admin-side style registration | Same reversed-prefix quirk |
+| `multivendorx_admin_register_scripts` | `classes/FrontendScripts.php` | Admin-side script registration | Renamed from `admin_multivendorx_register_scripts` in 5.1.5; the old name still fires, with a deprecation notice |
+| `multivendorx_admin_register_styles` | `classes/FrontendScripts.php` | Admin-side style registration | Renamed from `admin_multivendorx_register_styles` in 5.1.5; the old name still fires, with a deprecation notice |
 | `multivendorx_admin_localize_scripts` | `classes/FrontendScripts.php:397` | The full `wp_localize_script` data payload for admin scripts (`appLocalizer` shape) | |
 | `multivendorx_dashboard_localize_scripts` | `classes/FrontendScripts.php:454` | The full localized data object for the vendor store-dashboard bundle | |
 | `multivendorx_add_content_before_form` | `classes/FrontendScripts.php:504`, `519` | HTML injected before the store-registration form, default `''` | Two call sites: logged-out vs. logged-in localization variant |
@@ -91,7 +91,7 @@ Filters inside vendored/third-party files, and calls that just re-fire a WC/WP/t
 | `multivendorx_get_commission_line_total` | `classes/Commission/CommissionManager.php:470` | The computed line-item total before commission math | |
 | `multivendorx_get_commission_amount` | `classes/Commission/CommissionManager.php:478` | The resolved commission-amount object | |
 | `multivendorx_admin_pay_commission_more_than_order_amount` | `classes/Commission/CommissionManager.php:490` | Boolean gate on whether commission can exceed order-item value, default `true` | |
-| `store_commission_amount` | `classes/Commission/CommissionManager.php:495` | The final per-item commission amount | **Naming note**: no `multivendorx_` prefix — see naming-outliers section |
+| `multivendorx_store_commission_amount` | `classes/Commission/CommissionManager.php` | The final per-item commission amount | Renamed from `store_commission_amount` in 5.1.5; the old name still fires, with a deprecation notice |
 | `multivendorx__category_wise_commission` | `classes/Commission/CommissionManager.php:596` | The resolved category-based commission object | **Naming note**: double underscore typo (`multivendorx__category...`) |
 | `multivendorx_regenerate_order_commissions_statuses` | `classes/Order/Admin.php:130` | Which order statuses are eligible for commission regeneration | |
 | `multivendorx_commission_formatted` | `classes/RestAPI/Controllers/Commissions.php:428` | The fully-formatted commission REST response array before return | |
@@ -186,8 +186,6 @@ See [Orders & Shipping](#orders--shipping) above — all `MarketplaceRefund` fil
 Don't replicate any of these in new code — this repo's convention is `multivendorx_` snake_case, no prefix reordering, no third-party naming borrowed in:
 
 - **Reused tag, different shape**: `multivendorx_stores` (`Notifications.php:248` vs. `Stores.php:451`) and `multivendorx_sold_by_text` (three call sites, consistent shape — less of a concern, listed for completeness).
-- **Missing `multivendorx_` prefix**: `dashboard_other_endpoints`, `store_commission_amount`.
-- **Reversed prefix order**: `admin_multivendorx_register_scripts` / `admin_multivendorx_register_styles` (should read `multivendorx_admin_...` per convention).
 - **Double-underscore typo**: `multivendorx__category_wise_commission`.
 
 - **Dynamic filter tag from a variable**: `classes/RestAPI/Controllers/Stores.php:259` fires `apply_filters( $method, ... )` where `$method` is itself a runtime string — distinct from the `{$interpolated_var}` pattern seen in dynamic action names elsewhere (e.g. `multivendorx_process_{$payment_method}_payment`), since here the *entire* tag is a variable, not a literal with one interpolated segment.

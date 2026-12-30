@@ -34,6 +34,11 @@ class Abilities {
      * @return void
      */
     public function register_abilities() {
+        // The Abilities API ships with WordPress 6.9.
+        if ( ! function_exists( 'wp_register_ability' ) ) {
+            return;
+        }
+
         wp_register_ability(
             'multivendorx/get-reviews',
             array(
@@ -98,7 +103,8 @@ class Abilities {
      * @return bool
      */
     public function review_permissions_check( $input ) {
-        $review = reset( Util::query_reviews( array( 'review_id' => (int) ( $input['id'] ?? 0 ) ) ) );
+        $reviews = Util::query_reviews( array( 'review_id' => (int) ( $input['id'] ?? 0 ) ) );
+        $review  = reset( $reviews );
 
         return $review && StoreUtil::current_user_can_manage_store( $review['store_id'] ?? 0 );
     }
@@ -126,7 +132,7 @@ class Abilities {
     public function reply_to_store_review( $input ) {
         $id = (int) $input['id'];
 
-        if ( ! reset( Util::query_reviews( array( 'review_id' => $id ) ) ) ) {
+        if ( ! Util::query_reviews( array( 'review_id' => $id ) ) ) {
             return new \WP_Error( 'multivendorx_review_not_found', __( 'Review not found.', 'dc-woocommerce-multi-vendor' ) );
         }
 

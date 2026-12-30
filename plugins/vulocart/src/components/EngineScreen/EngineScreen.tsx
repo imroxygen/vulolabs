@@ -2,7 +2,7 @@
 import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../modules-config';
+import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../Modules';
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
@@ -17,8 +17,8 @@ export interface EngineView {
 	title: string;
 	description: string;
 	icon: string;
-	/** Id of the module that provides this view (`Modules::camel_to_kebab()` of its folder). */
-	module: string;
+	/** Id of the module that provides this view (`Modules::camel_to_kebab()` of its folder). None when VuloCart Pro itself does. */
+	module?: string;
 	/** True when the module ships in vulocart-pro, so it also needs an active license. */
 	pro?: boolean;
 	/** The registered page draws its own header (breadcrumb, title, actions), so the frame omits the standard one. */
@@ -139,9 +139,9 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 	const [ failed, setFailed ] = useState( false );
 	// `pro_version` is set only while vulocart-pro is active; `is_data_populated` is true when it is also licensed
 	// (Utill::is_data_populated()). Either missing, a Pro page shows what Pro adds and the Pro popup.
-	const needsUpgrade = !! view.pro && ( ! vulocartLocalizer.pro_version || ! vulocartLocalizer.is_data_populated );
+	const needsUpgrade = !! view.pro && ( ! view.module || ! vulocartLocalizer.pro_version || ! vulocartLocalizer.is_data_populated );
 	// The name Settings → Modules shows for it, so the message says exactly which module to switch on.
-	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( module ) => module.id === moduleCardId( view.module ) )?.name;
+	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( module ) => module.id === moduleCardId( view.module ?? '' ) )?.name;
 	const settingsUrl = `${ vulocartLocalizer.adminUrl }admin.php?page=vulocart#&tab=settings&subtab=`;
 	const preview = compact ? undefined : previewNode ?? previewFor( previewKey, view.module );
 

@@ -113,7 +113,7 @@ class Frontend {
                     'post_status'    => 'any',
                     'fields'         => 'ids',
                     'posts_per_page' => -1,
-                    'meta_query'     => array(
+                    'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- products belong to a store through this meta.
                         array(
                             'key'     => 'multivendorx_store_id',
                             'value'   => $store_id,
@@ -327,13 +327,14 @@ class Frontend {
 			array(
 				'status'     => 'publish',
 				'limit'      => -1,
-				'exclude'    => array( $product_id ),
 				'return'     => 'ids',
 				'meta_key'   => Utill::POST_META_SETTINGS['store_id'], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value' => $store->get_id(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 				'orderby'    => 'rand',
 			)
 		);
+
+		$products = array_values( array_diff( $products, array( $product_id ) ) );
 
 		return $products ? $products : $query;
 	}
@@ -502,7 +503,7 @@ class Frontend {
 
             if ( ! headers_sent() ) {
                 $secure       = ( 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME ) );
-                $cookie_value = filter_input( INPUT_COOKIE, $cookie_id );
+                $cookie_value = sanitize_text_field( (string) filter_input( INPUT_COOKIE, $cookie_id, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 
                 if ( ! $cookie_value ) {
                     $cookie_value = uniqid( 'multivendorx_cookie', true );
@@ -542,7 +543,7 @@ class Frontend {
         }
 
         $user_id     = MultiVendorX()->current_user_id;
-        $user_cookie = filter_input( INPUT_COOKIE, '_multivendorx_user_cookie_' . $user_id );
+        $user_cookie = sanitize_text_field( (string) filter_input( INPUT_COOKIE, '_multivendorx_user_cookie_' . $user_id, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 
         $geolocation_enabled = in_array(
             'enable_visitor_geolocation',

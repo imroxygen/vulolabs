@@ -48,7 +48,8 @@ class Admin {
         if ( ! empty( MultiVendorX()->setting->get_setting( 'gateway_fees' ) ) ) {
             $fixed_fee        = 0;
             $percentage_fee   = 0;
-            $gateway_settings = reset( MultiVendorX()->setting->get_setting( 'gateway_fees', array() ) );
+            $gateway_settings = (array) MultiVendorX()->setting->get_setting( 'gateway_fees', array() );
+            $gateway_settings = reset( $gateway_settings );
             $parent_order     = wc_get_order( $order->get_parent_id() );
 
             $payment_method = $parent_order->get_payment_method();

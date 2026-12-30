@@ -49,7 +49,7 @@ class Functions {
         add_action( 'bp_template_content', array( $this, 'bp_shop_tab_content' ) );
 
         bp_core_load_template(
-            apply_filters( 'bp_core_template_plugin', 'members/single/plugins' )
+            apply_filters( 'bp_core_template_plugin', 'members/single/plugins' ) // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- BuddyPress hook.
         );
     }
 
@@ -115,7 +115,7 @@ class Functions {
                 'post_type'      => 'product',
                 'posts_per_page' => $posts_per_page,
                 'post_status'    => 'publish',
-                'meta_query'     => array(
+                'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- products belong to a store through this meta.
                     array(
                         'key'     => Utill::POST_META_SETTINGS['store_id'],
                         'value'   => $store_id,
@@ -139,7 +139,7 @@ class Functions {
                 while ( $query->have_posts() ) {
                     $query->the_post();
 
-                    do_action( 'woocommerce_shop_loop' );
+                    do_action( 'woocommerce_shop_loop' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
                     wc_get_template_part( 'content', 'product' );
                 }
 

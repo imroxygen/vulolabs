@@ -10,14 +10,14 @@ import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
 import { useUndoableDelete } from '../../components/TableCard/UndoToast';
-import { showErrorToast } from '../../lib/rest-errors';
-import { downloadCSV } from '../../lib/utils';
+import { showErrorToast } from '../../services/rest-errors';
+import { downloadCSV } from '../../services/utils';
 import { formatMoney } from '../../blocks/shared/money';
 import './products-page.scss';
 import './products-list.scss';
 import { ViewsMenu, useViewsConfig } from '../../components/ViewsMenu/ViewsMenu';
 import { PRODUCT_TYPE_OPTIONS } from './typeProfiles';
-import { viewStore } from '../../lib/savedViews';
+import { viewStore } from '../../services/savedViews';
 import { SavedViewName } from '../../components/ViewsMenu/SavedViewName';
 
 const STOCK_STATUS_OPTIONS = [
@@ -899,6 +899,16 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 	const editLink = (row: { id?: unknown }) => `admin.php?page=products&action=edit&id=${row.id}`;
 
 	const rowActions = [
+		{
+			// The product's page in the shop. Drafts show there too, to people who can manage the store.
+			label: __('Preview', 'vulocart'),
+			icon: 'eye',
+			onClick: (row: Record<string, unknown>) => {
+				if (row.permalink) {
+					window.open(String(row.permalink), '_blank', 'noopener');
+				}
+			},
+		},
 		{
 			label: __('Edit', 'vulocart'),
 			icon: 'edit',

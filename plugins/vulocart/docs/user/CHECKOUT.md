@@ -42,11 +42,13 @@ The checkout is a sequence of steps. By default it shows them one at a time:
 | Step | What the shopper does |
 |---|---|
 | **Customer** | Gives an email (and optionally name and phone). A signed-in shopper is prefilled |
-| **Address** | Enters billing and shipping addresses. The checkout warns about missing fields. The state or region is only required in countries whose addresses use one, such as the United States, Canada, Australia, India and Japan, and the postcode is optional in countries that have none, such as the United Arab Emirates and Hong Kong. When nothing in the cart is shipped (downloads, online access) it asks only for country, region and postcode, which tax needs |
+| **Address** | Enters billing and shipping addresses. A signed-in shopper starts with the default addresses of their account, and the addresses they order with are saved there. The checkout warns about missing fields, and about a postcode that does not fit the country, such as a six-digit code for the United States: about 120 countries have a known format, and any other country accepts what the shopper types. The state or region is only required in countries whose addresses use one, such as the United States, Canada, Australia, India and Japan, and the postcode is optional in countries that have none, such as the United Arab Emirates and Hong Kong. When nothing in the cart is shipped (downloads, online access) it asks only for country, region and postcode, which tax needs |
 | **Shipping** | Chooses a shipping method |
 | **Payment** | Chooses how to pay |
 | **Review** | Sees the final total with shipping and tax, then presses **Place order** |
 | **Confirmation** | A thank-you page with the order number and, for bank transfer, your instructions |
+
+Once a step is done, what the shopper entered stays on view above the next steps (contact, where it ships, the shipping method), each line with a **Change** link back to its step.
 
 Beside the steps, the order summary lists the items and the running total. While the Marketing module is on it has a **Have a coupon code?** link where the shopper applies a code (see [COUPONS](COUPONS.md)).
 
@@ -77,6 +79,7 @@ The Checkout tab has four sections.
 | Setting | What it does | Why you might change it |
 |---|---|---|
 | **Allow guest checkout** | Shoppers can order with just an email address | Turn off to require an account |
+| **Let shoppers create an account** | A **Create an account** card on the account page (on by default). The shopper gives a name and an email address and gets an email with a link to set a password; signing in then takes them back to the account page. An address that already has an account gets a link to set a new password instead. When guest checkout is off, the checkout links to it too | Turn off if you create accounts yourself |
 | **Ask shoppers to accept your terms** and **Terms & conditions page** | A checkbox the shopper must tick, linked to your terms page | Legal requirement |
 
 **Carts**
@@ -93,7 +96,7 @@ You are not limited to your WordPress pages. The JavaScript SDK puts a Buy butto
 
 ## Track an order
 
-On the page with the **VuloCart Order Tracking** block, a guest enters the **order number** and the **access token** and selects **Find order**. Both are needed; the number alone is not enough. Customers get both in their order confirmation email.
+On the page with the **VuloCart Order Tracking** block, a guest enters the **order number** and the **access token** and selects **Find order**. Both are needed; the number alone is not enough. Customers get both in their order confirmation email and in every status update after it; the order page in the admin shows them too (**Order lookup** in the Customer card).
 
 The page then shows the order the way the account page does: its status and how far the delivery is, the products, the totals, downloads and codes, and the addresses. If the order is still unpaid and can be paid online, the customer can pay it there. **Find another order** goes back to the form.
 

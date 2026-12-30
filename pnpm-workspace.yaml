@@ -13,5 +13,8 @@ allowBuilds:
   fs-ext-extra-prebuilt: true
   unrs-resolver: true
 
+minimumReleaseAgeExclude:
+  - '@multivendorx/zyra'
+
 overrides:
   'extract-zip@1>yauzl': ^3.4.0

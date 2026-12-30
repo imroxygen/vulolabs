@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindesc
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 5.1.4
+Stable tag: 5.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -301,6 +301,10 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 15. Store-admin-list.
 
 == Changelog ==
+
+= 5.1.5 - 2026-12-29 =
+* Fixed     - Plugin Check errors and warnings (output escaping, prepared queries, safe redirects, prefixed template variables).
+* Fixed     - Abilities API registration on WordPress versions before 6.9.
 
 = 5.1.4 - 2026-12-22 =
 * Added     - Compatibility of WooCommerce 11.4.1.

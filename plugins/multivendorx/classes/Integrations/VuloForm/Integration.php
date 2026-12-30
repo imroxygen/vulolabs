@@ -56,14 +56,21 @@ class Integration extends VuloFormIntegration {
             return;
         }
 
+        $current_user = wp_get_current_user();
+        if ( (int) $user_id !== $current_user->ID ) {
+            MultiVendorX()->logger->log( 'VuloForm store registration user does not match the current user; ignoring.' );
+            return;
+        }
+
         $body = array();
 
         foreach ( $values as $key => $value ) {
             $body[ $key ] = is_scalar( $value ) ? sanitize_text_field( (string) $value ) : $value;
         }
 
-        MultiVendorX()->current_user    = wp_set_current_user( $user_id );
-        MultiVendorX()->current_user_id = $user_id;
+        // The container caches the user at bootstrap, before REST authentication settles it.
+        MultiVendorX()->current_user    = $current_user;
+        MultiVendorX()->current_user_id = $current_user->ID;
 
         $request = new \WP_REST_Request( 'POST', '/' . MultiVendorX()->rest_namespace . '/stores' );
         $request->set_header( 'X-WP-Nonce', wp_create_nonce( 'wp_rest' ) );

@@ -63,6 +63,11 @@ class Abilities {
      * @return void
      */
     public function register_categories() {
+        // The Abilities API ships with WordPress 6.9.
+        if ( ! function_exists( 'wp_register_ability_category' ) ) {
+            return;
+        }
+
         wp_register_ability_category(
             'multivendorx',
             array(
@@ -148,7 +153,7 @@ class Abilities {
         }
 
         return array(
-            'meta_query' => array(
+            'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- products belong to a store through this meta.
                 array(
                     'key'     => Utill::POST_META_SETTINGS['store_id'],
                     'value'   => (string) $store_id,

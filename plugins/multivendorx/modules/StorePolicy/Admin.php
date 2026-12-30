@@ -161,9 +161,9 @@ class Admin {
      * @param int $post_id Post ID.
      */
     public function save_policy_in_product( $post_id ) {
-        $shipping_policy     = wp_kses_post( filter_input( INPUT_POST, 'shipping_policy', FILTER_UNSAFE_RAW ) );
-        $refund_policy       = wp_kses_post( filter_input( INPUT_POST, 'refund_policy', FILTER_UNSAFE_RAW ) );
-        $cancellation_policy = wp_kses_post( filter_input( INPUT_POST, 'cancellation_policy', FILTER_UNSAFE_RAW ) );
+        $shipping_policy     = Utill::filter_input_text( INPUT_POST, 'shipping_policy', 'wp_kses_post' );
+        $refund_policy       = Utill::filter_input_text( INPUT_POST, 'refund_policy', 'wp_kses_post' );
+        $cancellation_policy = Utill::filter_input_text( INPUT_POST, 'cancellation_policy', 'wp_kses_post' );
 
         if ( $shipping_policy ) {
             update_post_meta( $post_id, Utill::POST_META_SETTINGS['shipping_policy'], $shipping_policy );

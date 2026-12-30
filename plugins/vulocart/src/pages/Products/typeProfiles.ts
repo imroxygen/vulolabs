@@ -442,13 +442,13 @@ export function fieldsFor( type: string, subtype: string ): TypeDetailField[] {
 
 /**
  * Kinds that need a module (mirrors `ProductTypes::SUBTYPE_MODULES` in PHP, which enforces it): type =>
- * subtype => module id and the module's name.
+ * subtype => module id and the module's name. `pro` is VuloCart Pro itself, licensed.
  */
 export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; name: string; soon?: boolean } > > = {
 	physical: {
 		variable: { module: 'product-variants', name: __( 'Product Variants', 'vulocart' ) },
-		preorder: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
-		made_to_order: { module: 'pre-orders', name: __( 'Pre-orders', 'vulocart' ) },
+		preorder: { module: 'pro', name: __( 'VuloCart Pro', 'vulocart' ) },
+		made_to_order: { module: 'pro', name: __( 'VuloCart Pro', 'vulocart' ) },
 		auction: { module: 'auctions', name: __( 'Auctions', 'vulocart' ) },
 	},
 	digital: { software: { module: 'licensing', name: __( 'Software Licensing', 'vulocart' ) } },
@@ -458,5 +458,7 @@ export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; 
 export function lockedSubtypeModule( type: string, subtype: string, activeModules: string[] ): { module: string; name: string; soon?: boolean } | null {
 	const needs = SUBTYPE_MODULES[ type ]?.[ subtype ];
 
-	return needs && ! activeModules.includes( needs.module ) ? needs : null;
+	const isOn = 'pro' === needs?.module ? !! vulocartLocalizer.is_data_populated : activeModules.includes( needs?.module ?? '' );
+
+	return needs && ! isOn ? needs : null;
 }

@@ -12,6 +12,7 @@ import Courses from './components/Courses/Courses';
 import AdminDashboard from './components/AdminDashboard/AdminDashboard';
 import SearchHeader from './components/Header/SearchHeader';
 import './styles/admin.scss';
+import Company from './components/Company/Company';
 
 /** Help & Support was its own tab; it is now a card on the dashboard, and old links scroll to it. */
 const HELP_SUPPORT_LINK = '#&tab=dashboard&view=help-support';
@@ -59,6 +60,8 @@ const Route = () => {
 			return <Synchronization id="synchronization" />;
 		case 'courses':
 			return <Courses />;
+		case 'company':
+			return <Company />;
 		case 'enrolments':
 			return <Enrollment />;
 		case 'cohorts':

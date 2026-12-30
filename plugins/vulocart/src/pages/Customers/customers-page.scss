@@ -123,6 +123,15 @@
 		margin: 0;
 		font-size: 0.8125rem;
 	}
+
+	// "From order #…" links to the order.
+	a.admin-badge {
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
 }
 
 .vulocart-cust-address-head,

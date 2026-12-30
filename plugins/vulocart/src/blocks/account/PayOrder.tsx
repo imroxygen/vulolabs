@@ -5,7 +5,7 @@ import { formatMoney } from '../shared/money';
 import type { CheckoutRunData, CheckoutStepContext } from '../checkout-engine/registry';
 import { acceptedIntentId, failureMessage, type IntentResponse } from '../checkout-engine/payments/intent';
 
-/** How an unpaid order can be paid: Payment\Application\OrderPayments::offer(). */
+/** How an unpaid order can be paid: Payment\OrderPayments::offer(). */
 export interface OrderPayment {
 	token: string;
 	amount: number;

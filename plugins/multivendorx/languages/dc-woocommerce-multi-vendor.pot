@@ -1,21 +1,21 @@
 # Copyright (c) 2026 MultiVendorX Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: MultiVendorX 5.1.3\n"
+"Project-Id-Version: MultiVendorX 5.1.4\n"
 "Report-Msgid-Bugs-To: https://multivendorx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T11:24:53+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:03:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dc-woocommerce-multi-vendor\n"
 
 #. Plugin Name of the plugin
 #: dc_product_vendor.php
-#: classes/Abilities/Abilities.php:69
+#: classes/Abilities/Abilities.php:74
 #: classes/Admin.php:197
 #: classes/Integrations/VuloForm/Templates.php:51
 #: classes/Integrations/VuloMail/Templates.php:41
@@ -47,87 +47,87 @@ msgstr ""
 msgid "https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx"
 msgstr ""
 
-#: classes/Abilities/Abilities.php:70
+#: classes/Abilities/Abilities.php:75
 msgid "MultiVendorX marketplace abilities."
 msgstr ""
 
-#: classes/Abilities/Abilities.php:146
+#: classes/Abilities/Abilities.php:151
 msgid "Unable to resolve the store."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Commissions.php:33
+#: classes/Abilities/AbilitiesApi/Commissions.php:38
 msgid "Get Commission Summary"
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Commissions.php:34
+#: classes/Abilities/AbilitiesApi/Commissions.php:39
 msgid "Commission summary for a specific store, or every store when store_id is omitted."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Commissions.php:41
-#: classes/Abilities/AbilitiesApi/Transactions.php:40
-#: modules/CustomerQueries/Abilities.php:48
-#: modules/StoreReview/Abilities.php:48
+#: classes/Abilities/AbilitiesApi/Commissions.php:46
+#: classes/Abilities/AbilitiesApi/Transactions.php:45
+#: modules/CustomerQueries/Abilities.php:53
+#: modules/StoreReview/Abilities.php:53
 msgid "Store ID. Omit for every store (admin only)."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Commissions.php:45
+#: classes/Abilities/AbilitiesApi/Commissions.php:50
 msgid "Start date (Y-m-d)."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Commissions.php:49
+#: classes/Abilities/AbilitiesApi/Commissions.php:54
 msgid "End date (Y-m-d)."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:32
+#: classes/Abilities/AbilitiesApi/Stores.php:37
 msgid "Get Stores"
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:33
+#: classes/Abilities/AbilitiesApi/Stores.php:38
 msgid "Retrieve a specific MultiVendorX store when store_id is given, otherwise the full store list."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:40
+#: classes/Abilities/AbilitiesApi/Stores.php:45
 msgid "Store ID. Omit to list all stores."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:44
+#: classes/Abilities/AbilitiesApi/Stores.php:49
 msgid "Filter stores by status."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:48
+#: classes/Abilities/AbilitiesApi/Stores.php:53
 msgid "Search stores by name."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:66
+#: classes/Abilities/AbilitiesApi/Stores.php:71
 msgid "Update Store"
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:67
+#: classes/Abilities/AbilitiesApi/Stores.php:72
 msgid "Update a MultiVendorX store's details."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:74
+#: classes/Abilities/AbilitiesApi/Stores.php:79
 msgid "Store ID."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Stores.php:78
+#: classes/Abilities/AbilitiesApi/Stores.php:83
 msgid "Store fields to update (e.g. description). Admin-only fields are ignored for non-admin callers."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Transactions.php:32
+#: classes/Abilities/AbilitiesApi/Transactions.php:37
 msgid "Get Transactions"
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Transactions.php:33
+#: classes/Abilities/AbilitiesApi/Transactions.php:38
 msgid "Transactions for a specific store, or every store when store_id is omitted."
 msgstr ""
 
-#: classes/Abilities/AbilitiesApi/Transactions.php:44
+#: classes/Abilities/AbilitiesApi/Transactions.php:49
 msgid "Number of transactions to return."
 msgstr ""
 
 #: classes/Admin.php:86
-#: classes/RestAPI/Controllers/Dashboard.php:112
+#: classes/RestAPI/Controllers/Dashboard.php:116
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Dashboard"
@@ -140,7 +140,7 @@ msgid "Stores"
 msgstr ""
 
 #: classes/Admin.php:96
-#: classes/RestAPI/Controllers/Dashboard.php:151
+#: classes/RestAPI/Controllers/Dashboard.php:155
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Commissions"
@@ -170,7 +170,7 @@ msgid "Reports"
 msgstr ""
 
 #: classes/Admin.php:126
-#: classes/RestAPI/Controllers/Dashboard.php:237
+#: classes/RestAPI/Controllers/Dashboard.php:241
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Settings"
@@ -178,15 +178,15 @@ msgstr ""
 
 #: classes/Admin.php:178
 #: classes/Admin.php:179
-#: classes/MultiVendorX.php:248
+#: classes/MultiVendorX.php:250
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: classes/Admin.php:330
-#: classes/Admin.php:564
-#: classes/Admin.php:662
+#: classes/Admin.php:565
+#: classes/Admin.php:663
 #: classes/Product.php:56
 #: modules/Privacy/Frontend.php:52
 #: templates/store/shared-listing-single-product-tab.php:25
@@ -196,13 +196,13 @@ msgid "Store"
 msgstr ""
 
 #: classes/Admin.php:351
-#: classes/Admin.php:581
+#: classes/Admin.php:582
 #: classes/Product.php:177
 msgid "Assign Store"
 msgstr ""
 
 #: classes/Admin.php:356
-#: classes/Admin.php:586
+#: classes/Admin.php:587
 msgid "Search for a store…"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgid "Percentage commission."
 msgstr ""
 
 #: classes/Admin.php:441
-#: classes/Admin.php:489
+#: classes/Admin.php:490
 msgid "Commission Fixed"
 msgstr ""
 
@@ -232,8 +232,8 @@ msgid "Fixed Commission."
 msgstr ""
 
 #: classes/Admin.php:451
-#: classes/Admin.php:485
-#: classes/Admin.php:505
+#: classes/Admin.php:486
+#: classes/Admin.php:506
 msgid "Commission Percentage"
 msgstr ""
 
@@ -241,19 +241,19 @@ msgstr ""
 msgid "Percentage Commission."
 msgstr ""
 
-#: classes/Admin.php:510
+#: classes/Admin.php:511
 msgid "Commission Fixed per transaction"
 msgstr ""
 
-#: classes/Admin.php:540
+#: classes/Admin.php:541
 msgid "You are not allowed to search stores."
 msgstr ""
 
-#: classes/Admin.php:636
+#: classes/Admin.php:637
 msgid "COD Order Payment"
 msgstr ""
 
-#: classes/Admin.php:658
+#: classes/Admin.php:659
 #: templates/store/shared-listing-single-product-tab.php:48
 #: assets/js/index.js:1
 msgid "Admin"
@@ -292,7 +292,7 @@ msgstr ""
 #: classes/Discovery/Communications.php:110
 #: classes/Discovery/Communications.php:163
 #: classes/EngagementProvider.php:114
-#: classes/Notifications/Notifications.php:2165
+#: classes/Notifications/Notifications.php:2167
 msgid "Dismiss"
 msgstr ""
 
@@ -372,46 +372,46 @@ msgstr ""
 msgid "Checkout blocked: your cart contains products from a restricted store."
 msgstr ""
 
-#: classes/Frontend.php:347
-#: classes/Frontend.php:362
+#: classes/Frontend.php:348
+#: classes/Frontend.php:363
 msgid "Your cart has products from various stores. They’ll be processed and shipped individually, so expect more than one delivery."
 msgstr ""
 
 #. translators: %s: Current user display name
-#: classes/Frontend.php:678
+#: classes/Frontend.php:721
 #, php-format
 msgid " %s you're one step away from setting up your store. Fill in your business information below to get started."
 msgstr ""
 
-#: classes/Frontend.php:703
+#: classes/Frontend.php:746
 msgid "Create your account"
 msgstr ""
 
-#: classes/Frontend.php:704
+#: classes/Frontend.php:747
 msgid "Start by setting up a free account. If you already have one, just sign in."
 msgstr ""
 
-#: classes/Frontend.php:706
+#: classes/Frontend.php:749
 msgid "Already have an account"
 msgstr ""
 
-#: classes/Frontend.php:707
+#: classes/Frontend.php:750
 msgid "New here? Sign up"
 msgstr ""
 
-#: classes/Frontend.php:825
+#: classes/Frontend.php:868
 msgid "Manage your store"
 msgstr ""
 
-#: classes/Frontend.php:827
+#: classes/Frontend.php:870
 msgid "To view orders, manage products, and access your full store settings, visit your store dashboard."
 msgstr ""
 
-#: classes/Frontend.php:830
+#: classes/Frontend.php:873
 msgid "Go to store dashboard"
 msgstr ""
 
-#: classes/FrontendScripts.php:492
+#: classes/FrontendScripts.php:495
 msgid "Select an item..."
 msgstr ""
 
@@ -595,41 +595,41 @@ msgstr ""
 msgid "Every minute"
 msgstr ""
 
-#: classes/Migration/LegacyPluginDeactivation.php:78
-msgid "MultiVendorX migration complete"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:79
-msgid "Your order and commission data has been migrated to MultiVendorX. The previous marketplace plugin is still active - deactivate it now?"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:85
-msgid "Deactivate now"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:94
-msgid "Not now"
-msgstr ""
-
-#: classes/Migration/LegacyPluginDeactivation.php:111
-msgid "You do not have permission to do this."
-msgstr ""
-
-#: classes/MultiVendorX.php:243
+#: classes/MultiVendorX.php:245
 msgid "View WooCommerce documentation"
 msgstr ""
 
-#: classes/MultiVendorX.php:243
+#: classes/MultiVendorX.php:245
 msgid "Docs"
 msgstr ""
 
-#: classes/MultiVendorX.php:244
+#: classes/MultiVendorX.php:246
 msgid "Visit community forums"
 msgstr ""
 
-#: classes/MultiVendorX.php:244
+#: classes/MultiVendorX.php:246
 #: assets/js/index.js:5
 msgid "Support"
+msgstr ""
+
+#: classes/MultiVendorX.php:274
+msgid "MultiVendorX migration complete"
+msgstr ""
+
+#: classes/MultiVendorX.php:275
+msgid "Your order and commission data has been migrated to MultiVendorX. The previous marketplace plugin is still active - deactivate it now?"
+msgstr ""
+
+#: classes/MultiVendorX.php:276
+msgid "Deactivate now"
+msgstr ""
+
+#: classes/MultiVendorX.php:277
+msgid "Not now"
+msgstr ""
+
+#: classes/MultiVendorX.php:278
+msgid "You do not have permission to do this."
 msgstr ""
 
 #: classes/Notifications/Notifications.php:154
@@ -979,46 +979,46 @@ msgstr ""
 msgid "Store owner replies to a support ticket."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2136
+#: classes/Notifications/Notifications.php:2138
 msgid "MultiVendorX sends SMS through VuloMail, which has no SMS gateway connected yet."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2138
+#: classes/Notifications/Notifications.php:2140
 msgid "Set up SMS in VuloMail"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2140
+#: classes/Notifications/Notifications.php:2142
 msgid "MultiVendorX sends SMS through VuloMail, which isn't installed."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2142
+#: classes/Notifications/Notifications.php:2144
 #: assets/js/index.js:1
 msgid "Install VuloMail for free"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2152
+#: classes/Notifications/Notifications.php:2154
 msgid "An SMS notification wasn't sent"
 msgstr ""
 
-#: classes/Order/Admin.php:47
+#: classes/Order/Admin.php:46
 msgid "Suborders"
 msgstr ""
 
-#: classes/Order/Admin.php:75
+#: classes/Order/Admin.php:74
 #: assets/js/index.js:5
 msgid "Deleted store"
 msgstr ""
 
-#: classes/Order/Admin.php:86
+#: classes/Order/Admin.php:85
 msgctxt "Order table details"
 msgid "for"
 msgstr ""
 
-#: classes/Order/Admin.php:108
+#: classes/Order/Admin.php:107
 msgid "Regenerate order commissions"
 msgstr ""
 
-#: classes/Order/Admin.php:111
+#: classes/Order/Admin.php:110
 msgid "Regenerate suborders"
 msgstr ""
 
@@ -1109,7 +1109,7 @@ msgid "Bank Transfer"
 msgstr ""
 
 #: classes/Payments/PaypalPayout.php:48
-#: classes/Payments/StripeConnect.php:64
+#: classes/Payments/StripeConnect.php:66
 msgid "Payment mode"
 msgstr ""
 
@@ -1126,7 +1126,7 @@ msgid "Sandbox"
 msgstr ""
 
 #: classes/Payments/PaypalPayout.php:62
-#: classes/Payments/StripeConnect.php:74
+#: classes/Payments/StripeConnect.php:76
 msgid "Live"
 msgstr ""
 
@@ -1158,104 +1158,104 @@ msgstr ""
 msgid "Enter your PayPal email address"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:58
+#: classes/Payments/StripeConnect.php:60
 msgid "Marketplace payouts via Stripe Connect (OAuth)."
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:65
+#: classes/Payments/StripeConnect.php:67
 msgid "Choose Test to simulate payouts or Live to send real payouts to sellers."
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:69
+#: classes/Payments/StripeConnect.php:71
 msgid "Test"
-msgstr ""
-
-#: classes/Payments/StripeConnect.php:82
-#: classes/Payments/StripeConnect.php:95
-msgid "Stripe client ID"
-msgstr ""
-
-#: classes/Payments/StripeConnect.php:83
-#: classes/Payments/StripeConnect.php:96
-msgid "Enter Stripe Client ID"
 msgstr ""
 
 #: classes/Payments/StripeConnect.php:84
 #: classes/Payments/StripeConnect.php:97
-msgid "Your application's unique identifier for Stripe Connect OAuth. Matches the selected Payment Mode."
+msgid "Stripe client ID"
 msgstr ""
 
 #: classes/Payments/StripeConnect.php:85
 #: classes/Payments/StripeConnect.php:98
+msgid "Enter Stripe Client ID"
+msgstr ""
+
+#: classes/Payments/StripeConnect.php:86
+#: classes/Payments/StripeConnect.php:99
+msgid "Your application's unique identifier for Stripe Connect OAuth. Matches the selected Payment Mode."
+msgstr ""
+
+#: classes/Payments/StripeConnect.php:87
+#: classes/Payments/StripeConnect.php:100
 msgid "Found in your Stripe Dashboard → Developer → API keys / Connect settings.<br/><a href=\"https://docs.stripe.com/connect/oauth-reference\" class=\"link-item\" target=\"blank\">Stripe Connect OAuth reference <i class=\"adminfont-external\"/></a>"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:108
-#: classes/Payments/StripeConnect.php:121
+#: classes/Payments/StripeConnect.php:110
+#: classes/Payments/StripeConnect.php:123
 msgid "Secret key"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:109
+#: classes/Payments/StripeConnect.php:111
 msgid "Enter secret key "
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:110
+#: classes/Payments/StripeConnect.php:112
 msgid "Private key used to authenticate server-to-Stripe requests."
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:111
+#: classes/Payments/StripeConnect.php:113
 msgid "Never expose publicly. <br/><a href=\"https://docs.stripe.com/keys/\" class=\"link-item\" target=\"blank\">Stripe API keys documentation <i class=\"adminfont-external\"/></a>"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:122
+#: classes/Payments/StripeConnect.php:124
 msgid "Enter secret key"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:132
+#: classes/Payments/StripeConnect.php:134
 msgid "Redirect url"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:134
+#: classes/Payments/StripeConnect.php:136
 msgid "URL Stripe uses to return sellers after OAuth approval. Must match the Stripe app settings."
 msgstr ""
 
 #. translators: %1$s: Stripe OAuth callback URL.
-#: classes/Payments/StripeConnect.php:137
+#: classes/Payments/StripeConnect.php:139
 #, php-format
 msgid "Copy this URL exactly into your Stripe Connect app settings:<br/>%1$s<br/><a href=\"https://docs.stripe.com/connect/oauth-reference\" class=\"link-item\" target=\"_blank\">Stripe OAuth redirect setup <i class=\"adminfont-external\"></i></a>"
 msgstr ""
 
 #. translators: %s is the Stripe connection status
-#: classes/Payments/StripeConnect.php:169
+#: classes/Payments/StripeConnect.php:171
 #, php-format
 msgid "<b>Stripe Status:</b> %s"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:170
+#: classes/Payments/StripeConnect.php:172
 msgid "Connected"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:170
+#: classes/Payments/StripeConnect.php:172
 msgid "Not Connected"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:182
+#: classes/Payments/StripeConnect.php:184
 msgid "Disconnect Stripe Account"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:183
+#: classes/Payments/StripeConnect.php:185
 msgid "Disconnect"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:198
+#: classes/Payments/StripeConnect.php:200
 msgid "Connect with Stripe"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:199
+#: classes/Payments/StripeConnect.php:201
 msgid "Connect"
 msgstr ""
 
-#: classes/Payments/StripeConnect.php:215
+#: classes/Payments/StripeConnect.php:217
 msgid "Stripe Connect"
 msgstr ""
 
@@ -1293,10 +1293,10 @@ msgstr ""
 #: classes/RestAPI/Controllers/Transactions.php:254
 #: classes/RestAPI/Controllers/Transactions.php:323
 #: modules/Announcement/Rest.php:119
-#: modules/Announcement/Rest.php:256
-#: modules/Announcement/Rest.php:321
-#: modules/Announcement/Rest.php:465
-#: modules/Announcement/Rest.php:565
+#: modules/Announcement/Rest.php:260
+#: modules/Announcement/Rest.php:336
+#: modules/Announcement/Rest.php:480
+#: modules/Announcement/Rest.php:580
 #: modules/CustomerQueries/Rest.php:114
 #: modules/CustomerQueries/Rest.php:274
 #: modules/CustomerQueries/Rest.php:310
@@ -1305,18 +1305,18 @@ msgstr ""
 #: modules/FollowStore/Rest.php:207
 #: modules/FollowStore/Rest.php:268
 #: modules/Knowledgebase/Rest.php:114
-#: modules/Knowledgebase/Rest.php:205
-#: modules/Knowledgebase/Rest.php:244
-#: modules/Knowledgebase/Rest.php:334
-#: modules/Knowledgebase/Rest.php:411
+#: modules/Knowledgebase/Rest.php:214
+#: modules/Knowledgebase/Rest.php:264
+#: modules/Knowledgebase/Rest.php:354
+#: modules/Knowledgebase/Rest.php:431
 #: modules/MarketplaceCompliance/Rest.php:91
 #: modules/MarketplaceCompliance/Rest.php:200
 #: modules/MarketplaceRefund/Rest.php:93
 #: modules/StoreReview/Rest.php:128
-#: modules/StoreReview/Rest.php:291
-#: modules/StoreReview/Rest.php:350
-#: modules/StoreReview/Rest.php:457
-#: modules/StoreReview/Rest.php:574
+#: modules/StoreReview/Rest.php:298
+#: modules/StoreReview/Rest.php:357
+#: modules/StoreReview/Rest.php:464
+#: modules/StoreReview/Rest.php:584
 #: modules/StoreShipping/Rest.php:116
 #: modules/StoreShipping/Rest.php:151
 #: modules/StoreShipping/Rest.php:246
@@ -1348,27 +1348,27 @@ msgstr ""
 #: classes/RestAPI/Controllers/Tour.php:121
 #: classes/RestAPI/Controllers/Tour.php:182
 #: classes/RestAPI/Controllers/Transactions.php:238
-#: modules/Announcement/Rest.php:239
-#: modules/Announcement/Rest.php:305
-#: modules/Announcement/Rest.php:447
-#: modules/Announcement/Rest.php:544
-#: modules/Announcement/Rest.php:630
+#: modules/Announcement/Rest.php:243
+#: modules/Announcement/Rest.php:320
+#: modules/Announcement/Rest.php:462
+#: modules/Announcement/Rest.php:559
+#: modules/Announcement/Rest.php:645
 #: modules/CustomerQueries/Rest.php:260
 #: modules/CustomerQueries/Rest.php:421
 #: modules/FollowStore/Rest.php:191
 #: modules/FollowStore/Rest.php:252
 #: modules/FollowStore/Rest.php:364
-#: modules/Knowledgebase/Rest.php:191
-#: modules/Knowledgebase/Rest.php:321
-#: modules/Knowledgebase/Rest.php:397
+#: modules/Knowledgebase/Rest.php:200
+#: modules/Knowledgebase/Rest.php:341
+#: modules/Knowledgebase/Rest.php:417
 #: modules/MarketplaceCompliance/Rest.php:187
-#: modules/MarketplaceCompliance/Rest.php:251
+#: modules/MarketplaceCompliance/Rest.php:252
 #: modules/MarketplaceRefund/Rest.php:277
-#: modules/StoreReview/Rest.php:279
-#: modules/StoreReview/Rest.php:331
-#: modules/StoreReview/Rest.php:443
-#: modules/StoreReview/Rest.php:562
-#: modules/StoreReview/Rest.php:620
+#: modules/StoreReview/Rest.php:286
+#: modules/StoreReview/Rest.php:338
+#: modules/StoreReview/Rest.php:450
+#: modules/StoreReview/Rest.php:572
+#: modules/StoreReview/Rest.php:630
 #: modules/StoreShipping/Rest.php:139
 #: modules/StoreShipping/Rest.php:234
 #: modules/StoreShipping/Rest.php:283
@@ -1389,7 +1389,7 @@ msgstr ""
 msgid "You are not allowed to regenerate commissions."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:119
+#: classes/RestAPI/Controllers/Dashboard.php:123
 #: classes/Store/StoreUtil.php:151
 #: modules/Elementor/Widgets/StoreTab.php:117
 #: assets/js/block/marketplace-products/index.js:1
@@ -1405,7 +1405,7 @@ msgstr ""
 msgid "Products"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:126
+#: classes/RestAPI/Controllers/Dashboard.php:130
 #: assets/js/block/marketplace-coupons/index.js:1
 #: assets/js/block/marketplace-coupons/view.js:1
 #: assets/js/index.js:1
@@ -1413,75 +1413,75 @@ msgstr ""
 msgid "Coupons"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:132
+#: classes/RestAPI/Controllers/Dashboard.php:136
 #: assets/js/block/store-quick-info/index.js:1
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Sales"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:138
+#: classes/RestAPI/Controllers/Dashboard.php:142
 #: assets/js/block/setup-wizard/index.js:1
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Orders"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:144
+#: classes/RestAPI/Controllers/Dashboard.php:148
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Refund"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:160
+#: classes/RestAPI/Controllers/Dashboard.php:164
 msgid "Wallet"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:166
+#: classes/RestAPI/Controllers/Dashboard.php:170
 #: assets/js/index.js:5
 msgid "Transactions"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:172
+#: classes/RestAPI/Controllers/Dashboard.php:176
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Withdrawals"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:181
+#: classes/RestAPI/Controllers/Dashboard.php:185
 #: assets/js/index.js:1
 msgid "Store Support"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:187
+#: classes/RestAPI/Controllers/Dashboard.php:191
 msgid "Support Tickets"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:194
+#: classes/RestAPI/Controllers/Dashboard.php:198
 msgid "Product Questions"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:201
+#: classes/RestAPI/Controllers/Dashboard.php:205
 #: modules/FollowStore/assets/js/frontend.js:47
 #: modules/FollowStore/assets/js/frontend.js:104
 msgid "Followers"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:208
+#: classes/RestAPI/Controllers/Dashboard.php:212
 msgid "Customer Reviews"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:216
+#: classes/RestAPI/Controllers/Dashboard.php:220
 msgid "Resources"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:222
+#: classes/RestAPI/Controllers/Dashboard.php:226
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Documentation"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Dashboard.php:229
+#: classes/RestAPI/Controllers/Dashboard.php:233
 #: assets/js/index.js:5
 msgid "Tools"
 msgstr ""
@@ -1662,25 +1662,25 @@ msgstr ""
 msgid "Withdrawal request submitted successfully."
 msgstr ""
 
-#: classes/RestAPI/Rest.php:523
+#: classes/RestAPI/Rest.php:534
 msgid "You can only manage items that belong to your store."
 msgstr ""
 
 #. translators: 1: refund id, 2: date, 3: user
-#: classes/RestAPI/Rest.php:730
+#: classes/RestAPI/Rest.php:760
 #, php-format
 msgid "Refund #%1$s - %2$s by %3$s"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:733
+#: classes/RestAPI/Rest.php:763
 msgid "system"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:927
+#: classes/RestAPI/Rest.php:957
 msgid "Variation SKU is not generated!"
 msgstr ""
 
-#: classes/RestAPI/Rest.php:967
+#: classes/RestAPI/Rest.php:997
 msgid "SKU is not generated!"
 msgstr ""
 
@@ -1747,26 +1747,31 @@ msgstr ""
 msgid "Announcements"
 msgstr ""
 
-#: modules/Announcement/Rest.php:274
-#: modules/Announcement/Rest.php:584
+#: modules/Announcement/Rest.php:278
+#: modules/Announcement/Rest.php:599
 msgid "Invalid announcement ID"
 msgstr ""
 
-#: modules/Announcement/Rest.php:286
-#: modules/Announcement/Rest.php:493
-#: modules/Announcement/Rest.php:597
+#: modules/Announcement/Rest.php:290
+#: modules/Announcement/Rest.php:508
+#: modules/Announcement/Rest.php:612
 msgid "Announcement not found"
 msgstr ""
 
-#: modules/Announcement/Rest.php:294
+#: modules/Announcement/Rest.php:298
 msgid "You are not allowed to view this announcement."
 msgstr ""
 
-#: modules/Announcement/Rest.php:610
+#: modules/Announcement/Rest.php:309
+#: modules/Knowledgebase/Rest.php:247
+msgid "Incorrect post password."
+msgstr ""
+
+#: modules/Announcement/Rest.php:625
 msgid "Failed to delete announcement"
 msgstr ""
 
-#: modules/Announcement/Rest.php:622
+#: modules/Announcement/Rest.php:637
 msgid "Announcement deleted successfully"
 msgstr ""
 
@@ -1796,35 +1801,35 @@ msgstr ""
 msgid "No products available in this store yet."
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:40
+#: modules/CustomerQueries/Abilities.php:45
 msgid "Get Customer Questions"
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:41
+#: modules/CustomerQueries/Abilities.php:46
 msgid "Customer questions for a specific store, or every store when store_id is omitted."
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:52
+#: modules/CustomerQueries/Abilities.php:57
 msgid "Filter by answer status."
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:69
+#: modules/CustomerQueries/Abilities.php:74
 msgid "Answer Customer Question"
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:70
+#: modules/CustomerQueries/Abilities.php:75
 msgid "Answer a customer's product question."
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:77
+#: modules/CustomerQueries/Abilities.php:82
 msgid "Question ID."
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:81
+#: modules/CustomerQueries/Abilities.php:86
 msgid "Answer text."
 msgstr ""
 
-#: modules/CustomerQueries/Abilities.php:131
+#: modules/CustomerQueries/Abilities.php:143
 msgid "Question not found."
 msgstr ""
 
@@ -1866,7 +1871,7 @@ msgid "Invalid visibility value"
 msgstr ""
 
 #: modules/CustomerQueries/Rest.php:378
-#: modules/StoreReview/Rest.php:524
+#: modules/StoreReview/Rest.php:532
 msgid "No valid fields to update"
 msgstr ""
 
@@ -1882,11 +1887,11 @@ msgstr ""
 msgid "Store Pages"
 msgstr ""
 
-#: modules/Elementor/StoreHelper.php:24
+#: modules/Elementor/StoreHelper.php:25
 msgid "Demo Store"
 msgstr ""
 
-#: modules/Elementor/StoreHelper.php:25
+#: modules/Elementor/StoreHelper.php:26
 msgid "This is a sample store description shown only in Elementor editor preview."
 msgstr ""
 
@@ -2067,18 +2072,18 @@ msgstr ""
 msgid "Knowledgebase"
 msgstr ""
 
-#: modules/Knowledgebase/Rest.php:216
-#: modules/Knowledgebase/Rest.php:227
-#: modules/Knowledgebase/Rest.php:353
-#: modules/Knowledgebase/Rest.php:422
+#: modules/Knowledgebase/Rest.php:225
+#: modules/Knowledgebase/Rest.php:238
+#: modules/Knowledgebase/Rest.php:373
+#: modules/Knowledgebase/Rest.php:442
 msgid "Knowledge Base article not found"
 msgstr ""
 
-#: modules/Knowledgebase/Rest.php:433
+#: modules/Knowledgebase/Rest.php:453
 msgid "Failed to delete the Knowledge Base article"
 msgstr ""
 
-#: modules/Knowledgebase/Rest.php:442
+#: modules/Knowledgebase/Rest.php:462
 msgid "Knowledge Base article deleted successfully"
 msgstr ""
 
@@ -2121,76 +2126,76 @@ msgstr ""
 msgid "Invalid report ID"
 msgstr ""
 
-#: modules/MarketplaceCompliance/Rest.php:225
+#: modules/MarketplaceCompliance/Rest.php:226
 msgid "Report not found"
 msgstr ""
 
-#: modules/MarketplaceCompliance/Rest.php:232
+#: modules/MarketplaceCompliance/Rest.php:233
 msgid "You are not allowed to delete this report."
 msgstr ""
 
-#: modules/MarketplaceCompliance/Rest.php:242
+#: modules/MarketplaceCompliance/Rest.php:243
 #: assets/js/index.js:1
 msgid "Failed to delete report"
 msgstr ""
 
-#: modules/MarketplaceRefund/Admin.php:40
-#: modules/MarketplaceRefund/Admin.php:88
+#: modules/MarketplaceRefund/Admin.php:42
+#: modules/MarketplaceRefund/Admin.php:90
 msgctxt "Order status"
 msgid "Refund Requested"
 msgstr ""
 
 #. translators: %s: Number of orders with the "Refund Requested" status.
-#: modules/MarketplaceRefund/Admin.php:46
+#: modules/MarketplaceRefund/Admin.php:48
 #, php-format
 msgid "Refund Requested (%s)"
 msgid_plural "Refund Requested (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/MarketplaceRefund/Admin.php:52
-#: modules/MarketplaceRefund/Admin.php:89
+#: modules/MarketplaceRefund/Admin.php:54
+#: modules/MarketplaceRefund/Admin.php:91
 msgctxt "Order status"
 msgid "Refund Accepted"
 msgstr ""
 
 #. translators: %s: Number of orders with the "Refund Accepted" status.
-#: modules/MarketplaceRefund/Admin.php:58
+#: modules/MarketplaceRefund/Admin.php:60
 #, php-format
 msgid "Refund Accepted (%s)"
 msgid_plural "Refund Accepted (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/MarketplaceRefund/Admin.php:64
-#: modules/MarketplaceRefund/Admin.php:90
+#: modules/MarketplaceRefund/Admin.php:66
+#: modules/MarketplaceRefund/Admin.php:92
 msgctxt "Order status"
 msgid "Refund Rejected"
 msgstr ""
 
 #. translators: %s: Number of orders with the "Refund Rejected" status.
-#: modules/MarketplaceRefund/Admin.php:70
+#: modules/MarketplaceRefund/Admin.php:72
 #, php-format
 msgid "Refund Rejected (%s)"
 msgid_plural "Refund Rejected (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/MarketplaceRefund/Admin.php:131
+#: modules/MarketplaceRefund/Admin.php:137
 msgid "accepted"
 msgstr ""
 
-#: modules/MarketplaceRefund/Admin.php:133
+#: modules/MarketplaceRefund/Admin.php:139
 msgid "rejected"
 msgstr ""
 
-#: modules/MarketplaceRefund/Admin.php:136
-#: modules/MarketplaceRefund/Admin.php:150
+#: modules/MarketplaceRefund/Admin.php:142
+#: modules/MarketplaceRefund/Admin.php:156
 msgid "Site admin "
 msgstr ""
 
-#: modules/MarketplaceRefund/Admin.php:136
-#: modules/MarketplaceRefund/Admin.php:150
+#: modules/MarketplaceRefund/Admin.php:142
+#: modules/MarketplaceRefund/Admin.php:156
 msgid " refund request for order #"
 msgstr ""
 
@@ -2448,72 +2453,72 @@ msgstr ""
 msgid "Policies"
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:40
+#: modules/StoreReview/Abilities.php:45
 msgid "Get Reviews"
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:41
+#: modules/StoreReview/Abilities.php:46
 msgid "Reviews for a specific store, or every store when store_id is omitted."
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:52
+#: modules/StoreReview/Abilities.php:57
 msgid "Number of reviews to return."
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:68
+#: modules/StoreReview/Abilities.php:73
 msgid "Reply To Store Review"
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:69
+#: modules/StoreReview/Abilities.php:74
 msgid "Reply to a customer review on a store."
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:76
+#: modules/StoreReview/Abilities.php:81
 msgid "Review ID."
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:80
+#: modules/StoreReview/Abilities.php:85
 msgid "Reply text."
 msgstr ""
 
-#: modules/StoreReview/Abilities.php:130
+#: modules/StoreReview/Abilities.php:135
 msgid "Review not found."
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:53
-#: modules/StoreReview/Rest.php:366
+#: modules/StoreReview/Ajax.php:54
+#: modules/StoreReview/Rest.php:373
 msgid "Missing required fields."
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:58
+#: modules/StoreReview/Ajax.php:59
 msgid "Invalid store."
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:62
-#: modules/StoreReview/Rest.php:374
+#: modules/StoreReview/Ajax.php:63
+#: modules/StoreReview/Rest.php:381
 msgid "You have already reviewed this store."
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:68
-#: modules/StoreReview/Rest.php:384
+#: modules/StoreReview/Ajax.php:69
+#: modules/StoreReview/Rest.php:391
 msgid "Please wait a moment before submitting another review."
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:74
-#: modules/StoreReview/Rest.php:395
+#: modules/StoreReview/Ajax.php:75
+#: modules/StoreReview/Rest.php:402
 msgid "Only verified buyers can review this store."
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:101
+#: modules/StoreReview/Ajax.php:102
 msgid "Review submitted successfully!"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:119
+#: modules/StoreReview/Ajax.php:120
 msgid "Anonymous"
 msgstr ""
 
 #. translators: %s is the rating value out of 5.
-#: modules/StoreReview/Ajax.php:137
+#: modules/StoreReview/Ajax.php:138
 #: modules/StoreReview/Widgets/StoreRating.php:302
 #: templates/store/store-banner-info.php:144
 #: assets/js/block/marketplace-stores/index.js:1
@@ -2522,7 +2527,7 @@ msgstr ""
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:143
+#: modules/StoreReview/Ajax.php:144
 #: modules/StoreReview/Widgets/StoreRating.php:308
 #: templates/store/store-banner-info.php:149
 #: assets/js/block/marketplace-stores/index.js:1
@@ -2535,21 +2540,21 @@ msgid "out of 5"
 msgstr ""
 
 #. translators: %s: time difference
-#: modules/StoreReview/Ajax.php:154
+#: modules/StoreReview/Ajax.php:155
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:174
+#: modules/StoreReview/Ajax.php:175
 #: assets/js/block/store-review/view.js:1
 msgid "Review Image"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:184
+#: modules/StoreReview/Ajax.php:185
 msgid "Store's reply:"
 msgstr ""
 
-#: modules/StoreReview/Ajax.php:197
+#: modules/StoreReview/Ajax.php:198
 msgid "No reviews yet — they'll show up here once received."
 msgstr ""
 
@@ -2557,37 +2562,37 @@ msgstr ""
 msgid "Leave a Review"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:321
+#: modules/StoreReview/Rest.php:328
 msgid "You are not allowed to view this review."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:426
+#: modules/StoreReview/Rest.php:433
 msgid "Review could not be created."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:472
-#: modules/StoreReview/Rest.php:589
+#: modules/StoreReview/Rest.php:479
+#: modules/StoreReview/Rest.php:599
 msgid "Invalid review ID"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:482
-#: modules/StoreReview/Rest.php:599
+#: modules/StoreReview/Rest.php:490
+#: modules/StoreReview/Rest.php:609
 msgid "Review not found"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:490
+#: modules/StoreReview/Rest.php:498
 msgid "You are not allowed to manage this review."
 msgstr ""
 
-#: modules/StoreReview/Rest.php:515
+#: modules/StoreReview/Rest.php:523
 msgid "Invalid status value"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:610
+#: modules/StoreReview/Rest.php:620
 msgid "Failed to delete review"
 msgstr ""
 
-#: modules/StoreReview/Rest.php:632
+#: modules/StoreReview/Rest.php:642
 #: assets/js/index.js:1
 msgid "Guest"
 msgstr ""
@@ -7853,6 +7858,22 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Order notes"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Visitor location statistics send a visitor’s IP address to a third-party geolocation service. Disabled by default."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Visitor Analytics"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Visitor location tracking"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "When enabled, a visitor’s IP address is sent to ip-api.com to determine their approximate location for store visitor statistics. Off by default."
 msgstr ""
 
 #: assets/js/index.js:1

@@ -132,7 +132,7 @@ class Test_Digital_Delivery extends TestCase {
 	 */
 	public function test_revoked_or_forged_access() {
 		list( $page, $grant ) = $this->sold_page();
-		$cookie               = \VuloCart\Downloads\Application\AccessPages::COOKIE . $page;
+		$cookie               = \VuloCart\Downloads\AccessPages::COOKIE . $page;
 
 		VuloCart()->access_pages->remember( $grant );
 		$this->assertTrue( VuloCart()->access_pages->can_view( $page ) );

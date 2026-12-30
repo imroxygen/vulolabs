@@ -2,18 +2,18 @@
 
 Every payment method, offline or online, is a class that implements one interface. The Payment module collects them, charges through them and records what happened in a ledger. Nothing else in the plugin knows which gateway it is talking to.
 
-Code: `modules/Payment/`.
+Code: `classes/Payment/`.
 
 ## Parts
 
 | Class | Job |
 |---|---|
-| `Domain\PaymentGatewayInterface` | The contract every gateway implements |
-| `Domain\PaymentContext` | The input of a gateway call: `order_id` or `cart_token`, `amount`, `currency`, customer email and name, `description`, `capture_immediately`, `save_payment_method`, `saved_payment_method_ref`, gateway-specific `payment_data` and `metadata` |
-| `Domain\PaymentResult` | The output of every gateway call; never a raw SDK response |
-| `Application\GatewayRegistry` | Collects gateways from the `vulocart_payment_gateways` filter (once per request) |
-| `Application\PaymentService` | Orchestrates: picks the gateway, calls it, writes the ledger |
-| `Infrastructure\WPDBTransactionLedger` | Writes `vulocart_payment_transactions` |
+| `Payment\PaymentGatewayInterface` | The contract every gateway implements |
+| `Payment\PaymentContext` | The input of a gateway call: `order_id` or `cart_token`, `amount`, `currency`, customer email and name, `description`, `capture_immediately`, `save_payment_method`, `saved_payment_method_ref`, gateway-specific `payment_data` and `metadata` |
+| `Payment\PaymentResult` | The output of every gateway call; never a raw SDK response |
+| `Payment\GatewayRegistry` | Collects gateways from the `vulocart_payment_gateways` filter (once per request) |
+| `Payment\PaymentService` | Orchestrates: picks the gateway, calls it, writes the ledger |
+| `Payment\WPDBTransactionLedger` | Writes `vulocart_payment_transactions` |
 | `Gateways\ManualGateway`, `BankTransferGateway`, `CashOnDeliveryGateway` | The three offline gateways |
 | `Gateways\StripeGateway`, `PaypalGateway` | The two online gateways (see [Stripe and PayPal](#stripe-and-paypal)) |
 | `Rest` | `/payment/methods`, `/payment/intent`, `/payments/webhook/{gateway}`, order capture / cancel / history |
@@ -62,13 +62,13 @@ A gateway never sees a cart or an order object. This keeps the payment layer reu
 3. The storefront places the order with the intent's `gateway_transaction_id`. `check_intent_for_order()` refuses the order (409) unless the payment was made for this cart, is unused, was not failed or returned, is in the order's currency and covers its total. The order takes the gateway from the ledger, not from the request. `finalize_intent_for_order()` then claims the payment for the new order id and reports its current state. A webhook may already have moved it past what the synchronous call returned.
 4. Later changes arrive through `POST /payments/webhook/{gateway}`; `PaymentService::handle_webhook()` records each as a new ledger row. An order still waiting for its payment then becomes paid or failed (`Rest::settle_order()`); orders already settled do not change.
 
-**A refused order gives the money back.** When `POST /orders` is refused after the payment was made (sold out, the cart grew, a slot was taken), `return_unused_payment()` refunds what was captured or voids what was only authorized, in the same request. The 409 says so, and its `data.pay_again` is `true` when the payment can no longer be used, so the storefront shows the payment form again. If the gateway will not return the money, `pay_again` is `false`, the payment can still pay for that cart, and the store's admin email gets the payment reference. A payment that was still clearing is returned when its webhook reports it went through (`return_late_payment()`). A payment whose order never came (the shopper paid and lost the page) is returned by the hourly event `vulocart_return_abandoned_payments` (`Application\AbandonedPayments`): payments that went through after an hour, unfinished ones after a day. Each is tried once, and the store is emailed when the gateway refuses. Payments made before a store got this job are left alone. Orders for one cart are placed one at a time (`Infrastructure\Lock`), so a double click cannot return the payment of an order that went through.
+**A refused order gives the money back.** When `POST /orders` is refused after the payment was made (sold out, the cart grew, a slot was taken), `return_unused_payment()` refunds what was captured or voids what was only authorized, in the same request. The 409 says so, and its `data.pay_again` is `true` when the payment can no longer be used, so the storefront shows the payment form again. If the gateway will not return the money, `pay_again` is `false`, the payment can still pay for that cart, and the store's admin email gets the payment reference. A payment that was still clearing is returned when its webhook reports it went through (`return_late_payment()`). A payment whose order never came (the shopper paid and lost the page) is returned by the hourly event `vulocart_return_abandoned_payments` (`Payment\AbandonedPayments`): payments that went through after an hour, unfinished ones after a day. Each is tried once, and the store is emailed when the gateway refuses. Payments made before a store got this job are left alone. Orders for one cart are placed one at a time (`Database\Lock`), so a double click cannot return the payment of an order that went through.
 
 `charge_off_session()` charges a saved payment method with no cart or order (used by subscription renewals).
 
 ## Paying an existing order
 
-`Application\OrderPayments` (`VuloCart()->order_payments`) lets a customer pay an order that was placed without a payment: a payment request, or a renewal in Pro.
+`Payment\OrderPayments` (`VuloCart()->order_payments`) lets a customer pay an order that was placed without a payment: a payment request, or a renewal in Pro.
 
 - `offer( $order )` says how it can be paid: a pay token, the amount, the online methods, the bank details. It is null when there is nothing to pay. It is the `payment` field of `GET /customer/me/orders/{order_number}` and `GET /orders/track`. A draft can be paid once the store has asked for the payment.
 - The account page shows it as a form (`src/blocks/account/PayOrder.tsx`) made of the checkout's own payment widgets. The pay token takes the cart token's place in `X-Cart-Token`, so a gateway's widget needs no change.
@@ -93,7 +93,7 @@ When the gateway refuses a capture, void or refund, the order does not change an
 ## Writing a gateway
 
 ```php
-class MyGateway implements \VuloCart\Payment\Domain\PaymentGatewayInterface { /* ... */ }
+class MyGateway implements \VuloCart\Payment\PaymentGatewayInterface { /* ... */ }
 
 add_filter( 'vulocart_payment_gateways', function ( $gateways ) {
 	$gateways['my-gateway'] = new MyGateway();
@@ -125,7 +125,7 @@ Both talk to the provider's REST API with `wp_remote_request()`; no SDK is bundl
 
 Both are offered only when `is_configured()` (enabled, and the keys saved). The widgets are registered in `src/blocks/checkout-engine/payments/index.tsx`, so they ship in the checkout block's `view.js` and in `storefront.js`.
 
-On the first admin page load after this version, `Module::adopt_pro_gateway_settings()` copies the keys of a store that used vulocart-pro's old Stripe and PayPal modules (`vulocart_pro_stripe_*`, `vulocart_pro_paypal_*`) into the new ones, only where the new key is empty, once (option `vulocart_gateway_settings_adopted`).
+On the first admin page load after this version, VuloCart Pro (`VuloCartPro::adopt_gateway_settings()`) copies the keys of a store that used vulocart-pro's old Stripe and PayPal modules (`vulocart_pro_stripe_*`, `vulocart_pro_paypal_*`) into the new ones, only where the new key is empty, once (option `vulocart_gateway_settings_adopted`).
 
 ## Currencies
 
@@ -149,5 +149,11 @@ A gateway that does not take every currency has a method `supports_currency( str
 | `enable_bank_transfer`, `bank_transfer_instructions` | off | Offer bank transfer and show the instructions on the confirmation |
 | `enable_cash_on_delivery` | off | Offer cash on delivery |
 | `payment_capture_mode` | `immediate` | `immediate` or `manual` |
-| `enable_stripe`, `stripe_publishable_key`, `stripe_secret_key`, `stripe_webhook_secret` | off, empty | Stripe |
-| `enable_paypal`, `paypal_sandbox`, `paypal_client_id`, `paypal_client_secret`, `paypal_webhook_id` | off, empty | PayPal |
+| `enable_stripe`, `stripe_mode` | off, `live` | Stripe, and which key set it uses: `live` or `sandbox` |
+| `stripe_publishable_key`, `stripe_secret_key`, `stripe_webhook_secret` | empty | Stripe's live keys |
+| `stripe_test_publishable_key`, `stripe_test_secret_key`, `stripe_test_webhook_secret` | empty | Stripe's test keys, used when `stripe_mode` is `sandbox` |
+| `enable_paypal`, `paypal_mode` | off, `live` | PayPal, and which credentials and API host it uses: `live` or `sandbox` |
+| `paypal_client_id`, `paypal_client_secret`, `paypal_webhook_id` | empty | PayPal's live credentials |
+| `paypal_test_client_id`, `paypal_test_client_secret`, `paypal_test_webhook_id` | empty | PayPal's sandbox credentials, used when `paypal_mode` is `sandbox` |
+
+Read a gateway's keys through `StripeGateway::settings()` / `PaypalGateway::settings()`, which return the chosen mode's set, never the stored keys directly. The old `paypal_sandbox` switch is moved once by `PaypalGateway::adopt_legacy_sandbox()` (on `init`): a store that had it on gets `paypal_mode = sandbox` and its credentials in the `paypal_test_*` keys.

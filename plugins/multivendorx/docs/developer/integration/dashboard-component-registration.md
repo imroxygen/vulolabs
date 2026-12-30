@@ -35,7 +35,7 @@ const DashboardComponent = require(`./dashboard/${convertedKey}.tsx`).default;
 
 **To add a new store-dashboard tab for your module:**
 
-1. Add your menu entry via the `dashboard_other_endpoints` filter (see [../frontend/store-dashboard.md](../frontend/store-dashboard.md)), with a `filename` field — e.g. `'filename' => 'my-feature'`.
+1. Add your menu entry via the `multivendorx_dashboard_other_endpoints` filter (see [../frontend/store-dashboard.md](../frontend/store-dashboard.md)), with a `filename` field — e.g. `'filename' => 'my-feature'`.
 2. Put your component directly under this plugin's own `src/dashboard/` folder (not `modules/{YourModule}/src/`), named to match the camelCased version of that `filename`: `'my-feature'` → `src/dashboard/myFeature.tsx`, default export.
 3. If your component instead lives in `modules/{YourModule}/src/`, it will **only** be found via the third, fallback tier of the resolution chain — `applyFilters('multivendorx_pro_dashboard_component', null, convertedKey)` — which is `multivendorx-pro`'s own extension filter, not something this plugin's own modules can rely on being hooked. In practice: this plugin's own 19 modules keep their store-dashboard components in `src/dashboard/` alongside the core tabs (e.g. `Announcement`'s admin route lives in `modules/Announcement/src/index.tsx`, but its store-dashboard table component is `src/dashboard/AnnouncementsTable.tsx` — two different locations for the same module's two different surfaces).
 

@@ -107,14 +107,27 @@ class Mailer {
     }
 
     /**
-     * The sender's address from Settings → Integrations, or '' for WordPress's own.
+     * The sender's address from Settings → Integrations, or '' for WordPress's own. WordPress sends from
+     * `wordpress@` the site's host, which is no address on a host like `localhost`, and then every email fails:
+     * the site's admin email is used instead.
      *
      * @return string
      */
     public static function from_email(): string {
         $settings = Utill::settings();
+        $from     = sanitize_email( (string) $settings['notification_from_email'] );
 
-        return sanitize_email( (string) $settings['notification_from_email'] );
+        if ( '' !== $from ) {
+            return $from;
+        }
+
+        $host = strtolower( (string) wp_parse_url( network_home_url(), PHP_URL_HOST ) );
+
+        if ( is_email( 'wordpress@' . preg_replace( '/^www\./', '', $host ) ) ) {
+            return '';
+        }
+
+        return sanitize_email( (string) get_option( 'admin_email' ) );
     }
 
     /**

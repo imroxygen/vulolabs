@@ -1270,14 +1270,14 @@ class Rest {
                 while ( $custom_query->have_posts() ) {
                     $custom_query->the_post();
 
-                    do_action( 'woocommerce_shop_loop' );
+                    do_action( 'woocommerce_shop_loop' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
                     wc_get_template_part( 'content', 'product' );
                 }
 
                 woocommerce_product_loop_end();
                 echo '</div>';
             } else {
-                do_action( 'woocommerce_no_products_found' );
+                do_action( 'woocommerce_no_products_found' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
             }
 
             wp_reset_postdata();

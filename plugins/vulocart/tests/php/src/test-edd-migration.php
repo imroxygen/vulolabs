@@ -446,7 +446,7 @@ class Test_Edd_Migration extends TestCase {
 	 * The VuloCart product an EDD one became.
 	 *
 	 * @param string $name Name in `$this->edd`.
-	 * @return \VuloCart\Domain\Product\Product
+	 * @return \VuloCart\Product\Product
 	 */
 	private function product_of( string $name ) {
 		return VuloCart()->product_service->get_product( $this->target( 'products', $name ) );
@@ -456,10 +456,10 @@ class Test_Edd_Migration extends TestCase {
 	 * The VuloCart order an EDD one became.
 	 *
 	 * @param string $name Name in `$this->edd`.
-	 * @return \VuloCart\Order\Domain\Order
+	 * @return \VuloCart\Order\Order
 	 */
 	private function order_of( string $name ) {
-		return VuloCart()->service_container->make( \VuloCart\Order\Domain\OrderRepositoryInterface::class )->find( $this->target( 'orders', $name ) );
+		return VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class )->find( $this->target( 'orders', $name ) );
 	}
 
 	/**

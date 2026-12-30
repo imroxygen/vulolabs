@@ -40,8 +40,7 @@ class Admin {
      */
     public function shop_order_columns( $columns ) {
 
-        $post_status = filter_input( INPUT_GET, 'post_status', FILTER_DEFAULT );
-        $post_status = sanitize_text_field( $post_status );
+        $post_status = sanitize_key( (string) filter_input( INPUT_GET, 'post_status', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
         if ( empty( $post_status ) || 'trash' !== $post_status ) {
             $suborder         = array(
                 'multivendorx_suborder' => __( 'Suborders', 'dc-woocommerce-multi-vendor' ),

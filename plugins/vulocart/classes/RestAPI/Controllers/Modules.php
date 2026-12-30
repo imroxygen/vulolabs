@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * `GET` returns a flat array of active module ids. `POST` takes `{ id, action }` where `action` is `activate` or
  * `deactivate`. The list of available modules (names, descriptions, categories) is static frontend config in
- * src/modules-config.ts, so this controller only reports and changes which ids are active.
+ * src/components/Modules/index.ts, so this controller only reports and changes which ids are active.
  *
  * @class       Modules class
  * @version     1.0.0

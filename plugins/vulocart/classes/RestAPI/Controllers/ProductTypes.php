@@ -7,7 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Domain\Product\ProductType;
+use VuloCart\Product\ProductType;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Routes;
 
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Product Types REST controller: backs the "Product Types" page of the Products menu (`src/pages/ProductTypes/`).
  *
  * A product type is not a merchant-created record. The list is a closed, PHP-registered set
- * (Domain\Product\ProductType) that drives per-type behaviour in the editor (`TYPE_FIELD_CONFIG`) and in
+ * (Product\ProductType) that drives per-type behaviour in the editor (`TYPE_FIELD_CONFIG`) and in
  * Controllers\Products (`TYPE_DETAIL_FIELDS`). The page shows the real number of products per type and lets an admin
  * switch a type off, which only stops it being offered when creating a product; the option
  * `vulocart_disabled_product_types` stores the switched-off types.
@@ -42,7 +42,7 @@ class ProductTypes extends \WP_REST_Controller {
      * One short, merchant-facing description per ProductType constant -
      * same hand-maintained-list convention every other small, stable
      * lookup table in this codebase already uses (e.g.
-     * src/modules-config.ts's module descriptions).
+     * src/components/Modules/index.ts's module descriptions).
      *
      * @var array<string, string>
      */
@@ -153,13 +153,13 @@ class ProductTypes extends \WP_REST_Controller {
     const MODULE_LABELS = array(
         'product-variants' => 'Product Variants',
         'licensing'        => 'Software Licensing',
-        'pre-orders'       => 'Pre-orders',
+        'pro'              => 'VuloCart Pro',
         'auctions'         => 'Auctions',
     );
 
     /**
      * Subtypes that only work while a module is active: type => subtype => module id. Product Variants ships in this
-     * plugin, Pre-orders, Auctions and Software Licensing in vulocart-pro. While the module is off no product can become that
+     * plugin, Auctions and Software Licensing in vulocart-pro; `pro` is vulocart-pro itself, licensed. While the module is off no product can become that
      * subtype, and products that already are stay as they are but cannot be bought (see `purchase_block_reason()`), so
      * nothing is deleted and nothing is sold without the module.
      *
@@ -167,11 +167,11 @@ class ProductTypes extends \WP_REST_Controller {
      */
     const SUBTYPE_MODULES = array(
         // Pre-order and Made to order: nothing in Free keeps pre-orders until their release date or shows the
-        // production time, so they need vulocart-pro's Pre-orders module.
+        // production time, so they need vulocart-pro.
         'physical' => array(
             'variable'      => 'product-variants',
-            'preorder'      => 'pre-orders',
-            'made_to_order' => 'pre-orders',
+            'preorder'      => 'pro',
+            'made_to_order' => 'pro',
             'auction'       => 'auctions',
         ),
         'digital'  => array( 'software' => 'licensing' ),
@@ -197,6 +197,10 @@ class ProductTypes extends \WP_REST_Controller {
      */
     public static function is_subtype_locked( $type, $subtype ): bool {
         $module = self::subtype_module( $type, $subtype );
+
+        if ( 'pro' === $module ) {
+            return ! VuloCart()->util->vulocart_is_data_populated();
+        }
 
         return null !== $module && ! VuloCart()->modules->is_active( $module );
     }
@@ -267,7 +271,7 @@ class ProductTypes extends \WP_REST_Controller {
      * off (nothing would deliver it: no subscription renews, no booking is held), or its subtype needs a module that
      * is off (a product with options while Product Variants is off would sell without its options).
      *
-     * @param \VuloCart\Domain\Product\Product $product The product.
+     * @param \VuloCart\Product\Product $product The product.
      * @return string|null Shopper-facing reason.
      */
     public static function purchase_block_reason( $product ) {

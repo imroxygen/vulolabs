@@ -21,7 +21,8 @@ What you can do:
 - **Save view** keeps your current status, type, category and search as a tab you can open again. **Delete saved view** removes it.
 - **Quick edit** changes name, status, SKU, catalog visibility, regular and sale price, availability, units in stock and "Featured" without leaving the list. **Open full editor** goes to the full page.
 - **Stock is enforced** for products that track it: shoppers cannot buy more than you have, and a product marked out of stock cannot be bought at all. Units come off when the order is **paid**, not when it is placed, and are not put back on a refund. Set availability to **backorder** to keep selling at zero. Drafts and archived products cannot be bought.
-- **Duplicate** copies a product into a new draft ending in "(Copy)". The copy has no SKU, because a SKU belongs to one product.
+- **Duplicate** copies a product into a new draft ending in "(Copy)". The copy gets its own SKU, because a SKU belongs to one product.
+- **SKUs are filled in for you.** While the SKU field is empty, it shows the SKU the product will get, made from its name (*Blue Bottle* becomes `BLUE-BOTTLE`, the next one `BLUE-BOTTLE-2`), and saving uses it. Type your own and that one is saved instead. You can change the SKU at any time.
 - **Select several products** to change status, price, sale price or stock for all of them in one go ("Fill in only what you want to change"), or to delete them.
 - **Export** downloads the list as CSV.
 
@@ -43,7 +44,7 @@ Some badges help you spot problems: **Marked out of stock**, **No price** (canno
 | **Type Details** | Fields that only matter for this type, for example lessons and skill level for a course, the goal and lowest amount for a donation, billing interval for a subscription, denominations for a gift card |
 | **Variants** | Shown for a Variable product: its options (size, colour) and one variant per combination, each with its own price and stock. See [Variable products](#variable-products) |
 | **Inventory** | **Track stock**, units on hand, availability (In stock, Out of stock, Available on backorder) and a running-low warning. Shown only for types that have stock |
-| **Shipping** | Weight, package size (length, width, height) and shipping class (Standard, Fragile, Oversized, Free shipping). With the Pro **Shipping** features on, also the customs code, the country it was made in, and a switch for products that cannot be returned. Shown only for types that ship, so checkout can price delivery |
+| **Shipping** | Weight (in kg, g, lb or oz: pick the unit next to the field, and the shop shows the weight in that unit), package size (length, width, height) and shipping class (Standard, Fragile, Oversized, Free shipping). With the Pro **Shipping** features on, also the customs code, the country it was made in, and a switch for products that cannot be returned. Shown only for types that ship, so checkout can price delivery |
 | **Policies & related products** | Shipping, refund and cancellation policies, **Related products** to recommend, and **Checkout add-ons** (shown with VuloCart Pro). Search for the products by name |
 | **Search & content** | How the listing appears in search, a **Specifications** table, **Frequently asked questions** and **Translations** |
 | **Images** | The featured image (cards and the top of the product page) and more photos |
@@ -81,7 +82,7 @@ A Variable product is one product sold in several options, such as a T-shirt in 
 
 A product can have up to 250 variants. The product's own price becomes the lowest price of its variants that are on.
 
-**In the store:** the product page shows one dropdown per option, and the price, stock and *Add to cart* follow the combination chosen. Product cards show "From" the lowest price and send shoppers to the product page to choose. A sold-out combination cannot be added; the cart says how many are left when stock is low.
+**In the store:** the product page shows one dropdown per option, and the price, stock and *Add to cart* follow the combination chosen. Product cards and the product page show the price range, lowest to highest (for example $10.00 – $30.00), as WooCommerce does, and cards send shoppers to the product page to choose. A sold-out combination cannot be added; the cart says how many are left when stock is low.
 
 **After the sale:** the cart, checkout and order show the chosen options ("Size: M, Colour: Red"), and a paid order takes the units off that variant's stock. Shipping uses the variant's weight when it has one.
 
@@ -93,7 +94,7 @@ A **Digital** product is delivered once the order is paid. The buyer gets their 
 
 | Kind | What you enter | What the buyer gets |
 |---|---|---|
-| **File download** | Upload the file (it is kept in a private folder, not reachable by its address) or give a URL. Optionally a download limit and a number of days the link lasts | A link that sends the file |
+| **File download** | Upload the file (it is kept in a private folder, not reachable by its address), choose one from the **Media Library** (anyone who has its address can open it) or give a URL. Optionally a download limit and a number of days the link lasts | A link that sends the file |
 | **Online access** | The address of the page they get access to. With VuloCart Pro's **Digital Files** module, also how many days the access lasts | A link that opens that page |
 | **Software & keys** | The file, how many sites a key works on and for how long. Needs VuloCart Pro's **Software Licensing** module | A license key, and a link that sends the file |
 

@@ -11,7 +11,7 @@ export const productsExtraViews: Record< string, EngineView > = {
 		title: __( 'Product templates', 'vulocart' ),
 		description: __( 'Presets that pre-fill a new product - pick one when you add a product.', 'vulocart' ),
 		icon: 'form-section',
-		module: 'product-templates',
+		module: 'bulk-editor',
 		pro: true,
 	},
 };
@@ -19,7 +19,7 @@ export const productsExtraViews: Record< string, EngineView > = {
 /**
  * Pages that aren't about products - promotions, cart recovery and checkout setup. They live in the Marketing menu
  * (MarketingEngine.tsx), one submenu each, filled in through `vulocart_marketing_view`: Coupons by this plugin
- * (src/features), the rest by vulocart-pro.
+ * (modules/Coupons/src), the rest by vulocart-pro.
  */
 export const storeExtraViews: Record< string, EngineView > = {
 	coupons: {
@@ -39,7 +39,6 @@ export const storeExtraViews: Record< string, EngineView > = {
 		title: __( 'Order bumps', 'vulocart' ),
 		description: __( 'Offers a shopper adds with one tick, right above the Place order button.', 'vulocart' ),
 		icon: 'cart',
-		module: 'order-bumps',
 		pro: true,
 	},
 	'gift-cards': {
@@ -130,7 +129,6 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		title: __( 'Pre-orders', 'vulocart' ),
 		description: __( 'Units sold before release, and releasing them when they arrive.', 'vulocart' ),
 		icon: 'calendar',
-		module: 'pre-orders',
 		pro: true,
 	},
 	licenses: {
@@ -193,7 +191,7 @@ export const inventoryExtraViews: Record< string, EngineView > = {
 		title: __( 'Suppliers', 'vulocart' ),
 		description: __( 'The vendors you source products from, and what each one supplies.', 'vulocart' ),
 		icon: 'store-inventory',
-		module: 'suppliers',
+		module: 'inventory',
 		pro: true,
 	},
 	waitlists: {

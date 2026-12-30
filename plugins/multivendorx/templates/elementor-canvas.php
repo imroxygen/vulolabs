@@ -11,12 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$store_slug            = MultiVendorX()->setting->get_setting( 'store_url', 'store' );
-$elementor_template_id = false;
+$multivendorx_store_slug            = MultiVendorX()->setting->get_setting( 'store_url', 'store' );
+$multivendorx_elementor_template_id = false;
 
 // Get Elementor template ID for the store page.
 if ( class_exists( '\Elementor\Plugin' ) && did_action( 'elementor/loaded' ) ) {
-    $args = array(
+    $multivendorx_query_args = array(
         'post_type'      => 'elementor_library',
         'posts_per_page' => 1,
         'post_status'    => 'publish',
@@ -28,9 +28,9 @@ if ( class_exists( '\Elementor\Plugin' ) && did_action( 'elementor/loaded' ) ) {
         ),
     );
 
-    $templates = get_posts( $args );
-    if ( ! empty( $templates ) ) {
-        $elementor_template_id = $templates[0]->ID;
+    $multivendorx_templates = get_posts( $multivendorx_query_args );
+    if ( ! empty( $multivendorx_templates ) ) {
+        $multivendorx_elementor_template_id = $multivendorx_templates[0]->ID;
     }
 }
 
@@ -40,9 +40,9 @@ get_header();
 <main id="main" class="site-main store-page-content" role="main">
     <div class="store-container">
         <?php
-        if ( $elementor_template_id && class_exists( '\Elementor\Plugin' ) ) {
-            $elementor_content = \Elementor\Plugin::instance()->frontend->get_builder_content( $elementor_template_id );
-            echo wp_kses_post( $elementor_content );
+        if ( $multivendorx_elementor_template_id && class_exists( '\Elementor\Plugin' ) ) {
+            $multivendorx_elementor_content = \Elementor\Plugin::instance()->frontend->get_builder_content( $multivendorx_elementor_template_id );
+            echo wp_kses_post( $multivendorx_elementor_content );
         } else {
             ?>
             <div class="store-no-template">

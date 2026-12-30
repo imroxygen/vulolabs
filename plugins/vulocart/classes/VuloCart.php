@@ -7,6 +7,30 @@
 
 namespace VuloCart;
 
+use VuloCart\Cart\CartManager;
+use VuloCart\Catalog\AttributeRepositoryInterface;
+use VuloCart\Catalog\AttributeService;
+use VuloCart\Catalog\ReviewRepositoryInterface;
+use VuloCart\Catalog\TermRepositoryInterface;
+use VuloCart\Catalog\TermService;
+use VuloCart\Catalog\WPDBAttributeRepository;
+use VuloCart\Catalog\WPDBReviewRepository;
+use VuloCart\Catalog\WPDBTermRepository;
+use VuloCart\Checkout\AddressStep;
+use VuloCart\Checkout\CheckoutService;
+use VuloCart\Checkout\CheckoutSessionRepositoryInterface;
+use VuloCart\Checkout\ConfirmationStep;
+use VuloCart\Checkout\ReviewStep;
+use VuloCart\Checkout\WPDBCheckoutSessionRepository;
+use VuloCart\Customer\CustomerManager;
+use VuloCart\Downloads\DownloadsManager;
+use VuloCart\Order\OrderManager;
+use VuloCart\Payment\PaymentManager;
+use VuloCart\Product\ProductRepositoryInterface;
+use VuloCart\Product\ProductService;
+use VuloCart\Product\ProductStock;
+use VuloCart\Product\WPDBProductRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -88,7 +112,7 @@ final class VuloCart {
      */
     public function activate() {
         add_option( Utill::OTHER_SETTINGS['run_installer'], true );
-        Setup::on_activation();
+        SetupWizard::on_activation();
         flush_rewrite_rules();
     }
 
@@ -129,52 +153,52 @@ final class VuloCart {
         // container for the interface, so switching storage engines is a change to this binding.
         $this->container['service_container'] = new ServiceContainer();
         $this->container['service_container']->singleton(
-            Domain\Product\ProductRepositoryInterface::class,
+            ProductRepositoryInterface::class,
             function () {
-                return new Infrastructure\Database\WPDBProductRepository();
+                return new WPDBProductRepository();
             }
         );
         $this->container['service_container']->singleton(
-            Domain\Term\TermRepositoryInterface::class,
+            TermRepositoryInterface::class,
             function () {
-                return new Infrastructure\Database\WPDBTermRepository();
+                return new WPDBTermRepository();
             }
         );
         $this->container['service_container']->singleton(
-            Domain\Attribute\AttributeRepositoryInterface::class,
+            AttributeRepositoryInterface::class,
             function () {
-                return new Infrastructure\Database\WPDBAttributeRepository();
+                return new WPDBAttributeRepository();
             }
         );
         $this->container['service_container']->singleton(
-            Domain\Review\ReviewRepositoryInterface::class,
+            ReviewRepositoryInterface::class,
             function () {
-                return new Infrastructure\Database\WPDBReviewRepository();
+                return new WPDBReviewRepository();
             }
         );
         $this->container['service_container']->singleton(
-            Domain\Checkout\CheckoutSessionRepositoryInterface::class,
+            CheckoutSessionRepositoryInterface::class,
             function () {
-                return new Infrastructure\Database\WPDBCheckoutSessionRepository();
+                return new WPDBCheckoutSessionRepository();
             }
         );
 
-        $this->container['event_dispatcher'] = new Events\EventDispatcher();
+        $this->container['event_dispatcher'] = new EventDispatcher();
 
-        $this->container['product_service'] = new Application\ProductService(
-            $this->container['service_container']->make( Domain\Product\ProductRepositoryInterface::class ),
+        $this->container['product_service'] = new ProductService(
+            $this->container['service_container']->make( ProductRepositoryInterface::class ),
             $this->container['event_dispatcher']
         );
 
         // Categories/Brands/Collections/Attributes/Reviews (Products menu)
         // - core, always-loaded infrastructure the same way Product is, not
         // a toggleable module (Install.php's own docblock).
-        $this->container['term_service']      = new Application\TermService(
-            $this->container['service_container']->make( Domain\Term\TermRepositoryInterface::class ),
+        $this->container['term_service']      = new TermService(
+            $this->container['service_container']->make( TermRepositoryInterface::class ),
             $this->container['event_dispatcher']
         );
-        $this->container['attribute_service'] = new Application\AttributeService(
-            $this->container['service_container']->make( Domain\Attribute\AttributeRepositoryInterface::class ),
+        $this->container['attribute_service'] = new AttributeService(
+            $this->container['service_container']->make( AttributeRepositoryInterface::class ),
             $this->container['event_dispatcher']
         );
         // Reviews are the ProductReviews module (modules/ProductReviews): it builds `review_service` when it is on.
@@ -185,8 +209,8 @@ final class VuloCart {
         // every checkout delivery mode (the free block, vulocart-pro's
         // Popup/Embedded/Hosted modes) needs session tracking to exist
         // regardless of which step modules happen to be active.
-        $this->container['checkout_service'] = new Application\CheckoutService(
-            $this->container['service_container']->make( Domain\Checkout\CheckoutSessionRepositoryInterface::class ),
+        $this->container['checkout_service'] = new CheckoutService(
+            $this->container['service_container']->make( CheckoutSessionRepositoryInterface::class ),
             $this->container['event_dispatcher']
         );
 
@@ -195,16 +219,26 @@ final class VuloCart {
         // fire.
         $this->container['modules'] = new Modules();
 
-        // Cart, Order, the checkout modules, Coupons, Product Variants and Product Reviews are activated once on a new
-        // install. The flag is
-        // stored, so switching a module off later is respected and it is never turned back on. `$modules_activated_now`
-        // stops load_active_modules() from running a second time in the same request, because activate_modules()
-        // already calls it.
+        // The store itself, always on: the cart, orders and the checkout steps. They boot before the modules, which
+        // build on them.
+        $this->container['cart']         = new CartManager();
+        $this->container['order']        = new OrderManager();
+        $this->container['customer']     = new CustomerManager();
+        $this->container['address']      = new AddressStep();
+        $this->container['payment']      = new PaymentManager();
+        $this->container['review']       = new ReviewStep();
+        $this->container['confirmation'] = new ConfirmationStep();
+        $this->container['downloads']    = new DownloadsManager();
+
+        // Shipping, Taxes, Coupons, Product Variants and Product Reviews are activated once on a new install. The flag
+        // is stored, so switching a module off later is respected and it is never turned back on.
+        // `$modules_activated_now` stops load_active_modules() from running a second time in the same request, because
+        // activate_modules() already calls it.
         $modules_activated_now = false;
 
         if ( ! get_option( 'vulocart_modules_seeded' ) ) {
             $this->container['modules']->activate_modules(
-                array( 'cart', 'order', 'customer', 'address', 'shipping', 'taxes', 'payment', 'review', 'confirmation', 'coupons', 'product-variants', 'product-reviews' )
+                array( 'shipping', 'taxes', 'coupons', 'product-variants', 'product-reviews' )
             );
             update_option( 'vulocart_modules_seeded', true );
             $modules_activated_now = true;
@@ -214,19 +248,22 @@ final class VuloCart {
             $this->container['modules']->load_active_modules();
         }
 
-        $this->container['admin']        = new Admin\Menu();
-        $this->container['setup']        = new Setup();
-        $this->container['rest']         = new RestAPI\Rest();
-        $this->container['cors']         = new RestAPI\Cors();
-        $this->container['block']        = new Block();
-        $this->container['storefront']   = new Storefront\Storefront();
-        $this->container['permalinks']   = new Storefront\Permalinks();
-        $this->container['discovery']    = new Storefront\Discovery();
-        $this->container['order_emails'] = new Notifications\OrderEmails();
-        $this->container['vulomail']     = new Integrations\VuloMail\Integration();
-        $this->container['product_stock'] = new Application\ProductStock();
-        $this->container['privacy']      = new Privacy();
-        $this->container['engagement']   = new EngagementProvider();
+        $this->container['admin']           = new Admin();
+        $this->container['frontendscripts'] = new FrontendScripts();
+        $this->container['setup']           = new SetupWizard();
+        $this->container['rest']            = new RestAPI\Rest();
+        $this->container['cors']            = new RestAPI\Cors();
+        $this->container['block']           = new Block();
+        $this->container['storefront']      = new Storefront\Storefront();
+        $this->container['permalinks']      = new Storefront\Permalinks();
+        $this->container['discovery']       = new Storefront\Discovery();
+        $this->container['theme_compat']    = new Storefront\ThemeCompat();
+        $this->container['order_emails']    = new Notifications\OrderEmails();
+        $this->container['store_emails']    = new Notifications\StoreEmails();
+        $this->container['vulomail']        = new Integrations\VuloMail\Integration();
+        $this->container['product_stock']   = new ProductStock();
+        $this->container['privacy']         = new Privacy();
+        $this->container['engagement']      = new EngagementProvider();
 
         $previous_version = get_option( Utill::OTHER_SETTINGS['plugin_db_version'], '' );
         if ( version_compare( $previous_version, $this->container['version'], '<' ) ) {

@@ -34,7 +34,7 @@ Click a customer to open their page.
 - **Orders**, **Total spent**, **Lifetime value**, **Average order** and **Last order** at the top.
 - **Order history** - every order with its payment and fulfillment status.
 - **Profile** - email, name and phone.
-- **Addresses** - saved billing and shipping addresses. Add, edit or delete them; mark one as **Default billing** or **Default shipping**. A signed-in customer can also add, edit and delete their own addresses, and choose their defaults, on the **Addresses** tab of their account page.
+- **Addresses** - saved billing and shipping addresses. Add, edit or delete them; mark one as **Default billing** or **Default shipping**. A signed-in customer can also add, edit and delete their own addresses, and choose their defaults, on the **Addresses** tab of their account page. When a signed-in customer places an order, its billing and shipping addresses are saved there too (once each); the first ones become the defaults, and a default the customer already chose is kept. The checkout then fills in their default addresses. A customer whose orders were placed before addresses were saved gets the address of their latest order the first time their address book is opened, at the checkout or on their account page; once they empty it, it stays empty. Guests have no address book, so nothing is saved for them.
 - **Notes** - internal only. Customers never see them.
 
 Press **Update** to save changes; the page warns you when you have unsaved changes.

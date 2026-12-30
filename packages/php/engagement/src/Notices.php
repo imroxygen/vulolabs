@@ -437,9 +437,9 @@ class Notices {
         }
 
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- verified above via check_admin_referer().
-        $kind      = sanitize_key( (string) filter_input( INPUT_GET, 'kind', FILTER_UNSAFE_RAW ) );
-        $decision  = sanitize_key( (string) filter_input( INPUT_GET, 'decision', FILTER_UNSAFE_RAW ) );
-        $notice_id = sanitize_key( (string) filter_input( INPUT_GET, 'notice_id', FILTER_UNSAFE_RAW ) );
+        $kind      = sanitize_key( (string) filter_input( INPUT_GET, 'kind', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
+        $decision  = sanitize_key( (string) filter_input( INPUT_GET, 'decision', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
+        $notice_id = sanitize_key( (string) filter_input( INPUT_GET, 'notice_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
         // phpcs:enable
 
         if ( 'consent' === $kind ) {

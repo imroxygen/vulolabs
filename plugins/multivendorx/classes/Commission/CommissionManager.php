@@ -526,7 +526,7 @@ class CommissionManager {
             $amount = max( 0, $amount );
         }
 
-        return apply_filters( 'store_commission_amount', $amount, $product_id, $item, $order );
+        return apply_filters( 'multivendorx_store_commission_amount', $amount, $product_id, $item, $order );
     }
 
     /**
@@ -584,7 +584,8 @@ class CommissionManager {
             }
 
             // Global.
-            $commission_per_item = reset( MultiVendorX()->setting->get_setting( 'commission_per_item', array() ) );
+            $commission_per_item = (array) MultiVendorX()->setting->get_setting( 'commission_per_item', array() );
+            $commission_per_item = reset( $commission_per_item );
 
             if ( ! empty( $commission_per_item ) ) {
                 return array(

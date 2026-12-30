@@ -304,7 +304,7 @@ class Rest extends \WP_REST_Controller {
      * The cart a checkout request is about, or an error.
      *
      * @param \WP_REST_Request $request Request.
-     * @return \VuloCart\Cart\Domain\Cart|\WP_Error
+     * @return \VuloCart\Cart\Cart|\WP_Error
      */
     private function cart( $request ) {
         $cart = CartToken::cart( $request );
@@ -319,7 +319,7 @@ class Rest extends \WP_REST_Controller {
     /**
      * The codes applied to a cart and what each takes off.
      *
-     * @param \VuloCart\Cart\Domain\Cart $cart Cart.
+     * @param \VuloCart\Cart\Cart $cart Cart.
      * @return array{codes: array<int, array{code: string, discount: float, payments: int}>, discount: float}
      */
     private function applied_response( $cart ): array {

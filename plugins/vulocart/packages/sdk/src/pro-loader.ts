@@ -6,7 +6,7 @@ let loadPromise: Promise< void > | null = null;
  * identically regardless of which module format that bundle was built in
  * (it's vulocart-pro's own IIFE build, same as this package's own
  * `auto.ts` entry), and is the same mechanism the WordPress-side
- * `enqueue_storefront_script()` already relies on for loading a second,
+ * `Frontend::enqueue_storefront_script()` already relies on for loading a second,
  * license-gated bundle after a first one. `sdk-pro.js` is responsible for
  * calling `VuloCart.registerWidget()` (registry.ts) for each Pro widget
  * it implements once it finishes loading - this function only gets it

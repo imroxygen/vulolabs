@@ -1,0 +1,32 @@
+/*
+ * Neve.
+ *
+ * Neve ships no theme.json, so the storefront paints its own buttons - but it paints them at zero specificity, and
+ * core's `:root :where(.wp-element-button)` default is zero specificity too. That tie is broken by source order, and
+ * core wins it, so Add to cart came out core's grey (#32373c) while everything else on the page that follows the
+ * accent - the price, the savings pill, the thumbnail ring, and the cart and checkout buttons - had taken Neve's own
+ * blue from the button probe. One store, two primary buttons.
+ *
+ * This repaints just those two controls from the same accent, at a specificity core's default cannot tie with. Every
+ * other theme checked either styles the bare `button` element at a specificity that already wins (Astra), has a
+ * theme.json and is left alone entirely, or paints a bare button the near-white the probe declines - where the
+ * storefront's own accent is already what the whole store uses.
+ *
+ * Loaded only while Neve (or a child of it) is the active theme.
+ */
+
+body:not(.vulocart-theme-buttons) .vulocart-collection .vulocart-add .vulocart-add__button:hover,
+body:not(.vulocart-theme-buttons) .vulocart-collection .vulocart-add .vulocart-add__button:focus-visible,
+body:not(.vulocart-theme-buttons) .vulocart-product-details .vulocart-purchase__row .vulocart-add__button,
+body:not(.vulocart-theme-buttons) .vulocart-product-details .vulocart-buy__button {
+	border-color: transparent;
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
+}
+
+/* The card's button is an outline until it is hovered, which is the storefront's own design for a grid of them. */
+body:not(.vulocart-theme-buttons) .vulocart-collection .vulocart-add .vulocart-add__button {
+	border: 1px solid var(--vc-line);
+	background: transparent;
+	color: inherit;
+}

@@ -459,5 +459,5 @@ export const PREVIEWS_BY_MODULE: Record< string, PagePreview > = {
 };
 
 /** The sample screen for a view, if one is drawn: by its view id first, then by its module. */
-export const previewFor = ( key: string | undefined, module: string ): PagePreview | undefined =>
-	( key ? PREVIEWS[ key ] : undefined ) ?? PREVIEWS_BY_MODULE[ module ];
+export const previewFor = ( key: string | undefined, module?: string ): PagePreview | undefined =>
+	( key ? PREVIEWS[ key ] : undefined ) ?? ( module ? PREVIEWS_BY_MODULE[ module ] : undefined );

@@ -26,7 +26,12 @@ class DeprecatedFilterHooks extends \WC_Deprecated_Hooks {
      *
      * @var array
      */
-    protected $deprecated_hooks = array();
+    protected $deprecated_hooks = array(
+        'multivendorx_store_commission_amount'   => 'store_commission_amount',
+        'multivendorx_admin_register_styles'     => 'admin_multivendorx_register_styles',
+        'multivendorx_admin_register_scripts'    => 'admin_multivendorx_register_scripts',
+        'multivendorx_dashboard_other_endpoints' => 'dashboard_other_endpoints',
+    );
 
     /**
      * Array of versions on each hook has been deprecated.
@@ -34,7 +39,10 @@ class DeprecatedFilterHooks extends \WC_Deprecated_Hooks {
      * @var array
      */
     protected $deprecated_version = array(
-        // 'old' => version name
+        'store_commission_amount'             => '5.1.5',
+        'admin_multivendorx_register_styles'  => '5.1.5',
+        'admin_multivendorx_register_scripts' => '5.1.5',
+        'dashboard_other_endpoints'           => '5.1.5',
     );
 
     /**
@@ -72,6 +80,6 @@ class DeprecatedFilterHooks extends \WC_Deprecated_Hooks {
      * @return mixed
      */
     protected function trigger_hook( $old_hook, $new_callback_args ) {
-        return apply_filters_ref_array( $old_hook, $new_callback_args );
+        return apply_filters_ref_array( $old_hook, $new_callback_args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- fires the legacy hook name.
     }
 }

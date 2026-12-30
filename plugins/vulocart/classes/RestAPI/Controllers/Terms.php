@@ -7,8 +7,8 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Domain\Term\Taxonomy;
-use VuloCart\Domain\Term\Term as TermEntity;
+use VuloCart\Catalog\Taxonomy;
+use VuloCart\Catalog\Term as TermEntity;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Routes;
 
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Terms REST controller: registers one set of CRUD routes per taxonomy in ROUTE_TAXONOMIES (`/categories`, `/brands`,
- * `/collections`, `/tags`), each bound to a Domain\Term\Taxonomy constant. They back the Categories, Brands,
+ * `/collections`, `/tags`), each bound to a Catalog\Taxonomy constant. They back the Categories, Brands,
  * Collections and Tags pages (`src/pages/Terms/`).
  *
  * Listing and reading are public, because these are harmless reference data; every change requires `manage_options`.

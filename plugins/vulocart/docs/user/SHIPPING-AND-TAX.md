@@ -29,6 +29,18 @@ Go to **Settings → Shipping & Tax → Shipping rates**.
 
 A cost of 0 is shown as "Free shipping".
 
+### Local pickup
+
+Under the flat rate on **Shipping rates**. Switch on **Offer local pickup** to let buyers collect their order from you instead.
+
+| Setting | What it does |
+|---|---|
+| **Name at checkout** | What the buyer sees, e.g. "Collect from our shop". Leave blank for "Local pickup" |
+| **Pickup cost** | Leave it at 0 to make pickup free |
+| **Where and when to collect** | Shown when the buyer chooses pickup, and in their order confirmation email |
+
+Pickup is offered next to the other shipping methods, wherever the order would go. Tax on a pickup order is worked out for your store address. The buyer still enters an address at checkout.
+
 ### Zones
 
 Go to **Settings → Shipping & Tax → Zones** and click **Add zone**. A zone is a set of places that share rates, for example *Domestic* or *Europe*.
@@ -51,19 +63,19 @@ Under the flat rate on **Shipping rates**, the **Zone rates** list says what eac
 | **Zone** | The zone the rate belongs to |
 | **Label** | What the shopper sees, for example *Standard* or *Express* |
 | **Base cost** | The price for the band's minimum weight |
-| **Min weight**, **Max weight** | The cart weights this rate covers. Leave max empty for no upper limit |
-| **Cost per weight unit** | Added for each unit of weight above the min weight. 0 for a fixed price |
+| **Min weight (kg)**, **Max weight (kg)** | The cart weights this rate covers, in kg. Leave max empty for no upper limit |
+| **Cost per kg** | Added for each kg above the min weight. 0 for a fixed price. Products whose weight you entered in g, lb or oz are converted to kg |
 | **Free shipping above** | Order subtotal at which this rate costs nothing. Empty for never |
 
 A zone can have several rates: give them different labels (Standard, Express) to let shoppers choose, or different weight bands (0–5, 5–20, 20 and up) to price by weight.
 
 Cart weight is each product's weight (the **Shipping** card of the product) times the quantity. A variant with its own weight uses that.
 
-**Example.** Zone *Domestic* (US). Rate *Standard*: base cost 5, min weight 0, max weight 10, cost per weight unit 1, free above 100. A 3 kg cart of $50 pays 5 + (3 − 0) × 1 = $8; the same cart at $120 ships free. A 12 kg cart matches no band of this rate, so add a second rate from 10 up.
+**Example.** Zone *Domestic* (US). Rate *Standard*: base cost 5, min weight 0, max weight 10, cost per kg 1, free above 100. A 3 kg cart of $50 pays 5 + (3 − 0) × 1 = $8; the same cart at $120 ships free. A 12 kg cart matches no band of this rate, so add a second rate from 10 up.
 
 ### Packages, live carrier rates and labels (Pro)
 
-With VuloCart Pro and the same Shipping card, you also get **Packages** (the boxes you ship in), live carrier rates, tracked shipments, label purchase, returns and local pickup. Live carrier quotes are offered alongside your zone rates. See the Pro guide on [shipping and fulfillment](../../../../../plugins/vulocart-pro/docs/user/SHIPPING-AND-FULFILLMENT.md).
+With VuloCart Pro and the same Shipping card, you also get **Packages** (the boxes you ship in), live carrier rates, tracked shipments, label purchase, returns, and tracking of pickups (scheduled, ready, collected) once a buyer chose local pickup. Live carrier quotes are offered alongside your zone rates. See the Pro guide on [shipping and fulfillment](../../../../../plugins/vulocart-pro/docs/user/SHIPPING-AND-FULFILLMENT.md).
 
 ## Tax
 
@@ -76,6 +88,16 @@ Go to **Settings → Shipping & Tax → Tax**.
 | **Calculate tax based on** | Which address decides the tax: *Shipping address* (most places), *Billing address* (EU digital sales follow the buyer's billing country) or *Store address* |
 | **Prices already include tax** | On: tax is taken out of the listed price and shown as "includes". Off: tax is added on top at checkout |
 | **Charge tax on shipping** | Applies the Standard class's rates that are marked "Applies to shipping". Only once you have entered tax rates |
+
+### Display
+
+Whether buyers see prices with or without tax. What they pay stays the same. These need the **Taxes** module.
+
+| Setting | What it does |
+|---|---|
+| **Prices in the shop** | *As I enter them* (the default), *Including tax* or *Excluding tax*, for product lists and pages. Nobody has entered an address yet, so tax here is worked out for your store address |
+| **Prices in the cart and checkout** | The same choice for lines, subtotal and shipping. Including tax, the total says how much of it is tax. Excluding tax, the tax is its own line |
+| **Price suffix** | Text after every price in the shop, e.g. "incl. VAT". Leave empty for none |
 
 ### Store address
 

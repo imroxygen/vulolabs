@@ -82,7 +82,8 @@ class Install {
 
             $table = $wpdb->prefix . Utill::TABLES['store'];
 
-            $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- upgrade alters the plugin's own table.
+            $wpdb->query(
                 $wpdb->prepare(
                     '
                 ALTER TABLE %i
@@ -92,6 +93,7 @@ class Install {
                     $table
                 )
             );
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
         }
 
         if ( version_compare( $previous_version, '5.0.7', '<' ) ) {
@@ -632,7 +634,7 @@ class Install {
         $wpdb->query( $wpdb->prepare( 'DROP TRIGGER IF EXISTS %i', $trigger_name ) );
         $table = $wpdb->prefix . Utill::TABLES['transaction'];
         // Create the trigger.
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- installer creates the plugin's own trigger.
         $wpdb->query(
             $wpdb->prepare(
                 "
@@ -711,6 +713,7 @@ class Install {
                 $table
             )
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
     }
 
     /**

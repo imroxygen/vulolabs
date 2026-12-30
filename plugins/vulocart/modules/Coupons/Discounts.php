@@ -335,7 +335,7 @@ class Discounts {
         $slugs   = $product && is_array( $product->meta ) && isset( $product->meta['categories'] ) && is_array( $product->meta['categories'] ) ? array_map( 'strval', $product->meta['categories'] ) : array();
 
         if ( $slugs ) {
-            $terms = VuloCart()->term_service->list_terms( \VuloCart\Domain\Term\Taxonomy::CATEGORY );
+            $terms = VuloCart()->term_service->list_terms( \VuloCart\Catalog\Taxonomy::CATEGORY );
             $by_id = array();
             $ids   = array();
 
@@ -424,7 +424,7 @@ class Discounts {
     /**
      * `vulocart_order_created`: stores each code and its discount on the order, counts the uses, clears the session.
      *
-     * @param array{order: \VuloCart\Order\Domain\Order} $payload Event payload.
+     * @param array{order: \VuloCart\Order\Order} $payload Event payload.
      * @return void
      */
     public function record_on_order( $payload ) {

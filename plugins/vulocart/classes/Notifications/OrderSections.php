@@ -28,7 +28,7 @@ class OrderSections {
     /**
      * The sections for one order, cleaned to the shape above.
      *
-     * @param object $order   Order\Domain\Order.
+     * @param object $order   Order\Order.
      * @param string $context Where they are shown: `confirmation` (thank-you page and order email), `account`,
      *                        `tracking`, `payment_status` or `fulfillment_status` (the status update emails).
      * @return array<int, array{id: string, title: string, items: array<int, array{label: string, value: string, url: string}>}>
@@ -38,7 +38,7 @@ class OrderSections {
          * `vulocart_order_sections` - what a buyer receives with an order, shown after its line items.
          *
          * @param array  $sections Sections so far.
-         * @param object $order    Order\Domain\Order.
+         * @param object $order    Order\Order.
          * @param string $context  Where they are shown (see OrderSections::for_order()).
          */
         $sections = apply_filters( 'vulocart_order_sections', array(), $order, $context );
@@ -78,8 +78,8 @@ class OrderSections {
     /**
      * Extra lines shown under one line item (a booking's slot, a license key), for the emails.
      *
-     * @param object $item    Order\Domain\OrderItem.
-     * @param object $order   Order\Domain\Order.
+     * @param object $item    Order\OrderItem.
+     * @param object $order   Order\Order.
      * @param string $context Same values as for_order().
      * @return string[]
      */
@@ -94,8 +94,8 @@ class OrderSections {
          * `vulocart_order_email_item_lines` - plain-text lines printed under one line item in the order emails.
          *
          * @param string[] $lines   Lines so far (the line's own details).
-         * @param object   $item    Order\Domain\OrderItem.
-         * @param object   $order   Order\Domain\Order.
+         * @param object   $item    Order\OrderItem.
+         * @param object   $order   Order\Order.
          * @param string   $context Which email (see OrderSections::for_order()).
          */
         $lines = apply_filters( 'vulocart_order_email_item_lines', $lines, $item, $order, $context );
@@ -106,7 +106,7 @@ class OrderSections {
     /**
      * The sections as plain text for an email body; empty when there are none.
      *
-     * @param object $order   Order\Domain\Order.
+     * @param object $order   Order\Order.
      * @param string $context Same values as for_order().
      * @return string
      */

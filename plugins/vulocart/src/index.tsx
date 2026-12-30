@@ -1,9 +1,9 @@
 /* global vulocartLocalizer */
-import { render } from './lib/render';
+import { render } from './services/render';
 import { BrowserRouter } from 'react-router-dom';
 import { configureZyra, initializeModules } from '@zyra/core';
 import SearchHeader from './components/Header/SearchHeader';
-import { App } from './app/App';
+import { App } from './app';
 import Orders from './pages/Orders/Orders';
 import Products from './pages/Products/Products';
 import Customers from './pages/Customers/Customers';
@@ -12,15 +12,13 @@ import MarketingEngine from './pages/MarketingEngine/MarketingEngine';
 import FulfillmentEngine from './pages/FulfillmentEngine/FulfillmentEngine';
 import AiEngine from './pages/AiEngine/AiEngine';
 import WorkflowsEngine from './pages/WorkflowsEngine/WorkflowsEngine';
-import { registerRestErrorToasts } from './lib/rest-errors';
+import { registerRestErrorToasts } from './services/rest-errors';
 import { adminKit, type AdminKit } from './components/adminKit';
-// Free's own pages for the module slots (coupons, shipping zones and rates, product variants).
-import './features';
 
 /**
  * Entry point of the admin app.
  *
- * The main menu mounts into `#admin-main-wrapper` (classes/Admin/Menu.php). The other screens (Orders, Products,
+ * The main menu mounts into `#admin-main-wrapper` (classes/Admin.php). The other screens (Orders, Products,
  * Customers, Inventory, Shipping, AI, Workflows, Marketing) mount the same bundle into root elements printed by PHP
  * (`#vulocart-orders-admin-root`, `#vulocart-products-admin-root`, ...). `standaloneRoot()` renames them to
  * `#admin-main-wrapper` at mount time so the shared layout rules (full-height page, `#wpcontent` padding reset)
@@ -33,7 +31,7 @@ import './features';
  * `configureZyra()` gives zyra the localized settings (apiUrl, restUrl, nonce, is_data_populated and so on; see
  * global.d.ts). `initializeModules()` seeds zyra's `useModules()` store with the active module list.
  *
- * The app uses `BrowserRouter`, not `HashRouter`, because App.tsx reads the raw `location.hash` (`#&tab=...`) itself.
+ * The app uses `BrowserRouter`, not `HashRouter`, because app.tsx reads the raw `location.hash` (`#&tab=...`) itself.
  *
  * Every `render()` runs inside `mount()` on `DOMContentLoaded`, not when the script is evaluated.
  * `vulocart-pro-admin` depends on `vulocart-admin`, so WordPress prints this script's tag first. If the app rendered
@@ -50,6 +48,16 @@ registerRestErrorToasts();
 // For Pro's screens; set when the script runs, before Pro's bundle loads.
 ( window as unknown as { vulocartAdminKit: AdminKit } ).vulocartAdminKit = adminKit;
 initializeModules( 'vulocart', 'free', 'modules' );
+
+// Each module's admin pages (modules/*/src/index.tsx), loaded only while it is on: `ProductVariants` is `product-variants`.
+const modulesContext = require.context( '../modules', true, /\/src\/index\.(ts|tsx)$/ );
+modulesContext.keys().forEach( ( key: string ) => {
+	const slug = key.split( '/' )[ 1 ].replace( /([a-z0-9])([A-Z])/g, '$1-$2' ).toLowerCase();
+
+	if ( ( vulocartLocalizer.active_modules ?? [] ).includes( slug ) ) {
+		modulesContext( key );
+	}
+} );
 
 /**
  * Finds a standalone screen's mount point and gives it the identity of the main app's: id

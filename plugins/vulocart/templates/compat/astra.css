@@ -1,0 +1,24 @@
+/*
+ * Astra.
+ *
+ * Astra names its palette `ast-global-color-0 … 8` rather than core's `base` / `contrast`, so the shop's accent tokens
+ * have nothing to resolve against and fall back to a neutral. Pointing them at Astra's own globals is all this theme
+ * needs: its buttons, inputs, headings, links and page measure already reach the storefront through core's
+ * `.wp-element-button` and the `--wp--preset--*` / `--wp--style--global--*` variables Astra emits.
+ *
+ * Loaded only while Astra (or a child of it) is the active theme.
+ */
+
+.vulocart-collection,
+.vulocart-product-details,
+.vulocart-cart,
+.vulocart-checkout-block,
+.vulocart-checkout-engine,
+.vulocart-account {
+	/* The accent pair paints a filled button, so it keeps the stylesheet's own neutral rather than `currentColor`:
+	   in `background` that resolves to the `color` set beside it, which would be a white button on white. */
+	--vc-accent: var(--ast-global-color-0, #32373c);
+	--vc-on-accent: var(--ast-global-color-4, #fff);
+	--vc-ink: var(--ast-global-color-2, currentColor);
+	--vc-surface: var(--ast-global-color-4, Canvas);
+}
