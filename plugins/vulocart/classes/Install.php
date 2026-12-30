@@ -883,7 +883,7 @@ class Install {
 
         delete_metadata( 'user', 0, \VuloCart\Customer\CustomerService::PHONE_USER_META_KEY, '', true );
 
-        foreach ( array( \VuloCart\Cart\CartCleanupScheduler::HOOK, \VuloCart\Payment\AbandonedPayments::CRON_HOOK ) as $hook ) {
+        foreach ( array( \VuloCart\Cart\CartManager::HOOK, \VuloCart\Payment\AbandonedPayments::CRON_HOOK ) as $hook ) {
             wp_clear_scheduled_hook( $hook );
         }
     }

@@ -37,7 +37,7 @@ They used to be modules. Their old ids stay in `Modules::CORE_MODULE_IDS`, so `V
 - `CartService::add_item()` snapshots the product's price and currency into the line, so a later price change does not alter an item already in the cart. A line is the pair (product, price id).
 - A cart is in one currency. When the shopper changes to another, `follow_shopper()` prices every line again; it does not run while paying (see [EXTENSION-POINTS](EXTENSION-POINTS.md#other-currencies)).
 - `CartService::get_totals()` returns `subtotal` and `total` (equal here); shipping and tax are added when the order is created.
-- `CartCleanupScheduler` registers a daily cron event `vulocart_cleanup_expired_carts` that deletes carts untouched for `cart_expiry_days` (Settings → Checkout, default 14).
+- `CartManager` registers a daily cron event `vulocart_cleanup_expired_carts` that deletes carts untouched for `cart_expiry_days` (Settings → Checkout, default 14).
 - Dispatches `cart_updated`.
 - Routes: `/cart`, `/cart/items`, `/cart/items/{id}`, `/cart/totals`. All public.
 

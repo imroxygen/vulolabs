@@ -117,14 +117,12 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\Cart\CartCleanupScheduler` | `classes/Cart/CartCleanupScheduler.php` | Deletes expired carts |
 | `VuloCart\Cart\CartService` | `classes/Cart/CartService.php` | Where Cart business logic actually lives - Rest calls only this class, mirroring VuloCart\Product\ProductService's role for Products |
-| `VuloCart\Cart\ShopperCurrency` | `classes/Cart/ShopperCurrency.php` | Sets the currency products are converted to, for each storefront page and for each REST request that names a cart |
 | `VuloCart\Cart\Cart` | `classes/Cart/Cart.php` | Plain domain object |
 | `VuloCart\Cart\CartItem` | `classes/Cart/CartItem.php` | Plain domain object, same shape/rules as VuloCart\Product\Product - no `$wpdb`, no WordPress function calls. `unit_price`/`currency` are a snapshot taken from the Product at the moment it was added… |
 | `VuloCart\Cart\CartRepositoryInterface` (interface) | `classes/Cart/CartRepositoryInterface.php` | The contract Cart\CartService depends on - bound to a concrete implementation only in Cart\CartManager (via VuloCart's own ServiceContainer), same seam VuloCart\Product\ProductRepositoryInterface already… |
 | `VuloCart\Cart\WPDBCartRepository` | `classes/Cart/WPDBCartRepository.php` | The only class in this codebase that runs SQL against `vulocart_carts`/ `vulocart_cart_items` - implements Cart\CartRepositoryInterface, bound in Cart\CartManager |
-| `VuloCart\Cart\CartManager` | `classes/Cart/CartManager.php` | Cart, part of the store core (not a module): shopping carts for guests and signed-in customers |
+| `VuloCart\Cart\CartManager` | `classes/Cart/CartManager.php` | Cart, part of the store core (not a module): shopping carts for guests and signed-in customers; also owns the daily cleanup of abandoned carts and the currency products are shown and sold in |
 | `VuloCart\Cart\Rest` | `classes/Cart/Rest.php` | Cart REST controller: `/cart`, `/cart/items`, `/cart/items/{id}` and `/cart/totals` |
 
 ## `classes/Confirmation`

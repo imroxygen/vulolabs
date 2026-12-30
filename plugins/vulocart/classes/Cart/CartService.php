@@ -450,7 +450,7 @@ class CartService {
     /**
      * Deletes carts that haven't been touched in over $days days - see
      * CartRepositoryInterface::delete_expired()'s own docblock for the
-     * batching rationale. Called by CartCleanupScheduler's
+     * batching rationale. Called by CartManager's
      * daily cron, using the Settings screen's `cart_expiry_days`.
      *
      * @param int $days Age threshold, in days.
