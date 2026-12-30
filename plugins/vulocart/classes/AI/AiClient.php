@@ -7,6 +7,7 @@
 
 namespace VuloCart\AI;
 
+use VuloCart\VuloCartException;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -78,7 +79,7 @@ class AiClient {
 	 * @param float|int|null $temperature  Unused; kept for caller compatibility.
 	 * @param int|null       $max_tokens   Unused; kept for caller compatibility.
 	 * @return string
-	 * @throws \RuntimeException When not connected, or VuloCloud rejects/fails the request.
+	 * @throws VuloCartException When not connected, or VuloCloud rejects/fails the request.
 	 */
 	public function prompt( string $feature, string $system, string $user_message, $temperature = null, $max_tokens = null ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
 		$prompt = '' === trim( $system )
@@ -90,7 +91,7 @@ class AiClient {
 		if ( is_wp_error( $result ) ) {
 			$this->log( $feature, false, $result->get_error_message() );
 
-			throw new \RuntimeException( esc_html( $result->get_error_message() ) );
+			throw new VuloCartException( esc_html( $result->get_error_message() ) );
 		}
 
 		$this->log( $feature, true );
@@ -105,7 +106,7 @@ class AiClient {
 	 * @param string $system       System prompt.
 	 * @param string $user_message User message.
 	 * @return array
-	 * @throws \RuntimeException When the reply isn't valid JSON.
+	 * @throws VuloCartException When the reply isn't valid JSON.
 	 */
 	public function prompt_json( string $feature, string $system, string $user_message ): array {
 		$content = $this->prompt( $feature, $system . "\n\nRespond with ONLY a single valid JSON object, no prose, no markdown code fences.", $user_message );
@@ -114,7 +115,7 @@ class AiClient {
 		$decoded = json_decode( trim( (string) $content ), true );
 
 		if ( ! is_array( $decoded ) ) {
-			throw new \RuntimeException( esc_html__( 'The AI service did not return valid JSON.', 'vulocart' ) );
+			throw new VuloCartException( esc_html__( 'The AI service did not return valid JSON.', 'vulocart' ) );
 		}
 
 		return $decoded;
@@ -122,36 +123,36 @@ class AiClient {
 
 	/**
 	 * Image generation is not offered through VuloCloud AI yet; logs the failed attempt and always throws
-	 * \RuntimeException.
+	 * VuloCartException.
 	 *
 	 * @param string $feature Short label for the usage log.
 	 * @param string $prompt  Image prompt.
 	 * @return string
-	 * @throws \RuntimeException Always - not available through VuloCloud AI yet.
+	 * @throws VuloCartException Always - not available through VuloCloud AI yet.
 	 */
 	public function generate_image( string $feature, string $prompt ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
 		$message = __( 'Image generation is not available through VuloCloud AI yet.', 'vulocart' );
 
 		$this->log( $feature, false, $message );
 
-		throw new \RuntimeException( esc_html( $message ) );
+		throw new VuloCartException( esc_html( $message ) );
 	}
 
 	/**
 	 * Embeddings are not offered through VuloCloud AI yet; logs the failed attempt and always throws
-	 * \RuntimeException.
+	 * VuloCartException.
 	 *
 	 * @param string $feature Short label for the usage log.
 	 * @param string $text    Text to embed.
 	 * @return array
-	 * @throws \RuntimeException Always - not available through VuloCloud AI yet.
+	 * @throws VuloCartException Always - not available through VuloCloud AI yet.
 	 */
 	public function embed( string $feature, string $text ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
 		$message = __( 'Embeddings are not available through VuloCloud AI yet.', 'vulocart' );
 
 		$this->log( $feature, false, $message );
 
-		throw new \RuntimeException( esc_html( $message ) );
+		throw new VuloCartException( esc_html( $message ) );
 	}
 
 	/**

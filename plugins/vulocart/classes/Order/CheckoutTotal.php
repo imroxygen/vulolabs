@@ -59,7 +59,7 @@ class CheckoutTotal {
         $total       = Currency::round( $subtotal + $shipping_cost + (float) $tax['amount'] + OrderCharges::total( $charges ), $cart->currency );
 
         /**
-         * `vulocart_order_total` - the total of a cart, for a listener to take a discount off (the Coupons module, and
+         * `vulocart_order_total` - the total of a cart, for a listener to take a discount off (the Marketing module, and
          * vulocart-pro's gift cards). A code the shopper applied is in the `meta` of the checkout session:
          * `VuloCart()->checkout_service->get_session( $cart_token )`.
          *

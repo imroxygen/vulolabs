@@ -7,7 +7,7 @@
 
 namespace VuloCart\Shipping\Application;
 
-use VuloCart\Shipping\Install;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,6 +24,26 @@ class ZoneRepository {
     // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this module's own tables; every query is prepared.
 
     /**
+     * The fully-prefixed `vulocart_shipping_zones` table name.
+     *
+     * @return string
+     */
+    private static function zones_table(): string {
+        global $wpdb;
+        return $wpdb->prefix . Utill::TABLES['shipping_zones'];
+    }
+
+    /**
+     * The fully-prefixed `vulocart_shipping_rates` table name.
+     *
+     * @return string
+     */
+    private static function rates_table(): string {
+        global $wpdb;
+        return $wpdb->prefix . Utill::TABLES['shipping_rates'];
+    }
+
+    /**
      * Every zone, highest priority first.
      *
      * @return array<int, array<string, mixed>>
@@ -31,7 +51,7 @@ class ZoneRepository {
     public function list_zones(): array {
         global $wpdb;
 
-        $rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY priority DESC, name ASC', Install::zones_table() ), ARRAY_A );
+        $rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY priority DESC, name ASC', self::zones_table() ), ARRAY_A );
 
         return array_map( array( $this, 'decode_zone' ), $rows );
     }
@@ -45,7 +65,7 @@ class ZoneRepository {
     public function find_zone( int $id ): ?array {
         global $wpdb;
 
-        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', Install::zones_table(), $id ), ARRAY_A );
+        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', self::zones_table(), $id ), ARRAY_A );
 
         return $row ? $this->decode_zone( $row ) : null;
     }
@@ -88,7 +108,7 @@ class ZoneRepository {
     public function insert_zone( array $data ): ?array {
         global $wpdb;
 
-        $wpdb->insert( Install::zones_table(), $this->encode_zone( $data ) );
+        $wpdb->insert( self::zones_table(), $this->encode_zone( $data ) );
 
         return $this->find_zone( (int) $wpdb->insert_id );
     }
@@ -108,7 +128,7 @@ class ZoneRepository {
         }
 
         if ( $data ) {
-            $wpdb->update( Install::zones_table(), $this->encode_zone( $data ), array( 'id' => $id ) );
+            $wpdb->update( self::zones_table(), $this->encode_zone( $data ), array( 'id' => $id ) );
         }
 
         return $this->find_zone( $id );
@@ -123,9 +143,9 @@ class ZoneRepository {
     public function delete_zone( int $id ): bool {
         global $wpdb;
 
-        $wpdb->delete( Install::rates_table(), array( 'zone_id' => $id ) );
+        $wpdb->delete( self::rates_table(), array( 'zone_id' => $id ) );
 
-        return (bool) $wpdb->delete( Install::zones_table(), array( 'id' => $id ) );
+        return (bool) $wpdb->delete( self::zones_table(), array( 'id' => $id ) );
     }
 
     /**
@@ -138,8 +158,8 @@ class ZoneRepository {
         global $wpdb;
 
         $rows = null === $zone_id
-            ? $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY zone_id ASC, min_weight ASC, id ASC', Install::rates_table() ), ARRAY_A )
-            : $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE zone_id = %d ORDER BY min_weight ASC, id ASC', Install::rates_table(), $zone_id ), ARRAY_A );
+            ? $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY zone_id ASC, min_weight ASC, id ASC', self::rates_table() ), ARRAY_A )
+            : $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE zone_id = %d ORDER BY min_weight ASC, id ASC', self::rates_table(), $zone_id ), ARRAY_A );
 
         return array_map( array( $this, 'decode_rate' ), (array) $rows );
     }
@@ -153,7 +173,7 @@ class ZoneRepository {
     public function find_rate( int $id ): ?array {
         global $wpdb;
 
-        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', Install::rates_table(), $id ), ARRAY_A );
+        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', self::rates_table(), $id ), ARRAY_A );
 
         return $row ? $this->decode_rate( $row ) : null;
     }
@@ -167,7 +187,7 @@ class ZoneRepository {
     public function insert_rate( array $data ): ?array {
         global $wpdb;
 
-        $wpdb->insert( Install::rates_table(), $data );
+        $wpdb->insert( self::rates_table(), $data );
 
         return $this->find_rate( (int) $wpdb->insert_id );
     }
@@ -187,7 +207,7 @@ class ZoneRepository {
         }
 
         if ( $data ) {
-            $wpdb->update( Install::rates_table(), $data, array( 'id' => $id ) );
+            $wpdb->update( self::rates_table(), $data, array( 'id' => $id ) );
         }
 
         return $this->find_rate( $id );
@@ -202,7 +222,7 @@ class ZoneRepository {
     public function delete_rate( int $id ): bool {
         global $wpdb;
 
-        return (bool) $wpdb->delete( Install::rates_table(), array( 'id' => $id ) );
+        return (bool) $wpdb->delete( self::rates_table(), array( 'id' => $id ) );
     }
 
     // phpcs:enable

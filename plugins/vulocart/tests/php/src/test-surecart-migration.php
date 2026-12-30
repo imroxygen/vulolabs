@@ -795,7 +795,7 @@ class Test_SureCart_Migration extends TestCase {
 	 */
 	public function test_discount_codes() {
 		$result  = $this->migrate();
-		$coupons = new \VuloCart\Coupons\CouponRepository();
+		$coupons = new \VuloCart\Marketing\CouponRepository();
 		$save10  = $coupons->find_by_code( 'SAVE10' );
 
 		$this->assertSame( array( 'percentage', 10.0, 15.0, 50, 4, 1, '2030-01-31 22:59:59' ), array( $save10['amount_type'], (float) $save10['amount'], (float) $save10['min_subtotal'], (int) $save10['usage_limit'], (int) $save10['times_used'], (int) $save10['is_active'], $save10['expires_at'] ) );

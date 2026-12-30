@@ -7,6 +7,7 @@
 
 namespace VuloCart\Order;
 
+use VuloCart\VuloCartException;
 use VuloCart\Product\PriceCatalog;
 use VuloCart\Order\Order as OrderEntity;
 use VuloCart\RestAPI\AdminOnly;
@@ -136,9 +137,9 @@ class Rest extends \WP_REST_Controller {
             'discount_total'     => \VuloCart\Order\OrderCharges::discount( $order ),
             // Charged besides products, shipping and tax, e.g. a refundable deposit.
             'charges'            => \VuloCart\Order\OrderCharges::of_order( $order ),
-            // The coupon codes the order used and what each took off (Coupons module). `coupon` is the first, or null.
-            'coupons'            => \VuloCart\Coupons\Discounts::order_coupons( $order->meta ),
-            'coupon'             => \VuloCart\Coupons\Discounts::order_coupons( $order->meta )[0] ?? null,
+            // The coupon codes the order used and what each took off (Marketing module). `coupon` is the first, or null.
+            'coupons'            => \VuloCart\Marketing\Discounts::order_coupons( $order->meta ),
+            'coupon'             => \VuloCart\Marketing\Discounts::order_coupons( $order->meta )[0] ?? null,
             'payment_requests'   => isset( $order->meta['payment_requests'] ) && is_array( $order->meta['payment_requests'] ) ? array_values( $order->meta['payment_requests'] ) : array(),
             'tags'               => isset( $order->meta['tags'] ) && is_array( $order->meta['tags'] ) ? array_values( $order->meta['tags'] ) : array(),
             // An order copied from another store (classes/Migration/): where from, and its number there.
@@ -391,7 +392,7 @@ class Rest extends \WP_REST_Controller {
                     'pay_again' => $exception->pay_again,
                 )
             );
-        } catch ( \VuloCart\Cart\CartItemRejected $exception ) {
+        } catch ( VuloCartException $exception ) {
             return new \WP_Error( 'vulocart_cart_item_rejected', $exception->getMessage(), array( 'status' => 409 ) );
         } catch ( \InvalidArgumentException $exception ) {
             return new \WP_Error( 'vulocart_empty_cart', esc_html__( 'Cart is empty or does not exist.', 'vulocart' ), array( 'status' => 400 ) );

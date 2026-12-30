@@ -7,7 +7,7 @@
 
 namespace VuloCart\Order;
 
-use VuloCart\Cart\CartItemRejected;
+use VuloCart\VuloCartException;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * @version     1.0.0
  * @author      VuloLabs
  */
-class OrderRefused extends CartItemRejected {
+class OrderRefused extends VuloCartException {
 
     /**
      * Whether the payment can no longer be used, so the shopper has to pay again.

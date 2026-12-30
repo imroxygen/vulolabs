@@ -5,7 +5,7 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Coupons;
+namespace VuloCart\Marketing;
 
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\CartToken;

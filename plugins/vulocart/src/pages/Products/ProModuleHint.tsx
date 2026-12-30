@@ -3,7 +3,7 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { ButtonInput } from '@zyra/inputs';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../components/Modules';
+import MODULES_CATALOG, { isModuleCatalogEntry } from '../../components/Modules';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 
 interface ProModuleHintProps {
@@ -22,7 +22,7 @@ export function ProModuleHint( { module, title, description }: ProModuleHintProp
 	const [ busy, setBusy ] = useState( false );
 	const [ failed, setFailed ] = useState( false );
 
-	const card = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( entry ) => entry.id === moduleCardId( module ) );
+	const card = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( entry ) => entry.id === module );
 	const moduleName = card?.name;
 	// A module that ships in VuloCart itself (Product Variants) only needs switching on; a Pro one needs Pro first.
 	const needsPro = card?.proModule ?? true;

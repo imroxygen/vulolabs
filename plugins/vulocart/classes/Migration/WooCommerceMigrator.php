@@ -156,7 +156,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 
 		$steps['products'] = __( 'Products', 'vulocart' );
 
-		if ( $modules->is_active( 'coupons' ) ) {
+		if ( $modules->is_active( 'marketing' ) ) {
 			$steps['coupons'] = __( 'Coupons', 'vulocart' );
 		}
 
@@ -980,7 +980,7 @@ class WooCommerceMigrator extends AbstractMigrator {
 		$coupon     = new \WC_Coupon( $source_id );
 		$code       = (string) $coupon->get_code( 'edit' );
 		$label      = $this->label( __( 'Coupon', 'vulocart' ), strtoupper( $code ), $source_id );
-		$repository = new \VuloCart\Coupons\CouponRepository();
+		$repository = new \VuloCart\Marketing\CouponRepository();
 		$existing   = $repository->find_by_code( $code );
 
 		if ( $existing ) {

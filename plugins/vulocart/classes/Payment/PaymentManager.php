@@ -23,12 +23,10 @@ defined( 'ABSPATH' ) || exit;
 class PaymentManager {
 
     /**
-     * Creates the transaction ledger table and the payment service (`VuloCart()->payment_service`), registers the
-     * payment routes, the Payment checkout step and the offline gateways.
+     * Creates the payment service (`VuloCart()->payment_service`), registers the payment routes, the Payment
+     * checkout step and the offline gateways.
      */
     public function __construct() {
-        new Install();
-
         $ledger   = new WPDBTransactionLedger();
         $registry = new GatewayRegistry();
         $service  = new PaymentService( $registry, $ledger );

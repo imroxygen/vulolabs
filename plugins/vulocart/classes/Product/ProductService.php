@@ -7,6 +7,7 @@
 
 namespace VuloCart\Product;
 
+use VuloCart\VuloCartException;
 use VuloCart\Currency;
 use VuloCart\EventDispatcher;
 
@@ -96,7 +97,7 @@ class ProductService {
      *
      * @param array{type: string, title: string, slug?: string, sku?: string, status?: string, price?: float, currency?: string, meta?: array<string, mixed>} $data Already-sanitized input. `slug` defaults to one made from the title; either way a taken slug gets `-2`, `-3`...
      * @return Product
-     * @throws ProductRuleViolation If the product would get a subtype whose module is off.
+     * @throws VuloCartException If the product would get a subtype whose module is off.
      */
     public function create_product( $data ) {
         $meta = isset( $data['meta'] ) && is_array( $data['meta'] ) ? $data['meta'] : array();
@@ -137,7 +138,7 @@ class ProductService {
      * @param array<string, mixed> $meta    Meta after the write.
      * @param Product|null         $current The stored product, null when creating.
      * @return void
-     * @throws ProductRuleViolation When the write is refused.
+     * @throws VuloCartException When the write is refused.
      */
     private function guard_subtype( string $type, $meta, $current ): void {
         $subtype = is_array( $meta ) && isset( $meta['subtype'] ) ? (string) $meta['subtype'] : '';
@@ -152,10 +153,10 @@ class ProductService {
             $module = (string) \VuloCart\RestAPI\Controllers\ProductTypes::subtype_module( $type, $subtype );
 
             if ( 'pro' === $module ) {
-                throw new ProductRuleViolation( esc_html__( 'This kind of product needs VuloCart Pro.', 'vulocart' ) );
+                throw new VuloCartException( esc_html__( 'This kind of product needs VuloCart Pro.', 'vulocart' ) );
             }
 
-            throw new ProductRuleViolation(
+            throw new VuloCartException(
                 esc_html(
                     sprintf(
                         /* translators: %s: module name, e.g. Product Variants. */
@@ -264,7 +265,7 @@ class ProductService {
      * @param int                                                                                                                  $id   Product id.
      * @param array{type?: string, title?: string, status?: string, price?: float, currency?: string, meta?: array<string, mixed>} $data Already-sanitized partial update.
      * @return Product|null Null if no product with this id exists.
-     * @throws ProductRuleViolation If the product would newly get a subtype whose module is off.
+     * @throws VuloCartException If the product would newly get a subtype whose module is off.
      */
     public function update_product( $id, $data ) {
         $product = $this->repository->find( $id );

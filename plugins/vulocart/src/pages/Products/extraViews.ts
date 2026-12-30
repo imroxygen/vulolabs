@@ -11,7 +11,7 @@ export const productsExtraViews: Record< string, EngineView > = {
 		title: __( 'Product templates', 'vulocart' ),
 		description: __( 'Presets that pre-fill a new product - pick one when you add a product.', 'vulocart' ),
 		icon: 'form-section',
-		module: 'bulk-editor',
+		module: 'product-tools',
 		pro: true,
 	},
 };
@@ -19,14 +19,14 @@ export const productsExtraViews: Record< string, EngineView > = {
 /**
  * Pages that aren't about products - promotions, cart recovery and checkout setup. They live in the Marketing menu
  * (MarketingEngine.tsx), one submenu each, filled in through `vulocart_marketing_view`: Coupons by this plugin
- * (modules/Coupons/src), the rest by vulocart-pro.
+ * (modules/Marketing/src), the rest by vulocart-pro.
  */
 export const storeExtraViews: Record< string, EngineView > = {
 	coupons: {
 		title: __( 'Coupons', 'vulocart' ),
 		description: __( 'Discount codes a shopper can enter at checkout.', 'vulocart' ),
 		icon: 'coupon',
-		module: 'coupons',
+		module: 'marketing',
 	},
 	'pricing-rules': {
 		title: __( 'Pricing rules', 'vulocart' ),
@@ -45,7 +45,7 @@ export const storeExtraViews: Record< string, EngineView > = {
 		title: __( 'Gift cards', 'vulocart' ),
 		description: __( 'Stored-value codes a shopper can redeem, partially or fully, toward their order total.', 'vulocart' ),
 		icon: 'gift-card',
-		module: 'gift-cards',
+		module: 'marketing',
 		pro: true,
 	},
 	'abandoned-checkouts': {
@@ -135,7 +135,7 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		title: __( 'Licenses', 'vulocart' ),
 		description: __( 'License keys customers bought, and the sites that use them.', 'vulocart' ),
 		icon: 'identity-verification',
-		module: 'licensing',
+		module: 'software-licensing',
 		pro: true,
 	},
 	'download-log': {
@@ -198,7 +198,7 @@ export const inventoryExtraViews: Record< string, EngineView > = {
 		title: __( 'Waitlists', 'vulocart' ),
 		description: __( 'Who wants to know when something is back in stock or released, and what is pre-ordered.', 'vulocart' ),
 		icon: 'mail',
-		module: 'stock-alerts',
+		module: 'inventory',
 		pro: true,
 	},
 };

@@ -61,6 +61,12 @@ class Modules {
     const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review', 'downloads' );
 
     /**
+     * Old module id => new one, after a folder was renamed. load_active_modules() rewrites the stored list once; other
+     * plugins add their own through `vulocart_renamed_module_ids`.
+     */
+    const RENAMED_MODULE_IDS = array( 'coupons' => 'marketing' );
+
+    /**
      * Modules constructor.
      */
     public function __construct() {}
@@ -169,14 +175,15 @@ class Modules {
 
         $active_modules = $this->get_active_modules();
 
-        // A card stands for its module plus the companions that extend it (Shipping → Shipment, Taxes → Stripe Tax and
-        // business tax IDs): keep them on together, so a store that switched the card on before the companion existed,
-        // or before Pro was licensed, gets the whole feature.
+        // A card stands for its module plus any companions another plugin adds (`vulocart_module_companions`): keep
+        // them on together, so a store that switched the card on before the companion existed gets the whole feature.
         $with_companions = array();
 
         $companion_map = $this->get_companion_map();
+        $renamed       = (array) apply_filters( 'vulocart_renamed_module_ids', self::RENAMED_MODULE_IDS );
 
         foreach ( $active_modules as $module_id ) {
+            $module_id       = $renamed[ $module_id ] ?? $module_id;
             $with_companions = array_merge( $with_companions, array( $module_id ), (array) ( $companion_map[ $module_id ] ?? array() ) );
         }
 
@@ -282,7 +289,7 @@ class Modules {
     /**
      * Modules that switch on and off together with another one, as a whole group.
      *
-     * Asking for a companion (e.g. an old "Gift Cards" prompt) returns the whole group, so activating it turns on the
+     * Asking for a companion returns the whole group, so activating it turns on the
      * card that owns it rather than one module of the group.
      *
      * @param string $module_id The module the merchant toggled.

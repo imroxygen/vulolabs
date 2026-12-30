@@ -16,7 +16,7 @@ vulocart/
 │   ├── VuloCart.php        Bootstrap singleton
 │   ├── Modules.php         Module loader
 │   ├── ServiceContainer.php  bind/make container for repositories
-│   ├── Install.php         Core tables
+│   ├── Install.php         Every table, core and modules alike
 │   ├── Utill.php           Table names, option keys, setting defaults
 │   ├── Block.php           Registers the React blocks and prints frontend config
 │   ├── Admin.php           Admin menus and the pages the admin app mounts on
@@ -92,7 +92,7 @@ Infrastructure           classes/{Feature}/WPDB*Repository.php                (t
 Tables
 ```
 
-Each feature folder in `classes/` holds all of its layers side by side, named by role: `CartService`, `Cart`, `CartRepositoryInterface`, `WPDBCartRepository`, `Rest`, `Install`, and the `CartManager` that wires them up.
+Each feature folder in `classes/` holds all of its layers side by side, named by role: `CartService`, `Cart`, `CartRepositoryInterface`, `WPDBCartRepository`, `Rest`, and the `CartManager` that wires them up. Tables are the one exception: they all live in `classes/Install.php`.
 
 Rules the code follows:
 
@@ -134,16 +134,16 @@ In JavaScript:
 
 ## Modules
 
-A module is a feature the merchant switches on and off: a folder under `modules/` that contains a `Module.php` (class `VuloCart\{Folder}\Module`). Everything else is optional: `Install.php`, `Rest.php`, `Application/`, `Domain/`, `Infrastructure/`, `src/`. What every store needs (cart, orders, customers, addresses, payments, the Review and Confirmation steps, downloads) is not a module: it lives in `classes/` and `VuloCart::init_classes()` boots it before the modules.
+A module is a feature the merchant switches on and off: a folder under `modules/` that contains a `Module.php` (class `VuloCart\{Folder}\Module`). Everything else is optional: `Rest.php`, `Application/`, `Domain/`, `Infrastructure/`, `src/`. What every store needs (cart, orders, customers, addresses, payments, the Review and Confirmation steps, downloads) is not a module: it lives in `classes/` and `VuloCart::init_classes()` boots it before the modules.
 
 - **Id.** The module id is the kebab-case folder name: `ProductReviews` becomes `product-reviews`.
 - **Discovery.** `Modules::get_all_modules()` scans every source returned by the `vulocart_module_sources` filter. vulocart-pro adds its own `modules/` folder this way. If two sources have a module with the same id, the second is keyed `{namespace}_{id}`.
 - **Active list.** The ids are stored in the option `vulocart_all_active_module_list`. `Modules::load_active_modules()` runs once per request: it adds companions, requires each `Module.php`, constructs the class and fires `vulocart_activated_module_{id}`. An id that does not resolve to an available module is dropped from the stored list.
 - **Availability.** A module can define a static `is_compatible()`. When it returns false the module is not available. 
 - **Former core modules.** `Modules::CORE_MODULE_IDS` (`cart`, `order`, `customer`, `address`, `payment`, `confirmation`, `review`, `downloads`) name the store core that used to be modules. `is_active()` answers true for them, and they are not kept in the stored list.
-- **Seeding.** A new install activates Shipping, Taxes, Coupons, Product Variants and Product Reviews once; the one-time flag option `vulocart_modules_seeded` keeps the loader from switching them back on after the merchant turned them off.
-- **Companions.** One card on the Modules screen can switch several modules. `Modules::get_companion_map()` (filter `vulocart_module_companions`) maps a card to the modules that follow it. Free's map is empty; VuloCart Pro adds its own (for example `shipping` to `fulfillment`). A companion that is not available is simply dropped.
-- **Tables.** A module creates its own tables from `Install.php`, on the `vulocart_activated_module_{id}` action (a core part's `Install.php` runs from its constructor). The install runs only when the stored schema version differs from the module's current version, because that action fires on every request. Never write `CREATE TABLE IF NOT EXISTS` for `dbDelta()`: it would read `IF` as the table name.
+- **Seeding.** A new install activates Shipping, Taxes, Marketing, Product Variants and Product Reviews once; the one-time flag option `vulocart_modules_seeded` keeps the loader from switching them back on after the merchant turned them off.
+- **Companions.** One card on the Modules screen can switch several modules. `Modules::get_companion_map()` (filter `vulocart_module_companions`) maps a card to the modules that follow it. Free's map is empty, and so is VuloCart Pro's: a Pro module that extends a free one has the same folder name (and so the same id), and the loader boots both. A companion that is not available is simply dropped.
+- **Tables.** A module does not install its own tables: `classes/Install.php` creates every table the plugin owns, on activation and on a plugin version change, so switching a module on never touches the schema. Add one there, with its own entry in `Install::TABLE_VERSIONS` so an upgrade only runs the `dbDelta()` calls that have something to do. Never write `CREATE TABLE IF NOT EXISTS` for `dbDelta()`: it would read `IF` as the table name.
 
 The modules shipped in this plugin are described in [MODULES](MODULES.md).
 

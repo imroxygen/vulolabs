@@ -28,11 +28,9 @@ defined( 'ABSPATH' ) || exit;
 class DownloadsManager {
 
     /**
-     * Creates the grants table now; the service is wired on `vulocart_loaded`, once the order service exists.
+     * Wires the download service on `vulocart_loaded`, once the order service exists.
      */
     public function __construct() {
-        new Install();
-
         add_action( 'vulocart_loaded', array( $this, 'wire_services' ) );
     }
 

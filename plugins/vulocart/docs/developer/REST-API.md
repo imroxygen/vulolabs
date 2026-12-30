@@ -264,7 +264,7 @@ Shipping methods offered at checkout.
 | GET, POST | `/shipping/rates` | Admin | Lists every rate; creates one (`zone_id`, `label`, `base_cost`, `min_weight`, `max_weight`, `cost_per_weight_unit`, `free_shipping_threshold`) |
 | PATCH, DELETE | `/shipping/rates/{id}` | Admin | Updates or deletes a rate |
 
-## Coupons module
+## Marketing module
 
 | Method | Route | Access | What it does |
 |---|---|---|---|

@@ -5,18 +5,18 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Coupons;
+namespace VuloCart\Marketing;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Coupons module (the "Marketing" card): percentage and fixed-amount discount codes, with an optional minimum order,
+ * Marketing module: percentage and fixed-amount discount codes, with an optional minimum order,
  * usage limit and expiry date. Managed under Marketing → Coupons; the shopper applies a code in the checkout's order
  * summary. Up to five codes per order, each optionally limited to some products or categories, taken off the products
  * (not shipping or tax).
  *
- * With vulocart-pro, its gift cards, pricing rules, abandoned checkouts, checkout links, upsells and order bumps switch on with the
- * same card (the companions map in `Modules`).
+ * With vulocart-pro, Pro's own `modules/Marketing` (pricing rules, abandoned checkouts, checkout links, upsells, gift
+ * cards) starts with it.
  *
  * @class       Module class
  * @version     1.0.0
@@ -25,11 +25,9 @@ defined( 'ABSPATH' ) || exit;
 class Module {
 
     /**
-     * Creates the coupons table, the discount and its routes.
+     * Creates the discount and its routes.
      */
     public function __construct() {
-        new Install();
-
         $coupons   = new CouponRepository();
         $discounts = new Discounts( $coupons );
 

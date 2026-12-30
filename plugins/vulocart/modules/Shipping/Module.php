@@ -24,12 +24,9 @@ defined( 'ABSPATH' ) || exit;
 class Module {
 
     /**
-     * Creates the zone tables, the shipping service (`VuloCart()->shipping_service`), its routes and the checkout's
-     * Shipping step.
+     * Creates the shipping service (`VuloCart()->shipping_service`), its routes and the checkout's Shipping step.
      */
     public function __construct() {
-        new Install();
-
         $zones   = new Application\ZoneRepository();
         $service = new Application\ShippingService( $zones );
 

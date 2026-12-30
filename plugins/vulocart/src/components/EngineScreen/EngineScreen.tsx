@@ -2,7 +2,7 @@
 import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../Modules';
+import MODULES_CATALOG, { isModuleCatalogEntry } from '../Modules';
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
@@ -141,7 +141,7 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 	// (Utill::is_data_populated()). Either missing, a Pro page shows what Pro adds and the Pro popup.
 	const needsUpgrade = !! view.pro && ( ! view.module || ! vulocartLocalizer.pro_version || ! vulocartLocalizer.is_data_populated );
 	// The name Settings → Modules shows for it, so the message says exactly which module to switch on.
-	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( module ) => module.id === moduleCardId( view.module ?? '' ) )?.name;
+	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( module ) => module.id === view.module )?.name;
 	const settingsUrl = `${ vulocartLocalizer.adminUrl }admin.php?page=vulocart#&tab=settings&subtab=`;
 	const preview = compact ? undefined : previewNode ?? previewFor( previewKey, view.module );
 

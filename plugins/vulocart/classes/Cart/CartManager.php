@@ -22,12 +22,9 @@ defined( 'ABSPATH' ) || exit;
 class CartManager {
 
     /**
-     * Creates the cart tables, the cart service (`VuloCart()->cart_service`), the cart routes and the daily expired-cart
-     * cleanup.
+     * Creates the cart service (`VuloCart()->cart_service`), the cart routes and the daily expired-cart cleanup.
      */
     public function __construct() {
-        new Install();
-
         VuloCart()->service_container->singleton(
             CartRepositoryInterface::class,
             function () {

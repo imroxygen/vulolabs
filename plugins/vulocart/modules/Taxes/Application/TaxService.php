@@ -238,7 +238,7 @@ class TaxService {
         }
 
         /**
-         * Lets a discount lower what each line is taxed on. Free's Coupons module spreads the applied coupon across
+         * Lets a discount lower what each line is taxed on. Free's Marketing module spreads the applied coupon across
          * the lines, so tax is charged on the discounted price.
          *
          * @param array<int, array{product_id: int, amount: float, taxable: bool, tax_class: string, tax_code: string}> $items Lines, `amount` being price × quantity.

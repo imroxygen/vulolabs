@@ -29,12 +29,10 @@ defined( 'ABSPATH' ) || exit;
 class Module {
 
 	/**
-	 * Creates the usage log table, the VuloCloud connection (which registers the connect callback),
-	 * `VuloCart()->ai_client` and the AI routes, which read the usage log off that client.
+	 * Creates the VuloCloud connection (which registers the connect callback), `VuloCart()->ai_client` and the AI
+	 * routes, which read the usage log off that client.
 	 */
 	public function __construct() {
-		new Install();
-
 		// Its constructor also registers the connect-broker callback endpoint.
 		$connection = new VuloCloudConnection();
 

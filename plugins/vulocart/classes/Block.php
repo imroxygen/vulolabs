@@ -185,22 +185,15 @@ class Block {
         $settings   = Utill::settings();
         $configured = (string) $settings['checkout_delivery'];
 
-        // A delivery style only takes effect when the module that draws it is switched on.
-        $modules = array(
-            'popup'     => 'popup-checkout',
-            'drawer'    => 'drawer-checkout',
-            'hosted'    => 'hosted-checkout',
-            'one_click' => 'one-click-checkout',
-        );
-
-        if ( ! isset( $modules[ $configured ] ) || ! VuloCart()->modules->is_active( $modules[ $configured ] ) ) {
+        // Every style but the page is drawn by VuloCart Pro, so it only takes effect while Pro is licensed.
+        if ( ! in_array( $configured, array( 'popup', 'drawer', 'hosted', 'one_click' ), true ) || ! VuloCart()->util->vulocart_is_data_populated() ) {
             $configured = 'page';
         }
 
         /**
          * Filters the checkout delivery style.
          *
-         * @param string $delivery The style chosen in Settings → Checkout (`page` unless its module is on).
+         * @param string $delivery The style chosen in Settings → Checkout (`page` unless Pro is licensed).
          */
         $delivery = (string) apply_filters( 'vulocart_checkout_delivery', $configured );
 
@@ -409,8 +402,8 @@ class Block {
             'checkoutMode'           => $this->resolve_checkout_mode( (string) $settings['checkout_mode'] ),
             'checkoutSteps'          => $this->checkout_list( $settings['checkout_steps'], array( 'customer', 'address', 'shipping', 'payment', 'review' ), array( 'customer', 'payment' ) ),
             'checkoutFields'         => $this->checkout_list( array_merge( (array) $settings['checkout_fields'], 'hidden' === $settings['checkout_phone'] ? array() : array( 'phone' ) ), array( 'name', 'phone', 'address_2' ), array() ),
-            // The order summary's coupon field, while the Coupons module ("Marketing" card) is on.
-            'couponsEnabled'         => VuloCart()->modules->is_active( 'coupons' ),
+            // The order summary's coupon field, while the Marketing module is on.
+            'couponsEnabled'         => VuloCart()->modules->is_active( 'marketing' ),
             // Settings → General currency position and separators, for src/blocks/shared/money.ts.
             'priceFormat'            => \VuloCart\Storefront\ProductView::price_format(),
         );

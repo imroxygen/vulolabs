@@ -258,7 +258,7 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 					<SectionComponent
 						icon="payment"
 						title={ __( 'Payment methods', 'vulocart' ) }
-						desc={ __( 'Turn on the ways buyers can pay. Card gateways from Pro appear here once their module is active.', 'vulocart' ) }
+						desc={ __( 'Turn on the ways buyers can pay. Card gateways from Pro appear here while Pro is licensed.', 'vulocart' ) }
 					/>
 				</div> }
 				<div className={ methodsOnly ? undefined : 'settings-right-section' }>

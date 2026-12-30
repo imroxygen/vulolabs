@@ -23,11 +23,9 @@ defined( 'ABSPATH' ) || exit;
 class Module {
 
     /**
-     * Creates the tax rates table, the tax service (`VuloCart()->tax_service`) and the tax routes.
+     * Creates the tax service (`VuloCart()->tax_service`) and the tax routes.
      */
     public function __construct() {
-        new Install();
-
         $service = new Application\TaxService( new Application\RateRepository() );
 
         VuloCart()->tax_service = $service;

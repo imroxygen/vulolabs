@@ -7,6 +7,7 @@
 
 namespace VuloCart\Cart;
 
+use VuloCart\VuloCartException;
 use VuloCart\Product\ProductService;
 use VuloCart\Product\PriceCatalog;
 use VuloCart\Currency;
@@ -55,13 +56,13 @@ class CartService {
      * CartService constructor.
      *
      * @param CartRepositoryInterface $repository    Resolved via VuloCart's ServiceContainer, not `new`d directly.
-     * @param ProductService         $product_service  Used to validate a product exists and to snapshot its current price.
+     * @param ProductService          $product_service  Used to validate a product exists and to snapshot its current price.
      * @param EventDispatcher         $events         Broadcasts what happened; never decides what should happen.
      */
     public function __construct( CartRepositoryInterface $repository, ProductService $product_service, EventDispatcher $events ) {
-        $this->repository       = $repository;
+        $this->repository      = $repository;
         $this->product_service = $product_service;
-        $this->events           = $events;
+        $this->events          = $events;
     }
 
     /**
@@ -110,7 +111,7 @@ class CartService {
      * @return Cart
      * @throws \InvalidArgumentException If no published product with $product_id exists, or $price_id is not one of its
      *                                   prices, or that price cannot be bought (inactive, or its type's plugin is off).
-     * @throws CartItemRejected If a `vulocart_add_to_cart_validation` listener refuses the line.
+     * @throws VuloCartException If a `vulocart_add_to_cart_validation` listener refuses the line.
      */
     public function add_item( $token, $product_id, $quantity, $price_id = null, array $item_data = array() ) {
         $cart = $this->repository->find_by_token( $token );
@@ -135,7 +136,7 @@ class CartService {
      * @param array       $item_data  Shopper choices.
      * @return Cart
      * @throws \InvalidArgumentException See add_item().
-     * @throws CartItemRejected See add_item().
+     * @throws VuloCartException See add_item().
      */
     private function write_item( $token, $product_id, $quantity, $price_id, array $item_data ) {
         $product = $this->product_service->get_product( $product_id );
@@ -148,7 +149,7 @@ class CartService {
         $blocked = \VuloCart\RestAPI\Controllers\ProductTypes::purchase_block_reason( $product );
 
         if ( null !== $blocked ) {
-            throw new CartItemRejected( esc_html( $blocked ) );
+            throw new VuloCartException( esc_html( $blocked ) );
         }
 
         $price = $product->find_price( $price_id );
@@ -172,7 +173,7 @@ class CartService {
         $error = apply_filters( 'vulocart_add_to_cart_validation', null, $product, $price, $quantity, $item_data, $token );
 
         if ( is_wp_error( $error ) ) {
-            throw new CartItemRejected( esc_html( $error->get_error_message() ) );
+            throw new VuloCartException( esc_html( $error->get_error_message() ) );
         }
 
         /**
@@ -194,7 +195,7 @@ class CartService {
         $existing = null;
 
         // An empty cart takes the currency the shopper uses now.
-        if ( ! $cart->items && $cart->currency !== Currency::scope() ) {
+        if ( ! $cart->items && Currency::scope() !== $cart->currency ) {
             $cart->currency = Currency::scope();
             $this->repository->set_currency( $cart->id, $cart->currency );
         }
@@ -240,10 +241,7 @@ class CartService {
             $this->repository->insert_item( $item );
         }
 
-        $this->repository->touch( $cart->id );
-        $this->events->dispatch( 'cart_updated', array( 'cart_token' => $token ) );
-
-        return $this->repository->find_by_token( $token );
+        return $this->updated( $cart->id, $token );
     }
 
     /**
@@ -371,7 +369,7 @@ class CartService {
      * @param int    $item_id  Line item id.
      * @param int    $quantity New quantity.
      * @return Cart
-     * @throws CartItemRejected If a `vulocart_cart_item_quantity_validation` listener refuses the new quantity.
+     * @throws VuloCartException If a `vulocart_cart_item_quantity_validation` listener refuses the new quantity.
      */
     public function update_item_quantity( $token, $item_id, $quantity ) {
         $cart = $this->get_or_create_cart( $token );
@@ -393,7 +391,7 @@ class CartService {
                     $error = apply_filters( 'vulocart_cart_item_quantity_validation', null, $item, $quantity, $token );
 
                     if ( is_wp_error( $error ) ) {
-                        throw new CartItemRejected( esc_html( $error->get_error_message() ) );
+                        throw new VuloCartException( esc_html( $error->get_error_message() ) );
                     }
 
                     $item->quantity = $quantity;
@@ -403,10 +401,7 @@ class CartService {
             }
         }
 
-        $this->repository->touch( $cart->id );
-        $this->events->dispatch( 'cart_updated', array( 'cart_token' => $token ) );
-
-        return $this->repository->find_by_token( $token );
+        return $this->updated( $cart->id, $token );
     }
 
     /**
@@ -420,10 +415,8 @@ class CartService {
         $cart = $this->get_or_create_cart( $token );
 
         $this->repository->delete_item( $cart->id, $item_id );
-        $this->repository->touch( $cart->id );
-        $this->events->dispatch( 'cart_updated', array( 'cart_token' => $token ) );
 
-        return $this->repository->find_by_token( $token );
+        return $this->updated( $cart->id, $token );
     }
 
     /**
@@ -436,7 +429,19 @@ class CartService {
         $cart = $this->get_or_create_cart( $token );
 
         $this->repository->delete_items( $cart->id );
-        $this->repository->touch( $cart->id );
+
+        return $this->updated( $cart->id, $token );
+    }
+
+    /**
+     * Marks a cart as just-changed, announces that, and returns it as stored.
+     *
+     * @param int    $cart_id Cart id.
+     * @param string $token   Opaque client-held cart identity.
+     * @return Cart
+     */
+    private function updated( $cart_id, $token ) {
+        $this->repository->touch( $cart_id );
         $this->events->dispatch( 'cart_updated', array( 'cart_token' => $token ) );
 
         return $this->repository->find_by_token( $token );

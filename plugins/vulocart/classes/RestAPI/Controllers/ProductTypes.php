@@ -96,8 +96,8 @@ class ProductTypes extends \WP_REST_Controller {
             'view'   => 'bookings',
         ),
         'gift_card'    => array(
-            'module' => 'gift-cards',
-            'label'  => 'Gift Cards',
+            'module' => 'marketing',
+            'label'  => 'Marketing',
             'page'   => 'products',
             'view'   => 'gift-cards',
         ),
@@ -138,7 +138,7 @@ class ProductTypes extends \WP_REST_Controller {
             'view'   => 'donations',
         ),
         'license'      => array(
-            'module' => 'licensing',
+            'module' => 'software-licensing',
             'label'  => 'Software Licensing',
             'page'   => 'orders',
             'view'   => 'licenses',
@@ -151,10 +151,10 @@ class ProductTypes extends \WP_REST_Controller {
      * @var array<string, string>
      */
     const MODULE_LABELS = array(
-        'product-variants' => 'Product Variants',
-        'licensing'        => 'Software Licensing',
-        'pro'              => 'VuloCart Pro',
-        'auctions'         => 'Auctions',
+        'product-variants'   => 'Product Variants',
+        'software-licensing' => 'Software Licensing',
+        'pro'                => 'VuloCart Pro',
+        'auctions'           => 'Auctions',
     );
 
     /**
@@ -174,7 +174,7 @@ class ProductTypes extends \WP_REST_Controller {
             'made_to_order' => 'pro',
             'auction'       => 'auctions',
         ),
-        'digital'  => array( 'software' => 'licensing' ),
+        'digital'  => array( 'software' => 'software-licensing' ),
     );
 
     /**

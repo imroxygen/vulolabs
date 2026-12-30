@@ -98,7 +98,7 @@ interface VuloCartFrontendData {
 	checkoutSteps: string[];
 	/** The optional checkout fields turned on: name, phone, address_2. */
 	checkoutFields: string[];
-	/** Whether the order summary offers a coupon field (the Coupons module is on). */
+	/** Whether the order summary offers a coupon field (the Marketing module is on). */
 	couponsEnabled?: boolean;
 	/** Settings → General currency position and separators (src/blocks/shared/money.ts). */
 	priceFormat?: import( './blocks/shared/money' ).PriceFormat;

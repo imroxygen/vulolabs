@@ -25,16 +25,16 @@ export default {
 		},
 		{
 			key: 'checkout_delivery',
-			// A toggle group, not a select: zyra only locks a single option (Pro tag, "module off" tag, popup) in this type.
+			// A toggle group, not a select: zyra only locks a single option (Pro tag, popup) in this type.
 			type: 'choice-toggle',
 			label: __( 'Open checkout as', 'vulocart' ),
 			settingDescription: __( 'A checkout page of its own by default. A popup, a side drawer, a hosted page or one-click buying need VuloCart Pro.', 'vulocart' ),
 			options: [
 				{ key: 'page', label: __( 'Page', 'vulocart' ), value: 'page' },
-				{ key: 'popup', label: __( 'Popup', 'vulocart' ), value: 'popup', proSetting: true, moduleEnabled: 'popup-checkout' },
-				{ key: 'drawer', label: __( 'Drawer', 'vulocart' ), value: 'drawer', proSetting: true, moduleEnabled: 'drawer-checkout' },
-				{ key: 'hosted', label: __( 'Hosted', 'vulocart' ), value: 'hosted', proSetting: true, moduleEnabled: 'hosted-checkout' },
-				{ key: 'one_click', label: __( 'One-click', 'vulocart' ), value: 'one_click', proSetting: true, moduleEnabled: 'one-click-checkout' },
+				{ key: 'popup', label: __( 'Popup', 'vulocart' ), value: 'popup', proSetting: true },
+				{ key: 'drawer', label: __( 'Drawer', 'vulocart' ), value: 'drawer', proSetting: true },
+				{ key: 'hosted', label: __( 'Hosted', 'vulocart' ), value: 'hosted', proSetting: true },
+				{ key: 'one_click', label: __( 'One-click', 'vulocart' ), value: 'one_click', proSetting: true },
 			],
 		},
 		{

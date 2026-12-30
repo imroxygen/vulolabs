@@ -23,12 +23,9 @@ defined( 'ABSPATH' ) || exit;
 class OrderManager {
 
     /**
-     * Creates the order tables now; the order service itself is created later on `vulocart_loaded` (see
-     * wire_services()).
+     * Creates the order service later on `vulocart_loaded` (see wire_services()).
      */
     public function __construct() {
-        new Install();
-
         add_action( 'vulocart_loaded', array( $this, 'wire_services' ) );
         add_filter( 'vulocart_order_sections', array( Tracking::class, 'order_section' ), 10, 2 );
     }

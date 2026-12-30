@@ -251,8 +251,8 @@ class Test_Product_Stock extends TestCase {
 		$unpaid  = $this->place_order( $this->cart( array( array( $product, 2 ) ) ) );
 		$wpdb->update( $orders, array( 'payment_status' => 'paid' ), array( 'id' => $paid->id ) );
 
-		update_option( \VuloCart\Order\Install::TABLE_SCHEMA_VERSION_OPTION, '1.0.0' );
-		( new \VuloCart\Order\Install() )->maybe_create_tables();
+		update_option( \VuloCart\Install::TABLE_VERSIONS['order'][0], '1.0.0' );
+		\VuloCart\Install::create_order_tables();
 
 		try {
 			$this->assertSame( '', $wpdb->last_error );

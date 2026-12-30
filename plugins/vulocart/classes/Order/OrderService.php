@@ -7,6 +7,7 @@
 
 namespace VuloCart\Order;
 
+use VuloCart\VuloCartException;
 use VuloCart\Product\ProductService;
 use VuloCart\Cart\CartService;
 use VuloCart\EventDispatcher;
@@ -60,7 +61,7 @@ class OrderService {
      *
      * @param OrderRepositoryInterface $repository    Resolved via VuloCart's ServiceContainer, not `new`d directly.
      * @param CartService              $cart_service   Used to read a cart's current items and clear it once converted.
-     * @param ProductService          $product_service  Used to snapshot each line item's title at order-creation time.
+     * @param ProductService           $product_service  Used to snapshot each line item's title at order-creation time.
      * @param EventDispatcher          $events         Broadcasts what happened; never decides what should happen.
      */
     public function __construct(
@@ -69,10 +70,10 @@ class OrderService {
         ProductService $product_service,
         EventDispatcher $events
     ) {
-        $this->repository       = $repository;
-        $this->cart_service     = $cart_service;
+        $this->repository      = $repository;
+        $this->cart_service    = $cart_service;
         $this->product_service = $product_service;
-        $this->events           = $events;
+        $this->events          = $events;
     }
 
     /**
@@ -138,19 +139,19 @@ class OrderService {
      * rule every other optional module in this plugin follows), persists
      * the order, clears the source cart, and broadcasts `order_created`.
      *
-     * @param string                     $cart_token       Opaque client-held cart identity.
-     * @param string|null                $customer_email   Buyer's email, if given.
-     * @param string|null                $customer_name    Buyer's display name, if given.
-     * @param string|null                $customer_phone   Buyer's phone number, if given.
-     * @param int|null                   $customer_user_id The WP user id placing this order, if logged in.
-     * @param array<string, mixed>|null  $billing_address  Sanitized billing address, if given.
-     * @param array<string, mixed>|null  $shipping_address Sanitized shipping address, if given (null = same as billing).
-     * @param string|null                $shipping_method  Chosen shipping method id.
-     * @param string|null                $payment_method   Chosen payment method id.
-     * @param string|null                $payment_intent_id A payment intent id from `POST /payment/intent`, when the chosen gateway needed one (Payment\PaymentService's own docblock explains the two charge paths).
+     * @param string                    $cart_token       Opaque client-held cart identity.
+     * @param string|null               $customer_email   Buyer's email, if given.
+     * @param string|null               $customer_name    Buyer's display name, if given.
+     * @param string|null               $customer_phone   Buyer's phone number, if given.
+     * @param int|null                  $customer_user_id The WP user id placing this order, if logged in.
+     * @param array<string, mixed>|null $billing_address  Sanitized billing address, if given.
+     * @param array<string, mixed>|null $shipping_address Sanitized shipping address, if given (null = same as billing).
+     * @param string|null               $shipping_method  Chosen shipping method id.
+     * @param string|null               $payment_method   Chosen payment method id.
+     * @param string|null               $payment_intent_id A payment intent id from `POST /payment/intent`, when the chosen gateway needed one (Payment\PaymentService's own docblock explains the two charge paths).
      * @return Order
      * @throws \InvalidArgumentException If the cart doesn't exist or has no items.
-     * @throws \VuloCart\Cart\CartItemRejected If a line can no longer be bought, the shipping method is missing or not offered, or the payment fails. The cart is kept and no order remains.
+     * @throws VuloCartException If a line can no longer be bought, the shipping method is missing or not offered, or the payment fails. The cart is kept and no order remains.
      */
     public function create_from_cart(
         $cart_token,
@@ -168,12 +169,12 @@ class OrderService {
 
         // One order at a time per cart: a second click must neither pay twice nor return the first order's payment.
         if ( ! Lock::acquire( $lock ) ) {
-            throw new \VuloCart\Cart\CartItemRejected( esc_html__( 'Your order is already being placed. Please wait a moment.', 'vulocart' ) );
+            throw new VuloCartException( esc_html__( 'Your order is already being placed. Please wait a moment.', 'vulocart' ) );
         }
 
         try {
             return $this->write_order_from_cart( $cart_token, $customer_email, $customer_name, $customer_phone, $customer_user_id, $billing_address, $shipping_address, $shipping_method, $payment_method, $payment_intent_id );
-        } catch ( \InvalidArgumentException $refusal ) {
+        } catch ( VuloCartException | \InvalidArgumentException $refusal ) {
             throw $this->with_payment_returned( $refusal, (string) $payment_intent_id, (string) $cart_token ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped where it is built.
         } finally {
             Lock::release( $lock );
@@ -183,12 +184,12 @@ class OrderService {
     /**
      * Gives the shopper's money back when their order was refused after they paid, and says so.
      *
-     * @param \InvalidArgumentException $refusal    Why the order was refused.
-     * @param string                    $payment_id The payment the order was to be placed with; empty for none.
-     * @param string                    $cart_token The cart.
-     * @return \InvalidArgumentException What to throw instead.
+     * @param \Exception $refusal    Why the order was refused.
+     * @param string     $payment_id The payment the order was to be placed with; empty for none.
+     * @param string     $cart_token The cart.
+     * @return \Exception What to throw instead.
      */
-    private function with_payment_returned( \InvalidArgumentException $refusal, string $payment_id, string $cart_token ): \InvalidArgumentException {
+    private function with_payment_returned( \Exception $refusal, string $payment_id, string $cart_token ): \Exception {
         $payment_service = '' !== $payment_id ? ( VuloCart()->payment_service ?? null ) : null;
 
         if ( ! $payment_service ) {
@@ -196,10 +197,9 @@ class OrderService {
         }
 
         $outcome = $payment_service->return_unused_payment( $payment_id, $cart_token );
-        $shown   = $refusal instanceof \VuloCart\Cart\CartItemRejected;
 
         if ( 'none' === $outcome ) {
-            return $shown ? new OrderRefused( $refusal->getMessage(), true, $refusal ) : $refusal;
+            return new OrderRefused( $refusal->getMessage(), true, $refusal );
         }
 
         $messages = array(
@@ -212,7 +212,7 @@ class OrderService {
         );
 
         return new OrderRefused(
-            ( $shown ? $refusal->getMessage() : esc_html__( 'Your cart is empty.', 'vulocart' ) ) . ' ' . esc_html( $messages[ $outcome ] ),
+            $refusal->getMessage() . ' ' . esc_html( $messages[ $outcome ] ),
             in_array( $outcome, array( 'refunded', 'released' ), true ),
             $refusal
         );
@@ -233,7 +233,7 @@ class OrderService {
      * @param string|null                $payment_intent_id Payment made before the order.
      * @return Order
      * @throws \InvalidArgumentException If the cart doesn't exist or has no items.
-     * @throws \VuloCart\Cart\CartItemRejected If the order is refused.
+     * @throws VuloCartException If the order is refused.
      */
     private function write_order_from_cart(
         $cart_token,
@@ -256,7 +256,7 @@ class OrderService {
         $blocked = $this->cart_service->blocked_line_reason( $cart );
 
         if ( null !== $blocked ) {
-            throw new \VuloCart\Cart\CartItemRejected( esc_html( $blocked ) );
+            throw new VuloCartException( esc_html( $blocked ) );
         }
 
         /**
@@ -281,7 +281,7 @@ class OrderService {
         );
 
         if ( is_wp_error( $error ) ) {
-            throw new \VuloCart\Cart\CartItemRejected( esc_html( $error->get_error_message() ) );
+            throw new VuloCartException( esc_html( $error->get_error_message() ) );
         }
 
         $totals = $this->cart_service->get_totals( $cart );
@@ -301,7 +301,7 @@ class OrderService {
             $shipping_problem = $shipping_service->selection_problem( $shipping_method, $shipping_context );
 
             if ( null !== $shipping_problem ) {
-                throw new \VuloCart\Cart\CartItemRejected( esc_html( $shipping_problem ) );
+                throw new VuloCartException( esc_html( $shipping_problem ) );
             }
 
             $shipping_cost = $shipping_method ? $shipping_service->calculate_cost( $shipping_method, $shipping_context ) : 0.0;
@@ -327,7 +327,7 @@ class OrderService {
             $payment = $payment_service->check_intent_for_order( (string) $payment_intent_id, (string) $cart_token, max( 0.0, $total ), (string) $cart->currency );
 
             if ( is_wp_error( $payment ) ) {
-                throw new \VuloCart\Cart\CartItemRejected( esc_html( $payment->get_error_message() ) );
+                throw new VuloCartException( esc_html( $payment->get_error_message() ) );
             }
 
             // The gateway that took the payment is the one to refund it, and only that payment makes the order paid.
@@ -417,10 +417,16 @@ class OrderService {
         if ( ! $is_free && $payment_service && ( $payment_intent_id || $payment_method ) ) {
             $result = $payment_intent_id
                 ? $payment_service->finalize_intent_for_order( $order->id, (string) $payment_intent_id )
-                : $payment_service->authorize_for_order( (string) $payment_method, $order->id, $order->total, (string) $order->currency, array(
-                    'customer_email' => $customer_email,
-                    'customer_name'  => $customer_name,
-                ) );
+                : $payment_service->authorize_for_order(
+                    (string) $payment_method,
+                    $order->id,
+                    $order->total,
+                    (string) $order->currency,
+                    array(
+						'customer_email' => $customer_email,
+						'customer_name'  => $customer_name,
+                    )
+                );
 
             $failed = $result
                 ? ! in_array( $result->to_order_payment_status(), array( PaymentStatus::PAID, PaymentStatus::PENDING ), true )
@@ -431,7 +437,7 @@ class OrderService {
             if ( $failed ) {
                 $this->repository->delete( (int) $order->id );
 
-                throw new \VuloCart\Cart\CartItemRejected( esc_html( $result && $result->error_message ? $result->error_message : __( 'The payment was not completed. Please pay again.', 'vulocart' ) ) );
+                throw new VuloCartException( esc_html( $result && $result->error_message ? $result->error_message : __( 'The payment was not completed. Please pay again.', 'vulocart' ) ) );
             }
 
             if ( $result ) {
@@ -683,10 +689,10 @@ class OrderService {
      * from a plain `{product_id, quantity}[]` array instead of a Cart.
      *
      * @param array{product_id: int, quantity: int, unit_price?: float, title?: string, meta?: array}[] $items Products and quantities to snapshot onto the order. `unit_price`, `title` and `meta` are for internal callers (a subscription renewal bills its own snapshotted amount, not today's product price); the admin REST route never passes them.
-     * @param string|null                              $customer_email Buyer's email, if given.
-     * @param string|null                              $customer_name  Buyer's display name, if given.
-     * @param string|null                              $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
-     * @param array<string, mixed>                     $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered; `currency`, what the amounts are in (the first product's by default); `charges`, amounts besides products, shipping and tax, see OrderCharges.
+     * @param string|null                                                                               $customer_email Buyer's email, if given.
+     * @param string|null                                                                               $customer_name  Buyer's display name, if given.
+     * @param string|null                                                                               $payment_method Chosen payment method id, if this order is already paid (a recurring-billing engine's own renewal order, for instance) - left null for a genuine draft with nothing charged yet.
+     * @param array<string, mixed>                                                                      $details        For internal callers that write a finished order rather than a draft (a subscription renewal): `fulfillment_status`, `customer_phone`, `customer_user_id`, `billing_address`, `shipping_address`, `shipping_method`, and `shipping_cost` and `tax_amount`, which are added to the total; `tax`, what TaxService::calculate_cart() answered; `currency`, what the amounts are in (the first product's by default); `charges`, amounts besides products, shipping and tax, see OrderCharges.
      * @return Order
      * @throws \InvalidArgumentException If $items is empty or references no valid product.
      */
@@ -726,15 +732,15 @@ class OrderService {
                 $unit_price = max( 0.0, (float) apply_filters( 'vulocart_manual_order_unit_price', null === $product->price ? 0.0 : (float) $product->price, $product ) );
             }
 
-            $currency   = $currency ?? $product->currency;
+            $currency = $currency ?? $product->currency;
 
             $snapshots[] = array(
                 'product_id' => $product->id,
-                'title'       => isset( $item['title'] ) && '' !== $item['title'] ? sanitize_text_field( (string) $item['title'] ) : $product->title,
-                'quantity'    => $quantity,
-                'unit_price'  => $unit_price,
-                'currency'    => $currency,
-                'meta'        => isset( $item['meta'] ) && is_array( $item['meta'] ) ? $item['meta'] : array(),
+                'title'      => isset( $item['title'] ) && '' !== $item['title'] ? sanitize_text_field( (string) $item['title'] ) : $product->title,
+                'quantity'   => $quantity,
+                'unit_price' => $unit_price,
+                'currency'   => $currency,
+                'meta'       => isset( $item['meta'] ) && is_array( $item['meta'] ) ? $item['meta'] : array(),
             );
 
             $subtotal += $unit_price * $quantity;
@@ -866,7 +872,7 @@ class OrderService {
 
         foreach ( array( 'customer_name', 'customer_phone', 'shipping_method', 'payment_method' ) as $key ) {
             if ( array_key_exists( $key, $fields ) ) {
-                $value        = sanitize_text_field( (string) $fields[ $key ] );
+                $value       = sanitize_text_field( (string) $fields[ $key ] );
                 $order->$key = '' === $value ? null : $value;
             }
         }

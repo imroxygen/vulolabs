@@ -94,7 +94,7 @@ tests_add_filter(
 		// The modules a new store gets; not AI or MCP, which talk to other services.
 		update_option(
 			'vulocart_all_active_module_list',
-			array( 'shipping', 'taxes', 'coupons', 'product-variants', 'product-reviews' )
+			array( 'shipping', 'taxes', 'marketing', 'product-variants', 'product-reviews' )
 		);
 		update_option( 'vulocart_modules_seeded', true );
 
