@@ -103,8 +103,10 @@ const Company: React.FC = () => {
 	const defaultTableProps = {
 		headers,
 		hideHeader: true,
-		rows: dummyCompanies,
-		totalRows: dummyCompanies.length,
+		rows: moowoodleAppLocalizer.is_data_populated ? [] : dummyCompanies,
+		totalRows: moowoodleAppLocalizer.is_data_populated
+			? 0
+			: dummyCompanies.length,
 		search: {
 			placeholder: __('Search...', 'moowoodle'),
 		},
