@@ -138,7 +138,7 @@ class EddMigrator extends AbstractMigrator {
 			'products'   => __( 'Products', 'vulocart' ),
 		);
 
-		if ( $modules->is_active( 'coupons' ) ) {
+		if ( $modules->is_active( 'marketing' ) ) {
 			$steps['coupons'] = __( 'Discount codes', 'vulocart' );
 		}
 
@@ -813,7 +813,7 @@ class EddMigrator extends AbstractMigrator {
 
 		$code       = (string) $discount->get_code();
 		$label      = $this->label( __( 'Discount code', 'vulocart' ), $code, $source_id );
-		$repository = new \VuloCart\Coupons\CouponRepository();
+		$repository = new \VuloCart\Marketing\CouponRepository();
 		$existing   = $repository->find_by_code( $code );
 
 		if ( $existing ) {

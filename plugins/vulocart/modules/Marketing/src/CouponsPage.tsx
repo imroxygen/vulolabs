@@ -39,7 +39,7 @@ function statusOf( row: Coupon ): string {
 	return isExpired( row ) || isUsedUp( row ) ? 'ended' : 'active';
 }
 
-/** Marketing → Coupons: discount codes a shopper enters at checkout (the Coupons module). */
+/** Marketing → Coupons: discount codes a shopper enters at checkout (the Marketing module). */
 export function CouponsPage() {
 	const [ products, setProducts ] = useState< { id: number; title: string }[] >( [] );
 	const [ categories, setCategories ] = useState< { slug: string; name: string }[] >( [] );

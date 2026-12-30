@@ -9,6 +9,7 @@ Every hook, filter and JavaScript slot that vulocart-pro and third parties use t
 | `vulocart_loaded` | action | none | Fired at the end of `VuloCart::init_classes()`. Anything that depends on the free plugin boots here |
 | `vulocart_module_sources` | filter | `array( array( 'path' => …, 'namespace' => … ) )` | Add a folder of modules. The path must end with a slash; the namespace is the root of the module classes |
 | `vulocart_module_companions` | filter | `array<card, string[]>` | Modules that switch on and off with a Modules-screen card |
+| `vulocart_renamed_module_ids` | filter | `array<old id, new id>` | Module ids whose folder was renamed; the stored active list is moved to the new id once |
 | `vulocart_activated_module_{id}` | action | the module instance | Fired for each active module on every request. Create tables here (guard with a schema version) |
 | `vulocart_deactivated_module_{id}` | action | the module instance | Fired when an admin switches a module off |
 | `vulocart_after_installed` | action | none | Fired once the core tables are created |
@@ -60,10 +61,10 @@ Two plain actions (not dispatched events) report stock going down: `vulocart_pro
 | `vulocart_tax_calculation` | filter | `null`, `$context` | A tax provider returns the whole result array (with `amount`), or null to use the built-in rates |
 | `vulocart_settings_defaults` | filter | `[]` | What `GET /settings` answers for a module's own settings until they are saved |
 | `vulocart_tax_exempt` | filter | `false`, `$context` | Return true to make an order tax-free |
-| `vulocart_tax_items` | filter | `$items`, `$extra` | The lines tax is worked out on (`product_id`, `amount` = price × quantity, `taxable`, `tax_class`, `tax_code`), before any provider sees them. The Coupons module lowers each `amount` by its share of the discount. `$extra` has `cart_token` and `customer_email` |
+| `vulocart_tax_items` | filter | `$items`, `$extra` | The lines tax is worked out on (`product_id`, `amount` = price × quantity, `taxable`, `tax_class`, `tax_code`), before any provider sees them. The Marketing module lowers each `amount` by its share of the discount. `$extra` has `cart_token` and `customer_email` |
 | `vulocart_tax_item_split` | filter | `[]`, `$item` | The products a line stands for, when each is taxed its own way: `{product_id, share, label, ships}[]`. The line's amount, discounts taken off, is divided by `share` and each part is taxed as its product. The result keeps one entry per line, with the parts in `split` |
 | `vulocart_coupon_line_eligible` | filter | `true`, `$line` | Return false to keep coupons off a cart line (donations with Pro) |
-| `vulocart_order_total` | filter | `$total`, `$context` | Change an order's total (the Coupons module; gift cards with Pro). Used by order creation, the Review summary and the payment intent alike, so all three agree. A total of 0 or less places the order as paid with payment method `free` and no gateway call; `POST /payment/intent` refuses it (`vulocart_nothing_to_pay`) |
+| `vulocart_order_total` | filter | `$total`, `$context` | Change an order's total (the Marketing module; gift cards with Pro). Used by order creation, the Review summary and the payment intent alike, so all three agree. A total of 0 or less places the order as paid with payment method `free` and no gateway call; `POST /payment/intent` refuses it (`vulocart_nothing_to_pay`) |
 | `vulocart_privacy_erase_order_data` | filter | `false` | Whether Tools → Erase Personal Data also anonymises the person's finished orders (completed, cancelled, refunded or failed): name, email, phone, account link, addresses, and the email on their download links. Off by default, so orders stay for the store's records |
 | `vulocart_order_timeline` | filter | `$events`, `$order_id` | Add entries to an order's timeline |
 | `vulocart_generate_sku` | filter | `$generate`, `$product` | Return false to leave a product saved without a SKU without one |

@@ -32,32 +32,9 @@ export interface ModuleCatalogSeparator {
 
 export type ModuleCatalogItem = ModuleCatalogEntry | ModuleCatalogSeparator;
 
-/**
- * Modules that have no card of their own: each switches on and off with the card named here (the companions map in
- * `Modules::with_companions()`). Lets a "turn on the X module" prompt for a page name and activate the card.
- */
-export const MODULE_CARD_OF: Record< string, string > = {
-	fulfillment: 'shipping',
-	'tax-ids': 'taxes',
-	'gift-cards': 'coupons',
-	'pricing-rules': 'coupons',
-	'abandoned-checkout': 'coupons',
-	'checkout-links': 'coupons',
-	upsells: 'coupons',
-	'stock-alerts': 'inventory',
-	'catalog-ai': 'ai',
-	'checkout-ai': 'ai',
-	'support-ai': 'ai',
-	'vector-search': 'ai',
-	'mcp-server': 'mcp',
-};
-
 export const isModuleCatalogEntry = (
 	item: ModuleCatalogItem
 ): item is ModuleCatalogEntry => ! ( 'type' in item );
-
-/** The card that switches a module: the module itself when it has one, else the card it belongs to. */
-export const moduleCardId = ( id: string ): string => MODULE_CARD_OF[ id ] ?? id;
 
 const MODULES_CATALOG: {
 	category: boolean;
@@ -165,7 +142,7 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
-			id: 'bulk-editor',
+			id: 'product-tools',
 			settingsLink: '?page=products',
 			icon: 'bulk-action',
 			name: __( 'Product tools', 'vulocart' ),
@@ -184,7 +161,7 @@ const MODULES_CATALOG: {
 			],
 		},
 		{
-			id: 'passport',
+			id: 'digital-product-passport',
 			settingsLink: '?page=products',
 			icon: 'identity-verification',
 			name: __( 'Digital Product Passport', 'vulocart' ),
@@ -233,7 +210,7 @@ const MODULES_CATALOG: {
 			label: __( 'Sales & Marketing', 'vulocart' ),
 		},
 		{
-			id: 'coupons',
+			id: 'marketing',
 			settingsLink: '?page=marketing&view=coupons',
 			icon: 'coupon',
 			name: __( 'Marketing', 'vulocart' ),
@@ -474,7 +451,7 @@ const MODULES_CATALOG: {
 		},
 
 		{
-			id: 'licensing',
+			id: 'software-licensing',
 			settingsLink: '?page=orders&view=licenses',
 			icon: 'identity-verification',
 			name: __( 'Software Licensing', 'vulocart' ),

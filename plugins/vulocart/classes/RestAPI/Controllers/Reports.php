@@ -582,7 +582,7 @@ class Reports extends \WP_REST_Controller {
 
     /**
      * Which coupon codes were used: orders, the product sales in them and the discount given per code, the biggest first. Read from each
-     * order's `meta.coupons` (Coupons module; `meta.coupon` on orders placed before 1.1). An order that used two codes counts
+     * order's `meta.coupons` (Marketing module; `meta.coupon` on orders placed before 1.1). An order that used two codes counts
      * once for each.
      *
      * @param \DateTimeImmutable $from First day.
@@ -612,7 +612,7 @@ class Reports extends \WP_REST_Controller {
         $codes = array();
 
         foreach ( $rows as $order ) {
-            foreach ( \VuloCart\Coupons\Discounts::order_coupons( json_decode( (string) $order['meta'], true ) ) as $used ) {
+            foreach ( \VuloCart\Marketing\Discounts::order_coupons( json_decode( (string) $order['meta'], true ) ) as $used ) {
                 $code = $used['code'];
 
                 $codes[ $code ] = $codes[ $code ] ?? array(

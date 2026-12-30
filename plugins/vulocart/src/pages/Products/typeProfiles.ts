@@ -25,6 +25,8 @@ export interface TypeDetailField {
 	subtypes?: string[];
 	/** Show only while this module is active. What was saved is kept while it is off. */
 	module?: string;
+	/** Show only while vulocart-pro is active and licensed. */
+	pro?: boolean;
 }
 
 export interface Subtype {
@@ -108,9 +110,9 @@ export const TYPE_PROFILES: TypeProfile[] = [
 			{ key: 'auction_proxy', label: __( 'Bid automatically', 'vulocart' ), kind: 'checkbox', subtypes: [ 'auction' ], hint: __( 'Bidders enter the most they would pay, and the shop bids for them, only as much as it takes to lead.', 'vulocart' ) },
 			{ key: 'auction_extend', label: __( 'Extra time after a late bid (minutes)', 'vulocart' ), kind: 'number', subtypes: [ 'auction' ], hint: __( 'A bid in the last minutes gives the others this much time to answer. Leave blank to always end on time.', 'vulocart' ) },
 			{ key: 'auction_pay_days', label: __( 'Days to pay', 'vulocart' ), kind: 'number', subtypes: [ 'auction' ], hint: __( 'How long the winner has. After that, you can offer it to the next bidder. Leave blank for 5.', 'vulocart' ) },
-			{ key: 'hs_code', label: __( 'Customs code (HS)', 'vulocart' ), kind: 'text', module: 'fulfillment', hint: __( 'For parcels to other countries: the number customs uses for this kind of product, such as 6912.00. Printed on the customs papers of labels you buy.', 'vulocart' ) },
-			{ key: 'made_in', label: __( 'Made in', 'vulocart' ), kind: 'text', module: 'fulfillment', hint: __( 'The two-letter code of the country, such as DE or US. Leave blank if it is your own.', 'vulocart' ) },
-			{ key: 'no_returns', label: __( 'Cannot be returned', 'vulocart' ), kind: 'checkbox', module: 'fulfillment', hint: __( 'Customers cannot ask to return it, for example because it is made for them or cannot be resold for hygiene reasons.', 'vulocart' ) },
+			{ key: 'hs_code', label: __( 'Customs code (HS)', 'vulocart' ), kind: 'text', module: 'shipping', pro: true, hint: __( 'For parcels to other countries: the number customs uses for this kind of product, such as 6912.00. Printed on the customs papers of labels you buy.', 'vulocart' ) },
+			{ key: 'made_in', label: __( 'Made in', 'vulocart' ), kind: 'text', module: 'shipping', pro: true, hint: __( 'The two-letter code of the country, such as DE or US. Leave blank if it is your own.', 'vulocart' ) },
+			{ key: 'no_returns', label: __( 'Cannot be returned', 'vulocart' ), kind: 'checkbox', module: 'shipping', pro: true, hint: __( 'Customers cannot ask to return it, for example because it is made for them or cannot be resold for hygiene reasons.', 'vulocart' ) },
 		],
 	},
 	{
@@ -436,7 +438,7 @@ export function fieldsFor( type: string, subtype: string ): TypeDetailField[] {
 	const active = subtypeFor( type, subtype ).value;
 
 	return profileFor( type ).fields.filter(
-		( field ) => ( ! field.subtypes || field.subtypes.includes( active ) ) && ( ! field.module || vulocartLocalizer.active_modules.includes( field.module ) )
+		( field ) => ( ! field.subtypes || field.subtypes.includes( active ) ) && ( ! field.module || vulocartLocalizer.active_modules.includes( field.module ) ) && ( ! field.pro || !! vulocartLocalizer.is_data_populated )
 	);
 }
 
@@ -451,7 +453,7 @@ export const SUBTYPE_MODULES: Record< string, Record< string, { module: string; 
 		made_to_order: { module: 'pro', name: __( 'VuloCart Pro', 'vulocart' ) },
 		auction: { module: 'auctions', name: __( 'Auctions', 'vulocart' ) },
 	},
-	digital: { software: { module: 'licensing', name: __( 'Software Licensing', 'vulocart' ) } },
+	digital: { software: { module: 'software-licensing', name: __( 'Software Licensing', 'vulocart' ) } },
 };
 
 /** The module a kind needs while it is switched off, or null when the kind can be used. */

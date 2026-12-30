@@ -230,7 +230,7 @@ final class VuloCart {
         $this->container['confirmation'] = new ConfirmationStep();
         $this->container['downloads']    = new DownloadsManager();
 
-        // Shipping, Taxes, Coupons, Product Variants and Product Reviews are activated once on a new install. The flag
+        // Shipping, Taxes, Marketing, Product Variants and Product Reviews are activated once on a new install. The flag
         // is stored, so switching a module off later is respected and it is never turned back on.
         // `$modules_activated_now` stops load_active_modules() from running a second time in the same request, because
         // activate_modules() already calls it.
@@ -238,7 +238,7 @@ final class VuloCart {
 
         if ( ! get_option( 'vulocart_modules_seeded' ) ) {
             $this->container['modules']->activate_modules(
-                array( 'shipping', 'taxes', 'coupons', 'product-variants', 'product-reviews' )
+                array( 'shipping', 'taxes', 'marketing', 'product-variants', 'product-reviews' )
             );
             update_option( 'vulocart_modules_seeded', true );
             $modules_activated_now = true;

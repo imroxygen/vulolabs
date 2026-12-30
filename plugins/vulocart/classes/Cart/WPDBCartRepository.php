@@ -181,12 +181,12 @@ class WPDBCartRepository implements CartRepositoryInterface {
         $wpdb->insert(
             $this->get_cart_items_table(),
             array(
-                'cart_id'     => $item->cart_id,
+                'cart_id'    => $item->cart_id,
                 'product_id' => $item->product_id,
-                'quantity'    => $item->quantity,
-                'unit_price'  => $item->unit_price,
-                'currency'    => $item->currency,
-                'meta'        => wp_json_encode( $item->meta ),
+                'quantity'   => $item->quantity,
+                'unit_price' => $item->unit_price,
+                'currency'   => $item->currency,
+                'meta'       => wp_json_encode( $item->meta ),
             )
         );
 

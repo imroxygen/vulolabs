@@ -26,7 +26,7 @@ They used to be modules. Their old ids stay in `Modules::CORE_MODULE_IDS`, so `V
 | `product-reviews` | `review_service` | uses the core `vulocart_reviews` |
 | `mcp` | none | none |
 | `ai` | `ai_client` | `vulocart_ai_usage_log` |
-| `coupons` | none | `vulocart_coupons` |
+| `marketing` | none | `vulocart_coupons` |
 | `product-variants` | none | `vulocart_product_variants`, `vulocart_product_variant_options`, `vulocart_product_variant_stock_log` |
 
 ## Cart
@@ -37,7 +37,7 @@ They used to be modules. Their old ids stay in `Modules::CORE_MODULE_IDS`, so `V
 - `CartService::add_item()` snapshots the product's price and currency into the line, so a later price change does not alter an item already in the cart. A line is the pair (product, price id).
 - A cart is in one currency. When the shopper changes to another, `follow_shopper()` prices every line again; it does not run while paying (see [EXTENSION-POINTS](EXTENSION-POINTS.md#other-currencies)).
 - `CartService::get_totals()` returns `subtotal` and `total` (equal here); shipping and tax are added when the order is created.
-- `CartCleanupScheduler` registers a daily cron event `vulocart_cleanup_expired_carts` that deletes carts untouched for `cart_expiry_days` (Settings → Checkout, default 14).
+- `CartManager` registers a daily cron event `vulocart_cleanup_expired_carts` that deletes carts untouched for `cart_expiry_days` (Settings → Checkout, default 14).
 - Dispatches `cart_updated`.
 - Routes: `/cart`, `/cart/items`, `/cart/items/{id}`, `/cart/totals`. All public.
 
@@ -85,7 +85,7 @@ They used to be modules. Their old ids stay in `Modules::CORE_MODULE_IDS`, so `V
 - A rate costs `base_cost + max(0, weight − min_weight) × cost_per_weight_unit`, or 0 once the subtotal reaches `free_shipping_threshold`; it applies when `min_weight ≤ weight ≤ max_weight` (no max: no upper limit).
 - `context_for_cart( $cart, $address, $subtotal )` builds the context (address, weight, subtotal) for the order, the Review summary and the payment intent alike, so all three price shipping the same way. Weight is each line's `meta.variant_weight` (Product Variants) or the product's `meta.weight`, times the quantity.
 - The `vulocart_shipping_methods` filter lets another module add methods. vulocart-pro's Fulfillment module adds live carrier quotes here.
-- Zones and rates were vulocart-pro's (Fulfillment) until 2026-12-23. `Install::adopt()` copies `vulocart_pro_ship_zones`/`_rates` once, ids included, into an empty table.
+- Zones and rates were vulocart-pro's (Fulfillment) until 2026-12-23. `VuloCart\Install::adopt()` copies `vulocart_pro_ship_zones`/`_rates` once, ids included, into an empty table.
 - `calculate_cost()` resolves the chosen method id to a cost when the order is created. An unknown id gives 0.0 instead of an error, so an order is never lost over a stale selection.
 - Adds the Shipping step to the checkout.
 - Routes: `GET /shipping/methods` (public; optional `cart_token`, `country`, `state`), and the admin zone and rate routes of `ZonesRest` ([REST-API](REST-API.md#shipping-module)).
@@ -135,16 +135,16 @@ They used to be modules. Their old ids stay in `Modules::CORE_MODULE_IDS`, so `V
 - Switching the module off removes the screen and routes; the stored reviews stay in `vulocart_reviews` and come back when it is switched on again. The domain classes, repository and table stay in core; the module builds `VuloCart()->review_service` only while it is active.
 - Events: `review_submitted`, `review_moderated`.
 
-## Coupons
+## Marketing
 
-**Purpose.** Discount codes shoppers enter at checkout. The card is called **Marketing**; with vulocart-pro it also switches on gift cards, pricing rules, abandoned checkouts, checkout links, upsells and order bumps (the companions map in `Modules`).
+**Purpose.** Coupons: discount codes shoppers enter at checkout. With vulocart-pro, Pro's same-named Marketing module (pricing rules, abandoned checkouts, checkout links, upsells, gift cards) starts with it. Stores that had the old `coupons` id are moved to `marketing` once (`Modules::RENAMED_MODULE_IDS`).
 
 - `CouponRepository` owns `vulocart_coupons`. `problem( $row, $subtotal )` says why a code cannot be used (inactive, expired, used up, below the minimum); `discount()` is a percentage (at most 100) or a fixed amount, never more than the subtotal.
 - `POST /coupons/apply` (public, `X-Cart-Token`) checks the code against the cart and adds it to the checkout session's codes, up to five; `POST /coupons/remove` takes one or all off.
 - `Discounts` takes the discount off on `vulocart_order_total`, which the Review summary, the payment intent and order creation all apply, so every total agrees. On `vulocart_order_created` it records `meta.coupons` on the order (code, discount, and what vulocart-pro needs to lower later payments of a subscription: `amount_type`, `amount`, `payments`, `shares`), counts the uses and clears the session's codes.
-- Admin routes `GET|POST /coupons`, `PATCH|DELETE /coupons/{id}` back Marketing → Coupons (`modules/Coupons/src/`). The checkout's order summary shows the coupon field (`CouponField.tsx`) while the module is on (`vulocartFrontendData.couponsEnabled`).
+- Admin routes `GET|POST /coupons`, `PATCH|DELETE /coupons/{id}` back Marketing → Coupons (`modules/Marketing/src/`). The checkout's order summary shows the coupon field (`CouponField.tsx`) while the module is on (`vulocartFrontendData.couponsEnabled`).
 - The discount comes off the products, not shipping; tax is worked out on the discounted price (`vulocart_tax_items`).
-- Coupons were vulocart-pro's until 2026-12-23. `Install` copies `vulocart_pro_coupons` once, ids included, into an empty table.
+- Coupons were vulocart-pro's until 2026-12-23. `VuloCart\Install` copies `vulocart_pro_coupons` once, ids included, into an empty table.
 
 ## Product Variants
 
@@ -173,7 +173,7 @@ They used to be modules. Their old ids stay in `Modules::CORE_MODULE_IDS`, so `V
 
 **Purpose.** The on/off switch for the store's Model Context Protocol server.
 
-The module has no code beyond its constructor. The server itself is vulocart-pro's McpServer module, which follows this card (`mcp` → `mcp-server` in the companions map). Activating the module unlocks the MCP API key field in Settings → Integrations.
+The module has no code beyond its constructor. The server itself is vulocart-pro's Mcp module, which has the same id and starts with it. Activating the module unlocks the MCP API key field in Settings → Integrations.
 
 ## AI
 
@@ -187,7 +187,7 @@ The module has no code beyond its constructor. The server itself is vulocart-pro
 
 1. Create `modules/MyModule/Module.php` (a part every store needs belongs in `classes/` instead) in namespace `VuloCart\MyModule` (or, in a plugin, a folder registered through `vulocart_module_sources`).
 2. Do the wiring in the constructor. If you need another module's service, either declare `is_compatible()` and wire on `vulocart_loaded`, or resolve the service only when it exists.
-3. Create tables from `Install.php` on `vulocart_activated_module_my-module` with a schema version option.
+3. Add any table to `classes/Install.php`: a `create_*_table()` method, an entry in `Install::TABLE_VERSIONS` and a call from `create_database_tables()`. Modules do not install their own tables.
 4. Add a card to `src/components/Modules/index.ts` whose `id` equals the kebab-case folder name. A card whose id has no folder switches itself back off.
 5. If the module should switch together with another card, add it to the companions map through `vulocart_module_companions`.
 6. Admin pages go in `modules/MyModule/src/index.tsx`, which `addFilter()`s into the app's slots. `src/index.tsx` loads it only while the module is on.

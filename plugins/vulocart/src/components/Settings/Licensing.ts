@@ -3,13 +3,12 @@ import { proSettingsPanel } from './ProSettingsPanel';
 
 /**
  * Settings → Licensing. The tab is always listed; vulocart-pro fills it in through `vulocart_settings_panel_licensing`, and until
- * then the panel says what to do - turn the module on, or get Pro.
+ * then the panel asks for a Pro license.
  */
 const view = {
 	title: __( 'Licensing', 'vulocart' ),
 	description: __( 'Activate your VuloCart Pro license.', 'vulocart' ),
 	icon: 'lock',
-	module: 'licensing',
 	pro: true,
 };
 

@@ -112,15 +112,15 @@ class CartItem {
         $created_at = null,
         $updated_at = null
     ) {
-        $this->id          = $id;
-        $this->cart_id     = $cart_id;
+        $this->id         = $id;
+        $this->cart_id    = $cart_id;
         $this->product_id = $product_id;
-        $this->quantity    = $quantity;
-        $this->unit_price  = $unit_price;
-        $this->currency    = $currency;
-        $this->meta        = $meta;
-        $this->created_at  = $created_at;
-        $this->updated_at  = $updated_at;
+        $this->quantity   = $quantity;
+        $this->unit_price = $unit_price;
+        $this->currency   = $currency;
+        $this->meta       = $meta;
+        $this->created_at = $created_at;
+        $this->updated_at = $updated_at;
     }
 
     /**

@@ -38,8 +38,6 @@ class CustomerManager {
      * keeps customer order totals up to date as orders change.
      */
     public function __construct() {
-        new Install();
-
         $customers = new WPDBCustomerRepository();
         $addresses = new WPDBAddressRepository();
         $notes     = new WPDBNoteRepository();

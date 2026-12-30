@@ -7,6 +7,7 @@
 
 namespace VuloCart\Cart;
 
+use VuloCart\VuloCartException;
 use VuloCart\Product\PriceCatalog;
 use VuloCart\Cart\Cart as CartEntity;
 use VuloCart\RestAPI\CartToken;
@@ -31,6 +32,8 @@ class Rest extends \WP_REST_Controller {
     use Routes;
 
     /**
+     * The route segment this controller owns.
+     *
      * @var string
      */
     protected $rest_base = 'cart';
@@ -110,21 +113,21 @@ class Rest extends \WP_REST_Controller {
         $product = VuloCart()->product_service->get_product( $item->product_id );
 
         return array(
-            'id'          => $item->id,
-            'product_id' => $item->product_id,
-            'title'       => $product ? $product->title : null,
-            'type'        => $product ? $product->type : null,
-            'image'       => self::product_image_url( $product ),
-            'quantity'    => $item->quantity,
-            'unit_price'  => $item->unit_price,
-            'currency'    => $item->currency,
-            'subtotal'    => \VuloCart\Currency::round( $item->unit_price * $item->quantity, $item->currency ),
+            'id'               => $item->id,
+            'product_id'       => $item->product_id,
+            'title'            => $product ? $product->title : null,
+            'type'             => $product ? $product->type : null,
+            'image'            => self::product_image_url( $product ),
+            'quantity'         => $item->quantity,
+            'unit_price'       => $item->unit_price,
+            'currency'         => $item->currency,
+            'subtotal'         => \VuloCart\Currency::round( $item->unit_price * $item->quantity, $item->currency ),
             // With or without tax, as Settings → Tax → Display shows cart prices (the same when shown as entered).
             'shown_unit_price' => self::shown( (float) $item->unit_price, (int) $item->product_id, $item->currency ),
             'shown_subtotal'   => self::shown( (float) $item->unit_price * $item->quantity, (int) $item->product_id, $item->currency ),
-            'price'       => PriceCatalog::line_price( $item->meta ),
-            'details'     => self::line_details( $item->meta ),
-            'needs_shipping' => VuloCart()->cart_service->item_needs_shipping( $product, $item->meta ),
+            'price'            => PriceCatalog::line_price( $item->meta ),
+            'details'          => self::line_details( $item->meta ),
+            'needs_shipping'   => VuloCart()->cart_service->item_needs_shipping( $product, $item->meta ),
         );
     }
 
@@ -158,15 +161,15 @@ class Rest extends \WP_REST_Controller {
      */
     private function prepare_cart_for_response( CartEntity $cart ): array {
         return array(
-            'token'      => $cart->token,
-            'currency'   => $cart->currency,
-            'item_count' => array_sum( array_map( fn( $item ) => $item->quantity, $cart->items ) ),
-            'items'      => array_map( array( $this, 'format_cart_item_for_response' ), $cart->items ),
-            'totals'     => self::totals( $cart ),
+            'token'          => $cart->token,
+            'currency'       => $cart->currency,
+            'item_count'     => array_sum( array_map( fn( $item ) => $item->quantity, $cart->items ) ),
+            'items'          => array_map( array( $this, 'format_cart_item_for_response' ), $cart->items ),
+            'totals'         => self::totals( $cart ),
             // False when nothing in the cart is shipped: the checkout then skips the shipping address and method.
             'needs_shipping' => VuloCart()->cart_service->needs_shipping( $cart ),
-            'created_at' => $cart->created_at,
-            'updated_at' => $cart->updated_at,
+            'created_at'     => $cart->created_at,
+            'updated_at'     => $cart->updated_at,
         );
     }
 
@@ -186,19 +189,19 @@ class Rest extends \WP_REST_Controller {
         if ( ! $cart ) {
             return rest_ensure_response(
                 array(
-                    'token'      => $token,
-                    'currency'   => null,
-                    'item_count' => 0,
-                    'items'      => array(),
-                    'totals'     => array(
+                    'token'          => $token,
+                    'currency'       => null,
+                    'item_count'     => 0,
+                    'items'          => array(),
+                    'totals'         => array(
                         'currency'   => null,
                         'item_count' => 0,
                         'subtotal'   => 0.0,
                         'total'      => 0.0,
                     ),
                     'needs_shipping' => false,
-                    'created_at' => null,
-                    'updated_at' => null,
+                    'created_at'     => null,
+                    'updated_at'     => null,
                 )
             );
         }
@@ -299,9 +302,11 @@ class Rest extends \WP_REST_Controller {
 
         try {
             $cart = VuloCart()->cart_service->add_item( $token, $product_id, $quantity, $price_id, is_array( $item_data ) ? $item_data : array() );
-        } catch ( \VuloCart\Cart\CartItemRejected $exception ) {
+        } catch ( VuloCartException $exception ) {
             return new \WP_Error( 'vulocart_cart_item_rejected', $exception->getMessage(), array( 'status' => 409 ) );
         } catch ( \InvalidArgumentException $exception ) {
+            // An internal fault (unknown product, unavailable price): a fixed message, so a draft product's title
+            // never reaches the storefront.
             return new \WP_Error(
                 'vulocart_invalid_product',
                 esc_html__( 'Invalid product or price.', 'vulocart' ),
@@ -328,7 +333,7 @@ class Rest extends \WP_REST_Controller {
 
         try {
             $cart = VuloCart()->cart_service->update_item_quantity( $token, $item_id, $quantity );
-        } catch ( \VuloCart\Cart\CartItemRejected $exception ) {
+        } catch ( VuloCartException $exception ) {
             return new \WP_Error( 'vulocart_cart_item_rejected', $exception->getMessage(), array( 'status' => 409 ) );
         }
 

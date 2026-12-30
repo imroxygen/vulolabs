@@ -5,7 +5,9 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Coupons;
+namespace VuloCart\Marketing;
+
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,6 +24,16 @@ class CouponRepository {
     // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this module's own table; every query is prepared.
 
     /**
+     * The fully-prefixed `vulocart_coupons` table name.
+     *
+     * @return string
+     */
+    private static function table(): string {
+        global $wpdb;
+        return $wpdb->prefix . Utill::TABLES['coupons'];
+    }
+
+    /**
      * Every coupon, newest first.
      *
      * @return array<int, array<string, mixed>>
@@ -29,7 +41,7 @@ class CouponRepository {
     public function list_all(): array {
         global $wpdb;
 
-        return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC', Install::table() ), ARRAY_A );
+        return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC', self::table() ), ARRAY_A );
     }
 
     /**
@@ -41,7 +53,7 @@ class CouponRepository {
     public function find( int $id ): ?array {
         global $wpdb;
 
-        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', Install::table(), $id ), ARRAY_A );
+        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', self::table(), $id ), ARRAY_A );
 
         return $row ? $row : null;
     }
@@ -55,7 +67,7 @@ class CouponRepository {
     public function find_by_code( string $code ): ?array {
         global $wpdb;
 
-        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE code = %s', Install::table(), self::normalize( $code ) ), ARRAY_A );
+        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE code = %s', self::table(), self::normalize( $code ) ), ARRAY_A );
 
         return $row ? $row : null;
     }
@@ -73,7 +85,7 @@ class CouponRepository {
             $data['code'] = self::normalize( (string) $data['code'] );
         }
 
-        $wpdb->insert( Install::table(), $data );
+        $wpdb->insert( self::table(), $data );
 
         return $this->find( (int) $wpdb->insert_id );
     }
@@ -97,7 +109,7 @@ class CouponRepository {
         }
 
         if ( $data ) {
-            $wpdb->update( Install::table(), $data, array( 'id' => $id ) );
+            $wpdb->update( self::table(), $data, array( 'id' => $id ) );
         }
 
         return $this->find( $id );
@@ -112,7 +124,7 @@ class CouponRepository {
     public function delete( int $id ): bool {
         global $wpdb;
 
-        return (bool) $wpdb->delete( Install::table(), array( 'id' => $id ) );
+        return (bool) $wpdb->delete( self::table(), array( 'id' => $id ) );
     }
 
     /**
@@ -124,7 +136,7 @@ class CouponRepository {
     public function increment_usage( int $id ): void {
         global $wpdb;
 
-        $wpdb->query( $wpdb->prepare( 'UPDATE %i SET times_used = times_used + 1 WHERE id = %d', Install::table(), $id ) );
+        $wpdb->query( $wpdb->prepare( 'UPDATE %i SET times_used = times_used + 1 WHERE id = %d', self::table(), $id ) );
     }
 
     // phpcs:enable

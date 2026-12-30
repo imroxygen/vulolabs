@@ -251,7 +251,7 @@ class Admin {
 
     /**
      * Registers Customers as its own top-level admin menu, separate from the "VuloCart" menu, now that a customer is
-     * a stored entity (`Customer\Install.php`).
+     * a stored entity (`Customer\Domain\Customer`).
      *
      * Pro modules extend the customer detail view through the `vulocart_customer_detail_sections` filter
      * (`src/pages/Customers/CustomerDetail.tsx`). Wishlist, saved carts, groups, segments, loyalty and communication
@@ -353,7 +353,7 @@ class Admin {
     /**
      * Registers AI as a single submenu of VuloCart. The page slug is `ai`, and
      * `&view=catalog|checkout|support|search` selects a tab on the same page. The free plugin owns the frame; each
-     * tab is a vulocart-pro module (CatalogAi, CheckoutAi, SupportAi, VectorSearch) plugged into `vulocart_ai_view`.
+     * tab is a tool of vulocart-pro's AI module plugged into `vulocart_ai_view`.
      *
      * @return void
      */

@@ -2,11 +2,9 @@
 import { useEffect, useState } from '@wordpress/element';
 import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
-import { __, sprintf } from '@wordpress/i18n';
-import axios from 'axios';
+import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { EngineScreen, ModuleRequired, type EngineView } from '../../components/EngineScreen/EngineScreen';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../components/Modules';
 import './ai-engine.scss';
 import { AI_SAMPLES } from './AiSamples';
 
@@ -18,8 +16,6 @@ interface AiEngineProps {
 interface AiTool {
 	/** Asked of `vulocart_ai_view` as `{ view: id, layout: 'card' }`. */
 	id: string;
-	/** Module that provides the card (`Modules::camel_to_kebab()` of its folder). */
-	module: string;
 	title: string;
 	description: string;
 	/** `adminfont-*` icon for the card shown while the tool's module is not there. */
@@ -31,7 +27,6 @@ interface AiTool {
 /** The assistant: the main column of the page. */
 const CHAT: AiTool = {
 	id: 'chat',
-	module: 'support-ai',
 	title: __( 'Chat with VuloCart AI', 'vulocart' ),
 	description: __( 'Ask about your products, orders and customers in plain words.', 'vulocart' ),
 	icon: 'support',
@@ -40,9 +35,9 @@ const CHAT: AiTool = {
 
 /** Focused tools - the side column. */
 const TOOLS: AiTool[] = [
-	{ id: 'catalog', module: 'catalog-ai', title: __( 'Create a product with AI', 'vulocart' ), description: __( 'Describe it in a sentence; AI drafts the title, description and price.', 'vulocart' ), icon: 'add-product', aliases: [ 'catalog' ] },
-	{ id: 'checkout', module: 'checkout-ai', title: __( 'Checkout protection', 'vulocart' ), description: __( 'Every order is scored for fraud risk; risky ones wait for your review.', 'vulocart' ), icon: 'security', aliases: [ 'checkout' ] },
-	{ id: 'search', module: 'vector-search', title: __( 'Smart search', 'vulocart' ), description: __( 'Shoppers find products by meaning, not exact words.', 'vulocart' ), icon: 'search-discovery', aliases: [ 'search' ] },
+	{ id: 'catalog', title: __( 'Create a product with AI', 'vulocart' ), description: __( 'Describe it in a sentence; AI drafts the title, description and price.', 'vulocart' ), icon: 'add-product', aliases: [ 'catalog' ] },
+	{ id: 'checkout', title: __( 'Checkout protection', 'vulocart' ), description: __( 'Every order is scored for fraud risk; risky ones wait for your review.', 'vulocart' ), icon: 'security', aliases: [ 'checkout' ] },
+	{ id: 'search', title: __( 'Smart search', 'vulocart' ), description: __( 'Shoppers find products by meaning, not exact words.', 'vulocart' ), icon: 'search-discovery', aliases: [ 'search' ] },
 ];
 
 const pageHeader: EngineView = {
@@ -55,51 +50,6 @@ const pageHeader: EngineView = {
 /** The card a tool's module registers, or null when that module is not there. */
 const moduleCard = ( tool: AiTool ) => applyFilters( 'vulocart_ai_view', null, { view: tool.id, layout: 'card' } ) as ReactNode;
 
-/**
- * A tool whose module is missing while the others are on (the AI modules switch together, so this is only a module the
- * loader dropped): the tool's card drawn with sample data, dimmed, with a
- * button over it that switches the module on - so the owner sees what they get before turning it on.
- */
-function SampleSlot( { tool }: { tool: AiTool } ) {
-	const [ busy, setBusy ] = useState( false );
-	const [ failed, setFailed ] = useState( false );
-	const moduleName = MODULES_CATALOG.modules.filter( isModuleCatalogEntry ).find( ( entry ) => entry.id === moduleCardId( tool.module ) )?.name;
-	const Sample = AI_SAMPLES[ tool.id ];
-
-	const activate = () => {
-		setBusy( true );
-		setFailed( false );
-
-		axios
-			.post( `${ vulocartLocalizer.apiUrl }/${ vulocartLocalizer.restUrl }/modules`, { id: tool.module, action: 'activate' }, { headers: { 'X-WP-Nonce': vulocartLocalizer.nonce } } )
-			.then( () => window.location.reload() )
-			.catch( () => {
-				setBusy( false );
-				setFailed( true );
-			} );
-	};
-
-	return (
-		<section id={ `vulocart-ai-${ tool.id }` } className="vulocart-ai-slot vulocart-ai-sample">
-			<div className="vulocart-ai-sample-card" aria-hidden="true" { ...( { inert: true } as Record< string, unknown > ) }>
-				<Sample />
-			</div>
-			<div className="vulocart-ai-sample-cta">
-				<span className="vulocart-ai-sample-tag">{ __( 'Sample data', 'vulocart' ) }</span>
-				<button type="button" className="admin-btn btn-purple-bg" disabled={ busy } onClick={ activate }>
-					<i className="adminfont-ai" aria-hidden="true" />{ ' ' }
-					{ busy
-						? __( 'Turning on…', 'vulocart' )
-						: moduleName
-						? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName )
-						: __( 'Turn on', 'vulocart' ) }
-				</button>
-				{ failed && <span className="vulocart-ai-sample-error">{ __( 'Could not turn this on. Try again from Settings → Modules.', 'vulocart' ) }</span> }
-			</div>
-		</section>
-	);
-}
-
 /** The page's layout - the chat in the main column, the tools beside it - with whatever goes in each slot. */
 const aiGrid = ( slots: ReactNode[] ) => (
 	<div className="vulocart-ai-grid">
@@ -110,8 +60,8 @@ const aiGrid = ( slots: ReactNode[] ) => (
 
 /**
  * AI screen: the assistant chat in the main column and the focused AI tools (product drafting, checkout protection,
- * smart search) as cards beside it. The free plugin owns the frame and the layout; each card is registered by its
- * vulocart-pro module into `vulocart_ai_view` (`layout: 'card'`). Connecting AI (VuloCloud) is under Settings →
+ * smart search) as cards beside it. The free plugin owns the frame and the layout; each card is registered by
+ * vulocart-pro's AI module into `vulocart_ai_view` (`layout: 'card'`). Connecting AI (VuloCloud) is under Settings →
  * Integrations; the header says whether it is connected.
  */
 export function AiEngine( { view }: AiEngineProps ) {
@@ -137,9 +87,8 @@ export function AiEngine( { view }: AiEngineProps ) {
 	const cards = tools.map( ( tool ) => ( { tool, card: moduleCard( tool ) } ) );
 	const anyAvailable = cards.some( ( { card } ) => !! card );
 
-	// Without Pro, without a license, or with the AI modules off (one "AI" card switches all four), every tool is
-	// locked for the same reason: the whole page is drawn with sample data behind one card that says so, as on the
-	// other Pro pages. `support-ai` stands for the group - activating it turns the whole card on.
+	// Without Pro, without a license, or with the AI card off, every tool is locked for the same reason: the whole page
+	// is drawn with sample data behind one card that says so, as on the other Pro pages.
 	if ( ! licensed || ! anyAvailable ) {
 		const samples = tools.map( ( tool ) => {
 			const Sample = AI_SAMPLES[ tool.id ];
@@ -153,7 +102,7 @@ export function AiEngine( { view }: AiEngineProps ) {
 
 		return (
 			<EngineScreen view={ pageHeader }>
-				<ModuleRequired view={ { ...pageHeader, module: CHAT.module, pro: true } } previewNode={ aiGrid( samples ) } />
+				<ModuleRequired view={ { ...pageHeader, pro: true } } previewNode={ aiGrid( samples ) } />
 			</EngineScreen>
 		);
 	}
@@ -174,15 +123,11 @@ export function AiEngine( { view }: AiEngineProps ) {
 	return (
 		<EngineScreen view={ pageHeader } headerExtra={ status }>
 			{ aiGrid(
-				cards.map( ( { tool, card } ) =>
-					card ? (
-						<section key={ tool.id } id={ `vulocart-ai-${ tool.id }` } className="vulocart-ai-slot">
-							{ card }
-						</section>
-					) : (
-						<SampleSlot key={ tool.id } tool={ tool } />
-					)
-				)
+				cards.map( ( { tool, card } ) => (
+					<section key={ tool.id } id={ `vulocart-ai-${ tool.id }` } className="vulocart-ai-slot">
+						{ card }
+					</section>
+				) )
 			) }
 		</EngineScreen>
 	);

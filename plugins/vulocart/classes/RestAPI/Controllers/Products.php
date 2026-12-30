@@ -7,6 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
+use VuloCart\VuloCartException;
 use VuloCart\Product\PriceCatalog;
 use VuloCart\Product\Product;
 use VuloCart\Product\ProductType;
@@ -262,7 +263,7 @@ class Products extends \WP_REST_Controller {
                     'meta'     => $meta,
                 )
             );
-        } catch ( \VuloCart\Product\ProductRuleViolation $violation ) {
+        } catch ( VuloCartException $violation ) {
             return self::rule_error( $violation );
         }
 
@@ -657,7 +658,7 @@ class Products extends \WP_REST_Controller {
 
         try {
             $product = VuloCart()->product_service->create_product( $data );
-        } catch ( \VuloCart\Product\ProductRuleViolation $violation ) {
+        } catch ( VuloCartException $violation ) {
             return self::rule_error( $violation );
         }
 
@@ -734,7 +735,7 @@ class Products extends \WP_REST_Controller {
 
         try {
             $product = VuloCart()->product_service->update_product( $id, $data );
-        } catch ( \VuloCart\Product\ProductRuleViolation $violation ) {
+        } catch ( VuloCartException $violation ) {
             return self::rule_error( $violation );
         }
 
@@ -779,7 +780,7 @@ class Products extends \WP_REST_Controller {
     /**
      * A refused product write as a REST error.
      *
-     * @param \VuloCart\Product\ProductRuleViolation $violation The refusal.
+     * @param VuloCartException $violation The refusal.
      * @return \WP_Error
      */
     private static function rule_error( $violation ) {
