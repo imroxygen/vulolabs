@@ -285,6 +285,34 @@ class Schema {
 	}
 
 	/**
+	 * The key a field's value is stored under in submissions, emails and webhooks: the given key
+	 * when it is valid and unused, else one made from the label, else the type, made unique with a
+	 * number. Migrations call it too, to know a field's key before the form is saved.
+	 *
+	 * @param string   $key   Requested key.
+	 * @param string   $label Sanitized label.
+	 * @param string   $type  Sanitized field type.
+	 * @param string[] $keys  Keys already used (updated).
+	 * @return string
+	 */
+	public static function claim_key( string $key, string $label, string $type, array &$keys ): string {
+		$key = sanitize_key( str_replace( array( ' ', '-' ), '_', $key ) );
+		$key = ! empty( $key ) ? $key : sanitize_key( str_replace( array( ' ', '-' ), '_', $label ) );
+		$key = ! empty( $key ) ? substr( $key, 0, 40 ) : $type;
+		$try = $key;
+		$n   = 2;
+
+		while ( isset( $keys[ $try ] ) ) {
+			$try = $key . '_' . $n;
+			++$n;
+		}
+
+		$keys[ $try ] = true;
+
+		return $try;
+	}
+
+	/**
 	 * @param mixed    $raw  One field from the input.
 	 * @param string[] $ids  Ids already used (updated).
 	 * @param string[] $keys Keys already used (updated).
@@ -312,25 +340,12 @@ class Schema {
 
 		$label = sanitize_text_field( (string) ( $raw['label'] ?? '' ) );
 
-		// The key names the value in submissions, emails and webhooks.
-		$key = sanitize_key( str_replace( array( ' ', '-' ), '_', (string) ( $raw['key'] ?? '' ) ) );
-		$key = ! empty( $key ) ? $key : sanitize_key( str_replace( array( ' ', '-' ), '_', $label ) );
-		$key = ! empty( $key ) ? substr( $key, 0, 40 ) : $type;
-		$try = $key;
-		$n   = 2;
-
-		while ( isset( $keys[ $try ] ) ) {
-			$try = $key . '_' . $n;
-			++$n;
-		}
-
-		$keys[ $try ] = true;
-
+		$key   = self::claim_key( (string) ( $raw['key'] ?? '' ), $label, $type, $keys );
 		$width = (int) ( $raw['width'] ?? 100 );
 
 		$field = array(
 			'id'          => $id,
-			'key'         => $try,
+			'key'         => $key,
 			'type'        => $type,
 			'label'       => $label,
 			'description' => sanitize_textarea_field( (string) ( $raw['description'] ?? '' ) ),

@@ -108,6 +108,15 @@ class GravityFormsMigrator extends AbstractMigrator {
 	/**
 	 * @inheritDoc
 	 */
+	protected function embed_blocks() {
+		return array(
+			'gravityforms/form' => array( 'formId' ),
+		);
+	}
+
+	/**
+	 * @inheritDoc
+	 */
 	public function list_available(): array {
 		if ( ! $this->is_active() ) {
 			return array();

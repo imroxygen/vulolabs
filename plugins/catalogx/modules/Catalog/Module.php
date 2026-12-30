@@ -36,7 +36,7 @@ class Module {
         // Init helper classes.
         $this->register_services();
 
-        do_action( 'load_premium_catalog_module' );
+        do_action( 'catalogx_load_premium_catalog_module' );
     }
 
     /**

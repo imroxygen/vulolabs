@@ -92,6 +92,28 @@ class ContactForm7Migrator extends AbstractMigrator {
 	/**
 	 * @inheritDoc
 	 */
+	protected function embed_blocks() {
+		return array(
+			'contact-form-7/contact-form-selector' => array( 'id', 'hash' ),
+		);
+	}
+
+	/**
+	 * Since Contact Form 7 5.8 its shortcode names a form by the start of its hash
+	 * (`[contact-form-7 id="1a2b3c4"]`), not by its post id.
+	 *
+	 * @param int|string $source_id Source form id.
+	 * @return string[]
+	 */
+	protected function reference_aliases( $source_id ) {
+		$hash = (string) get_post_meta( (int) $source_id, '_hash', true );
+
+		return '' === $hash ? array() : array( substr( $hash, 0, 7 ), $hash );
+	}
+
+	/**
+	 * @inheritDoc
+	 */
 	public function list_available(): array {
 		if ( ! $this->is_active() ) {
 			return array();
@@ -168,9 +190,10 @@ class ContactForm7Migrator extends AbstractMigrator {
 			}
 		}
 
-		$schema = array(
+		$placeholders = self::assign_keys( $fields );
+		$schema       = array(
 			'fields'   => $fields,
-			'settings' => $this->migrate_settings( $post_id ),
+			'settings' => $this->migrate_settings( $post_id, $placeholders, (string) $title, $errors ),
 		);
 
 		$status = 'publish' === $post->post_status ? 'published' : 'draft';
@@ -218,8 +241,10 @@ class ContactForm7Migrator extends AbstractMigrator {
 
 		$field = array(
 			'id'          => 'f_cf7' . sanitize_key( $tag['name'] ),
+			'key'         => $tag['name'],
+			'source_ref'  => array( $tag['name'], '_raw_' . $tag['name'] ),
 			'type'        => $type,
-			'label'       => (string) ( $atts['label'] ?? $tag['name'] ),
+			'label'       => (string) ( $atts['label'] ?? ( '' !== $tag['label'] ? $tag['label'] : self::humanize( $tag['name'] ) ) ),
 			'description' => '',
 			'placeholder' => (string) ( $atts['placeholder'] ?? ( in_array( $type, array( 'select', 'radio', 'checkboxes' ), true ) ? '' : ( $values[0] ?? '' ) ) ),
 			'required'    => $tag['required'],
@@ -277,27 +302,53 @@ class ContactForm7Migrator extends AbstractMigrator {
 	}
 
 	/**
-	 * @param int $post_id CF7 form post id.
+	 * @param int                   $post_id      CF7 form post id.
+	 * @param array<string, string> $placeholders Form-tag name => VuloForm placeholder.
+	 * @param string                $title        Source form title, for compatibility notes.
+	 * @param string[]              $errors       Compatibility notes, by reference.
 	 * @return array A VuloForm `settings` object (Schema::sanitize() rebuilds/validates it on save).
 	 */
-	private function migrate_settings( int $post_id ): array {
-		$out = array();
+	private function migrate_settings( int $post_id, array $placeholders, string $title, array &$errors ): array {
+		$out     = array();
+		$unknown = array();
+		// CF7's mail-tags: `[your-name]` for a field, `[_site_admin_email]` and the like for the site.
+		$known   = $placeholders + array(
+			'_site_admin_email' => '{admin_email}',
+			'_site_title'       => '{site_name}',
+			'_site_url'         => '{site_url}',
+			'_site_description' => (string) get_bloginfo( 'description' ),
+		);
+		$convert = self::converter( '/\[\s*([a-zA-Z_][0-9a-zA-Z:._-]*)\s*\]/', $known, $unknown );
 
-		$mail = (array) get_post_meta( $post_id, self::META_MAIL, true );
+		// Mail (2) is CF7's optional second email, usually a copy to the visitor.
+		foreach ( array(
+			1 => self::META_MAIL,
+			2 => self::META_MAIL . '_2',
+		) as $number => $meta_key ) {
+			$mail = get_post_meta( $post_id, $meta_key, true );
 
-		if ( $mail ) {
-			$out['notifications'] = array(
+			if ( ! is_array( $mail ) || ! $mail || ( 2 === $number && empty( $mail['active'] ) ) ) {
+				continue;
+			}
+
+			$reply_to = preg_match( '/^\s*Reply-To:(.*)$/mi', (string) ( $mail['additional_headers'] ?? '' ), $m ) ? $m[1] : '';
+
+			$out['notifications'][] = self::email_notification(
+				'cf7_notification_' . $number,
+				/* translators: %d: 1 or 2, CF7's mail number. */
+				sprintf( __( 'Mail (%d)', 'vuloform' ), $number ),
+				! isset( $mail['active'] ) || (bool) $mail['active'],
 				array(
-					'id'      => 'cf7_notification_1',
-					'name'    => __( 'Mail (1)', 'vuloform' ),
-					'enabled' => ! isset( $mail['active'] ) || (bool) $mail['active'],
-					'channel' => 'email',
-					'to'      => (string) ( $mail['recipient'] ?? get_option( 'admin_email' ) ),
-					'subject' => (string) ( $mail['subject'] ?? '' ),
-					'message' => (string) ( $mail['body'] ?? '{all_fields}' ),
+					'to'       => $convert( $mail['recipient'] ?? '' ),
+					'subject'  => $convert( $mail['subject'] ?? '' ),
+					'message'  => $convert( $mail['body'] ?? '' ),
+					'reply_to' => $convert( $reply_to ),
 				),
+				$placeholders
 			);
 		}
+
+		self::report_placeholders( $title, $unknown, $errors );
 
 		$messages = (array) get_post_meta( $post_id, self::META_MESSAGES, true );
 		$sent_ok  = (string) ( $messages['mail_sent_ok'] ?? '' );
@@ -331,10 +382,18 @@ class ContactForm7Migrator extends AbstractMigrator {
 			'/\[\s*([a-zA-Z][a-zA-Z0-9_-]*)(\*)?\s+([a-zA-Z0-9_-]+)((?:\s+(?:"[^"]*"|\'[^\']*\'|[^\s\]]+))*)\s*\](?:(.*?)\[\/\1\s*\])?/s',
 			$form_template,
 			$matches,
-			PREG_SET_ORDER
+			PREG_SET_ORDER | PREG_OFFSET_CAPTURE
 		);
 
-		foreach ( $matches as $match ) {
+		foreach ( $matches as $captured ) {
+			$offset = $captured[0][1];
+			$label  = self::label_around( $form_template, $offset, $offset + strlen( $captured[0][0] ) );
+			$match  = array_map(
+				static function ( $group ) {
+					return $group[0];
+				},
+				$captured
+			);
 			$values = array();
 			$atts   = array();
 			$flags  = array();
@@ -359,9 +418,50 @@ class ContactForm7Migrator extends AbstractMigrator {
 				'atts'     => $atts,
 				'flags'    => $flags,
 				'content'  => isset( $match[5] ) ? trim( $match[5] ) : '',
+				'label'    => $label,
 			);
 		}
 
 		return $tags;
+	}
+
+	/**
+	 * The text of the `<label>` a form-tag sits in (`<label> Your name [text* your-name] </label>`),
+	 * which is how CF7 forms name their fields.
+	 *
+	 * @param string $template Form template.
+	 * @param int    $start    Offset of the tag.
+	 * @param int    $end      Offset just after it.
+	 * @return string '' when the tag is not inside a label.
+	 */
+	private static function label_around( string $template, int $start, int $end ): string {
+		$before = substr( $template, 0, $start );
+		$open   = strripos( $before, '<label' );
+
+		if ( false === $open || false !== stripos( substr( $before, $open ), '</label>' ) ) {
+			return '';
+		}
+
+		$tag_end = strpos( $before, '>', $open );
+		$close   = stripos( $template, '</label>', $end );
+		$text    = false === $tag_end ? '' : substr( $before, $tag_end + 1 );
+
+		// A label can also follow the tag: `<label>[checkbox x] I agree</label>`.
+		if ( '' === trim( wp_strip_all_tags( $text ) ) && false !== $close ) {
+			$text = substr( $template, $end, $close - $end );
+		}
+
+		// Any other form-tag in the same label is not part of its text.
+		return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) preg_replace( '/\[[^\]]*\]/', '', $text ) ) ) );
+	}
+
+	/**
+	 * `your-name` => `Your name`, for a form-tag with no label around it.
+	 *
+	 * @param string $name Form-tag name.
+	 * @return string
+	 */
+	private static function humanize( string $name ): string {
+		return ucfirst( trim( str_replace( array( '-', '_' ), ' ', $name ) ) );
 	}
 }

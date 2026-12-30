@@ -66,7 +66,7 @@
 	},
 	"wireit": {
 		"build:project:bundle": {
-			"command": "pnpm run build:sdk && wp-scripts build --progress && pnpm run minify && pnpm run move && pnpm run clean",
+			"command": "pnpm run build:sdk && pnpm run minify && wp-scripts build --progress && pnpm run move && pnpm run clean",
 			"files": [
 				"src/**/*.{js,jsx,ts,tsx,scss,png,jpg,jpeg,gif,svg,webp}",
 				"src/blocks/**/block.json",
@@ -103,7 +103,7 @@
 		}
 	},
 	"dependencies": {
-		"@multivendorx/zyra": "^1.0.76",
+		"@multivendorx/zyra": "^1.0.77",
 		"@vulocart/sdk": "workspace:*",
 		"@wordpress/element": "wp-6.6",
 		"@wordpress/hooks": "^4.57.0",

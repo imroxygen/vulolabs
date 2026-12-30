@@ -242,6 +242,44 @@ const Forms = () => {
 			);
 	};
 
+	/**
+	 * Runs one request per source, one after another: each rewrites the embeds on the site's
+	 * pages, and two running at once could each save a page over the other's change.
+	 */
+	const inTurn = <T,>(endpoint: string, list: MigrationSource[]) =>
+		list.reduce<Promise<T[]>>(
+			(previous, source) =>
+				previous.then((done) =>
+					apiPost<T>(endpoint, { source: source.id }).then(
+						(result) => [...done, result]
+					)
+				),
+			Promise.resolve([])
+		);
+
+	const notifyPagesUpdated = (results: Array<{ posts_updated?: number }>) => {
+		const pagesUpdated = results.reduce(
+			(total, result) => total + (result.posts_updated ?? 0),
+			0
+		);
+
+		if (pagesUpdated > 0) {
+			notify(
+				'success',
+				sprintf(
+					/* translators: %d: number of pages, posts or widgets updated. */
+					_n(
+						'%d page now shows the VuloForm form instead of the old one.',
+						'%d pages now show the VuloForm forms instead of the old ones.',
+						pagesUpdated,
+						'vuloform'
+					),
+					pagesUpdated
+				)
+			);
+		}
+	};
+
 	/** Migrates every detected source straight away - no picker, no popup. */
 	const migrateDetected = () => {
 		if (0 === detectedSources.length) {
@@ -252,11 +290,7 @@ const Forms = () => {
 
 		const migratingSources = detectedSources;
 
-		Promise.all(
-			migratingSources.map((source) =>
-				apiPost<MigrationResult>('migration/run', { source: source.id })
-			)
-		)
+		inTurn<MigrationResult>('migration/run', migratingSources)
 			.then((results) => {
 				const migrated = results.reduce(
 					(total, result) => total + result.migrated,
@@ -281,6 +315,8 @@ const Forms = () => {
 					setReload((n) => n + 1);
 				}
 
+				notifyPagesUpdated(results);
+
 				if (errors.length > 0) {
 					notify('error', errors.join(' '));
 				}
@@ -298,12 +334,13 @@ const Forms = () => {
 
 		setIsDeactivating(true);
 
-		Promise.all(
-			migratedSources.map((source) =>
-				apiPost('migration/deactivate-source', { source: source.id })
-			)
+		// The server points the old plugin's embeds at VuloForm before switching it off.
+		inTurn<{ posts_updated?: number }>(
+			'migration/deactivate-source',
+			migratedSources
 		)
-			.then(() => {
+			.then((results) => {
+				notifyPagesUpdated(results);
 				notify('success', __('Plugin deactivated.', 'vuloform'));
 				loadSources();
 			})
