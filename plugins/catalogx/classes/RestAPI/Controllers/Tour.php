@@ -105,7 +105,7 @@ class Tour extends \WP_REST_Controller {
         }
 
 		try {
-			$is_tour_completed = $request->get_param( 'completed' );
+			$is_tour_completed = rest_sanitize_boolean( $request->get_param( 'completed' ) );
 
 			update_option(
 				Utill::CATALOGX_OTHER_SETTINGS['tour_completed'],

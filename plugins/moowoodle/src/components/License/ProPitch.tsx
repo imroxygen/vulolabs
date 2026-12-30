@@ -30,7 +30,7 @@ const ProPitch: React.FC = () => {
 				</h2>
 				<p>
 					{__(
-						'MooWoodle connects courses to WooCommerce. Pro adds group, classroom and subscription selling, automated course sync, Single Sign-On, and IOMAD company and department synchronization.',
+						'MooWoodle connects courses to WooCommerce. Pro adds group, classroom and subscription selling, automated course sync, Single Sign-On, and IOMAD company and company licence synchronization.',
 						'moowoodle'
 					)}
 				</p>

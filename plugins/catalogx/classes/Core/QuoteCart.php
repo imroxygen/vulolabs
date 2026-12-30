@@ -55,8 +55,8 @@ class QuoteCart {
      * Starts the php session data for the cart.
      */
     public function quote_session_start() {
-        if ( empty( filter_input( INPUT_COOKIE, 'woocommerce_items_in_cart' ) ) ) {
-            do_action( 'woocommerce_set_cart_cookies', true );
+        if ( empty( filter_input( INPUT_COOKIE, 'woocommerce_items_in_cart', FILTER_SANITIZE_NUMBER_INT ) ) ) {
+            do_action( 'woocommerce_set_cart_cookies', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
         }
         $this->session = new Session();
     }
@@ -153,12 +153,12 @@ class QuoteCart {
 		if ( ! empty( $this->quote_cart_content ) ) {
 			$this->set_cart_cookies( true );
 			$set = true;
-		} elseif ( ! empty( filter_input( INPUT_COOKIE, 'quote_items_in_cart' ) ) ) {
+		} elseif ( ! empty( filter_input( INPUT_COOKIE, 'quote_items_in_cart', FILTER_SANITIZE_NUMBER_INT ) ) ) {
 			$this->set_cart_cookies( false );
 			$set = false;
 		}
 
-        do_action( 'quote_set_cart_cookies', $set );
+        do_action( 'catalogx_quote_set_cart_cookies', $set );
     }
 
     /**
@@ -171,7 +171,7 @@ class QuoteCart {
         if ( $set ) {
             wc_setcookie( 'quote_items_in_cart', 1 );
             wc_setcookie( 'quote_hash', md5( wp_json_encode( $this->quote_cart_content ) ) );
-        } elseif ( ! empty( filter_input( INPUT_COOKIE, 'quote_items_in_cart' ) ) ) {
+        } elseif ( ! empty( filter_input( INPUT_COOKIE, 'quote_items_in_cart', FILTER_SANITIZE_NUMBER_INT ) ) ) {
             wc_setcookie( 'quote_items_in_cart', 0, time() - HOUR_IN_SECONDS );
             wc_setcookie( 'quote_hash', '', time() - HOUR_IN_SECONDS );
         }
@@ -191,8 +191,7 @@ class QuoteCart {
             return;
         }
 
-        $nonce = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_SPECIAL_CHARS );
-        if ( ! $nonce || ! wp_verify_nonce( $nonce, 'catalogx_add_to_quote' ) ) {
+        if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( (string) filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) ), 'catalogx_add_to_quote' ) ) {
             return;
         }
 

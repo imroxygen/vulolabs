@@ -6,7 +6,7 @@ export default {
 	priority: 40,
 	headerTitle: __('Companies', 'moowoodle'),
 	headerDescription: __(
-		'Manage how IOMAD companies and departments sync into WooCommerce.',
+		'Manage how IOMAD companies and company licences sync into WooCommerce.',
 		'moowoodle'
 	),
 	headerIcon: 'bulk-course-sync',
@@ -85,7 +85,7 @@ export default {
 			key: 'sync_company_btn',
 			label: __('On-demand company synchronization', 'moowoodle'),
 			settingDescription: __(
-				'Fetch companies and departments from IOMAD and synchronize them with WordPress.',
+				'Fetch companies and company licences from IOMAD and synchronize them with WordPress.',
 				'moowoodle'
 			),
 			type: 'sequential-task-executor',
@@ -103,7 +103,7 @@ export default {
 				'moowoodle'
 			),
 			desc: __(
-				"Initiate the immediate synchronization of companies and departments from IOMAD to WordPress.<br><span class='highlighted-part'><br>You can choose whether to create new companies or update existing company records.<br>Through the 'Company information mapping' feature, you can select which company details, departments, and users should be synchronized.</span>",
+				"Initiate the immediate synchronization of companies and company licences from IOMAD to WordPress.<br><span class='highlighted-part'><br>You can choose whether to create new companies or update existing company records.<br>Through the 'Company information mapping' feature, you can select which company details and users should be synchronized.</span>",
 				'moowoodle'
 			),
 		},

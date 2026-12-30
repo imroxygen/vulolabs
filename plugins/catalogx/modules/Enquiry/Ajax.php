@@ -36,8 +36,16 @@ class Ajax {
         $product_id = filter_input( INPUT_POST, 'product_id', FILTER_VALIDATE_INT );
 
         if ( $product_id && WC()->session ) {
-            $variation_payload = filter_input( INPUT_POST, 'variation_payload', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY );
-            WC()->session->set( 'catalogx_variation_list', $variation_payload );
+            $variation_payload = (array) filter_input( INPUT_POST, 'variation_payload', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_REQUIRE_ARRAY );
+            $variation_list    = array();
+
+            foreach ( $variation_payload as $attribute => $value ) {
+                if ( is_scalar( $value ) ) {
+                    $variation_list[ sanitize_text_field( (string) $attribute ) ] = sanitize_text_field( html_entity_decode( (string) $value, ENT_QUOTES, 'UTF-8' ) );
+                }
+            }
+
+            WC()->session->set( 'catalogx_variation_list', $variation_list );
         }
         wp_die();
     }

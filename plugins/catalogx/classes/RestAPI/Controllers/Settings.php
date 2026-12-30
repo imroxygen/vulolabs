@@ -124,7 +124,7 @@ class Settings extends \WP_REST_Controller {
             }
 
 			$settings_values = $request->get_param( 'setting' );
-            $settings_name   = $request->get_param( 'settingName' );
+            $settings_name   = sanitize_key( (string) $request->get_param( 'settingName' ) );
             $settings_name   = str_replace( '-', '_', $settings_name );
             $option_name     = 'catalogx_' . $settings_name . '_settings';
 
@@ -160,9 +160,9 @@ class Settings extends \WP_REST_Controller {
         }
 
 		try {
-			$module_id = $request->get_param( 'id' );
+			$module_id = sanitize_key( (string) $request->get_param( 'id' ) );
 
-			$action = $request->get_param( 'action' );
+			$action = sanitize_key( (string) $request->get_param( 'action' ) );
 
 			// Handle action.
 			switch ( $action ) {

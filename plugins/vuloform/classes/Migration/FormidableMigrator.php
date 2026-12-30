@@ -88,6 +88,40 @@ class FormidableMigrator extends AbstractMigrator {
 	/**
 	 * @inheritDoc
 	 */
+	protected function embed_blocks() {
+		return array(
+			'formidable/simple-form' => array( 'formId' ),
+		);
+	}
+
+	/**
+	 * `[formidable key="contact"]` is as valid as `[formidable id="2"]`.
+	 *
+	 * @inheritDoc
+	 */
+	protected function shortcode_id_attrs() {
+		return array( 'id', 'key' );
+	}
+
+	/**
+	 * A form's key, which the shortcode accepts in place of its id.
+	 *
+	 * @param int|string $source_id Source form id.
+	 * @return string[]
+	 */
+	protected function reference_aliases( $source_id ) {
+		if ( ! class_exists( 'FrmForm' ) ) {
+			return array();
+		}
+
+		$form = \FrmForm::getOne( (int) $source_id );
+
+		return is_object( $form ) && ! empty( $form->form_key ) ? array( (string) $form->form_key ) : array();
+	}
+
+	/**
+	 * @inheritDoc
+	 */
 	public function list_available(): array {
 		if ( ! $this->is_active() ) {
 			return array();
@@ -145,9 +179,10 @@ class FormidableMigrator extends AbstractMigrator {
 			}
 		}
 
-		$schema = array(
+		$placeholders = self::assign_keys( $fields );
+		$schema       = array(
 			'fields'   => $fields,
-			'settings' => $this->migrate_settings( $form_id, (array) ( $form->options ?? array() ), (string) $title, $errors ),
+			'settings' => $this->migrate_settings( $form_id, (array) ( $form->options ?? array() ), $placeholders, (string) $title, $errors ),
 		);
 
 		$status = 'draft' === ( $form->status ?? '' ) ? 'draft' : 'published';
@@ -199,18 +234,20 @@ class FormidableMigrator extends AbstractMigrator {
 
 		$field = array(
 			'id'          => 'f_frd' . sanitize_key( (string) $raw->field_key ),
+			'source_ref'  => array( (string) $raw->id, (string) $raw->field_key ),
 			'type'        => $type,
 			'label'       => $label,
 			'description' => (string) $raw->description,
 			'placeholder' => (string) ( $options['placeholder'] ?? '' ),
-			'required'    => ! empty( $options['required'] ),
+			// Formidable keeps these on the field itself, not in its field_options.
+			'required'    => ! empty( $raw->required ),
 			'default'     => (string) $raw->default_value,
 		);
 
 		if ( in_array( $type, array( 'select', 'radio', 'checkboxes' ), true ) ) {
 			$field['options'] = array();
 
-			foreach ( (array) ( $options['options'] ?? array() ) as $option ) {
+			foreach ( (array) ( $raw->options ?? ( $options['options'] ?? array() ) ) as $option ) {
 				$option_label = (string) ( is_array( $option ) ? ( $option['label'] ?? '' ) : $option );
 				$option_value = (string) ( is_array( $option ) ? ( $option['value'] ?? $option_label ) : $option_label );
 
@@ -231,14 +268,25 @@ class FormidableMigrator extends AbstractMigrator {
 	}
 
 	/**
-	 * @param int      $form_id Formidable form id.
-	 * @param array    $options Form's `options` array.
-	 * @param string   $title   Source form title, for compatibility notes.
-	 * @param string[] $errors  Compatibility notes, by reference.
+	 * @param int                   $form_id Formidable form id.
+	 * @param array                 $options      Form's `options` array.
+	 * @param array<string, string> $placeholders Field id or key => VuloForm placeholder.
+	 * @param string                $title        Source form title, for compatibility notes.
+	 * @param string[]              $errors       Compatibility notes, by reference.
 	 * @return array A VuloForm `settings` object (Schema::sanitize() rebuilds/validates it on save).
 	 */
-	private function migrate_settings( int $form_id, array $options, string $title, array &$errors ): array {
-		$out = array();
+	private function migrate_settings( int $form_id, array $options, array $placeholders, string $title, array &$errors ): array {
+		$out     = array();
+		$unknown = array();
+		// Formidable's shortcodes: `[25]` or `[field_key]` for a field, `[admin_email]` and the like.
+		$known   = $placeholders + array(
+			'admin_email'     => '{admin_email}',
+			'sitename'        => '{site_name}',
+			'siteurl'         => '{site_url}',
+			'form_name'       => '{form_title}',
+			'default-message' => '{all_fields}',
+		);
+		$convert = self::converter( '/\[([a-zA-Z0-9_-]+)\]/', $known, $unknown );
 
 		$success_action = (string) ( $options['success_action'] ?? 'message' );
 
@@ -251,7 +299,7 @@ class FormidableMigrator extends AbstractMigrator {
 		} elseif ( ! empty( $options['success_msg'] ) ) {
 			$out['confirmation'] = array(
 				'type'         => 'message',
-				'message'      => (string) $options['success_msg'],
+				'message'      => $convert( $options['success_msg'] ),
 				'redirect_url' => '',
 			);
 		}
@@ -262,16 +310,21 @@ class FormidableMigrator extends AbstractMigrator {
 			foreach ( (array) $actions as $index => $action ) {
 				$settings = (array) ( $action->post_content ?? array() );
 
-				$out['notifications'][] = array(
-					'id'      => 'frd_notification_' . $index,
-					'name'    => (string) ( $action->post_title ?? '' ),
-					'enabled' => 'publish' === ( $action->post_status ?? 'publish' ),
-					'channel' => 'email',
-					'to'      => (string) ( $settings['email_to'] ?? get_option( 'admin_email' ) ),
-					'subject' => (string) ( $settings['email_subject'] ?? '' ),
-					'message' => (string) ( $settings['email_message'] ?? '{all_fields}' ),
+				$out['notifications'][] = self::email_notification(
+					'frd_notification_' . $index,
+					(string) ( $action->post_title ?? '' ),
+					'publish' === ( $action->post_status ?? 'publish' ),
+					array(
+						'to'       => $convert( $settings['email_to'] ?? '' ),
+						'subject'  => $convert( $settings['email_subject'] ?? '' ),
+						'message'  => $convert( $settings['email_message'] ?? '' ),
+						'reply_to' => $convert( $settings['reply_to'] ?? '' ),
+					),
+					$placeholders
 				);
 			}
+
+			self::report_placeholders( $title, $unknown, $errors );
 		} else {
 			$errors[] = sprintf(
 				/* translators: %s: form title. */

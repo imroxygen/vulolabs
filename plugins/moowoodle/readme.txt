@@ -5,7 +5,7 @@ Donate link: https://dualcube.com/?utm_source=wporg&utm_medium=plugindescription
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.5.2
+Stable tag: 3.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -248,6 +248,10 @@ With your opt-in, we share basic diagnostics (site URL, admin name/email, active
 11. View the log file to detect any errors related to MooWoodle configuration.
 
 == Changelog ==
+
+= 3.5.3 - 2026-12-30 =
+* Added     - Compatibility of WooCommerce 11.4.2.
+* Updated   - Language file.
 
 = 3.5.2 - 2026-12-16 =
 * Fixed     - Plugin header fields for WordPress.org review compliance.
