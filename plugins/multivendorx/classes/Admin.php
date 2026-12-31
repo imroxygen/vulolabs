@@ -32,7 +32,7 @@ class Admin {
         // admin script and style.
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_script' ), 10 );
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_upgrade_menu_style' ) );
-        add_filter( 'admin_multivendorx_register_styles', array( $this, 'register_upgrade_menu_style' ) );
+        add_filter( 'multivendorx_admin_register_styles', array( $this, 'register_upgrade_menu_style' ) );
 
         // Allow URL.
         add_filter( 'allowed_redirect_hosts', array( $this, 'allow_multivendorx_redirect_host' ) );
@@ -405,9 +405,9 @@ class Admin {
      * @return void
      */
     public function save_store_in_product( $post_id ) {
-        $linked_store_id                   = absint( filter_input( INPUT_POST, 'linked_store' ) );
-        $fixed_commission_per_product      = wc_format_decimal( filter_input( INPUT_POST, 'product_fixed_commission' ) );
-        $percentage_commission_per_product = wc_format_decimal( filter_input( INPUT_POST, 'product_percentage_commission' ) );
+        $linked_store_id                   = absint( filter_input( INPUT_POST, 'linked_store', FILTER_SANITIZE_NUMBER_INT ) );
+        $fixed_commission_per_product      = wc_format_decimal( filter_input( INPUT_POST, 'product_fixed_commission', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION | FILTER_FLAG_ALLOW_THOUSAND ) );
+        $percentage_commission_per_product = wc_format_decimal( filter_input( INPUT_POST, 'product_percentage_commission', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION | FILTER_FLAG_ALLOW_THOUSAND ) );
 
         if ( $linked_store_id && ( current_user_can( 'manage_options' ) || StoreUtil::current_user_can_manage_store( $linked_store_id ) ) ) {
             update_post_meta( $post_id, Utill::POST_META_SETTINGS['store_id'], $linked_store_id );
@@ -462,15 +462,16 @@ class Admin {
      * @param int $variation_id Variation ID.
      */
     public function save_commission_field_variations( $variation_id ) {
-        $fixed_commissions      = filter_input( INPUT_POST, 'variable_product_fixed_commission', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY );
-        $percentage_commissions = filter_input( INPUT_POST, 'variable_product_percentage_commission', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY );
+        $decimal_array          = array( 'flags' => FILTER_REQUIRE_ARRAY | FILTER_FLAG_ALLOW_FRACTION | FILTER_FLAG_ALLOW_THOUSAND );
+        $fixed_commissions      = (array) filter_input( INPUT_POST, 'variable_product_fixed_commission', FILTER_SANITIZE_NUMBER_FLOAT, $decimal_array );
+        $percentage_commissions = (array) filter_input( INPUT_POST, 'variable_product_percentage_commission', FILTER_SANITIZE_NUMBER_FLOAT, $decimal_array );
 
-        if ( $fixed_commissions[ $variation_id ] ) {
+        if ( ! empty( $fixed_commissions[ $variation_id ] ) ) {
             $fixed_commission = wc_format_decimal( $fixed_commissions[ $variation_id ] );
             update_post_meta( $variation_id, Utill::POST_META_SETTINGS['variable_product_fixed'], $fixed_commission );
         }
 
-        if ( $percentage_commissions[ $variation_id ] ) {
+        if ( ! empty( $percentage_commissions[ $variation_id ] ) ) {
             $percentage_commission = wc_format_decimal( $percentage_commissions[ $variation_id ] );
             update_post_meta( $variation_id, Utill::POST_META_SETTINGS['variable_product_percentage'], $percentage_commission );
         }
@@ -540,7 +541,7 @@ class Admin {
             wp_send_json_error( __( 'You are not allowed to search stores.', 'dc-woocommerce-multi-vendor' ), 403 );
         }
 
-        $term   = sanitize_text_field( wp_unslash( filter_input( INPUT_GET, 'term' ) ?? '' ) );
+        $term   = Utill::filter_input_text( INPUT_GET, 'term' );
         $stores = Store::get_store( $term, 'name' );
 
         $results = array();
@@ -611,7 +612,7 @@ class Admin {
             return;
         }
 
-        $linked_store_id = absint( filter_input( INPUT_POST, 'coupon_linked_store' ) );
+        $linked_store_id = absint( filter_input( INPUT_POST, 'coupon_linked_store', FILTER_SANITIZE_NUMBER_INT ) );
         if ( $linked_store_id && ( current_user_can( 'manage_options' ) || StoreUtil::current_user_can_manage_store( $linked_store_id ) ) ) {
             update_post_meta( $post_id, Utill::POST_META_SETTINGS['store_id'], $linked_store_id );
         }

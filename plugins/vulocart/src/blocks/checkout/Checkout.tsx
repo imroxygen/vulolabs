@@ -4,6 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { client, getOrCreateCartToken } from '../shared/cart';
 import type { CartResponse } from '../shared/cart';
 import { CheckoutEngine } from '../checkout-engine/CheckoutEngine';
+import { applyThemeTokens } from '../checkout-engine/themeTokens';
 import '../checkout-engine/mount'; // side-effect only - registers Free's 5 interactive steps AND patches window.vulocartCheckoutEngine.mount()/unmount() (see mount.tsx).
 import './checkout.scss';
 
@@ -60,9 +61,14 @@ export function Checkout( { layout, steps, fields }: CheckoutBlockSettings = {} 
 		return (
 			<div className="vulocart-checkout-notice">
 				<p>{ __( 'Guest checkout is disabled for this store. Please log in to place an order.', 'vulocart' ) }</p>
-				<a href="/wp-login.php" className="vulocart-checkout-notice-link">
+				<a href={ vulocartFrontendData.currentUser?.loginUrl || '/wp-login.php' } className="vulocart-checkout-notice-link">
 					{ __( 'Log in', 'vulocart' ) }
 				</a>
+				{ vulocartFrontendData.canSignUp && vulocartFrontendData.accountPageUrl && (
+					<a href={ vulocartFrontendData.accountPageUrl } className="vulocart-checkout-notice-link">
+						{ __( 'Create an account', 'vulocart' ) }
+					</a>
+				) }
 			</div>
 		);
 	}
@@ -71,11 +77,11 @@ export function Checkout( { layout, steps, fields }: CheckoutBlockSettings = {} 
 		const shopUrl = vulocartFrontendData.shopPageUrl;
 
 		return (
-			<div className="vulocart-checkout-empty">
+			<div className="vulocart-checkout-empty" ref={ applyThemeTokens }>
 				<h2>{ __( 'Your cart is empty', 'vulocart' ) }</h2>
 				<p>{ __( 'Add something to your cart and it will show up here.', 'vulocart' ) }</p>
 				{ shopUrl && (
-					<a className="wp-element-button" href={ shopUrl }>
+					<a className="wp-element-button vulocart-checkout-empty__button" href={ shopUrl }>
 						{ __( 'Browse the shop', 'vulocart' ) }
 					</a>
 				) }

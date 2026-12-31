@@ -88,7 +88,8 @@ class Admin {
      * @return void
      */
     public function save_catalog_product_meta( $post_id ) {
-        $catalog_product_desc = ( filter_input( INPUT_POST, 'catalog_per_product_desc' ) );
+        // Decoded so wp_kses_post() keeps the allowed HTML.
+        $catalog_product_desc = wp_kses_post( html_entity_decode( (string) filter_input( INPUT_POST, 'catalog_per_product_desc', FILTER_SANITIZE_FULL_SPECIAL_CHARS ), ENT_QUOTES, 'UTF-8' ) );
         update_post_meta( $post_id, 'catalog_per_product_desc', $catalog_product_desc );
     }
 }

@@ -26,6 +26,11 @@ class Stores {
      * @return void
      */
     public function register_abilities() {
+        // The Abilities API ships with WordPress 6.9.
+        if ( ! function_exists( 'wp_register_ability' ) ) {
+            return;
+        }
+
         wp_register_ability(
             'multivendorx/get-stores',
             array(

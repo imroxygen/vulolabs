@@ -163,11 +163,11 @@ class Rest {
                                 ? sanitize_text_field( (string) $value['phone'] )
                                 : implode( ', ', array_map( 'sanitize_text_field', array_map( 'strval', $value ) ) );
                         } else {
-                            $field_value = $value;
+                            $field_value = sanitize_textarea_field( (string) $value );
                         }
 
                         $additional_fields[] = array(
-                            'name'  => $key,
+                            'name'  => sanitize_text_field( (string) $key ),
                             'value' => $field_value,
                         );
                         break;

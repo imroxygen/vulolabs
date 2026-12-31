@@ -7,14 +7,14 @@ import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellCompone
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
-import { downloadCSV } from '../../lib/utils';
+import { downloadCSV } from '../../services/utils';
 import { formatWpDate } from '../../services/formatWpDate';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 import { formatMoney } from '../../blocks/shared/money';
 import './customers-page.scss';
 import { ViewsMenu, useViewsConfig } from '../../components/ViewsMenu/ViewsMenu';
 import '../Products/products-page.scss';
-import { viewStore } from '../../lib/savedViews';
+import { viewStore } from '../../services/savedViews';
 import { SavedViewName } from '../../components/ViewsMenu/SavedViewName';
 
 /** Built-in views: each is a server-side filter (`view` on GET /customers). */
@@ -189,7 +189,7 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 }
 
 /**
- * Admin customer list - `GET /customers` (modules/Customer/Rest.php,
+ * Admin customer list - `GET /customers` (classes/Customer/Rest.php,
  * manage_options-gated), same `NavigatorHeaderComponent` + `TableCard`
  * pattern `OrdersList.tsx` already establishes. The built-in views (New,
  * Repeat buyers, ...) are the status pills with counts, like Products and

@@ -72,6 +72,7 @@ final class MooWoodle {
                 'logger'         => $this->services['logger'],
             )
         );
+
         // "Advanced" log level: off by default, toggled in Settings > Logs.
         $this->services['logger']->set_advanced_resolver(
             function () {
@@ -156,8 +157,8 @@ final class MooWoodle {
 			$this->services['admin'] = new Admin();
 		}
 
-		$this->services['util']             = new Util();
-        $this->services['setting']          = new Setting();
+		$this->services['util']    = new Util();
+        $this->services['setting'] = new Setting();
         // Keep the daily-logs retention sweep scheduled even for a site that was already active
         // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
         $this->services['log_cleanup']->schedule();

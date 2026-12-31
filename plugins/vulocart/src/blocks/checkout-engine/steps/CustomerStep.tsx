@@ -21,6 +21,11 @@ registerCheckoutStep( {
 	render( { data, update, mode, goNext, goBack, isFirstStep } ) {
 		return <CustomerStepView data={ data } update={ update } mode={ mode } goNext={ goNext } goBack={ goBack } isFirstStep={ isFirstStep } />;
 	},
+	summarize( { data } ) {
+		const value = [ data.customerName, data.customerEmail, data.customerPhone ].filter( Boolean ).join( ' · ' );
+
+		return value ? [ { label: __( 'Contact', 'vulocart' ), value } ] : [];
+	},
 } );
 
 interface Props {

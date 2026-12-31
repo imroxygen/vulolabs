@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { client, cartNeedsShipping, CART_TOKEN_STORAGE_KEY } from '../shared/cart';
 import type { CartResponse } from '../shared/cart';
 import { getCheckoutStep, getCheckoutStepExtensions, getOrderPlacedHandlers, CheckoutRunData } from './registry';
@@ -394,6 +394,47 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 		);
 	};
 
+	// Multi-step: what was filled in on the steps already passed stays in view, each line with a way back to its step.
+	const renderDoneSteps = () => {
+		const rows = interactiveSteps.slice( 0, activeIndex ).flatMap( ( descriptor, index ) =>
+			( getCheckoutStep( descriptor.id )?.summarize?.( {
+				cartToken,
+				cart,
+				data,
+				summary,
+				update,
+				mode,
+				goNext,
+				goBack,
+				onPlaceOrder: placeOrder,
+				isFirstStep: 0 === index,
+				isLastStep: false,
+			} ) || [] )
+				.filter( ( line ) => line.value )
+				.map( ( line, n ) => ( { ...line, key: `${ descriptor.id }-${ n }`, index } ) )
+		);
+
+		return rows.length > 0 ? (
+			<dl className="vulocart-checkout-done">
+				{ rows.map( ( row ) => (
+					<div key={ row.key } className="vulocart-checkout-done-row">
+						<dt>{ row.label }</dt>
+						<dd>{ row.value }</dd>
+						<button
+							type="button"
+							className="vulocart-checkout-done-change"
+							/* translators: %s: what the line shows, e.g. "Ship to". */
+							aria-label={ sprintf( __( 'Change %s', 'vulocart' ), row.label.toLowerCase() ) }
+							onClick={ () => setActiveIndex( row.index ) }
+						>
+							{ __( 'Change', 'vulocart' ) }
+						</button>
+					</div>
+				) ) }
+			</dl>
+		) : null;
+	};
+
 	return (
 		<div className="vulocart-checkout-engine" ref={ applyThemeTokens }>
 			<div className="vulocart-checkout-layout">
@@ -440,6 +481,8 @@ export function CheckoutEngine( { cartToken, cart: initialCart, mode, onBackToCa
 						} ) }
 					</div>
 				) ) }
+
+				{ 'multi_step' === mode && activeIndex > 0 && renderDoneSteps() }
 
 				{ 'single_page' === mode ? interactiveSteps.map( renderStep ) : renderStep( interactiveSteps[ activeIndex ], activeIndex ) }
 			</div>

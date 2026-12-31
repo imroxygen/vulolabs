@@ -113,7 +113,7 @@ class Frontend {
                     'post_status'    => 'any',
                     'fields'         => 'ids',
                     'posts_per_page' => -1,
-                    'meta_query'     => array(
+                    'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- products belong to a store through this meta.
                         array(
                             'key'     => 'multivendorx_store_id',
                             'value'   => $store_id,
@@ -327,13 +327,14 @@ class Frontend {
 			array(
 				'status'     => 'publish',
 				'limit'      => -1,
-				'exclude'    => array( $product_id ),
 				'return'     => 'ids',
 				'meta_key'   => Utill::POST_META_SETTINGS['store_id'], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value' => $store->get_id(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 				'orderby'    => 'rand',
 			)
 		);
+
+		$products = array_values( array_diff( $products, array( $product_id ) ) );
 
 		return $products ? $products : $query;
 	}
@@ -502,7 +503,7 @@ class Frontend {
 
             if ( ! headers_sent() ) {
                 $secure       = ( 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME ) );
-                $cookie_value = filter_input( INPUT_COOKIE, $cookie_id );
+                $cookie_value = sanitize_text_field( (string) filter_input( INPUT_COOKIE, $cookie_id, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 
                 if ( ! $cookie_value ) {
                     $cookie_value = uniqid( 'multivendorx_cookie', true );
@@ -542,7 +543,7 @@ class Frontend {
         }
 
         $user_id     = MultiVendorX()->current_user_id;
-        $user_cookie = filter_input( INPUT_COOKIE, '_multivendorx_user_cookie_' . $user_id );
+        $user_cookie = sanitize_text_field( (string) filter_input( INPUT_COOKIE, '_multivendorx_user_cookie_' . $user_id, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 
         $geolocation_enabled = in_array(
             'enable_visitor_geolocation',
@@ -728,17 +729,9 @@ class Frontend {
 			wc_get_template( 'myaccount/form-login.php' );
 			$login_form = ob_get_clean();
 
-			// `wc_get_template( 'myaccount/form-login.php' )` renders a real `<form>`, but this whole
-			// block is itself content of one VuloForm field, inside VuloForm's own `<form>`
-			// (`LoginField::render()`) -- nested `<form>` elements are invalid HTML, and a browser's
-			// parser closes the OUTER form early as soon as it hits this inner form's closing tag, which
-			// breaks VuloForm's page-break/multi-page navigation (everything after that point, including
-			// further pages and the Prev/Next/Submit buttons, ends up outside the real form element).
-			// Unwrapped to a plain `.multivendorx-login-form` `<div>` instead --
-			// `self::add_registration_login_form_script()` is what makes clicking inside it still
-			// actually submit the login.
-			$login_form = (string) preg_replace( '/<form\b[^>]*>/i', '<div class="multivendorx-login-form">', $login_form, 1 );
-			$login_form = (string) preg_replace( '/<\/form>/i', '</div>', $login_form, 1 );
+			// Unwrap the login and register forms: nested in VuloForm's <form>, they break its pages.
+			$login_form = (string) preg_replace( '/<form\b[^>]*>/i', '<div class="multivendorx-login-form">', $login_form );
+			$login_form = (string) preg_replace( '/<\/form>/i', '</div>', $login_form );
             $login_form = (string) preg_replace( '/<input[^>]*\bname=(["\'])_wp_http_referer\1[^>]*>/i', '', $login_form );
 			?>
 			<div class="multivendorx-registration woocommerce">

@@ -8,6 +8,7 @@
 namespace MultiVendorX\StoreReview;
 
 use MultiVendorX\Store\Store;
+use MultiVendorX\Utill;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -45,9 +46,9 @@ class Ajax {
 
 		$store_id       = absint( filter_input( INPUT_POST, 'store_id', FILTER_SANITIZE_NUMBER_INT ) );
 		$user_id        = MultiVendorX()->current_user_id;
-		$review_title   = sanitize_text_field( wp_unslash( filter_input( INPUT_POST, 'review_title' ) ?? '' ) );
-		$review_content = sanitize_textarea_field( wp_unslash( filter_input( INPUT_POST, 'review_content' ) ?? '' ) );
-		$ratings        = Util::sanitize_rating_values( filter_input( INPUT_POST, 'rating', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY ) );
+		$review_title   = Utill::filter_input_text( INPUT_POST, 'review_title' );
+		$review_content = Utill::filter_input_text( INPUT_POST, 'review_content', 'sanitize_textarea_field' );
+		$ratings        = Util::sanitize_rating_values( filter_input( INPUT_POST, 'rating', FILTER_SANITIZE_NUMBER_INT, FILTER_REQUIRE_ARRAY ) );
 
 		if ( ! $user_id || ! $store_id || empty( $ratings ) ) {
 			wp_send_json_error( array( 'message' => __( 'Missing required fields.', 'dc-woocommerce-multi-vendor' ) ) );
@@ -132,10 +133,10 @@ class Ajax {
                     <div class="comment-text">
                         <div class="star-rating" role="img" aria-label="
 						<?php
-							/* translators: %s is the rating value out of 5. */
 							printf(
+								/* translators: %s is the rating value out of 5. */
 								esc_attr__( 'Rated %s out of 5', 'dc-woocommerce-multi-vendor' ),
-								esc_html( $rating_rounded )
+								esc_attr( $rating_rounded )
 							);
 						?>
                         ">

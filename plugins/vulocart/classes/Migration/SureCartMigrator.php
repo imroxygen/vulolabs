@@ -7,9 +7,9 @@
 
 namespace VuloCart\Migration;
 
-use VuloCart\Application\PriceCatalog;
-use VuloCart\Domain\Term\Taxonomy;
-use VuloCart\Downloads\Application\PrivateFiles;
+use VuloCart\Product\PriceCatalog;
+use VuloCart\Catalog\Taxonomy;
+use VuloCart\Downloads\PrivateFiles;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -132,7 +132,7 @@ class SureCartMigrator extends AbstractMigrator {
 			$steps['files'] = __( 'Product files', 'vulocart' );
 		}
 
-		if ( $modules->is_active( 'coupons' ) ) {
+		if ( $modules->is_active( 'marketing' ) ) {
 			$steps['coupons'] = __( 'Discount codes', 'vulocart' );
 		}
 
@@ -1349,7 +1349,7 @@ class SureCartMigrator extends AbstractMigrator {
 		}
 
 		$label      = $this->label( __( 'Discount code', 'vulocart' ), $code, $source->id );
-		$repository = new \VuloCart\Coupons\CouponRepository();
+		$repository = new \VuloCart\Marketing\CouponRepository();
 		$existing   = $repository->find_by_code( $code );
 
 		if ( $existing ) {

@@ -85,7 +85,7 @@ class Zone_Shipping extends \WC_Shipping_Method {
         include_once WC()->plugin_path() . '/includes/libraries/class-wc-eval-math.php';
 
         // Allow 3rd parties to process shipping cost.
-        $args           = apply_filters( 'woocommerce_evaluate_shipping_cost_args', $args, $sum, $this );
+        $args           = apply_filters( 'woocommerce_evaluate_shipping_cost_args', $args, $sum, $this ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
         $locale         = localeconv();
         $decimals       = array( wc_get_price_decimal_separator(), $locale['decimal_point'], $locale['mon_decimal_point'], ',' );
         $this->fee_cost = $args['cost'];

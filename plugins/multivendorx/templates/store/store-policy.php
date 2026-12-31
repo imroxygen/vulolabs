@@ -15,13 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$store_id = $args['store_id'];
-$policies = Util::get_store_policies( $store_id );
-if ( empty( $policies ) ) {
+$multivendorx_store_id = $args['store_id'];
+$multivendorx_policies = Util::get_store_policies( $multivendorx_store_id );
+if ( empty( $multivendorx_policies ) ) {
     echo esc_html__( 'No policy found.', 'dc-woocommerce-multi-vendor' );
     return;
 }
-    $policies_list = array(
+    $multivendorx_policies_list = array(
         'store_policy'        => __( 'Store Policy', 'dc-woocommerce-multi-vendor' ),
         'shipping_policy'     => __( 'Shipping Policy', 'dc-woocommerce-multi-vendor' ),
         'refund_policy'       => __( 'Refund Policy', 'dc-woocommerce-multi-vendor' ),
@@ -30,13 +30,13 @@ if ( empty( $policies ) ) {
     ?>
     <div class="woocommerce-Tabs-panel panel entry-content wc-tab">
     <?php
-    foreach ( $policies_list as $key => $label ) :
-        if ( ! empty( $policies[ $key ] ) ) :
+    foreach ( $multivendorx_policies_list as $multivendorx_key => $multivendorx_label ) :
+        if ( ! empty( $multivendorx_policies[ $multivendorx_key ] ) ) :
 			?>
             <div class="multivendorx-policies-accordion">
                 <div class="accordion-item">
-                    <div class="accordion-header"><?php echo esc_html( $label ); ?></div>
-                    <div class="accordion-body"><?php echo wp_kses_post( $policies[ $key ] ); ?></div>
+                    <div class="accordion-header"><?php echo esc_html( $multivendorx_label ); ?></div>
+                    <div class="accordion-body"><?php echo wp_kses_post( $multivendorx_policies[ $multivendorx_key ] ); ?></div>
                 </div>
             </div>
 			<?php

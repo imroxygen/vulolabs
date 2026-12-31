@@ -26,7 +26,7 @@ class DeprecatedActionHooks extends \WC_Deprecated_Hooks {
      * @var array
      */
     protected $deprecated_hooks = array(
-        // 'new' => 'old'
+        'multivendorx_load_premium_simple_module' => 'load_premium_simple_module',
     );
 
     /**
@@ -35,7 +35,7 @@ class DeprecatedActionHooks extends \WC_Deprecated_Hooks {
      * @var array
      */
     protected $deprecated_version = array(
-        // 'old' => version name
+        'load_premium_simple_module' => '5.1.5',
     );
 
     /**
@@ -73,6 +73,6 @@ class DeprecatedActionHooks extends \WC_Deprecated_Hooks {
      * @return mixed
      */
     protected function trigger_hook( $old_hook, $new_callback_args ) {
-        do_action_ref_array( $old_hook, $new_callback_args );
+        do_action_ref_array( $old_hook, $new_callback_args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- fires the legacy hook name.
     }
 }

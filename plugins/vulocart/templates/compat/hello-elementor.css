@@ -1,0 +1,22 @@
+/*
+ * Hello Elementor.
+ *
+ * Hello styles the bare `button` element (a thin outline in its accent pink) and nothing else - no theme.json
+ * button, and no class a link could carry. So an Add to cart that is a `<button>` came out outlined while the same
+ * control as a link came out filled, and two cards side by side looked like two different buttons.
+ *
+ * This gives the `<button>` the filled look the link already has, in the storefront's own accent, and core's
+ * own `.wp-element-button` padding, so the two sit at the same height in a row of cards.
+ *
+ * Loaded only while Hello Elementor (or a child of it) is the active theme.
+ */
+
+.vulocart-collection .vulocart-add .vulocart-add__button,
+.vulocart-product-details .vulocart-add .vulocart-add__button,
+.vulocart-product-details .vulocart-purchase .vulocart-buy__button {
+	padding: calc(0.667em + 2px) calc(1.333em + 2px);
+	border: 0;
+	border-radius: var(--vc-radius);
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
+}

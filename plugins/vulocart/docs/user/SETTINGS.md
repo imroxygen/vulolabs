@@ -10,11 +10,11 @@ You can also find any setting from the **search box** in the header: it searches
 
 | Tab | What it covers | Guide |
 |---|---|---|
-| **General** | Store currency and location, "Start with What are you selling?", low stock threshold, product listing layout | below |
+| **General** | Store currency and how prices are written, where you sell and ship, store location, "Start with What are you selling?", inventory, product listing layout | below |
 | **Checkout** | How checkout opens, steps and fields, phone number, guest checkout, terms, carts | [CHECKOUT](CHECKOUT.md) |
 | **Payments** | Stripe, PayPal, manual payment, bank transfer, cash on delivery, when the card is charged | [PAYMENTS](PAYMENTS.md) |
 | **Shipping & Tax** | Shipping rates (flat rate and zone rates), zones, tax rates, tax classes, tax settings (Pro adds Packages) | [SHIPPING-AND-TAX](SHIPPING-AND-TAX.md) |
-| **Integrations** | Order emails, VuloMail, MCP, VuloCloud AI | below |
+| **Integrations** | Order emails, emails to you, VuloMail, MCP, VuloCloud AI | below |
 | **Advanced** | Logs, and what happens to your data when VuloCart is deleted | below |
 | **Modules** | Switch features on and off | [MODULES](MODULES.md) |
 | **Licensing** | Activate VuloCart Pro (only when Pro is installed) | Pro guide |
@@ -26,6 +26,22 @@ You can also find any setting from the **search box** in the header: it searches
 | Setting | What it does |
 |---|---|
 | **Store currency** | New products are priced in it. A product can still use its own currency. Letting shoppers choose a currency is part of VuloCart Pro (**Multi-currency**) |
+| **Currency position** | Where the symbol goes: *As the site language writes it* (the default), *Left* ($99.99), *Right* (99.99$), *Left with space* ($ 99.99) or *Right with space* (99.99 $) |
+| **Thousand separator** | What goes between groups of thousands, e.g. "," in 1,000. Leave empty to follow the site language |
+| **Decimal separator** | What goes before the cents, e.g. "." in 9.99. Leave empty to follow the site language |
+
+These apply to prices in the shop, cart, checkout, order emails and the admin.
+
+### Where you sell
+
+| Setting | What it does |
+|---|---|
+| **Sell to** | *All countries* (the default), *Only these countries* or *All countries except…*. It follows the billing address |
+| **Countries you sell to** / **Countries you do not sell to** | The list for the choice above. An empty "only these" list means every country |
+| **Ship to** | *The countries you sell to* (the default), *All countries* or *Only these countries*. It follows the shipping address |
+| **Countries you ship to** | The list when you ship only to some countries |
+
+Checkout offers only these countries, and an order from any other country is refused, even when it comes from outside the checkout page. The shipping limit applies only to orders with something to ship.
 
 ### Store location
 
@@ -41,7 +57,8 @@ Your **Address**, **City**, **Postcode / ZIP**, **Country** and **State / region
 
 | Setting | What it does |
 |---|---|
-| **Low stock threshold** | Quantity at or below which a stock-tracked product counts as low stock (default 5). The Dashboard and Inventory warn about it |
+| **Low stock threshold** | Quantity at or below which a stock-tracked product counts as low stock (default 5). The Dashboard and Inventory warn about it, and so does the low stock email (see **Integrations → Email**) |
+| **Hide sold-out products from the shop** | Sold-out products leave the shop and related-product lists. Their own page still opens, so links keep working |
 
 ### Product listing
 
@@ -58,7 +75,9 @@ Your **Address**, **City**, **Postcode / ZIP**, **Country** and **State / region
 |---|---|
 | **Order confirmation email** | Emails the buyer right after they place an order |
 | **Order status update email** | Emails the buyer whenever you change their order's status |
-| **From address** | The address order emails come from. Leave blank to use your site's default mail sender. With VuloCart Pro you give all emails your own look under **VuloCart → Emails** |
+| **From address** | The address order emails come from. Leave blank to use your site's default mail sender; on a site without a real domain (such as `localhost`), where that sender is no valid address, your site's admin email is used. With VuloCart Pro you give all emails your own look under **VuloCart → Emails** |
+| **Emails to you** | Emails for you rather than the buyer. **New order**: each order once it is paid, or placed with an offline method such as bank transfer. **Low stock**: when a product drops to the low stock threshold. **Out of stock**: when it sells out. All three are on by default |
+| **Send them to** | One or more addresses, separated by commas. Leave blank to use the site's admin email |
 
 ### VuloMail
 

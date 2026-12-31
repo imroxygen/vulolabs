@@ -121,7 +121,7 @@ class Product {
         }
 
         // Build dropdown.
-        $selected_store = sanitize_text_field( filter_input( INPUT_GET, Utill::POST_META_SETTINGS['store_id'], FILTER_DEFAULT ) ) ? sanitize_text_field( filter_input( INPUT_GET, Utill::POST_META_SETTINGS['store_id'], FILTER_DEFAULT ) ) : '';
+        $selected_store = absint( filter_input( INPUT_GET, Utill::POST_META_SETTINGS['store_id'], FILTER_SANITIZE_NUMBER_INT ) ) ?: '';
 
         echo '<select name="multivendorx_store_id">';
         echo '<option value="">Filter by Store</option>';

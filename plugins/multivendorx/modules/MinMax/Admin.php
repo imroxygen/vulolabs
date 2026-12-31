@@ -112,10 +112,10 @@ class Admin {
         $max_quantity                 = filter_input( INPUT_POST, 'max_quantity', FILTER_VALIDATE_INT );
         $min_max_meta['max_quantity'] = $max_quantity && $max_quantity > 0 ? absint( $max_quantity ) : 0;
 
-        $min_amount                 = filter_input( INPUT_POST, 'min_amount', FILTER_SANITIZE_NUMBER_FLOAT );
+        $min_amount                 = filter_input( INPUT_POST, 'min_amount', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION | FILTER_FLAG_ALLOW_THOUSAND );
         $min_max_meta['min_amount'] = $min_amount && floatval( $min_amount ) > 0 ? wc_format_decimal( $min_amount ) : 0;
 
-        $max_amount                 = filter_input( INPUT_POST, 'max_amount', FILTER_SANITIZE_NUMBER_FLOAT );
+        $max_amount                 = filter_input( INPUT_POST, 'max_amount', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION | FILTER_FLAG_ALLOW_THOUSAND );
         $min_max_meta['max_amount'] = $max_amount && floatval( $max_amount ) > 0 ? wc_format_decimal( $max_amount ) : 0;
 
         $product->update_meta_data( 'multivendorx_min_max_meta', $min_max_meta );

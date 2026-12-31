@@ -15,7 +15,7 @@ Switch off what you do not use (a store that sells only downloads does not need 
 3. Toggle a card. Cards marked **Pro** need the VuloCart Pro plugin with an active license; without it the toggle is locked and a popup explains what to do.
 4. A card's **Settings** link opens the screen where the feature is configured.
 
-A few cards switch several modules at once, as one feature (for example *Shipping* also turns on Pro's Fulfillment module).
+A few cards switch several modules at once, as one feature (for example *Shipping* also turns on Pro's Fulfillment module). Pre-orders, order bumps and order notes have no card: they come with VuloCart Pro.
 
 ## The cards
 
@@ -31,7 +31,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Product Variants** | Variable products: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image; option picker on the product page; "From" prices on cards | - |
+| **Product Variants** | Variable products: up to 3 options and 250 variants, each with its own price, sale price, stock, SKU, weight and image; option picker on the product page; price ranges on cards | - |
 | **Product tools** | - | Bulk edit, CSV import, product templates |
 | **Digital Product Passport** | - | EU Digital Product Passport per product, public page with a QR code |
 | **Inventory** | - | Warehouses, purchase orders, transfers, reservations, batch/serial tracking, history, forecasting, suppliers, back-in-stock alerts |
@@ -40,7 +40,7 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 
 | Card | Free | With Pro |
 |---|---|---|
-| **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, order bumps, upsells |
+| **Marketing** | Coupon codes (percentage or fixed, minimum order, usage limit, expiry) and the coupon field at checkout | Gift cards, pricing rules, abandoned-checkout recovery, shareable payment links with QR codes, upsells |
 | **Affiliates** | - | Partners earn a commission on orders from their own link or coupon; refunds are taken off; their own page in the account |
 | **Email Design** | - | Your logo, colours, footer and sender name on every email to a customer. The words of the emails are changed in the free plugin VuloMail |
 | **Recurring Billing** | - | Recurring prices, renewal charges, retries, customer self-service |
@@ -49,7 +49,6 @@ A few cards switch several modules at once, as one feature (for example *Shippin
 | **Auctions** | - | Sell an item to whoever bids most: reserve and buy now prices, automatic bidding, extra time after late bids, emails, and the next bidder when a winner does not pay |
 | **Memberships** | - | Members-only pages, files and products, member discounts and free shipping, content that opens later, fixed-term, recurring and lifetime plans, switching plans, sharing a membership, importing members |
 | **Bundles** | - | Fixed sets and mix & match boxes, your own price or a percentage off, optional products, bundles that repeat, stock taken from the products inside, options, downloads inside a bundle, a report |
-| **Pre-orders** | - | Pre-order products with a release date, limit and fee, paid when ordering or on release, a countdown, emails to customers, who can cancel themselves; production time for products made to order |
 | **Rentals** | - | Rent out equipment or a room by the day or hour: a calendar on the product page, prices for longer rentals and seasons, a refundable deposit, late fees, a store calendar of what is out, due back and late, reminders to customers |
 | **Services** | - | Sell work you do: your questions answered after checkout, messages and files on a private page, delivery, approval and rounds of changes, a part of the price first, and prices on request |
 | **Courses** | - | Sell courses: lessons with text, video and files, live sessions, a limit on students, and a page where students learn and see their progress |

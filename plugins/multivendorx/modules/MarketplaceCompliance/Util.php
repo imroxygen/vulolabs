@@ -68,6 +68,11 @@ class Util {
 		$conditions = array();
 		$values     = array();
 
+		if ( isset( $args['id'] ) ) {
+			$conditions[] = 'ID = %d';
+			$values[]     = absint( $args['id'] );
+		}
+
 		if ( ! empty( $args['store_ids'] ) ) {
 			$ids          = array_map( 'intval', (array) $args['store_ids'] );
 			$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
@@ -93,8 +98,9 @@ class Util {
 
 		$where_sql = $conditions ? ' WHERE ' . implode( ' AND ', $conditions ) : '';
 
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where_sql is built only from placeholder conditions and $order_dir is ASC or DESC.
 		if ( ! empty( $args['count'] ) ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$result = (int) $wpdb->get_var(
 				$wpdb->prepare(
 					'SELECT COUNT(*) FROM %i' . $where_sql,
@@ -111,7 +117,7 @@ class Util {
 			$limit     = $has_limit ? intval( $args['limit'] ) : PHP_INT_MAX;
 			$offset    = $has_limit ? intval( $args['offset'] ) : 0;
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$result = (array) $wpdb->get_results(
 				$wpdb->prepare(
 					'SELECT * FROM %i' . $where_sql . ' ORDER BY %i ' . $order_dir . ' LIMIT %d OFFSET %d',
@@ -121,6 +127,7 @@ class Util {
 				ARRAY_A
 			);
 		}
+		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 		if ( ! empty( $wpdb->last_error ) ) {
             MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );

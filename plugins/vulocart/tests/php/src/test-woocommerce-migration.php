@@ -339,7 +339,7 @@ class Test_WooCommerce_Migration extends TestCase {
 		$this->store();
 		$result = $this->migrate();
 
-		$coupon = ( new \VuloCart\Coupons\CouponRepository() )->find_by_code( 'SAVE10' );
+		$coupon = ( new \VuloCart\Marketing\CouponRepository() )->find_by_code( 'SAVE10' );
 
 		$this->assertSame( 'percentage', $coupon['amount_type'] );
 		$this->assertEqualsWithDelta( 10.0, (float) $coupon['amount'], 0.001 );
@@ -359,7 +359,7 @@ class Test_WooCommerce_Migration extends TestCase {
 		$this->migrate();
 
 		$id    = self::target( 'orders', $this->wc['order'] );
-		$order = VuloCart()->service_container->make( \VuloCart\Order\Domain\OrderRepositoryInterface::class )->find( $id );
+		$order = VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class )->find( $id );
 
 		$this->assertSame( 'paid', $order->payment_status );
 		$this->assertSame( 'completed', $order->fulfillment_status );

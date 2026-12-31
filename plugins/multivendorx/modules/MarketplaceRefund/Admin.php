@@ -7,6 +7,8 @@
 
 namespace MultiVendorX\MarketplaceRefund;
 
+use MultiVendorX\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -108,25 +110,29 @@ class Admin {
         if ( $order->get_parent_id() === 0 ) {
 			return;
         }
-        if ( ! filter_input( INPUT_POST, 'cust_refund_status', FILTER_DEFAULT ) ) {
+        if ( ! filter_input( INPUT_POST, 'cust_refund_status', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) {
 			return $order_id;
         }
-        $refund_order_customer = sanitize_text_field( filter_input( INPUT_POST, 'refund_order_customer', FILTER_DEFAULT ) );
+        $refund_order_customer = sanitize_key( (string) filter_input( INPUT_POST, 'refund_order_customer', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
+
+        // Only the refund states this screen offers.
+        if ( ! in_array( $refund_order_customer, array( 'refund_request', 'refund_accept', 'refund_reject' ), true ) ) {
+            $refund_order_customer = '';
+        }
+
         if ( ! empty( $refund_order_customer ) ) {
             $order->update_meta_data( '_customer_refund_order', $refund_order_customer );
             $order->save();
             // Trigger customer email.
             if ( in_array( $refund_order_customer, array( 'refund_reject', 'refund_accept' ), true ) ) {
-                $admin_reason = sanitize_text_field(
-                    filter_input( INPUT_POST, 'refund_admin_reason_text', FILTER_DEFAULT )
-                );
+                $admin_reason = Utill::filter_input_text( INPUT_POST, 'refund_admin_reason_text' );
 
                 $refund_details = array(
                     'admin_reason' => $admin_reason ? $admin_reason : '',
                 );
 
                 $order_status  = '';
-                $refund_status = sanitize_text_field( filter_input( INPUT_POST, 'refund_order_customer', FILTER_DEFAULT ) );
+                $refund_status = $refund_order_customer;
                 if ( 'refund_accept' === $refund_status ) {
                     $order_status = __( 'accepted', 'dc-woocommerce-multi-vendor' );
                 } elseif ( 'refund_reject' === $refund_status ) {

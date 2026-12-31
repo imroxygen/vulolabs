@@ -49,7 +49,7 @@ class StoreUtil {
 			$placeholders = implode( ',', array_fill( 0, count( $kept_user_ids ), '%d' ) );
 
 			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-				$wpdb->prepare(
+				$wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d per kept user id.
 					"DELETE FROM %i WHERE store_id = %d AND role_id = %s AND user_id NOT IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 					array_merge( array( $table, $store_id, $role_id ), $kept_user_ids )
 				)
@@ -674,8 +674,9 @@ class StoreUtil {
 		$join      = ( 'OR' === strtoupper( trim( $args['condition'] ?? 'AND' ) ) ) ? ' OR ' : ' AND ';
 		$where_sql = $conditions ? ' WHERE ' . implode( $join, $conditions ) : '';
 
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where_sql is built only from placeholder conditions and $order_dir is ASC or DESC.
 		if ( isset( $args['count'] ) ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$results = $wpdb->get_var(
 				$wpdb->prepare(
 					'SELECT COUNT(*) FROM %i' . $where_sql,
@@ -691,7 +692,7 @@ class StoreUtil {
 			$limit           = $has_limit ? intval( $args['limit'] ) : PHP_INT_MAX;
 			$offset          = $has_limit ? intval( $args['offset'] ) : 0;
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$results = $wpdb->get_results(
 				$wpdb->prepare(
 					'SELECT * FROM %i' . $where_sql . ' ORDER BY %i ' . $order_dir . ' LIMIT %d OFFSET %d',
@@ -701,6 +702,7 @@ class StoreUtil {
 				ARRAY_A
 			);
 		}
+		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 		/** Centralized error logging (only once) */
 		if ( ! empty( $wpdb->last_error ) ) {

@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 
 /**
  * Registry of the admin tabs: a global array plus a register function. Pages add themselves to it, and the `Route`
- * component in App.tsx reads it back, keyed on the `tab` parameter of `location.hash`.
+ * component in app.tsx reads it back, keyed on the `tab` parameter of `location.hash`.
  */
 declare global {
 	interface Window {

@@ -5,7 +5,7 @@ import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent } from '@zyra/components';
 import { TextInput, ButtonInput } from '@zyra/inputs';
-import { showErrorToast, errorMessageOf } from '../../lib/rest-errors';
+import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatMoney } from '../../blocks/shared/money';
 import './orders-page.scss';
 import '../Products/products-page.scss';

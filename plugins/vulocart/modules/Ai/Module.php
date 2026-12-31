@@ -8,8 +8,6 @@
 namespace VuloCart\Ai;
 
 use VuloCart\AI\AiClient;
-use VuloCart\AI\AiUsageLogUtil;
-use VuloCart\AI\ConnectBrokerCallbackHandler;
 use VuloCart\AI\VuloCloudConnection;
 
 defined( 'ABSPATH' ) || exit;
@@ -31,18 +29,15 @@ defined( 'ABSPATH' ) || exit;
 class Module {
 
 	/**
-	 * Creates the usage log table, the VuloCloud connection and its callback handler, the AI routes and
-	 * `VuloCart()->ai_client`.
+	 * Creates the VuloCloud connection (which registers the connect callback), `VuloCart()->ai_client` and the AI
+	 * routes, which read the usage log off that client.
 	 */
 	public function __construct() {
-		new Install();
-		new ConnectBrokerCallbackHandler();
-
+		// Its constructor also registers the connect-broker callback endpoint.
 		$connection = new VuloCloudConnection();
-		$usage_log  = new AiUsageLogUtil();
 
-		new Rest( $connection, $usage_log );
+		VuloCart()->ai_client = new AiClient( $connection );
 
-		VuloCart()->ai_client = new AiClient( $connection, $usage_log );
+		new Rest( $connection, VuloCart()->ai_client );
 	}
 }

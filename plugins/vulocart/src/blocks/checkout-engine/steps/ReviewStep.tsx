@@ -40,20 +40,23 @@ function ReviewStepView( props: Props ) {
 
 	return (
 		<div className="vulocart-checkout-step vulocart-checkout-step-review">
-			<dl className="vulocart-checkout-review-recap">
-				{ ( data.customerEmail as string ) && (
-					<div>
-						<dt>{ __( 'Contact', 'vulocart' ) }</dt>
-						<dd>{ data.customerEmail as string }</dd>
-					</div>
-				) }
-				{ destination && (
-					<div>
-						<dt>{ __( 'Ship to', 'vulocart' ) }</dt>
-						<dd>{ destination }</dd>
-					</div>
-				) }
-			</dl>
+			{ /* Multi-step lists the earlier steps above this one already. */ }
+			{ 'single_page' === mode && (
+				<dl className="vulocart-checkout-review-recap">
+					{ ( data.customerEmail as string ) && (
+						<div>
+							<dt>{ __( 'Contact', 'vulocart' ) }</dt>
+							<dd>{ data.customerEmail as string }</dd>
+						</div>
+					) }
+					{ destination && (
+						<div>
+							<dt>{ __( 'Ship to', 'vulocart' ) }</dt>
+							<dd>{ destination }</dd>
+						</div>
+					) }
+				</dl>
+			) }
 
 			{ /* Order Notes/Coupons/Gift Cards (vulocart-pro) inject here - registerCheckoutStepExtension()'s own docblock in registry.ts. */ }
 			{ getCheckoutStepExtensions( 'review' ).map( ( extension, index ) => (

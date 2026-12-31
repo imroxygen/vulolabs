@@ -7,7 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Order\Infrastructure\HeldCharges;
+use VuloCart\Order\HeldCharges;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\Utill;
 
@@ -458,7 +458,7 @@ class Dashboard extends \WP_REST_Controller {
         try {
             $payment_methods = wp_list_pluck( VuloCart()->payment_service->get_available_methods(), 'id' );
             // A module's own offline method is for special carts (a pre-order paid on release); it does not sell the rest.
-            $special         = array_diff( \VuloCart\Payment\Application\OrderPayments::offline_ids(), \VuloCart\Payment\Application\OrderPayments::OFFLINE );
+            $special         = array_diff( \VuloCart\Payment\OrderPayments::offline_ids(), \VuloCart\Payment\OrderPayments::OFFLINE );
             $payment_methods = array_values( array_diff( $payment_methods, $special ) );
         } catch ( \Exception $e ) {
             $payment_methods = array();
@@ -489,7 +489,7 @@ class Dashboard extends \WP_REST_Controller {
                 'last_order_at' => $last_order_at,
                 'customers'     => $customers,
                 'payments'      => array_values( $payment_methods ),
-                'setup_done'    => \VuloCart\Setup::is_done(),
+                'setup_done'    => \VuloCart\SetupWizard::is_done(),
             )
         );
     }

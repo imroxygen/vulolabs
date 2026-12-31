@@ -77,6 +77,15 @@ class WpFormsMigrator extends AbstractMigrator {
 	/**
 	 * @inheritDoc
 	 */
+	protected function embed_blocks() {
+		return array(
+			'wpforms/form-selector' => array( 'formId' ),
+		);
+	}
+
+	/**
+	 * @inheritDoc
+	 */
 	public function list_available(): array {
 		if ( ! $this->is_active() ) {
 			return array();
@@ -146,9 +155,10 @@ class WpFormsMigrator extends AbstractMigrator {
 			}
 		}
 
-		$schema = array(
+		$placeholders = self::assign_keys( $fields );
+		$schema       = array(
 			'fields'   => $fields,
-			'settings' => $this->migrate_settings( $settings ),
+			'settings' => $this->migrate_settings( $settings, $placeholders, (string) $title, $errors ),
 		);
 
 		$status = 'publish' === $post->post_status ? 'published' : 'draft';
@@ -192,6 +202,7 @@ class WpFormsMigrator extends AbstractMigrator {
 
 		$field = array(
 			'id'          => 'f_wpf' . absint( $raw['id'] ?? 0 ),
+			'source_ref'  => (string) absint( $raw['id'] ?? 0 ),
 			'type'        => $type,
 			'label'       => (string) ( $raw['label'] ?? '' ),
 			'description' => (string) ( $raw['description'] ?? '' ),
@@ -276,10 +287,13 @@ class WpFormsMigrator extends AbstractMigrator {
 	}
 
 	/**
-	 * @param array $settings WPForms `settings` object.
+	 * @param array                 $settings     WPForms `settings` object.
+	 * @param array<string, string> $placeholders WPForms field id => VuloForm placeholder.
+	 * @param string                $title        Source form title, for compatibility notes.
+	 * @param string[]              $errors       Compatibility notes, by reference.
 	 * @return array A VuloForm `settings` object (Schema::sanitize() rebuilds/validates it on save).
 	 */
-	private function migrate_settings( array $settings ): array {
+	private function migrate_settings( array $settings, array $placeholders, string $title, array &$errors ): array {
 		$out = array();
 
 		if ( ! empty( $settings['submit_text'] ) ) {
@@ -298,42 +312,61 @@ class WpFormsMigrator extends AbstractMigrator {
 		}
 
 		$notifications = (array) ( $settings['notifications'] ?? array() );
+		$unknown       = array();
+		$convert       = static function ( $text ) use ( $placeholders, &$unknown ) {
+			return self::convert_smart_tags( (string) $text, $placeholders, $unknown );
+		};
+		// Notifications are switched on for the whole form; older forms have no such setting.
+		$enabled = ! isset( $settings['notification_enable'] ) || ! empty( $settings['notification_enable'] );
 
-		if ( ! empty( $settings['notification_enable'] ) || $notifications ) {
-			$out['notifications'] = array();
-
-			foreach ( $notifications as $index => $item ) {
-				if ( ! is_array( $item ) ) {
-					continue;
-				}
-
-				$out['notifications'][] = array(
-					'id'      => 'wpf_notification_' . $index,
-					'name'    => (string) ( $item['notification_name'] ?? '' ),
-					'enabled' => true,
-					'channel' => 'email',
-					'to'      => (string) ( $item['email'] ?? get_option( 'admin_email' ) ),
-					'subject' => $this->convert_smart_tags( (string) ( $item['subject'] ?? '' ) ),
-					'message' => $this->convert_smart_tags( (string) ( $item['message'] ?? '{all_fields}' ) ),
-				);
+		foreach ( $notifications as $index => $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
 			}
+
+			$out['notifications'][] = self::email_notification(
+				'wpf_notification_' . $index,
+				(string) ( $item['notification_name'] ?? '' ),
+				$enabled,
+				array(
+					'to'       => $convert( $item['email'] ?? '' ),
+					'subject'  => $convert( $item['subject'] ?? '' ),
+					'message'  => $convert( $item['message'] ?? '' ),
+					'reply_to' => $convert( $item['replyto'] ?? '' ),
+				),
+				$placeholders
+			);
 		}
+
+		self::report_placeholders( $title, $unknown, $errors );
 
 		return $out;
 	}
 
 	/**
-	 * Converts WPForms' own smart tags to the placeholders Formatter::fill() replaces, so a migrated
-	 * notification's subject/message doesn't show them raw and unreplaced. Only `{field_id="n"}`
-	 * converts, to the migrated field's own key (`migrate_field()`'s `f_wpf{n}`); every other smart
-	 * tag (`{admin_email}`, `{site_name}`, ...) already happens to read the same in VuloForm, or has
-	 * no VuloForm equivalent and is left as-is.
+	 * Converts WPForms' smart tags to VuloForm's placeholders: `{field_id="3"}` (and its
+	 * `field_value_id`/`field_html_id` forms) to the migrated field's key, `{form_name}` to
+	 * `{form_title}`. `{admin_email}`, `{all_fields}` and `{site_name}` read the same in both.
 	 *
-	 * @param string $template WPForms subject/message.
+	 * @param string                $template     WPForms recipient, subject or message.
+	 * @param array<string, string> $placeholders WPForms field id => VuloForm placeholder.
+	 * @param string[]              $unknown      Smart tags with no equivalent, by reference.
 	 * @return string
 	 */
-	private function convert_smart_tags( string $template ): string {
-		return (string) preg_replace( '/\{field_id="(\d+)"\}/', '{f_wpf$1}', $template );
+	private static function convert_smart_tags( string $template, array $placeholders, array &$unknown ): string {
+		$template = self::convert_placeholders( $template, '/\{field_(?:value_|html_)?id="(\d+)"\}/', $placeholders, $unknown );
+
+		return self::convert_placeholders(
+			$template,
+			'/\{([a-z_]+)\}/',
+			array(
+				'form_name'   => '{form_title}',
+				'admin_email' => '{admin_email}',
+				'all_fields'  => '{all_fields}',
+				'site_name'   => '{site_name}',
+			),
+			$unknown
+		);
 	}
 
 	/**

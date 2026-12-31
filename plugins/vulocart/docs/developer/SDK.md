@@ -32,7 +32,7 @@ Code: `packages/sdk` (npm `@vulocart/sdk`, React wrappers in `packages/react`). 
 
 ## What the server provides
 
-- `GET /sdk/config`: the site URL, REST URL, currency and one flag per feature (`buyButton`, `embeddedCart`, `embeddedCheckout`, `popupCheckout`, `drawerCheckout`, `checkoutLinks`, `hostedCheckout`, `proActive`, `proSdkUrl`).
+- `GET /sdk/config`: the site URL, REST URL, currency, `proActive`, `proSdkUrl` and one flag per feature (`buyButton`, `embeddedCart`, `embeddedCheckout`, and whatever a plugin adds through `vulocart_sdk_config`, such as VuloCart Pro's delivery modes).
 - CORS: `RestAPI\Cors` sends `Access-Control-Allow-Origin: *` on the `vulocart/v1` namespace. The routes the SDK calls are public and guest-safe (cart token or order access token, never a nonce), so cross-origin calls add no new trust boundary.
 
 ## Limits

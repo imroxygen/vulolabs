@@ -7,7 +7,7 @@
 
 namespace VuloCart\Ai;
 
-use VuloCart\AI\AiUsageLogUtil;
+use VuloCart\AI\AiClient;
 use VuloCart\AI\VuloCloudConnection;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Routes;
@@ -38,16 +38,17 @@ class Rest extends \WP_REST_Controller {
 	private $connection;
 
 	/**
-	 * @var AiUsageLogUtil
+	 * @var AiClient
 	 */
-	private $usage_log;
+	private $ai_client;
 
 	/**
-	 * Receives the VuloCloud connection and usage log, and registers the AI routes on rest_api_init.
+	 * Receives the VuloCloud connection and the AI client that owns the usage log, and registers the AI routes on
+	 * rest_api_init.
 	 */
-	public function __construct( VuloCloudConnection $connection, AiUsageLogUtil $usage_log ) {
+	public function __construct( VuloCloudConnection $connection, AiClient $ai_client ) {
 		$this->connection = $connection;
-		$this->usage_log  = $usage_log;
+		$this->ai_client  = $ai_client;
 
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 	}
@@ -112,8 +113,8 @@ class Rest extends \WP_REST_Controller {
 	public function get_usage() {
 		return rest_ensure_response(
 			array(
-				'summary' => $this->usage_log->get_summary(),
-				'recent'  => $this->usage_log->list_recent( 50 ),
+				'summary' => $this->ai_client->get_summary(),
+				'recent'  => $this->ai_client->list_recent( 50 ),
 			)
 		);
 	}

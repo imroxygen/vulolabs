@@ -10,8 +10,6 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-
-$data_variations = ( isset( $variations ) && ! empty( $variations ) ) ? ' data-variation="' . $variations . '" ' : '';
 ?>
 <div class="catalogx-add-to-quote add-to-quote-<?php echo esc_attr( $args['product_id'] ); ?>">
 

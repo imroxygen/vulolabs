@@ -5,7 +5,7 @@ import { ModuleRequired } from '../EngineScreen/EngineScreen';
 
 /**
  * What follows the flat rate on Settings → Shipping & Tax → Shipping rates: the zone rates, through
- * `vulocart_shipping_rates` (the Shipping module's src/features/shipping/RatesPage.tsx). With the module off, the
+ * `vulocart_shipping_rates` (the Shipping module's modules/Shipping/src/RatesPage.tsx). With the module off, the
  * prompt to turn it on. Laid out as a settings section (title and hint on the left, content on the right) like the
  * fields above it.
  */

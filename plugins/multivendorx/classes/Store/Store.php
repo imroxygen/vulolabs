@@ -233,7 +233,7 @@ class Store {
      */
     public function get_translated_string( $field, $value ) {
         return apply_filters(
-            'wpml_translate_single_string',
+            'wpml_translate_single_string', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
             $value,
             'multivendorx',
             sprintf( 'store_%d_%s', $this->id, sanitize_key( $field ) )
@@ -253,7 +253,7 @@ class Store {
         }
 
         do_action(
-            'wpml_register_single_string',
+            'wpml_register_single_string', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
             'multivendorx',
             sprintf( 'store_%d_%s', $this->id, sanitize_key( $field ) ),
             $value
@@ -475,14 +475,14 @@ class Store {
                 case 'name':
                     $like = '%' . $wpdb->esc_like( $value ) . '%';
 
-                    $results = $wpdb->get_col(
+                    $results = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- cached in self::$store_cache.
                         $wpdb->prepare(
                             'SELECT ID FROM %i WHERE name LIKE %s AND status = %s',
                             $table,
                             $like,
                             'active'
                         )
-                    ); // phpcs:ignore
+                    );
 
                     if ( empty( $results ) ) {
                         self::$store_cache[ $cache_key ] = array();
@@ -512,11 +512,8 @@ class Store {
                     return self::$store_cache[ $cache_key ];
 
                 case 'user':
-                    $user_id           = (int) $value;
-					$excluded_statuses = array( 'permanently_rejected', 'deactivated' );
-					$params            = array_merge( array( $store_users, $table, $user_id ), $excluded_statuses );
-
-					$result = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+                    $user_id = (int) $value;
+					$result  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
                         $wpdb->prepare(
                             '
                         SELECT
@@ -527,7 +524,11 @@ class Store {
                         WHERE su.user_id = %d
                         AND s.status NOT IN (%s, %s)
                     ',
-                            $params
+                            $store_users,
+                            $table,
+                            $user_id,
+                            'permanently_rejected',
+                            'deactivated'
                         ),
                         ARRAY_A
 					);

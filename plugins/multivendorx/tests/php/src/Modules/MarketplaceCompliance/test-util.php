@@ -110,9 +110,22 @@ class MultiVendorX_MarketplaceCompliance_Util_Test extends WP_UnitTestCase {
 		$result = \MultiVendorX\MarketplaceCompliance\Util::delete_report_abuse( $id );
 
 		$this->assertTrue( $result );
-		// get_report_abuse_information() has no "id" filter, so verify via
-		// a filter it does support (store_id) rather than relying on one it doesn't.
-		$this->assertSame( array(), \MultiVendorX\MarketplaceCompliance\Util::get_report_abuse_information( array( 'store_ids' => array( 90 ) ) ) );
+		$this->assertSame( array(), \MultiVendorX\MarketplaceCompliance\Util::get_report_abuse_information( array( 'id' => $id ) ) );
+	}
+
+	/**
+	 * The id filter returns only the requested report, not the newest one.
+	 *
+	 * @return void
+	 */
+	public function test_get_report_abuse_information_filters_by_id() {
+		$first = $this->create_report( array( 'store_id' => 91 ) );
+		$this->create_report( array( 'store_id' => 92 ) );
+
+		$results = \MultiVendorX\MarketplaceCompliance\Util::get_report_abuse_information( array( 'id' => $first ) );
+
+		$this->assertCount( 1, $results );
+		$this->assertSame( $first, (int) $results[0]['ID'] );
 	}
 
 	/**

@@ -7,7 +7,7 @@
 
 namespace VuloCart\Tests;
 
-use VuloCart\Order\Domain\OrderCharges;
+use VuloCart\Order\OrderCharges;
 
 /**
  * `vulocart_order_charges`.

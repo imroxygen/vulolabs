@@ -7,8 +7,8 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Domain\Checkout\CheckoutMode;
-use VuloCart\Domain\Checkout\CheckoutSession;
+use VuloCart\Checkout\CheckoutMode;
+use VuloCart\Checkout\CheckoutSession;
 use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * (block, popup, embedded, hosted) discovers what to render from this one
  * call instead of shipping its own copy of the step list.
  *
- * `/checkout/sessions/*` is Application\CheckoutService's own REST
+ * `/checkout/sessions/*` is Checkout\CheckoutService's own REST
  * surface - public, cart-token-authenticated the same way Cart's own
  * routes are (`X-Cart-Token`, never a nonce), since a guest with no
  * WordPress session at all must be able to use every delivery mode this

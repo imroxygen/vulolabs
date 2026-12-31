@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
-import { billingText, priceName } from '../../lib/priceText';
+import { billingText, priceName } from '../../services/priceText';
 import { getPriceTypes, newPrice, priceProblem } from './prices';
 import type { EditablePrice, PriceTypeDef } from './prices';
 

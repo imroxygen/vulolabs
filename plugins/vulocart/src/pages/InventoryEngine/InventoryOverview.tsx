@@ -6,7 +6,7 @@ import { applyFilters } from '@wordpress/hooks';
 import { ButtonInput } from '@zyra/inputs';
 import { fetchInventory, openInventoryTab, setTracking, type InventoryItem } from '../Inventory/inventory';
 import { StockAdjust } from '../Inventory/InventoryPage';
-import { showToast } from '../../lib/rest-errors';
+import { showToast } from '../../services/rest-errors';
 import '../Inventory/inventory-page.scss';
 import './inventory-overview.scss';
 

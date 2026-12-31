@@ -2047,8 +2047,9 @@ class Notifications {
 
 			$where_sql = implode( ' AND ', $conditions );
 
+			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where_sql is built only from placeholder conditions.
 			if ( isset( $args['count'] ) ) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				$results = $wpdb->get_var(
 					$wpdb->prepare(
 						'SELECT COUNT(*) FROM %i WHERE ' . $where_sql,
@@ -2063,7 +2064,7 @@ class Notifications {
 			$limit     = $has_limit ? intval( $args['limit'] ) : PHP_INT_MAX;
 			$offset    = $has_limit ? intval( $args['offset'] ) : 0;
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$results = $wpdb->get_results(
 				$wpdb->prepare(
 					'SELECT * FROM %i WHERE ' . $where_sql . ' LIMIT %d OFFSET %d',
@@ -2072,6 +2073,7 @@ class Notifications {
 				),
 				ARRAY_A
 			);
+			// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			return $results ?? array();
 		}
 

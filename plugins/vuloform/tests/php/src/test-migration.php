@@ -10,6 +10,7 @@ namespace VuloForm\Tests;
 use Brain\Monkey\Functions;
 use VuloForm\Forms\FormRepository;
 use VuloForm\Forms\Schema;
+use VuloForm\Migration\EmbedReplacer;
 use VuloForm\Migration\FluentFormsMigrator;
 use VuloForm\Migration\GravityFormsMigrator;
 use VuloForm\Migration\MigrationManager;
@@ -22,6 +23,10 @@ use VuloForm\Migration\WpFormsMigrator;
 class FakeForms extends FormRepository {
 
 	public $rows = array();
+
+	public function get( $id ) {
+		return $this->rows[ $id ] ?? null;
+	}
 
 	public function create( $title, $schema = array(), $status = 'draft' ) {
 		$id                = count( $this->rows ) + 1;
@@ -94,7 +99,8 @@ class TestMigration extends TestCase {
 
 		global $wpdb;
 		$wpdb = new class() { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase, Universal.Files.SeparateFunctionsFromOO.Mixed
-			public $posts = 'wp_posts';
+			public $posts    = 'wp_posts';
+			public $postmeta = 'wp_postmeta';
 
 			public function get_col( $query ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				return array();
@@ -266,8 +272,9 @@ class TestMigration extends TestCase {
 
 		$notification = $this->forms->rows[1]['schema']['settings']['notifications'][0];
 
-		$this->assertSame( 'Need Help - {f_wpf5}', $notification['subject'], 'A smart tag left raw would show up unreplaced in the sent email.' );
-		$this->assertSame( 'Order: {f_wpf5}', $notification['message'] );
+		$this->assertSame( 'order_number', $this->forms->rows[1]['schema']['fields'][0]['key'] );
+		$this->assertSame( 'Need Help - {order_number}', $notification['subject'], 'A smart tag left raw would show up unreplaced in the sent email.' );
+		$this->assertSame( 'Order: {order_number}', $notification['message'] );
 	}
 
 	public function test_simple_name_format_keeps_only_the_first_name_part() {
@@ -620,5 +627,221 @@ class TestMigration extends TestCase {
 		$this->assertSame( 1, $available[0]['source_id'] );
 		$this->assertSame( 'Contact Form Demo', $available[0]['title'] );
 		$this->assertSame( 2, $available[0]['field_count'] );
+	}
+
+	public function test_ninja_forms_migrates_fields_actions_and_merge_tags() {
+		$row = new \VuloformTestNinjaFormsRow( 1, array( 'title' => 'Contact Me' ) );
+
+		$GLOBALS['vuloform_test_ninja_forms']->rows[1]  = $row;
+		$GLOBALS['vuloform_test_ninja_forms']->forms[1] = new \VuloformTestNinjaFormsForm(
+			$row,
+			array(
+				new \VuloformTestNinjaFormsRow(
+					'f1',
+					array(
+						'type'      => 'email',
+						'key'       => 'email',
+						'label'     => 'Email',
+						'required'  => 1,
+						'desc_text' => 'We reply here.',
+					)
+				),
+				new \VuloformTestNinjaFormsRow(
+					'f2',
+					array(
+						'type'  => 'textarea',
+						'key'   => 'message',
+						'label' => 'Message',
+					)
+				),
+			),
+			array(
+				new \VuloformTestNinjaFormsRow(
+					'a1',
+					array(
+						'type'          => 'email',
+						'label'         => 'Admin Email',
+						'active'        => 1,
+						'to'            => '{system:admin_email}',
+						'reply_to'      => '{field:email}',
+						'email_subject' => 'New message on {wp:site_title}',
+						'email_message' => '{field:message} {fields_table} {user:ip}',
+					)
+				),
+				new \VuloformTestNinjaFormsRow(
+					'a2',
+					array(
+						'type'        => 'successmessage',
+						'active'      => 1,
+						'success_msg' => 'Thanks, {field:email}',
+					)
+				),
+			)
+		);
+
+		$result = ( new NinjaFormsMigrator() )->migrate();
+		$schema = $this->forms->rows[1]['schema'];
+
+		$this->assertSame( 'published', $this->forms->rows[1]['status'] );
+		$this->assertTrue( $schema['fields'][0]['required'] );
+		$this->assertSame( 'We reply here.', $schema['fields'][0]['description'] );
+
+		$notification = $schema['settings']['notifications'][0];
+
+		$this->assertSame( '{admin_email}', $notification['to'] );
+		$this->assertSame( 'email', $notification['reply_to'] );
+		$this->assertSame( 'New message on {site_name}', $notification['subject'] );
+		$this->assertSame( '{message} {all_fields} {user:ip}', $notification['message'] );
+		$this->assertSame( 'Thanks, {email}', $schema['settings']['confirmation']['message'] );
+		$this->assertStringContainsString( '{user:ip}', implode( ' ', $result['errors'] ), 'A placeholder with no VuloForm equivalent is reported.' );
+	}
+
+	public function test_fluent_forms_lifts_columns_and_maps_name_fields_and_notifications() {
+		$GLOBALS['vuloform_test_fluent']->tables['fluentform_forms'] = array(
+			array(
+				'id'          => 1,
+				'title'       => 'Subscription Form',
+				'status'      => 'published',
+				'form_fields' => wp_json_encode(
+					array(
+						'fields' => array(
+							array(
+								'element' => 'container',
+								'columns' => array(
+									array(
+										'width'  => 50,
+										'fields' => array(
+											array(
+												'element'    => 'input_name',
+												'attributes' => array( 'name' => 'names' ),
+												'fields'     => array(
+													'first_name' => array(
+														'element'  => 'input_text',
+														'attributes' => array( 'name' => 'first_name' ),
+														'settings' => array(
+															'label'   => 'First Name',
+															'visible' => true,
+															'validation_rules' => array( 'required' => array( 'value' => true ) ),
+														),
+													),
+													'last_name' => array(
+														'element'  => 'input_text',
+														'attributes' => array( 'name' => 'last_name' ),
+														'settings' => array(
+															'label'   => 'Last Name',
+															'visible' => true,
+														),
+													),
+												),
+												'settings'   => array( 'admin_field_label' => 'Name' ),
+											),
+										),
+									),
+									array(
+										'width'  => 50,
+										'fields' => array(
+											array(
+												'element'    => 'input_email',
+												'attributes' => array( 'name' => 'email' ),
+												'settings'   => array( 'label' => 'Email' ),
+											),
+										),
+									),
+								),
+							),
+						),
+					)
+				),
+			),
+		);
+		$GLOBALS['vuloform_test_fluent']->tables['fluentform_form_meta'] = array(
+			array(
+				'form_id'  => 1,
+				'meta_key' => 'notifications', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'value'    => wp_json_encode(
+					array(
+						'name'    => 'Admin Notification',
+						'enabled' => true,
+						'sendTo'  => array(
+							'type'  => 'email',
+							'email' => '{wp.admin_email}',
+						),
+						'replyTo' => '{inputs.email}',
+						'subject' => 'New from {inputs.names.first_name}',
+						'message' => '<p>{all_data}</p>',
+					)
+				),
+			),
+		);
+
+		( new FluentFormsMigrator() )->migrate();
+
+		$row    = $this->forms->rows[1];
+		$fields = $row['schema']['fields'];
+
+		$this->assertSame( 'published', $row['status'] );
+		$this->assertSame( array( 'name', 'email' ), array_column( $fields, 'type' ) );
+		$this->assertTrue( $fields[0]['required'] );
+
+		$notification = $row['schema']['settings']['notifications'][0];
+
+		$this->assertSame( '{admin_email}', $notification['to'] );
+		$this->assertSame( 'email', $notification['reply_to'] );
+		$this->assertStringContainsString( '{all_fields}', $notification['message'] );
+	}
+
+	public function test_a_form_with_no_migratable_fields_is_saved_as_a_draft() {
+		$this->add_wpforms_post(
+			1,
+			array(
+				array(
+					'id'    => 1,
+					'type'  => 'some-addon-field',
+					'label' => 'Mystery',
+				),
+			)
+		);
+
+		$result = ( new WpFormsMigrator() )->migrate();
+
+		$this->assertSame( 'draft', $this->forms->rows[1]['status'], 'A published form with no fields would accept empty submissions.' );
+		$this->assertStringContainsString( 'saved as a draft', implode( ' ', $result['errors'] ) );
+	}
+
+	public function test_source_blocks_become_vuloform_blocks_and_unmigrated_ones_stay() {
+		Functions\when( 'get_comment_delimited_block_content' )->alias(
+			static function ( $name, $attrs ) {
+				return '<!-- wp:' . $name . ' ' . wp_json_encode( $attrs ) . ' /-->';
+			}
+		);
+
+		$replacer = new EmbedReplacer(
+			array(),
+			array( 'id' ),
+			array(
+				'wpforms/form-selector'                => array( 'formId' ),
+				'contact-form-7/contact-form-selector' => array( 'id', 'hash' ),
+			),
+			array(
+				'12' => 7,
+				'45' => 3,
+			)
+		);
+		$count    = 0;
+		$content  = $replacer->rewrite(
+			"<!-- wp:wpforms/form-selector {\"formId\":\"12\",\"align\":\"wide\"} /-->\n"
+			. "<!-- wp:wpforms/form-selector {\"formId\":\"99\"} /-->\n"
+			. "<!-- wp:contact-form-7/contact-form-selector {\"id\":45,\"hash\":\"ab12cd3\"} -->\n<div>[contact-form-7 id=\"ab12cd3\"]</div>\n<!-- /wp:contact-form-7/contact-form-selector -->",
+			$count
+		);
+
+		$this->assertSame( 2, $count );
+		$this->assertSame(
+			"<!-- wp:vuloform/form {\"formId\":7,\"align\":\"wide\"} /-->\n"
+			. "<!-- wp:wpforms/form-selector {\"formId\":\"99\"} /-->\n"
+			. '<!-- wp:vuloform/form {"formId":3} /-->',
+			$content,
+			'A form that was not migrated must keep its original block.'
+		);
 	}
 }

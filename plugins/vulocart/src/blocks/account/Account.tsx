@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { OrderSections, type OrderSection } from '../shared/OrderSections';
 import { AddressesTab } from './Addresses';
-import { client } from './client';
+import { client, errorMessage } from './client';
 import { Icon } from './Icon';
 import { AccountBox, AccountShell, Empty, ErrorText, GuestCards, PanelHead, Skeleton, Status, type AccountTab } from './parts';
 import { OrderDetail, OrdersTab, type AccountOrder } from './Orders';
@@ -14,13 +14,14 @@ import './account.scss';
  * The customer account page (`vulocart/account` block).
  *
  * - A signed-in customer gets a menu: Orders, Downloads, Addresses, and whatever modules add through the
- *   `vulocart_account_tabs` filter (modules/Customer/AccountRest.php). A module tab shows the sections its
+ *   `vulocart_account_tabs` filter (classes/Customer/AccountRest.php). A module tab shows the sections its
  *   `vulocart_account_tab_{id}` filter returns, unless a renderer was registered for it in the browser:
  *   `( window.vulocartAccountTabs = window.vulocartAccountTabs || {} )[ id ] = ( context ) => ReactNode`. The object
  *   is read when a tab opens, so a script that loads before or after this one can register. The page puts the tab's
  *   name above it.
  * - A guest following the link in their order email (`?vc_order=…&vc_token=…`) sees that one order. Otherwise a guest
- *   is offered to sign in, or to look an order up by its number and access token.
+ *   is offered to sign in, to create an account (when the store allows it, classes/Customer/Registration.php), or to
+ *   look an order up by its number and access token.
  *
  * What is open is in the address (`?tab=…`, `?vc_order=…`), so the browser's Back button and a bookmark work.
  *
@@ -163,6 +164,15 @@ function GuestAccount( { linked }: { linked: OrderLink | null } ) {
 	const [ busy, setBusy ] = useState( !! linked );
 	const [ number, setNumber ] = useState( linked?.number ?? '' );
 	const [ token, setToken ] = useState( linked?.token ?? '' );
+	const [ signUp, setSignUp ] = useState< { busy: boolean; error: string | null; sentTo: string | null } >( { busy: false, error: null, sentTo: null } );
+
+	const createAccount = ( details: { name: string; email: string; website: string } ) => {
+		setSignUp( { busy: true, error: null, sentTo: null } );
+		client
+			.post( '/customer/register', details )
+			.then( () => setSignUp( { busy: false, error: null, sentTo: details.email } ) )
+			.catch( ( reason ) => setSignUp( { busy: false, error: errorMessage( reason, __( 'Your account could not be created. Please try again.', 'vulocart' ) ), sentTo: null } ) );
+	};
 
 	const lookUp = () => {
 		setBusy( true );
@@ -201,6 +211,7 @@ function GuestAccount( { linked }: { linked: OrderLink | null } ) {
 			onNumber={ setNumber }
 			onToken={ setToken }
 			onFind={ lookUp }
+			signUp={ vulocartFrontendData.canSignUp ? { ...signUp, onSubmit: createAccount } : undefined }
 		/>
 	);
 }

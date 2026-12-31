@@ -11,7 +11,7 @@ interface SavedViewNameProps {
 	onSave: ( name: string ) => void;
 }
 
-/** Asks for the name of a list's new saved view (lib/savedViews keeps it). */
+/** Asks for the name of a list's new saved view (services/savedViews keeps it). */
 export function SavedViewName( { description, onClose, onSave }: SavedViewNameProps ) {
 	const [ name, setName ] = useState( '' );
 	const trimmed = name.trim();

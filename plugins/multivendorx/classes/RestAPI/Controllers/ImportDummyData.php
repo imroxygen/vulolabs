@@ -809,7 +809,7 @@ class ImportDummyData extends \WP_REST_Controller {
             $rating = max( 1, min( 5, (int) $review->rating ) );
             update_comment_meta( $comment_id, 'rating', $rating );
 
-            do_action( 'woocommerce_review_posted', $comment_id );
+            do_action( 'woocommerce_review_posted', $comment_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
         }
 
         $response_data = array(

@@ -12,8 +12,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Imports forms from Fluent Forms, through its own `wpFluent()` query builder rather than its
  * internal model classes. `fluentform_forms.form_fields` holds a JSON-encoded field list (keyed by
- * `element` type); `fluentform_form_meta` holds notifications/formSettings. Notification "Send To"
- * routing and the Full Name element aren't guessed at - both are reported instead. Safe to re-run.
+ * `element` type, column containers nesting more); `fluentform_form_meta` holds notifications and
+ * formSettings. Shapes checked against Fluent Forms 7.0.1. A notification routed by the answers is
+ * reported instead of guessed at. Safe to re-run.
  */
 class FluentFormsMigrator extends AbstractMigrator {
 
@@ -27,19 +28,48 @@ class FluentFormsMigrator extends AbstractMigrator {
 	 * @var array<string, string>
 	 */
 	private const FIELD_TYPE_MAP = array(
-		'input_text'     => 'text',
-		'textarea'       => 'textarea',
-		'input_email'    => 'email',
-		'phone'          => 'phone',
-		'input_number'   => 'number',
-		'select'         => 'select',
-		'input_radio'    => 'radio',
-		'input_checkbox' => 'checkboxes',
-		'input_hidden'   => 'hidden',
-		'date_time'      => 'date',
-		'input_file'     => 'file',
-		'custom_html'    => 'html',
-		'gdpr_agreement' => 'consent',
+		'input_text'          => 'text',
+		'textarea'            => 'textarea',
+		'input_email'         => 'email',
+		'phone'               => 'phone',
+		'input_number'        => 'number',
+		'select'              => 'select',
+		'input_radio'         => 'radio',
+		'input_checkbox'      => 'checkboxes',
+		'input_hidden'        => 'hidden',
+		'input_date'          => 'date',
+		'date_time'           => 'date',
+		'input_file'          => 'file',
+		'custom_html'         => 'html',
+		'gdpr_agreement'      => 'consent',
+		'terms_and_condition' => 'consent',
+		'input_url'           => 'url',
+		'input_password'      => 'password',
+		'rich_text_input'     => 'textarea',
+		'rangeslider'         => 'number',
+		'input_name'          => 'name',
+		'address'             => 'address',
+		'section_break'       => 'heading',
+	);
+
+	/**
+	 * Sub-fields of Fluent Forms' compound fields => VuloForm parts.
+	 *
+	 * @var array<string, array<string, string>>
+	 */
+	private const PARTS = array(
+		'name'    => array(
+			'first_name' => 'first',
+			'last_name'  => 'last',
+		),
+		'address' => array(
+			'address_line_1' => 'line1',
+			'address_line_2' => 'line2',
+			'city'           => 'city',
+			'state'          => 'state',
+			'zip'            => 'zip',
+			'country'        => 'country',
+		),
 	);
 
 	/**
@@ -47,7 +77,7 @@ class FluentFormsMigrator extends AbstractMigrator {
 	 *
 	 * @var string[]
 	 */
-	private const IGNORED_TYPES = array( 'section_break', 'form_step', 'recaptcha', 'hcaptcha', 'custom_submit_button' );
+	private const IGNORED_TYPES = array( 'form_step', 'recaptcha', 'hcaptcha', 'turnstile', 'custom_submit_button' );
 
 	/**
 	 * @inheritDoc
@@ -88,6 +118,15 @@ class FluentFormsMigrator extends AbstractMigrator {
 	/**
 	 * @inheritDoc
 	 */
+	protected function embed_blocks() {
+		return array(
+			'fluentfom/guten-block' => array( 'formId' ),
+		);
+	}
+
+	/**
+	 * @inheritDoc
+	 */
 	public function list_available(): array {
 		if ( ! $this->is_active() ) {
 			return array();
@@ -99,8 +138,7 @@ class FluentFormsMigrator extends AbstractMigrator {
 		$available = array();
 
 		foreach ( $forms as $form ) {
-			$form   = (object) $form;
-			$fields = $this->decode_fields( (string) ( $form->form_fields ?? '' ) );
+			$form = (object) $form;
 
 			if ( 'trashed' === ( $form->status ?? '' ) ) {
 				continue;
@@ -110,7 +148,7 @@ class FluentFormsMigrator extends AbstractMigrator {
 				'source_id'        => (int) $form->id,
 				'title'            => ! empty( ( $form->title ?? '' ) ) ? (string) $form->title : __( '(untitled form)', 'vuloform' ),
 				'status'           => 'draft' === ( $form->status ?? '' ) ? 'draft' : 'publish',
-				'field_count'      => count( $fields ),
+				'field_count'      => count( $this->decode_fields( (string) ( $form->form_fields ?? '' ) ) ),
 				'already_migrated' => null !== self::map_get( $this->get_id(), (int) $form->id ),
 			);
 		}
@@ -138,11 +176,10 @@ class FluentFormsMigrator extends AbstractMigrator {
 			return 0;
 		}
 
-		$title      = ! empty( ( $form->title ?? '' ) ) ? (string) $form->title : __( 'Untitled form', 'vuloform' );
-		$raw_fields = $this->decode_fields( (string) ( $form->form_fields ?? '' ) );
-		$fields     = array();
+		$title  = ! empty( ( $form->title ?? '' ) ) ? (string) $form->title : __( 'Untitled form', 'vuloform' );
+		$fields = array();
 
-		foreach ( $raw_fields as $raw_field ) {
+		foreach ( $this->decode_fields( (string) ( $form->form_fields ?? '' ) ) as $raw_field ) {
 			$field = $this->migrate_field( $raw_field, $errors, (string) $title );
 
 			if ( $field ) {
@@ -150,9 +187,10 @@ class FluentFormsMigrator extends AbstractMigrator {
 			}
 		}
 
-		$schema = array(
+		$placeholders = self::assign_keys( $fields );
+		$schema       = array(
 			'fields'   => $fields,
-			'settings' => $this->migrate_settings( $form_id, (string) $title, $errors ),
+			'settings' => $this->migrate_settings( $form_id, $placeholders, (string) $title, $errors ),
 		);
 
 		$status = 'draft' === ( $form->status ?? '' ) ? 'draft' : 'published';
@@ -180,7 +218,43 @@ class FluentFormsMigrator extends AbstractMigrator {
 	private function decode_fields( string $form_fields ): array {
 		$data = json_decode( $form_fields, true );
 
-		return is_array( $data ) ? (array) ( $data['fields'] ?? array() ) : array();
+		return is_array( $data ) ? self::flatten( (array) ( $data['fields'] ?? array() ) ) : array();
+	}
+
+	/**
+	 * Lifts the fields out of column containers, in reading order, each with the width of its column.
+	 *
+	 * @param array $raw_fields Top-level Fluent Forms field objects.
+	 * @return array<int, array> Field objects, a field from a column carrying `_vf_width`.
+	 */
+	private static function flatten( array $raw_fields ): array {
+		$flat = array();
+
+		foreach ( $raw_fields as $raw ) {
+			if ( ! is_array( $raw ) ) {
+				continue;
+			}
+
+			if ( 'container' !== ( $raw['element'] ?? '' ) ) {
+				$flat[] = $raw;
+				continue;
+			}
+
+			$columns = array_values( (array) ( $raw['columns'] ?? array() ) );
+
+			foreach ( $columns as $column ) {
+				$width = (float) ( $column['width'] ?? 0 );
+				$width = $width > 0 ? $width : 100 / max( 1, count( $columns ) );
+
+				foreach ( self::flatten( (array) ( $column['fields'] ?? array() ) ) as $child ) {
+					// The VuloForm width nearest the column's: 100, 66, 50 or 33.
+					$child['_vf_width'] = $width >= 83 ? 100 : ( $width >= 58 ? 66 : ( $width >= 42 ? 50 : 33 ) );
+					$flat[]             = $child;
+				}
+			}
+		}
+
+		return $flat;
 	}
 
 	/**
@@ -199,7 +273,8 @@ class FluentFormsMigrator extends AbstractMigrator {
 		$type = self::FIELD_TYPE_MAP[ $element ] ?? null;
 
 		$settings = (array) ( $raw['settings'] ?? array() );
-		$label    = (string) ( $settings['label'] ?? '' );
+		// A field can leave its public label empty and keep only the one the entries screen shows.
+		$label = (string) ( ( $settings['label'] ?? '' ) ?: ( $settings['admin_field_label'] ?? '' ) ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 
 		if ( null === $type ) {
 			$errors[] = sprintf(
@@ -218,13 +293,33 @@ class FluentFormsMigrator extends AbstractMigrator {
 
 		$field = array(
 			'id'          => 'f_flf' . sanitize_key( $name ),
+			'key'         => $name,
+			'source_ref'  => array( $name ),
 			'type'        => $type,
 			'label'       => $label,
 			'description' => (string) ( $settings['help_message'] ?? '' ),
-			'placeholder' => (string) ( $settings['placeholder'] ?? '' ),
+			'placeholder' => (string) ( $attributes['placeholder'] ?? $settings['placeholder'] ?? '' ),
 			'required'    => $required,
 			'default'     => (string) ( $attributes['value'] ?? $settings['value'] ?? '' ),
+			'width'       => (int) ( $raw['_vf_width'] ?? 100 ),
 		);
+
+		if ( isset( self::PARTS[ $type ] ) ) {
+			$this->migrate_parts( $field, $raw, $errors, $title );
+		}
+
+		if ( 'heading' === $type ) {
+			$field['description'] = wp_strip_all_tags( (string) ( $settings['description'] ?? '' ) );
+		}
+
+		if ( 'number' === $type && 'rangeslider' === $element ) {
+			$errors[] = sprintf(
+				/* translators: 1: form title, 2: field label. */
+				__( '"%1$s": the slider control on "%2$s" is not available in VuloForm; it migrated as a plain number field.', 'vuloform' ),
+				$title,
+				$label
+			);
+		}
 
 		if ( in_array( $type, array( 'select', 'radio', 'checkboxes' ), true ) ) {
 			$field['options'] = array();
@@ -260,7 +355,8 @@ class FluentFormsMigrator extends AbstractMigrator {
 		}
 
 		if ( 'consent' === $type ) {
-			$field['consent_text'] = ! empty( $label ) ? $label : __( 'I agree', 'vuloform' );
+			$text                  = (string) ( $settings['tnc_html'] ?? '' );
+			$field['consent_text'] = ! empty( $text ) ? $text : ( ! empty( $label ) ? $label : __( 'I agree', 'vuloform' ) );
 		}
 
 		if ( 'html' === $type ) {
@@ -271,12 +367,54 @@ class FluentFormsMigrator extends AbstractMigrator {
 	}
 
 	/**
-	 * @param int      $form_id Fluent Forms form id.
-	 * @param string   $title   Source form title, for compatibility notes.
-	 * @param string[] $errors  Compatibility notes, by reference.
+	 * A name or address field: the parts switched on in Fluent Forms, its label, and whether any
+	 * part is required.
+	 *
+	 * @param array    $field  VuloForm field, updated in place.
+	 * @param array    $raw    The Fluent Forms field object.
+	 * @param string[] $errors Compatibility notes, by reference.
+	 * @param string   $title  Source form title, for compatibility notes.
+	 * @return void
+	 */
+	private function migrate_parts( array &$field, array $raw, array &$errors, string $title ): void {
+		$settings = (array) ( $raw['settings'] ?? array() );
+		$parts    = array();
+		$required = false;
+		$name     = (string) ( $raw['attributes']['name'] ?? '' );
+
+		foreach ( (array) ( $raw['fields'] ?? array() ) as $sub_name => $sub ) {
+			if ( ! is_array( $sub ) || empty( $sub['settings']['visible'] ) ) {
+				continue;
+			}
+
+			$field['source_ref'][] = $name . '.' . $sub_name;
+
+			if ( ! isset( self::PARTS[ $field['type'] ][ $sub_name ] ) ) {
+				$errors[] = sprintf(
+					/* translators: 1: form title, 2: sub-field label. */
+					__( '"%1$s": VuloForm has no "%2$s" part, so it was left out of the migrated field.', 'vuloform' ),
+					$title,
+					(string) ( $sub['settings']['label'] ?? $sub_name )
+				);
+				continue;
+			}
+
+			$parts[]  = self::PARTS[ $field['type'] ][ $sub_name ];
+			$required = $required || ! empty( $sub['settings']['validation_rules']['required']['value'] );
+		}
+
+		$field['parts']    = $parts;
+		$field['required'] = $field['required'] || $required;
+	}
+
+	/**
+	 * @param int                   $form_id      Fluent Forms form id.
+	 * @param array<string, string> $placeholders Field name => VuloForm placeholder.
+	 * @param string                $title        Source form title, for compatibility notes.
+	 * @param string[]              $errors       Compatibility notes, by reference.
 	 * @return array A VuloForm `settings` object (Schema::sanitize() rebuilds/validates it on save).
 	 */
-	private function migrate_settings( int $form_id, string $title, array &$errors ): array {
+	private function migrate_settings( int $form_id, array $placeholders, string $title, array &$errors ): array {
 		$out = array();
 
 		$form_settings = $this->get_meta_value( $form_id, 'formSettings' );
@@ -293,18 +431,80 @@ class FluentFormsMigrator extends AbstractMigrator {
 			);
 		}
 
-		// "Send To" can route to a field's answer, not just a fixed address - reported, not guessed at.
-		$notifications = $this->get_meta_value( $form_id, 'notifications' );
+		$unknown = array();
+		$known   = array(
+			'wp.admin_email'                 => '{admin_email}',
+			'admin_email'                    => '{admin_email}',
+			'wp.site_title'                  => '{site_name}',
+			'wp.site_url'                    => '{site_url}',
+			'form_title'                     => '{form_title}',
+			'all_data'                       => '{all_fields}',
+			'all_data_without_hidden_fields' => '{all_fields}',
+		);
 
-		if ( $notifications ) {
-			$errors[] = sprintf(
-				/* translators: %s: form title. */
-				__( '"%s": email notifications were found but could not be migrated automatically (Fluent Forms can route a notification to a field\'s answer, which has no safe automatic translation); add them again under this form\'s Notification Settings.', 'vuloform' ),
-				$title
+		foreach ( $placeholders as $name => $placeholder ) {
+			$known[ 'inputs.' . $name ] = $placeholder;
+		}
+
+		$convert = self::converter( '/\{([a-z_]+(?:\.[a-zA-Z0-9_.-]+)?)\}/', $known, $unknown );
+
+		foreach ( $this->get_meta_values( $form_id, 'notifications' ) as $index => $notification ) {
+			$send_to = (array) ( $notification['sendTo'] ?? array() );
+			$name    = (string) ( $notification['name'] ?? '' );
+
+			if ( 'email' === ( $send_to['type'] ?? 'email' ) ) {
+				$to = $convert( $send_to['email'] ?? '' );
+			} elseif ( 'field' === $send_to['type'] && isset( $placeholders[ (string) ( $send_to['field'] ?? '' ) ] ) ) {
+				$to = $placeholders[ (string) $send_to['field'] ];
+			} else {
+				self::report_routed( $title, $name, $errors );
+				continue;
+			}
+
+			$out['notifications'][] = self::email_notification(
+				'flf_notification_' . $index,
+				$name,
+				! empty( $notification['enabled'] ),
+				array(
+					'to'       => $to,
+					'subject'  => $convert( $notification['subject'] ?? '' ),
+					'message'  => $convert( $notification['message'] ?? '' ),
+					'reply_to' => $convert( $notification['replyTo'] ?? '' ),
+				),
+				$placeholders
 			);
 		}
 
+		self::report_placeholders( $title, $unknown, $errors );
+
 		return $out;
+	}
+
+	/**
+	 * Every value stored under one meta key: Fluent Forms keeps one row per notification.
+	 *
+	 * @param int    $form_id  Fluent Forms form id.
+	 * @param string $meta_key Meta key.
+	 * @return array<int, array> Decoded values.
+	 */
+	private function get_meta_values( int $form_id, string $meta_key ): array {
+		$values = array();
+		$rows   = wpFluent()->table( self::TABLE_META )
+			->where( 'form_id', $form_id )
+			->where( 'meta_key', $meta_key )
+			->get();
+
+		foreach ( $rows as $row ) {
+			$value = (string) ( $row->value ?? '' );
+			$data  = json_decode( $value, true );
+			$data  = is_array( $data ) ? $data : maybe_unserialize( $value );
+
+			if ( is_array( $data ) ) {
+				$values[] = $data;
+			}
+		}
+
+		return $values;
 	}
 
 	/**
@@ -313,23 +513,6 @@ class FluentFormsMigrator extends AbstractMigrator {
 	 * @return array Decoded meta value, or an empty array when absent or not valid JSON.
 	 */
 	private function get_meta_value( int $form_id, string $meta_key ): array {
-		$row = wpFluent()->table( self::TABLE_META )
-			->where( 'form_id', $form_id )
-			->where( 'meta_key', $meta_key )
-			->first();
-
-		if ( ! $row || ! isset( $row->value ) ) {
-			return array();
-		}
-
-		$data = json_decode( (string) $row->value, true );
-
-		if ( is_array( $data ) ) {
-			return $data;
-		}
-
-		$data = maybe_unserialize( $row->value );
-
-		return is_array( $data ) ? $data : array();
+		return $this->get_meta_values( $form_id, $meta_key )[0] ?? array();
 	}
 }

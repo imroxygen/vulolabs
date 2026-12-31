@@ -7,11 +7,20 @@ import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
-import { downloadCSV } from '../../lib/utils';
+import { downloadCSV } from '../../services/utils';
 import { formatWpDate } from '../../services/formatWpDate';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 import { ModuleRequired } from '../../components/EngineScreen/EngineScreen';
 import '../Products/products-page.scss';
+import './reviews-page.scss';
+
+/** A photo or video the shopper added to their review. */
+interface ReviewMediaItem {
+	id: number;
+	type: 'image' | 'video';
+	url: string;
+	thumb: string;
+}
 
 const STATUS_OPTIONS = [
 	{ label: __( 'Pending', 'vulocart' ), value: 'pending' },
@@ -169,6 +178,17 @@ function ReviewsQueue() {
 					<div className="vulocart-product-cell">
 						{ row.title ? <span className="vulocart-product-cell-title">{ row.title as string }</span> : null }
 						<div className="desc">{ ( row.content as string )?.slice( 0, 120 ) }</div>
+						{ ( row.media as ReviewMediaItem[] | undefined )?.length ? (
+							<ul className="vulocart-review-media">
+								{ ( row.media as ReviewMediaItem[] ).map( ( item ) => (
+									<li key={ item.id }>
+										<a href={ item.url } target="_blank" rel="noopener noreferrer" title={ 'video' === item.type ? __( 'Open video', 'vulocart' ) : __( 'Open photo', 'vulocart' ) }>
+											{ 'video' === item.type ? <video src={ `${ item.url }#t=0.1` } preload="metadata" muted /> : <img src={ item.thumb } alt="" /> }
+										</a>
+									</li>
+								) ) }
+							</ul>
+						) : null }
 						<div className="desc">
 							<a href={ `admin.php?page=products&action=edit&id=${ row.product_id }` }>
 								{ ( row.product_title as string ) || __( '(deleted product)', 'vulocart' ) }

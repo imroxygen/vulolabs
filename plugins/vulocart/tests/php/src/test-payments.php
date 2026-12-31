@@ -340,6 +340,76 @@ class Test_Payments extends TestCase {
 	}
 
 	/**
+	 * Stripe uses the live keys by default and the test keys in sandbox mode; a sandbox without test keys is not set up.
+	 */
+	public function test_stripe_mode_picks_its_keys() {
+		$settings = \VuloCart\Payment\Gateways\StripeGateway::settings();
+		$this->assertFalse( $settings['sandbox'] );
+		$this->assertSame( 'sk_test', $settings['secret_key'], 'A store from before the mode setting keeps its keys.' );
+
+		$this->settings( array( 'stripe_mode' => 'sandbox' ) );
+		$this->assertFalse( ( new \VuloCart\Payment\Gateways\StripeGateway() )->is_configured() );
+
+		$this->settings(
+			array(
+				'stripe_test_publishable_key' => 'pk_test_sandbox',
+				'stripe_test_secret_key'      => 'sk_test_sandbox',
+				'stripe_test_webhook_secret'  => 'whsec_sandbox',
+			)
+		);
+		$settings = \VuloCart\Payment\Gateways\StripeGateway::settings();
+		$this->assertTrue( $settings['sandbox'] );
+		$this->assertSame( array( 'pk_test_sandbox', 'sk_test_sandbox', 'whsec_sandbox' ), array( $settings['publishable_key'], $settings['secret_key'], $settings['webhook_secret'] ) );
+		$this->assertTrue( ( new \VuloCart\Payment\Gateways\StripeGateway() )->is_configured() );
+	}
+
+	/**
+	 * PayPal uses the live credentials by default and the sandbox ones, on PayPal's sandbox host, in sandbox mode.
+	 */
+	public function test_paypal_mode_picks_its_credentials() {
+		$settings = \VuloCart\Payment\Gateways\PaypalGateway::settings();
+		$this->assertFalse( $settings['sandbox'] );
+		$this->assertSame( 'client', $settings['client_id'] );
+
+		$this->settings(
+			array(
+				'paypal_mode'               => 'sandbox',
+				'paypal_test_client_id'     => 'sandbox-client',
+				'paypal_test_client_secret' => 'sandbox-secret',
+				'paypal_test_webhook_id'    => 'sandbox-hook',
+			)
+		);
+		$settings = \VuloCart\Payment\Gateways\PaypalGateway::settings();
+		$this->assertTrue( $settings['sandbox'] );
+		$this->assertSame( array( 'sandbox-client', 'sandbox-secret', 'sandbox-hook' ), array( $settings['client_id'], $settings['client_secret'], $settings['webhook_id'] ) );
+	}
+
+	/**
+	 * A store that had the old sandbox switch on stays in the sandbox, with its credentials moved to the sandbox fields.
+	 */
+	public function test_old_paypal_sandbox_switch_is_kept() {
+		$this->settings( array( 'paypal_sandbox' => array( 'paypal_sandbox' ) ) );
+		\VuloCart\Payment\Gateways\PaypalGateway::adopt_legacy_sandbox();
+
+		$stored = get_option( 'vulocart_settings' );
+		$this->assertSame( 'sandbox', $stored['paypal_mode'] );
+		$this->assertArrayNotHasKey( 'paypal_sandbox', $stored );
+		$this->assertSame( array( 'client', 'secret', 'hook' ), array( $stored['paypal_test_client_id'], $stored['paypal_test_client_secret'], $stored['paypal_test_webhook_id'] ) );
+		$this->assertSame( '', $stored['paypal_client_id'], 'Sandbox credentials are not left in the live fields.' );
+		$this->assertSame( 'client', \VuloCart\Payment\Gateways\PaypalGateway::settings()['client_id'] );
+
+		// Once the store has a mode of its own, it is left alone.
+		$this->settings(
+			array(
+				'paypal_mode'    => 'live',
+				'paypal_sandbox' => array( 'paypal_sandbox' ),
+			)
+		);
+		\VuloCart\Payment\Gateways\PaypalGateway::adopt_legacy_sandbox();
+		$this->assertSame( 'live', get_option( 'vulocart_settings' )['paypal_mode'] );
+	}
+
+	/**
 	 * 3-D Secure on a cart that ships: the second request carries only the payment.
 	 */
 	public function test_three_d_secure_with_shipping() {
@@ -664,7 +734,7 @@ class Test_Payments extends TestCase {
 		$this->paid_cart( 10 );
 		delete_option( 'vulocart_abandoned_payments_since' );
 		wp_clear_scheduled_hook( 'vulocart_return_abandoned_payments' );
-		( new \VuloCart\Payment\Application\AbandonedPayments( VuloCart()->payment_service, new \VuloCart\Payment\Infrastructure\WPDBTransactionLedger() ) )->maybe_schedule();
+		( new \VuloCart\Payment\AbandonedPayments( VuloCart()->payment_service, new \VuloCart\Payment\WPDBTransactionLedger() ) )->maybe_schedule();
 		$this->assertNotFalse( wp_next_scheduled( 'vulocart_return_abandoned_payments' ) );
 
 		$this->hours_later( 48 );
@@ -902,5 +972,37 @@ class Test_Payments extends TestCase {
 		$order = $this->stored( $data );
 		$this->assertSame( 0.0, (float) $order->total );
 		$this->assertSame( array( 'paid', 'stripe', 10.0 ), array( $order->payment_status, $order->payment_method, (float) $order->captured_amount ) );
+	}
+
+	/**
+	 * A bank transfer order shows the store's bank details, its number as the reference and the instructions, until paid.
+	 */
+	public function test_bank_transfer_details_on_confirmation() {
+		$this->settings(
+			array(
+				'enable_bank_transfer'         => array( 'enable_bank_transfer' ),
+				'bank_transfer_account_number' => '12345678',
+				'bank_transfer_iban'           => '',
+				'bank_transfer_instructions'   => "Pay within 7 days.\nEmail us the receipt.",
+			)
+		);
+
+		$order    = $this->place_order( $this->cart( array( array( $this->product( 20, array( 'type' => 'digital' ) ), 1 ) ) ), null, null, 'bank-transfer' );
+		$sections = \VuloCart\Notifications\OrderSections::for_order( $order, 'confirmation' );
+
+		$this->assertSame( 'bank-transfer', $sections[0]['id'] );
+		$this->assertSame(
+			array( 'Account number: 12345678', 'Reference: ' . $order->order_number, 'Pay within 7 days.', 'Email us the receipt.' ),
+			array_map(
+				static function ( $item ) {
+					return $item['label'] . ( '' !== $item['value'] ? ': ' . $item['value'] : '' );
+				},
+				$sections[0]['items']
+			)
+		);
+
+		VuloCart()->order_service->update_payment_status( $order->id, 'paid' );
+		$paid = VuloCart()->order_service->get_order( $order->id );
+		$this->assertSame( array(), array_column( \VuloCart\Notifications\OrderSections::for_order( $paid, 'confirmation' ), 'id' ) );
 	}
 }

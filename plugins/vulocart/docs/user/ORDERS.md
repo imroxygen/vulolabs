@@ -24,7 +24,7 @@ An order has two separate statuses, so you always know two things: **has it been
 | Completed | Delivered / done |
 | Cancelled | Cancelled |
 
-Every order has a number such as **VC-000042**. The buyer also gets a private access token, which together with the number lets a guest look up the order.
+Every order has a number such as **VC-000042**. The buyer also gets a private access token, which together with the number lets a guest look up the order. Both are in every order email. To pass them on to a customer who lost their email, open the order: **Order lookup** in the Customer card shows the access token and the link to the order on the account page, each with a copy button.
 
 ## The order list
 

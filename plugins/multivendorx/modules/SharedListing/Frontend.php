@@ -92,11 +92,11 @@ class Frontend {
 
         $listing_exclusions = $this->get_excluded_product();
 
-        if ( empty( $listing_exclusions['exclude'] ) ) {
+        if ( empty( $listing_exclusions['hidden'] ) ) {
             return;
         }
 
-        $query->set( 'post__not_in', $listing_exclusions['exclude'] );
+        $query->set( 'post__not_in', $listing_exclusions['hidden'] );
     }
     /**
      * Get primary and excluded products based on MultiVendorX mapping.
@@ -136,7 +136,7 @@ class Frontend {
 
         return array(
             'primary' => array_unique( $primary_ids ),
-            'exclude' => array_diff( array_unique( $mapped_ids ), $primary_ids ),
+            'hidden'  => array_diff( array_unique( $mapped_ids ), $primary_ids ),
         );
     }
     /**

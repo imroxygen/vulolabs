@@ -24,13 +24,13 @@ const ProPitch: React.FC = () => {
 				</span>
 				<h2>
 					{__(
-						'Turn your Moodle™ courses into a learning business',
+						'Turn your Moodle™ and IOMAD learning sites into a learning business',
 						'moowoodle'
 					)}
 				</h2>
 				<p>
 					{__(
-						'MooWoodle connects one course to one buyer. Pro sells to whole groups, classrooms and subscribers, keeps everything in sync on its own, and lets students open Moodle™ without a second login.',
+						'MooWoodle connects courses to WooCommerce. Pro adds group, classroom and subscription selling, automated course sync, Single Sign-On, and IOMAD company and company licence synchronization.',
 						'moowoodle'
 					)}
 				</p>

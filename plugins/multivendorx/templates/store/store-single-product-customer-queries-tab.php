@@ -11,13 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$product_id    = $args['product_id'];
-$current_url   = get_permalink( $product_id );
-$myaccount_url = wc_get_page_permalink( 'myaccount' );
-$login_url     = add_query_arg( 'redirect_to', $current_url, $myaccount_url );
+$multivendorx_product_id    = $args['product_id'];
+$multivendorx_current_url   = get_permalink( $multivendorx_product_id );
+$multivendorx_myaccount_url = wc_get_page_permalink( 'myaccount' );
+$multivendorx_login_url     = add_query_arg( 'redirect_to', $multivendorx_current_url, $multivendorx_myaccount_url );
 ?>
 
-<div id="product-customer-queries" data-product="<?php echo esc_attr( $product_id ); ?>">
+<div id="product-customer-queries" data-product="<?php echo esc_attr( $multivendorx_product_id ); ?>">
 
     <div class="header">
         <h3><?php echo esc_html__( 'Questions about this product', 'dc-woocommerce-multi-vendor' ); ?></h3>
@@ -60,7 +60,7 @@ $login_url     = add_query_arg( 'redirect_to', $current_url, $myaccount_url );
         <div class="login-wrapper">
             <div class="description"><?php echo esc_html__( 'Can’t find your answer?', 'dc-woocommerce-multi-vendor' ); ?></div>
             <a class="button"
-                href="<?php echo esc_url( $login_url ); ?>"><?php echo esc_html__( 'Log in', 'dc-woocommerce-multi-vendor' ); ?></a>
+                href="<?php echo esc_url( $multivendorx_login_url ); ?>"><?php echo esc_html__( 'Log in', 'dc-woocommerce-multi-vendor' ); ?></a>
             <span><?php echo esc_html__( 'to share your question with us.', 'dc-woocommerce-multi-vendor' ); ?></span>
         </div>
     <?php endif; ?>

@@ -12,6 +12,7 @@ const ProductTag = ({ product, setProduct }) => {
 		axios
 			.get(`${multivendorxAppLocalizer.apiUrl}/wc/v3/products/tags`, {
 				headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce },
+				params: { per_page: 50 },
 			})
 			.then((res) => {
 				setExistingTags(res.data);

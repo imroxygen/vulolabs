@@ -43,7 +43,7 @@ class Ajax {
             wp_send_json_error( 'Something went wrong, please try again.' );
         }
 
-        $ip_cooldown_key = 'multivendorx_report_abuse_cooldown_' . md5( (string) filter_input( INPUT_SERVER, 'REMOTE_ADDR' ) );
+        $ip_cooldown_key = 'multivendorx_report_abuse_cooldown_' . md5( (string) filter_input( INPUT_SERVER, 'REMOTE_ADDR', FILTER_VALIDATE_IP ) );
         if ( false !== get_transient( $ip_cooldown_key ) ) {
             wp_send_json_error( 'Please wait a moment before submitting another report.' );
         }

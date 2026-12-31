@@ -7,8 +7,8 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Domain\Attribute\ProductAttribute as AttributeEntity;
-use VuloCart\Domain\Attribute\AttributeValue;
+use VuloCart\Catalog\ProductAttribute as AttributeEntity;
+use VuloCart\Catalog\AttributeValue;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Routes;
 

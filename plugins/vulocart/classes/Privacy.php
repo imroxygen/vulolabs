@@ -287,11 +287,22 @@ class Privacy {
 		}
 
 		if ( $this->has_table( Utill::TABLES['reviews'] ) ) {
+			\VuloCart\Install::create_reviews_table();
+
+			// Their photos and videos are personal data too: deleted, not kept on an anonymous review.
+			$media = $wpdb->get_col( $wpdb->prepare( 'SELECT media FROM %i WHERE customer_email = %s AND media IS NOT NULL', $wpdb->prefix . Utill::TABLES['reviews'], $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
+
+			foreach ( $media as $ids ) {
+				\VuloCart\Catalog\ReviewMedia::delete( (array) json_decode( (string) $ids, true ) );
+			}
+
 			$changed = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
 				$wpdb->prefix . Utill::TABLES['reviews'],
 				array(
 					'customer_name'  => __( 'Anonymous', 'vulocart' ),
 					'customer_email' => null,
+					'media'          => null,
+					'user_id'        => null,
 				),
 				array( 'customer_email' => $email )
 			);

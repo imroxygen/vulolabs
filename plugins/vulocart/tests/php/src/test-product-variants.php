@@ -9,7 +9,6 @@ namespace VuloCart\Tests;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- tests set up and read rows directly.
 
-use VuloCart\Cart\Domain\CartItemRejected;
 
 /**
  * Product Variants module.
@@ -86,12 +85,15 @@ class Test_Product_Variants extends TestCase {
 	}
 
 	/**
-	 * The product's own price becomes its lowest variant price ("From").
+	 * The product's own price becomes its lowest variant price; shoppers see the range, lowest – highest.
 	 */
 	public function test_product_price_is_lowest_variant() {
 		list( $product ) = $this->tshirt();
 
 		$this->assertSame( 10.0, (float) $product->price );
+
+		$view = \VuloCart\Storefront\ProductView::make( $product, '' );
+		$this->assertSame( array( 10.0, 12.0 ), array( (float) $view['amount'], (float) $view['to_amount'] ) );
 	}
 
 	/**
@@ -117,7 +119,7 @@ class Test_Product_Variants extends TestCase {
 	public function test_variant_required() {
 		list( $product ) = $this->tshirt();
 
-		$this->expectException( CartItemRejected::class );
+		$this->expectException( \VuloCart\VuloCartException::class );
 		$this->cart( array( array( $product, 1 ) ) );
 	}
 
@@ -127,7 +129,7 @@ class Test_Product_Variants extends TestCase {
 	public function test_sold_out_variant_refused() {
 		list( $product, $ids ) = $this->tshirt();
 
-		$this->expectException( CartItemRejected::class );
+		$this->expectException( \VuloCart\VuloCartException::class );
 		$this->cart( array( array( $product, 1, array( 'variant_id' => $ids['m'] ) ) ) );
 	}
 
@@ -137,7 +139,7 @@ class Test_Product_Variants extends TestCase {
 	public function test_more_than_stock_refused() {
 		list( $product, $ids ) = $this->tshirt();
 
-		$this->expectException( CartItemRejected::class );
+		$this->expectException( \VuloCart\VuloCartException::class );
 		$this->cart( array( array( $product, 4, array( 'variant_id' => $ids['s'] ) ) ) );
 	}
 

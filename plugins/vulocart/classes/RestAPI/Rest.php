@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Plugin-level REST dispatcher: creates the core controllers and calls `register_routes()` on each at
  * `rest_api_init`.
  *
- * Module controllers (for example `modules/Cart/Rest.php`, `modules/Order/Rest.php` and the vulocart-pro modules)
+ * Module controllers (for example `classes/Cart/Rest.php`, `classes/Order/Rest.php` and the vulocart-pro modules)
  * register themselves instead. The `vulocart_rest_controllers` filter lets anything else add a controller to this
  * dispatcher.
  *

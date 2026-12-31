@@ -8,7 +8,7 @@ import { ContainerComponent, ColumnComponent, InformationItemComponent, Navigato
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, CategoryCount, QueryProps } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
-import { downloadCSV } from '../../lib/utils';
+import { downloadCSV } from '../../services/utils';
 import { formatWpDateTime } from '../../services/formatWpDate';
 import { authHeaders, fetchInventory, type InventoryItem } from './inventory';
 import './inventory-page.scss';

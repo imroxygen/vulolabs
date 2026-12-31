@@ -189,7 +189,7 @@ class MVX {
         // Shipping zone methods table migrate.
         $offset     = (int) get_option( 'mvx_zone_offset', 0 );
         $zone_table = $wpdb->prefix . 'mvx_shipping_zone_methods';
-        $results    = $wpdb->get_results(
+        $results    = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration of legacy MVX data.
             $wpdb->prepare(
                 'SELECT * FROM %i LIMIT %d OFFSET %d',
                 $zone_table,
@@ -287,7 +287,7 @@ class MVX {
 		$old_visitors_table = $wpdb->prefix . 'mvx_visitors_stats';
 		$new_visitors_table = $wpdb->prefix . Utill::TABLES['visitors_stats'];
 
-        $rows = $wpdb->get_results(
+        $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration of legacy MVX data.
             $wpdb->prepare(
                 'SELECT * FROM %i LIMIT %d OFFSET %d',
                 $old_visitors_table,
@@ -339,7 +339,7 @@ class MVX {
 		$new_qna_table   = $wpdb->prefix . Utill::TABLES['customer_queries'];
         $offset          = (int) get_option( 'mvx_qna_offset', 0 );
 
-        $questions = $wpdb->get_results(
+        $questions = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration of legacy MVX data.
             $wpdb->prepare(
                 'SELECT * FROM %i LIMIT %d OFFSET %d',
                 $questions_table,
@@ -410,7 +410,7 @@ class MVX {
 		$new_spmv_table = $wpdb->prefix . Utill::TABLES['shared_listing'];
         $offset         = (int) get_option( 'mvx_spmv_offset', 0 );
 
-        $spmv_products = $wpdb->get_results(
+        $spmv_products = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration of legacy MVX data.
             $wpdb->prepare(
                 'SELECT product_map_id, product_id, created
                 FROM %i
@@ -633,7 +633,7 @@ class MVX {
             $wp_user->set_role( 'store_owner' );
 
             // Get all user meta.
-            $user_meta = $wpdb->get_results(
+            $user_meta = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration of legacy MVX data.
                 $wpdb->prepare(
                     'SELECT meta_key, meta_value
                     FROM %i
@@ -644,7 +644,7 @@ class MVX {
                 ARRAY_A
             );
             $term_id   = get_user_meta( $user_id, '_vendor_term_id', true );
-            $term      = $wpdb->get_row(
+            $term      = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration of legacy MVX data.
                 $wpdb->prepare(
                     'SELECT name, slug FROM %i WHERE term_id = %d',
                     $wpdb->terms,
@@ -898,7 +898,7 @@ class MVX {
 
         $users = get_users(
             array(
-				'meta_key'     => 'mvx_customer_follow_vendor',
+				'meta_key'     => 'mvx_customer_follow_vendor', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-time migration.
 				'meta_compare' => 'EXISTS',
 				'fields'       => 'ID',
 				'number'       => self::BATCH_SIZE,
@@ -1110,7 +1110,7 @@ class MVX {
         $old_ledger_table = $wpdb->prefix . 'mvx_vendor_ledger';
 		$new_ledger_table = $wpdb->prefix . Utill::TABLES['transaction'];
 
-        $transactions = $wpdb->get_results(
+        $transactions = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time migration of legacy MVX data.
             $wpdb->prepare(
                 'SELECT * FROM %i LIMIT %d OFFSET %d',
                 $old_ledger_table,

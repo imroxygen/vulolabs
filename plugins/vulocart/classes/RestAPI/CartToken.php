@@ -35,7 +35,7 @@ class CartToken {
      * The cart itself.
      *
      * @param \WP_REST_Request $request REST request.
-     * @return \VuloCart\Cart\Domain\Cart|null
+     * @return \VuloCart\Cart\Cart|null
      */
     public static function cart( $request ) {
         $token = self::of( $request );

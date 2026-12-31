@@ -70,10 +70,11 @@ class Migration extends Controller {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function deactivate_source( $request ) {
-		$input  = (array) $request->get_json_params();
-		$source = sanitize_key( (string) ( $input['source'] ?? '' ) );
+		$input    = (array) $request->get_json_params();
+		$source   = sanitize_key( (string) ( $input['source'] ?? '' ) );
+		$migrator = $this->manager->get_migrator( $source );
 
-		if ( ! $this->manager->get_migrator( $source ) ) {
+		if ( ! $migrator ) {
 			return new \WP_Error( 'vuloform_unknown_migration_source', __( 'Unknown migration source.', 'vuloform' ), array( 'status' => 400 ) );
 		}
 
@@ -87,6 +88,15 @@ class Migration extends Controller {
 			return new \WP_Error( 'vuloform_cannot_deactivate_plugin', __( 'You are not allowed to deactivate plugins.', 'vuloform' ), array( 'status' => 403 ) );
 		}
 
-		return rest_ensure_response( array( 'deactivated' => Deactivation::deactivate( $plugin_file ) ) );
+		// The old plugin's embeds stop working once it is off, so point them at VuloForm first.
+		$embeds = $migrator->update_embeds();
+
+		return rest_ensure_response(
+			array(
+				'deactivated'        => Deactivation::deactivate( $plugin_file ),
+				'posts_updated'      => $embeds['posts_updated'],
+				'references_updated' => $embeds['references_updated'],
+			)
+		);
 	}
 }

@@ -172,7 +172,7 @@ class Stores extends \WP_REST_Controller {
                         return rest_ensure_response( $this->$method( $request ) );
                     }
 
-                    return apply_filters( $method, rest_ensure_response( array() ), $request );
+                    return apply_filters( $method, rest_ensure_response( array() ), $request ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- add-on handler names are multivendorx_ prefixed.
                 }
             }
 
@@ -186,7 +186,7 @@ class Stores extends \WP_REST_Controller {
                         return rest_ensure_response( $this->$method( $request ) );
                     }
 
-                    return apply_filters( $method, rest_ensure_response( array() ), $request );
+                    return apply_filters( $method, rest_ensure_response( array() ), $request ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- add-on handler names are multivendorx_ prefixed.
                 }
             }
 

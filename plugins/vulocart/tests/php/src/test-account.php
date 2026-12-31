@@ -100,6 +100,8 @@ class Test_Account extends TestCase {
 			array( 'AE', 'DU', '', 201 ),
 			array( 'AE', '', '', 400 ),
 			array( 'US', '', '10001', 400 ),
+			array( 'US', 'NY', '700064', 400 ),
+			array( 'IN', 'WB', '700064', 201 ),
 		);
 
 		foreach ( $cases as list( $country, $state, $postcode, $expected ) ) {
@@ -142,6 +144,36 @@ class Test_Account extends TestCase {
 		list( , $list ) = $this->rest( 'GET', '/customer/me/addresses' );
 		$this->assertSame( array( (int) $mine['id'] ), array_map( 'intval', array_column( $list, 'id' ) ), 'Still there, unchanged.' );
 		$this->assertSame( 'Springfield', $list[0]['city'] );
+	}
+
+	/**
+	 * A signed-in shopper's checkout address is saved to their address book once, as the default; a guest's is not.
+	 */
+	public function test_checkout_saves_address() {
+		$order = function ( ?int $user ) {
+			VuloCart()->order_service->create_from_cart( $this->cart( array( array( $this->product( 10 ), 1 ) ) ), 'buyer@example.test', 'Pat Buyer', null, $user, $this->address(), $this->address(), null, 'manual', null );
+		};
+
+		$order( null );
+		$guest = VuloCart()->customer_service->get_by_email( 'buyer@example.test' );
+		$this->assertSame( array(), VuloCart()->customer_service->list_addresses( (int) $guest->id ) );
+
+		$user = $this->as_customer();
+		$order( $user );
+		$order( $user );
+
+		list( , $list ) = $this->rest( 'GET', '/customer/me/addresses' );
+		$this->assertCount( 1, $list );
+		$this->assertSame( 1, (int) $list[0]['is_default_billing'] );
+		$this->assertSame( 1, (int) $list[0]['is_default_shipping'] );
+
+		// Orders placed before addresses were saved fill an empty address book once.
+		VuloCart()->customer_service->delete_address( (int) $list[0]['id'], (int) $list[0]['customer_id'] );
+		delete_user_meta( $user, \VuloCart\Customer\CustomerService::ADDRESSES_IMPORTED_USER_META_KEY );
+		list( , $list ) = $this->rest( 'GET', '/customer/me/addresses' );
+		$this->assertCount( 1, $list );
+		VuloCart()->customer_service->delete_address( (int) $list[0]['id'], (int) $list[0]['customer_id'] );
+		$this->assertSame( array(), $this->rest( 'GET', '/customer/me/addresses' )[1], 'Not refilled once emptied.' );
 	}
 
 	/**

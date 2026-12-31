@@ -1,6 +1,6 @@
 import { useEffect, useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
-import { getCountries, getStates, postcodeLabel, regionLabel, requiredAddressFields } from '../shared/geo';
+import { __, sprintf } from '@wordpress/i18n';
+import { allowedCountries, countryName, getStates, isValidPostcode, postcodeLabel, regionLabel, requiredAddressFields } from '../shared/geo';
 import { client, errorMessage } from './client';
 import { AddressLines } from './Orders';
 import { Empty, ErrorText, PanelHead, Skeleton } from './parts';
@@ -75,6 +75,12 @@ function AddressEditor( { title, initial, onSave, onCancel }: { title: string; i
 			return;
 		}
 
+		if ( ! isValidPostcode( form.country, form.postcode ) ) {
+			/* translators: %s: country name. */
+			setError( sprintf( __( 'Enter a valid postcode for %s.', 'vulocart' ), countryName( form.country ) ) );
+			return;
+		}
+
 		setBusy( true );
 		setError( null );
 		onSave( form )
@@ -92,7 +98,7 @@ function AddressEditor( { title, initial, onSave, onCancel }: { title: string; i
 				<span>{ __( 'Country / region', 'vulocart' ) }</span>
 				<select autoComplete="country" value={ form.country } onChange={ ( event ) => set( { country: event.target.value, state: '' } ) }>
 					<option value="">{ __( 'Select a country…', 'vulocart' ) }</option>
-					{ getCountries().map( ( country ) => (
+					{ allowedCountries( 'billing', form.country ).map( ( country ) => (
 						<option key={ country.value } value={ country.value }>
 							{ country.label }
 						</option>

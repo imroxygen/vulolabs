@@ -16,10 +16,8 @@ export interface SdkConfig {
 		buyButton: boolean;
 		embeddedCart: boolean;
 		embeddedCheckout: boolean;
-		popupCheckout: boolean;
-		drawerCheckout: boolean;
-		checkoutLinks: boolean;
-		hostedCheckout: boolean;
+		/** Features another plugin adds (`vulocart_sdk_config`), such as VuloCart Pro's delivery modes. */
+		[ feature: string ]: boolean;
 	};
 }
 

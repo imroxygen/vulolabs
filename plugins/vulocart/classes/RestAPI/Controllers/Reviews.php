@@ -7,7 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Domain\Review\Review as ReviewEntity;
+use VuloCart\Catalog\Review as ReviewEntity;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
@@ -18,9 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart Reviews REST controller.
  *
  * Backs the Products menu's "Reviews" admin page
- * (`src/pages/Reviews/`). `POST /reviews` (submit) is
- * public - same "guest-first" posture Cart/Order's own public routes
- * take (Cart\Rest.php's own docblock) - everything else is
+ * (`src/pages/Reviews/`). `POST /reviews` (submit) is open to any signed-in
+ * shopper, with optional photos and videos (multipart `media[]`, Catalog\ReviewMedia); everything else is
  * `manage_options`-gated moderation, matching Order\Rest's own admin-only
  * listing/update posture.
  *
@@ -49,11 +48,20 @@ class Reviews extends \WP_REST_Controller {
         $this->add_routes(
             array(
                 array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items' ),
-                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item', 'signed_in_check' ),
                 array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item' ),
                 array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item' ),
             )
         );
+    }
+
+    /**
+     * Only a signed-in shopper may write a review.
+     *
+     * @return true|\WP_Error
+     */
+    public function signed_in_check() {
+        return is_user_logged_in() ? true : new \WP_Error( 'vulocart_review_sign_in', esc_html__( 'Log in to write a review.', 'vulocart' ), array( 'status' => 401 ) );
     }
 
     /**
@@ -75,6 +83,8 @@ class Reviews extends \WP_REST_Controller {
             'title'          => $review->title,
             'content'        => $review->content,
             'status'         => $review->status,
+            'user_id'        => $review->user_id,
+            'media'          => \VuloCart\Catalog\ReviewMedia::of_review( $review ),
             'created_at'     => $review->created_at,
             'updated_at'     => $review->updated_at,
         );
@@ -110,7 +120,7 @@ class Reviews extends \WP_REST_Controller {
     }
 
     /**
-     * Submits a new review. Public - see class docblock.
+     * Submits a new review as the signed-in shopper, under their account's name and email - see class docblock.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error
@@ -132,18 +142,14 @@ class Reviews extends \WP_REST_Controller {
 
         set_transient( $key, $sent + 1, HOUR_IN_SECONDS );
 
+        $user = wp_get_current_user();
         $data = array(
-            'product_id' => absint( $request->get_param( 'product_id' ) ),
-            'rating'      => absint( $request->get_param( 'rating' ) ),
+            'product_id'     => absint( $request->get_param( 'product_id' ) ),
+            'rating'         => absint( $request->get_param( 'rating' ) ),
+            'user_id'        => (int) $user->ID,
+            'customer_name'  => $user->display_name ? $user->display_name : $user->user_login,
+            'customer_email' => $user->user_email,
         );
-
-        if ( $request->get_param( 'customer_name' ) ) {
-            $data['customer_name'] = sanitize_text_field( (string) $request->get_param( 'customer_name' ) );
-        }
-
-        if ( $request->get_param( 'customer_email' ) ) {
-            $data['customer_email'] = sanitize_email( (string) $request->get_param( 'customer_email' ) );
-        }
 
         if ( $request->get_param( 'title' ) ) {
             $data['title'] = sanitize_text_field( (string) $request->get_param( 'title' ) );
@@ -153,9 +159,19 @@ class Reviews extends \WP_REST_Controller {
             $data['content'] = sanitize_textarea_field( (string) $request->get_param( 'content' ) );
         }
 
+        $files = $request->get_file_params();
+
+        try {
+            $data['media'] = \VuloCart\Catalog\ReviewMedia::upload( $files['media'] ?? null, (int) $user->ID );
+        } catch ( \InvalidArgumentException $exception ) {
+            return new \WP_Error( 'vulocart_invalid_review_media', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
+        }
+
         try {
             $review = VuloCart()->review_service->submit_review( $data );
         } catch ( \InvalidArgumentException $exception ) {
+            \VuloCart\Catalog\ReviewMedia::delete( $data['media'] );
+
             return new \WP_Error( 'vulocart_invalid_review', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
         }
 

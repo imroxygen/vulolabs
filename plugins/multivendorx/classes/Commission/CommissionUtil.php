@@ -116,8 +116,9 @@ class CommissionUtil {
         $join      = ( 'OR' === strtoupper( trim( $args['condition'] ?? 'AND' ) ) ) ? ' OR ' : ' AND ';
         $where_sql = $conditions ? ' WHERE ' . implode( $join, $conditions ) : '';
 
+        // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where_sql is built only from placeholder conditions and $order_dir is ASC or DESC.
         if ( $is_count ) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $results = (int) $wpdb->get_var(
                 $wpdb->prepare(
                     'SELECT COUNT(*) FROM %i' . $where_sql,
@@ -133,7 +134,7 @@ class CommissionUtil {
             $limit           = $has_limit ? intval( $args['limit'] ) : PHP_INT_MAX;
             $offset          = $has_limit ? intval( $args['offset'] ) : 0;
 
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $results = $wpdb->get_results(
                 $wpdb->prepare(
                     'SELECT * FROM %i' . $where_sql . ' ORDER BY %i ' . $order_dir . ' LIMIT %d OFFSET %d',
@@ -143,6 +144,7 @@ class CommissionUtil {
                 ARRAY_A
             );
         }
+        // phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
         /** Centralized error logging */
         if ( ! empty( $wpdb->last_error ) ) {
@@ -274,7 +276,11 @@ class CommissionUtil {
 				AND ( %d = 0 OR DATE(created_at) BETWEEN %s AND %s )
 				',
 				$table_name,
-				...array_merge( array_fill( 0, 2, (int) $store_id ), array( $by_dates, $start_date, $end_date ) )
+				(int) $store_id,
+				(int) $store_id,
+				$by_dates,
+				$start_date,
+				$end_date
 			)
 		);
 

@@ -34,6 +34,11 @@ class Abilities {
      * @return void
      */
     public function register_abilities() {
+        // The Abilities API ships with WordPress 6.9.
+        if ( ! function_exists( 'wp_register_ability' ) ) {
+            return;
+        }
+
         wp_register_ability(
             'multivendorx/get-customer-questions',
             array(
@@ -99,7 +104,8 @@ class Abilities {
      * @return bool
      */
     public function question_permissions_check( $input ) {
-        $question = reset( Util::query_questions( array( 'id' => (int) ( $input['id'] ?? 0 ) ) ) );
+        $questions = Util::query_questions( array( 'id' => (int) ( $input['id'] ?? 0 ) ) );
+        $question  = reset( $questions );
 
         if ( ! $question ) {
             return false;
@@ -134,7 +140,7 @@ class Abilities {
     public function answer_customer_question( $input ) {
         $id = (int) $input['id'];
 
-        if ( ! reset( Util::query_questions( array( 'id' => $id ) ) ) ) {
+        if ( ! Util::query_questions( array( 'id' => $id ) ) ) {
             return new \WP_Error( 'multivendorx_question_not_found', __( 'Question not found.', 'dc-woocommerce-multi-vendor' ) );
         }
 

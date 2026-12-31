@@ -56,6 +56,27 @@ export function getCountries(): Option[] {
 	return countries;
 }
 
+/**
+ * The countries a billing or a shipping address may be in (Settings → General → Where you sell). Keeps `keep`, the
+ * value already chosen, so an older address still shows its country.
+ */
+export function allowedCountries( kind: 'billing' | 'shipping', keep = '' ): Option[] {
+	const rules = 'undefined' === typeof vulocartFrontendData ? undefined : vulocartFrontendData.allowedCountries?.[ kind ];
+
+	if ( ! rules ) {
+		return getCountries();
+	}
+
+	return getCountries().filter(
+		( country ) => country.value === keep || ( rules.only ? rules.only.includes( country.value ) : ! rules.except.includes( country.value ) )
+	);
+}
+
+/** Whether an address may be in this country, as AddressService::country_allowed() decides. */
+export function isCountryAllowed( kind: 'billing' | 'shipping', code: string ): boolean {
+	return ! code || allowedCountries( kind ).some( ( country ) => country.value === code );
+}
+
 /** Display name for a stored country code; anything that isn't a known code (older free-text orders) is shown as typed. */
 export function countryName( code: string ): string {
 	return getCountries().find( ( country ) => country.value === code )?.label ?? code;
@@ -85,6 +106,33 @@ export function requiredAddressFields( country: string ): RequiredAddressField[]
 	}
 
 	return fields;
+}
+
+/** A postcode the way AddressService::normalize_postcode() checks it: capitals, single spaces, ASCII digits and signs. */
+function normalizePostcode( postcode: string ): string {
+	return postcode
+		.replace( /[\uFF01-\uFF5E]/g, ( char ) => String.fromCharCode( char.charCodeAt( 0 ) - 0xfee0 ) )
+		.replace( /[\u0660-\u0669\u06F0-\u06F9]/g, ( char ) => String( char.charCodeAt( 0 ) % 16 ) )
+		.replace( /[\u2010-\u2015\u2212\u30FC]/g, '-' )
+		.replace( /\s+/g, ' ' )
+		.trim()
+		.toUpperCase();
+}
+
+/** Whether a postcode fits its country's format (AddressService::is_valid_postcode()). Empty, or a country without a format, passes. */
+export function isValidPostcode( country: string, postcode: string ): boolean {
+	const pattern = 'undefined' === typeof vulocartFrontendData ? undefined : vulocartFrontendData.addressRules?.postcode?.[ country ];
+	const value = normalizePostcode( postcode || '' );
+
+	if ( ! pattern || ! value ) {
+		return true;
+	}
+
+	try {
+		return new RegExp( pattern ).test( value );
+	} catch {
+		return true;
+	}
 }
 
 /** Labels of the region and postcode fields, marked as optional where the country does not need them. */

@@ -189,6 +189,7 @@ final class CatalogX {
             }
         );
 
+        $this->services['actions']         = new Deprecated\DeprecatedActionHooks();
         $this->services['admin']           = new Admin();
         $this->services['frontend']        = new Frontend();
         $this->services['rest']            = new RestAPI\Rest();

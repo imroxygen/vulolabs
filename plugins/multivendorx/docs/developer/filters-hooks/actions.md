@@ -91,7 +91,7 @@ Hooks that just re-fire a WordPress/WooCommerce core action tag (not a new hook 
 |---|---|---|---|
 | `multivendorx_activated_module_{$module_id}` | `classes/Modules.php:185` | Right after a module class is reflectively `new`'d in `load_active_modules()` | `$module_id` is the kebab-case folder-derived id |
 | `multivendorx_deactivated_module_{$module_id}` | `classes/Modules.php:290` | On `shutdown` (deferred), once per deactivated module id, only if the module's container instance existed | |
-| `load_premium_simple_module` | `modules/Simple/Module.php:39` | `Simple` module's constructor, after `init_classes()` | **Naming note**: doesn't follow the `multivendorx_` convention at all — a third, one-off naming style distinct from both the current convention and the legacy `mvx_`/`vulocart_` prefixes. Don't replicate. |
+| `multivendorx_load_premium_simple_module` | `modules/Simple/Module.php` | `Simple` module's constructor, after `init_classes()` | Renamed from `load_premium_simple_module` in 5.1.5; the old name still fires, with a deprecation notice |
 
 ## Settings
 

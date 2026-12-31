@@ -7,7 +7,7 @@ import { ReviewsPage } from './pages/Reviews/ReviewsPage';
 import { ReportsPage } from './pages/Reports/ReportsPage';
 
 // Orders, Products and the other store areas are not tabs of the main VuloCart menu. Each is a separate admin page
-// with its own root element (src/index.tsx, classes/Admin/Menu.php), so none is registered here.
+// with its own root element (src/index.tsx, classes/Admin.php), so none is registered here.
 //
 // Modules is not a route either: it is a sub-tab of Settings (settings/Modules.ts,
 // components/Settings/ModulesPanel.tsx).

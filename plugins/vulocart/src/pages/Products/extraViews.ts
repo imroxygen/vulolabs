@@ -11,7 +11,7 @@ export const productsExtraViews: Record< string, EngineView > = {
 		title: __( 'Product templates', 'vulocart' ),
 		description: __( 'Presets that pre-fill a new product - pick one when you add a product.', 'vulocart' ),
 		icon: 'form-section',
-		module: 'product-templates',
+		module: 'product-tools',
 		pro: true,
 	},
 };
@@ -19,48 +19,47 @@ export const productsExtraViews: Record< string, EngineView > = {
 /**
  * Pages that aren't about products - promotions, cart recovery and checkout setup. They live in the Marketing menu
  * (MarketingEngine.tsx), one submenu each, filled in through `vulocart_marketing_view`: Coupons by this plugin
- * (src/features), the rest by vulocart-pro.
+ * (modules/Marketing/src), the rest by vulocart-pro.
  */
 export const storeExtraViews: Record< string, EngineView > = {
 	coupons: {
 		title: __( 'Coupons', 'vulocart' ),
 		description: __( 'Discount codes a shopper can enter at checkout.', 'vulocart' ),
 		icon: 'coupon',
-		module: 'coupons',
+		module: 'marketing',
 	},
 	'pricing-rules': {
 		title: __( 'Pricing rules', 'vulocart' ),
 		description: __( 'Automatic discounts. When several rules match, the lowest price wins.', 'vulocart' ),
 		icon: 'price',
-		module: 'pricing-rules',
+		module: 'marketing',
 		pro: true,
 	},
 	'order-bumps': {
 		title: __( 'Order bumps', 'vulocart' ),
 		description: __( 'Offers a shopper adds with one tick, right above the Place order button.', 'vulocart' ),
 		icon: 'cart',
-		module: 'order-bumps',
 		pro: true,
 	},
 	'gift-cards': {
 		title: __( 'Gift cards', 'vulocart' ),
 		description: __( 'Stored-value codes a shopper can redeem, partially or fully, toward their order total.', 'vulocart' ),
 		icon: 'gift-card',
-		module: 'gift-cards',
+		module: 'marketing',
 		pro: true,
 	},
 	'abandoned-checkouts': {
 		title: __( 'Cart abandoned', 'vulocart' ),
 		description: __( 'Checkout sessions that were started but never resulted in an order.', 'vulocart' ),
 		icon: 'cart',
-		module: 'abandoned-checkout',
+		module: 'marketing',
 		pro: true,
 	},
 	'checkout-links': {
 		title: __( 'Payment links', 'vulocart' ),
 		description: __( 'Links that open checkout with products already in the cart.', 'vulocart' ),
 		icon: 'link',
-		module: 'checkout-links',
+		module: 'marketing',
 		pro: true,
 	},
 	affiliates: {
@@ -130,14 +129,13 @@ export const ordersExtraViews: Record< string, EngineView > = {
 		title: __( 'Pre-orders', 'vulocart' ),
 		description: __( 'Units sold before release, and releasing them when they arrive.', 'vulocart' ),
 		icon: 'calendar',
-		module: 'pre-orders',
 		pro: true,
 	},
 	licenses: {
 		title: __( 'Licenses', 'vulocart' ),
 		description: __( 'License keys customers bought, and the sites that use them.', 'vulocart' ),
 		icon: 'identity-verification',
-		module: 'licensing',
+		module: 'software-licensing',
 		pro: true,
 	},
 	'download-log': {
@@ -193,14 +191,14 @@ export const inventoryExtraViews: Record< string, EngineView > = {
 		title: __( 'Suppliers', 'vulocart' ),
 		description: __( 'The vendors you source products from, and what each one supplies.', 'vulocart' ),
 		icon: 'store-inventory',
-		module: 'suppliers',
+		module: 'inventory',
 		pro: true,
 	},
 	waitlists: {
 		title: __( 'Waitlists', 'vulocart' ),
 		description: __( 'Who wants to know when something is back in stock or released, and what is pre-ordered.', 'vulocart' ),
 		icon: 'mail',
-		module: 'stock-alerts',
+		module: 'inventory',
 		pro: true,
 	},
 };

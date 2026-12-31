@@ -16,28 +16,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 global $product;
-$policies = Util::get_store_policies( 0, $product->get_id() );
+$multivendorx_policies = Util::get_store_policies( 0, $product->get_id() );
 ?>
 <div class="multivendorx-product-policies">
-    <?php if ( ! empty( $policies['store_policy'] ) ) { ?>
+    <?php if ( ! empty( $multivendorx_policies['store_policy'] ) ) { ?>
     <div class="multivendorx-shipping-policies policy">
         <h2 class="multivendorx-policies-heading heading"><?php esc_html_e( 'Store Policy', 'dc-woocommerce-multi-vendor' ); ?></h2>
-        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $policies['store_policy'] ); ?></p>
+        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $multivendorx_policies['store_policy'] ); ?></p>
     </div>
-    <?php } if ( ! empty( $policies['shipping_policy'] ) ) { ?>
+    <?php } if ( ! empty( $multivendorx_policies['shipping_policy'] ) ) { ?>
     <div class="multivendorx-shipping-policies policy">
         <h2 class="multivendorx-policies-heading heading"><?php esc_html_e( 'Shipping Policy', 'dc-woocommerce-multi-vendor' ); ?></h2>
-        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $policies['shipping_policy'] ); ?></p>
+        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $multivendorx_policies['shipping_policy'] ); ?></p>
     </div>
-    <?php } if ( ! empty( $policies['refund_policy'] ) ) { ?>
+    <?php } if ( ! empty( $multivendorx_policies['refund_policy'] ) ) { ?>
     <div class="multivendorx-refund-policies policy">
         <h2 class="multivendorx-policies-heading heading heading"><?php esc_html_e( 'Refund Policy', 'dc-woocommerce-multi-vendor' ); ?></h2>
-        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $policies['refund_policy'] ); ?></p>
+        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $multivendorx_policies['refund_policy'] ); ?></p>
     </div>
-    <?php } if ( ! empty( $policies['cancellation_policy'] ) ) { ?>
+    <?php } if ( ! empty( $multivendorx_policies['cancellation_policy'] ) ) { ?>
     <div class="multivendorx-cancellation-policies policy">
         <h2 class="multivendorx-policies-heading heading"><?php esc_html_e( 'Cancellation / Return / Exchange Policy', 'dc-woocommerce-multi-vendor' ); ?></h2>
-        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $policies['cancellation_policy'] ); ?></p>
+        <p class="multivendorx-policies-description description" ><?php echo wp_kses_post( $multivendorx_policies['cancellation_policy'] ); ?></p>
     </div>
     <?php } ?>
 </div>

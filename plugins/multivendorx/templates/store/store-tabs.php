@@ -15,43 +15,43 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$store_id = $args['store_id'];
+$multivendorx_store_id = $args['store_id'];
 
 // Get store tabs.
-$store_tabs = MultiVendorX()->store->storeutil->get_store_tabs( $store_id );
+$multivendorx_store_tabs = MultiVendorX()->store->storeutil->get_store_tabs( $multivendorx_store_id );
 
-if ( empty( $store_tabs ) ) {
+if ( empty( $multivendorx_store_tabs ) ) {
 	return;
 }
 
-$current_tab      = 'products'; // Default.
-$sidebar_position = MultiVendorX()->setting->get_setting( 'store_sidebar', array() );
+$multivendorx_current_tab      = 'products'; // Default.
+$multivendorx_sidebar_position = MultiVendorX()->setting->get_setting( 'store_sidebar', array() );
 
-$current_tab = 'products';
-$tab         = sanitize_key( filter_input( INPUT_GET, 'tab' ) ?? '' );
+$multivendorx_current_tab = 'products';
+$tab                      = sanitize_key( (string) filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 // Plain permalink.
 if ( $tab ) {
-    $current_tab = $tab;
+    $multivendorx_current_tab = $tab;
 } else {
     // Pretty permalink.
-    $request_uri = filter_input( INPUT_SERVER, 'REQUEST_URI', FILTER_SANITIZE_URL ) ?? '';
-    $path        = trim( parse_url( $request_uri, PHP_URL_PATH ) ?? '', '/' );
-    $segments    = explode( '/', $path );
-    $last        = sanitize_key( end( $segments ) );
+    $multivendorx_request_uri = filter_input( INPUT_SERVER, 'REQUEST_URI', FILTER_SANITIZE_URL ) ?? '';
+    $path                     = trim( (string) wp_parse_url( $multivendorx_request_uri, PHP_URL_PATH ), '/' );
+    $multivendorx_segments    = explode( '/', $path );
+    $multivendorx_last        = sanitize_key( end( $multivendorx_segments ) );
 
-    if ( $last && isset( $store_tabs[ $last ] ) ) {
-        $current_tab = $last;
+    if ( $multivendorx_last && isset( $multivendorx_store_tabs[ $multivendorx_last ] ) ) {
+        $multivendorx_current_tab = $multivendorx_last;
     }
 }
 
-do_action( 'multivendorx_before_store_tabs', $store_id );
+do_action( 'multivendorx_before_store_tabs', $multivendorx_store_id );
 ?>
 <div class="multivendorx-store-wrapper">
     <!-- left sidebar -->
     <?php
-    if ( in_array( $sidebar_position, array( 'left' ), true ) ) {
+    if ( in_array( $multivendorx_sidebar_position, array( 'left' ), true ) ) {
         ?>
-        <aside class="multivendorx-store-sidebar <?php echo esc_attr( $sidebar_position ); ?>">
+        <aside class="multivendorx-store-sidebar <?php echo esc_attr( $multivendorx_sidebar_position ); ?>">
             <?php
             if ( is_active_sidebar( 'multivendorx-store-sidebar' ) ) {
                 dynamic_sidebar( 'multivendorx-store-sidebar' );
@@ -66,11 +66,11 @@ do_action( 'multivendorx_before_store_tabs', $store_id );
         <div class="product">
             <div class="woocommerce-tabs wc-tabs-wrapper site-main">
                 <ul class="tabs wc-tabs">
-                    <?php foreach ( $store_tabs as $tab_key => $tab_item ) : ?>
-                        <?php if ( ! empty( $tab_item['url'] ) ) : ?>
-                            <li class="<?php echo esc_attr( $tab_key ); ?> <?php echo ( $current_tab === $tab_key ) ? 'active' : ''; ?>">
-                                <a href="<?php echo esc_url( $tab_item['url'] ); ?>">
-                                    <?php echo esc_html( $tab_item['title'] ); ?>
+                    <?php foreach ( $multivendorx_store_tabs as $multivendorx_tab_key => $multivendorx_tab_item ) : ?>
+                        <?php if ( ! empty( $multivendorx_tab_item['url'] ) ) : ?>
+                            <li class="<?php echo esc_attr( $multivendorx_tab_key ); ?> <?php echo ( $multivendorx_current_tab === $multivendorx_tab_key ) ? 'active' : ''; ?>">
+                                <a href="<?php echo esc_url( $multivendorx_tab_item['url'] ); ?>">
+                                    <?php echo esc_html( $multivendorx_tab_item['title'] ); ?>
                                 </a>
                             </li>
                         <?php endif; ?>
@@ -78,53 +78,53 @@ do_action( 'multivendorx_before_store_tabs', $store_id );
                 </ul>
 
                 <?php
-                switch ( $current_tab ) {
+                switch ( $multivendorx_current_tab ) {
                     case 'reviews':
-                        MultiVendorX()->util->get_template( 'store/store-review.php', array( 'store_id' => $store_id ) );
+                        MultiVendorX()->util->get_template( 'store/store-review.php', array( 'store_id' => $multivendorx_store_id ) );
                         break;
 
                     case 'policy':
-                        MultiVendorX()->util->get_template( 'store/store-policy.php', array( 'store_id' => $store_id ) );
+                        MultiVendorX()->util->get_template( 'store/store-policy.php', array( 'store_id' => $multivendorx_store_id ) );
                         break;
 
                     case 'products':
                     default:
-                        $search_keyword = filter_input(
+                        $multivendorx_search_keyword = filter_input(
                             INPUT_GET,
                             'store_search',
                             FILTER_SANITIZE_SPECIAL_CHARS
                         );
 
-                        $search_keyword = $search_keyword ? trim( $search_keyword ) : '';
-                        $paged_number   = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
+                        $multivendorx_search_keyword = $multivendorx_search_keyword ? trim( $multivendorx_search_keyword ) : '';
+                        $multivendorx_paged_number   = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
 
-                        $args = array(
+                        $multivendorx_query_args = array(
                             'post_type'      => 'product',
                             'posts_per_page' => get_option( 'posts_per_page' ),
-                            'paged'          => $paged_number,
+                            'paged'          => $multivendorx_paged_number,
                             'post_status'    => 'publish',
                             'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
                                 array(
                                     'key'     => Utill::POST_META_SETTINGS['store_id'],
-                                    'value'   => $store_id,
+                                    'value'   => $multivendorx_store_id,
                                     'compare' => '=',
                                 ),
                             ),
                         );
 
-                        if ( ! empty( $search_keyword ) ) {
-                            $args['s'] = $search_keyword;
+                        if ( ! empty( $multivendorx_search_keyword ) ) {
+                            $multivendorx_query_args['s'] = $multivendorx_search_keyword;
                         }
 
-                        $args = apply_filters(
+                        $multivendorx_query_args = apply_filters(
                             'multivendorx_store_product_query_args',
-                            $args,
-                            $store_id,
-                            $search_keyword,
-                            $paged_number
+                            $multivendorx_query_args,
+                            $multivendorx_store_id,
+                            $multivendorx_search_keyword,
+                            $multivendorx_paged_number
                         );
 
-                        $products = new \WP_Query( $args );
+                        $multivendorx_products = new \WP_Query( $multivendorx_query_args );
                         ?>
                         <div class="panel entry-content wc-tab">
                             <form method="get" class="store-product-search">
@@ -132,25 +132,25 @@ do_action( 'multivendorx_before_store_tabs', $store_id );
                                     type="search"
                                     name="store_search"
                                     placeholder="<?php esc_attr_e( 'Search products...', 'dc-woocommerce-multi-vendor' ); ?>"
-                                    value="<?php echo esc_attr( $search_keyword ); ?>"
+                                    value="<?php echo esc_attr( $multivendorx_search_keyword ); ?>"
                                     autocomplete="off" />
 
                                 <?php
                                 // Preserve pagination if needed.
-                                if ( $paged_number > 1 ) :
+                                if ( $multivendorx_paged_number > 1 ) :
                                     ?>
-                                    <input type="hidden" name="paged" value="<?php echo esc_attr( $paged_number ); ?>">
+                                    <input type="hidden" name="paged" value="<?php echo esc_attr( $multivendorx_paged_number ); ?>">
                                 <?php endif; ?>
                             </form>
                             
-                            <?php if ( $products->have_posts() ) : ?>
+                            <?php if ( $multivendorx_products->have_posts() ) : ?>
                                 <?php woocommerce_product_loop_start(); ?>
                                 <?php
-                                while ( $products->have_posts() ) :
-									$products->the_post();
+                                while ( $multivendorx_products->have_posts() ) :
+									$multivendorx_products->the_post();
 									?>
                                     <?php
-                                    do_action( 'woocommerce_shop_loop' );
+                                    do_action( 'woocommerce_shop_loop' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
                                     wc_get_template_part( 'content', 'product' );
                                     ?>
                                 <?php endwhile; ?>
@@ -160,13 +160,13 @@ do_action( 'multivendorx_before_store_tabs', $store_id );
                                 echo wp_kses_post(
                                     paginate_links(
                                         array(
-                                            'total' => (int) $products->max_num_pages,
+                                            'total' => (int) $multivendorx_products->max_num_pages,
                                         )
                                     )
                                 );
                                 ?>
                             <?php else : ?>
-                                <?php do_action( 'woocommerce_no_products_found' ); ?>
+                                <?php do_action( 'woocommerce_no_products_found' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?>
                             <?php endif; ?>
                             <?php wp_reset_postdata(); ?>
                         </div>
@@ -180,9 +180,9 @@ do_action( 'multivendorx_before_store_tabs', $store_id );
     
     <!-- right sidebar -->
     <?php
-    if ( in_array( $sidebar_position, array( 'right' ), true ) ) {
+    if ( in_array( $multivendorx_sidebar_position, array( 'right' ), true ) ) {
         ?>
-        <aside class="multivendorx-store-sidebar <?php echo esc_attr( $sidebar_position ); ?>">
+        <aside class="multivendorx-store-sidebar <?php echo esc_attr( $multivendorx_sidebar_position ); ?>">
             <?php
             if ( is_active_sidebar( 'multivendorx-store-sidebar' ) ) {
                 dynamic_sidebar( 'multivendorx-store-sidebar' );

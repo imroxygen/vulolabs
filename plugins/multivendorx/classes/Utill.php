@@ -514,7 +514,7 @@ class Utill {
         global $wpdb;
         $table_name = $wpdb->prefix . self::TABLES['activity_logs'];
 
-        $wpdb->insert(
+        $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin's own table.
             $table_name,
             array(
                 'store_id' => $store_id,
@@ -540,7 +540,7 @@ class Utill {
         global $wpdb;
         $table_name = $wpdb->prefix . self::TABLES['activity_logs'];
 
-        return $wpdb->get_results(
+        return $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin's own table, read on demand.
             $wpdb->prepare(
                 'SELECT * FROM %i WHERE store_id = %d ORDER BY id DESC LIMIT %d',
                 $table_name,
@@ -566,6 +566,23 @@ class Utill {
         }
 
         return false;
+    }
+
+    /**
+     * Read a text request value with filter_input() and a sanitizing filter, then sanitize it for its context.
+     *
+     * FILTER_SANITIZE_FULL_SPECIAL_CHARS encodes & " ' < >; they are decoded back so the text is stored as
+     * submitted, then always cleaned by $sanitize (sanitize_text_field, sanitize_textarea_field, wp_kses_post...).
+     *
+     * @param int      $type     INPUT_POST, INPUT_GET or INPUT_COOKIE.
+     * @param string   $key      Request parameter name.
+     * @param callable $sanitize WordPress sanitizer for the value's context.
+     * @return string Empty string when the parameter is absent.
+     */
+    public static function filter_input_text( $type, $key, $sanitize = 'sanitize_text_field' ) {
+        $value = filter_input( $type, $key, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+
+        return is_string( $value ) ? (string) call_user_func( $sanitize, html_entity_decode( $value, ENT_QUOTES, 'UTF-8' ) ) : '';
     }
 
     /**

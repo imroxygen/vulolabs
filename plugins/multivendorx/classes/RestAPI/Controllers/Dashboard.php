@@ -64,7 +64,7 @@ class Dashboard extends \WP_REST_Controller {
         $endpoints = $this->all_endpoints( $menu_only );
 
         $other_endpoints = apply_filters(
-            'dashboard_other_endpoints',
+            'multivendorx_dashboard_other_endpoints',
             array(
                 'profile'            => array(
                     'name'       => '',

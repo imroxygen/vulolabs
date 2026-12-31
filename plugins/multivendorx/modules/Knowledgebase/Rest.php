@@ -122,8 +122,14 @@ class Rest extends \WP_REST_Controller {
             $page   = max( intval( $request->get_param( 'page' ) ), 1 );
             $offset = ( $page - 1 ) * $limit;
 
-            $status_param = $request->get_param( 'status' );
+            $status_param = sanitize_key( $request->get_param( 'status' ) );
             $search_value = sanitize_text_field( $request->get_param( 'search_value' ) );
+            $is_admin     = Utill::current_user_has_capability( array( 'manage_options' ) );
+
+            // Store owners only read published, non password-protected articles; drafts and pending are the admin's.
+            if ( ! $is_admin ) {
+                $status_param = 'publish';
+            }
 
             $dates = Utill::normalize_date_range(
                 $request->get_param( 'start_date' ),
@@ -137,25 +143,28 @@ class Rest extends \WP_REST_Controller {
                 'no_found_rows'  => false,
             );
 
+            if ( ! $is_admin ) {
+                $args['has_password'] = false;
+            }
+
             $response = rest_ensure_response( array() );
 
-            foreach ( array( 'any', 'publish', 'pending', 'draft' ) as $status ) {
+            // Non-admins can only read published posts, so that is all they count.
+            $statuses = $is_admin ? array( 'any', 'publish', 'pending', 'draft' ) : array( 'publish' );
+
+            foreach ( $statuses as $status ) {
                 $args['post_status'] = $status;
 
-                $query = new \WP_Query( $args );
-                $count = (int) $query->found_posts;
+                $count = (int) ( new \WP_Query( $args ) )->found_posts;
 
-                if ( 'any' === $status ) {
+                if ( 'any' !== $status ) {
+                    $response->header( 'X-WP-Status-' . ucfirst( $status ), $count );
+                }
+
+                // The total is every status for an admin, and the published count for anyone else.
+                if ( 'any' === $status || ! $is_admin ) {
                     $response->header( 'X-WP-Total', $count );
-                    $response->header(
-                        'X-WP-TotalPages',
-                        (int) ceil( $count / $limit )
-                    );
-                } else {
-                    $response->header(
-                        'X-WP-Status-' . ucfirst( $status ),
-                        $count
-                    );
+                    $response->header( 'X-WP-TotalPages', (int) ceil( $count / $limit ) );
                 }
             }
             unset( $args['posts_per_page'], $args['fields'] );
@@ -221,11 +230,22 @@ class Rest extends \WP_REST_Controller {
         // Store owners (gated via 'edit_stores' in multivendorx_get_items_permissions_check) may
         // only read published articles by id - drafts/pending are for admins managing the
         // knowledgebase, not store-facing content yet.
-        if ( 'publish' !== $post->post_status && ! Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
+        $is_admin = Utill::current_user_has_capability( array( 'manage_options' ) );
+
+        if ( 'publish' !== $post->post_status && ! $is_admin ) {
             return new \WP_Error(
                 'not_found',
                 __( 'Knowledge Base article not found', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 404 )
+            );
+        }
+
+        // A password-protected article needs its password, as core's REST posts route requires.
+        if ( ! $is_admin && '' !== $post->post_password && ! hash_equals( $post->post_password, (string) $request->get_param( 'password' ) ) ) {
+            return new \WP_Error(
+                'rest_post_incorrect_password',
+                __( 'Incorrect post password.', 'dc-woocommerce-multi-vendor' ),
+                array( 'status' => 403 )
             );
         }
 

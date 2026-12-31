@@ -9,7 +9,7 @@ namespace VuloCart\Tests;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- tests set up and read rows directly.
 
-use VuloCart\Application\ProductStock;
+use VuloCart\Product\ProductStock;
 use VuloCart\Storefront\ProductView;
 
 /**
@@ -251,8 +251,8 @@ class Test_Product_Stock extends TestCase {
 		$unpaid  = $this->place_order( $this->cart( array( array( $product, 2 ) ) ) );
 		$wpdb->update( $orders, array( 'payment_status' => 'paid' ), array( 'id' => $paid->id ) );
 
-		update_option( \VuloCart\Order\Install::TABLE_SCHEMA_VERSION_OPTION, '1.0.0' );
-		( new \VuloCart\Order\Install() )->maybe_create_tables();
+		update_option( \VuloCart\Install::TABLE_VERSIONS['order'][0], '1.0.0' );
+		\VuloCart\Install::create_order_tables();
 
 		try {
 			$this->assertSame( '', $wpdb->last_error );
@@ -345,7 +345,7 @@ class Test_Product_Stock extends TestCase {
 		$second  = $this->cart( array( array( $deleted, 1 ) ) );
 
 		$hidden->status = 'draft';
-		VuloCart()->service_container->make( \VuloCart\Domain\Product\ProductRepositoryInterface::class )->update( $hidden );
+		VuloCart()->service_container->make( \VuloCart\Product\ProductRepositoryInterface::class )->update( $hidden );
 		VuloCart()->product_service->bulk_delete( array( $deleted->id ) );
 
 		$this->assertSame( 409, $this->order( $first )[0] );

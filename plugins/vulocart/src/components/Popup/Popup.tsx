@@ -2,7 +2,7 @@
 import React from 'react';
 import { ButtonInput } from '@zyra/inputs';
 import { __, sprintf } from '@wordpress/i18n';
-import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../modules-config';
+import MODULES_CATALOG, { isModuleCatalogEntry } from '../Modules';
 import './Popup.scss';
 
 /** The page or feature the upgrade was asked from, shown first in the Pro popup. */
@@ -43,7 +43,7 @@ const CATALOG_BY_ID = new Map( MODULES_CATALOG.modules.filter( isModuleCatalogEn
  */
 const formatModuleName = ( name: string ): string => {
 	// The name Settings → Modules shows for it, so the popup and the card always agree.
-	const card = CATALOG_BY_ID.get( moduleCardId( name ) );
+	const card = CATALOG_BY_ID.get( name );
 
 	if ( card ) {
 		return card.name;

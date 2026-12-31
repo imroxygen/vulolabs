@@ -9,10 +9,10 @@ namespace VuloCart\Tests;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- tests set up and read rows directly.
 
-use VuloCart\Coupons\CouponRepository;
+use VuloCart\Marketing\CouponRepository;
 
 /**
- * Coupons module.
+ * Marketing module.
  */
 class Test_Coupons extends TestCase {
 

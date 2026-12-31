@@ -7,8 +7,8 @@
 
 namespace VuloCart\ProductVariants;
 
-use VuloCart\Infrastructure\Database\Schema;
-use VuloCart\Infrastructure\Database\Table;
+use VuloCart\Database\Schema;
+use VuloCart\Database\Table;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * Owns `vulocart_product_variants` - one row per attribute-value combination
  * (e.g. `{"Color":"Red","Size":"M"}`) a product is sold in, each with
  * its own optional SKU/price/stock override. Builds on top of the
- * existing Attribute *definitions* (Domain\Attribute\ProductAttribute,
+ * existing Attribute *definitions* (Catalog\ProductAttribute,
  * `GET /attributes`) rather than duplicating them - this module only ever
  * reads that list (via the REST layer, same as any other client), never
  * writes to it.
@@ -82,6 +82,55 @@ class Util {
         add_action( 'init', array( $this, 'maybe_create_table' ), 5 );
         add_filter( 'vulocart_return_variant_stock', array( $this, 'return_units' ), 10, 3 );
         add_filter( 'vulocart_take_variant_stock', array( $this, 'take_units' ), 10, 3 );
+        add_action( 'vulocart_product_deleted', array( $this, 'forget_product' ) );
+        add_action( 'vulocart_product_duplicated', array( $this, 'copy_product' ), 10, 2 );
+    }
+
+    /**
+     * A deleted product's variants and options go with it, so their SKUs can be used again.
+     *
+     * @param array{product?: \VuloCart\Product\Product} $payload Event payload.
+     * @return void
+     */
+    public function forget_product( $payload ): void {
+        $product_id = (int) ( $payload['product']->id ?? 0 );
+
+        if ( $product_id ) {
+            global $wpdb;
+
+            $wpdb->delete( $this->get_table(), array( 'product_id' => $product_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->delete( $this->get_options_table(), array( 'product_id' => $product_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
+    }
+
+    /**
+     * A copy of a Variable product gets its options and variants, without SKUs (a SKU belongs to one variant).
+     *
+     * @param \VuloCart\Product\Product $copy   The new draft.
+     * @param \VuloCart\Product\Product $source The product it was copied from.
+     * @return void
+     */
+    public function copy_product( $copy, $source ): void {
+        if ( ! Checkout::is_variable( $source ) || ! $copy || ! $copy->id ) {
+            return;
+        }
+
+        global $wpdb;
+
+        foreach ( $this->list_for_product( (int) $source->id ) as $row ) {
+            unset( $row['id'], $row['created_at'], $row['updated_at'] );
+            $row['product_id'] = (int) $copy->id;
+            $row['sku']        = null;
+            $wpdb->insert( $this->get_table(), $row ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
+
+        $wpdb->replace( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $this->get_options_table(),
+            array(
+                'product_id' => (int) $copy->id,
+                'options'    => wp_json_encode( $this->get_config( (int) $source->id ) ),
+            )
+        );
     }
 
     /**
@@ -364,8 +413,8 @@ class Util {
     /**
      * What a variant costs in the currency this product object is in.
      *
-     * @param array<string, mixed>             $row     Variant row.
-     * @param \VuloCart\Domain\Product\Product $product Its product, converted or not.
+     * @param array<string, mixed>      $row     Variant row.
+     * @param \VuloCart\Product\Product $product Its product, converted or not.
      * @return float
      */
     public static function price_for( array $row, $product ): float {
@@ -377,7 +426,7 @@ class Util {
          *
          * @param float                            $price   Price in the product's currency.
          * @param array<string, mixed>             $row     Variant row.
-         * @param \VuloCart\Domain\Product\Product $product Its product, converted or not.
+         * @param \VuloCart\Product\Product $product Its product, converted or not.
          */
         return (float) apply_filters( 'vulocart_variant_price', $price, $row, $product );
     }
@@ -415,8 +464,8 @@ class Util {
     /**
      * Lowest and highest price customers pay across the product's variants that are on.
      *
-     * @param int                                   $product_id Product id.
-     * @param \VuloCart\Domain\Product\Product|null $product    The product in a shopper's currency; null for the stored prices.
+     * @param int                            $product_id Product id.
+     * @param \VuloCart\Product\Product|null $product    The product in a shopper's currency; null for the stored prices.
      * @return array{min: float, max: float}|null
      */
     public function price_range( int $product_id, $product = null ): ?array {
@@ -563,7 +612,9 @@ class Util {
             return $taken;
         }
 
-        return (bool) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $before = $wpdb->get_row( $wpdb->prepare( "SELECT id, product_id, sku, stock_quantity FROM {$this->get_table()} WHERE id = %d", (int) $variant_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+
+        $changed = (bool) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
             $wpdb->prepare(
                 "UPDATE {$this->get_table()} SET stock_status = IF(GREATEST(stock_quantity - %d, 0) = 0, 'out_of_stock', stock_status), stock_quantity = GREATEST(stock_quantity - %d, 0) WHERE id = %d AND stock_quantity IS NOT NULL", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 (int) $units,
@@ -571,6 +622,19 @@ class Util {
                 (int) $variant_id
             )
         );
+
+        if ( $changed && $before && null !== $before['stock_quantity'] ) {
+            /**
+             * `vulocart_variant_stock_changed` - a variant's stock count went down after a sale.
+             *
+             * @param array{id: string, product_id: string, sku: string|null} $variant The variant.
+             * @param int                                                     $before  Units before.
+             * @param int                                                     $after   Units now.
+             */
+            do_action( 'vulocart_variant_stock_changed', $before, (int) $before['stock_quantity'], max( 0, (int) $before['stock_quantity'] - (int) $units ) );
+        }
+
+        return $changed;
     }
 
     /**

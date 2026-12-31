@@ -94,7 +94,14 @@ export function PaypalWidget( context: CheckoutStepContext ) {
 				return loadPaypalSdk( { ...response.data, currency: summary?.currency || cart?.currency || response.data.currency } );
 			} )
 			.then( () => {
-				if ( cancelled || rendered.current || ! window.paypal || ! container.current ) {
+				if ( cancelled ) {
+					return;
+				}
+
+				// PayPal's button shows its own spinner, and its render() promise can stay pending after it is drawn.
+				setIsLoading( false );
+
+				if ( rendered.current || ! window.paypal || ! container.current ) {
 					return;
 				}
 
@@ -124,8 +131,7 @@ export function PaypalWidget( context: CheckoutStepContext ) {
 					} )
 					.render( container.current );
 			} )
-			.catch( ( failure ) => ! cancelled && setError( failureMessage( failure ) ) )
-			.finally( () => ! cancelled && setIsLoading( false ) );
+			.catch( ( failure ) => ! cancelled && setError( failureMessage( failure ) ) );
 
 		return () => {
 			cancelled = true;

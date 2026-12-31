@@ -192,10 +192,11 @@ class Dashboard extends \WP_REST_Controller {
 
 		$enquiry_table = $wpdb->prefix . Utill::TABLES['enquiry'];
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table name comes from Utill::TABLES; values are prepared.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- plugin's own table.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT id, user_id, product_info, date FROM `{$enquiry_table}` WHERE date >= %s ORDER BY date DESC LIMIT %d",
+				'SELECT id, user_id, product_info, date FROM %i WHERE date >= %s ORDER BY date DESC LIMIT %d',
+				$enquiry_table,
 				$since,
 				self::PERIOD_ROWS_LIMIT
 			),
@@ -276,8 +277,8 @@ class Dashboard extends \WP_REST_Controller {
 
 		$enquiry_table = $wpdb->prefix . Utill::TABLES['enquiry'];
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table name comes from Utill::TABLES; nothing user-supplied.
-		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$enquiry_table}`" );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- plugin's own table.
+		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $enquiry_table ) );
 		// phpcs:enable
 
 		$counts = array(
@@ -477,10 +478,11 @@ class Dashboard extends \WP_REST_Controller {
 		$recent        = array();
 		$enquiry_table = $wpdb->prefix . Utill::TABLES['enquiry'];
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table name comes from Utill::TABLES; values are prepared.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- plugin's own table.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT user_name, user_email, product_info, date FROM `{$enquiry_table}` ORDER BY date DESC LIMIT %d",
+				'SELECT user_name, user_email, product_info, date FROM %i ORDER BY date DESC LIMIT %d',
+				$enquiry_table,
 				self::LIST_SIZE
 			),
 			ARRAY_A

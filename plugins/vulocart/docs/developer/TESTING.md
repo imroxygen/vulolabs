@@ -20,7 +20,7 @@ VuloCart's PHP tests cover the code that decides what a buyer pays and receives.
 | `test-block-editor.php` | What the block editor gets for its previews: the store's currency, checkout choices, steps, payment methods and account tabs |
 | `test-dashboard.php` | Dashboard revenue after part refunds, full refunds and unpaid orders |
 | `test-digital-delivery.php` | Billing-only checkout when nothing ships; Online access pages locked to buyers with a working link |
-| `test-account.php` | A customer's own address book (and that another customer cannot touch it); privacy export and erase; the page URL cache |
+| `test-account.php` | A customer's own address book (and that another customer cannot touch it); a signed-in shopper's checkout address saved to it once, not a guest's; privacy export and erase; the page URL cache |
 | `test-coupon-rules.php` | Several codes on one order, adding up and stopping at the price; codes that cannot be combined; codes limited to products or to categories (subcategories included); the five-code limit, removing one code, orders from before several codes were possible, and what an order keeps for the later payments of a subscription |
 | `test-currency.php` | Zero- and three-decimal currencies: a yen cart's totals, tax and coupon stay in whole yen; Stripe gets yen as they are (not 100 times) and three-decimal amounts in thousandths; PayPal gets whole yen |
 | `test-shopper-currency.php` | Selling in another currency than the store's, with rates given by the test: products, a cart that changes currency and back, orders, coupons and shipping, reports and customer totals in the store currency, orders written by hand, PayPal's currencies |

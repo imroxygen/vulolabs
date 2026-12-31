@@ -7,7 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Domain\Product\Product;
+use VuloCart\Product\Product;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Backs the Products menu's "Inventory" admin page
  * (`src/pages/Inventory/`) - a specialized, admin-only view over the
- * existing `vulocart_products` table (Application\ProductService), not a new
+ * existing `vulocart_products` table (Product\ProductService), not a new
  * domain entity of its own: "inventory" is just "products of a
  * stock-trackable type, with their stock fields surfaced for quick bulk
  * editing". `manage_options`-gated throughout, same as every other
@@ -46,7 +46,7 @@ class Inventory extends \WP_REST_Controller {
      * Product types stock tracking is meaningful for - same
      * hand-maintained list `ProductEdit.tsx`'s own `STOCK_TRACKED_TYPES`
      * duplicates independently (small, stable, per-type distinction
-     * Domain\Product\ProductType's own docblock deliberately keeps out of
+     * Product\ProductType's own docblock deliberately keeps out of
      * that class).
      *
      * @var string[]

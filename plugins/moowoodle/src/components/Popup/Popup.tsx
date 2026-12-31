@@ -89,6 +89,22 @@ export const PRO_FEATURES = [
 		),
 	},
 	{
+		icon: 'company',
+		name: __('IOMAD Company & Company Licence Sync', 'moowoodle'),
+		desc: __(
+			'Synchronize IOMAD companies and company licences with WooCommerce and WordPress.',
+			'moowoodle'
+		),
+	},
+	{
+		icon: 'company',
+		name: __('IOMAD Company Licence Mapping', 'moowoodle'),
+		desc: __(
+			'Sync company licence details and map company data to products, including creating or updating products.',
+			'moowoodle'
+		),
+	},
+	{
 		icon: 'user-network-icon',
 		name: __('Unified Access', 'moowoodle'),
 		desc: __(
@@ -193,7 +209,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 				<h2>{__('Your students will love this', 'moowoodle')}</h2>
 				<p>
 					{__(
-						'Bulk sync, cohort and group enrollment, single sign-on and subscriptions, in the admin you already use.',
+						'Bulk course sync, group and classroom enrollment, Single Sign-On, subscriptions, and IOMAD company and company licence management.',
 						'moowoodle'
 					)}
 				</p>

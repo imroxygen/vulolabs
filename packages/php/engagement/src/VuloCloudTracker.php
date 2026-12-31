@@ -270,7 +270,7 @@ class VuloCloudTracker {
             'File Location'      => ABSPATH,
             'Email'              => $this->user->exists() && $this->user->user_email ? $this->user->user_email : get_bloginfo( 'admin_email' ),
             'Site Email'         => sanitize_email( get_bloginfo( 'admin_email' ) ),
-            'Server'             => sanitize_text_field( (string) ( filter_input( INPUT_SERVER, 'SERVER_SOFTWARE', FILTER_UNSAFE_RAW ) ?? getenv( 'SERVER_SOFTWARE' ) ) ),
+            'Server'             => sanitize_text_field( (string) ( filter_input( INPUT_SERVER, 'SERVER_SOFTWARE', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ?? getenv( 'SERVER_SOFTWARE' ) ) ),
             'Text Direction'     => is_rtl() ? 'rtl' : 'ltr',
             'Theme'              => sanitize_text_field( (string) $theme->get( 'Name' ) ),
             'Theme Version'      => sanitize_text_field( (string) $theme->get( 'Version' ) ),

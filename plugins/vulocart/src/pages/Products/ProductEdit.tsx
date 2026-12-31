@@ -14,7 +14,7 @@ import type { ReactNode } from 'react';
 import axios from 'axios';
 import TaxFields from './TaxFields';
 import { getApiLink } from '@zyra/core';
-import { showErrorToast, showToast, errorMessageOf } from '../../lib/rest-errors';
+import { showErrorToast, showToast, errorMessageOf } from '../../services/rest-errors';
 import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, SaveStatusComponent } from '@zyra/components';
 import { TextInput, TextAreaInput, SelectInput, ButtonInput, MultiCheckboxInput, FileInput } from '@zyra/inputs';
 import { EmbedCodeSection } from './EmbedCodeSection';
@@ -27,7 +27,9 @@ import { DownloadFileField } from './DownloadFileField';
 import { TYPE_PROFILES, cardsFor, fieldsFor, lockedSubtypeModule, profileFor, subtypeFor, type TypeDetailField } from './typeProfiles';
 import './products-page.scss';
 import './product-edit-v2.scss';
-import { CURRENCIES } from '../../lib/currencies';
+import { CURRENCIES } from '../../services/currencies';
+import { WEIGHT_UNITS, fromKg, toKg, toWeightUnit, type WeightUnit } from '../../services/weight';
+import { formatMoney } from '../../blocks/shared/money';
 
 const PRODUCT_STATUS_OPTIONS = [
 	{ label: __( 'Draft', 'vulocart' ), value: 'draft' },
@@ -177,6 +179,7 @@ interface ProductFormState {
 	stockQuantity: string;
 	stockStatus: string;
 	weight: string;
+	weightUnit: WeightUnit;
 	length: string;
 	width: string;
 	height: string;
@@ -214,7 +217,8 @@ const EMPTY_FORM: ProductFormState = {
 	title: '',
 	sku: '',
 	price: '',
-	currency: 'USD',
+	// Prices are typed in the store currency (Settings → General).
+	currency: vulocartLocalizer.store_currency || 'USD',
 	status: 'draft',
 	shortDescription: '',
 	fullDescription: '',
@@ -224,6 +228,7 @@ const EMPTY_FORM: ProductFormState = {
 	stockQuantity: '',
 	stockStatus: 'in_stock',
 	weight: '',
+	weightUnit: 'kg',
 	length: '',
 	width: '',
 	height: '',
@@ -265,10 +270,10 @@ interface ProductEditProps {
  * Layout: the left column has "Product Setup" (type and a recommended checklist); the center has "Product Details"
  * (name, description, pricing, attributes), an optional per-type "Type Details" card, an optional "Inventory &
  * Shipping" card and "Policies & Related Products"; the right has "Publishing", "Organization" (category, tags,
- * brand, collections, all taxonomy terms; see Domain\Term\Taxonomy) and "Upload image". Sub-sections inside a card
+ * brand, collections, all taxonomy terms; see Catalog\Taxonomy) and "Upload image". Sub-sections inside a card
  * use a plain `<h4>` (`.vulocart-subsection-title`).
  *
- * Fields other than title, type, sku, price, currency and status (the real columns of Domain\Product\Product) are
+ * Fields other than title, type, sku, price, currency and status (the real columns of Product\Product) are
  * stored in the generic `meta` JSON column.
  *
  * The form changes with the product type: "Inventory & Shipping" renders only for types that track stock or ship a
@@ -289,6 +294,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	const isEditMode = null !== id;
 
 	const [ formData, setFormData ] = useState< ProductFormState >( EMPTY_FORM );
+	/** The SKU saving makes when the field is left empty, from the server so it is the one that will be saved. */
+	const [ suggestedSku, setSuggestedSku ] = useState( '' );
 	/** Type and subtype as last saved, so a choice the store cannot offer now stays on the product that has it. */
 	const [ savedType, setSavedType ] = useState( '' );
 	const [ savedSubtype, setSavedSubtype ] = useState( '' );
@@ -321,9 +328,12 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	// What the form looked like when it was last loaded or saved - anything different is an unsaved change.
 	const savedSnapshot = useRef< string | null >( null );
 
+	// On a product not saved yet, the type alone is no unsaved work: it lives in the address (see below).
+	const snapshotOf = ( data: ProductFormState ) => JSON.stringify( isEditMode ? data : { ...data, type: '', subtype: '' } );
+
 	useEffect( () => {
 		if ( ! isLoadingInitial && null === savedSnapshot.current ) {
-			savedSnapshot.current = JSON.stringify( formData );
+			savedSnapshot.current = snapshotOf( formData );
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only the moment loading finishes matters here.
 	}, [ isLoadingInitial ] );
@@ -335,14 +345,21 @@ export function ProductEdit( { id }: ProductEditProps ) {
 		setExtrasDirty( true );
 		setExtrasRevision( ( n ) => n + 1 );
 	};
-	const isDirty = ( null !== savedSnapshot.current && JSON.stringify( formData ) !== savedSnapshot.current ) || extrasDirty;
+	const isDirty = ( null !== savedSnapshot.current && snapshotOf( formData ) !== savedSnapshot.current ) || extrasDirty;
+	// Set right before a saved new product moves to its edit page, which happens before React re-renders as clean.
+	const leavingSaved = useRef( false );
 
+	// Only a saved product warns before the page is left; Add product never does.
 	useEffect( () => {
-		if ( ! isDirty ) {
+		if ( ! isDirty || ! isEditMode ) {
 			return undefined;
 		}
 
 		const warn = ( event: BeforeUnloadEvent ) => {
+			if ( leavingSaved.current ) {
+				return;
+			}
+
 			event.preventDefault();
 			event.returnValue = '';
 		};
@@ -644,15 +661,35 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			.filter( Boolean )
 			.join( ' · ' ) || nothingSet;
 
-	// `...&action=add&type=booking` opens the editor with that type already chosen.
+	// `...&action=add&type=booking` (optionally `&kind=`) opens the editor with that type already chosen.
 	useEffect( () => {
-		const wanted = new URLSearchParams( window.location.search ).get( 'type' );
+		const query = new URLSearchParams( window.location.search );
+		const wanted = query.get( 'type' );
 
 		if ( ! isEditMode && wanted && TYPE_PROFILES.some( ( entry ) => entry.value === wanted ) ) {
-			update( { type: wanted, subtype: profileFor( wanted ).subtypes[ 0 ].value } );
+			update( { type: wanted, subtype: subtypeFor( wanted, query.get( 'kind' ) ?? '' ).value } );
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, on mount.
 	}, [] );
+
+	// The chosen type goes into the address, so a refresh reopens this editor instead of "What are you selling?".
+	useEffect( () => {
+		if ( isEditMode ) {
+			return;
+		}
+
+		const url = new URL( window.location.href );
+
+		if ( typeChosen ) {
+			url.searchParams.set( 'type', formData.type );
+			url.searchParams.set( 'kind', formData.subtype );
+		} else {
+			url.searchParams.delete( 'type' );
+			url.searchParams.delete( 'kind' );
+		}
+
+		window.history.replaceState( window.history.state, '', url );
+	}, [ isEditMode, typeChosen, formData.type, formData.subtype ] );
 
 	const applyPrefill = ( patch: Record< string, unknown > ) => {
 		const { prices, price, salePrice, ...rest } = patch;
@@ -753,7 +790,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			} )
 			.then( ( response ) => setCategoryOptions( formatCategoryOptions( response.data ) ) );
 
-		// Tags/Collections are flat (Domain\Term\Taxonomy's own docblock -
+		// Tags/Collections are flat (Catalog\Taxonomy's own docblock -
 		// hierarchy only applies to Category), so formatCategoryOptions()
 		// degenerates correctly here too: every term has parent_id null,
 		// so it's just a flat, unindented option list.
@@ -801,7 +838,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					title: product.title || '',
 					sku: product.sku || '',
 					price: product.price !== null && product.price !== undefined ? String( product.price ) : '',
-					currency: product.currency || 'USD',
+					currency: product.currency || vulocartLocalizer.store_currency || 'USD',
 					status: product.status || 'draft',
 					shortDescription: meta.short_description || '',
 					fullDescription: meta.full_description || '',
@@ -810,7 +847,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					stockManagement: !! meta.stock_management,
 					stockQuantity: meta.stock_quantity !== null && meta.stock_quantity !== undefined ? String( meta.stock_quantity ) : '',
 					stockStatus: meta.stock_status || 'in_stock',
-					weight: meta.weight || '',
+					weight: fromKg( meta.weight, toWeightUnit( meta.weight_unit ) ),
+					weightUnit: toWeightUnit( meta.weight_unit ),
 					length: meta.length || '',
 					width: meta.width || '',
 					height: meta.height || '',
@@ -927,6 +965,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 				markDirty: markExtrasDirty,
 				productName: formData.title,
 				weight: formData.weight,
+				weightUnit: formData.weightUnit,
 				setCurrency: ( currency: string ) => update( { currency } ),
 				images: [ ...( formData.featuredImage ? [ formData.featuredImage ] : [] ), ...formData.gallery ],
 				addImages: ( items: MediaItem[] ) =>
@@ -1000,13 +1039,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 		}
 	} )();
 
-	const formatMoney = ( amount: number ): string => {
-		try {
-			return new Intl.NumberFormat( undefined, { style: 'currency', currency: formData.currency || 'USD' } ).format( amount );
-		} catch {
-			return `${ amount.toFixed( 2 ) } ${ formData.currency }`;
-		}
-	};
+	const previewMoney = ( amount: number ): string => formatMoney( amount, formData.currency || 'USD' );
 
 	/**
 	 * `vulocart_product_ai_button` - where an AI assistant plugs into the page. Called once per place a button can sit
@@ -1093,7 +1126,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 		stock_quantity: tracksStock && formData.stockManagement && '' !== formData.stockQuantity ? Number( formData.stockQuantity ) : null,
 		stock_status: formData.stockStatus,
 		delivery_method: TYPE_TO_DELIVERY_METHOD[ formData.type ] || 'other',
-		weight: formData.weight || undefined,
+		weight: toKg( formData.weight, formData.weightUnit ) || undefined,
+		weight_unit: formData.weightUnit,
 		length: formData.length || undefined,
 		width: formData.width || undefined,
 		height: formData.height || undefined,
@@ -1236,7 +1270,14 @@ export function ProductEdit( { id }: ProductEditProps ) {
 
 		request
 			.then( async ( response ) => {
-				savedSnapshot.current = JSON.stringify( formData );
+				// A product saved without a SKU gets one from the server.
+				const saved = ! formData.sku && response.data.sku ? { ...formData, sku: String( response.data.sku ) } : formData;
+
+				if ( saved !== formData ) {
+					setFormData( saved );
+				}
+
+				savedSnapshot.current = snapshotOf( saved );
 
 				/**
 				 * `vulocart_product_after_save` - cards that keep their own data save it now that the product has an
@@ -1257,6 +1298,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					setSavedType( formData.type );
 					setSavedSubtype( formData.subtype );
 				} else {
+					leavingSaved.current = true;
 					window.location.href = `admin.php?page=products&action=edit&id=${ response.data.id }`;
 				}
 			} )
@@ -1265,6 +1307,29 @@ export function ProductEdit( { id }: ProductEditProps ) {
 				showErrorToast( errorMessageOf( error ) );
 			} );
 	};
+
+	useEffect( () => {
+		if ( formData.sku || ! formData.title.trim() ) {
+			setSuggestedSku( '' );
+			return;
+		}
+
+		let stale = false;
+		const timer = window.setTimeout( () => {
+			axios
+				.get( getApiLink( vulocartLocalizer, 'products/sku-suggestion' ), {
+					params: { title: formData.title, id: id ?? 0 },
+					headers: { 'X-WP-Nonce': vulocartLocalizer.nonce },
+				} )
+				.then( ( response ) => ! stale && setSuggestedSku( String( response.data?.sku ?? '' ) ) )
+				.catch( () => ! stale && setSuggestedSku( '' ) );
+		}, 400 );
+
+		return () => {
+			stale = true;
+			window.clearTimeout( timer );
+		};
+	}, [ formData.title, formData.sku, id ] );
 
 	// Ctrl/⌘+S saves, like the Save button.
 	const saveRef = useRef( handleSave );
@@ -1794,13 +1859,13 @@ export function ProductEdit( { id }: ProductEditProps ) {
 								<i className="adminfont-variable" aria-hidden="true" />
 								<span>
 									<strong>{ __( 'Priced per variant', 'vulocart' ) }</strong>
-									{ __( 'Add options like size or colour in Variants below, then give each variant its price. Customers see the lowest price as "From".', 'vulocart' ) }
+									{ __( 'Add options like size or colour in Variants below, then give each variant its price. Customers see the range, lowest to highest price.', 'vulocart' ) }
 								</span>
 							</p>
 						) : (
 							<>
 								<div id="vulocart-product-pricing">
-								<PriceList prices={ formData.prices } onChange={ setPrices } symbol={ currencySymbol } money={ formatMoney } withActivations={ 'digital' === formData.type && 'software' === subtype.value } />
+								<PriceList prices={ formData.prices } onChange={ setPrices } symbol={ currencySymbol } money={ previewMoney } withActivations={ 'digital' === formData.type && 'software' === subtype.value } />
 								</div>
 								{ PRICE_LIST_HINTS[ formData.type ] && <p className="vulocart-price-type-hint">{ PRICE_LIST_HINTS[ formData.type ] }</p> }
 							</>
@@ -1809,7 +1874,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 						{ pricingSection ??
 							( isEditMode && (
 								<ProModuleHint
-									module="pricing-rules"
+									module="marketing"
 									title={ __( 'Pricing rules', 'vulocart' ) }
 									description={ __( 'Automatic percentage or fixed discounts for this product, its category or the whole store.', 'vulocart' ) }
 								/>
@@ -1821,8 +1886,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					{ /* A module's own card for the type's details (Bookings' Booking Details). */ }
 					{ typeDetailsCard ?? ( 'booking' === formData.type && <BookingDetailsSample subtype={ subtype.value } /> ) }
 
-					{ /* Right under the type's own card: a module's settings that belong with it (Bookings' Availability). */ }
-					{ applyFilters( 'vulocart_product_type_details_after', null, { id, type: formData.type, subtype: subtype.value } ) as ReactNode }
+					{ /* Right under the type's own card: a module's settings that belong with it (Bookings' Availability). A card with its own data calls onDirty and saves on `vulocart_product_after_save`. */ }
+					{ applyFilters( 'vulocart_product_type_details_after', null, { id, type: formData.type, subtype: subtype.value, onDirty: markExtrasDirty } ) as ReactNode }
 
 					{ ! typeDetailsCard && typeFields.length > 0 && (
 						<CardComponent
@@ -1873,8 +1938,20 @@ export function ProductEdit( { id }: ProductEditProps ) {
 										id="vulocart-product-sku"
 										name="sku"
 										value={ formData.sku }
+										placeholder={ suggestedSku || __( 'Made from the name when you save', 'vulocart' ) }
 										onChange={ ( value ) => update( { sku: String( value ) } ) }
 									/>
+									<p className="vulocart-field-hint">
+										{ formData.sku
+											? __( 'This SKU is saved with the product.', 'vulocart' )
+											: suggestedSku
+											? sprintf(
+													/* translators: %s: the SKU that will be generated, e.g. BLUE-BOTTLE. */
+													__( 'Leave it empty to use %s, or type your own.', 'vulocart' ),
+													suggestedSku
+											  )
+											: __( 'Type your own, or leave it empty and one is made from the name.', 'vulocart' ) }
+									</p>
 								</FormGroupComponent>
 								<FormGroupComponent label={ __( 'Availability', 'vulocart' ) } htmlFor="vulocart-product-stock-status">
 									<SelectInput
@@ -1924,7 +2001,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 									<span className="vulocart-package-chip">
 										<i className="adminfont-shipping" aria-hidden="true" />
 										{ [
-											'' !== formData.weight ? `${ formData.weight } kg` : '',
+											'' !== formData.weight ? `${ formData.weight } ${ formData.weightUnit }` : '',
 											'' !== formData.length || '' !== formData.width || '' !== formData.height
 												? `${ formData.length || '0' } × ${ formData.width || '0' } × ${ formData.height || '0' } in`
 												: '',
@@ -1938,14 +2015,27 @@ export function ProductEdit( { id }: ProductEditProps ) {
 
 							<div className="vulocart-two-col-fields">
 								<FormGroupComponent label={ __( 'Weight', 'vulocart' ) } htmlFor="vulocart-product-weight">
-									<TextInput
-										id="vulocart-product-weight"
-										name="weight"
-										placeholder="0"
-										postText="kg"
-										value={ formData.weight }
-										onChange={ ( value ) => update( { weight: sanitizeNumber( value ) } ) }
-									/>
+									<div className="vulocart-unit-field">
+										<TextInput
+											id="vulocart-product-weight"
+											name="weight"
+											placeholder="0"
+											value={ formData.weight }
+											onChange={ ( value ) => update( { weight: sanitizeNumber( value ) } ) }
+										/>
+										<select
+											className="vulocart-unit-select"
+											aria-label={ __( 'Weight unit', 'vulocart' ) }
+											value={ formData.weightUnit }
+											onChange={ ( event ) => update( { weightUnit: toWeightUnit( event.target.value ) } ) }
+										>
+											{ WEIGHT_UNITS.map( ( unit ) => (
+												<option key={ unit } value={ unit }>
+													{ unit }
+												</option>
+											) ) }
+										</select>
+									</div>
 								</FormGroupComponent>
 								<FormGroupComponent label={ __( 'Shipping class', 'vulocart' ) } htmlFor="vulocart-product-shipping-class">
 									<SelectInput
@@ -2239,11 +2329,11 @@ export function ProductEdit( { id }: ProductEditProps ) {
 															{ previewPrice ? (
 																previewSale && previewDiscount > 0 ? (
 																	<>
-																		<strong>{ formatMoney( previewSale ) }</strong>
-																		<s>{ formatMoney( previewPrice ) }</s>
+																		<strong>{ previewMoney( previewSale ) }</strong>
+																		<s>{ previewMoney( previewPrice ) }</s>
 																	</>
 																) : (
-																	<strong>{ formatMoney( previewPrice ) }</strong>
+																	<strong>{ previewMoney( previewPrice ) }</strong>
 																)
 															) : (
 																<span>{ __( 'No price yet', 'vulocart' ) }</span>

@@ -35,7 +35,7 @@ interface AppliedResponse {
 const MAX_CODES = 5;
 
 /**
- * "Have a coupon?" in the checkout's order summary (the Coupons module). `POST /coupons/apply` checks a code against
+ * "Have a coupon?" in the checkout's order summary (the Marketing module). `POST /coupons/apply` checks a code against
  * the cart and adds it to the codes kept on the checkout session; the summary then re-prices
  * (`vulocart:checkout-refresh`), and the order is placed with the same discount. Each applied code is listed with what
  * it takes off and can be removed on its own. Codes applied earlier (another tab, a reload) are read back from

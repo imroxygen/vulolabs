@@ -10,20 +10,33 @@
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
 	--vc-line-strong: color-mix(in srgb, currentColor 30%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 65%, transparent);
-	--vc-accent: var(--wp--preset--color--contrast, #111);
-	--vc-on-accent: var(--wp--preset--color--base, #fff);
-	--vc-good: #16a34a;
-	--vc-waiting: #d97706;
-	--vc-danger: color-mix(in srgb, #dc2626 85%, currentColor);
+	--vc-muted: color-mix(in srgb, currentColor 78%, transparent);
+	--vc-accent: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #32373c));
+	--vc-on-accent: var(--wp--preset--color--base, var(--wp--preset--color--background, #fff));
+	// The pole opposite the page background, which is the direction a fill moves on hover. Never `currentColor`: a
+	// custom property resolves that against whatever element uses it, and on a filled button that is its own label.
+	--vc-ink: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #111));
+	// A theme's own `success` / `warning` / `error` palette slug when it names one - only those say what the colour
+	// means. Core's default `vivid-*` slugs are skipped: every theme inherits them whether it meant to or not.
+	--vc-good: var(--wp--preset--color--success, #0f7b3d);
+	--vc-waiting: var(--wp--preset--color--warning, #a15c07);
+	--vc-danger: var(--wp--preset--color--error, #b3261e);
 	// Cards stay softly rounded in a theme with square buttons; buttons take the theme's own corners.
 	--vc-radius: clamp(0.625rem, calc(var(--vc-ctl, 0.625rem) * 1.5), 1rem);
 	--vc-radius-input: clamp(0.375rem, var(--vc-ctl, 0.625rem), 0.625rem);
 
 	container-type: inline-size;
-	max-width: 80rem;
+	max-width: var(--wp--style--global--wide-size, 80rem);
 	margin-inline: auto;
 	line-height: 1.5;
+
+	// A link drawn as a button, a navigation row or a list row never wants the theme's link underline (OceanWP,
+	// Storefront and Astra all underline links inside the content, and a sidebar of six underlined rows reads as
+	// a wall of links). The one place this page overrules a theme outright: the underline is hygiene, not design,
+	// and themes write these rules at a specificity no sane selector reaches. Colour is left to the theme.
+	:is(.vulocart-account-nav a, .vulocart-account-sign-out, .vulocart-account-row, .vulocart-account-primary, .vulocart-account-action, .wp-element-button) {
+		text-decoration: none !important;
+	}
 
 	// :where() keeps these at one class, so a rule for a part of the page wins over them.
 	:where(h2, h3, h4, p, ul, ol, dl, dd) {
@@ -476,7 +489,7 @@
 	}
 
 	&.is-bad::before {
-		background: #dc2626;
+		background: var(--vc-danger);
 	}
 }
 
@@ -496,9 +509,26 @@
 	padding: 0.5rem 1.25rem;
 	border: 0;
 	border-radius: var(--vc-ctl, 0.625rem);
+	font-weight: 600;
+}
+
+// Colour only, and only when the theme has no button design of its own (`theme_styles_buttons()` adds
+// `vulocart-theme-buttons` to body otherwise): real (non-:where) specificity, because this element also carries
+// `.wp-element-button`, and matching that class at zero specificity would tie against core's own
+// `:where(.wp-element-button)` default - a tie core can win regardless of source order.
+// The hover is written out for the same reason the ghost controls' is: a state the theme has a rule for and this
+// stylesheet does not stays the theme's. Sinatra recolours a hovered button's label to its own near-black, which on
+// this dark fill left the label invisible (1.24:1). The fill moves toward the page's ink, away from the page.
+body:not(.vulocart-theme-buttons) .vulocart-account .vulocart-account-primary {
 	background: var(--vc-accent);
 	color: var(--vc-on-accent);
-	font-weight: 600;
+
+	&:hover,
+	&:focus,
+	&:active {
+		background: color-mix(in srgb, var(--vc-accent) 88%, var(--vc-ink));
+		color: var(--vc-on-accent);
+	}
 }
 
 .vulocart-account-action {
@@ -512,6 +542,7 @@
 	border: 1px solid var(--vc-line-strong);
 	border-radius: var(--vc-ctl, 0.625rem);
 	background: none;
+	box-shadow: none;
 	color: inherit;
 	font-size: 0.9375rem;
 	font-weight: 600;
@@ -519,9 +550,16 @@
 	white-space: nowrap;
 	transition: background-color 0.15s, border-color 0.15s;
 
-	&:hover:not(:disabled) {
+	// An outlined button, so every state a theme styles the bare `button` element in is written out, `color`
+	// included: Astra turns `button:hover` white for its filled hover, which on this 5% tint left a white label
+	// on an almost-white button. The tint is mixed from `color`, so losing that loses the background too.
+	&:hover:not(:disabled),
+	&:focus:not(:disabled),
+	&:active:not(:disabled) {
 		border-color: currentColor;
 		background: var(--vc-soft);
+		box-shadow: none;
+		color: inherit;
 	}
 }
 
@@ -529,6 +567,7 @@
 	padding: 0.25rem 0;
 	border: 0;
 	background: none;
+	box-shadow: none;
 	color: inherit;
 	font-size: 0.875rem;
 	font-weight: 600;
@@ -536,11 +575,19 @@
 	text-decoration-color: var(--vc-line-strong);
 	text-underline-offset: 0.25em;
 
-	&:hover {
+	&:hover,
+	&:focus,
+	&:active {
+		background: none;
+		box-shadow: none;
+		color: inherit;
 		text-decoration-color: currentColor;
 	}
 
-	&.is-danger {
+	&.is-danger,
+	&.is-danger:hover,
+	&.is-danger:focus,
+	&.is-danger:active {
 		color: var(--vc-danger);
 	}
 }
@@ -1046,5 +1093,28 @@
 
 	label {
 		width: 100%;
+	}
+
+	// The sign-up form's field for bots: off the page, out of the tab order and the accessibility tree.
+	.vulocart-account-trap {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+}
+
+// After signing up: where the link went.
+.vulocart-account-sent {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	margin-top: 0.25rem;
+
+	> .vulocart-account-icon {
+		flex: none;
+		margin-top: 0.2em;
+		color: var(--vc-good);
 	}
 }

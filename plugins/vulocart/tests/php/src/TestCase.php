@@ -38,6 +38,8 @@ abstract class TestCase extends \WP_UnitTestCase {
 				'default_tax_rate_percent' => 0,
 				'prices_include_tax'       => array(),
 				'flat_rate_shipping_cost'  => 0,
+				// The store's own emails are tested on their own (test-store-settings.php).
+				'store_emails'             => array(),
 			)
 		);
 	}
@@ -80,7 +82,7 @@ abstract class TestCase extends \WP_UnitTestCase {
 	 *
 	 * @param float                $price Price.
 	 * @param array<string, mixed> $data  Other fields (`type`, `meta`, `title`).
-	 * @return \VuloCart\Domain\Product\Product
+	 * @return \VuloCart\Product\Product
 	 */
 	protected function product( float $price, array $data = array() ) {
 		return VuloCart()->product_service->create_product(
@@ -151,7 +153,7 @@ abstract class TestCase extends \WP_UnitTestCase {
 	 * @param array|null  $address        Billing and shipping address.
 	 * @param string|null $method         Shipping method id.
 	 * @param string|null $payment_method Payment method id.
-	 * @return \VuloCart\Order\Domain\Order
+	 * @return \VuloCart\Order\Order
 	 */
 	protected function place_order( string $token, ?array $address = null, ?string $method = null, ?string $payment_method = 'manual' ) {
 		$address = $address ?? $this->address();

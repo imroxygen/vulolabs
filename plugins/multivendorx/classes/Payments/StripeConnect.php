@@ -32,6 +32,8 @@ class StripeConnect {
         add_action( 'admin_post_multivendorx_disconnect_stripe', array( $this, 'disconnect_stripe' ) );
         // Use admin_post endpoint for OAuth callback (works whether user is logged-in or not).
         add_action( 'admin_post_multivendorx_stripe_oauth_callback', array( $this, 'handle_oauth_callback' ), 20 );
+        add_filter( 'allowed_redirect_hosts', array( $this, 'allow_stripe_redirect_host' ) );
+
     }
 
     /**
@@ -327,18 +329,29 @@ class StripeConnect {
             'https://connect.stripe.com/oauth/authorize'
         );
 
-        wp_redirect( $url );
+        wp_safe_redirect( $url );
         exit;
+    }
+
+    /**
+     * Allow the Stripe Connect OAuth host for wp_safe_redirect().
+     *
+     * @param string[] $hosts Allowed hosts.
+     * @return string[]
+     */
+    public function allow_stripe_redirect_host( $hosts ) {
+        $hosts[] = 'connect.stripe.com';
+        return $hosts;
     }
 
     /**
      * Handle Stripe OAuth callback
      */
     public function handle_oauth_callback() {
-        $code  = sanitize_text_field( filter_input( INPUT_GET, 'code', FILTER_DEFAULT ) );
-        $state = sanitize_text_field( filter_input( INPUT_GET, 'state', FILTER_DEFAULT ) );
+        $code  = sanitize_text_field( (string) filter_input( INPUT_GET, 'code', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
+        $state = sanitize_text_field( (string) filter_input( INPUT_GET, 'state', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
         if ( ! $code || ! $state ) {
-            wp_redirect( $this->get_redirect_url( 'error', 'stripe_oauth' ) );
+            wp_safe_redirect( $this->get_redirect_url( 'error', 'stripe_oauth' ) );
             exit;
         }
         $config = $this->get_store_stripe_config();
@@ -356,7 +369,7 @@ class StripeConnect {
         ) {
             // Invalid or expired.
             $store->delete_meta( Utill::STORE_SETTINGS_KEYS['stripe_oauth_state'] );
-            wp_redirect( $this->get_redirect_url( 'error', 'invalid_state' ) );
+            wp_safe_redirect( $this->get_redirect_url( 'error', 'invalid_state' ) );
             exit;
         }
 
@@ -375,7 +388,7 @@ class StripeConnect {
         );
         // Invalid response or missing stripe_user_id -> fail.
         if ( ! is_array( $response ) || empty( $response['stripe_user_id'] ) ) {
-            wp_redirect( $this->get_redirect_url( 'error', 'stripe_connection_failed' ) );
+            wp_safe_redirect( $this->get_redirect_url( 'error', 'stripe_connection_failed' ) );
             exit;
         }
         $store->update_payment_method(
@@ -385,7 +398,7 @@ class StripeConnect {
             )
         );
         // Success.
-        wp_redirect( $this->get_redirect_url( '', '' ) );
+        wp_safe_redirect( $this->get_redirect_url( '', '' ) );
         exit;
     }
 
@@ -432,7 +445,7 @@ class StripeConnect {
                 Utill::STORE_SETTINGS_KEYS['stripe_account_id'] => '',
             )
         );
-        wp_redirect( $this->get_redirect_url( 'disconnected', 'true' ) );
+        wp_safe_redirect( $this->get_redirect_url( 'disconnected', 'true' ) );
         exit;
     }
 

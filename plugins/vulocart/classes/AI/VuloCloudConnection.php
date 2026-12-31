@@ -7,8 +7,6 @@
 
 namespace VuloCart\AI;
 
-use VuloCart\AI\Services\CredentialEncryption;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -28,6 +26,46 @@ class VuloCloudConnection {
 	const OPTION_KEY = 'vulocart_ai_connection';
 
 	const NONCE_ACTION = 'vulocart_connect_broker';
+
+	/**
+	 * Registers the admin-post endpoint VuloCloud redirects the browser back to after the site is approved
+	 * (`get_redirect_uri()`), so the connect flow begins and ends on this class.
+	 */
+	public function __construct() {
+		add_action( 'admin_post_vulocart_connect_broker_callback', array( $this, 'handle_callback' ) );
+	}
+
+	/**
+	 * The connect broker's redirect back to this site: verifies `state`, redeems `code` for a site credential,
+	 * then returns to Settings → Integrations with `connect_status=connected|error`.
+	 *
+	 * @return void
+	 */
+	public function handle_callback(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'vulocart' ) );
+		}
+
+		$redirect_base = admin_url( 'admin.php?page=vulocart#&tab=settings&subtab=integrations' );
+
+		if ( ! wp_verify_nonce( sanitize_text_field( (string) filter_input( INPUT_GET, 'state' ) ), self::NONCE_ACTION ) ) {
+			wp_safe_redirect( $redirect_base . '&connect_status=error' );
+			exit;
+		}
+
+		$error = sanitize_text_field( (string) filter_input( INPUT_GET, 'error' ) );
+		$code  = sanitize_text_field( (string) filter_input( INPUT_GET, 'code' ) );
+
+		if ( '' !== $error || '' === $code ) {
+			wp_safe_redirect( $redirect_base . '&connect_status=error' );
+			exit;
+		}
+
+		$result = $this->exchange_code( $code );
+
+		wp_safe_redirect( $redirect_base . '&connect_status=' . ( is_wp_error( $result ) ? 'error' : 'connected' ) );
+		exit;
+	}
 
 	/**
 	 * Reads the stored connection record (site id, encrypted secret, credits) with defaults filled in.
@@ -59,12 +97,78 @@ class VuloCloudConnection {
 	}
 
 	/**
+	 * Records what VuloCloud last told us about credits, and when.
+	 *
+	 * @param float       $credits Credits remaining.
+	 * @param string|null $buy_url Where to buy more; null leaves the stored URL alone.
+	 * @return void
+	 */
+	private function sync_credits( float $credits, ?string $buy_url = null ): void {
+		$data = array(
+			'credits'        => $credits,
+			'last_synced_at' => current_time( 'mysql' ),
+		);
+
+		if ( null !== $buy_url ) {
+			$data['buy_credits_url'] = esc_url_raw( $buy_url );
+		}
+
+		$this->save_connection( $data );
+	}
+
+	/**
 	 * Whether this build knows the VuloCloud URL it should talk to.
 	 *
 	 * @return bool
 	 */
 	private function is_build_configured(): bool {
 		return defined( 'VULOCART_VULOCLOUD_URL' ) && '' !== trim( VULOCART_VULOCLOUD_URL );
+	}
+
+	/**
+	 * The error returned when this build has no VuloCloud URL.
+	 *
+	 * @param array<string, mixed> $data Optional WP_Error data, e.g. array( 'status' => 400 ).
+	 * @return \WP_Error
+	 */
+	private function not_configured( array $data = array() ): \WP_Error {
+		return new \WP_Error( 'vulocart_vulocloud_not_configured', __( 'VuloCloud isn’t configured for this build yet.', 'vulocart' ), $data );
+	}
+
+	/**
+	 * POSTs a JSON body to a VuloCloud path and decodes the reply. `body` is null when the reply wasn't JSON, so
+	 * each caller keeps its own wording for that case; a transport failure comes back as wp_remote_post()'s own error.
+	 *
+	 * @param string               $path    e.g. '/plugin/ai/status'.
+	 * @param array<string, mixed> $body    Request body, JSON-encoded.
+	 * @param int                  $timeout Request timeout in seconds.
+	 * @param array<string, mixed> $data    Optional WP_Error data for the not-configured error.
+	 * @return array{http_status: int, body: array<string, mixed>|null}|\WP_Error
+	 */
+	private function request( string $path, array $body, int $timeout, array $data = array() ) {
+		if ( ! $this->is_build_configured() ) {
+			return $this->not_configured( $data );
+		}
+
+		$response = wp_remote_post(
+			untrailingslashit( VULOCART_VULOCLOUD_URL ) . $path,
+			array(
+				'timeout' => $timeout,
+				'headers' => array( 'Content-Type' => 'application/json' ),
+				'body'    => wp_json_encode( $body ),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		$decoded = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+
+		return array(
+			'http_status' => (int) wp_remote_retrieve_response_code( $response ),
+			'body'        => is_array( $decoded ) ? $decoded : null,
+		);
 	}
 
 	/**
@@ -127,13 +231,7 @@ class VuloCloudConnection {
 			$body                 = $result['body'];
 			$status['configured'] = ! empty( $body['configured'] );
 
-			$this->save_connection(
-				array(
-					'credits'         => (float) ( $body['credits'] ?? 0 ),
-					'buy_credits_url' => esc_url_raw( (string) ( $body['buyCreditsUrl'] ?? '' ) ),
-					'last_synced_at'  => current_time( 'mysql' ),
-				)
-			);
+			$this->sync_credits( (float) ( $body['credits'] ?? 0 ), (string) ( $body['buyCreditsUrl'] ?? '' ) );
 		}
 
 		$connection                = $this->get_connection();
@@ -183,32 +281,23 @@ class VuloCloudConnection {
 	 * @return true|\WP_Error
 	 */
 	public function exchange_code( string $code ) {
-		if ( ! $this->is_build_configured() ) {
-			return new \WP_Error( 'vulocart_vulocloud_not_configured', __( 'VuloCloud isn’t configured for this build yet.', 'vulocart' ) );
-		}
-
-		$response = wp_remote_post(
-			untrailingslashit( VULOCART_VULOCLOUD_URL ) . '/plugin/connect/exchange',
+		$result = $this->request(
+			'/plugin/connect/exchange',
 			array(
-				'timeout' => 15,
-				'headers' => array( 'Content-Type' => 'application/json' ),
-				'body'    => wp_json_encode(
-					array(
-						'domain' => home_url(),
-						'code'   => $code,
-					)
-				),
-			)
+				'domain' => home_url(),
+				'code'   => $code,
+			),
+			15
 		);
 
-		if ( is_wp_error( $response ) ) {
-			return $response;
+		if ( is_wp_error( $result ) ) {
+			return $result;
 		}
 
-		$status = (int) wp_remote_retrieve_response_code( $response );
-		$body   = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+		$status = $result['http_status'];
+		$body   = $result['body'];
 
-		if ( ! is_array( $body ) ) {
+		if ( null === $body ) {
 			return new \WP_Error(
 				'vulocart_vulocloud_unparseable_response',
 				sprintf(
@@ -269,7 +358,7 @@ class VuloCloudConnection {
 	 */
 	public function execute( string $feature, string $prompt, string $request_id, ?string $label = null ) {
 		if ( ! $this->is_build_configured() ) {
-			return new \WP_Error( 'vulocart_vulocloud_not_configured', __( 'VuloCloud isn’t configured for this build yet.', 'vulocart' ), array( 'status' => 400 ) );
+			return $this->not_configured( array( 'status' => 400 ) );
 		}
 
 		$credential = $this->get_site_credential();
@@ -290,31 +379,24 @@ class VuloCloudConnection {
 			$body['label'] = mb_substr( trim( $label ), 0, 120 );
 		}
 
-		$response = wp_remote_post(
-			untrailingslashit( VULOCART_VULOCLOUD_URL ) . '/plugin/ai/prompt',
-			array(
-				'timeout' => 60,
-				'headers' => array( 'Content-Type' => 'application/json' ),
-				'body'    => wp_json_encode( $body ),
-			)
-		);
+		$result = $this->request( '/plugin/ai/prompt', $body, 60, array( 'status' => 400 ) );
 
-		if ( is_wp_error( $response ) ) {
+		if ( is_wp_error( $result ) ) {
 			return new \WP_Error(
 				'vulocart_vulocloud_unreachable',
 				sprintf(
 					/* translators: %s: underlying error message. */
 					__( 'Could not reach VuloCloud: %s', 'vulocart' ),
-					$response->get_error_message()
+					$result->get_error_message()
 				),
 				array( 'status' => 503 )
 			);
 		}
 
-		$status  = (int) wp_remote_retrieve_response_code( $response );
-		$decoded = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+		$status  = $result['http_status'];
+		$decoded = $result['body'];
 
-		if ( ! is_array( $decoded ) ) {
+		if ( null === $decoded ) {
 			return new \WP_Error( 'vulocart_vulocloud_unparseable_response', __( 'VuloCloud returned an unexpected response.', 'vulocart' ), array( 'status' => 502 ) );
 		}
 
@@ -337,23 +419,12 @@ class VuloCloudConnection {
 		$remaining = (float) ( $decoded['creditsRemaining'] ?? 0 );
 
 		if ( empty( $decoded['success'] ) ) {
-			$this->save_connection(
-				array(
-					'credits'         => $remaining,
-					'buy_credits_url' => esc_url_raw( (string) ( $decoded['buyCreditsUrl'] ?? '' ) ),
-					'last_synced_at'  => current_time( 'mysql' ),
-				)
-			);
+			$this->sync_credits( $remaining, (string) ( $decoded['buyCreditsUrl'] ?? '' ) );
 
 			return new \WP_Error( 'vulocart_ai_insufficient_credits', __( 'You don’t have enough AI credits to complete this request.', 'vulocart' ), array( 'status' => 402 ) );
 		}
 
-		$this->save_connection(
-			array(
-				'credits'        => $remaining,
-				'last_synced_at' => current_time( 'mysql' ),
-			)
-		);
+		$this->sync_credits( $remaining );
 
 		return array(
 			'response'          => (string) ( $decoded['response'] ?? '' ),
@@ -370,37 +441,23 @@ class VuloCloudConnection {
 	 * @return array{http_status: int, body: array<string, mixed>}|\WP_Error
 	 */
 	private function post( string $path, array $credential ) {
-		if ( ! $this->is_build_configured() ) {
-			return new \WP_Error( 'vulocart_vulocloud_not_configured', __( 'VuloCloud isn’t configured for this build yet.', 'vulocart' ) );
-		}
-
-		$response = wp_remote_post(
-			untrailingslashit( VULOCART_VULOCLOUD_URL ) . $path,
+		$result = $this->request(
+			$path,
 			array(
-				'timeout' => 15,
-				'headers' => array( 'Content-Type' => 'application/json' ),
-				'body'    => wp_json_encode(
-					array(
-						'siteId' => $credential['site_id'],
-						'secret' => $credential['secret'],
-					)
-				),
-			)
+				'siteId' => $credential['site_id'],
+				'secret' => $credential['secret'],
+			),
+			15
 		);
 
-		if ( is_wp_error( $response ) ) {
-			return $response;
+		if ( is_wp_error( $result ) ) {
+			return $result;
 		}
 
-		$decoded = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-
-		if ( ! is_array( $decoded ) ) {
+		if ( null === $result['body'] ) {
 			return new \WP_Error( 'vulocart_vulocloud_unparseable_response', __( 'VuloCloud returned a non-JSON response.', 'vulocart' ) );
 		}
 
-		return array(
-			'http_status' => (int) wp_remote_retrieve_response_code( $response ),
-			'body'        => $decoded,
-		);
+		return $result;
 	}
 }

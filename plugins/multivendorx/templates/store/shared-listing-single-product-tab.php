@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$product_ids = $args['product_ids'];
+$multivendorx_product_ids = $args['product_ids'];
 ?>
 
 <table class="woocommerce-table shop_table more-offers-table">
@@ -29,31 +29,31 @@ $product_ids = $args['product_ids'];
     </thead>
     <tbody>
         <?php
-        foreach ( $product_ids as $product_id ) :
-            $product = wc_get_product( $product_id );
-            if ( ! $product ) {
+        foreach ( $multivendorx_product_ids as $multivendorx_product_id ) :
+            $multivendorx_product = wc_get_product( $multivendorx_product_id );
+            if ( ! $multivendorx_product ) {
                 continue;
             }
 
-            $store_id = get_post_meta( $product_id, 'multivendorx_store_id', true );
-            $store    = new Store( $store_id );
-            if ( ! $store->exists() ) {
+            $multivendorx_store_id = get_post_meta( $multivendorx_product_id, 'multivendorx_store_id', true );
+            $multivendorx_store    = new Store( $multivendorx_store_id );
+            if ( ! $multivendorx_store->exists() ) {
                 continue;
             }
-            $overall_reviews = Util::get_overall_rating( $store_id );
-            $reviews         = count( Util::get_reviews_by_store( $store_id ) );
+            $multivendorx_overall_reviews = Util::get_overall_rating( $multivendorx_store_id );
+            $multivendorx_reviews         = count( Util::get_reviews_by_store( $multivendorx_store_id ) );
             ?>
             <tr>
                 <td>
-                    <?php echo esc_html( $store->get( 'name' ) ?? __( 'Admin', 'dc-woocommerce-multi-vendor' ) ); ?>
+                    <?php echo esc_html( $multivendorx_store->get( 'name' ) ?? __( 'Admin', 'dc-woocommerce-multi-vendor' ) ); ?>
 
                     <div class="reviews-wrapper">
-                        <?php for ( $i = 0; $i < 5; $i++ ) : ?>
+                        <?php for ( $multivendorx_i = 0; $multivendorx_i < 5; $multivendorx_i++ ) : ?>
                             <i
                                 class="review adminfont-star
                                 <?php
                                     echo esc_attr(
-                                        ( $reviews > 0 && $i < round( $overall_reviews ) ) ? '' : '-o'
+                                        ( $multivendorx_reviews > 0 && $multivendorx_i < round( $multivendorx_overall_reviews ) ) ? '' : '-o'
                                     );
                                 ?>
                                 "
@@ -63,11 +63,11 @@ $product_ids = $args['product_ids'];
 
                 </td>
 
-                <td><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?></td>
+                <td><?php echo wp_kses_post( wc_price( $multivendorx_product->get_price() ) ); ?></td>
 
                 <td>
-                    <?php woocommerce_template_loop_add_to_cart( array( 'product' => $product ) ); ?>
-                    <a href="<?php echo esc_url( get_permalink( $product_id ) ); ?>" class="button">
+                    <?php woocommerce_template_loop_add_to_cart( array( 'product' => $multivendorx_product ) ); ?>
+                    <a href="<?php echo esc_url( get_permalink( $multivendorx_product_id ) ); ?>" class="button">
                         <?php esc_html_e( 'Details', 'dc-woocommerce-multi-vendor' ); ?>
                     </a>
                 </td>

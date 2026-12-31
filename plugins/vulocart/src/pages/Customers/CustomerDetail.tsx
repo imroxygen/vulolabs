@@ -7,7 +7,7 @@ import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
 import { TextInput, TextAreaInput, ButtonInput } from '@zyra/inputs';
-import { showErrorToast, errorMessageOf } from '../../lib/rest-errors';
+import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 import './customers-page.scss';
@@ -46,6 +46,9 @@ interface Note {
 	created_at: string;
 }
 
+/** An address as an order keeps it: `shipping_address` is null when it is the billing one or nothing ships. */
+type OrderAddress = Partial< Record< 'full_name' | 'company' | 'address_1' | 'address_2' | 'city' | 'state' | 'postcode' | 'country', string | null > >;
+
 interface Order {
 	id: number;
 	order_number: string;
@@ -54,6 +57,8 @@ interface Order {
 	payment_status: string;
 	fulfillment_status: string;
 	created_at: string;
+	billing_address: OrderAddress | null;
+	shipping_address: OrderAddress | null;
 }
 
 const EMPTY_ADDRESS = { label: '', full_name: '', address_1: '', city: '', state: '', postcode: '', country: '' };
@@ -87,6 +92,10 @@ const daysAgo = ( timestamp: string ) => {
 
 	return 1 === days ? __( 'Yesterday', 'vulocart' ) : sprintf( /* translators: %d: number of days. */ __( '%d days ago', 'vulocart' ), days );
 };
+
+/** An address on one line: street, city, state, postcode and country. */
+const addressLine = ( address: OrderAddress ) =>
+	[ address.address_1, address.address_2, address.city, address.state, address.postcode, address.country ].filter( Boolean ).join( ', ' );
 
 /** An amount in the store's money format ($40.00); a total without a currency of its own is in the store's. */
 const money = ( value: number | null | undefined, currency?: string | null ) => formatMoney( Number( value || 0 ), currency || vulocartLocalizer.store_currency );
@@ -254,6 +263,16 @@ export function CustomerDetail( { id }: { id: number } ) {
 	const title = customer.name || customer.email;
 	const analytics = customer.analytics;
 
+	// The addresses of the newest order that has one, unless already saved: a guest's are kept only on their orders.
+	const lastOrder = orders.find( ( order ) => order.billing_address || order.shipping_address );
+	const saved = new Set( addresses.map( addressLine ) );
+	const billing = lastOrder?.billing_address ? addressLine( lastOrder.billing_address ) : '';
+	const shipping = lastOrder?.shipping_address ? addressLine( lastOrder.shipping_address ) : '';
+	const orderAddresses = [
+		{ key: 'billing', address: lastOrder?.billing_address, text: billing, label: shipping === billing ? __( 'Billing and shipping address', 'vulocart' ) : __( 'Billing address', 'vulocart' ) },
+		{ key: 'shipping', address: lastOrder?.shipping_address, text: shipping === billing ? '' : shipping, label: __( 'Shipping address', 'vulocart' ) },
+	].filter( ( entry ) => entry.text && ! saved.has( entry.text ) );
+
 	return (
 		<div className="vulocart-product-edit-page vulocart-customer-detail">
 			<div className="vulocart-product-edit-topbar">
@@ -394,7 +413,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 					<CardComponent
 						titleIcon="location"
 						title={ __( 'Addresses', 'vulocart' ) }
-						desc={ __( 'Saved billing and shipping addresses.', 'vulocart' ) }
+						desc={ __( 'Saved addresses and those on their latest order.', 'vulocart' ) }
 						action={
 							<ButtonInput
 								buttons={ [
@@ -408,7 +427,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 							/>
 						}
 					>
-						{ addresses.length > 0 && (
+						{ addresses.length + orderAddresses.length > 0 && (
 							<div className="vulocart-cust-addresses">
 								{ addresses.map( ( address ) => (
 									<div key={ address.id } className="vulocart-cust-address">
@@ -428,12 +447,27 @@ export function CustomerDetail( { id }: { id: number } ) {
 											{ !! address.is_default_shipping && <span className="admin-badge badge-info">{ __( 'Default shipping', 'vulocart' ) }</span> }
 										</div>
 										{ address.full_name && <p>{ address.full_name }</p> }
-										<p className="desc">{ [ address.address_1, address.city, address.state, address.postcode, address.country ].filter( Boolean ).join( ', ' ) }</p>
+										<p className="desc">{ addressLine( address ) }</p>
+									</div>
+								) ) }
+								{ lastOrder && orderAddresses.map( ( entry ) => (
+									<div key={ entry.key } className="vulocart-cust-address">
+										<div className="vulocart-cust-address-head">
+											<strong>{ entry.label }</strong>
+										</div>
+										<div className="vulocart-product-cell-tags">
+											<a className="admin-badge badge-pending" href={ `admin.php?page=orders&action=edit&id=${ lastOrder.id }` }>
+												{ sprintf( /* translators: %s: order number. */ __( 'From order #%s', 'vulocart' ), lastOrder.order_number ) }
+											</a>
+										</div>
+										{ entry.address?.full_name && <p>{ entry.address.full_name }</p> }
+										{ entry.address?.company && <p>{ entry.address.company }</p> }
+										<p className="desc">{ entry.text }</p>
 									</div>
 								) ) }
 							</div>
 						) }
-						{ 0 === addresses.length && <p className="vulocart-field-hint">{ __( 'No saved addresses.', 'vulocart' ) }</p> }
+						{ 0 === addresses.length + orderAddresses.length && <p className="vulocart-field-hint">{ __( 'No saved addresses.', 'vulocart' ) }</p> }
 					</CardComponent>
 
 					<CardComponent titleIcon="document" title={ __( 'Notes', 'vulocart' ) } desc={ __( 'Internal only - customers never see these.', 'vulocart' ) }>

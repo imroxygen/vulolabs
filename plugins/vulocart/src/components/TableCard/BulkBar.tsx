@@ -3,7 +3,8 @@ import type { RefObject } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { useDockedPosition } from './useDockedPosition';
 
-type Action = { label: string; value: string };
+/** `group`: shown with the others of its group in one menu named after it ("Payment"), with `label` as the item. */
+type Action = { label: string; value: string; group?: string };
 
 /** Shown as buttons on the bar; past this many, the rest go in a "More" menu. */
 const VISIBLE = 3;
@@ -14,7 +15,7 @@ const isDanger = ( action: Action ) => /delete|trash|remove/i.test( action.value
 /**
  * The bulk bar: a dark strip that floats just under the table (or at the bottom of the screen, for a long table) while rows are
  * ticked. It names how many rows are ticked, offers to tick the whole page, and shows the actions as buttons (the
- * first three, then "More"), with Delete last and in red. Escape clears the selection.
+ * first three, then "More"), a menu per action group, and Delete last and in red. Escape clears the selection.
  */
 export function BulkBar( {
 	anchor,
@@ -36,8 +37,8 @@ export function BulkBar( {
 	onToggleAll: () => void;
 	onClear: () => void;
 } ) {
-	const [ menu, setMenu ] = useState( false );
-	const menuRef = useRef< HTMLDivElement >( null );
+	// The open menu: "more" or a group's name.
+	const [ menu, setMenu ] = useState< string | null >( null );
 
 	// Just under the table's last row, centred on it (see useDockedPosition).
 	const barRef = useRef< HTMLDivElement >( null );
@@ -50,14 +51,14 @@ export function BulkBar( {
 			}
 
 			if ( menu ) {
-				setMenu( false );
+				setMenu( null );
 			} else {
 				onClear();
 			}
 		};
 		const onDown = ( event: MouseEvent ) => {
-			if ( menu && ! menuRef.current?.contains( event.target as Node ) ) {
-				setMenu( false );
+			if ( menu && ! ( event.target as Element ).closest?.( '.vc-bulk-more' ) ) {
+				setMenu( null );
 			}
 		};
 
@@ -70,8 +71,36 @@ export function BulkBar( {
 		};
 	}, [ menu, onClear ] );
 
-	const safe = actions.filter( ( action ) => ! isDanger( action ) );
-	const danger = actions.filter( isDanger );
+	const groups = [ ...new Set( actions.flatMap( ( action ) => ( action.group ? [ action.group ] : [] ) ) ) ];
+	const safe = actions.filter( ( action ) => ! action.group && ! isDanger( action ) );
+	const danger = actions.filter( ( action ) => ! action.group && isDanger( action ) );
+
+	const renderMenu = ( key: string, label: string, items: Action[] ) => (
+		<div key={ key } className="vc-bulk-more">
+			<button type="button" aria-haspopup="menu" aria-expanded={ key === menu } onClick={ () => setMenu( ( open ) => ( key === open ? null : key ) ) }>
+				{ label }
+				<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
+			</button>
+			{ key === menu && (
+				<ul role="menu" aria-label={ label }>
+					{ items.map( ( action ) => (
+						<li key={ action.value } role="none">
+							<button
+								type="button"
+								role="menuitem"
+								onClick={ () => {
+									setMenu( null );
+									onApply( action.value );
+								} }
+							>
+								{ action.label }
+							</button>
+						</li>
+					) ) }
+				</ul>
+			) }
+		</div>
+	);
 	const shown = safe.length > VISIBLE + 1 ? safe.slice( 0, VISIBLE ) : safe;
 	const more = safe.length > VISIBLE + 1 ? safe.slice( VISIBLE ) : [];
 
@@ -87,7 +116,7 @@ export function BulkBar( {
 				</button>
 			) }
 
-			{ ( shown.length > 0 || onExport ) && <span className="vc-bulk-divider" aria-hidden="true" /> }
+			{ ( shown.length > 0 || groups.length > 0 || onExport ) && <span className="vc-bulk-divider" aria-hidden="true" /> }
 
 			{ shown.map( ( action ) => (
 				<button key={ action.value } type="button" onClick={ () => onApply( action.value ) }>
@@ -95,32 +124,15 @@ export function BulkBar( {
 				</button>
 			) ) }
 
-			{ more.length > 0 && (
-				<div className="vc-bulk-more" ref={ menuRef }>
-					<button type="button" aria-haspopup="menu" aria-expanded={ menu } onClick={ () => setMenu( ( open ) => ! open ) }>
-						{ __( 'More', 'vulocart' ) }
-						<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-					</button>
-					{ menu && (
-						<ul role="menu">
-							{ more.map( ( action ) => (
-								<li key={ action.value } role="none">
-									<button
-										type="button"
-										role="menuitem"
-										onClick={ () => {
-											setMenu( false );
-											onApply( action.value );
-										} }
-									>
-										{ action.label }
-									</button>
-								</li>
-							) ) }
-						</ul>
-					) }
-				</div>
+			{ groups.map( ( group ) =>
+				renderMenu(
+					`group:${ group }`,
+					group,
+					actions.filter( ( action ) => group === action.group )
+				)
 			) }
+
+			{ more.length > 0 && renderMenu( 'more', __( 'More', 'vulocart' ), more ) }
 
 			{ onExport && (
 				<button type="button" onClick={ onExport }>

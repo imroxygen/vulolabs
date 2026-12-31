@@ -24,7 +24,7 @@ class Util {
     }
 
     public static function call_gemini_api( $key, $prompt ) {
-        $url  = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$key}";
+        $url  = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$key}"; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- admin-chosen provider with their own key; disclosed in readme.txt.
         $body = array(
             'contents'         => array( array( 'parts' => array( array( 'text' => $prompt ) ) ) ),
             'generationConfig' => array(
@@ -47,7 +47,7 @@ class Util {
     }
 
     public static function call_openai_api( $key, $prompt ) {
-        $url  = 'https://api.openai.com/v1/responses';
+        $url  = 'https://api.openai.com/v1/responses'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- admin-chosen provider with their own key; disclosed in readme.txt.
         $body = array(
 			'model' => 'gpt-5-nano',
 			'input' => array(
@@ -88,7 +88,7 @@ class Util {
     }
 
     public static function call_openrouter_api( $key, $prompt ) {
-        $url   = 'https://openrouter.ai/api/v1/chat/completions';
+        $url   = 'https://openrouter.ai/api/v1/chat/completions'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- admin-chosen provider with their own key; disclosed in readme.txt.
         $model = MultiVendorX()->setting->get_setting( 'openrouter_api_model' ) ?: 'openai/gpt-4o-mini';
         $body  = array(
             'model'           => $model,
